@@ -1,0 +1,102 @@
+.home-card {
+  min-width: 0;
+  container-type: inline-size;
+
+  .card-title-group {
+    min-width: 0;
+  }
+
+  .card-title-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .card-title-badge {
+    flex-shrink: 0;
+  }
+
+  .card-header {
+    align-items: center;
+    padding: 1em !important;
+
+    .card-header-settings,
+    .card-header-arrow {
+      color: var(--ion-color-primary);
+
+      --eb-icon-button-size: 2.5rem;
+
+      flex-shrink: 0;
+      margin: -0.5rem;
+    }
+
+    .card-header-settings {
+      margin-right: 1em;
+    }
+  }
+
+  .home-card-item-icon {
+    opacity: 0.7;
+    margin-inline-end: 0.75rem;
+  }
+
+  ion-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    position: relative;
+  }
+
+  ion-card-content::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1.5rem;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      var(
+        --ion-card-background,
+        var(--ion-item-background, var(--ion-background-color))
+      )
+    );
+  }
+
+  .card-content-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    position: relative;
+  }
+
+  ion-item {
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --inner-padding-end: 0;
+  }
+}
+
+@container (width < 16rem) {
+  .home-page .home-cards-grid .home-card .card-header ion-card-title {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .home-card .card-title-group {
+    grid-column: 2 / 4;
+  }
+
+  .home-card .card-header .card-header-settings {
+    grid-column: 2;
+    margin: 0;
+  }
+
+  .home-card .card-header .card-header-arrow {
+    grid-column: 3;
+    margin: 0;
+  }
+}

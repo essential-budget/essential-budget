@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-data-execute"
+description = "Enables the data_execute command without any pre-configured scope."
+commands.allow = ["data_execute"]
+
+[[permission]]
+identifier = "deny-data-execute"
+description = "Denies the data_execute command without any pre-configured scope."
+commands.deny = ["data_execute"]

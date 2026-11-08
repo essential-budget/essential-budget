@@ -1,0 +1,493 @@
+# Budget financial collection reads
+
+The platform exposes `listAccounts`, `listCategories` and `listFlows` for the
+current authenticated hosted session. Each accepts only `{ budgetId }` and returns
+that budget identifier, the current budget permission, its nonnegative scope
+revision and a complete `items` collection. The existing account, category and
+flow schemas validate every entity. Item identifiers are unique and every item
+must belong to the returned budget; the adapter also correlates that budget with
+the request. Unknown fields, unsafe financial values and malformed responses are
+rejected before publication.
+
+Shared migration `0123` adds `fn_accounts_read`, `fn_categories_read` and
+`fn_flows_read`. Each hardened definer routine calls the private
+`fn_budget_contents_context` validator. The current actor must be authenticated,
+have active instance membership and have access to the target budget. View, Edit
+and Owner can read; instance administration does not confer budget access. Missing
+and inaccessible targets share the denied result. The request cannot supply an
+actor, permission or revision. Anonymous and service-role execution is revoked;
+client roles cannot call the private helper.
+
+Authorization, budget revision, rows and schedule children use the calling
+statement's snapshot through stable functions. Collections sort by numeric rank
+then identifier. Existing SQL serializers preserve integer minor units, date-only
+schedule fields, UTC instants and entity versions. The reads add no stored field,
+mutation, event or backup format; existing financial entity inventories continue
+to apply.
+
+The adapter starts independent requests without a shared serial queue. Each uses
+the existing instance/person lease, bounded deadline, cancellation and guaranteed
+slot cleanup. Wrong-scope or malformed replies become retryable read errors.
+Changing the session invalidates late replies. Deferred native reads return
+capability unavailable before dispatch; this is a website/PWA implementation
+boundary and requires no GCP.
+
+These reads are prerequisites for financial entry and account/category screens.
+They do not make grid selection a financial navigation action or declare an
+unimplemented destination complete. The next entry controller must start required
+reads concurrently, discard stale budget work and distinguish setup requirements
+from denied and retryable error states.
+
+## Current account deletion impact
+
+`readAccountDeletionImpact` accepts only `{ budgetId, accountId }`. Current budget
+owners/editors receive the exact account, scope revision, counts and ordered
+replacement accounts from one stable statement snapshot. Linked-bank accounts
+require ownership. The strict schema checks complete nonnegative safe counts,
+same-budget unique replacements and request correlation; the normal session
+lease, deadline, cancellation and cleanup apply.
+
+Flows count once when the account is their source, destination or an occurrence
+override. Schedules, occurrence changes, transactions and retained history count
+through the affected live flow/schedule graph; detached history directly referring
+to the account also counts. Replacement eligibility rejects self-transfers from
+both base and effective override contexts, respecting explicit null destinations.
+This read does not authorize or commit a deletion. The command below rechecks
+the reviewed state. The retained confirmation uses this snapshot and states historical retention
+explicitly.
+No stored field, event or recovery format changes with this read.
+
+## Current category deletion impact
+
+`readCategoryDeletionImpact` accepts only `{ budgetId, categoryId }`. One stable
+statement checks the current session, instance membership and budget Edit/Owner
+permission, then returns the exact category, its current version, budget revision,
+separate reference counts and full eligible replacement snapshots. Viewers and
+unrelated instance administrators cannot inspect this deletion analysis. Missing
+and inaccessible targets share the denied result.
+
+Counts distinguish direct children, base flows filed under the category,
+occurrence changes explicitly overriding that category, and historical rows whose
+live category link still names it. Historical rows count even when their live flow
+or schedule link is detached. Override-only references never inflate the base-flow
+count. Replacement choices are unique, from the same budget and financial type,
+and exclude the target and its children; other roots and leaves remain eligible.
+
+The strict schema rejects unsafe counts, malformed entities and ineligible
+replacement snapshots. The adapter independently correlates the requested category
+and budget, scopes the read to the current session, cancels stale responses and
+releases bounded request slots after failure or timeout. Deferred native reads
+return capability unavailable before IPC. This is a website/PWA boundary and
+requires no GCP.
+
+These counts describe current references; they neither authorize nor perform a
+deletion. The subsequent transaction must recheck its reviewed versions, budget
+revision, reference graph and current write permissions together. No stored field,
+financial value, event or archive format changes with this read.
+
+## Current flow deletion impact
+
+`readFlowDeletionImpact` accepts only `{ budgetId, flowId }`. Current budget
+owners/editors receive one stable authorized statement snapshot: the exact complete
+flow aggregate, budget revision, dependency counts, changed-attribute counts and
+ordered replacement summaries. Each replacement contains its ID, budget, name,
+category and version; other flows in the same budget are eligible product-mapping
+reassignment choices. The read excludes the target and foreign budgets. Missing
+and inaccessible targets share the denied result; instance administration does
+not confer budget access.
+
+Counts distinguish schedules, occurrence customizations, resolved/deleted markers,
+retained history, transactions, linked receipts, receipt postings, mapped products
+and receipt sync rules. History counts through live flow/schedule/change links or
+current schedule-position references, so detached live links do not hide retained
+marker history. Multiple paths count a historical row only once. Already detached
+records with no current reference are outside this impact snapshot; their absence
+does not authorize deleting them. Customization counts cover all ten supported
+override fields, including explicit null overrides. One customization can change
+several attributes, so attribute counts are not summed as a count of records.
+
+The strict shared schema validates safe nonnegative counts, exact schedule/marker
+counts against the aggregate, bounded per-attribute counts, and unique same-budget
+replacement identities. The adapter independently correlates the requested flow
+and budget and applies the existing session lease, cancellation, bounded deadline
+and guaranteed request-slot cleanup. Malformed or wrong-scope responses become
+retryable read errors. Deferred native dispatch remains explicitly unavailable;
+this boundary does not block website/PWA work or require GCP.
+
+This read changes no row, balance, revision, delivery record or archive format.
+It provides information for review, not a deletion authorization token. The later
+atomic deletion/reassignment command must recheck the current writer, reviewed
+versions, scope revision and dependencies together before changing anything.
+
+## Budget-entry lifetime
+
+`BrowserSession.ready().budgetEntry` owns a single active financial opening for
+that instance and person. `open` starts account/category/flow reads concurrently;
+repeating the same pending opening coalesces. A coherent snapshot requires equal
+budget identifiers, permissions and revisions. One complete reread can reconcile
+an ordinary concurrent change; a second mismatch exposes a bounded retryable
+error. Required setup chooses the first empty Accounts, Categories or Flows
+segment, otherwise Planner.
+
+A budget switch clears the old snapshot and cancels its work immediately. New
+reads wait for the canceled opening to settle so it releases shared adapter slots.
+Close followed immediately by reopen follows the same rule. Errors abort unfinished
+siblings, clear financial data and preserve denied/authentication/membership states
+separately from retryable errors. Explicit retry cannot reuse a failed promise.
+Late responses and reentrant selection/disposal cannot publish into a newer
+opening. Sign-out, group changes and session teardown dispose the controller;
+a fresh sign-in receives a new idle controller.
+
+The entry result is parsed into detached data with a readonly root and readonly
+collection arrays. It does not persist budget selection, mutate financial records,
+or subscribe financial routes to live updates. Those consumers must use the
+existing navigation mutation, financial mutation pipeline and convergence boundary
+as their retained screens are implemented. No route placeholder is treated as a
+completed destination.
+
+## Account mutation state
+
+The scoped account collection consumes a validated full account read and the
+shared mutation pipeline. It confirms create, metadata update, atomic editor save and absolute balance
+adjustment only from a committed receipt matching the request ID, budget, target,
+next safe version and requested fields. Creation must return version one and no
+bank link. Defaulted and normalized input fields are compared after schema parsing.
+A malformed or unrelated response is an unknown write outcome, never confirmed data.
+
+Presentation drafts remain separate from complete confirmed entities. New drafts
+have no invented committed version or timestamps. Exact decimal ranks determine
+order; unranked creation drafts follow ranked rows. Reads and writes retain integer
+minor units and existing server authorization. View access cannot start a new write.
+A denied read or write clears financial rows and authority immediately; recovery
+records remain scoped to their original instance, person and budget.
+
+Each request is persisted atomically before dispatch in the browser journal.
+Uncertain delivery retains the original command and identifier across reload;
+recovered commands do not optimistically rewrite current rows. Explicit retry
+reuses the same request, and only a correlated receipt or definite rejection
+retires it. Corrupt storage and failed persistence block new writes until explicit
+recovery. A failed journal removal does not reverse a committed receipt: cleanup
+remains pending and must succeed before new writes. Read/write journal bounds agree.
+
+The latest accepted individual receipt and the latest complete read have separate
+revision markers. Out-of-order receipts reconcile each entity's version, while a
+receipt at or below the latest complete read cannot resurrect a missing account.
+Reads below a known receipt revision are rejected as stale. Convergence must use
+the complete-read marker so an individual write cannot hide unrelated changes.
+Reads started before local mutation are fenced; identical reads and in-flight
+writes coalesce. Closing the lifetime clears observers and financial state, cancels
+work and rejects late publication without erasing durable uncertain requests.
+
+The collection delegates active lifetime and Realtime composition to the owner
+below. Account deletion uses the same durable mutation transport.
+The retained route, editor and grid consume this boundary as described below.
+
+## Category mutation state
+
+The scoped category collection applies the same shared mutation pipeline to
+`category.create`, `category.update`, `category.edit` and `category.reorder`. A committed result must match the exact
+request, budget, target, next safe version and every normalized submitted field,
+including type, parent, icon and precise rank. Creation requires version one.
+Malformed or unrelated receipts remain uncertain writes. The adapter enforces
+this correlation before releasing the result to consumers.
+
+Complete reads require unique same-budget categories in a valid two-level tree.
+Every non-root category references an existing top-level parent of the same type;
+missing parents, cycles and grandchildren are rejected before publication. Exact
+rank and identifier ordering is stable. Individual receipts reconcile versions
+without assuming a preceding parent receipt has already arrived. Complete-read
+and latest-receipt revisions remain separate, fencing stale reads and replay of
+categories removed by a newer complete read.
+
+Optimistic creation and metadata/parent changes remain presentation-only. New
+rows have no invented committed version, and viewer or revoked authority never
+produces writable drafts. The browser journal scopes each atomic request to its
+instance, person and budget, persists before dispatch and preserves exact uncertain
+commands across reload. Recovery publishes confirmed reads without replaying old
+optimistic drafts. Corrupt storage, conflicting saved request identity and failed
+cleanup block new writes until explicit recovery. Definite denial clears financial
+rows; closing the lifetime cancels work and rejects late publication while keeping
+durable recovery records. Reads/writes coalesce and read generations fence old
+responses. Active-budget composition and retained tree/editor consumers follow
+this collection boundary in the next checkpoint.
+
+## Atomic category ordering
+
+`category.reorder` moves one identified category within its current financial type.
+Its complete ordered list carries every category identifier, expected version and
+desired parent in that type group. The server requires exact current membership
+and versions under the budget lock. Only the dragged category may change parent;
+every parent must be a same-type root in the reviewed group. Root subtrees can move
+as a unit, but roots with children cannot become children. Hidden search siblings
+remain in the complete command.
+
+One SQL statement assigns integer ranks from list position and advances all group
+versions. Names, descriptions, icons, financial type, creation times and other type
+groups remain unchanged. Existing flows, occurrence overrides and balances remain
+intact. Current authority precedes exact replay. Invalid membership, stale versions,
+invalid parents and overflow leave no partial ranks, parent changes, events or
+receipts. One grouped revision/delivery confirms the complete affected entity set.
+The private helper has no application execution grants.
+
+The pure move projection derives the complete tree from confirmed rows, preserving
+hidden neighbors and avoiding floating midpoint ranks. Receipts must match every
+requested identity, next safe version, parent, type and derived rank regardless of
+response order. Optimism changes ranks/parents without inventing versions. Any
+pending category mutation in this budget blocks ordering, and ordering blocks other
+category writes until resolved. Unknown commands survive journal reopening without
+applying stale optimism; explicit retry sends the exact stored request.
+
+The retained category tree exposes pointer, touch and keyboard dragging through
+its icon handle. The complete rows and visible neighbors are pinned at pickup;
+filtered and collapsed items stay in the complete command. Keyboard arrows change
+position/depth, Space drops and Escape cancels. Invalid nesting or cross-type
+moves leave data unchanged and explain the refusal. A conflict refreshes current
+rows and requires a new gesture. The pending save retains row identity and focus;
+authority, route, dialog and search changes cancel the gesture. Cleanup invalidates
+the pinned review so a late sensor release cannot dispatch a retired move. All instructions,
+announcements and warnings are available in English and Spanish.
+
+## Atomic category editor
+
+`category.edit` submits complete name, description, icon, type and parent fields
+under the root's current version. Rank remains unchanged. Changing the type
+requires every current child's identifier and version; unchanged-type saves
+require an empty child list. The SQL transaction validates the complete current
+child set, updates the root and children together and emits one grouped revision.
+Child names, descriptions, icons, ranks and creation times remain intact. Live
+flow and occurrence-only dependencies still refuse retyping until their coherent
+financial reposting protocol is implemented.
+
+A receipt must contain exactly the requested root and reviewed children, each at
+its next safe version and in the same budget. Every root field must match, and
+every child must retain the root parent and acquire the requested type. Receipt
+order does not determine identity. Existing create/update receipts remain strictly
+single-entity. A parent edit owns every reviewed child's mutation resource until
+its outcome is known, preventing overlapping local edits in either direction.
+Optimistic rows present the full type change without inventing committed versions;
+reopening retains current confirmed rows and exact uncertain recovery.
+
+The scoped category journal uses the transport's eight-MiB UTF-8 byte bound for
+both reads and writes. This is an operational payload bound, not a category-count
+quota. Storage failure still blocks dispatch; corrupt records are retained for
+explicit recovery. No new transport operation, stored field or backup format is
+introduced. The retained category screen consumes this boundary in the next
+checkpoint.
+
+## Active budget accounts
+
+`BrowserSession.ready().budgetAccounts` follows the entry controller independently
+of page mount. A coherent ready entry creates one scoped account collection and
+its journal; loading another budget, closing the entry, invalidation or sign-out
+immediately disposes the previous collection, subscription, foreground observer
+and timers. Replacement entry awaits the canceled account read/write and cursor
+settlement before its three independent reads, preserving the shared adapter's
+existing slot bound. The wait itself remains cancelable. Late responses cannot
+publish into a replacement budget. Journal
+setup failure is visible and bounded; unavailable storage permits reads but blocks
+financial writes before dispatch.
+
+The existing convergence controller subscribes to the budget scope. Hints trigger
+authorized cursor and account reads; a thirty-second periodic request repairs
+silent event loss, and foreground recovery requests another read. Local write
+settlement requests reconciliation as well. Convergence advances only from the
+collection's complete-read revision, preserving unrelated concurrent accounts.
+Without Realtime, the same authorized periodic/foreground reads still run.
+
+A restore hint, explicit budget invalidation or any cursor resync requires a new
+coherent account/category/flow entry. Missing history may conceal a restore, so
+account-only refresh is insufficient. Repeated resync without progress exposes
+explicit retry. Explicit invalidations may reopen at successive revisions, while
+a repeated invalidation at the same revision remains bounded. The durable journal
+survives reopening.
+
+A budget-specific denial invalidates that financial entry while retaining the
+usable authenticated shell. Unauthenticated and membership-required results also
+invalidate BrowserSession's ready capabilities. This applies to initial entry
+failure as well as subsequent reads or writes. Error messages remain catalog
+codes, never raw transport or storage diagnostics.
+
+The entry snapshot remains the opening baseline; account UI subscribes to the
+active collection for current rows and permissions.
+
+## Active budget categories and shared financial lifetime
+
+`BrowserSession.ready().budgetCategories` follows the same coherent entry as
+`budgetAccounts`. Both delegate lifetime ownership to one shared platform factory;
+their typed constructors supply collection validation and scoped journals. Ready
+capabilities include both controllers. Loading another budget, closing financial
+entry, access denial, sign-out or disposal immediately clears both collections and
+cancels their subscriptions, foreground observers, timers and requests.
+
+Replacement entry awaits settlement from both canceled collections and their
+cursor reads before admitting its three independent reads. The existing four-call
+adapter bound remains unchanged. Exact uncertain account and category commands
+survive independently in their own scoped journals, including after sign-out and
+fresh sign-in. Late responses cannot publish into a replacement budget. Missing
+mutation storage permits reads while blocking new category writes before dispatch.
+An invalid complete category tree invalidates financial entry and exposes explicit
+retry after corrected data arrives.
+
+Each collection reconciles authorized complete reads through the existing
+convergence controller. Hosted observers share the private budget channel. Hints,
+periodic reads, foreground return and settled local writes refresh current rows;
+complete-read revisions remain separate from individual receipts. Restore and
+budget invalidation reopen all financial contents once through the shared entry,
+while successive new revisions can reopen again. Existing bounded repeated-resync
+and session-wide authority handling remain intact. During a pending save, current
+cursor authorization still runs, while its complete collection read waits until
+settlement. The last complete-read revision remains unchanged; settlement retries
+the fresh read without reporting an ordinary save as a connection interruption.
+The retained category screen consumes this session boundary.
+
+## Retained account route and editor
+
+The Budgets toolbar's Accounts action opens `/budgets/:budgetId/accounts` after
+persisting the selected budget with the existing navigation command. Missing
+metadata loads concurrently with navigation prerequisites. An uncertain selection
+requires explicit replay of its original request before financial entry. An
+explicit retry refreshes stale selection versions; missing metadata and denied
+reads become bounded error states. Leaving the route closes financial work even
+when the Ionic outlet retains its page. Full first-empty setup navigation and the
+Categories, Flows and Planner destinations remain separate work.
+
+The account grid consumes the session-owned collection, preserving confirmed
+rows, optimistic drafts, current authority and live reconciliation. Search matches
+account names case-insensitively and preserves rank order. Whitespace-only search
+is empty; spaces in a nonblank query remain literal. Search counts use the retained
+header badge. Grid columns and settings use the retained presentation and persist
+independently from budget-grid settings for the instance and person.
+
+Creation and editing use the shared modal and mutation pipeline. Opening pins
+the newest confirmed account, currency and format locale. Money uses shared exact
+minor-unit conversion; an edit saves all editor fields atomically. Bank-linked
+account types remain disabled. View access has no Save action; losing write rights
+closes an existing draft or conflict dialog. Unknown outcomes freeze the draft
+and retry the exact journaled command, including after reload. Definite rejection
+releases the draft for correction. Repeated version conflicts retain the draft,
+read current committed fields and require an explicit reviewed-version retry.
+
+The icon picker keeps selection and search local until Save and resets them on
+cancel/reopen. Its bundled catalog has typed English/Spanish labels and search
+synonyms. Unknown stored icon identifiers are preserved with a fallback glyph;
+personal icon-set editing is not established by this default catalog.
+
+Hosted migration `0125` extends the existing private grid-layout validator to
+accept independent account columns in personal export and restore. It adds no
+object, grant or financial field and does not change the archive version. Shared
+grid schemas reject duplicate columns, invalid widths and
+unknown fields. Storage failure preserves the prior visible layout and offers
+retry. Categories and
+complete 06.2 acceptance remain open.
+
+## Atomic account ordering
+
+`account.reorder` carries a complete unique list of account identifiers and their
+expected versions. Shared migration `0126` checks current writer authority,
+complete same-budget membership and every expected version under the existing
+budget lock. Canonical integer ranks and all next versions commit together with
+one batch revision, delivery intent and durable receipt. Rebalancing handles ties
+and exhausted fractional precision. Financial fields and bank links stay unchanged;
+missing or stale members and version/revision overflow roll back the whole write.
+Replay checks current authority and returns the original normalized receipt.
+
+Multi-account receipts validate every identifier, next version and requested
+position. Existing single-account commands retain exact one-entity correlation.
+State merges each version independently while preserving the complete-read fence.
+The scoped journal, exact unknown-outcome retry and separate optimistic rows are
+shared with the editor. No archive field or event payload kind is added: existing
+account upserts carry each new version with a distinct ordinal in one revision.
+
+The grid maps filtered drop targets into the full confirmed order. Dragging and
+icon interaction select a row; ordinary row and keyboard activation toggle it.
+An uncertain order blocks further writes until explicit replay. A version conflict
+refreshes current rows and leaves a translated notice; another drag creates a new
+request with current versions. There is no automatic resubmission of a stale order.
+
+## Transactional account deletion
+
+`account.delete` requires the reviewed account version, full budget scope revision
+and an explicit nullable replacement `{ accountId, expectedVersion }`. It accepts
+no actor, client-derived amounts or counts. Shared migration `0128` performs
+current identity/writer checks and acquires the existing budget lock before exact
+replay or mutation. A linked target requires current ownership, including replay
+after deletion. Versions and replacement eligibility are rechecked before effects.
+
+Replacement moves base and occurrence-only account references while keeping flow
+and schedule identities. Only the stored contribution of live, applied, unarchived
+payments follows the replacement, so later payment reversal remains correct.
+Opening balance and archived effects do not transfer. A zero net contribution
+does not increment the replacement account. All surviving totals stay within safe
+integer bounds; any failure rolls back every effect.
+
+Without replacement, affected flows, schedules, occurrence changes, positions and
+flow mappings/rules are removed. Recorded transactions, historical snapshots,
+receipts and postings remain, with obsolete live references detached. Surviving
+account balances do not change: deleting a definition does not reverse payments.
+Both paths retain frozen history labels, dates, amounts and occurrence identity.
+
+The removed account is detached from receipts, source identities, import batches
+and bank transactions. Pending/review/committing imports become cancelled; finished
+imports keep their state. Immutable source namespaces/keys and matching/payment
+associations survive, preventing duplicate imports. The linked bank account and
+connection remain. Every affected version is checked and incremented once where
+needed. One revision/delivery carries account deletion, dependent changes and a
+budget invalidation for complete financial/receipt/bank consumer refresh.
+
+The strict committed receipt contains one account tombstone and at most one
+surviving replacement row. Its target, versions and reviewed revision are bound
+to the request. The tombstone retains the bank link only for current-owner replay
+checks; scope events do not expose it. Immutable per-account tombstone versions
+reject late upsert receipts until a newer complete read. Optimistic removal hides
+the target without inventing replacement balances. Exact uncertain-request
+recovery works after reopening an empty account collection.
+
+Real captured removal and replacement graphs pass staging, identity/history
+mapping, projection and materialization into native database rows. Restored
+balances, history, transaction/receipt/posting/source links and cancelled imports
+are independently checked. No stored field or archive format changes.
+
+## Retained account deletion confirmation
+
+The Accounts toolbar and editor open the retained `StandardModalLayout` with
+readable fonts, current authorized impact, a replacement selector and the bottom
+Delete Account action. Analysis failure blocks deletion and exposes a bounded
+retry. The first eligible replacement is selected when flows exist; self-transfer
+options are visibly disabled. Removing flows requires the explicit alternate
+choice whenever replacement is available. English/Spanish copy distinguishes
+removed definitions from retained payments/history and explains balance effects
+and unfinished imports.
+
+Confirmation binds the displayed account/replacement versions and complete scope
+revision. A version conflict fetches fresh impact, resets the choice to its safe
+default and requires another explicit confirmation. Definite failures keep a
+visible error. An unknown outcome pins the original command and choice; retry
+checks that request, and durable recovery remains available after dialog closure,
+financial reentry or browser reload. The account page uses deletion-specific
+recovery copy. Permission loss, budget replacement, target disappearance and
+sign-out close the dialog and cancel its observations. Loading analysis can be
+closed; an active write owns the modal busy state and guaranteed cleanup.
+
+## Retained category editor and financial route
+
+Accounts and Categories share route opening, confirmed budget selection and
+session-owned collection lifetimes. Navigation, read errors, denied state and
+uncertain selection remain distinct. Leaving or replacing the route drains stale
+reads; current viewer rights allow inspection and live write-access loss closes
+the editor and conflict review.
+
+The category form pins the complete root/child review at opening. Creating from
+a selected child uses its top-level parent and inherited type. Parent choices are
+same-budget, same-type roots excluding the category itself; a root with children
+cannot select a parent. Changing a root type reviews and commits its complete
+child set through the existing atomic command. Conflicts require a fresh explicit
+review; unknown outcomes preserve the exact original request through reload.
+Financial dependencies still refuse retyping until the coherent posting protocol
+exists, while same-type metadata changes remain available.
+
+Name search retains matching ancestors, scoped palette colors use the complete
+collection, and collapse, keyboard/icon selection and touch opening retain the
+action target. A post-touch compatibility click cannot deselect the row while its
+editor is open. English/Spanish forms use the shared modal layout. Retained ordering
+uses the complete transaction above. Deletion/replacement and first-empty navigation
+remain the next phase owners; no unimplemented destination is presented as completed.

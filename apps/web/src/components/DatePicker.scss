@@ -1,0 +1,124 @@
+.date-picker-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.date-picker-button {
+  width: fit-content !important;
+  min-width: calc(130px * var(--user-font-scale-factor, 1)) !important;
+  height: calc(32px * var(--user-font-scale-factor, 1)) !important;
+  min-height: calc(32px * var(--user-font-scale-factor, 1)) !important;
+  display: inline-block !important;
+
+  &.date-picker-button-wide {
+    min-width: calc(170px * var(--user-font-scale-factor, 1)) !important;
+
+    &::part(native) {
+      min-width: calc(170px * var(--user-font-scale-factor, 1)) !important;
+    }
+  }
+
+  &::part(native) {
+    width: fit-content !important;
+    min-width: calc(130px * var(--user-font-scale-factor, 1)) !important;
+    white-space: nowrap !important;
+    height: calc(32px * var(--user-font-scale-factor, 1)) !important;
+    min-height: calc(32px * var(--user-font-scale-factor, 1)) !important;
+    background: transparent !important;
+    border: 1px solid #555 !important;
+    border-radius: 4px !important;
+    margin: 0;
+    padding: 0 12px !important;
+    color: var(--ion-color-medium, #92949c) !important;
+    box-shadow: none !important;
+    appearance: none;
+    font-size: 1rem;
+    font-weight: 500;
+    font-family: inherit;
+    text-transform: none;
+    letter-spacing: normal;
+    line-height: 1.3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      opacity 0.2s;
+
+    &:hover:not(:disabled) {
+      background-color: var(--ion-color-medium, #92949c) !important;
+      color: var(--ion-color-medium-contrast, #fff) !important;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ion-color-primary);
+      outline-offset: 2px;
+    }
+
+    &:active:not(:disabled) {
+      opacity: 0.4;
+    }
+  }
+}
+
+.date-picker-clear-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: var(--ion-color-light) !important;
+  }
+}
+
+.date-picker-clear {
+  font-size: 1.75rem;
+  color: var(--ion-color-primary);
+}
+
+.ion-datetime-button-overlay ion-datetime.datetime-grid {
+  width: calc(250px * var(--user-font-scale-factor, 1));
+  max-width: 95vw;
+}
+
+button.date-picker-clear-container {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.date-picker-calendar.standard-modal-layout {
+  --width: fit-content;
+  --max-width: 95vw;
+  --height: auto;
+  --border-radius: 8px;
+
+  > .eb-toolbar {
+    display: none;
+  }
+
+  .calendar-modal-content {
+    display: flex;
+    width: fit-content;
+  }
+
+  .modal-content,
+  fieldset {
+    padding: 0;
+    margin: 0;
+  }
+
+  ion-datetime.datetime-grid {
+    width: calc(250px * var(--user-font-scale-factor, 1));
+    max-width: 95vw;
+  }
+}

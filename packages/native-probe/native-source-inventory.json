@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "files": {
+    "build.rs": "wiring",
+    "src/lib.rs": "pure",
+    "src/main.rs": "wiring",
+    "src/marker.tests.rs": "unit-test",
+    "src/probe.rs": "fixture"
+  }
+}

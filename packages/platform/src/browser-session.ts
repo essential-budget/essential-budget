@@ -1,0 +1,896 @@
+import {
+  createBudgetFlowSession,
+  type BudgetFlowSession,
+} from "./budget-flow-session.js";
+import { createBrowserFlowJournal } from "./flow-journal.js";
+import {
+  createBudgetCategorySession,
+  type BudgetCategorySession,
+} from "./budget-category-session.js";
+import { createBrowserCategoryJournal } from "./category-journal.js";
+import {
+  createBudgetAccountSession,
+  type BudgetAccountSession,
+} from "./budget-account-session.js";
+import { createBrowserAccountJournal } from "./account-journal.js";
+import {
+  createBudgetEntrySession,
+  type BudgetEntrySession,
+} from "./budget-entry-session.js";
+import {
+  createBudgetBackupSetup,
+  type BudgetBackupSetup,
+} from "./budget-backup-setup.js";
+import {
+  createBudgetExportSetup,
+  type BudgetExportSetup,
+} from "./budget-export-setup.js";
+import { createBrowserBackupJournal } from "./backup-journal.js";
+import {
+  createBrowserBudgetExportWorker,
+  type BudgetExportWorkerPort,
+} from "./browser-budget-export-worker.js";
+import { createHostedBackupDownload } from "./hosted-backup-download.js";
+import {
+  createPersonalExportSetup,
+  type PersonalExportSetup,
+} from "./personal-export-setup.js";
+import type { createBrowserArchiveDelivery } from "./browser-archive-delivery.js";
+import {
+  createBrowserPersonalExportWorker,
+  type PersonalExportWorkerPort,
+} from "./browser-personal-export-worker.js";
+import { createHostedPersonalImageDownload } from "./hosted-personal-image-download.js";
+import { createHostedRestoreImages } from "./hosted-restore-images.js";
+import { createPersonalExportSession } from "./personal-export-session.js";
+import { createRestoreStageSession } from "./restore-stage-session.js";
+import { createBrowserPortableRestore } from "./browser-portable-restore.js";
+import {
+  createBrowserPortableRecoveryWorker,
+  type PortableRecoveryWorkerPort,
+} from "./browser-portable-recovery-worker.js";
+import { createRecoverySetup, type RecoverySetup } from "./recovery-setup.js";
+import {
+  createBrowserRecoveryCrypto,
+  type RecoveryWorkerPort,
+} from "./browser-recovery-crypto.js";
+import type { WebSocketLikeConstructor } from "@supabase/realtime-js";
+import {
+  hostedConnectionSchema,
+  hostedPreferenceScope,
+  type HostedConnection,
+} from "@essential-budget/core";
+import {
+  platformError,
+  type PlatformError,
+} from "@essential-budget/core/errors";
+import { createAdapterScope } from "./adapter-scope.js";
+import { createDataAdapter, type DataAdapter } from "./data-adapter.js";
+import { createHostedDataTransport } from "./hosted-data-transport.js";
+import {
+  createHostedAuth,
+  type BrowserAuthEffects,
+  type HostedAuth,
+} from "./hosted-auth.js";
+import { createHostedSubscriptions } from "./hosted-subscriptions.js";
+import {
+  createCollectionConvergence,
+  type CollectionConvergence,
+} from "./collection-convergence.js";
+import { createBrowserBudgetJournal } from "./budget-journal.js";
+import { createBrowserBudgetNavigationJournal } from "./budget-navigation-journal.js";
+import {
+  createBudgetNavigationSession,
+  type BudgetNavigationSession,
+} from "./budget-navigation-session.js";
+import { createBrowserRestoreJournal } from "./restore-journal.js";
+import {
+  createRestoreSetup,
+  type RestoreSetup,
+  type RestoreDeviceAdoption,
+} from "./restore-setup.js";
+import type { AuthIdentity } from "./hosted-auth-policy.js";
+import {
+  createBudgetCollection,
+  type BudgetCollection,
+} from "./budget-collection.js";
+import {
+  createSessionBootstrap,
+  type SessionBootstrapState,
+} from "./session-bootstrap.js";
+
+type SelectedState = Readonly<{ connection: Readonly<HostedConnection> }>;
+export type BrowserSessionState = Readonly<
+  | { status: "unselected" }
+  | (SelectedState & { status: "checking-auth" | "signed-out" })
+  | (SelectedState & { status: "auth-error"; error: PlatformError })
+  | (SelectedState & { identity: AuthIdentity } & SessionBootstrapState)
+>;
+
+export interface BudgetBackupScreen {
+  management: BudgetBackupSetup;
+  archive: BudgetExportSetup;
+  dispose(): void;
+}
+
+/** Composition owns Auth, adapter scope and bootstrap as one selected-group lifetime. */
+export function createBrowserSession(
+  effects: BrowserAuthEffects & {
+    mutationStorage?: Storage;
+    now?: () => number;
+    createRecoveryWorker?: () => RecoveryWorkerPort;
+    createPersonalExportWorker?: () => PersonalExportWorkerPort;
+    createBudgetExportWorker?: () => BudgetExportWorkerPort;
+    createPortableRecoveryWorker?: () => PortableRecoveryWorkerPort;
+    archiveDelivery?: ReturnType<typeof createBrowserArchiveDelivery>;
+    realtime?: {
+      transport: WebSocketLikeConstructor;
+      foreground?(listener: () => void): () => void;
+    };
+  },
+) {
+  const scope = createAdapterScope();
+  const events = new EventTarget();
+  const listeners = new Set<() => void>();
+  let state: BrowserSessionState = Object.freeze({ status: "unselected" });
+  let selection: Readonly<HostedConnection> | null = null;
+  let auth: HostedAuth | undefined;
+  let bootstrap: ReturnType<typeof createSessionBootstrap> | undefined;
+  let data: DataAdapter | undefined;
+  let restoreStage:
+    (() => ReturnType<typeof createRestoreStageSession>) | undefined;
+  let restoreImages: ReturnType<typeof createHostedRestoreImages> | undefined;
+  let portableRestore:
+    ReturnType<typeof createBrowserPortableRestore> | undefined;
+  let personalImages:
+    ReturnType<typeof createHostedPersonalImageDownload> | undefined;
+  let budgetArchive:
+    ReturnType<typeof createBrowserBudgetExportWorker> | undefined;
+  let budgetBackupSetup: ((budgetId: string) => BudgetBackupScreen) | undefined;
+  let personalArchive:
+    ReturnType<typeof createBrowserPersonalExportWorker> | undefined;
+  let personalExport:
+    ReturnType<typeof createPersonalExportSession> | undefined;
+  let budgets: BudgetCollection | undefined;
+  let budgetNavigation: BudgetNavigationSession | undefined;
+  let budgetEntry: BudgetEntrySession | undefined;
+  let budgetAccounts: BudgetAccountSession | undefined;
+  let budgetCategories: BudgetCategorySession | undefined;
+  let budgetFlows: BudgetFlowSession | undefined;
+  let recoveryCrypto:
+    ReturnType<typeof createBrowserRecoveryCrypto> | undefined;
+  let personalExportSetup: (() => PersonalExportSetup) | undefined;
+  let restoreSetup:
+    ((adopt: RestoreDeviceAdoption) => RestoreSetup) | undefined;
+  let recoverySetup: ((budgetId: string) => RecoverySetup) | undefined;
+  let convergence: CollectionConvergence | undefined;
+  let subscriptions: ReturnType<typeof createHostedSubscriptions> | undefined;
+  let identity: AuthIdentity | null = null;
+  let unsubscribeAuth = () => {};
+  let unsubscribeBootstrap = () => {};
+  let closed = false;
+  let signingOut: Promise<void> | undefined;
+
+  function publish(next: BrowserSessionState) {
+    if (closed) return;
+    state = Object.freeze(next);
+    events.dispatchEvent(new Event("change"));
+  }
+  function clearData() {
+    budgetFlows?.dispose();
+    budgetFlows = undefined;
+    budgetCategories?.dispose();
+    budgetCategories = undefined;
+    budgetAccounts?.dispose();
+    budgetAccounts = undefined;
+    convergence?.dispose();
+    convergence = undefined;
+    subscriptions?.dispose();
+    subscriptions = undefined;
+    budgets?.dispose();
+    budgets = undefined;
+    budgetEntry?.dispose();
+    budgetEntry = undefined;
+    budgetNavigation?.dispose();
+    budgetNavigation = undefined;
+    unsubscribeBootstrap();
+    unsubscribeBootstrap = () => {};
+    bootstrap?.dispose();
+    bootstrap = undefined;
+    data = undefined;
+    restoreImages = undefined;
+    restoreStage = undefined;
+    portableRestore = undefined;
+    personalImages = undefined;
+    personalExport = undefined;
+    personalArchive = undefined;
+    budgetArchive = undefined;
+    budgetBackupSetup = undefined;
+    recoveryCrypto = undefined;
+    recoverySetup = undefined;
+    personalExportSetup = undefined;
+    restoreSetup = undefined;
+    identity = null;
+    scope.clear();
+  }
+  function clearSelection() {
+    unsubscribeAuth();
+    unsubscribeAuth = () => {};
+    auth?.dispose();
+    auth = undefined;
+    clearData();
+    selection = null;
+    signingOut = undefined;
+  }
+  function activeAuth(): HostedAuth {
+    if (closed || !auth || signingOut) throw platformError("cancelled");
+    return auth;
+  }
+  function select(input: unknown) {
+    selectConnection(input, false);
+  }
+  function selectConnection(input: unknown, automaticResetUsed: boolean) {
+    if (closed) throw platformError("cancelled");
+    const parsed = hostedConnectionSchema.safeParse(input);
+    if (!parsed.success) throw platformError("invalid_input");
+    const connection = Object.freeze(parsed.data);
+    clearSelection();
+    selection = connection;
+    publish({ status: "checking-auth", connection });
+    const currentAuth = createHostedAuth(connection, effects);
+    auth = currentAuth;
+    const changed = () => {
+      if (closed || auth !== currentAuth || selection !== connection) return;
+      const next = currentAuth.getSnapshot();
+      if (next.status !== "authenticated") {
+        clearData();
+        publish(
+          next.status === "error"
+            ? { status: "auth-error", connection, error: next.error }
+            : {
+                status:
+                  next.status === "checking" ? "checking-auth" : "signed-out",
+                connection,
+              },
+        );
+        return;
+      }
+      // Repeated SIGNED_IN and token refresh events do not reload prerequisites.
+      if (
+        identity?.sessionId === next.identity.sessionId &&
+        identity.userId === next.identity.userId
+      )
+        return;
+      clearData();
+      identity = next.identity;
+      const selectedIdentity = identity;
+      const context = scope.select({
+        connectionId: connection.id,
+        mode: "hosted",
+      });
+      data = createDataAdapter({
+        connection: context,
+        scope,
+        transport: createHostedDataTransport(
+          {
+            projectReference: connection.projectReference,
+            publishableKey: connection.publishableKey,
+            userId: identity.userId,
+          },
+          {
+            fetch: effects.fetch,
+            credentials: (signal: AbortSignal) =>
+              currentAuth.credentials(signal),
+          },
+        ),
+      });
+      const staging = data.restoreStaging;
+      restoreStage = () =>
+        createRestoreStageSession({ connection: context, scope, staging });
+      personalExport = createPersonalExportSession({
+        connection: context,
+        scope,
+        exports: data.personalExports,
+      });
+      const imageInput = {
+        connection: context,
+        scope,
+        configuration: {
+          projectReference: connection.projectReference,
+          publishableKey: connection.publishableKey,
+          userId: identity.userId,
+        },
+        fetch: effects.fetch,
+        credentials: (signal: AbortSignal) => currentAuth.credentials(signal),
+        now: effects.now ?? Date.now,
+      };
+      restoreImages = createHostedRestoreImages(imageInput);
+      if (effects.createPortableRecoveryWorker)
+        portableRestore = createBrowserPortableRestore({
+          connection: context,
+          scope,
+          staging,
+          images: restoreImages,
+          jobs: data.restoreJobs,
+          archive: createBrowserPortableRecoveryWorker({
+            connection: context,
+            scope,
+            createWorker: effects.createPortableRecoveryWorker,
+            createChannel: () => new MessageChannel(),
+            createId: () => crypto.randomUUID(),
+            now: effects.now ?? Date.now,
+          }),
+          createId: () => crypto.randomUUID(),
+          now: effects.now ?? Date.now,
+        });
+      personalImages = createHostedPersonalImageDownload(imageInput);
+      if (effects.createBudgetExportWorker)
+        budgetArchive = createBrowserBudgetExportWorker({
+          connection: context,
+          scope,
+          leases: data.backupDownloads,
+          metadata: data.backupExports,
+          download: createHostedBackupDownload(imageInput),
+          createWorker: effects.createBudgetExportWorker,
+          createChannel: () => new MessageChannel(),
+          createId: () => crypto.randomUUID(),
+          now: effects.now ?? Date.now,
+        });
+      if (effects.createPersonalExportWorker)
+        personalArchive = createBrowserPersonalExportWorker({
+          connection: context,
+          scope,
+          exports: data.personalExports,
+          images: personalImages,
+          createWorker: effects.createPersonalExportWorker,
+          createChannel: () => new MessageChannel(),
+          createId: () => crypto.randomUUID(),
+          now: effects.now ?? Date.now,
+        });
+      if (effects.createRecoveryWorker)
+        recoveryCrypto = createBrowserRecoveryCrypto({
+          connection: context,
+          scope,
+          createWorker: effects.createRecoveryWorker,
+        });
+      const currentBootstrap = createSessionBootstrap({
+        connection: context,
+        scope,
+        data,
+      });
+      bootstrap = currentBootstrap;
+      const update = () => {
+        if (bootstrap !== currentBootstrap || closed) return;
+        const snapshot = currentBootstrap.getSnapshot();
+        if (
+          budgets &&
+          snapshot.status !== "ready" &&
+          snapshot.status !== "checking"
+        ) {
+          // A failed or revoked refresh must dispose every previously ready capability.
+          clearData();
+          publish({ ...snapshot, connection, identity: selectedIdentity });
+          return;
+        }
+        if (snapshot.status === "ready" && !budgets && data) {
+          budgetEntry = createBudgetEntrySession({
+            beforeRead: async () => {
+              await Promise.all([
+                budgetAccounts?.settled(),
+                budgetCategories?.settled(),
+                budgetFlows?.settled(),
+              ]);
+            },
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            data,
+          });
+          budgetNavigation = createBudgetNavigationSession({
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            data,
+            ...(effects.mutationStorage
+              ? {
+                  journal: createBrowserBudgetNavigationJournal(
+                    effects.mutationStorage,
+                    hostedPreferenceScope(
+                      connection.projectReference,
+                      snapshot.context,
+                    ),
+                  ),
+                }
+              : {}),
+          });
+          budgets = createBudgetCollection({
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            data,
+            initial: snapshot.bootstrap.budgets,
+            scopeRevision: snapshot.bootstrap.scopeRevision,
+            ...(effects.mutationStorage
+              ? {
+                  journal: createBrowserBudgetJournal(
+                    effects.mutationStorage,
+                    hostedPreferenceScope(
+                      connection.projectReference,
+                      snapshot.context,
+                    ),
+                  ),
+                }
+              : {}),
+          });
+        }
+        if (
+          snapshot.status === "ready" &&
+          data &&
+          portableRestore &&
+          budgets &&
+          effects.mutationStorage &&
+          !restoreSetup
+        ) {
+          const captured = snapshot.context,
+            lifetime = scope.captureSession(captured).signal,
+            archive = portableRestore,
+            jobs = data.restoreJobs,
+            admission = data.restoreAdmission,
+            collection = budgets,
+            journal = createBrowserRestoreJournal(
+              effects.mutationStorage,
+              hostedPreferenceScope(connection.projectReference, captured),
+            );
+          restoreSetup = (adopt) => {
+            scope.captureSession(captured);
+            return createRestoreSetup({
+              context: captured,
+              lifetime,
+              archive,
+              jobs,
+              admission,
+              journal,
+              adopt,
+              async published() {
+                await collection.refresh();
+              },
+            });
+          };
+        }
+        if (
+          snapshot.status === "ready" &&
+          data &&
+          recoveryCrypto &&
+          !recoverySetup
+        ) {
+          const captured = snapshot.context;
+          const keys = data.recoveryKeys;
+          const crypto = recoveryCrypto;
+          const lifetime = scope.captureSession(captured).signal;
+          recoverySetup = (budgetId) => {
+            scope.captureSession(captured);
+            return createRecoverySetup({
+              context: captured,
+              budgetId,
+              lifetime,
+              keys,
+              crypto,
+            });
+          };
+        }
+        if (
+          snapshot.status === "ready" &&
+          data &&
+          budgetArchive &&
+          effects.archiveDelivery &&
+          effects.mutationStorage &&
+          !budgetBackupSetup
+        ) {
+          const captured = snapshot.context,
+            lifetime = scope.captureSession(captured).signal,
+            activeData = data,
+            archive = budgetArchive,
+            delivery = effects.archiveDelivery,
+            storage = effects.mutationStorage,
+            preferences = hostedPreferenceScope(
+              connection.projectReference,
+              captured,
+            );
+          budgetBackupSetup = (budgetId) => {
+            scope.captureSession(captured);
+            const management = createBudgetBackupSetup({
+              context: captured,
+              budgetId,
+              lifetime,
+              backups: activeData.backups,
+              jobs: activeData.jobs,
+              keys: activeData.recoveryKeys,
+              journal: createBrowserBackupJournal(
+                storage,
+                preferences,
+                budgetId,
+              ),
+              createId: () => crypto.randomUUID(),
+            });
+            const exporting = createBudgetExportSetup({
+              context: captured,
+              budgetId,
+              lifetime,
+              archive,
+              delivery,
+            });
+            return {
+              management,
+              archive: exporting,
+              dispose() {
+                management.dispose();
+                exporting.dispose();
+              },
+            };
+          };
+        }
+        if (
+          snapshot.status === "ready" &&
+          recoveryCrypto &&
+          personalArchive &&
+          effects.archiveDelivery &&
+          !personalExportSetup
+        ) {
+          const captured = snapshot.context;
+          const crypto = recoveryCrypto;
+          const archive = personalArchive;
+          const delivery = effects.archiveDelivery;
+          const lifetime = scope.captureSession(captured).signal;
+          personalExportSetup = () => {
+            scope.captureSession(captured);
+            return createPersonalExportSetup({
+              context: captured,
+              lifetime,
+              crypto,
+              archive,
+              delivery,
+            });
+          };
+        }
+        if (
+          snapshot.status === "ready" &&
+          budgets &&
+          budgetNavigation &&
+          effects.realtime &&
+          !convergence &&
+          data
+        ) {
+          const collection = budgets;
+          const navigation = budgetNavigation;
+          const activeData = data;
+          const lifetime = scope.captureSession(snapshot.context).signal;
+          subscriptions = createHostedSubscriptions({
+            configuration: {
+              projectReference: connection.projectReference,
+              publishableKey: connection.publishableKey,
+              userId: snapshot.context.userId,
+            },
+            context: snapshot.context,
+            scope,
+            effects: {
+              transport: effects.realtime.transport,
+              credentials: (signal: AbortSignal) =>
+                currentAuth.credentials(signal),
+            },
+          });
+          convergence = createCollectionConvergence({
+            context: snapshot.context,
+            lifetime,
+            scope: { kind: "personal", id: snapshot.context.userId },
+            revision: snapshot.bootstrap.scopeRevision,
+            subscriptions,
+            refresh: async () => {
+              const cursor = await activeData.readChanges(
+                snapshot.context,
+                {
+                  scope: { kind: "personal", id: snapshot.context.userId },
+                  afterRevision: collection.getSnapshot().scopeRevision,
+                },
+                { signal: lifetime },
+              );
+              if (closed || bootstrap !== currentBootstrap)
+                throw platformError("cancelled");
+              if (
+                cursor.state === "resync" &&
+                cursor.reason === "revision-ahead"
+              ) {
+                // An older server generation needs a fresh bootstrap baseline.
+                // Permit one automatic reset; recurring inconsistency requires
+                // an explicit bounded retry. The persistent write journal stays.
+                if (automaticResetUsed) {
+                  clearData();
+                  publish({
+                    status: "auth-error",
+                    connection,
+                    error: platformError("retry_later"),
+                  });
+                } else selectConnection(connection, true);
+                throw platformError("cancelled");
+              }
+              if (
+                cursor.state === "resync" ||
+                cursor.changes.some((change) => change.entityKind === "restore")
+              ) {
+                // Restore can change session prerequisites as well as budgets.
+                // Missing cursor history may contain the same invalidation.
+                // The new bootstrap starts at the committed current revision.
+                selectConnection(connection, true);
+                throw platformError("cancelled");
+              }
+              // Hints contain no financial rows. Always use the existing mapped
+              // snapshot read, including empty windows, to recheck revocation and
+              // reconcile uncertain optimistic state without retiring its journal.
+              const prerequisitesChanged =
+                cursor.state === "changes" &&
+                cursor.changes.some(
+                  (change) => change.entityKind === "settings",
+                );
+              await Promise.all([
+                collection.refresh(),
+                ...(navigation.getSnapshot().confirmed
+                  ? [navigation.refresh()]
+                  : []),
+                ...(prerequisitesChanged ? [currentBootstrap.refresh()] : []),
+              ]);
+              return collection.getSnapshot().scopeRevision;
+            },
+            invalidated: (error) => {
+              if (bootstrap !== currentBootstrap || closed) return;
+              clearData();
+              publish({ status: "auth-error", connection, error });
+            },
+            ...(effects.realtime.foreground
+              ? { foreground: effects.realtime.foreground }
+              : {}),
+          });
+        }
+        if (
+          snapshot.status === "ready" &&
+          !budgetAccounts &&
+          budgetEntry &&
+          data
+        ) {
+          budgetAccounts = createBudgetAccountSession({
+            invalidated: (error) => {
+              if (bootstrap !== currentBootstrap || closed) return;
+              clearData();
+              publish({ status: "auth-error", connection, error });
+            },
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            entry: budgetEntry,
+            data,
+            ...(effects.mutationStorage
+              ? {
+                  journal: (budgetId: string) =>
+                    createBrowserAccountJournal(
+                      effects.mutationStorage!,
+                      hostedPreferenceScope(
+                        connection.projectReference,
+                        snapshot.context,
+                      ),
+                      budgetId,
+                    ),
+                }
+              : {}),
+            ...(subscriptions ? { subscriptions } : {}),
+            ...(effects.realtime?.foreground
+              ? { foreground: effects.realtime.foreground }
+              : {}),
+          });
+        }
+        if (
+          snapshot.status === "ready" &&
+          !budgetCategories &&
+          budgetEntry &&
+          data
+        ) {
+          budgetCategories = createBudgetCategorySession({
+            invalidated: (error) => {
+              if (bootstrap !== currentBootstrap || closed) return;
+              clearData();
+              publish({ status: "auth-error", connection, error });
+            },
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            entry: budgetEntry,
+            data,
+            ...(effects.mutationStorage
+              ? {
+                  journal: (budgetId: string) =>
+                    createBrowserCategoryJournal(
+                      effects.mutationStorage!,
+                      hostedPreferenceScope(
+                        connection.projectReference,
+                        snapshot.context,
+                      ),
+                      budgetId,
+                    ),
+                }
+              : {}),
+            ...(subscriptions ? { subscriptions } : {}),
+            ...(effects.realtime?.foreground
+              ? { foreground: effects.realtime.foreground }
+              : {}),
+          });
+        }
+        if (
+          snapshot.status === "ready" &&
+          !budgetFlows &&
+          budgetEntry &&
+          data
+        ) {
+          budgetFlows = createBudgetFlowSession({
+            invalidated: (error) => {
+              if (bootstrap !== currentBootstrap || closed) return;
+              clearData();
+              publish({ status: "auth-error", connection, error });
+            },
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            entry: budgetEntry,
+            data,
+            ...(effects.mutationStorage
+              ? {
+                  journal: (budgetId: string) =>
+                    createBrowserFlowJournal(
+                      effects.mutationStorage!,
+                      hostedPreferenceScope(
+                        connection.projectReference,
+                        snapshot.context,
+                      ),
+                      budgetId,
+                    ),
+                }
+              : {}),
+            ...(subscriptions ? { subscriptions } : {}),
+            ...(effects.realtime?.foreground
+              ? { foreground: effects.realtime.foreground }
+              : {}),
+          });
+        }
+        publish({ ...snapshot, connection, identity: selectedIdentity });
+      };
+      unsubscribeBootstrap = currentBootstrap.subscribe(update);
+      update();
+      void currentBootstrap.ensure().catch(() => {});
+    };
+    unsubscribeAuth = currentAuth.subscribe(changed);
+    changed();
+  }
+  function signOut(): Promise<void> {
+    if (signingOut) return signingOut;
+    let currentAuth: HostedAuth;
+    try {
+      currentAuth = activeAuth();
+    } catch (error) {
+      return Promise.reject(error);
+    }
+    const connection = selection;
+    clearData();
+    let resolve!: () => void;
+    let reject!: (error: unknown) => void;
+    const settled = new Promise<void>((yes, no) => {
+      resolve = yes;
+      reject = no;
+    });
+    const operation = settled.finally(() => {
+      if (!closed && auth === currentAuth && selection === connection)
+        select(connection);
+      if (signingOut === operation) signingOut = undefined;
+    });
+    signingOut = operation;
+    // Start synchronous credential deletion before notifying reentrant consumers.
+    void currentAuth.signOut().then(resolve, reject);
+    if (connection && auth === currentAuth)
+      publish({ status: "signed-out", connection });
+    return operation;
+  }
+
+  const stopStorage = effects.storageChanges?.((key) => {
+    if (!selection || !auth || signingOut || closed) return;
+    const selectedKey = `essential-budget:auth:${selection.projectReference}`;
+    if (key !== null && key !== selectedKey) return;
+    try {
+      if (effects.storage.getItem(selectedKey) === null)
+        void signOut().catch(() => {});
+    } catch {
+      clearData();
+      publish({
+        status: "auth-error",
+        connection: selection,
+        error: platformError("retry_later"),
+      });
+    }
+  });
+  return {
+    getSnapshot: () => state,
+    subscribe(listener: () => void) {
+      if (closed) return () => {};
+      listeners.add(listener);
+      events.addEventListener("change", listener);
+      return () => {
+        listeners.delete(listener);
+        events.removeEventListener("change", listener);
+      };
+    },
+    select,
+    disconnect() {
+      if (closed) return;
+      clearSelection();
+      publish({ status: "unselected" });
+    },
+    async signIn(input: unknown) {
+      await activeAuth().signIn(input);
+    },
+    signOut,
+    async refresh(options: { signal?: AbortSignal } = {}) {
+      if (closed || !bootstrap || state.status !== "ready")
+        throw platformError("cancelled");
+      await bootstrap.refresh(options);
+    },
+    async retry() {
+      if (closed) throw platformError("cancelled");
+      if (bootstrap) {
+        await bootstrap.retry();
+        return;
+      }
+      if (selection) select(selection);
+    },
+    ready() {
+      if (
+        closed ||
+        !data ||
+        !restoreImages ||
+        !restoreStage ||
+        !personalImages ||
+        !personalExport ||
+        !budgets ||
+        !budgetNavigation ||
+        !budgetEntry ||
+        !budgetAccounts ||
+        !budgetCategories ||
+        !budgetFlows ||
+        state.status !== "ready"
+      )
+        throw platformError("unauthenticated");
+      scope.captureSession(state.context);
+      return {
+        data,
+        restoreImages,
+        restoreStage,
+        portableRestore,
+        personalImages,
+        personalExport,
+        personalArchive,
+        budgets,
+        budgetNavigation,
+        budgetEntry,
+        budgetAccounts,
+        budgetCategories,
+        budgetFlows,
+        recoverySetup,
+        personalExportSetup,
+        budgetBackupSetup,
+        restoreSetup,
+        convergence,
+        context: state.context,
+        bootstrap: state.bootstrap,
+      };
+    },
+    dispose() {
+      if (closed) return;
+      closed = true;
+      clearSelection();
+      state = Object.freeze({ status: "unselected" });
+      events.dispatchEvent(new Event("change"));
+      stopStorage?.();
+      for (const listener of listeners)
+        events.removeEventListener("change", listener);
+      listeners.clear();
+    },
+  };
+}
+export type BrowserSession = ReturnType<typeof createBrowserSession>;

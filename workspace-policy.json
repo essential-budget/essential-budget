@@ -1,0 +1,8 @@
+{
+  "@essential-budget/core": [],
+  "@essential-budget/platform": ["@essential-budget/core"],
+  "@essential-budget/web": ["@essential-budget/platform"],
+  "@essential-budget/desktop": ["@essential-budget/web"],
+  "@essential-budget/feasibility": [],
+  "@essential-budget/native-probe": []
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-hosted-data-execute"
+description = "Enables the hosted_data_execute command without any pre-configured scope."
+commands.allow = ["hosted_data_execute"]
+
+[[permission]]
+identifier = "deny-hosted-data-execute"
+description = "Denies the hosted_data_execute command without any pre-configured scope."
+commands.deny = ["hosted_data_execute"]

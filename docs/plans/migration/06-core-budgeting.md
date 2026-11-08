@@ -1,0 +1,269 @@
+# Phase 06: Core budgeting and onboarding
+
+Execution stopped at the developer's request after the verified flow-deletion
+impact checkpoint. See the [current session handoff](checkpoint.md) before resuming.
+The active work is Phase 06.3; estimated website/PWA completion of Phase 06 is
+approximately **45%**, a planning estimate rather than measured acceptance.
+
+The [06.3 current flow-deletion impact checkpoint](evidence/06.3-flow-deletion-impact.md)
+adds an authorized stable dependency snapshot, retained-history counts, eligible
+replacement summaries and exact scoped correlation. All 82 SQL cases, 1,077 platform
+integrations, 1,394 units, seventeen static/build/component tasks and twenty
+mutation/recovery smoke cases pass. All 200 pure files meet four-metric 100%.
+Frontend remains 0.0.108. Continue immediately with atomic flow deletion and
+product-mapping reassignment, durable tombstone recovery and the retained bilingual
+confirmation, then dependent-schedule/history operations, occurrence changes and
+Planner, followed by complete first-empty navigation. Phase 06.2, 06.3 and Phase 06
+remain In progress. GCP and deferred desktop are not prerequisites; a passing
+checkpoint is a continuation point.
+
+Earlier checkpoints below retain their original scope and results; the continuation
+boundary above supersedes their next-action notes.
+
+The [06.3 active flow lifetime](evidence/06.3-flow-lifetime.md) now binds accounts,
+categories and complete flow aggregates to one budget/session lifetime. All 74
+focused and 1,066 full platform integrations pass, including four-slot admission,
+exact recovery, current authority and bounded restore/grouped refresh. All 1,358
+units, seventeen static/build/component tasks, ten Auth cases, 26 financial browser
+regressions and twenty mutation/recovery smoke cases pass. All 193 pure files meet
+four-metric 100%. Frontend remains 0.0.105. Continue retained Flows/schedule controls,
+then Planner and complete first-empty Open Budget navigation. Phase 06.2, 06.3 and
+Phase 06 remain In progress; GCP and deferred desktop are not prerequisites.
+
+The [06.3 flow state dependency](evidence/06.3-flow-state.md) now validates complete
+aggregate receipts, preserves immutable schedule state and recovers exact uncertain
+writes through a scoped journal. Accounts, categories and flows share the tested
+request/journal owner while retaining their domain policies and public types.
+All 33 SQL cases, 1,048 final platform integrations, 1,358 units, seventeen final
+static/build/component tasks, 26 financial browser regressions and twenty smoke
+cases pass. All 193 pure files meet four-metric 100%. Frontend remains 0.0.105.
+Continue active flow lifetime, retained Flows/Planner consumers and complete
+first-empty navigation. Phase 06.2 and Phase 06 remain In progress; 06.3 has started.
+GCP and deferred desktop are not website/PWA prerequisites.
+
+The [06.2 retained category deletion confirmation](evidence/06.2-category-delete-ui.md)
+adds explicit replacement, current-impact retry/review, preserved financial history
+and exact uncertain recovery in English/Spanish. All 42 deletion cases and 84
+existing category/account regressions pass under the recorded combined-run scope;
+eighteen corrected cross-tab executions and forty retained visual pairs pass.
+All 1,350 units, 1,028 platform integrations, seventeen final static/build/component
+tasks, ten Auth cases and twenty mutation/recovery smoke cases pass. All 191 pure
+files meet four-metric 100%. Frontend advances to 0.0.105. Continue first-empty
+financial navigation through its missing Flows/Planner consumers. Phase 06.2 and
+Phase 06 remain In progress; GCP and deferred desktop are not prerequisites.
+
+The [06.2 atomic category deletion checkpoint](evidence/06.2-category-delete.md)
+adds reviewed replacement, preserved definitions/history, coherent manual-payment
+balances, exact tombstones and durable replay. All 175 final SQL/privilege cases,
+61 expanded deletion/actual-adapter cases, 1,028 platform integrations, 1,350 units,
+seventeen static/build/component tasks and twenty mutation/recovery smoke cases
+pass. All 191 pure TypeScript files meet four-metric 100%. Frontend remains
+0.0.104. Continue immediately with the retained bilingual deletion confirmation,
+then first-empty financial navigation. Phase 06.2 and Phase 06 remain In progress;
+GCP and deferred desktop validation are not website/PWA prerequisites.
+
+The [06.2 current category deletion-impact checkpoint](evidence/06.2-category-deletion-impact.md)
+adds an authorized stable read with separate child, base-flow, override and historical
+reference counts, eligible replacements and exact scoped correlation. All 95 final
+SQL/privilege cases, seventeen actual adapter/SQL cases, 1,023 platform integrations,
+1,345 units, seventeen static/build/component tasks and twenty mutation/recovery
+smoke cases pass. All 191 pure TypeScript files meet four-metric 100%. Frontend
+remains 0.0.104. Continue immediately with atomic category deletion/replacement,
+its retained confirmation and first-empty financial navigation. Phase 06.2/Phase 06
+remain In progress; GCP and deferred desktop validation are not website/PWA
+prerequisites.
+
+The [06.2 retained category dragging checkpoint](evidence/06.2-category-drag.md)
+adds pointer/touch/keyboard ordering, complete pinned reviews, translated conflict
+handling and exact uncertain recovery. Twenty final ordering cases and corrected
+category/account regressions pass under the recorded combined scope. Forty enhanced
+retained visual pairs, 1,343 units, 1,018 platform integrations, seventeen final
+static/build/component tasks, ten Auth cases and twenty mutation/recovery smoke
+cases pass. All 190 pure TypeScript files meet four-metric 100%. D1098–D1112 preserve
+the corrected implementation and fixture findings, including retired drag callbacks
+and ancestor opacity. Frontend advances to 0.0.104. Continue immediately with current
+category deletion impact, atomic replacement deletion and the retained confirmation,
+then first-empty financial navigation. Phase 06.2/Phase 06 remain In progress;
+GCP and deferred desktop validation are not website/PWA prerequisites.
+
+The [06.2 atomic category ordering checkpoint](evidence/06.2-category-order.md)
+adds complete-group ordering and single-leaf reparenting with server-derived ranks,
+exact receipts and durable recovery. All 128 selected SQL cases plus sixteen
+privilege cases, 1,016 platform integrations, 1,339 units and seventeen static/
+build/component tasks pass. All 189 pure files meet four-metric 100%; all twenty
+mutation/recovery smoke cases pass. D1097 preserves the corrected nonmember-error
+expectation. Frontend remains 0.0.103. Continue immediately with retained pointer,
+touch and keyboard ordering controls, then category replacement deletion and
+first-empty financial navigation. Phase 06.2/Phase 06 remain In progress; GCP and
+deferred desktop validation are not website/PWA prerequisites.
+
+Status: In progress for website/PWA slice 06.2; the 06.1 welcome checkpoint is verified. The
+[Phase 05 website dependency review](evidence/05-web-dependencies.md) permits
+continued onboarding/core-feature work over the implemented shared and hosted
+02–05 boundaries. Native parity and final production/upgrade gates remain open;
+the developer-directed website-first track does not require GCP or deferred
+desktop validation. The [explicit sample transaction](evidence/06.1-onboarding-sample.md) and
+[persisted welcome](evidence/06.1-welcome.md) are implemented. Scoped SQL, platform,
+unit, retained visual, native onboarding, Auth/modal and mutation smoke checks
+pass. Continue directly into 06.2 budget/account/category consumers. Mixed-platform 06.1/R18 retain deferred local recovery obligations;
+no complete Phase 06 or release acceptance is inferred.
+
+Decisions: L8, L15, L34, L36-L37, L40-L42, L46. Evidence: R5-R6, R16-R18, R20, R23, R28, R32.
+
+## Outcome
+
+Deliver complete everyday budgeting through both adapters while preserving calculation and interaction behavior. Each slice includes its own schemas, RPC invariants, UI, events, backup coverage, translations, documentation, and tests.
+
+Port the original UI implementation and styles for every retained screen.
+Preserve its appearance, layout and navigation while adapting data bindings to
+the platform boundary. Do not design replacement screens from the behavior
+inventory. The developer reaffirmed this requirement on 2026-10-20. D248 is
+resolved for the shared foundation under its scoped 03.3 evidence; full financial
+feature screens retain their numbered owners. Before UI acceptance, compare synthetic states with
+the approved reference at matching viewport, theme and text size, and document
+only the differences required by approved product changes or defect fixes.
+
+## Incremental slices
+
+### 06.1 Onboarding and application shell
+
+Implement local/online mode entry points over the adapter capabilities, shared settings, language selection, theme defaults, dashboard shell, and centralized bootstrap. Local mode completes mandatory passphrase/recovery setup before creating a sample or accepting financial data. Skipping the sample creates no budgets.
+
+Use bundled theme/icon defaults rather than a public gallery. Verify signed-out, recovering, loading, empty, required-setup, and error states, with bounded retries and no indefinite spinner.
+
+### 06.2 Budgets, accounts, and categories
+
+The [navigation data checkpoint](evidence/06.2-budget-navigation.md) and
+[durable controller](evidence/06.2-budget-navigation-session.md) establish personal
+selection/order, authorization, exact replay, scoped journals and concurrent reads.
+The [manual forms](evidence/06.2-budget-forms.md) preserve create/edit and conflict
+behavior; [ownership](evidence/06.2-budget-ownership.md) adds transactional co-owner
+deletion refusal and its authorized warning. [Grouping storage](evidence/06.2-budget-sharing-storage.md)
+and [current reads](evidence/06.2-budget-sharing-reads.md) preserve explicit
+Personal/Shared state and version-1 recovery without rewriting old receipts.
+
+The [retained grid checkpoint](evidence/06.2-budget-grid.md) implements grouped
+rows, local selection preview, durable within-group ordering, and scoped column
+visibility/order/sizing. Encrypted personal export and explicit restore include
+the device layout. Its SQL, platform, unit, browser, mutation and visual evidence
+is recorded separately; frontend advances to 0.0.98.
+
+The [responsive toolbar checkpoint](evidence/06.2-budget-toolbar.md) resolves
+D1014 with measured overflow, keyboard/touch access and modal/focus lifecycle.
+Its 42 native browser regressions pass; frontend advances to 0.0.99. Continue
+actual financial Open readiness, then accounts/categories. The
+[financial-read checkpoint](evidence/06.2-budget-contents.md) supplies authorized
+account/category/flow collections through the platform, with complete SQL,
+privilege, schema and scoped-adapter evidence. The [entry controller](evidence/06.2-budget-entry.md) now combines coherent
+revisions and disposes stale budget work, including adapter-slot cleanup before
+replacement reads. Continue its retained route consumers, live convergence and
+account/category mutations and screens.
+Appearance/sharing and later creation modes remain pending. No whole 06.2
+acceptance is inferred.
+
+The [account-state checkpoint](evidence/06.2-account-state.md) adds correlated
+committed receipts and durable scoped mutation recovery over the existing account
+commands. Its pure reconciliation separates full-read and receipt revisions;
+permission loss and session disposal clear financial state. Account lifetime/live
+convergence composition and retained account/category UI remain next.
+
+The [active-account lifetime](evidence/06.2-account-lifetime.md) now follows budget
+entry and session disposal, composes authorized live/periodic reconciliation and
+reopens coherent contents after restore or incomplete cursor history. Replacement
+entry waits for canceled account work to release adapter slots. Retained account
+and category screens, transactional deletion and financial navigation remain open.
+
+The [atomic account editor command](evidence/06.2-account-edit.md) now saves all
+metadata and absolute balance together with one expected version and receipt.
+Existing metadata-only and balance-only contracts remain unchanged. The retained
+editor/grid now has an [account screen checkpoint](evidence/06.2-account-ui.md):
+an explicit Accounts route, exact currency input, repeated-conflict review,
+uncertain-write recovery, search and independent column preferences. Frontend
+advances to 0.0.100. The [transactional ordering checkpoint](evidence/06.2-account-order.md)
+then adds complete versioned account ordering, atomic rebalance, filtered dragging
+and durable replay, advancing frontend to 0.0.101. Replacement-on-delete, categories
+and complete first-empty setup navigation remain required.
+
+The [current deletion impact](evidence/06.2-account-deletion-impact.md) now includes
+base and occurrence-only flow dependencies, partially detached schedule references,
+current versions and replacement self-transfer checks. SQL, platform, unit,
+static/build and mutation/recovery smoke gates pass. The
+[transactional command](evidence/06.2-account-delete.md) now preserves history,
+payments and durable import identities, checks reviewed impact/versions and
+serializes competing operations. Real captured removal/replacement graphs
+materialize into new native rows with correct balances and associations.
+The [retained bilingual confirmation](evidence/06.2-account-delete-ui.md) now
+uses those contracts with failed-analysis retry, eligible replacement, explicit
+removal, stale review and durable uncertain recovery. All 28 deletion browser
+cases, 38 account regressions and 24 scoped reference pairs pass. Frontend advances
+to 0.0.102. Continue category state, retained tree/editor, ordering and replacement
+deletion, then complete financial navigation.
+
+The [category-state checkpoint](evidence/06.2-category-state.md) now validates
+complete two-level trees, correlates committed create/update fields and versions,
+and persists exact uncertain commands across reload. SQL, platform, unit,
+static/build/component and mutation/recovery smoke gates pass. Category lifetime
+and convergence, retained tree/editor, ordering, replacement deletion and complete
+financial navigation remain open. Frontend remains 0.0.102.
+
+The [active category lifetime](evidence/06.2-category-lifetime.md) now shares the
+account/session implementation, preserves scoped journals across sign-out and waits
+for both canceled collections before replacement reads. Platform, unit, static,
+Auth, financial-browser and smoke checks pass under the recorded concurrency scope;
+D1079 retains default-concurrency archive timing failures. D1080 identifies the
+retained parent-and-children type change. Implement its atomic command and strict
+multi-entity receipts before accepting the category editor, preserving existing
+financial dependency safeguards. Then continue tree/editor, ordering, replacement
+deletion and complete financial navigation. Frontend remains 0.0.102.
+
+The [06.2 atomic category editor](evidence/06.2-category-edit.md) now commits a
+reviewed parent/child type change with exact multirow receipts and durable retry.
+All eighty selected SQL cases, 1,014 platform integrations, 1,319 units and seventeen
+static/build/component tasks pass. All 185 pure files meet four-metric 100%; all
+twenty mutation/recovery smoke cases pass. D1082 preserves the corrected duplicate
+race assertion; D1079 retains its earlier default-concurrency timing limitation.
+Frontend remains 0.0.102. Continue the retained category tree/editor, ordering,
+replacement deletion and financial navigation. D1080 and Phase 06.2/Phase 06 remain
+In progress. GCP and desktop checks are not website/PWA prerequisites.
+
+Implement CRUD, currency selection, ownership, ordering, settings, validation, replacement-on-delete semantics, and dependent cleanup. Enforce same-budget references and amount safety in SQL. Test deletion with references and concurrent edits, not only standalone empty objects.
+
+Use the shared mutation pipeline and conflict UI. Extend schema, event, and backup inventories in the same change as every new field or object.
+
+The [06.2 retained category screens](evidence/06.2-category-ui.md) now support the
+shared financial route, two-level forms/tree, explicit parent/child conflict review
+and durable exact retry in English/Spanish. All 36 category cases, 28 deletion
+regressions, 38 account regressions and forty scoped reference visual pairs pass.
+All 1,332 units and seventeen final static/build/component tasks pass; all 188 pure
+files meet four-metric 100%. Ten sign-in/session checks and twenty mutation/recovery
+smoke cases pass. D1084–D1096 preserve the corrected findings, including WebKit's
+post-touch compatibility click. Frontend advances to 0.0.103. Continue immediately
+with transactional category ordering/reparenting, replacement deletion and
+first-empty financial navigation. D1080 retains its financial-use retyping
+obligation; Phase 06.2/Phase 06 remain In progress without GCP or desktop prerequisites.
+
+### 06.3 Flows, schedules, and occurrence changes
+
+Implement creation/editing, recurring schedules, start/end bounds, local/date-only arithmetic, transfers, per-occurrence overrides, pause/resume where applicable, and calculation previews. Reuse existing pure calculators and retain regression fixtures for short months, leap years, DST, and recurrence boundaries.
+
+Treat schedule changes with existing resolutions/history as explicit domain operations. Preserve stable transaction identities and prevent rescheduling from duplicating resolved transactions or erasing unrelated matching guards.
+
+### 06.4 History, planner, and reports
+
+Implement resolve/unresolve, manual history, bulk operations, history search, planner projections, account balances, and all retained budgeting reports. Confirm SQL invariants independently of client-calculated payloads. Verify aggregate amounts, sorting, filters, range boundaries, large datasets, and exported values.
+
+Port D3 interactions with actual lifecycle/measurement coordination. Test initial mount, hidden/visible transitions, resize, keyboard/pointer behavior, empty data, and changes arriving during animation.
+
+### 06.5 Home and shared settings
+
+Complete dashboard aggregates without serializing independent requests. Keep the balance-change notification behavior and personal settings. Add placeholders only for explicitly later feature slices, with honest disabled/empty states rather than simulated working controls.
+
+Preserve spreadsheet/PDF generation internally and apply the L44 encryption boundary to downloaded content. Document how users decrypt the reporting file with the passphrase-protected identity. A report is not a complete recovery set; label that distinction explicitly. Do not introduce an unencrypted download bypass.
+
+Retained UI follow-up from 01.4: T1018 must run against the real schedule/planner date pickers in 06.3/06.4. Browsing month/year wheels must neither commit nor close; day selection commits and closes only the calendar; cancellation restores the original date and reopened month. T0634/T0931/T0932/T1022 retain entity-list surfaces, static-heading contrast and no-double-inset geometry at enlarged text sizes. The foundation shell is not evidence for these financial feature journeys.
+
+## Gate
+
+Each inventory item has meaningful preserved or replacement tests. Run both adapters, mutation smoke, two-session conflicts, currency/locale cases, pseudo-locale/RTL checks, backup coverage, and responsive accessibility checks. Review existing behavioral defects explicitly; do not preserve known data-loss behavior for parity.
+
+Next: sharing/groups, providers, and banking; advanced features wait for their contracts.

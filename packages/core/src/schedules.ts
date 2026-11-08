@@ -1,0 +1,314 @@
+import { z } from "zod";
+import {
+  addDays,
+  addHours,
+  addMonths,
+  addWeeks,
+  getDaysInMonth,
+  setDate,
+  startOfMonth,
+  startOfWeek,
+} from "date-fns";
+import {
+  dateOnlySchema,
+  DomainError,
+  minorUnitsSchema,
+  nonnegativeMinorUnitsSchema,
+  positionSchema,
+  safeInteger,
+  sumMinorUnits,
+  uuidSchema,
+} from "./primitives.js";
+import {
+  addTime,
+  dateOnlyToNoonUtc,
+  getDateRange,
+  setDayOfMonth,
+} from "./dates.js";
+
+const positions = z
+  .array(positionSchema)
+  .refine((values) => new Set(values).size === values.length);
+const weekdays = z
+  .array(z.number().int().min(1).max(7))
+  .min(1)
+  .max(7)
+  .refine((values) => new Set(values).size === values.length)
+  .transform((values) => values.toSorted((a, b) => a - b));
+const monthDays = z
+  .array(z.number().int().min(1).max(32))
+  .min(1)
+  .max(32)
+  .refine((values) => new Set(values).size === values.length)
+  .transform((values) => values.toSorted((a, b) => a - b));
+const common = {
+  startingPosition: positionSchema,
+  endDate: dateOnlySchema.nullable(),
+};
+const recurring = {
+  ...common,
+  startDate: dateOnlySchema,
+  intervalEvery: z.number().int().min(1).max(10000),
+};
+export const oneTimeScheduleTimingSchema = z.strictObject({
+  ...common,
+  kind: z.literal("one-time"),
+  oneTimeDate: dateOnlySchema,
+});
+export const weeklyScheduleTimingSchema = z.strictObject({
+  ...recurring,
+  kind: z.literal("weekly"),
+  weekdays,
+});
+export const monthlyScheduleTimingSchema = z.strictObject({
+  ...recurring,
+  kind: z.literal("monthly"),
+  monthDays,
+});
+export const scheduleTimingSchema = z
+  .discriminatedUnion("kind", [
+    oneTimeScheduleTimingSchema,
+    weeklyScheduleTimingSchema,
+    monthlyScheduleTimingSchema,
+  ])
+  .refine(
+    (value) =>
+      value.endDate === null ||
+      value.endDate >=
+        (value.kind === "one-time" ? value.oneTimeDate : value.startDate),
+  );
+export type ScheduleTiming = z.infer<typeof scheduleTimingSchema>;
+export const scheduleSchema = z
+  .strictObject({
+    id: uuidSchema,
+    amount: nonnegativeMinorUnitsSchema,
+    timing: scheduleTimingSchema,
+    resolvedPositions: positions,
+    deletedPositions: positions,
+  })
+  .refine(
+    (value) =>
+      !value.resolvedPositions.some((position) =>
+        value.deletedPositions.includes(position),
+      ),
+  );
+export type Schedule = z.infer<typeof scheduleSchema>;
+
+/** Weekdays are 1=Sunday..7=Saturday; month day 32 is the last day. */
+export function generateScheduleDueDates(
+  input: ScheduleTiming,
+  until: string,
+): string[] {
+  const schedule = scheduleTimingSchema.parse(input);
+  dateOnlySchema.parse(until);
+  if (schedule.kind === "one-time")
+    return schedule.oneTimeDate <= until ? [schedule.oneTimeDate] : [];
+  const end =
+    schedule.endDate === null || schedule.endDate > until
+      ? until
+      : schedule.endDate;
+  const period = schedule.kind === "weekly" ? "week" : "month";
+  const startDate = dateOnlyToNoonUtc(schedule.startDate);
+  const endDate = dateOnlyToNoonUtc(end);
+  let cursor = addHours(
+    period === "week"
+      ? startOfWeek(startDate, { weekStartsOn: 0 })
+      : startOfMonth(startDate),
+    12,
+  );
+  let firstPeriod = true;
+  const result: string[] = [];
+  while (cursor <= endDate) {
+    const candidates =
+      schedule.kind === "weekly"
+        ? schedule.weekdays.map((day) => addDays(cursor, day - 1))
+        : schedule.monthDays.map((day) =>
+            setDate(cursor, Math.min(day, getDaysInMonth(cursor))),
+          );
+    const eligible = candidates.filter((day) => day >= startDate);
+    for (const day of eligible) {
+      if (day <= endDate) result.push(day.toISOString().slice(0, 10));
+      if (result.length > 100000) throw new DomainError("invalid_schedule");
+    }
+    // The first active period is the first with an eligible selection.
+    const increment =
+      firstPeriod && eligible.length === 0 ? 1 : schedule.intervalEvery;
+    cursor =
+      period === "week"
+        ? addWeeks(cursor, increment)
+        : addMonths(cursor, increment);
+    firstPeriod = false;
+  }
+  return result;
+}
+export function lastPositionOnOrBefore(
+  schedule: ScheduleTiming,
+  cutoff: string,
+): number {
+  const count = generateScheduleDueDates(schedule, cutoff).length;
+  return safeInteger(BigInt(schedule.startingPosition) + BigInt(count) - 1n);
+}
+export function calculateEventDateRange(
+  input: ScheduleTiming,
+  dueDate: string,
+): { start: string; end: string } {
+  const schedule = scheduleTimingSchema.parse(input);
+  dateOnlySchema.parse(dueDate);
+  if (schedule.kind === "one-time")
+    return { start: dueDate, end: schedule.endDate ?? dueDate };
+  let next: string;
+  if (schedule.kind === "weekly") {
+    const weekday = dateOnlyToNoonUtc(dueDate).getUTCDay() + 1;
+    const later = schedule.weekdays.find((day) => day > weekday);
+    next = addTime(
+      dueDate,
+      later === undefined
+        ? 7 * schedule.intervalEvery - weekday + schedule.weekdays[0]!
+        : later - weekday,
+      "day",
+    );
+  } else {
+    const later = schedule.monthDays
+      .map((day) => setDayOfMonth(dueDate, day))
+      .find((day) => day > dueDate);
+    next =
+      later ??
+      setDayOfMonth(
+        addTime(
+          getDateRange(dueDate, "month").start,
+          schedule.intervalEvery,
+          "month",
+        ),
+        schedule.monthDays[0]!,
+      );
+  }
+  return { start: dueDate, end: addTime(next, -1, "day") };
+}
+
+export const scheduleTimingChangeSchema = z.discriminatedUnion("kind", [
+  z.strictObject({ kind: z.literal("unchanged") }),
+  z.strictObject({ kind: z.literal("reset") }),
+  z.strictObject({
+    kind: z.literal("truncate"),
+    lastKeptPosition: z.number().int().nonnegative(),
+    cutoff: dateOnlySchema,
+  }),
+]);
+export type ScheduleTimingChange = z.infer<typeof scheduleTimingChangeSchema>;
+export function classifyScheduleTimingChange(
+  oldInput: ScheduleTiming,
+  newInput: ScheduleTiming,
+): ScheduleTimingChange {
+  const oldSchedule = scheduleTimingSchema.parse(oldInput);
+  const newSchedule = scheduleTimingSchema.parse(newInput);
+  const {
+    endDate: oldEnd,
+    startingPosition: oldStart,
+    ...oldCadence
+  } = oldSchedule;
+  const {
+    endDate: newEnd,
+    startingPosition: newStart,
+    ...newCadence
+  } = newSchedule;
+  if (JSON.stringify(oldCadence) !== JSON.stringify(newCadence))
+    return { kind: "reset" };
+  if (
+    oldEnd === newEnd ||
+    newEnd === null ||
+    (oldEnd !== null && newEnd > oldEnd)
+  )
+    return { kind: "unchanged" };
+  if (oldSchedule.kind === "one-time" || oldStart !== newStart)
+    return { kind: "reset" };
+  return {
+    kind: "truncate",
+    cutoff: newEnd,
+    lastKeptPosition: lastPositionOnOrBefore(oldSchedule, newEnd),
+  };
+}
+export function isPositionAffected(
+  change: ScheduleTimingChange,
+  position: number,
+): boolean {
+  positionSchema.parse(position);
+  scheduleTimingChangeSchema.parse(change);
+  if (change.kind === "unchanged") return false;
+  return change.kind === "reset" || position > change.lastKeptPosition;
+}
+export const scheduleRecordSchema = z.strictObject({
+  scheduleId: uuidSchema,
+  position: positionSchema,
+  transactionAmounts: z.array(minorUnitsSchema),
+});
+export type ScheduleRecord = z.infer<typeof scheduleRecordSchema>;
+export function getChangesForSchedule(
+  scheduleId: string,
+  changes: readonly ScheduleRecord[],
+): ScheduleRecord[] {
+  uuidSchema.parse(scheduleId);
+  return z
+    .array(scheduleRecordSchema)
+    .parse(changes)
+    .filter((change) => change.scheduleId === scheduleId);
+}
+export function canDeleteScheduleWithoutWarning(
+  scheduleId: string,
+  changes: readonly ScheduleRecord[],
+): boolean {
+  return getChangesForSchedule(scheduleId, changes).length === 0;
+}
+export function analyzeScheduleChange(
+  oldSchedule: Schedule,
+  newTiming: ScheduleTiming,
+  changes: readonly ScheduleRecord[],
+) {
+  const previous = scheduleSchema.parse(oldSchedule);
+  const timing = classifyScheduleTimingChange(previous.timing, newTiming);
+  const affects = (position: number) => isPositionAffected(timing, position);
+  const affectedChanges = getChangesForSchedule(previous.id, changes).filter(
+    (change) => affects(change.position),
+  );
+  const affectedResolved = previous.resolvedPositions.filter(affects);
+  const affectedDeleted = previous.deletedPositions.filter(affects);
+  const transactions = affectedChanges.flatMap(
+    (change) => change.transactionAmounts,
+  );
+  return {
+    timing,
+    affectedChanges,
+    affectedResolved,
+    affectedDeleted,
+    keptResolved: previous.resolvedPositions.filter(
+      (position) => !affects(position),
+    ),
+    keptDeleted: previous.deletedPositions.filter(
+      (position) => !affects(position),
+    ),
+    requiresClearing:
+      affectedChanges.length +
+        affectedResolved.length +
+        affectedDeleted.length >
+      0,
+    transactionCount: transactions.length,
+    transactionTotal: sumMinorUnits(
+      transactions.map((amount) => Math.abs(amount)),
+    ),
+  };
+}
+
+export type ScheduleLabels = {
+  oneTime: (date: string) => string;
+  weekly: (every: number, days: readonly number[]) => string;
+  monthly: (every: number, days: readonly number[]) => string;
+};
+export function formatSchedulePattern(
+  input: ScheduleTiming,
+  labels: ScheduleLabels,
+): string {
+  const schedule = scheduleTimingSchema.parse(input);
+  if (schedule.kind === "one-time") return labels.oneTime(schedule.oneTimeDate);
+  if (schedule.kind === "weekly")
+    return labels.weekly(schedule.intervalEvery, schedule.weekdays);
+  return labels.monthly(schedule.intervalEvery, schedule.monthDays);
+}

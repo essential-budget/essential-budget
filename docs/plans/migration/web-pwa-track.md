@@ -1,0 +1,186 @@
+# Website and PWA execution track
+
+Status: active by developer direction on 2026-10-31. Complete the website and PWA
+before returning to desktop. GCP is not required for this track. This changes
+execution order; it does not mark incomplete features or verification as passing.
+
+## Scope and dependencies
+
+Keep the approved shared Ionic/React/SASS UI, Vite PWA, portable core, platform
+boundary and Supabase architecture. Port retained screens from the approved
+reference and preserve their appearance and behavior. No replacement application
+server, local browser database substitute, or new hosting service is introduced.
+
+The implemented phase 02 database/identity boundary and phase 03.1 hosted adapter
+allow browser work to continue. Native-only prerequisites and proofs are deferred;
+applicable security, data integrity, shared runtime and recovery prerequisites
+remain required before dependent features can pass. Browser completion must not
+depend on installing an unfinished desktop executable.
+
+| Order | Work                                                 | Required result                                                                                                                                                  |
+| ----- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1     | 04.1–04.3 shared browser runtime                     | One scoped bootstrap, safe sign-out/group changes, committed mutations, conflicts, private realtime and convergence.                                             |
+| 2     | 04.4–04.5 hosted jobs; browser prerequisites from 07 | Fenced jobs, authentication, invite/join and instance selection; secure browser setup without a desktop prerequisite.                                            |
+| 3     | Applicable 05 slices                                 | Owner key setup, consistent hosted generations, encrypted browser download, atomic restore and replacement-browser recovery. Defer 05.3 native physical backups. |
+| 4     | 06 and 07 browser features                           | Complete budgeting, schedules, history, reports, dashboard, settings, sharing, administration and end-to-end online onboarding.                                  |
+| 5     | 08–12 applicable slices                              | Providers, bank imports, personal receipts/shopping/recipes, themes/icons/fonts, notifications and account lifecycle with their original dependencies.           |
+| 6     | Browser portions of 13–14                            | Installability, updates, responsive accessibility, complete translations, security, performance, recovery, documentation and actual hosted acceptance.           |
+| 7     | Deferred desktop continuation                        | Resume preserved phase 03 drafts and native requirements against the working shared application, then finish native distribution/release checks.                 |
+
+Browser identity and instance setup may be brought forward where they are an
+actual prerequisite. Phase 07's native token storage and setup UI do not establish
+browser support: validate the browser-compatible Management API/Edge path and its
+secret handling before claiming that workflow. Preserve user-owned Supabase
+instances, invite-only access and the no-application-server contract.
+
+## Verification
+
+Use local browser/component/unit/integration checks and positively identified
+disposable PostgreSQL for default work. These checks must need no hosted account,
+GCP login, VM, native app package or paid test service. Keep the real mutation
+round-trip smoke requirement; a pending smoke must remain visibly pending.
+Use the existing opt-in Supabase path for managed Auth, SQL/RLS, Storage,
+Realtime and Edge behavior that local tests cannot establish. Do not restart the
+deferred long keep-alive observations during feature implementation.
+
+Enforce full source classification and per-file pure TypeScript coverage, preserve
+cache-busting versions, review the actual UI in browsers, and retain all original
+security and failure boundaries. Native metrics remain attached to their existing
+evidence; browser results cannot establish unexecuted native coverage.
+
+Completion means all retained browser features and relevant acceptance scenarios
+work end to end, including installation/update behavior and recoverable financial
+data. An empty shell, browser mocks, or merely building a service worker is not
+completion. Mixed-platform acceptance rows stay open for their deferred native
+requirements. Publishing source and deploying production remain developer-controlled.
+
+## Current checkpoint
+
+The [owner-facing budget backup increment](evidence/05.5-budget-export-ui.md)
+connects localized creation, durable uncertain-request replay, bounded job controls,
+generation discovery and verified saved ZIPs. Eight native cases pass in Chromium
+and WebKit, including actual SQL publication, independent decryption, recovery
+into a fresh database after source removal, cancellation and ownership revocation.
+All 52 affected integrations, 1,220 units and 53 PWA regression cases pass;
+the existing WebKit installation-protocol case remains skipped. Builds, styles,
+components and artifact checks pass. Phase 05 remains In progress; continue the applicable
+05.6 passphrase rotation and replacement-browser requirements without GCP or desktop.
+
+The [05.4 encrypted-part increment](evidence/05.4-portable-encryption.md) adds
+bounded canonical X25519 preflight and actual independent public-key encryption
+with exact sizes and digests. All 616 unit, 285 integration and three standalone
+CLI cases pass; all 90 pure files meet four-metric 100%. The CLI recovers a full
+4 MiB production part and rejects corruption. Complete generation, download and
+restore remain pending. Continue bounded snapshot reads and durable publication;
+no desktop/GCP dependency or whole-row acceptance change is introduced.
+
+The [05.4 snapshot increment](evidence/05.4-hosted-snapshot.md) adds private fenced
+owner capture, 38 fixed serializers, permanent currency state, captured encrypted
+keys and immutable image pins. The inventory covers 78 tables and 870 columns.
+All 52 final focused SQL cases pass after correcting the privilege inventory;
+the preceding full run records 1,031 passes and nine inventory failures, preserved
+in the evidence. All 611 units, 18 browser/SQL smoke and 32 browser cases pass;
+89 pure files meet four-metric 100%. Complete encrypted generations, archive IO
+and restore remain pending. Continue bounded reads and encryption without stopping
+at this checkpoint; desktop and GCP remain deferred. No whole acceptance row advances.
+
+The [05.2 portable format increment](evidence/05.2-portable-format.md) implements
+strict scoped content inventories, permanent currency-lock metadata, checksum-bound
+catalog links, safe archive entry contracts and bounded progress with fragment
+continuity and exact totals. All 606 unit cases pass; all 88 pure files meet
+four-metric 100%. This is a format boundary, not a complete backup: row codecs,
+coherent snapshots, archive IO and atomic restore remain pending. Continue directly
+into the hosted snapshot proof; desktop and GCP remain deferred.
+
+The [05.1 browser setup increment](evidence/05.1-recovery-setup.md) adds localized
+owner enrollment, existing-key verification, exact uncertain retries, an explicit
+recovery sheet and transient-secret cleanup with the production scoped Worker.
+All 18 browser/PostgreSQL smoke and 32 browser regression cases pass, including
+sign-out, permission loss and shared modal accessibility cleanup. All 86 pure
+files retain four-metric 100%. Complete backups/restore and phase 05 remain
+pending; no whole acceptance row advances. Continue directly into portable
+content and coherent hosted generations without desktop or GCP work.
+
+The [managed worker increment](evidence/04.4-managed-worker.md) now passes actual
+isolated Supabase scheduling, interrupted ten-year job recovery, stale fences,
+revocation, acknowledged HTTP publication, retention and redirect/header controls.
+All 993 SQL cases, nine browser/SQL smoke cases and 32 controller controls pass;
+all 84 pure TypeScript files retain four-metric 100% coverage. Eight observed normal
+shutdowns report at most 217 ms CPU and 15,257,911 bytes memory. Source/bundle hashes
+remain unchanged; independent inventories confirm cleanup. Continue directly into
+05.1 hosted backup-key setup and browser recovery, then retained website/PWA
+features. D600 browser owner provisioning remains open. No whole acceptance row
+advances; desktop/GCP work stays deferred.
+
+Work on `feature/pwa-runtime` in `.local/pwa-worktree`, isolated from the preserved
+desktop drafts. Shared bootstrap, browser Auth, budget mutations and initial private
+subscription/convergence consumers are verified locally. The
+[04.3 evidence](evidence/04.3-browser-realtime.md) records bounded lost-event recovery,
+cooperative revocation and actual browser/PostgreSQL cases. The
+[managed proof](evidence/04.3-hosted-realtime.md) passes isolated Supabase authorization,
+publication, token expiry and independent cleanup. The
+[initial 04.4 SQL worker](evidence/04.4-sql-worker.md) passes focused claims, fencing,
+attempt and authorization checks; all 750 SQL and eight browser/SQL smoke cases
+also pass with independent cleanup. The
+[user job capability](evidence/04.4-job-capability.md) passes focused status,
+cancellation, enqueue, replay and adapter checks; all 782 SQL and eight browser/SQL
+smoke cases also pass with independent cleanup. Continue cron composition and maintenance, then the next
+dependencies above. Keep moving through verified commits and context compaction
+without stopping. Historical GCP login and desktop capacity requests do not block
+this track.
+
+The [progress-safe continuation increment](evidence/04.4-job-continuation.md) is
+implemented with passing focused SQL, unit/coverage, static/build and browser
+smoke checks. All 824 SQL cases also pass with independent cleanup. Continue
+directly into cron and the acknowledged outbox/maintenance path;
+checkpoint commits and compaction are continuation points.
+
+The [hosted dispatcher increment](evidence/04.4-hosted-dispatch.md) now passes
+local integration/build/type/lint and pure-coverage checks. Continue secure cron
+wiring, acknowledged outbox publication, retention/full resync and combined actual
+Supabase verification, then retained feature/PWA consumers. No desktop gate blocks
+this work.
+
+The [private scheduler increment](evidence/04.4-hosted-scheduler.md) now implements
+protected configuration, owned scheduling, bounded retries and failure recovery.
+Continue acknowledged outbox publication, retention/full resync and combined
+managed proof. Its local SQL success does not authorize unsafe activation: prove
+synthetic cross-origin credential controls before enabling the actual schedule.
+
+The [fenced delivery increment](evidence/04.4-change-delivery.md) passes all 922 SQL
+cases and local core/platform checks. Continue bounded HTTP publication and exact
+acknowledgement, then retention/full resync and combined managed proof. The SQL
+protocol does not establish external delivery. Keep moving through these verified
+checkpoints into complete retained website/PWA consumers.
+
+The [bounded HTTP delivery increment](evidence/04.4-delivery-runtime.md) now
+publishes private identifier batches, requires the exact empty HTTP 202 response,
+and settles only the claimed fences. Jobs and delivery run independently under
+one absolute deadline. All 239 integration cases and 575 unit cases pass; all 81
+pure files meet four-metric 100% coverage. Actual managed acknowledgement,
+retention/full resync and runtime budgets remain pending; no whole row advances.
+
+Continue bounded acknowledged retention and the authorized cursor/full-resync
+consumer, then the combined isolated managed proof and retained features.
+
+The [acknowledged retention/cursor increment](evidence/04.4-change-retention.md)
+implements bounded old-hint cleanup and current-authority cursor/full-resync reads.
+All 120 final focused SQL cases, 579 unit cases, 239 integration cases and eight
+browser/SQL smoke cases pass. The earlier full regression records 965 passes and
+one subsequently corrected fixture failure. All 82 pure files meet four-metric
+100%. Automatic maintenance, browser cursor composition and actual managed proof
+remain next; no whole acceptance row advances.
+
+Continue directly into the prepared platform/browser cursor consumer and bounded
+worker cleanup, then combined isolated managed validation and retained features.
+
+The [browser cursor and worker cleanup increment](evidence/04.4-cursor-runtime.md)
+now consumes authorized cursors, recovers from pruned history through full reads,
+and bounds fresh-session recovery without losing uncertain writes. The worker
+performs one bounded cleanup after delivery under its existing deadline. All 28
+browser cases, nine browser/SQL smoke cases, 45 focused SQL cases, 249 integration
+cases and 583 unit cases pass; all 84 pure files meet four-metric 100%. Combined
+actual managed proof remains next; no whole acceptance row advances.
+
+Continue combined isolated managed validation, then retained features and PWA
+completion. Local success does not establish managed cron or runtime budgets.

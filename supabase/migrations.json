@@ -1,0 +1,816 @@
+{
+  "format": 1,
+  "postgresMajor": 17,
+  "migrations": [
+    {
+      "id": "0001_foundation",
+      "scope": "shared",
+      "file": "supabase/migrations/0001_foundation.sql",
+      "sha256": "a14a248b6c44aab1ab313c24806d7a8225cb1803a93a86e08dafc43452dda6d5"
+    },
+    {
+      "id": "0002_currencies",
+      "scope": "shared",
+      "file": "supabase/migrations/0002_currencies.sql",
+      "sha256": "4c92929275ea302ada7aee6a57f361eab73a1eb2a3bfab845f7203f34a3cc80a"
+    },
+    {
+      "id": "0003_budgets",
+      "scope": "shared",
+      "file": "supabase/migrations/0003_budgets.sql",
+      "sha256": "3172bef66baa0243c7357cde1b4d7edc2551cc6104eb0f6e983d221513b3259a"
+    },
+    {
+      "id": "0004_financial_records",
+      "scope": "shared",
+      "file": "supabase/migrations/0004_financial_records.sql",
+      "sha256": "1931fc8990ef30cec9c629802a5e1725e6e40fc71b0d86ef903fef96ea385bf0"
+    },
+    {
+      "id": "0005_preferences",
+      "scope": "shared",
+      "file": "supabase/migrations/0005_preferences.sql",
+      "sha256": "709531addd32e3f3ae371616c0f7c840bf04f091bbb5c7e0a9db7f66ff1c200e"
+    },
+    {
+      "id": "0006_files_assets",
+      "scope": "shared",
+      "file": "supabase/migrations/0006_files_assets.sql",
+      "sha256": "0da0413eae2a8cd69821127d303aff63f9fd31f4e83f9b3d6a4e6e7214276bcd"
+    },
+    {
+      "id": "0007_banking",
+      "scope": "shared",
+      "file": "supabase/migrations/0007_banking.sql",
+      "sha256": "bb096cf946ac6b99cce2fde90d34a9afcf372af53e8a0858c38be477019ad1fd"
+    },
+    {
+      "id": "0008_product_evidence",
+      "scope": "shared",
+      "file": "supabase/migrations/0008_product_evidence.sql",
+      "sha256": "058f398e8987838c342e845e2beb34e6afe6c5d1cf1f55e878e69aa381fa9735"
+    },
+    {
+      "id": "0009_receipts",
+      "scope": "shared",
+      "file": "supabase/migrations/0009_receipts.sql",
+      "sha256": "6322d9fe7d75b99fe17d8a7e2f24740c29f83eb89e0d9f8df19a266efcc51124"
+    },
+    {
+      "id": "0010_shopping_recipes",
+      "scope": "shared",
+      "file": "supabase/migrations/0010_shopping_recipes.sql",
+      "sha256": "0b4b7959beb3cbd79275804bd0aa0c82d0918e796acca03d4c16b9676e0ade1f"
+    },
+    {
+      "id": "0011_jobs_revisions",
+      "scope": "shared",
+      "file": "supabase/migrations/0011_jobs_revisions.sql",
+      "sha256": "4b9f24e9ab32ae3c2a42eb814f7c87881731a7f806f09985dff38b9d213bdb84"
+    },
+    {
+      "id": "0012_notifications",
+      "scope": "shared",
+      "file": "supabase/migrations/0012_notifications.sql",
+      "sha256": "b10356ddf1adb4fc997bf76812e19ac3c18bf457c1f1cf22a8d2e932ae0d0b0c"
+    },
+    {
+      "id": "0013_identity",
+      "scope": "shared",
+      "file": "supabase/migrations/0013_identity.sql",
+      "sha256": "cab2cb1bc312232f274f7626a6ca254e4ff27a4d1ba7371bce2052205fd2c48b"
+    },
+    {
+      "id": "0014_hosted_identity",
+      "scope": "hosted",
+      "file": "supabase/migrations/0014_hosted_identity.sql",
+      "sha256": "91e176365942d0a56a5fcaf41575ce4327d53894bba8f651a20c6f0baf8ce885"
+    },
+    {
+      "id": "0015_privilege_boundary",
+      "scope": "shared",
+      "file": "supabase/migrations/0015_privilege_boundary.sql",
+      "sha256": "0cd580d8691b9bc10d2e0cd2e78d429f7e497799a50a03d9cb5baa7a47837662"
+    },
+    {
+      "id": "0016_category_invariants",
+      "scope": "shared",
+      "file": "supabase/migrations/0016_category_invariants.sql",
+      "sha256": "d07fcad7745d607d6506168142cdc7099e48263130148100419228caf72e7241"
+    },
+    {
+      "id": "0017_financial_input_currency",
+      "scope": "shared",
+      "file": "supabase/migrations/0017_financial_input_currency.sql",
+      "sha256": "4e400ec8d3f48c28de209ff97196107d854fd542f624938dc5fde4c479b8c92a"
+    },
+    {
+      "id": "0018_transfer_invariants",
+      "scope": "shared",
+      "file": "supabase/migrations/0018_transfer_invariants.sql",
+      "sha256": "0a655ecc21672ed04a91e36dcbd8dd9db69a72975aaa588e2ec159584bc7baaa"
+    },
+    {
+      "id": "0019_receipt_link_invariants",
+      "scope": "shared",
+      "file": "supabase/migrations/0019_receipt_link_invariants.sql",
+      "sha256": "aa247c5e623f8dd873efb8c76e0873d5c3cfd61f6806eccc927ba8c1ddd67e2b"
+    },
+    {
+      "id": "0020_occurrence_membership",
+      "scope": "shared",
+      "file": "supabase/migrations/0020_occurrence_membership.sql",
+      "sha256": "299ee913cd48c58d936b8f83457a5e393ee1a01fbf75a5a776cea5053aada0ec"
+    },
+    {
+      "id": "0021_exact_decimal_contract",
+      "scope": "shared",
+      "file": "supabase/migrations/0021_exact_decimal_contract.sql",
+      "sha256": "9ed457cabbf9378e9b14e91dcbb69da91fdb33ec2afa763b017f85f297c7adcb"
+    },
+    {
+      "id": "0022_history_snapshots",
+      "scope": "shared",
+      "file": "supabase/migrations/0022_history_snapshots.sql",
+      "sha256": "980d7c776ef38eb09d70dc947ce2943810b63de5f9124e7c1fd406d97f651dec"
+    },
+    {
+      "id": "0023_identity_lock_order",
+      "scope": "shared",
+      "file": "supabase/migrations/0023_identity_lock_order.sql",
+      "sha256": "1a11df0c7080a8176565fd4efc8ef37c64364d5f0ba2c35bc2b91a311f549edd"
+    },
+    {
+      "id": "0024_hosted_identity_lock_order",
+      "scope": "hosted",
+      "file": "supabase/migrations/0024_hosted_identity_lock_order.sql",
+      "sha256": "946d33d420d88e000160df849b467ae3262288a6cbbf415174cf2cebe6d5c981"
+    },
+    {
+      "id": "0025_budget_commands",
+      "scope": "shared",
+      "file": "supabase/migrations/0025_budget_commands.sql",
+      "sha256": "d9d8e9869acf807f575fd6a1e06c17d4df11669e8c3f98319cf5f6a9d48c5e22"
+    },
+    {
+      "id": "0026_account_commands",
+      "scope": "shared",
+      "file": "supabase/migrations/0026_account_commands.sql",
+      "sha256": "68e48ad5ce0d4f370632372f00ee9a4810c5aa4b413d9abd7301de01bc564996"
+    },
+    {
+      "id": "0027_category_commands",
+      "scope": "shared",
+      "file": "supabase/migrations/0027_category_commands.sql",
+      "sha256": "a9f8df73613067a0ebd14b43a45eadc891dac0564cf74feb1d4cf2f64842b544"
+    },
+    {
+      "id": "0028_flow_commands",
+      "scope": "shared",
+      "file": "supabase/migrations/0028_flow_commands.sql",
+      "sha256": "211d245446b85a2f876ac34d4db68f2f1bf475add2df4986635d95d25c2c93f9"
+    },
+    {
+      "id": "0029_occurrence_dates",
+      "scope": "shared",
+      "file": "supabase/migrations/0029_occurrence_dates.sql",
+      "sha256": "72a94b6fbba4360105c626544cfb32d0d6983e2e7e3c517ec9c614c11af8604f"
+    },
+    {
+      "id": "0030_transaction_commands",
+      "scope": "shared",
+      "file": "supabase/migrations/0030_transaction_commands.sql",
+      "sha256": "662507587195a66f378ecd2ccf9de60fb9c074d30f03fb7ab223cb9c7946eb71"
+    },
+    {
+      "id": "0031_occurrence_changes",
+      "scope": "shared",
+      "file": "supabase/migrations/0031_occurrence_changes.sql",
+      "sha256": "459f6452b94c962c0c8d5936b80be92c4952d229a620d60a264bc7b71a5b39f4"
+    },
+    {
+      "id": "0032_occurrence_resolution",
+      "scope": "shared",
+      "file": "supabase/migrations/0032_occurrence_resolution.sql",
+      "sha256": "61419290010195a93a57be7c75a0cfe005cd37d6a535045bce4a65dfef5d73b8"
+    },
+    {
+      "id": "0033_image_intents",
+      "scope": "shared",
+      "file": "supabase/migrations/0033_image_intents.sql",
+      "sha256": "9e80677fc1b4f6d8ebac8c954504093e0f3a82f0200aec0e1bed6bfb4632c495"
+    },
+    {
+      "id": "0034_hosted_image_storage",
+      "scope": "hosted",
+      "file": "supabase/migrations/0034_hosted_image_storage.sql",
+      "sha256": "6ae978656f287fa1001dc1a21decc4be318c3a8ba20cbbff65605e24ee54d308"
+    },
+    {
+      "id": "0035_file_lifecycle",
+      "scope": "shared",
+      "file": "supabase/migrations/0035_file_lifecycle.sql",
+      "sha256": "1de5f444e54e61276cd0cc154ef76fed51c33536434ace8ded0a39c41690ab22"
+    },
+    {
+      "id": "0036_hosted_file_reconciliation",
+      "scope": "hosted",
+      "file": "supabase/migrations/0036_hosted_file_reconciliation.sql",
+      "sha256": "82a56e13a3319d39f3da09d93e1a0335136e51256614c4b0cfdd8db5a693e5e6"
+    },
+    {
+      "id": "0037_hosted_personal_secrets",
+      "scope": "hosted",
+      "file": "supabase/migrations/0037_hosted_personal_secrets.sql",
+      "sha256": "bc8a5010de0cb572be265e67cba4f9787c5a608a453c7b371e6ba225fd86c5d3"
+    },
+    {
+      "id": "0038_search_documents",
+      "scope": "shared",
+      "file": "supabase/migrations/0038_search_documents.sql",
+      "sha256": "c35edec9177266b1dfee27b854d93b1479d5e98aff2cb701a30111582c1779fe"
+    },
+    {
+      "id": "0039_search_reindex",
+      "scope": "shared",
+      "file": "supabase/migrations/0039_search_reindex.sql",
+      "sha256": "64f653025c3e833d68042f2f2a9de879b0401e60d1ef4111533fc11332d78b2d"
+    },
+    {
+      "id": "0040_budget_reads",
+      "scope": "shared",
+      "file": "supabase/migrations/0040_budget_reads.sql",
+      "sha256": "225038bd2192a34c946633eeeb8ec1d5a8ccf13d754b46810c869bbe459418c8"
+    },
+    {
+      "id": "0041_hosted_realtime",
+      "scope": "hosted",
+      "file": "supabase/migrations/0041_hosted_realtime.sql",
+      "sha256": "1eebf8a9bf65b1b3a57dfceee472e1fa450e4f386862d186653b07b6f84785c7"
+    },
+    {
+      "id": "0042_job_execution",
+      "scope": "shared",
+      "file": "supabase/migrations/0042_job_execution.sql",
+      "sha256": "b30cccee20653a9db05ad564a0859f04abf7d0e118ac9f68fbf1a0539d74ceac"
+    },
+    {
+      "id": "0043_job_capability",
+      "scope": "shared",
+      "file": "supabase/migrations/0043_job_capability.sql",
+      "sha256": "8b90c0990af8d20e6c919b66061eaa7bc18ff8073be1bb50f16fa9089837a8fe"
+    },
+    {
+      "id": "0044_job_continuation",
+      "scope": "shared",
+      "file": "supabase/migrations/0044_job_continuation.sql",
+      "sha256": "f9d4017155d27eb8b38135667f8eb2f275a9132d3e78ce3d4ec0eab42a261a71"
+    },
+    {
+      "id": "0045_hosted_dispatch",
+      "scope": "hosted",
+      "file": "supabase/migrations/0045_hosted_dispatch.sql",
+      "sha256": "2c33bd05c1cca0c3a18a7d08d2d7a47dddd22f499798e80d300887f44dfcf9a0"
+    },
+    {
+      "id": "0046_change_delivery",
+      "scope": "shared",
+      "file": "supabase/migrations/0046_change_delivery.sql",
+      "sha256": "9789d67f786e8a2a81e0914a0f7889ec43211d2adc39d44c4bb3c1d016756485"
+    },
+    {
+      "id": "0047_hosted_change_messages",
+      "scope": "hosted",
+      "file": "supabase/migrations/0047_hosted_change_messages.sql",
+      "sha256": "0ccbc0fa5419e7af31c0ccc83d18f9f0aa6fdc04be40016978bc890ca1fc491f"
+    },
+    {
+      "id": "0048_change_retention",
+      "scope": "shared",
+      "file": "supabase/migrations/0048_change_retention.sql",
+      "sha256": "8e3c1dce109fc651652f694c46b892178db2d6f5d5d285709c0b9b27c0851d2f"
+    },
+    {
+      "id": "0049_hosted_dispatch_authorization",
+      "scope": "hosted",
+      "file": "supabase/migrations/0049_hosted_dispatch_authorization.sql",
+      "sha256": "975c70132cf0f5184c384828b53b324ec513885256353729472605da8fb2b6f9"
+    },
+    {
+      "id": "0050_hosted_recovery_keys",
+      "scope": "hosted",
+      "file": "supabase/migrations/0050_hosted_recovery_keys.sql",
+      "sha256": "9607468b6159dc553f041fbff2acc6230ef7a5601306f1d07b4026d718c587eb"
+    },
+    {
+      "id": "0051_hosted_backup_snapshots",
+      "scope": "hosted",
+      "file": "supabase/migrations/0051_hosted_backup_snapshots.sql",
+      "sha256": "c13fcacd5920bddf89c093c7e3d2b824361649247dc539ebb1ca8aeac72cc68f"
+    },
+    {
+      "id": "0052_hosted_backup_snapshot_reads",
+      "scope": "hosted",
+      "file": "supabase/migrations/0052_hosted_backup_snapshot_reads.sql",
+      "sha256": "d11533ec43e46036d2da2cc7c385c406fab49782a33568f5468e9ffc59efd966"
+    },
+    {
+      "id": "0053_hosted_backup_uploads",
+      "scope": "hosted",
+      "file": "supabase/migrations/0053_hosted_backup_uploads.sql",
+      "sha256": "4d4325d97406f1f0bc941f343dbdb02be1d009a89a4c7ac66c653c7e11312b80"
+    },
+    {
+      "id": "0054_hosted_backup_storage",
+      "scope": "hosted",
+      "file": "supabase/migrations/0054_hosted_backup_storage.sql",
+      "sha256": "b97c8f106ec52f0a348892676ca79aeb02f83ce7f8cd7b7bf3740eb3b20f3ac7"
+    },
+    {
+      "id": "0055_hosted_backup_worker",
+      "scope": "hosted",
+      "file": "supabase/migrations/0055_hosted_backup_worker.sql",
+      "sha256": "ebc518d9c0e3f275562ee59636a2fd1ba91e835adb5aa40db82fe150451efeb2"
+    },
+    {
+      "id": "0056_hosted_backup_catalogs",
+      "scope": "hosted",
+      "file": "supabase/migrations/0056_hosted_backup_catalogs.sql",
+      "sha256": "b46777a53fcdf16873e52aa168ea833db5b68150b7191780e47ccfefc23fbbc9"
+    },
+    {
+      "id": "0057_hosted_backup_catalog_worker",
+      "scope": "hosted",
+      "file": "supabase/migrations/0057_hosted_backup_catalog_worker.sql",
+      "sha256": "7dc55b164b2b476cea68e5ca851fc9232f1ce06b9ba221bd5e889399ad7fd318"
+    },
+    {
+      "id": "0058_hosted_backup_publication",
+      "scope": "hosted",
+      "file": "supabase/migrations/0058_hosted_backup_publication.sql",
+      "sha256": "83b9f719f0fad026463ca9410c6460d8e79eeb5ed02b2fd18c9db631b9f59971"
+    },
+    {
+      "id": "0059_backup_snapshot_purge",
+      "scope": "hosted",
+      "file": "supabase/migrations/0059_backup_snapshot_purge.sql",
+      "sha256": "4a110adea0f7f98ffb4ca941c8b5033d91f310db245743bf41b5a4861d16568b"
+    },
+    {
+      "id": "0060_backup_object_cleanup",
+      "scope": "hosted",
+      "file": "supabase/migrations/0060_backup_object_cleanup.sql",
+      "sha256": "bc526abbaaa54549720c3265487949eb509c9ab573e577d6f8c21c24355e4853"
+    },
+    {
+      "id": "0061_backup_download_leases",
+      "scope": "hosted",
+      "file": "supabase/migrations/0061_backup_download_leases.sql",
+      "sha256": "461ba613553ba0417c3b2536308d9f08fc6c27bf9c63e327ca56ea24a143f92c"
+    },
+    {
+      "id": "0062_backup_retirement",
+      "scope": "hosted",
+      "file": "supabase/migrations/0062_backup_retirement.sql",
+      "sha256": "15997edc07318b168391cd5cb4e3a035ac5cf4f3e1f2bb62c6821e4a36b0acaa"
+    },
+    {
+      "id": "0063_backup_discard",
+      "scope": "hosted",
+      "file": "supabase/migrations/0063_backup_discard.sql",
+      "sha256": "a4b7f63080963c88daba57217e2b34f88c6139125e226e20f4c71723114f3246"
+    },
+    {
+      "id": "0064_backup_job_execution",
+      "scope": "hosted",
+      "file": "supabase/migrations/0064_backup_job_execution.sql",
+      "sha256": "983860bb7b54047586ff2bb3a52efc93a8db1d08abafcaf69f68009595e1c543"
+    },
+    {
+      "id": "0065_backup_job_scheduler",
+      "scope": "hosted",
+      "file": "supabase/migrations/0065_backup_job_scheduler.sql",
+      "sha256": "309165126ec815d65b4fc242fffff79668f494f71137504083558686d3b15baa"
+    },
+    {
+      "id": "0066_backup_housekeeping",
+      "scope": "hosted",
+      "file": "supabase/migrations/0066_backup_housekeeping.sql",
+      "sha256": "80c6395e7c25d66d7d83b2c75600126396f1c6190fc5707189ea13d10621685c"
+    },
+    {
+      "id": "0067_backup_management",
+      "scope": "hosted",
+      "file": "supabase/migrations/0067_backup_management.sql",
+      "sha256": "a6b6880fe58a822b00f9135046c738dc859bfe6b244155d1fdf6806454e4bb8e"
+    },
+    {
+      "id": "0068_backup_download_access",
+      "scope": "hosted",
+      "file": "supabase/migrations/0068_backup_download_access.sql",
+      "sha256": "e414bedb97b0d56daa9b700ea772ca81d7e4c8c1eb67a20b760ee623c8315c66"
+    },
+    {
+      "id": "0069_backup_export_metadata",
+      "scope": "hosted",
+      "file": "supabase/migrations/0069_backup_export_metadata.sql",
+      "sha256": "0e2e2187b88272d64ff23e7af8c9f8a683e85b1f06661e2361b8cadcdf7512c9"
+    },
+    {
+      "id": "0070_backup_image_download",
+      "scope": "hosted",
+      "file": "supabase/migrations/0070_backup_image_download.sql",
+      "sha256": "602ed75b0fa6605a4faea573883982efbd2da033c919539078a1aca126121a57"
+    },
+    {
+      "id": "0071_portable_row_validation",
+      "scope": "shared",
+      "file": "supabase/migrations/0071_portable_row_validation.sql",
+      "sha256": "320798550efd446fcfe1b56bef7d5be9ce87359c641b98b3467521b9ba30444a"
+    },
+    {
+      "id": "0072_portable_restore_staging",
+      "scope": "hosted",
+      "file": "supabase/migrations/0072_portable_restore_staging.sql",
+      "sha256": "4d0fdd60f3b4d7baca1854bad1277a35b0e7ed58825fb1a57708fcbebfdd7a3c"
+    },
+    {
+      "id": "0073_portable_restore_constraints",
+      "scope": "hosted",
+      "file": "supabase/migrations/0073_portable_restore_constraints.sql",
+      "sha256": "05e156a2abe8b53ca918a0bb35f58940b981d79cc36f2c518d0cb916837b4ee9"
+    },
+    {
+      "id": "0074_portable_restore_mapping",
+      "scope": "hosted",
+      "file": "supabase/migrations/0074_portable_restore_mapping.sql",
+      "sha256": "6cd9ca2dcb14f3c11855bb2df0f6bcd9b1baf92075bbfecbf17580d7bfc7e49a"
+    },
+    {
+      "id": "0075_portable_restore_history",
+      "scope": "hosted",
+      "file": "supabase/migrations/0075_portable_restore_history.sql",
+      "sha256": "49a1edff282d97c03c235d586552f47ac7034d4a4783651ff9e326fd77c969be"
+    },
+    {
+      "id": "0076_inert_budget_attribution",
+      "scope": "shared",
+      "file": "supabase/migrations/0076_inert_budget_attribution.sql",
+      "sha256": "5b7711bd3e61adc627402b1dbff87d82c01cf076adb3d06acd7524bc698a4c1c"
+    },
+    {
+      "id": "0077_portable_attribution_codec",
+      "scope": "hosted",
+      "file": "supabase/migrations/0077_portable_attribution_codec.sql",
+      "sha256": "3d4f9a56538d21737fce53c9d557d00630698f97105528998c2c5f25102ee635"
+    },
+    {
+      "id": "0078_portable_restore_actors",
+      "scope": "hosted",
+      "file": "supabase/migrations/0078_portable_restore_actors.sql",
+      "sha256": "233a221dfef7ffe584b617fe985f5992828d131d1d67ca99d8810936df6643d4"
+    },
+    {
+      "id": "0079_portable_budget_projection",
+      "scope": "hosted",
+      "file": "supabase/migrations/0079_portable_budget_projection.sql",
+      "sha256": "aaa8a09a54a33ef5154765c3421b135462eade0afd7c9bdf6c7deea350a2e999"
+    },
+    {
+      "id": "0080_durable_budget_projection",
+      "scope": "hosted",
+      "file": "supabase/migrations/0080_durable_budget_projection.sql",
+      "sha256": "d6d15fbb0914e059053c5a2119d8e5325b9e5602b7dcb6f03d464ce2e441c653"
+    },
+    {
+      "id": "0081_projected_budget_validation",
+      "scope": "hosted",
+      "file": "supabase/migrations/0081_projected_budget_validation.sql",
+      "sha256": "da3dab74aaa0ad0cb18784648188ed14f686eac603a62c565c087463a14627a2"
+    },
+    {
+      "id": "0082_inert_notification_history",
+      "scope": "shared",
+      "file": "supabase/migrations/0082_inert_notification_history.sql",
+      "sha256": "d32b4739cb722fe49bae3b3fa238b9fbf00ce050efa4326cc74e2fa5f6656376"
+    },
+    {
+      "id": "0083_portable_personal_projection",
+      "scope": "hosted",
+      "file": "supabase/migrations/0083_portable_personal_projection.sql",
+      "sha256": "14674b89f95de838b1e7f396e2a02319f5018c27b6773ab14473a9784d7c9d2f"
+    },
+    {
+      "id": "0084_projected_selection_validation",
+      "scope": "hosted",
+      "file": "supabase/migrations/0084_projected_selection_validation.sql",
+      "sha256": "fadb80360a6fb632cfa43358ae16f87d38a6654511dce53767e09825ec2aced1"
+    },
+    {
+      "id": "0085_native_restore_trial",
+      "scope": "hosted",
+      "file": "supabase/migrations/0085_native_restore_trial.sql",
+      "sha256": "bdd9dc19f6cc198fea6be15e600610d20bc360545347d8557863ac38309798f7"
+    },
+    {
+      "id": "0086_portable_restore_images",
+      "scope": "hosted",
+      "file": "supabase/migrations/0086_portable_restore_images.sql",
+      "sha256": "28f3f4771c13b93106d5d8c926cf63cb642fea4e281deda5747e68bf01c8f01c"
+    },
+    {
+      "id": "0087_restore_image_cleanup",
+      "scope": "hosted",
+      "file": "supabase/migrations/0087_restore_image_cleanup.sql",
+      "sha256": "a61561b40ab741d471dee492b10c3406801beea0a9bb8b25d4ea0393106e8869"
+    },
+    {
+      "id": "0088_restore_housekeeping",
+      "scope": "hosted",
+      "file": "supabase/migrations/0088_restore_housekeeping.sql",
+      "sha256": "7ff24189da50366c63085cc8dea254786f0f14aaab26fb5a2d8f1eaa145e76ed"
+    },
+    {
+      "id": "0089_restore_closeout_semantics",
+      "scope": "hosted",
+      "file": "supabase/migrations/0089_restore_closeout_semantics.sql",
+      "sha256": "911280fee4b68f4d2196b6b9fd491d30b3362dbd291f0d3b42d781a357f18c66"
+    },
+    {
+      "id": "0090_restore_import_options",
+      "scope": "hosted",
+      "file": "supabase/migrations/0090_restore_import_options.sql",
+      "sha256": "6b8a3ea17e3c1fd705163ee0fa8c7c763cf6e3fb54784ceb0f581e0fe2fda266"
+    },
+    {
+      "id": "0091_restore_receipt_proposals",
+      "scope": "hosted",
+      "file": "supabase/migrations/0091_restore_receipt_proposals.sql",
+      "sha256": "e9e37f80edf36960beab52fa1eb99e435a3ffe1a21e0b3481673e77d5a045774"
+    },
+    {
+      "id": "0092_restore_display_preferences",
+      "scope": "hosted",
+      "file": "supabase/migrations/0092_restore_display_preferences.sql",
+      "sha256": "a0e27263e1047d101e9a08ef9ba95d86a5e286e09858a4e59b18305af2532c03"
+    },
+    {
+      "id": "0093_restore_planner_preferences",
+      "scope": "hosted",
+      "file": "supabase/migrations/0093_restore_planner_preferences.sql",
+      "sha256": "3c3381b300ee204441cacc197d5e1c890a0559cd4d1b1b4125c881394b42f177"
+    },
+    {
+      "id": "0094_restore_chart_preferences",
+      "scope": "hosted",
+      "file": "supabase/migrations/0094_restore_chart_preferences.sql",
+      "sha256": "8779772d20c70a24d0d69bf5560e70f2b161c20b1e2a1bfca4df9f56b2fe4005"
+    },
+    {
+      "id": "0095_restore_provider_preferences",
+      "scope": "hosted",
+      "file": "supabase/migrations/0095_restore_provider_preferences.sql",
+      "sha256": "a584e21a3c2548093fc7896d128436838e1dcc4bb1bc9f1ae99192bc1d273e85"
+    },
+    {
+      "id": "0096_restore_notification_digest",
+      "scope": "hosted",
+      "file": "supabase/migrations/0096_restore_notification_digest.sql",
+      "sha256": "a1b17e783dbbb71d699df4a1c9662f69c07230f12b64c2584bbf497ccf0c2f3c"
+    },
+    {
+      "id": "0097_restore_notification_notices",
+      "scope": "hosted",
+      "file": "supabase/migrations/0097_restore_notification_notices.sql",
+      "sha256": "cbcdf061887cf45a6898951216dfc5c5e51b12639145d5976138c720b644a198"
+    },
+    {
+      "id": "0098_restore_notification_system",
+      "scope": "hosted",
+      "file": "supabase/migrations/0098_restore_notification_system.sql",
+      "sha256": "b488f27a70530afdd6526db2dfa8c199918264c85a1832cc86081961c1ae7882"
+    },
+    {
+      "id": "0099_restore_theme_data",
+      "scope": "hosted",
+      "file": "supabase/migrations/0099_restore_theme_data.sql",
+      "sha256": "171ee36f056d18c53e3a618e18434c363d25a5c0053b0be6dfb69aa289f23ddc"
+    },
+    {
+      "id": "0100_restore_operation_state",
+      "scope": "hosted",
+      "file": "supabase/migrations/0100_restore_operation_state.sql",
+      "sha256": "a09f0acefb877073d1057a60a8927de0771b1b03f5c8594ea0aaba9a64e3619e"
+    },
+    {
+      "id": "0101_restore_native_materialization",
+      "scope": "hosted",
+      "file": "supabase/migrations/0101_restore_native_materialization.sql",
+      "sha256": "d962b125b101f2a8ae9e89872853d46c05287fdad2962277b4218184b07ee87f"
+    },
+    {
+      "id": "0102_restore_preference_decisions",
+      "scope": "hosted",
+      "file": "supabase/migrations/0102_restore_preference_decisions.sql",
+      "sha256": "3db065c6870e2a7286596abfb41bf64a4fd12e45bc9af4866e44674f42acb23b"
+    },
+    {
+      "id": "0103_restore_publication",
+      "scope": "hosted",
+      "file": "supabase/migrations/0103_restore_publication.sql",
+      "sha256": "5e86124cd4d144b9c142783978704ad44eb83087a626a6f6fc4d9daaeb057105"
+    },
+    {
+      "id": "0104_restore_staging_api",
+      "scope": "hosted",
+      "file": "supabase/migrations/0104_restore_staging_api.sql",
+      "sha256": "6a3fc6ec020eacc03924fe1c5bf2849d7903eb381904b3e32a1077b6115e1d10"
+    },
+    {
+      "id": "0105_restore_session_fencing",
+      "scope": "hosted",
+      "file": "supabase/migrations/0105_restore_session_fencing.sql",
+      "sha256": "622806489e8c56c701eb267fb53429f251ca37f2a91eba5d58c322b2c7d6b89d"
+    },
+    {
+      "id": "0106_restore_lease_fencing",
+      "scope": "hosted",
+      "file": "supabase/migrations/0106_restore_lease_fencing.sql",
+      "sha256": "730193ad4947460f7bc169812067cf6dec9eebdd02763cb362d6acefa6e17acb"
+    },
+    {
+      "id": "0107_restore_jobs",
+      "scope": "hosted",
+      "file": "supabase/migrations/0107_restore_jobs.sql",
+      "sha256": "5bb63ad7be99becf77c577f37ba69d87a5e70144aa1829bffcc4ab437c5692f3"
+    },
+    {
+      "id": "0108_restore_image_api",
+      "scope": "hosted",
+      "file": "supabase/migrations/0108_restore_image_api.sql",
+      "sha256": "55b73ef6c3951bbe06bc824ad5da27b1589c188d8533fe2b7fb3aeb3acf7aa43"
+    },
+    {
+      "id": "0109_personal_export_source",
+      "scope": "hosted",
+      "file": "supabase/migrations/0109_personal_export_source.sql",
+      "sha256": "d6b5bb859d726fc205c797f6f9f5a01e852bf3c9207dda92ab3c2056e9cfb087"
+    },
+    {
+      "id": "0110_personal_export_capture",
+      "scope": "hosted",
+      "file": "supabase/migrations/0110_personal_export_capture.sql",
+      "sha256": "23514a7ef2e5b2288803eb0a383c036562a127a2bc201d2c2e3518722b80b9ae"
+    },
+    {
+      "id": "0111_restore_device_preferences",
+      "scope": "hosted",
+      "file": "supabase/migrations/0111_restore_device_preferences.sql",
+      "sha256": "7325644ba36929a363cec26cba74f58f88676adae0eb67a9e34867f2ef0bb18d"
+    },
+    {
+      "id": "0112_restore_admission_resolution",
+      "scope": "hosted",
+      "file": "supabase/migrations/0112_restore_admission_resolution.sql",
+      "sha256": "937a6d26e08e1620257de2790bfc5c18fcb4e314113f62b51cfc2f0aa6809a3f"
+    },
+    {
+      "id": "0113_hosted_recovery_rotation",
+      "scope": "hosted",
+      "file": "supabase/migrations/0113_hosted_recovery_rotation.sql",
+      "sha256": "384ea08972913b1f7141c4a02c4e30b3db15f31c1e55169277792f71b0d2ec5c"
+    },
+    {
+      "id": "0114_hosted_backup_capacity",
+      "scope": "hosted",
+      "file": "supabase/migrations/0114_hosted_backup_capacity.sql",
+      "sha256": "9d3b3f7d246e4b2c4782d04458ed825fbee745da43646183d07e8fee552b2cbc"
+    },
+    {
+      "id": "0115_onboarding_sample",
+      "scope": "shared",
+      "file": "supabase/migrations/0115_onboarding_sample.sql",
+      "sha256": "716a684f75cfd0deb0df548b98a5b311d464c16ca699f51d3fa1ef91289a61a7"
+    },
+    {
+      "id": "0116_hosted_welcome",
+      "scope": "hosted",
+      "file": "supabase/migrations/0116_hosted_welcome.sql",
+      "sha256": "aec296bbc266d144ad975897db90ed3f0a9cc2dcb3501e4c789fafc312be723e"
+    },
+    {
+      "id": "0117_budget_navigation",
+      "scope": "shared",
+      "file": "supabase/migrations/0117_budget_navigation.sql",
+      "sha256": "74f7adbb0c37a638ef5235afbb337b201002bb86b842a5f010c337aaaf7234dc"
+    },
+    {
+      "id": "0118_budget_delete_owners",
+      "scope": "shared",
+      "file": "supabase/migrations/0118_budget_delete_owners.sql",
+      "sha256": "9ab330bef6a6d3b7041ea6da1c4d100045191be3fbe946bf21885a1a07e8dcc9"
+    },
+    {
+      "id": "0119_budget_sharing_storage",
+      "scope": "shared",
+      "file": "supabase/migrations/0119_budget_sharing_storage.sql",
+      "sha256": "1d79cb0702ef8d7ca8ad728460b47246160ca47d889f110d00d1195a6236cef6"
+    },
+    {
+      "id": "0120_budget_sharing_recovery",
+      "scope": "hosted",
+      "file": "supabase/migrations/0120_budget_sharing_recovery.sql",
+      "sha256": "8cc4d94228d204c47ef1ef26c0319a324d7ea1cdd965f53a6dd32703825d8b9f"
+    },
+    {
+      "id": "0121_budget_sharing_reads",
+      "scope": "shared",
+      "file": "supabase/migrations/0121_budget_sharing_reads.sql",
+      "sha256": "584bba78d83c35d3a162fbc40f3afc2f5f8328f496c9da631c317d80942d417b"
+    },
+    {
+      "id": "0122_grid_preferences",
+      "scope": "hosted",
+      "file": "supabase/migrations/0122_grid_preferences.sql",
+      "sha256": "c91871b2d1d5b1099b01247a7cb0cd685764433112fe40dc7b1b373e1efdb11c"
+    },
+    {
+      "id": "0123_budget_contents_reads",
+      "scope": "shared",
+      "file": "supabase/migrations/0123_budget_contents_reads.sql",
+      "sha256": "e8cdc463ad23ba5fa97cee48b9aa3d28b61930d1083f08c10942d5502fbdf8d2"
+    },
+    {
+      "id": "0124_account_editor",
+      "scope": "shared",
+      "file": "supabase/migrations/0124_account_editor.sql",
+      "sha256": "2f918bee49feedfb018f1b72fb9de3a74e94a702d6c80268e2b26ad075563378"
+    },
+    {
+      "id": "0125_account_grid_preferences",
+      "scope": "hosted",
+      "file": "supabase/migrations/0125_account_grid_preferences.sql",
+      "sha256": "b6d9c05b235644275c847df42da3af100acfc8c75744a81081d1eaac31a5b3a5"
+    },
+    {
+      "id": "0126_account_order",
+      "scope": "shared",
+      "file": "supabase/migrations/0126_account_order.sql",
+      "sha256": "05e211accd301d9aa426ed13796420255bb7ccc6585ee04952656f91447be98c"
+    },
+    {
+      "id": "0127_account_deletion_impact",
+      "scope": "shared",
+      "file": "supabase/migrations/0127_account_deletion_impact.sql",
+      "sha256": "19a03b67d023ad80eb103fb52b109fb7092cb9251e1d7ae336ccac402690e42a"
+    },
+    {
+      "id": "0128_account_deletion",
+      "scope": "shared",
+      "file": "supabase/migrations/0128_account_deletion.sql",
+      "sha256": "0dfe18b1ca07dd80b022ed3f22418ce4009ef8ca1577c47d0a8621e86f543f3d"
+    },
+    {
+      "id": "0129_category_editor",
+      "scope": "shared",
+      "file": "supabase/migrations/0129_category_editor.sql",
+      "sha256": "480b90c953281ff0b866118e7ed2e54e7c376e24f9f74503ca3e71bf9eb4aa48"
+    },
+    {
+      "id": "0130_category_order",
+      "scope": "shared",
+      "file": "supabase/migrations/0130_category_order.sql",
+      "sha256": "344d6d9c679f87acb741cb51856387e76db194e19bf21c118c84cfeaddf754a5"
+    },
+    {
+      "id": "0131_category_deletion_impact",
+      "scope": "shared",
+      "file": "supabase/migrations/0131_category_deletion_impact.sql",
+      "sha256": "faf413ebf147de51f33014565614bc47566631ed0be9f4005d1cb649d6ece104"
+    },
+    {
+      "id": "0132_category_deletion",
+      "scope": "shared",
+      "file": "supabase/migrations/0132_category_deletion.sql",
+      "sha256": "426f0779c9921206f75f08d4913d9aff39da878fd7f3ae0cee44d4265a47d09e"
+    },
+    {
+      "id": "0133_flow_grid_preferences",
+      "scope": "shared",
+      "file": "supabase/migrations/0133_flow_grid_preferences.sql",
+      "sha256": "b400c0b33fb29d8667c776dc12b53bf5704f92b415274c49e40da7daf724af1b"
+    },
+    {
+      "id": "0134_flow_order",
+      "scope": "shared",
+      "file": "supabase/migrations/0134_flow_order.sql",
+      "sha256": "582f4508e75df7974d6454ac41e0780130cc6ac9a30c15a60c91fc1e59dba5e1"
+    },
+    {
+      "id": "0135_flow_deletion_impact",
+      "scope": "shared",
+      "file": "supabase/migrations/0135_flow_deletion_impact.sql",
+      "sha256": "99bc0236486119604b3501eda3a5adc42c672f827575d79f0457105239e98784"
+    }
+  ]
+}

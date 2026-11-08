@@ -1,0 +1,521 @@
+export { refreshFinancialCollections } from "./financial-refresh.js";
+export {
+  categoryTree,
+  filterCategoryNames,
+  defaultCategoryColor,
+  createDefaultCategoryColor,
+  moveCategoryOrder,
+  projectCategoryOrder,
+  type CategoryProjection,
+  categoryOrderSchema,
+  type CategoryOrder,
+  categoryFormReview,
+  initialCategoryForm,
+  categoryFormInput,
+  categoryFormDirty,
+  categoryFormParents,
+  categoryFormParent,
+  categoryFormType,
+  categoryFormCommand,
+  type CategoryFormReview,
+} from "@essential-budget/core";
+export { defaultAccountColor, filterAccountRows } from "@essential-budget/core";
+export {
+  accountGridLayoutSchema,
+  defaultAccountGridLayout,
+  captureAccountGridLayout,
+  reorderAccountGridColumns,
+  resizeAccountGrid,
+  type AccountGridLayout,
+  type AccountGridColumn,
+  type GridLayout,
+  type MeasuredGridColumn,
+} from "@essential-budget/core/grid-preferences";
+export {
+  accountFormBaseline,
+  initialAccountForm,
+  accountFormInput,
+  accountFormDirty,
+  type AccountFormDraft,
+} from "@essential-budget/core";
+export {
+  budgetIcons,
+  groupedBudgetIcons,
+  type BudgetIconEntry,
+} from "@essential-budget/core";
+export {
+  groupBudgetGridRows,
+  reorderBudgetGridRows,
+  type BudgetGridRow,
+} from "@essential-budget/core/budget-grid";
+export { captureBudgetGridLayout } from "@essential-budget/core/grid-preferences";
+export {
+  budgetGridLayoutSchema,
+  defaultBudgetGridLayout,
+  reorderBudgetGridColumns,
+  resizeBudgetGrid,
+  type BudgetGridLayout,
+  type BudgetGridColumn,
+  type GridLayouts,
+} from "@essential-budget/core/grid-preferences";
+export { budgetFormNameIssue } from "@essential-budget/core/budget-form";
+// Features use typed platform contracts; composition selects the transport.
+export { runtimeSchema, type Runtime } from "@essential-budget/core";
+export {
+  commonEn,
+  commonEs,
+  errorsEn,
+  errorsEs,
+  initialPreferences,
+  preferencesSchema,
+  preferenceKey,
+  previewLocale,
+  pseudoCatalog,
+  navigationTarget,
+  NumberUtils,
+  DateUtils,
+  DomainError,
+  UiError,
+  platformErrorSchema,
+  errorTranslationKey,
+  type PlatformError,
+  formatSchedulePattern,
+  bootstrapSchema,
+  type Bootstrap,
+  historyEntitySchema,
+  type HistoryEntity,
+  budgetCommandSchema,
+  budgetEntitySchema,
+  budgetMutationResultSchema,
+  type BudgetCommand,
+  type BudgetEntity,
+  type BudgetMutationResult,
+  accountCommandSchema,
+  moveAccountOrder,
+  type AccountOrder,
+  accountEntitySchema,
+  accountMutationResultSchema,
+  accountTotalsSchema,
+  type AccountCommand,
+  type AccountEntity,
+  type AccountListResult,
+  type AccountMutationResult,
+  type AccountTotals,
+  categoryCommandSchema,
+  categoryEntitySchema,
+  categoryMutationResultSchema,
+  type CategoryCommand,
+  type CategoryEntity,
+  type CategoryListResult,
+  type CategoryMutationResult,
+  flowCommandSchema,
+  flowEntitySchema,
+  flowMutationResultSchema,
+  scheduleEntitySchema,
+  scheduleEntityToProjection,
+  type FlowCommand,
+  type FlowEntity,
+  type FlowListResult,
+  type FlowMutationResult,
+  type ScheduleEntity,
+  transactionCommandSchema,
+  transactionEntitySchema,
+  transactionMutationResultSchema,
+  type TransactionCommand,
+  type TransactionEntity,
+  type TransactionMutationResult,
+  occurrenceCommandSchema,
+  occurrenceChangeEntitySchema,
+  occurrenceMutationResultSchema,
+  type OccurrenceCommand,
+  type OccurrenceChangeEntity,
+  type OccurrenceMutationResult,
+  plannerGroupingSchema,
+  type ScheduleTiming,
+  type PlannerGrouping,
+  type Preferences,
+  type PreferenceScope,
+  type PreviewLocale,
+} from "@essential-budget/core";
+export { createPreferenceStore, type PreferenceStore } from "./preferences.js";
+export { createAdapterScope, type AdapterScope } from "./adapter-scope.js";
+export { createHostedDataTransport } from "./hosted-data-transport.js";
+export { createNativeDataTransport } from "./native-data-transport.js";
+export { createNativeHostedDataTransport } from "./native-hosted-transport.js";
+export {
+  createDataAdapter,
+  type DataAdapter,
+  type DataTransport,
+} from "./data-adapter.js";
+export {
+  connectionContextSchema,
+  sessionContextSchema,
+  type ConnectionContext,
+  type SessionContext,
+} from "@essential-budget/core";
+
+export type {
+  ResolutionCommand,
+  ResolutionMutationResult,
+} from "@essential-budget/core";
+
+export type {
+  CapabilityOptions,
+  ChangeSubscription,
+  SubscriptionCapability,
+  JobCapability,
+  PlatformInformationCapability,
+  ImageFilesCapability,
+  PersonalSecretsCapability,
+  SchedulingCapability,
+  DialogsCapability,
+  NotificationsCapability,
+  BackupManagementCapability,
+  BackupDownloadLeaseCapability,
+  BackupExportMetadataCapability,
+  BackupsCapability,
+} from "./capability-contracts.js";
+export {
+  resourceScopeSchema,
+  changeEnvelopeSchema,
+  subscriptionRequestSchema,
+  jobStatusSchema,
+  jobReadRequestSchema,
+  jobCancelRequestSchema,
+  jobCancellationResultSchema,
+  platformCapabilitiesSchema,
+  platformInformationSchema,
+  type ResourceScope,
+  type ChangeEnvelope,
+  type SubscriptionRequest,
+  type JobStatus,
+  type JobReadRequest,
+  type JobCancelRequest,
+  type JobCancellationResult,
+  type PlatformInformation,
+  type PlatformCapabilities,
+} from "@essential-budget/core";
+
+export {
+  jobCadenceSchema,
+  jobScheduleSchema,
+  jobScheduleReadSchema,
+  jobScheduleUpdateSchema,
+  jobScheduleResultSchema,
+  type JobSchedule,
+  type JobScheduleRead,
+  type JobScheduleUpdate,
+  type JobScheduleResult,
+  type PersonalSecretRequest,
+  type PersonalSecretAuthorizationRequest,
+  type PersonalSecretConsume,
+  type PersonalSecretStore,
+} from "@essential-budget/core";
+
+export {
+  fileSelectionPurposeSchema,
+  fileSelectionRequestSchema,
+  type FileSelectionRequest,
+  fileSelectionGrantSchema,
+  type FileSelectionGrant,
+  fileSelectionResultSchema,
+  type FileSelectionResult,
+  fileGrantRequestSchema,
+  type FileGrantRequest,
+  selectedImageImportSchema,
+  type SelectedImageImport,
+} from "@essential-budget/core";
+
+export {
+  notificationPermissionSchema,
+  type NotificationPermission,
+  notificationDeliveryRequestSchema,
+  type NotificationDeliveryRequest,
+  notificationDeliveryResultSchema,
+  type NotificationDeliveryResult,
+} from "@essential-budget/core";
+
+export {
+  backupCursorSchema,
+  backupListRequestSchema,
+  type BackupListRequest,
+  backupGenerationPageSchema,
+  type BackupGenerationPage,
+  backupJobPageSchema,
+  type BackupJobPage,
+  matchesBackupGenerationPage,
+  matchesBackupJobPage,
+  matchesBackupRead,
+  backupScopeSchema,
+  backupGenerationSchema,
+  type BackupGeneration,
+  backupReadRequestSchema,
+  type BackupReadRequest,
+  backupCreateRequestSchema,
+  type BackupCreateRequest,
+  backupVerifyRequestSchema,
+  type BackupVerifyRequest,
+  backupDownloadRequestSchema,
+  type BackupDownloadRequest,
+  backupRestoreRequestSchema,
+  type BackupRestoreRequest,
+  backupOperationReceiptSchema,
+  type BackupOperationReceipt,
+} from "@essential-budget/core";
+
+export {
+  localStartupProgressSchema,
+  localStartupMessage,
+  type LocalStartupProgress,
+} from "@essential-budget/core";
+export { createNativeStartupProgress } from "./native-startup-progress.js";
+export type { LocalStartupProgressCapability } from "./capability-contracts.js";
+
+export {
+  createSessionBootstrap,
+  type SessionBootstrap,
+  type SessionBootstrapState,
+} from "./session-bootstrap.js";
+
+export {
+  hostedConnectionSchema,
+  passwordSignInSchema,
+  type HostedConnection,
+} from "@essential-budget/core";
+export {
+  createBrowserSession,
+  type BrowserSession,
+  type BrowserSessionState,
+} from "./browser-session.js";
+export { type BrowserStorage } from "./hosted-auth.js";
+
+export {
+  parseConnectionLink,
+  connectionLink,
+  type RememberedConnections,
+} from "@essential-budget/core";
+export {
+  createBrowserConnections,
+  type BrowserConnections,
+} from "./browser-connections.js";
+
+export { bootstrapPreferences } from "./bootstrap-snapshot.js";
+
+export { hostedFileOrigin as hostedProjectOrigin } from "@essential-budget/core/file-access";
+
+export { hostedPreferenceScope } from "@essential-budget/core";
+
+export {
+  budgetListResultSchema,
+  type BudgetListResult,
+} from "@essential-budget/core";
+
+export {
+  createMutationPipeline,
+  type MutationPipeline,
+  type MutationOptions,
+} from "./mutation-pipeline.js";
+export { type BudgetCollection } from "./budget-collection.js";
+export { type BudgetNavigationSession } from "./budget-navigation-session.js";
+export { type BudgetViewRow, type BudgetSummary } from "@essential-budget/core";
+
+export { platformError } from "@essential-budget/core/errors";
+
+export { createHostedSubscriptions } from "./hosted-subscriptions.js";
+export { type CollectionConvergence } from "./collection-convergence.js";
+
+export type { RestoreStagingCapability } from "./capability-contracts.js";
+export type { RecoveryKeysCapability } from "./capability-contracts.js";
+
+export {
+  createRecoverySetup,
+  type RecoverySetup,
+  type RecoverySetupState,
+} from "./recovery-setup.js";
+
+export {
+  backupDownloadLeaseRequestSchema,
+  backupDownloadLeaseResultSchema,
+  type BackupDownloadLeaseRequest,
+  type BackupDownloadLeaseResult,
+} from "@essential-budget/core/backup-download-lease";
+
+export { createHostedBackupDownload } from "./hosted-backup-download.js";
+
+export {
+  createBackupDownloadSession,
+  type HeldBackupDownload,
+} from "./backup-download-session.js";
+
+export {
+  backupExportRequestSchema,
+  backupExportResultSchema,
+  requireBackupExportContext,
+  type BackupExportRequest,
+  type BackupExportResult,
+  type BackupExportCursor,
+} from "@essential-budget/core/backup-export-metadata";
+
+export {
+  backupImageReferenceSchema,
+  type BackupImageReference,
+} from "@essential-budget/core/backup-export-image";
+
+export type { RestoreJobsCapability } from "./capability-contracts.js";
+
+export { createHostedRestoreImages } from "./hosted-restore-images.js";
+export type { RestoreImagesCapability } from "./capability-contracts.js";
+
+export type { PersonalExportsCapability } from "./capability-contracts.js";
+export {
+  personalExportRequestSchema,
+  personalExportResultSchema,
+  personalExportContextSchema,
+  personalExportPartSchema,
+  decodePersonalExportPart,
+  type PersonalExportRequest,
+  type PersonalExportResult,
+  type PersonalExportContext,
+  type PersonalExportPart,
+  type PersonalExportReadContext,
+} from "@essential-budget/core/personal-export";
+
+export {
+  createPersonalExportSession,
+  type HeldPersonalExport,
+} from "./personal-export-session.js";
+
+export { createHostedPersonalImageDownload } from "./hosted-personal-image-download.js";
+export type { PersonalImageDownloadsCapability } from "./capability-contracts.js";
+
+export { createBrowserArchiveDelivery } from "./browser-archive-delivery.js";
+export type { PersonalExportSetup } from "./personal-export-setup.js";
+
+export { createRestoreStageSession } from "./restore-stage-session.js";
+export type { HeldRestoreStage } from "./restore-stage-session.js";
+export { createRestoreStageWriter } from "./restore-stage-writer.js";
+export { createBrowserPortableRestore } from "./browser-portable-restore.js";
+export type {
+  PreparedPortableRestore,
+  PortableRestoreProgress,
+  PortableRestoreSubmission,
+} from "./browser-portable-restore.js";
+export type { PortableRecoveryWorkerPort } from "./browser-portable-recovery-worker.js";
+export { createRestoreSetup } from "./restore-setup.js";
+export type {
+  RestoreSetup,
+  RestoreState,
+  RestoreDeviceAdoption,
+} from "./restore-setup.js";
+
+export {
+  createBudgetBackupSetup,
+  type BudgetBackupSetup,
+  type BudgetBackupState,
+} from "./budget-backup-setup.js";
+export {
+  createBudgetExportSetup,
+  type BudgetExportSetup,
+  type BudgetExportState,
+} from "./budget-export-setup.js";
+export type { BudgetBackupScreen } from "./browser-session.js";
+
+export {
+  onboardingCommandSchema,
+  onboardingReceiptSchema,
+  type OnboardingCommand,
+  type OnboardingReceipt,
+} from "@essential-budget/core/onboarding";
+export {
+  budgetNavigationSchema,
+  budgetNavigationCommandSchema,
+  budgetNavigationReceiptSchema,
+  matchesBudgetNavigationReceipt,
+  type BudgetNavigation,
+  type BudgetNavigationCommand,
+  type BudgetNavigationReceipt,
+} from "@essential-budget/core/budget-navigation";
+
+export * from "@essential-budget/core/budget-ownership";
+export {
+  createBudgetEntrySession,
+  type BudgetEntrySession,
+} from "./budget-entry-session.js";
+export type { BudgetEntry } from "@essential-budget/core";
+export type { AccountCollection } from "./account-collection.js";
+export type { AccountViewRow } from "@essential-budget/core";
+export type { BudgetAccountSession } from "./budget-account-session.js";
+export type { AccountDeletionImpact } from "@essential-budget/core";
+export type { CategoryCollection } from "./category-collection.js";
+export type { CategoryViewRow } from "@essential-budget/core";
+export type { BudgetCategorySession } from "./budget-category-session.js";
+
+export type { CategoryDeletionImpact } from "@essential-budget/core";
+export type { FlowDeletionImpact } from "@essential-budget/core";
+
+export {
+  createFlowCollection,
+  type FlowCollection,
+} from "./flow-collection.js";
+export {
+  createBrowserFlowJournal,
+  type FlowMutationJournal,
+} from "./flow-journal.js";
+export {
+  matchesFlowReceipt,
+  initialFlowRecords,
+  applyFlowRead,
+  applyFlowReceipt,
+  revokeFlowRecords,
+  flowMutationResource,
+  optimisticFlowRows,
+  type FlowRecords,
+  type FlowPending,
+  type FlowViewRow,
+  type FlowViewSchedule,
+} from "@essential-budget/core";
+
+export type { BudgetFlowSession } from "./budget-flow-session.js";
+
+export {
+  flowFormBaseline,
+  initialFlowForm,
+  flowFormCategory,
+  flowFormInput,
+  flowFormDirty,
+  flowFormCommand,
+  initialScheduleForm,
+  scheduleFormInput,
+  scheduleFormValidation,
+  type ScheduleFormIssue,
+  scheduleFormPreview,
+  scheduleFormSelection,
+  type FlowFormDraft,
+  type ScheduleFormDraft,
+  type FlowEditorInput,
+  type ScheduleEditorInput,
+} from "@essential-budget/core";
+
+export {
+  defaultFlowGridLayout,
+  reorderFlowGridColumns,
+  resizeFlowGrid,
+  captureFlowGridLayout,
+  type FlowGridLayout,
+  type FlowGridColumn,
+} from "@essential-budget/core/grid-preferences";
+
+export { datePickerSelection, datePickerBounds } from "@essential-budget/core";
+
+export {
+  flowGridRows,
+  filterFlowRows,
+  filterSelectionOptions,
+  type FlowGridRow,
+} from "@essential-budget/core";
+
+export {
+  flowOrderSchema,
+  moveFlowOrder,
+  type FlowOrder,
+} from "@essential-budget/core";

@@ -1,0 +1,348 @@
+id,operation_group,observed_method,observed_pattern_or_intent,disposition,owner_phases,contract_family,reason
+A001,accounts,GET,/budgets/:budgetId/accounts,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A002,accounts,POST,/budgets/:budgetId/accounts,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A003,accounts,PUT,/budgets/:budgetId/accounts/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A004,accounts,DELETE,/budgets/:budgetId/accounts/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A005,admin-consultants,GET,/consultants,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A006,admin-consultants,POST,/consultants,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A007,admin-consultants,GET,/consultants/:id/equity,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A008,admin-support,GET,/tickets,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A009,admin-support,GET,/stats,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A010,admin-support,GET,/tickets/:id,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A011,admin-support,POST,/tickets/:id/messages,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A012,admin-support,PATCH,/tickets/:id,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A013,admin-support,GET,/users/:userId/tickets,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A014,admin-support,GET,/macros,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A015,admin-support,POST,/macros,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A016,admin-support,PATCH,/macros/:id,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A017,admin-support,DELETE,/macros/:id,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A018,admin-support,GET,/tickets/:id/attachments/:aid,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A019,admin-users,POST,/disable,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A020,admin-users,POST,/enable,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A021,ai-usage,GET,/current,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A022,ai-usage,GET,/history,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A023,ai-usage,GET,/stats,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A024,ai-usage,GET,/limit,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A025,auth,GET,operational endpoint 1,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
+A026,auth,GET,operational endpoint 2,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
+A027,auth,GET,operational endpoint 3,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
+A028,backup,POST,/budget/:budgetId/export,replace,05,protection,Versioned encrypted consistent export/restore with recovery verification
+A029,backup,POST,/budget,replace,05,protection,Versioned encrypted consistent export/restore with recovery verification
+A030,blocked-users,GET,/,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A031,blocked-users,POST,/,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A032,blocked-users,DELETE,/:blockedUserId,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A033,budget-analyze,POST,/:budgetId/analyze,adapt,08;09,provider-features,Personal chosen provider; native structured output plus domain validation and reviewed application
+A034,budget-invites,GET,/,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
+A035,budget-invites,POST,/:inviteId/respond,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
+A036,budget-invites,POST,/bulk-respond,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
+A037,budgets-ai,POST,/create-with-ai,adapt,08;09,provider-features,Personal chosen provider; native structured output plus domain validation and reviewed application
+A038,budgets-ai,POST,/match-transactions,adapt,08;09,provider-features,Personal chosen provider; native structured output plus domain validation and reviewed application
+A039,budgets-sharing,POST,/:id/share,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
+A040,budgets-sharing,GET,/:id/shares,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
+A041,budgets-sharing,GET,/:id/assignable-members,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
+A042,budgets-sharing,PATCH,/:id/share/:shareUserId,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
+A043,budgets-sharing,DELETE,/:id/share/:shareUserId,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
+A044,budgets-sharing,GET,/:id/permission,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
+A045,budgets-sharing,POST,/:id/make-public,exclude,01.5,public-and-pooled,Public subscription/gallery/consent state removed under L9/L10
+A046,budgets-sharing,POST,/:id/make-private,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
+A047,budgets-sharing,POST,/:id/make-shared,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
+A048,budgets-sharing,GET,/:id/public,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A049,budgets-sharing,POST,/:id/add-public,exclude,01.5,public-and-pooled,Public subscription/gallery/consent state removed under L9/L10
+A050,budgets-sharing,DELETE,/:id/remove-public,exclude,01.5,public-and-pooled,Public subscription/gallery/consent state removed under L9/L10
+A051,budgets-sharing,GET,/:id/has-added,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
+A052,budgets-sharing,POST,/:id/leave,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
+A053,budgets,GET,/:id/bootstrap,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A054,budgets,GET,/,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A055,budgets,GET,/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A056,budgets,POST,/,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A057,budgets,PUT,/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A058,budgets,PATCH,/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A059,budgets,PATCH,/:id/my-sort,adapt,06,budgeting,Current-user complete ordering via versioned budget.reorder; actual SQL authorization/concurrency/replay and portable-source evidence in 06.2-budget-navigation; retained grid consumer pending
+A060,budgets,DELETE,/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A061,budgets,DELETE,/:id/cascade,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A062,budgets,GET,/:id/owner-count,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A063,bulk-resolution,POST,/budgets/:budgetId/bulk-resolve-transactions,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A064,categories,GET,/budgets/:budgetId/categories,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A065,categories,POST,/budgets/:budgetId/categories,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A066,categories,PUT,/budgets/:budgetId/categories/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A067,categories,DELETE,/budgets/:budgetId/categories/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A068,changes,GET,/budgets/:budgetId/changes,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A069,changes,GET,/budgets/:budgetId/flows/:flowId/changes,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A070,changes,GET,/budgets/:budgetId/flows/:flowId/changes/:position,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A071,changes,POST,/budgets/:budgetId/changes,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A072,changes,PUT,/budgets/:budgetId/changes/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A073,changes,POST,/budgets/:budgetId/changes/:id/transaction,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A074,changes,POST,/budgets/:budgetId/changes/:id/mark-history,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A075,changes,POST,/budgets/:budgetId/changes/:id/restore,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A076,changes,DELETE,/budgets/:budgetId/changes/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A077,changes,DELETE,/budgets/:budgetId/flows/:flowId/changes/:position,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A078,changes,POST,/budgets/:budgetId/flows/events/changes/bulk,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A079,credits,GET,/balance,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A080,credits,GET,/prices,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A081,credits,GET,/can-purchase/:credits,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A082,credits,POST,/consume,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A083,credits,GET,/history,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A084,credits,GET,/purchase-status/:transactionId,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A085,credits,POST,/reconcile/:transactionId,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A086,cron-jobs,POST,/register-app-version,replace,04;12,runtime,Private Broadcast/local bus; SQL jobs; no SSE/cron application server
+A087,errors,POST,/,replace,12,notifications-diagnostics,Recipient-scoped notifications/Web Push/OS or local diagnostics
+A088,errors,GET,/,replace,12,notifications-diagnostics,Recipient-scoped notifications/Web Push/OS or local diagnostics
+A089,flag-budget,POST,/:id/flag,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A090,flows,GET,/budgets/:budgetId/flows,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A091,flows,GET,/budgets/:budgetId/flows/by-account/:accountId,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A092,flows,GET,/budgets/:budgetId/flows/by-category/:categoryId,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A093,flows,PUT,/budgets/:budgetId/flows/reorder,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A094,flows,PUT,/budgets/:budgetId/flows/update-account-refs,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A095,flows,PUT,/budgets/:budgetId/flows/update-category-refs,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A096,flows,GET,/budgets/:budgetId/flows/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A097,flows,POST,/budgets/:budgetId/flows,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A098,flows,PUT,/budgets/:budgetId/flows/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A099,flows,PATCH,/budgets/:budgetId/flows/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A100,flows,POST,/budgets/:budgetId/flows/:id/resolve,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A101,flows,POST,/budgets/:budgetId/flows/:id/resolve-event,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A102,flows,POST,/budgets/:budgetId/flows/:id/delete-position,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A103,flows,POST,/budgets/:budgetId/flows/:id/delete-event,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A104,flows,DELETE,/budgets/:budgetId/flows/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A105,fonts,GET,/validate,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A106,fonts,GET,/search,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A107,fonts,GET,/status,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A108,geolocation,GET,/,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A109,geolocation,POST,/attest,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A110,geolocation,GET,/debug,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A111,history,GET,/budgets/:budgetId/history,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A112,history,GET,/budgets/:budgetId/history/flow/:flowId,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A113,history,GET,/budgets/:budgetId/history/chart,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A114,history,GET,/budgets/:budgetId/history/year/:year,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A115,history,GET,/budgets/:budgetId/history/date-range,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A116,history,POST,/budgets/:budgetId/history,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A117,history,GET,/budgets/:budgetId/history/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A118,history,POST,/budgets/:budgetId/history/:id/undo,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A119,history,DELETE,/budgets/:budgetId/history/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A120,home,GET,/dashboard,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A121,home,GET,/recent-receipts,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A122,home,GET,/recent-shopping-lists,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A123,home,GET,/recent-recipes,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A124,icon-set-download,GET,/:id/download,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A125,icon-set-icons,GET,/:id/icons,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A126,icon-set-icons,GET,/:id/effective-icons,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A127,icon-set-icons,POST,/:id/icons,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A128,icon-set-icons,PUT,/:setId/icons/:iconKey,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A129,icon-set-icons,POST,/:setId/icons/:iconKey/ai-generated,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A130,icon-set-icons,DELETE,/:setId/icons/:iconKey,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A131,icon-set-icons,GET,/:id/overrides,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A132,icon-set-icons,POST,/:id/overrides,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A133,icon-set-icons,DELETE,/:setId/overrides/:overrideId,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A134,icon-set-icons,POST,/:id/icons/:iconId/hide,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A135,icon-set-icons,POST,/:id/icons/:iconId/unhide,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A136,icon-sets,GET,/,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A137,icon-sets,GET,/for-selection,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A138,icon-sets,GET,/public,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A139,icon-sets,GET,/discover/icons,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A140,icon-sets,GET,/discover/sets,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A141,icon-sets,GET,/:id,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A142,icon-sets,GET,/:id/metadata,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A143,icon-sets,GET,/:id/version,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A144,icon-sets,POST,/,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A145,icon-sets,PUT,/:id,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A146,icon-sets,PATCH,/:id,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A147,icon-sets,DELETE,/:id,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A148,icon-sets,POST,/:id/like,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A149,icon-sets,DELETE,/:id/like,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A150,icon-sets,GET,/:id/liked,exclude,01.5,public-and-pooled,Public subscription/gallery/consent state removed under L9/L10
+A151,icon-sets,POST,/:id/icons/:iconId/like,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A152,icon-sets,DELETE,/:id/icons/:iconId/like,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A153,icon-sets,POST,/:id/bookmark,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A154,icon-sets,DELETE,/:id/bookmark,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A155,icon-sets,GET,/:id/bookmarked,exclude,01.5,public-and-pooled,Public subscription/gallery/consent state removed under L9/L10
+A156,icon-sets,POST,/:id/use,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A157,icon-sets,POST,/:id/publish,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A158,icon-sets,GET,/:id/usage,exclude,01.5,commercial,Commercial accounting removed; operational limits enforced separately
+A159,icon-sets,POST,/:id/revoke,exclude,01.5,public-and-pooled,Public ranking/moderation removed
+A160,internal,POST,/sse-publish,replace,04;12,runtime,Private Broadcast/local bus; SQL jobs; no SSE/cron application server
+A161,legal,GET,/consent,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A162,legal,PUT,/consent,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A163,legal,POST,/audit,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A164,legal,GET,/audit,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A165,notifications,GET,/,replace,12,notifications-diagnostics,Recipient-scoped notifications/Web Push/OS or local diagnostics
+A166,notifications,GET,/unread-count,replace,12,notifications-diagnostics,Recipient-scoped notifications/Web Push/OS or local diagnostics
+A167,notifications,PATCH,/read,replace,12,notifications-diagnostics,Recipient-scoped notifications/Web Push/OS or local diagnostics
+A168,notifications,GET,/prefs,replace,12,notifications-diagnostics,Recipient-scoped notifications/Web Push/OS or local diagnostics
+A169,notifications,PUT,/prefs,replace,12,notifications-diagnostics,Recipient-scoped notifications/Web Push/OS or local diagnostics
+A170,onboarding,GET,/themes,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A171,onboarding,GET,/icon-sets,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A172,onboarding,POST,/sample-budget,adapt,06,budgeting,Shared budget.sample and atomic first-budget selection; original web welcome; durable lost-response recovery; see 06.1-onboarding-sample and 06.1-welcome evidence
+A173,onboarding,POST,/complete-welcome,adapt,06,budgeting,Strict onboarding.complete through current-session platform and hosted RPC; idempotent persisted Skip creates no budget; actual SQL and native browser evidence in 06.1-welcome
+A174,plaid-manage,PUT,/accounts/:accountId/link,replace,09,banking,SimpleFIN and file operations replace provider-specific transport
+A175,plaid-manage,DELETE,/accounts/:accountId/link,replace,09,banking,SimpleFIN and file operations replace provider-specific transport
+A176,plaid-manage,POST,/refresh-link-token,replace,09,banking,SimpleFIN and file operations replace provider-specific transport
+A177,plaid-manage,POST,/verify-update,replace,09,banking,SimpleFIN and file operations replace provider-specific transport
+A178,plaid-manage,GET,/recurring,replace,09,banking,SimpleFIN and file operations replace provider-specific transport
+A179,plaid-manage,POST,/recurring/refresh,replace,09,banking,SimpleFIN and file operations replace provider-specific transport
+A180,plaid-manage,DELETE,/items/:itemId,replace,09,banking,SimpleFIN and file operations replace provider-specific transport
+A181,plaid-sync,POST,/transactions/stored,replace,09,banking,SimpleFIN and file operations replace provider-specific transport
+A182,plaid-sync,POST,/transactions,replace,09,banking,SimpleFIN and file operations replace provider-specific transport
+A183,plaid-sync,GET,/balances,replace,09,banking,SimpleFIN and file operations replace provider-specific transport
+A184,plaid,POST,/create-link-token,replace,09,banking,SimpleFIN and file operations replace provider-specific transport
+A185,plaid,POST,/exchange-token,replace,09,banking,SimpleFIN and file operations replace provider-specific transport
+A186,plaid,GET,/accounts,replace,09,banking,SimpleFIN and file operations replace provider-specific transport
+A187,product-mappings,GET,/budgets/:budgetId/product-mappings,adapt,10,product-mappings,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A188,product-mappings,PUT,/budgets/:budgetId/product-mappings,adapt,10,product-mappings,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A189,product-mappings,PUT,/budgets/:budgetId/product-mappings/bulk,adapt,10,product-mappings,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A190,product-mappings,PUT,/budgets/:budgetId/product-mappings/reassign,adapt,10,product-mappings,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A191,product-mappings,POST,/budgets/:budgetId/product-mappings/suggest,adapt,10,product-mappings,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A192,product-mappings,DELETE,/budgets/:budgetId/product-mappings/:mappingId,adapt,10,product-mappings,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A193,profiles,GET,/:username,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A194,profiles,POST,/:username/icon-sets/:iconSetId/like,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A195,profiles,DELETE,/:username/icon-sets/:iconSetId/like,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A196,profiles,POST,/:username/themes/:themeId/like,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A197,profiles,DELETE,/:username/themes/:themeId/like,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A198,profiles,POST,/:username/budgets/:budgetId/like,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A199,profiles,DELETE,/:username/budgets/:budgetId/like,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A200,published,GET,/:slug,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A201,published,GET,/:slug/jsonld,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A202,published,GET,/:slug/images/:imageId/:variant,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A203,publishing,POST,/budgets/:budgetId/shopping-lists/:listId/publish,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A204,publishing,POST,/budgets/:budgetId/recipes/:recipeId/publish,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A205,publishing,DELETE,/budgets/:budgetId/publish/:publishedId,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A206,publishing,POST,/budgets/:budgetId/import,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A207,publishing,GET,/published-by-me,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A208,publishing,DELETE,/published-by-me/:publishedId,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A209,push,POST,/tokens,replace,12,notifications-diagnostics,Recipient-scoped notifications/Web Push/OS or local diagnostics
+A210,push,PUT,/tokens/enabled,replace,12,notifications-diagnostics,Recipient-scoped notifications/Web Push/OS or local diagnostics
+A211,push,DELETE,/tokens,replace,12,notifications-diagnostics,Recipient-scoped notifications/Web Push/OS or local diagnostics
+A212,receipt-sharing,GET,/,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A213,receipt-sharing,PUT,/,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A214,receipts,POST,/budgets/:budgetId/receipts,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A215,receipts,GET,/budgets/:budgetId/receipts,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A216,receipts,GET,/budgets/:budgetId/receipts/quota,exclude,01.5,commercial,Commercial accounting removed; operational limits enforced separately
+A217,receipts,POST,/budgets/:budgetId/receipts/precheck,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A218,receipts,GET,/budgets/:budgetId/receipts/batch/:batchId{[0-9a-fA-F-]{36}},adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A219,receipts,POST,/budgets/:budgetId/receipts/batch/:batchId/complete,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A220,receipts,POST,/budgets/:budgetId/receipts/batch/:batchId/discard-duplicates,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A221,receipts,POST,/budgets/:budgetId/receipts/batch/:batchId/retry-failed,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A222,receipts,GET,/budgets/:budgetId/receipts/batch/:batchId/matched-events,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A223,receipts,POST,/budgets/:budgetId/receipts/batch/:batchId/bulk-attach,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A224,receipts,GET,/budgets/:budgetId/receipts/:receiptId{[0-9a-fA-F-]{36}},adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A225,receipts,GET,/budgets/:budgetId/receipts/:receiptId{[0-9a-fA-F-]{36}}/proposed-association,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A226,receipts,POST,/budgets/:budgetId/receipts/:receiptId{[0-9a-fA-F-]{36}}/proposed-association,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A227,receipts,POST,/budgets/:budgetId/receipts/:receiptId{[0-9a-fA-F-]{36}}/confirm-association,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A228,receipts,GET,/budgets/:budgetId/receipts/:receiptId/image,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A229,receipts,GET,/budgets/:budgetId/receipts/:receiptId/thumbnail,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A230,receipts,PATCH,/budgets/:budgetId/receipts/:receiptId,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A231,receipts,PUT,/budgets/:budgetId/receipts/:receiptId/lines,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A232,receipts,POST,/budgets/:budgetId/receipts/package-reads,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A233,receipts,GET,/budgets/:budgetId/receipts/product-photos/:gtin{[0-9]+},adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A234,receipts,POST,/budgets/:budgetId/receipts/:receiptId{[0-9a-fA-F-]{36}}/lines/:lineNo{[0-9]+}/product-record,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A235,receipts,GET,/budgets/:budgetId/receipts/:receiptId{[0-9a-fA-F-]{36}}/product-records,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A236,receipts,POST,/budgets/:budgetId/receipts/:receiptId{[0-9a-fA-F-]{36}}/mark-reviewed,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A237,receipts,PUT,/budgets/:budgetId/receipts/:receiptId/adjusts,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A238,receipts,GET,/budgets/:budgetId/receipts/:receiptId/refund-suggestion,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A239,receipts,POST,/budgets/:budgetId/receipts/:receiptId/retry-parse,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A240,receipts,POST,/budgets/:budgetId/receipts/:receiptId/keep,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A241,receipts,DELETE,/budgets/:budgetId/receipts/:receiptId,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A242,receipts,GET,/budgets/:budgetId/receipts/:receiptId/suggestions,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A243,receipts,POST,/budgets/:budgetId/receipts/:receiptId/attach,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A244,receipts,POST,/budgets/:budgetId/receipts/:receiptId/detach,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A245,receipts,POST,/budgets/:budgetId/receipts/:receiptId/accept-bnk-offer,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A246,receipts,GET,/budgets/:budgetId/receipts-for-attachment,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A247,receipts,GET,/budgets/:budgetId/receipts-count-for-schedules,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A248,receipts,POST,/budgets/:budgetId/receipts/reconcile-check,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A249,receipts,POST,/budgets/:budgetId/receipts/:receiptId/reconcile,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A250,receipts,POST,/budgets/:budgetId/receipts/:receiptId/reconcile-dismiss,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A251,receipts,GET,/budgets/:budgetId/receipts/tax-report,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A252,receipts,GET,/budgets/:budgetId/receipts/tax-report.csv,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A253,receipts,GET,/budgets/:budgetId/receipts/tax-report.pdf,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A254,receipts,GET,/budgets/:budgetId/receipts/tax-report-images.zip,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A255,receipts,GET,/budgets/:budgetId/receipts/reports/overview,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A256,receipts,GET,/budgets/:budgetId/receipts/reports/spending,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A257,receipts,GET,/budgets/:budgetId/receipts/reports/prices,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A258,receipts,GET,/budgets/:budgetId/receipts/reports/prices/:product,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A259,receipts,GET,/budgets/:budgetId/receipts/reports/stores,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A260,receipts,GET,/budgets/:budgetId/receipts/reports/area,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A261,receipts,GET,/budgets/:budgetId/receipts/reports/area/series/:product,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A262,receipts,GET,/budgets/:budgetId/receipts/sync,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A263,receipts,POST,/budgets/:budgetId/receipts/sync,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A264,receipts,POST,/budgets/:budgetId/receipts/sync/apply,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A265,receipts,GET,/budgets/:budgetId/receipts/reports/recap/year/:year,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A266,receipts,GET,/budgets/:budgetId/receipts/reports/recap/month/:month,adapt,10,receipts,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A267,recipes,GET,/budgets/:budgetId/recipes,adapt,10,recipes,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A268,recipes,POST,/budgets/:budgetId/recipes,adapt,10,recipes,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A269,recipes,POST,/budgets/:budgetId/recipes/import-url,adapt,10,recipes,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A270,recipes,POST,/budgets/:budgetId/recipes/scan,adapt,10,recipes,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A271,recipes,GET,/budgets/:budgetId/recipes/search,adapt,10,recipes,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A272,recipes,GET,/budgets/:budgetId/recipes/:recipeId,adapt,10,recipes,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A273,recipes,PUT,/budgets/:budgetId/recipes/:recipeId,adapt,10,recipes,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A274,recipes,DELETE,/budgets/:budgetId/recipes/:recipeId,adapt,10,recipes,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A275,recipes,PUT,/budgets/:budgetId/recipes/:recipeId/ingredients,adapt,10,recipes,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A276,recipes,POST,/budgets/:budgetId/recipes/:recipeId/images,adapt,10,recipes,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A277,recipes,DELETE,/budgets/:budgetId/recipes/:recipeId/images/:imageId,adapt,10,recipes,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A278,recipes,PUT,/budgets/:budgetId/recipes/:recipeId/images/:imageId/primary,adapt,10,recipes,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A279,recipes,GET,/budgets/:budgetId/recipes/:recipeId/images/:imageId/:variant,adapt,10,recipes,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A280,shopping-lists,GET,/budgets/:budgetId/shopping-lists,adapt,10,shopping-lists,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A281,shopping-lists,GET,/budgets/:budgetId/shopping-lists/autocomplete,adapt,10,shopping-lists,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A282,shopping-lists,POST,/budgets/:budgetId/shopping-lists,adapt,10,shopping-lists,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A283,shopping-lists,GET,/budgets/:budgetId/shopping-lists/:listId,adapt,10,shopping-lists,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A284,shopping-lists,GET,/budgets/:budgetId/shopping-lists/:listId/store-comparison,adapt,10,shopping-lists,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A285,shopping-lists,GET,/budgets/:budgetId/shopping-lists/:listId/budget-forecast,adapt,10,shopping-lists,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A286,shopping-lists,PUT,/budgets/:budgetId/shopping-lists/:listId,adapt,10,shopping-lists,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A287,shopping-lists,DELETE,/budgets/:budgetId/shopping-lists/:listId,adapt,10,shopping-lists,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A288,shopping-lists,POST,/budgets/:budgetId/shopping-lists/:listId/items,adapt,10,shopping-lists,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A289,shopping-lists,PUT,/budgets/:budgetId/shopping-lists/:listId/items/:itemId,adapt,10,shopping-lists,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A290,shopping-lists,DELETE,/budgets/:budgetId/shopping-lists/:listId/items/:itemId,adapt,10,shopping-lists,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A291,shopping-lists,POST,/budgets/:budgetId/shopping-lists/:listId/add-recipes,adapt,10,shopping-lists,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A292,shopping-lists,POST,/budgets/:budgetId/shopping-lists/:listId/add-receipts,adapt,10,shopping-lists,"Preserve personal operation; typed shapes, durable work and budget authorization"
+A293,sse-ping,POST,/ping,replace,04;12,runtime,Private Broadcast/local bus; SQL jobs; no SSE/cron application server
+A294,sse,GET,/stream,replace,04;12,runtime,Private Broadcast/local bus; SQL jobs; no SSE/cron application server
+A295,sse,POST,/ack,replace,04;12,runtime,Private Broadcast/local bus; SQL jobs; no SSE/cron application server
+A296,stats,GET,operational endpoint 1,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A297,stats,GET,operational endpoint 2,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A298,subscription,POST,/webhook,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A299,subscription,POST,/portal,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A300,subscription,GET,/status,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A301,support,POST,/tickets,replace,12,local-diagnostics,Local redacted diagnostics and user-reviewed issue draft replace remote support
+A302,support,GET,/tickets,replace,12,local-diagnostics,Local redacted diagnostics and user-reviewed issue draft replace remote support
+A303,support,GET,/tickets/:id,replace,12,local-diagnostics,Local redacted diagnostics and user-reviewed issue draft replace remote support
+A304,support,POST,/tickets/:id/messages,replace,12,local-diagnostics,Local redacted diagnostics and user-reviewed issue draft replace remote support
+A305,support,POST,/attachments,replace,12,local-diagnostics,Local redacted diagnostics and user-reviewed issue draft replace remote support
+A306,support,GET,/tickets/:id/attachments/:aid,replace,12,local-diagnostics,Local redacted diagnostics and user-reviewed issue draft replace remote support
+A307,support,GET,/profile,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A308,theme-download,GET,/:id/download,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A309,theme-generation,GET,/quota,exclude,01.5,commercial,Commercial accounting removed; operational limits enforced separately
+A310,theme-generation,POST,/theme-colors,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A311,theme-generation,POST,/icon,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A312,theme-generation,POST,/icons,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A313,theme-generation,GET,/icon/fallback,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A314,theme-generation,POST,/icon-set-icon,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A315,themes,GET,/,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A316,themes,GET,/version,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A317,themes,GET,/public,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A318,themes,GET,/discover,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A319,themes,GET,/:id,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A320,themes,GET,/:id/version,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A321,themes,POST,/:id/download,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A322,themes,POST,/,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A323,themes,PUT,/:id,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A324,themes,PATCH,/:id,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A325,themes,DELETE,/:id,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
+A326,themes,POST,/:id/like,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A327,themes,DELETE,/:id/like,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A328,themes,GET,/:id/liked,exclude,01.5,public-and-pooled,Public subscription/gallery/consent state removed under L9/L10
+A329,themes,POST,/:id/bookmark,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A330,themes,DELETE,/:id/bookmark,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A331,themes,GET,/:id/bookmarked,exclude,01.5,public-and-pooled,Public subscription/gallery/consent state removed under L9/L10
+A332,themes,GET,/:id/usage,exclude,01.5,commercial,Commercial accounting removed; operational limits enforced separately
+A333,themes,POST,/:id/revoke,exclude,01.5,public-and-pooled,Public ranking/moderation removed
+A334,users,POST,/login,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
+A335,users,GET,/profile,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A336,users,PUT,/profile,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A337,users,GET,/profile/me,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A338,users,PUT,/profile/me,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A339,users,GET,/settings,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
+A340,users,GET,/bootstrap,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
+A341,users,PATCH,/settings,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
+A342,users,GET,/username,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A343,users,GET,/username/check/:username,exclude,01.5,public-and-pooled,Public catalog/profile or pooled geographic data removed
+A344,users,GET,/sole-owned-budgets,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
+A345,users,DELETE,/account,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
+A346,users,GET,/ugc-consent,exclude,01.5,public-and-pooled,Public subscription/gallery/consent state removed under L9/L10
+A347,users,POST,/ugc-consent,exclude,01.5,public-and-pooled,Public subscription/gallery/consent state removed under L9/L10

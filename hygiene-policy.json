@@ -1,0 +1,210 @@
+{
+  "rules": [
+    {
+      "id": "local-machine-path",
+      "pattern": "(?:/(?:Users|home)/[A-Za-z0-9_.-]+/|[A-Za-z]:\\\\Users\\\\[A-Za-z0-9_.-]+\\\\)",
+      "flags": "",
+      "paths": [".*"],
+      "reason": "Machine-specific home paths must not enter portable artifacts."
+    },
+    {
+      "id": "private-key",
+      "pattern": "-----BEGIN (?:RSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY-----",
+      "flags": "",
+      "paths": [".*"],
+      "reason": "Private key material is never publishable project content."
+    },
+    {
+      "id": "credential-token",
+      "pattern": "\\b(?:sb_secret_|sbp_|gh[pousr]_|github_pat_|sk-proj-)[A-Za-z0-9_-]{20,}\\b",
+      "flags": "",
+      "paths": [".*"],
+      "reason": "Credential-shaped provider and account tokens require removal."
+    },
+    {
+      "id": "signed-token",
+      "pattern": "\\beyJ[A-Za-z0-9_-]{12,}\\.[A-Za-z0-9_-]{12,}\\.[A-Za-z0-9_-]{12,}\\b",
+      "flags": "",
+      "paths": [".*"],
+      "reason": "Inline signed session tokens are prohibited in public source."
+    },
+    {
+      "id": "database-password-url",
+      "pattern": "postgres(?:ql)?://[^\\s:@/]+:[^\\s@{}<>]+@",
+      "flags": "i",
+      "paths": [".*"],
+      "reason": "Connection passwords must remain outside tracked files."
+    },
+    {
+      "id": "cloud-access-key",
+      "pattern": "\\b(?:AKIA|ASIA)[A-Z0-9]{16}\\b",
+      "flags": "",
+      "paths": [".*"],
+      "reason": "Cloud access identifiers are private configuration."
+    },
+    {
+      "id": "development-provenance",
+      "pattern": "(?:generated[-_ ]by|authored[-_ ]by|tools[-_ ]used|co-authored-by)\\s*:|^\\s*(?://|#|<!--|\\*)?\\s*(?:generated|authored|reviewed|verified|created) by (?:an? )?\\S+",
+      "flags": "i",
+      "paths": [".*"],
+      "reason": "Development attribution markers are prohibited by project privacy policy."
+    },
+    {
+      "id": "github-account-url",
+      "pattern": "https?://(?:www\\.)?github\\.com/(?!(?:advisories|oven-sh|ollama|supabase|gtk-rs|tauri-apps|NixOS|rust-lang)(?:/|\\b))(?!(?:date-fns/date-fns/blob/master/docs/unicodeTokens\\.md)(?=[\\s\"\\x27\\x60<>)]|$))[A-Za-z0-9-]+(?:/|\\b)",
+      "flags": "i",
+      "paths": [".*"],
+      "reason": "Only reviewed upstream organization/protocol URLs may appear; developer account links remain private."
+    },
+    {
+      "id": "retired-dependency",
+      "pattern": "\"(?:@(?:clerk|capacitor|paddle)/[^\"\\s]+|plaid|paddle|stripe|socket\\.io(?:-client)?|express|fastify|@nestjs/core)\"\\s*:",
+      "flags": "i",
+      "paths": ["(?:^|/)package\\.json$", "^bun\\.lock$"],
+      "reason": "Retired authentication, mobile wrapper, billing, bank and application-server dependencies are excluded."
+    },
+    {
+      "id": "retired-feature",
+      "pattern": "\\b(?:usage_credits|usageCredits|subscription_tier|subscriptionTier|public_gallery|publicGallery|pooled_receipts|pooledReceipts|business_admin|BusinessAdmin)\\b",
+      "flags": "",
+      "paths": ["^(?:apps/|packages/(?:core|platform)/|supabase/|functions/)"],
+      "reason": "Precise retired product identifiers are forbidden in implementation; ordinary planning, credit-account and subscription terminology remains valid."
+    }
+  ],
+  "brandingFingerprints": [
+    "3381832e7adb78c9658b3801c7162e81e5711f59a8d7656ea9cf5254b83f1953",
+    "5c2b5afd246d253fda185e4c0ca1055a8da0408945b2de4e1dd427d4a0033e73"
+  ],
+  "exceptions": [
+    {
+      "rule": "github-account-url",
+      "path": "packages/feasibility/probes/prepare-age.py",
+      "lineSha256": "c34a015ca530c7d187f9117885dc4a46314528919b1e8221d783e89e2cdf04ab",
+      "reason": "Canonical upstream age release-download URL is an external protocol identifier; no developer account is named."
+    },
+    {
+      "rule": "github-account-url",
+      "path": "config/linux-appimage-tools.json",
+      "lineSha256": "e432e63e1ebaad476cee52910989c43058782d9a875e95b1051d5c84a22ca858",
+      "reason": "Exact pinned AppImage build/runtime asset URL from a verified upstream organization; identifies a supported packaging input and no developer account."
+    },
+    {
+      "rule": "github-account-url",
+      "path": "config/linux-appimage-tools.json",
+      "lineSha256": "2f869b80cac654b378db485e6694df7186e7699079d53d01446ee5a5e6260602",
+      "reason": "Exact pinned AppImage build/runtime asset URL from a verified upstream organization; identifies a supported packaging input and no developer account."
+    },
+    {
+      "rule": "github-account-url",
+      "path": "config/linux-appimage-tools.json",
+      "lineSha256": "ce81798366ea82c5acdbc68c2f69d94915e81b8a3a5d215f98487066ab6d92ab",
+      "reason": "Exact pinned AppImage build/runtime asset URL from a verified upstream organization; identifies a supported packaging input and no developer account."
+    },
+    {
+      "rule": "github-account-url",
+      "path": "config/linux-appimage-tools.json",
+      "lineSha256": "0e46045b592d6b615207c17d04a3dc63a1c602dafe32f2be003578f66f674dd1",
+      "reason": "Exact pinned AppImage build/runtime asset URL from a verified upstream organization; identifies a supported packaging input and no developer account."
+    },
+    {
+      "rule": "github-account-url",
+      "path": "docs/defects/defects.md",
+      "lineSha256": "11f408f940b0236bbf69648404593790615a186d0511b8a0c35ec61ef76b2eb8",
+      "reason": "Exact upstream organization issue documents the observed AppImage binary-format incompatibility; no developer account is identified."
+    },
+    {
+      "rule": "github-account-url",
+      "path": "docs/defects/defects-resolved.md",
+      "lineSha256": "5de4ca9cc2a1f85049cdd8830883dbc77ab9ae8daa23adbe8a60fcfbd37ba2e0",
+      "reason": "Exact upstream organization release identifies the verified HIDAPI dependency source; no developer account is identified."
+    }
+  ],
+  "reviewedBinaries": [
+    {
+      "path": "apps/desktop/src-tauri/icons/icon.ico",
+      "sha256": "b615ba77b87aee9feaa312b2782b2dcc1e344260f0481d66aabd48c3f4c06d91",
+      "reason": "Synthetic project icon; exact bytes and image metadata reviewed for public distribution."
+    },
+    {
+      "path": "apps/desktop/src-tauri/icons/icon.png",
+      "sha256": "3961656ba27c64738b70e545bb51967e2f2a2273290801c55a476571c50ec725",
+      "reason": "Synthetic project icon; exact bytes and image metadata reviewed for public distribution."
+    },
+    {
+      "path": "packages/native-probe/src-tauri/icons/icon.ico",
+      "sha256": "e7fb81405042dd63007e9f6daa57cea87353bfce9b82fcf8624549d6e727a69c",
+      "reason": "Synthetic project icon; exact bytes and image metadata reviewed for public distribution."
+    },
+    {
+      "path": "packages/native-probe/src-tauri/icons/icon.png",
+      "sha256": "69b13f700d628394ac7a7e50edef66c4fa742384e1e59dd3fdb66c90b55c4481",
+      "reason": "Synthetic project icon; exact bytes and image metadata reviewed for public distribution."
+    },
+    {
+      "path": "packages/platform/tests/fixtures/images/animated.webp",
+      "sha256": "cdce806913d6357c868012eb0fbd3fde860bb120d79b75138321e4e5bec1bcea",
+      "reason": "Synthetic color pixels for trusted image validation; inspected dimensions, frame counts and container metadata; no EXIF, profiles, personal data or external source content."
+    },
+    {
+      "path": "packages/platform/tests/fixtures/images/boundary.png",
+      "sha256": "e416f9db8faa1adc5d7317e5c898bd51969d9316d82cfad055c409efe41449fe",
+      "reason": "Synthetic color pixels for trusted image validation; inspected dimensions, frame counts and container metadata; no EXIF, profiles, personal data or external source content."
+    },
+    {
+      "path": "packages/platform/tests/fixtures/images/over-area.png",
+      "sha256": "ccd61c5b0917ff6d044cdb68a9edc6124437b06321ab042fa567cf1cea4dcd1d",
+      "reason": "Synthetic color pixels for trusted image validation; inspected dimensions, frame counts and container metadata; no EXIF, profiles, personal data or external source content."
+    },
+    {
+      "path": "packages/platform/tests/fixtures/images/over-width.png",
+      "sha256": "04095a8e750d57264de2b2e73aa6689a117c2408b7875c0a9b4ed9d7c3acfd16",
+      "reason": "Synthetic color pixels for trusted image validation; inspected dimensions, frame counts and container metadata; no EXIF, profiles, personal data or external source content."
+    },
+    {
+      "path": "packages/platform/tests/fixtures/images/rgb.jpeg",
+      "sha256": "807195059c0573a3adda728dd185aeed708118006c1ac2d14705521f1069424f",
+      "reason": "Synthetic color pixels for trusted image validation; inspected dimensions, frame counts and container metadata; no EXIF, profiles, personal data or external source content."
+    },
+    {
+      "path": "packages/platform/tests/fixtures/images/rgb.png",
+      "sha256": "c3d0dfce5462e113b7caef52a39edfd53de96910ceb76c8a02c43081fbb06036",
+      "reason": "Synthetic color pixels for trusted image validation; inspected dimensions, frame counts and container metadata; no EXIF, profiles, personal data or external source content."
+    },
+    {
+      "path": "packages/platform/tests/fixtures/images/rgb.webp",
+      "sha256": "ea11731b125715541530f3b8974810480cbc458b0a7dc6f0e55108887bc27754",
+      "reason": "Synthetic color pixels for trusted image validation; inspected dimensions, frame counts and container metadata; no EXIF, profiles, personal data or external source content."
+    },
+    {
+      "path": "packages/platform/tests/fixtures/images/animated.png",
+      "sha256": "f2424f837e95640444f07ed485847b6da93beaaebda487354df42e97e7da4248",
+      "reason": "Synthetic two-frame color PNG regression; exact bytes, frame count and metadata inspected; no private content or EXIF/ICC profile."
+    },
+    {
+      "path": "apps/web/public/logo.png",
+      "sha256": "574a37da292ef6fe4c4a4c6c904f3f7feb6f85af9857db75fd2cba3ed025458f",
+      "reason": "Retained product logo visually reviewed; PNG text and EXIF removed without changing image pixels; only IHDR, sRGB, IDAT and IEND chunks remain.",
+      "artifactPaths": ["apps/web/dist/logo.png", "apps/desktop/dist/logo.png"]
+    }
+  ],
+  "reviewedPackageBinaries": [
+    {
+      "workspace": "packages/platform",
+      "package": "@imagemagick/magick-wasm",
+      "version": "0.0.44",
+      "integrity": "sha512-J6oieSjlJzamANwtrNAlO+DKnRm49ILtSIWDhtkGn35f/5zS99AXta2gPsZuG9m2JvQbsu3h3CHe14ViXrFD/Q==",
+      "export": "./magick.wasm",
+      "sha256": "b7d6710436b150dc5bd1ca04d80b6b7614c54854d7470f888f7e69a2a41b00e4",
+      "byteSize": 15447097,
+      "artifactPaths": [
+        "apps/web/dist/assets/magick-pLLSPENt.wasm",
+        "apps/desktop/dist/assets/magick-pLLSPENt.wasm"
+      ],
+      "reason": "Pinned upstream image decoder WASM; exact lock integrity, installed bytes and bundled destination verified without embedding local data.",
+      "notice": {
+        "path": "apps/web/public/image-decoder-notices.txt",
+        "sha256": "bc14d5191f0cd22ef077cb91daca24ec57a221746bc21941fc48b18f5bd8f072"
+      }
+    }
+  ]
+}

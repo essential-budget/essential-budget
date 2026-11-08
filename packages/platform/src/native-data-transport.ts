@@ -1,0 +1,56 @@
+import { platformError } from "@essential-budget/core/errors";
+import type { DataTransport } from "./data-adapter.js";
+import {
+  encodeNativeDataRequest,
+  decodeNativeDataReply,
+} from "./native-data-policy.js";
+
+/** Composition supplies the native invocation; features keep using DataAdapter. */
+export function createNativeDataTransport(effects: {
+  callId(): string;
+  invoke(
+    command: "data_execute",
+    arguments_: { payload: string },
+  ): Promise<unknown>;
+}): DataTransport {
+  return {
+    async execute(call) {
+      // Browser reads and job capabilities are outside the deferred native protocol.
+      if (
+        [
+          "budget.list",
+          "account.list",
+          "account-deletion.read",
+          "category-deletion.read",
+          "flow-deletion.read",
+          "category.list",
+          "flow.list",
+          "job.read",
+          "job.mutate",
+          "search.mutate",
+          "backup.read",
+          "backup.mutate",
+          "backup.list",
+          "backup.jobs",
+          "backup.download.mutate",
+          "backup.export.read",
+        ].includes(call.operation)
+      )
+        throw platformError("capability_unavailable");
+      const callId = effects.callId();
+      const payload = encodeNativeDataRequest({
+        protocolVersion: 1,
+        callId,
+        operation: call.operation,
+        context: call.context,
+        request: call.operation === "bootstrap" ? null : call.request,
+      });
+      call.dispatched();
+      const raw = await effects.invoke("data_execute", { payload });
+      call.signal.throwIfAborted();
+      const reply = decodeNativeDataReply(raw, callId);
+      if (reply.status === "error") throw reply.error;
+      return reply.value;
+    },
+  };
+}

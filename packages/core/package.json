@@ -1,0 +1,369 @@
+{
+  "name": "@essential-budget/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./settings-catalog": {
+      "types": "./dist/settings-catalog.d.ts",
+      "default": "./dist/settings-catalog.js"
+    },
+    "./primitives": {
+      "types": "./dist/primitives.d.ts",
+      "default": "./dist/primitives.js"
+    },
+    "./images": {
+      "types": "./dist/images.d.ts",
+      "default": "./dist/images.js"
+    },
+    "./files": {
+      "types": "./dist/files.d.ts",
+      "default": "./dist/files.js"
+    },
+    "./file-access": {
+      "types": "./dist/file-access.d.ts",
+      "default": "./dist/file-access.js"
+    },
+    "./file-service": {
+      "types": "./dist/file-service.d.ts",
+      "default": "./dist/file-service.js"
+    },
+    "./errors": {
+      "types": "./dist/errors.d.ts",
+      "default": "./dist/errors.js"
+    },
+    "./job-execution": {
+      "types": "./dist/job-execution.d.ts",
+      "default": "./dist/job-execution.js"
+    },
+    "./change-delivery": {
+      "types": "./dist/change-delivery.d.ts",
+      "default": "./dist/change-delivery.js"
+    },
+    "./change-cursor": {
+      "types": "./dist/change-cursor.d.ts",
+      "default": "./dist/change-cursor.js"
+    },
+    "./recovery-keys": {
+      "types": "./dist/recovery-keys.d.ts",
+      "default": "./dist/recovery-keys.js"
+    },
+    "./recovery-enrollment": {
+      "types": "./dist/recovery-enrollment.d.ts",
+      "default": "./dist/recovery-enrollment.js"
+    },
+    "./portable-manifest": {
+      "types": "./dist/portable-manifest.d.ts",
+      "default": "./dist/portable-manifest.js"
+    },
+    "./portable-progress": {
+      "types": "./dist/portable-progress.d.ts",
+      "default": "./dist/portable-progress.js"
+    },
+    "./portable-cipher": {
+      "types": "./dist/portable-cipher.d.ts",
+      "default": "./dist/portable-cipher.js"
+    },
+    "./backup-snapshot": {
+      "types": "./dist/backup-snapshot.d.ts",
+      "default": "./dist/backup-snapshot.js"
+    },
+    "./backup-part": {
+      "types": "./dist/backup-part.d.ts",
+      "default": "./dist/backup-part.js"
+    },
+    "./backup-upload": {
+      "types": "./dist/backup-upload.d.ts",
+      "default": "./dist/backup-upload.js"
+    },
+    "./backup-object": {
+      "types": "./dist/backup-object.d.ts",
+      "default": "./dist/backup-object.js"
+    },
+    "./backup-upload-context": {
+      "types": "./dist/backup-upload-context.d.ts",
+      "default": "./dist/backup-upload-context.js"
+    },
+    "./backup-worker": {
+      "types": "./dist/backup-worker.d.ts",
+      "default": "./dist/backup-worker.js"
+    },
+    "./backup-catalog": {
+      "types": "./dist/backup-catalog.d.ts",
+      "default": "./dist/backup-catalog.js"
+    },
+    "./backup-catalog-work": {
+      "types": "./dist/backup-catalog-work.d.ts",
+      "default": "./dist/backup-catalog-work.js"
+    },
+    "./backup-image-work": {
+      "types": "./dist/backup-image-work.d.ts",
+      "default": "./dist/backup-image-work.js"
+    },
+    "./backup-publication": {
+      "types": "./dist/backup-publication.d.ts",
+      "default": "./dist/backup-publication.js"
+    },
+    "./backup-maintenance": {
+      "types": "./dist/backup-maintenance.d.ts",
+      "default": "./dist/backup-maintenance.js"
+    },
+    "./backup-object-cleanup": {
+      "types": "./dist/backup-object-cleanup.d.ts",
+      "default": "./dist/backup-object-cleanup.js"
+    },
+    "./backup-download-lease": {
+      "types": "./dist/backup-download-lease.d.ts",
+      "default": "./dist/backup-download-lease.js"
+    },
+    "./backup-retirement": {
+      "types": "./dist/backup-retirement.d.ts",
+      "default": "./dist/backup-retirement.js"
+    },
+    "./backup-discard": {
+      "types": "./dist/backup-discard.d.ts",
+      "default": "./dist/backup-discard.js"
+    },
+    "./backup-job": {
+      "types": "./dist/backup-job.d.ts",
+      "default": "./dist/backup-job.js"
+    },
+    "./backup-export-metadata": {
+      "types": "./dist/backup-export-metadata.d.ts",
+      "default": "./dist/backup-export-metadata.js"
+    },
+    "./backup-export-image": {
+      "types": "./dist/backup-export-image.d.ts",
+      "default": "./dist/backup-export-image.js"
+    },
+    "./portable-zip": {
+      "types": "./dist/portable-zip.d.ts",
+      "default": "./dist/portable-zip.js"
+    },
+    "./portable-zip-read": {
+      "types": "./dist/portable-zip-read.d.ts",
+      "default": "./dist/portable-zip-read.js"
+    },
+    "./archive-storage": {
+      "types": "./dist/archive-storage.d.ts",
+      "default": "./dist/archive-storage.js"
+    },
+    "./archive-staging": {
+      "types": "./dist/archive-staging.d.ts",
+      "default": "./dist/archive-staging.js"
+    },
+    "./archive-job-files": {
+      "types": "./dist/archive-job-files.d.ts",
+      "default": "./dist/archive-job-files.js"
+    },
+    "./portable-export": {
+      "types": "./dist/portable-export.d.ts",
+      "default": "./dist/portable-export.js"
+    },
+    "./archive-receipt": {
+      "types": "./dist/archive-receipt.d.ts",
+      "default": "./dist/archive-receipt.js"
+    },
+    "./archive-delivery": {
+      "types": "./dist/archive-delivery.d.ts",
+      "default": "./dist/archive-delivery.js"
+    },
+    "./archive-selection": {
+      "types": "./dist/archive-selection.d.ts",
+      "import": "./dist/archive-selection.js"
+    },
+    "./archive-entry-index": {
+      "types": "./dist/archive-entry-index.d.ts",
+      "import": "./dist/archive-entry-index.js"
+    },
+    "./portable-recovery": {
+      "types": "./dist/portable-recovery.d.ts",
+      "default": "./dist/portable-recovery.js"
+    },
+    "./portable-rows": {
+      "types": "./dist/portable-rows.d.ts",
+      "default": "./dist/portable-rows.js"
+    },
+    "./portable-restore-image": {
+      "types": "./dist/portable-restore-image.d.ts",
+      "default": "./dist/portable-restore-image.js"
+    },
+    "./restore-image-cleanup": {
+      "types": "./dist/restore-image-cleanup.d.ts",
+      "default": "./dist/restore-image-cleanup.js"
+    },
+    "./restore-maintenance": {
+      "types": "./dist/restore-maintenance.d.ts",
+      "default": "./dist/restore-maintenance.js"
+    },
+    "./quantity": {
+      "types": "./dist/quantity.d.ts",
+      "default": "./dist/quantity.js"
+    },
+    "./shopping-closeout": {
+      "types": "./dist/shopping-closeout.d.ts",
+      "default": "./dist/shopping-closeout.js"
+    },
+    "./bank-import-options": {
+      "types": "./dist/bank-import-options.d.ts",
+      "default": "./dist/bank-import-options.js"
+    },
+    "./receipt-proposal": {
+      "types": "./dist/receipt-proposal.d.ts",
+      "default": "./dist/receipt-proposal.js"
+    },
+    "./display-preferences": {
+      "types": "./dist/display-preferences.d.ts",
+      "default": "./dist/display-preferences.js"
+    },
+    "./planner-preferences": {
+      "types": "./dist/planner-preferences.d.ts",
+      "default": "./dist/planner-preferences.js"
+    },
+    "./view-account-reference": {
+      "types": "./dist/view-account-reference.d.ts",
+      "default": "./dist/view-account-reference.js"
+    },
+    "./chart-preferences": {
+      "types": "./dist/chart-preferences.d.ts",
+      "default": "./dist/chart-preferences.js"
+    },
+    "./provider-preferences": {
+      "types": "./dist/provider-preferences.d.ts",
+      "default": "./dist/provider-preferences.js"
+    },
+    "./notification-digest": {
+      "types": "./dist/notification-digest.d.ts",
+      "default": "./dist/notification-digest.js"
+    },
+    "./notification-notice": {
+      "types": "./dist/notification-notice.d.ts",
+      "default": "./dist/notification-notice.js"
+    },
+    "./notification-system": {
+      "types": "./dist/notification-system.d.ts",
+      "default": "./dist/notification-system.js"
+    },
+    "./appearance-values": {
+      "types": "./dist/appearance-values.d.ts",
+      "default": "./dist/appearance-values.js"
+    },
+    "./theme-data": {
+      "types": "./dist/theme-data.d.ts",
+      "default": "./dist/theme-data.js"
+    },
+    "./restore-staging": {
+      "types": "./dist/restore-staging.d.ts",
+      "default": "./dist/restore-staging.js"
+    },
+    "./restore-jobs": {
+      "types": "./dist/restore-jobs.d.ts",
+      "default": "./dist/restore-jobs.js"
+    },
+    "./personal-export": {
+      "types": "./dist/personal-export.d.ts",
+      "default": "./dist/personal-export.js"
+    },
+    "./portable-part-spool": {
+      "types": "./dist/portable-part-spool.d.ts",
+      "default": "./dist/portable-part-spool.js"
+    },
+    "./personal-archive": {
+      "types": "./dist/personal-archive.d.ts",
+      "default": "./dist/personal-archive.js"
+    },
+    "./personal-archive-images": {
+      "types": "./dist/personal-archive-images.d.ts",
+      "default": "./dist/personal-archive-images.js"
+    },
+    "./personal-export-worker": {
+      "types": "./dist/personal-export-worker.d.ts",
+      "default": "./dist/personal-export-worker.js"
+    },
+    "./portable-recovery-worker": {
+      "types": "./dist/portable-recovery-worker.d.ts",
+      "default": "./dist/portable-recovery-worker.js"
+    },
+    "./restore-selection": {
+      "types": "./dist/restore-selection.d.ts",
+      "default": "./dist/restore-selection.js"
+    },
+    "./restore-intent": {
+      "types": "./dist/restore-intent.d.ts",
+      "default": "./dist/restore-intent.js"
+    },
+    "./archive-maintenance": {
+      "types": "./dist/archive-maintenance.d.ts",
+      "default": "./dist/archive-maintenance.js"
+    },
+    "./budget-export-worker": {
+      "types": "./dist/budget-export-worker.d.ts",
+      "default": "./dist/budget-export-worker.js"
+    },
+    "./budget-backup-controls": {
+      "types": "./dist/budget-backup-controls.d.ts",
+      "default": "./dist/budget-backup-controls.js"
+    },
+    "./recovery-rotation": {
+      "types": "./dist/recovery-rotation.d.ts",
+      "default": "./dist/recovery-rotation.js"
+    },
+    "./backup-capacity": {
+      "types": "./dist/backup-capacity.d.ts",
+      "default": "./dist/backup-capacity.js"
+    },
+    "./onboarding-categories": {
+      "types": "./dist/onboarding-categories.d.ts",
+      "default": "./dist/onboarding-categories.js"
+    },
+    "./onboarding": {
+      "types": "./dist/onboarding.d.ts",
+      "default": "./dist/onboarding.js"
+    },
+    "./budget-navigation": {
+      "types": "./dist/budget-navigation.d.ts",
+      "default": "./dist/budget-navigation.js"
+    },
+    "./budget-navigation-state": {
+      "types": "./dist/budget-navigation-state.d.ts",
+      "default": "./dist/budget-navigation-state.js"
+    },
+    "./budget-form": {
+      "types": "./dist/budget-form.d.ts",
+      "default": "./dist/budget-form.js"
+    },
+    "./budget-ownership": {
+      "types": "./dist/budget-ownership.d.ts",
+      "default": "./dist/budget-ownership.js"
+    },
+    "./grid-preferences": {
+      "types": "./dist/grid-preferences.d.ts",
+      "default": "./dist/grid-preferences.js"
+    },
+    "./budget-grid": {
+      "types": "./dist/budget-grid.d.ts",
+      "default": "./dist/budget-grid.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-library.mjs",
+    "lint": "eslint .",
+    "type-check": "tsc --project tsconfig.json && tsc --project tsconfig.tests.json"
+  },
+  "dependencies": {
+    "@date-fns/utc": "2.1.1",
+    "date-fns": "4.4.0",
+    "date-fns-tz": "3.2.0",
+    "decimal.js": "10.6.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "fast-check": "4.10.2",
+    "vitest": "5.0.4"
+  },
+  "license": "MIT"
+}

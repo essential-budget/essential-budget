@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Recovery Worker fixture</title>
+  </head>
+  <body>
+    <button id="prepare">Prepare synthetic key</button>
+    <button id="verify">Verify synthetic key</button>
+    <button id="wrong">Try wrong passphrase</button>
+    <button id="cancel">Cancel operation</button>
+    <button id="group">Change synthetic group</button>
+    <output id="result">idle</output>
+    <output id="ticks">0</output>
+    <output id="workers">0/0</output>
+    <script type="module" src="./recovery-harness.ts"></script>
+  </body>
+</html>

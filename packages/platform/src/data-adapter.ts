@@ -1,0 +1,863 @@
+import {
+  flowDeletionRequestSchema,
+  flowDeletionImpactSchema,
+  matchesFlowDeletionImpact,
+  categoryDeletionRequestSchema,
+  categoryDeletionImpactSchema,
+  matchesCategoryDeletionImpact,
+  accountDeletionRequestSchema,
+  accountDeletionImpactSchema,
+  matchesAccountDeletionImpact,
+  budgetContentsRequestSchema,
+  accountListResultSchema,
+  categoryListResultSchema,
+  flowListResultSchema,
+  matchesBudgetContentsRequest,
+} from "@essential-budget/core";
+import {
+  budgetOwnershipRequestSchema,
+  budgetOwnershipSchema,
+  matchesBudgetOwnership,
+} from "@essential-budget/core/budget-ownership";
+import {
+  budgetNavigationSchema,
+  budgetNavigationCommandSchema,
+  budgetNavigationReceiptSchema,
+  matchesBudgetNavigationReceipt,
+} from "@essential-budget/core/budget-navigation";
+import {
+  onboardingCommandSchema,
+  onboardingReceiptSchema,
+  matchesOnboardingReceipt,
+} from "@essential-budget/core/onboarding";
+import {
+  personalExportRequestSchema,
+  personalExportResultSchema,
+  requirePersonalExportResult,
+} from "@essential-budget/core/personal-export";
+import {
+  restoreCommitRequestSchema,
+  restoreCommitReceiptSchema,
+  restoreJobReadRequestSchema,
+  restoreJobResultSchema,
+  requireRestoreJobResult,
+} from "@essential-budget/core/restore-jobs";
+import {
+  restoreAdmissionSchema,
+  requireRestoreAdmission,
+} from "@essential-budget/core/restore-intent";
+import {
+  restoreStageRequestSchema,
+  restoreStageResultSchema,
+  requireRestoreStageResult,
+} from "@essential-budget/core/restore-staging";
+import {
+  backupExportRequestSchema,
+  backupExportResultSchema,
+  requireBackupExportResult,
+} from "@essential-budget/core/backup-export-metadata";
+import {
+  backupDownloadLeaseRequestSchema,
+  backupDownloadLeaseResultSchema,
+  requireBackupDownloadLease,
+} from "@essential-budget/core/backup-download-lease";
+import {
+  recoveryKeyRotationSchema,
+  recoveryKeyRotationReceiptSchema,
+  matchesRecoveryKeyRotation,
+} from "@essential-budget/core/recovery-rotation";
+import {
+  recoveryKeyReadRequestSchema,
+  recoveryKeyReadResultSchema,
+  recoveryKeyEnrollmentSchema,
+  recoveryKeyEnrollmentReceiptSchema,
+  matchesRecoveryKeyRead,
+  matchesRecoveryKeyEnrollment,
+} from "@essential-budget/core/recovery-enrollment";
+import {
+  changeReadRequestSchema,
+  changeReadResultSchema,
+} from "@essential-budget/core/change-cursor";
+import { matchesChangeRead } from "./change-read-policy.js";
+import type { z } from "zod";
+import {
+  backupReadRequestSchema,
+  backupGenerationSchema,
+  backupCreateRequestSchema,
+  backupOperationReceiptSchema,
+  backupListRequestSchema,
+  backupGenerationPageSchema,
+  backupJobPageSchema,
+  matchesBackupRead,
+  matchesBackupGenerationPage,
+  matchesBackupJobPage,
+  bootstrapSchema,
+  budgetCommandSchema,
+  budgetMutationResultSchema,
+  budgetListResultSchema,
+  jobReadRequestSchema,
+  jobStatusSchema,
+  jobCancelRequestSchema,
+  jobCancellationResultSchema,
+  searchReindexRequestSchema,
+  searchReindexReceiptSchema,
+  isDataMutation,
+  matchesBudgetReceipt,
+  matchesAccountReceipt,
+  matchesCategoryReceipt,
+  matchesFlowReceipt,
+  accountCommandSchema,
+  accountMutationResultSchema,
+  categoryCommandSchema,
+  categoryMutationResultSchema,
+  flowCommandSchema,
+  flowMutationResultSchema,
+  transactionCommandSchema,
+  transactionMutationResultSchema,
+  occurrenceCommandSchema,
+  occurrenceMutationResultSchema,
+  resolutionCommandSchema,
+  resolutionMutationResultSchema,
+  connectionContextSchema,
+  sessionContextSchema,
+  sameConnection,
+  type ConnectionContext,
+  type SessionContext,
+  type DataOperation,
+} from "@essential-budget/core";
+import {
+  platformError,
+  platformErrorSchema,
+} from "@essential-budget/core/errors";
+import { interruptible } from "./async-request.js";
+import { transportFailure } from "./database-errors.js";
+import {
+  dataRequestTimeout,
+  dataTimeout,
+  matchesDataReceipt,
+  matchesJobResponse,
+} from "./data-policy.js";
+import type { AdapterScope } from "./adapter-scope.js";
+import type {
+  CapabilityOptions as OperationOptions,
+  BackupManagementCapability,
+  RestoreStagingCapability,
+  RestoreJobsCapability,
+  RestoreAdmissionCapability,
+  PersonalExportsCapability,
+  BackupDownloadLeaseCapability,
+  BackupExportMetadataCapability,
+  JobCapability,
+  RecoveryKeysCapability,
+} from "./capability-contracts.js";
+
+export interface DataTransport {
+  execute(call: {
+    operation: DataOperation;
+    context: Readonly<ConnectionContext> | Readonly<SessionContext>;
+    request: unknown;
+    signal: AbortSignal;
+    // Called immediately before the first effect that could commit a write.
+    dispatched(): void;
+  }): Promise<unknown>;
+}
+
+/** Shared validation, session isolation and cleanup for both concrete transports. */
+export function createDataAdapter(input: {
+  connection: ConnectionContext;
+  scope: AdapterScope;
+  transport: DataTransport;
+  timeoutMs?: number;
+}) {
+  const selected = connectionContextSchema.safeParse(input.connection);
+  if (!selected.success) throw platformError("invalid_input");
+  const bound = Object.freeze(selected.data);
+  const timeoutMs = dataTimeout(input.timeoutMs);
+  const { scope, transport } = input;
+  scope.captureConnection(bound);
+
+  async function run<Output>(
+    expected: ConnectionContext | SessionContext,
+    operation: DataOperation,
+    request: unknown,
+    schema: z.ZodType<Output>,
+    options: OperationOptions,
+    requestId?: string,
+  ): Promise<Output> {
+    const mutation = isDataMutation(operation);
+    const sessionRequired = operation !== "bootstrap";
+    let dispatched = false;
+    let timedOut = false;
+    const controller = new AbortController();
+    const abort = () => controller.abort();
+    const signals: AbortSignal[] = [];
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let admission: { release(): void } | undefined;
+    try {
+      const parsedContext = sessionRequired
+        ? sessionContextSchema.safeParse(expected)
+        : connectionContextSchema.safeParse(expected);
+      if (!parsedContext.success) throw platformError("invalid_input");
+      const context = Object.freeze(parsedContext.data);
+      if (!sameConnection(bound, context)) throw platformError("cancelled");
+      const lease = sessionRequired
+        ? scope.captureSession(sessionContextSchema.parse(context))
+        : scope.captureConnection(context);
+      signals.push(lease.signal);
+      if (options.signal) signals.push(options.signal);
+      for (const signal of signals) {
+        signal.addEventListener("abort", abort, { once: true });
+        if (signal.aborted) controller.abort();
+      }
+      if (controller.signal.aborted) throw platformError("cancelled");
+      if (
+        bound.mode !== "hosted" &&
+        (operation === "bootstrap.refresh" ||
+          operation.startsWith("onboarding.") ||
+          operation.startsWith("budget-navigation.") ||
+          operation === "budget-ownership.read" ||
+          operation === "account-deletion.read" ||
+          operation === "category-deletion.read" ||
+          operation === "flow-deletion.read" ||
+          operation === "account.list" ||
+          operation === "category.list" ||
+          operation === "flow.list" ||
+          operation.startsWith("backup.") ||
+          operation.startsWith("restore.") ||
+          operation.startsWith("personal.export.") ||
+          operation.startsWith("recovery-key."))
+      )
+        throw platformError("capability_unavailable");
+      admission = scope.acquireData(bound);
+      const deadline = dataRequestTimeout(bound.mode, operation, timeoutMs);
+      if (deadline !== undefined)
+        timer = setTimeout(() => {
+          if (!controller.signal.aborted) {
+            timedOut = true;
+            controller.abort();
+          }
+        }, deadline);
+      const raw = await interruptible(
+        transport.execute({
+          operation,
+          context,
+          request,
+          signal: controller.signal,
+          dispatched: () => {
+            if (controller.signal.aborted) throw platformError("cancelled");
+            dispatched = true;
+          },
+        }),
+        controller.signal,
+      );
+      if (controller.signal.aborted) throw platformError("cancelled");
+      if (sessionRequired)
+        scope.captureSession(sessionContextSchema.parse(context));
+      else scope.captureConnection(context);
+      const result = schema.safeParse(raw);
+      if (!result.success)
+        throw platformError(
+          mutation ? "transport_outcome_unknown" : "retry_later",
+        );
+      if (
+        (operation === "bootstrap" || operation === "bootstrap.refresh") &&
+        bootstrapSchema.parse(result.data).mode !== bound.mode
+      )
+        throw platformError("capability_unavailable");
+      if (
+        operation === "flow-deletion.read" &&
+        !matchesFlowDeletionImpact(request, result.data)
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "category-deletion.read" &&
+        !matchesCategoryDeletionImpact(request, result.data)
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "account-deletion.read" &&
+        !matchesAccountDeletionImpact(request, result.data)
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "budget-ownership.read" &&
+        !matchesBudgetOwnership(request, result.data)
+      )
+        throw platformError("retry_later");
+      if (
+        (operation === "account.list" ||
+          operation === "category.list" ||
+          operation === "flow.list") &&
+        !matchesBudgetContentsRequest(request, result.data)
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "budget-navigation.mutate" &&
+        !matchesBudgetNavigationReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "onboarding.mutate" &&
+        !matchesOnboardingReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "account.mutate" &&
+        !matchesAccountReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "category.mutate" &&
+        !matchesCategoryReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "flow.mutate" &&
+        !matchesFlowReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "budget.mutate" &&
+        !matchesBudgetReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        (operation === "job.read" || operation === "job.mutate") &&
+        !matchesJobResponse(operation, request, result.data)
+      ) {
+        throw platformError(
+          mutation ? "transport_outcome_unknown" : "retry_later",
+        );
+      }
+      if (
+        operation === "changes.read" &&
+        !matchesChangeRead(request, result.data)
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "recovery-key.read" &&
+        !matchesRecoveryKeyRead(
+          recoveryKeyReadRequestSchema.parse(request),
+          recoveryKeyReadResultSchema.parse(result.data),
+        )
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "recovery-key.mutate" &&
+        !matchesRecoveryKeyEnrollment(
+          recoveryKeyEnrollmentSchema.parse(request),
+          recoveryKeyEnrollmentReceiptSchema.parse(result.data),
+        )
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "recovery-key.rotate.mutate" &&
+        !matchesRecoveryKeyRotation(
+          recoveryKeyRotationSchema.parse(request),
+          recoveryKeyRotationReceiptSchema.parse(result.data),
+        )
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        (operation === "backup.read" &&
+          !matchesBackupRead(request, result.data)) ||
+        (operation === "backup.list" &&
+          !matchesBackupGenerationPage(request, result.data)) ||
+        (operation === "backup.jobs" &&
+          !matchesBackupJobPage(request, result.data))
+      )
+        throw platformError("retry_later");
+      if (operation === "backup.export.read") {
+        try {
+          requireBackupExportResult(request, result.data);
+        } catch {
+          throw platformError("retry_later");
+        }
+      }
+      if (operation === "restore.admission.read") {
+        try {
+          requireRestoreAdmission(request, result.data);
+        } catch {
+          throw platformError("retry_later");
+        }
+      }
+      if (operation === "restore.result.read") {
+        try {
+          requireRestoreJobResult(
+            request,
+            result.data,
+            sessionContextSchema.parse(context).userId,
+          );
+        } catch {
+          throw platformError("retry_later");
+        }
+      }
+      if (
+        operation === "personal.export.read" ||
+        operation === "personal.export.mutate"
+      ) {
+        try {
+          requirePersonalExportResult(
+            request,
+            result.data,
+            sessionContextSchema.parse(context).userId,
+          );
+        } catch {
+          throw platformError(
+            mutation ? "transport_outcome_unknown" : "retry_later",
+          );
+        }
+      } else if (operation === "restore.stage.mutate") {
+        try {
+          requireRestoreStageResult(request, result.data);
+        } catch {
+          throw platformError("transport_outcome_unknown");
+        }
+      } else if (operation === "backup.download.mutate") {
+        try {
+          requireBackupDownloadLease(request, result.data);
+        } catch {
+          throw platformError("transport_outcome_unknown");
+        }
+      } else if (requestId !== undefined) {
+        if (!matchesDataReceipt(result.data, requestId))
+          throw platformError("transport_outcome_unknown");
+      }
+      return result.data;
+    } catch (error) {
+      const failure = platformErrorSchema.safeParse(error);
+      if (
+        controller.signal.aborted ||
+        (failure.success && failure.data.code === "cancelled")
+      )
+        throw transportFailure({
+          operation: mutation ? "mutation" : "read",
+          dispatched,
+          cancelled: !timedOut,
+          ...(requestId === undefined ? {} : { requestId }),
+        });
+      if (failure.success) throw platformError(failure.data.code, requestId);
+      throw transportFailure({
+        operation: mutation ? "mutation" : "read",
+        dispatched,
+        cancelled: false,
+        ...(requestId === undefined ? {} : { requestId }),
+      });
+    } finally {
+      clearTimeout(timer);
+      for (const signal of signals) signal.removeEventListener("abort", abort);
+      controller.abort();
+      admission?.release();
+    }
+  }
+
+  function mutation<
+    Input extends { requestId: string },
+    Output extends { requestId: string },
+  >(
+    operation: Extract<DataOperation, `${string}.mutate`>,
+    requestSchema: z.ZodType<Input>,
+    resultSchema: z.ZodType<Output>,
+  ) {
+    return (
+      context: SessionContext,
+      request: Input,
+      options: OperationOptions = {},
+    ): Promise<Output> => {
+      const parsed = requestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        operation,
+        parsed.data,
+        resultSchema,
+        options,
+        parsed.data.requestId,
+      );
+    };
+  }
+  const jobs: JobCapability = {
+    read(context, request, options = {}) {
+      const parsed = jobReadRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(context, "job.read", parsed.data, jobStatusSchema, options);
+    },
+    cancel: mutation(
+      "job.mutate",
+      jobCancelRequestSchema,
+      jobCancellationResultSchema,
+    ),
+  };
+  const personalExports: PersonalExportsCapability = {
+    execute(context, request, options = {}) {
+      const parsed = personalExportRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        parsed.data.operation === "read" || parsed.data.operation === "context"
+          ? "personal.export.read"
+          : "personal.export.mutate",
+        parsed.data,
+        personalExportResultSchema,
+        options,
+        parsed.data.operation === "begin" ? parsed.data.requestId : undefined,
+      );
+    },
+  };
+  const restoreAdmission: RestoreAdmissionCapability = {
+    resolve(context, request, options = {}) {
+      const parsed = restoreCommitRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "restore.admission.read",
+        parsed.data,
+        restoreAdmissionSchema,
+        options,
+      );
+    },
+  };
+  const restoreJobs: RestoreJobsCapability = {
+    commit: mutation(
+      "restore.commit.mutate",
+      restoreCommitRequestSchema,
+      restoreCommitReceiptSchema,
+    ),
+    read(context, request, options = {}) {
+      const parsed = restoreJobReadRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "restore.result.read",
+        parsed.data,
+        restoreJobResultSchema,
+        options,
+      );
+    },
+  };
+  const restoreStaging: RestoreStagingCapability = {
+    stage(context, request, options = {}) {
+      const parsed = restoreStageRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "restore.stage.mutate",
+        parsed.data,
+        restoreStageResultSchema,
+        options,
+        parsed.data.operation === "begin" ? parsed.data.requestId : undefined,
+      );
+    },
+  };
+  const backupExports: BackupExportMetadataCapability = {
+    read(context, request, options = {}) {
+      const parsed = backupExportRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "backup.export.read",
+        parsed.data,
+        backupExportResultSchema,
+        options,
+      );
+    },
+  };
+  const backupDownloads: BackupDownloadLeaseCapability = {
+    lease(context, request, options = {}) {
+      const parsed = backupDownloadLeaseRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "backup.download.mutate",
+        parsed.data,
+        backupDownloadLeaseResultSchema,
+        options,
+        parsed.data.operation === "begin" ? parsed.data.requestId : undefined,
+      );
+    },
+  };
+  const backups: BackupManagementCapability = {
+    read(context, request, options = {}) {
+      const parsed = backupReadRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "backup.read",
+        parsed.data,
+        backupGenerationSchema,
+        options,
+      );
+    },
+    create: mutation(
+      "backup.mutate",
+      backupCreateRequestSchema,
+      backupOperationReceiptSchema,
+    ),
+    list(context, request, options = {}) {
+      const parsed = backupListRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "backup.list",
+        parsed.data,
+        backupGenerationPageSchema,
+        options,
+      );
+    },
+    jobs(context, request, options = {}) {
+      const parsed = backupListRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "backup.jobs",
+        parsed.data,
+        backupJobPageSchema,
+        options,
+      );
+    },
+  };
+  const recoveryKeys: RecoveryKeysCapability = {
+    read(context, request, options = {}) {
+      const parsed = recoveryKeyReadRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "recovery-key.read",
+        parsed.data,
+        recoveryKeyReadResultSchema,
+        options,
+      );
+    },
+    enroll: mutation(
+      "recovery-key.mutate",
+      recoveryKeyEnrollmentSchema,
+      recoveryKeyEnrollmentReceiptSchema,
+    ),
+    rotate: mutation(
+      "recovery-key.rotate.mutate",
+      recoveryKeyRotationSchema,
+      recoveryKeyRotationReceiptSchema,
+    ),
+  };
+  return {
+    backupDownloads,
+    backupExports,
+    restoreStaging,
+    restoreJobs,
+    restoreAdmission,
+    personalExports,
+    backups,
+    recoveryKeys,
+    jobs,
+    requestReindex: mutation(
+      "search.mutate",
+      searchReindexRequestSchema,
+      searchReindexReceiptSchema,
+    ),
+    bootstrap: (context: ConnectionContext, options: OperationOptions = {}) =>
+      run(context, "bootstrap", undefined, bootstrapSchema, options),
+    refreshBootstrap: (
+      context: SessionContext,
+      options: OperationOptions = {},
+    ) => run(context, "bootstrap.refresh", undefined, bootstrapSchema, options),
+    readChanges(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = changeReadRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "changes.read",
+        parsed.data,
+        changeReadResultSchema,
+        options,
+      );
+    },
+    listBudgets: (context: SessionContext, options: OperationOptions = {}) =>
+      run(context, "budget.list", {}, budgetListResultSchema, options),
+    listAccounts(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = budgetContentsRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "account.list",
+        parsed.data,
+        accountListResultSchema,
+        options,
+      );
+    },
+    listCategories(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = budgetContentsRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "category.list",
+        parsed.data,
+        categoryListResultSchema,
+        options,
+      );
+    },
+    listFlows(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = budgetContentsRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "flow.list",
+        parsed.data,
+        flowListResultSchema,
+        options,
+      );
+    },
+    readFlowDeletionImpact(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = flowDeletionRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "flow-deletion.read",
+        parsed.data,
+        flowDeletionImpactSchema,
+        options,
+      );
+    },
+    readCategoryDeletionImpact(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = categoryDeletionRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "category-deletion.read",
+        parsed.data,
+        categoryDeletionImpactSchema,
+        options,
+      );
+    },
+    readAccountDeletionImpact(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = accountDeletionRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "account-deletion.read",
+        parsed.data,
+        accountDeletionImpactSchema,
+        options,
+      );
+    },
+    readBudgetOwnership(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = budgetOwnershipRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "budget-ownership.read",
+        parsed.data,
+        budgetOwnershipSchema,
+        options,
+      );
+    },
+    readBudgetNavigation: (
+      context: SessionContext,
+      options: OperationOptions = {},
+    ) =>
+      run(
+        context,
+        "budget-navigation.read",
+        {},
+        budgetNavigationSchema,
+        options,
+      ),
+    mutateBudgetNavigation: mutation(
+      "budget-navigation.mutate",
+      budgetNavigationCommandSchema,
+      budgetNavigationReceiptSchema,
+    ),
+    completeOnboarding: mutation(
+      "onboarding.mutate",
+      onboardingCommandSchema,
+      onboardingReceiptSchema,
+    ),
+    mutateBudget: mutation(
+      "budget.mutate",
+      budgetCommandSchema,
+      budgetMutationResultSchema,
+    ),
+    mutateAccount: mutation(
+      "account.mutate",
+      accountCommandSchema,
+      accountMutationResultSchema,
+    ),
+    mutateCategory: mutation(
+      "category.mutate",
+      categoryCommandSchema,
+      categoryMutationResultSchema,
+    ),
+    mutateFlow: mutation(
+      "flow.mutate",
+      flowCommandSchema,
+      flowMutationResultSchema,
+    ),
+    mutateTransaction: mutation(
+      "transaction.mutate",
+      transactionCommandSchema,
+      transactionMutationResultSchema,
+    ),
+    mutateOccurrence: mutation(
+      "occurrence.mutate",
+      occurrenceCommandSchema,
+      occurrenceMutationResultSchema,
+    ),
+    mutateResolution: mutation(
+      "resolution.mutate",
+      resolutionCommandSchema,
+      resolutionMutationResultSchema,
+    ),
+  };
+}
+export type DataAdapter = ReturnType<typeof createDataAdapter>;

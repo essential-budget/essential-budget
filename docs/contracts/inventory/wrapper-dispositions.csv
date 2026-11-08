@@ -1,0 +1,90 @@
+id,callsite_responsibility,observed_api,disposition,owner_phases,replacement
+W001,AboutPage,Browser.open,replace,03;12,Validated browser link or Tauri external opener; no credentials or unchecked schemes
+W002,AboutPage,Browser.open,replace,03;12,Validated browser link or Tauri external opener; no credentials or unchecked schemes
+W003,AboutPage,Browser.open,replace,03;12,Validated browser link or Tauri external opener; no credentials or unchecked schemes
+W004,AboutPage,Browser.open,replace,03;12,Validated browser link or Tauri external opener; no credentials or unchecked schemes
+W005,AboutPage,Browser.open,replace,03;12,Validated browser link or Tauri external opener; no credentials or unchecked schemes
+W006,App,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W007,App,Capacitor.isPluginAvailable,replace,03;04,Explicit platform capabilities; no runtime string checks in feature code
+W008,App,StatusBar.setStyle,replace,01.4;03,01.4 implements shared browser theme-color updates and physical safe-area CSS with real-browser regressions; native window capabilities and installed-device evidence remain 03/14.
+W009,App,StatusBar.setStyle,replace,01.4;03,01.4 implements shared browser theme-color updates and physical safe-area CSS with real-browser regressions; native window capabilities and installed-device evidence remain 03/14.
+W010,App,Capacitor.isPluginAvailable,replace,03;04,Explicit platform capabilities; no runtime string checks in feature code
+W011,App,StatusBar.setStyle,replace,01.4;03,01.4 implements shared browser theme-color updates and physical safe-area CSS with real-browser regressions; native window capabilities and installed-device evidence remain 03/14.
+W012,App,StatusBar.setStyle,replace,01.4;03,01.4 implements shared browser theme-color updates and physical safe-area CSS with real-browser regressions; native window capabilities and installed-device evidence remain 03/14.
+W013,App,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W014,AppContext,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W015,AppContext,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W016,AppContext,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W017,AppContext,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W018,AppContext,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W019,AppContext,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W020,PlatformService,Capacitor.isNativePlatform,replace,03;04,Explicit platform capabilities; no runtime string checks in feature code
+W021,PlatformService,Capacitor.isNativePlatform,replace,03;04,Explicit platform capabilities; no runtime string checks in feature code
+W022,PlatformService,Capacitor.getPlatform,replace,03;04,Explicit platform capabilities; no runtime string checks in feature code
+W023,AuthService,FirebaseAuthentication.signInWithGoogle,replace,07,Supabase email/password online or implicit local identity; no social native plugin
+W024,AuthService,FirebaseAuthentication.signInWithApple,replace,07,Supabase email/password online or implicit local identity; no social native plugin
+W025,useDateFormat,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W026,useDateFormat,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W027,useFontSize,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W028,useFontSize,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W029,StorageUtils,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W030,StorageUtils,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W031,StorageUtils,Preferences.remove,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W032,StorageUtils,Preferences.keys,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W033,StorageUtils,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W034,StorageUtils,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W035,StorageUtils,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W036,StorageUtils,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W037,StorageUtils,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W038,StorageUtils,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W039,StorageUtils,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W040,StorageUtils,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W041,StorageUtils,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W042,StorageUtils,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W043,StorageUtils,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W044,StorageUtils,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W045,StorageUtils,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W046,StorageUtils,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W047,StorageUtils,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W048,StorageUtils,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W049,StorageUtils,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W050,StorageUtils,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W051,StorageUtils,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W052,StorageUtils,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W053,StorageUtils,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W054,StorageUtils,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W055,StorageUtils,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W056,StorageUtils,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W057,StorageUtils,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W058,StorageUtils,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W059,StorageUtils,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W060,StorageUtils,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W061,StorageUtils,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W062,StorageUtils,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W063,StorageUtils,Preferences.remove,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W064,StorageUtils,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W065,StorageUtils,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W066,StorageUtils,Preferences.remove,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W067,StorageUtils,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W068,StorageUtils,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W069,StorageUtils,Preferences.clear,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W070,TabsContainer,Capacitor.isNativePlatform,replace,03;04,Explicit platform capabilities; no runtime string checks in feature code
+W071,HistoryPage,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W072,HistoryPage,Preferences.get,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W073,HistoryPage,Preferences.set,replace,04;06,Scoped personal settings and namespaced local UI preference cache; no global clear or secret storage
+W074,ScanReceiptMenu,Capacitor.isNativePlatform,replace,03;04,Explicit platform capabilities; no runtime string checks in feature code
+W075,useHasCamera,Capacitor.isNativePlatform,replace,03;04,Explicit platform capabilities; no runtime string checks in feature code
+W076,useHasCamera,Capacitor.isNativePlatform,replace,03;04,Explicit platform capabilities; no runtime string checks in feature code
+W077,useReceiptCapture,Capacitor.isNativePlatform,replace,03;04,Explicit platform capabilities; no runtime string checks in feature code
+W078,useReceiptCapture,Camera.getPhoto,replace,03;10,Browser media/capture/file picker and desktop supported camera/file capabilities; cancel and permission states
+W079,useReceiptCapture,Capacitor.isNativePlatform,replace,03;04,Explicit platform capabilities; no runtime string checks in feature code
+W080,useReceiptCapture,Camera.pickImages,replace,03;10,Browser media/capture/file picker and desktop supported camera/file capabilities; cancel and permission states
+W081,useReceiptCapture,Camera.getPhoto,replace,03;10,Browser media/capture/file picker and desktop supported camera/file capabilities; cancel and permission states
+W082,shareRecap,Filesystem.writeFile,replace,03;05;10,Encrypted download/native save or controlled temporary share file; immutable app-data file capability
+W083,shareRecap,Share.share,replace,03;05;10,Validated Web Share/native file capability; apply export-protection contract before handing off content
+W084,shareRecap,Capacitor.isNativePlatform,replace,03;04,Explicit platform capabilities; no runtime string checks in feature code
+W085,AddRecipePhotoMenu,Capacitor.isNativePlatform,replace,03;04,Explicit platform capabilities; no runtime string checks in feature code
+W086,PublishConfirmationModal,Browser.open,exclude,01.5,Public publishing UI removed
+W087,useAppLifecycle,App.addListener,replace,04,Browser visibility/pageshow/online plus Tauri lifecycle; bounded reconciliation and listener cleanup
+W088,fileSaver,Capacitor.isNativePlatform,replace,03;04,Explicit platform capabilities; no runtime string checks in feature code
+W089,fileSaver,Filesystem.writeFile,replace,03;05;10,Encrypted download/native save or controlled temporary share file; immutable app-data file capability

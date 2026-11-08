@@ -1,0 +1,197 @@
+{
+  "name": "@essential-budget/platform",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./settings-catalog": {
+      "types": "./dist/settings-catalog.d.ts",
+      "default": "./dist/settings-catalog.js"
+    },
+    "./server/image-validation": {
+      "types": "./dist/server/image-validation.d.ts",
+      "default": "./dist/server/image-validation.js"
+    },
+    "./server/image-operations": {
+      "types": "./dist/server/image-operations.d.ts",
+      "default": "./dist/server/image-operations.js"
+    },
+    "./server/hosted-image-transport": {
+      "types": "./dist/server/hosted-image-transport.d.ts",
+      "default": "./dist/server/hosted-image-transport.js"
+    },
+    "./server/image-service-handlers": {
+      "types": "./dist/server/image-service-handlers.d.ts",
+      "default": "./dist/server/image-service-handlers.js"
+    },
+    "./browser/recovery.worker": {
+      "types": "./dist/browser/recovery.worker.d.ts",
+      "default": "./dist/browser/recovery.worker.js"
+    },
+    "./browser-recovery-crypto": {
+      "types": "./dist/browser-recovery-crypto.d.ts",
+      "default": "./dist/browser-recovery-crypto.js"
+    },
+    "./portable-encryption": {
+      "types": "./dist/portable-encryption.d.ts",
+      "default": "./dist/portable-encryption.js"
+    },
+    "./portable-zip": {
+      "types": "./dist/portable-zip.d.ts",
+      "default": "./dist/portable-zip.js"
+    },
+    "./portable-zip-read": {
+      "types": "./dist/portable-zip-read.d.ts",
+      "default": "./dist/portable-zip-read.js"
+    },
+    "./browser-archive-source": {
+      "types": "./dist/browser-archive-source.d.ts",
+      "default": "./dist/browser-archive-source.js"
+    },
+    "./browser-archive-access": {
+      "types": "./dist/browser-archive-access.d.ts",
+      "default": "./dist/browser-archive-access.js"
+    },
+    "./browser-archive-index": {
+      "types": "./dist/browser-archive-index.d.ts",
+      "default": "./dist/browser-archive-index.js"
+    },
+    "./browser-archive-lock": {
+      "types": "./dist/browser-archive-lock.d.ts",
+      "default": "./dist/browser-archive-lock.js"
+    },
+    "./browser-archive-job-cleanup": {
+      "types": "./dist/browser-archive-job-cleanup.d.ts",
+      "default": "./dist/browser-archive-job-cleanup.js"
+    },
+    "./browser-archive-job": {
+      "types": "./dist/browser-archive-job.d.ts",
+      "default": "./dist/browser-archive-job.js"
+    },
+    "./browser-archive-sweep": {
+      "types": "./dist/browser-archive-sweep.d.ts",
+      "default": "./dist/browser-archive-sweep.js"
+    },
+    "./browser-archive-writer": {
+      "types": "./dist/browser-archive-writer.d.ts",
+      "default": "./dist/browser-archive-writer.js"
+    },
+    "./portable-archive-verify": {
+      "types": "./dist/portable-archive-verify.d.ts",
+      "default": "./dist/portable-archive-verify.js"
+    },
+    "./portable-budget-export": {
+      "types": "./dist/portable-budget-export.d.ts",
+      "default": "./dist/portable-budget-export.js"
+    },
+    "./browser-portable-export": {
+      "types": "./dist/browser-portable-export.d.ts",
+      "default": "./dist/browser-portable-export.js"
+    },
+    "./archive-delivery-source": {
+      "types": "./dist/archive-delivery-source.d.ts",
+      "default": "./dist/archive-delivery-source.js"
+    },
+    "./archive-delivery-stream": {
+      "types": "./dist/archive-delivery-stream.d.ts",
+      "default": "./dist/archive-delivery-stream.js"
+    },
+    "./archive-delivery-service": {
+      "types": "./dist/archive-delivery-service.d.ts",
+      "default": "./dist/archive-delivery-service.js"
+    },
+    "./archive-delivery-worker": {
+      "types": "./dist/archive-delivery-worker.d.ts",
+      "default": "./dist/archive-delivery-worker.js"
+    },
+    "./browser-archive-selection": {
+      "types": "./dist/browser-archive-selection.d.ts",
+      "import": "./dist/browser-archive-selection.js"
+    },
+    "./browser-archive-catalog": {
+      "types": "./dist/browser-archive-catalog.d.ts",
+      "import": "./dist/browser-archive-catalog.js"
+    },
+    "./portable-recovery": {
+      "types": "./dist/portable-recovery.d.ts",
+      "default": "./dist/portable-recovery.js"
+    },
+    "./portable-personal-export": {
+      "types": "./dist/portable-personal-export.d.ts",
+      "default": "./dist/portable-personal-export.js"
+    },
+    "./browser-personal-export": {
+      "types": "./dist/browser-personal-export.d.ts",
+      "default": "./dist/browser-personal-export.js"
+    },
+    "./browser-personal-export-worker": {
+      "types": "./dist/browser-personal-export-worker.d.ts",
+      "default": "./dist/browser-personal-export-worker.js"
+    },
+    "./browser/personal-export.worker": {
+      "types": "./dist/browser/personal-export.worker.d.ts",
+      "default": "./dist/browser/personal-export.worker.js"
+    },
+    "./browser-portable-recovery-worker": {
+      "types": "./dist/browser-portable-recovery-worker.d.ts",
+      "default": "./dist/browser-portable-recovery-worker.js"
+    },
+    "./browser/portable-recovery.worker": {
+      "types": "./dist/browser/portable-recovery.worker.d.ts",
+      "default": "./dist/browser/portable-recovery.worker.js"
+    },
+    "./browser/portable-recovery-runtime.worker": {
+      "types": "./dist/browser/portable-recovery-runtime.worker.d.ts",
+      "default": "./dist/browser/portable-recovery-runtime.worker.js"
+    },
+    "./browser/image-validator-url": {
+      "types": "./dist/browser/image-validator-url.d.ts",
+      "default": "./dist/browser/image-validator-url.js"
+    },
+    "./static-asset-cache": {
+      "types": "./dist/static-asset-cache.d.ts",
+      "default": "./dist/static-asset-cache.js"
+    },
+    "./browser-archive-maintenance": {
+      "types": "./dist/browser-archive-maintenance.d.ts",
+      "default": "./dist/browser-archive-maintenance.js"
+    },
+    "./browser/archive-maintenance.worker": {
+      "types": "./dist/browser/archive-maintenance.worker.d.ts",
+      "default": "./dist/browser/archive-maintenance.worker.js"
+    },
+    "./browser-budget-export-worker": {
+      "types": "./dist/browser-budget-export-worker.d.ts",
+      "default": "./dist/browser-budget-export-worker.js"
+    },
+    "./browser/budget-export.worker": {
+      "types": "./dist/browser/budget-export.worker.d.ts",
+      "default": "./dist/browser/budget-export.worker.js"
+    }
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-library.mjs",
+    "lint": "eslint .",
+    "type-check": "tsc --project tsconfig.json && tsc --project tsconfig.tests.json",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "build:image-services": "node ../../scripts/build-image-services.mjs",
+    "test:recovery": "vitest run --config vitest.recovery.config.ts"
+  },
+  "dependencies": {
+    "@essential-budget/core": "workspace:*",
+    "@imagemagick/magick-wasm": "0.0.44",
+    "@supabase/auth-js": "2.118.0",
+    "@supabase/realtime-js": "2.118.0",
+    "zod": "4.6.7",
+    "age-encryption": "0.3.1",
+    "@zip.js/zip.js": "2.23.0"
+  },
+  "devDependencies": {
+    "vitest": "5.0.4"
+  },
+  "license": "MIT"
+}

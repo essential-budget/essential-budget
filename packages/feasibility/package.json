@@ -1,0 +1,40 @@
+{
+  "name": "@essential-budget/feasibility",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "type-check": "tsc --project tsconfig.json && tsc --project probes/browser/tsconfig.json && tsc --project probes/browser/tsconfig.worker.json && tsc --project tests/browser/tsconfig.json && tsc --project tests/android/tsconfig.json",
+    "test:unit": "vitest run --config vitest.config.ts",
+    "test:coverage": "vitest run --config vitest.config.ts --coverage",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "verify:cloud-target": "bun cloud-guard.ts",
+    "verify:cloud-list": "bun cloud-list-guard.ts",
+    "verify:device-target": "bun device-guard.ts",
+    "verify:desktop-proof": "bun desktop-proof-guard.ts",
+    "probe:recovery": "python3 probes/prepare-age.py && vitest run --config vitest.recovery.config.ts",
+    "probe:browser-recovery": "playwright test --config playwright.recovery.config.ts",
+    "probe:physical-recovery": "bun probes/run-native-backup.ts",
+    "build:recovery": "vite build probes/browser",
+    "serve:recovery": "vite probes/browser --host 127.0.0.1 --port 4175 --strictPort",
+    "preview:recovery": "vite preview probes/browser --host 127.0.0.1 --port 4175 --strictPort",
+    "probe:android-recovery": "playwright test --config playwright.android.config.ts",
+    "build:hosted-resource": "bun build probes/hosted-resource-function.ts --target browser --external node:buffer --outfile probes/resource/dist/index.js",
+    "probe:ios-controls": "python3 probes/ios/controls.py && python3 probes/ios/cloud-controls.py",
+    "probe:loopback": "vitest run --config vitest.loopback.config.ts"
+  },
+  "dependencies": {
+    "@zip.js/zip.js": "2.23.0",
+    "age-encryption": "0.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/node": "22.20.5",
+    "@vitest/coverage-v8": "5.0.4",
+    "vite": "8.3.4",
+    "vitest": "5.0.4"
+  },
+  "license": "MIT"
+}

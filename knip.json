@@ -1,0 +1,64 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": [
+        "scripts/no-network.mjs",
+        "scripts/build-local-baseline.ts",
+        "scripts/tests/**/*.unit.test.ts"
+      ],
+      "project": ["scripts/**/*.{ts,mjs}", "*.{ts,mjs}"],
+      "ignoreBinaries": ["openssl"]
+    },
+    "apps/web": {
+      "entry": ["tests/**/*.{ts,tsx}"],
+      "project": [
+        "src/**/*.{ts,tsx}",
+        "tests/**/*.{ts,tsx}",
+        "*.config.ts",
+        "src/**/*.{scss,sass}"
+      ]
+    },
+    "apps/desktop": {
+      "entry": [],
+      "project": ["*.ts"]
+    },
+    "packages/core": {
+      "entry": ["tests/**/*.ts"],
+      "project": ["src/**/*.ts", "tests/**/*.ts"]
+    },
+    "packages/platform": {
+      "entry": [
+        "tests/**/*.ts",
+        "probes/**/*.ts",
+        "src/server/edge/images.ts",
+        "src/server/edge/image-cleanup.ts",
+        "src/server/edge/job-dispatch.ts",
+        "src/server/edge/backup-download.ts",
+        "src/server/edge/restore-image.ts"
+      ],
+      "project": [
+        "src/**/*.ts",
+        "tests/**/*.ts",
+        "*.config.ts",
+        "probes/**/*.ts"
+      ]
+    },
+    "packages/feasibility": {
+      "entry": ["*-guard.ts", "probes/**/*.ts", "tests/**/*.ts", "*.config.ts"],
+      "project": [
+        "src/**/*.ts",
+        "*-guard.ts",
+        "probes/**/*.ts",
+        "tests/**/*.ts",
+        "*.config.ts"
+      ]
+    },
+    "packages/native-probe": {
+      "entry": ["tests/**/*.ts", "*.config.ts"],
+      "project": ["src/**/*.ts", "tests/**/*.ts", "*.config.ts"],
+      "ignoreDependencies": ["@tauri-apps/cli"],
+      "ignoreBinaries": ["dpkg-deb"]
+    }
+  }
+}

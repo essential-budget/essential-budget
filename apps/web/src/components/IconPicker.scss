@@ -1,0 +1,70 @@
+.icon-picker {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+
+  &[aria-disabled="true"] {
+    cursor: default;
+  }
+
+  .icon-picker-preview {
+    display: flex;
+    align-items: center;
+
+    .icon-picker-preview-icon {
+      margin: 8px 8px 10px 0;
+    }
+
+    .icon-picker-name {
+      font-size: 1rem;
+    }
+  }
+}
+
+ion-modal.icon-picker-modal {
+  .search-container {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--ion-background-color);
+  }
+
+  .icon-grid-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 16px;
+  }
+
+  .icon-wrapper {
+    appearance: none;
+    display: block;
+    box-sizing: border-box;
+    width: calc(100% - 16px);
+    margin: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: normal;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.2s ease;
+
+    &.selected-icon {
+      transform: scale(1.8);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ion-color-primary);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+}

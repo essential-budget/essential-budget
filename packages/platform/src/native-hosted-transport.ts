@@ -1,0 +1,51 @@
+import type { DataTransport } from "./data-adapter.js";
+import { createHostedDataTransport } from "./hosted-data-transport.js";
+import { hostedDataConfiguration } from "./hosted-data-policy.js";
+import {
+  encodeNativeHostedRequest,
+  decodeNativeHostedReply,
+} from "./native-hosted-policy.js";
+
+/** Desktop composition changes only HTTP IO; hosted financial orchestration is shared. */
+export function createNativeHostedDataTransport(
+  input: unknown,
+  effects: {
+    callId(): string;
+    credentials(signal: AbortSignal): Promise<unknown>;
+    invoke(
+      command: "hosted_data_execute",
+      arguments_: { payload: string },
+    ): Promise<unknown>;
+  },
+): DataTransport {
+  const configuration = hostedDataConfiguration(input);
+  return createHostedDataTransport(configuration, {
+    credentials: effects.credentials,
+    async fetch(url, init) {
+      const callId = effects.callId();
+      const authorization = new Headers(init.headers).get("Authorization");
+      const payload = encodeNativeHostedRequest({
+        callId,
+        configuration,
+        url,
+        body: init.body,
+        accessToken: authorization?.slice("Bearer ".length),
+      });
+      const raw = await effects.invoke("hosted_data_execute", { payload });
+      init.signal?.throwIfAborted();
+      const reply = decodeNativeHostedReply(raw, callId);
+      const response = new Response(
+        reply.body.byteLength === 0 ? null : reply.body,
+        {
+          status: reply.status,
+          headers:
+            reply.contentType === null
+              ? {}
+              : { "content-type": reply.contentType },
+        },
+      );
+      Object.defineProperty(response, "url", { value: url });
+      return response;
+    },
+  });
+}

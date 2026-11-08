@@ -1,0 +1,22 @@
+.eb-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  ion-icon {
+    color: currentcolor;
+
+    --ionicon-stroke-color: currentcolor;
+  }
+
+  svg {
+    color: currentcolor;
+    stroke: currentcolor;
+  }
+}
+
+svg.eb-icon {
+  color: currentcolor;
+  stroke: currentcolor;
+}

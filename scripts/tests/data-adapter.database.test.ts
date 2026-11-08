@@ -1,0 +1,1237 @@
+import {
+  initialFlowForm,
+  flowFormBaseline,
+  flowFormInput,
+  flowFormCommand,
+} from "../../packages/core/src/flow-form.js";
+import { createFlowCollection } from "../../packages/platform/src/flow-collection.js";
+import { createBrowserFlowJournal } from "../../packages/platform/src/flow-journal.js";
+import { flowCommandSchema } from "../../packages/core/src/flows.js";
+import { createCategoryCollection } from "../../packages/platform/src/category-collection.js";
+import { createBrowserCategoryJournal } from "../../packages/platform/src/category-journal.js";
+import { categoryCommandSchema } from "../../packages/core/src/categories.js";
+import { createAccountCollection } from "../../packages/platform/src/account-collection.js";
+import { createBrowserAccountJournal } from "../../packages/platform/src/account-journal.js";
+import { memoryStorage } from "../../packages/platform/tests/restore-setup-fixture.js";
+import { platformError } from "../../packages/core/src/errors.js";
+import { accountCommandSchema } from "../../packages/core/src/accounts.js";
+import { restoreCommitRequestSchema } from "../../packages/core/src/restore-jobs.js";
+import {
+  personalExportContextSchema,
+  decodePersonalExportPart,
+  type PersonalExportReadContext,
+} from "../../packages/core/src/personal-export.js";
+import { personalExportSeed } from "./personal-export-fixture.js";
+import { setup as restoreJobSetup } from "./restore-publication-fixture.js";
+import { auth } from "./portable-restore-fixture.js";
+import { readFileSync } from "node:fs";
+import { afterAll, beforeAll, expect, it } from "vitest";
+import { z } from "zod";
+import { isDataMutation } from "../../packages/core/src/data-operations.js";
+import { restoreStageRequestSchema } from "../../packages/core/src/restore-staging.js";
+import {
+  manifest as restoreManifest,
+  budgetRow,
+  encodedRow,
+} from "./portable-restore-fixture.js";
+import { createAdapterScope } from "../../packages/platform/src/adapter-scope.js";
+import { createDataAdapter } from "../../packages/platform/src/data-adapter.js";
+import { createPersonalExportSession } from "../../packages/platform/src/personal-export-session.js";
+import { databaseFailure } from "../../packages/platform/src/database-errors.js";
+import { dataConformance } from "../../packages/platform/probes/data-conformance.js";
+import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
+import { readMigrations } from "../database-inputs.js";
+import { migrationTransaction } from "../policy/migrations.js";
+import { fixture, claims, id, json, budget } from "./mutation-fixture.js";
+
+let database: DisposableDatabase;
+beforeAll(async () => {
+  database = await DisposableDatabase.create();
+  await database.sql(
+    readFileSync("scripts/tests/hosted-auth-fixture.sql", "utf8"),
+  );
+  const { manifest, sources } = readMigrations(process.cwd());
+  await database.sql(migrationTransaction(manifest, "hosted", sources));
+  await database.sql(fixture);
+  await database.sql(
+    readFileSync("scripts/tests/hosted-dispatch-fixture.sql", "utf8") +
+      readFileSync("supabase/hosted-dispatch-setup.sql", "utf8"),
+  );
+});
+afterAll(async () => {
+  if (database) await database.dispose();
+});
+
+it("runs every shared data method against actual committed SQL and independent financial readback", async () => {
+  const scope = createAdapterScope();
+  const connection = scope.select({ connectionId: id(900), mode: "hosted" });
+  // Test-only SQL transport. This is shared orchestration/SQL conformance,
+  // not native IPC or real hosted HTTP evidence.
+  const adapter = createDataAdapter({
+    connection,
+    scope,
+    timeoutMs: 30000,
+    transport: {
+      async execute(call) {
+        const names = {
+          bootstrap: "fn_session_bootstrap",
+          "bootstrap.refresh": "fn_session_bootstrap",
+          "budget.mutate": "fn_budget_mutate",
+          "onboarding.mutate": "fn_onboarding_complete",
+          "budget-navigation.read": "fn_budget_navigation_read",
+          "budget-navigation.mutate": "fn_budget_navigation_mutate",
+          "budget.list": "fn_budgets_read",
+          "account.list": "fn_accounts_read",
+          "account-deletion.read": "fn_account_deletion_read",
+          "category-deletion.read": "fn_category_deletion_read",
+          "flow-deletion.read": "fn_flow_deletion_read",
+          "category.list": "fn_categories_read",
+          "flow.list": "fn_flows_read",
+          "budget-ownership.read": "fn_budget_ownership_read",
+          "changes.read": "fn_changes_read",
+          "account.mutate": "fn_account_mutate",
+          "category.mutate": "fn_category_mutate",
+          "flow.mutate": "fn_flow_mutate",
+          "transaction.mutate": "fn_transaction_mutate",
+          "occurrence.mutate": "fn_occurrence_mutate",
+          "resolution.mutate": "fn_resolution_mutate",
+          "job.read": "fn_job_read",
+          "job.mutate": "fn_job_cancel",
+          "search.mutate": "fn_search_reindex",
+          "backup.read": "fn_backup_read",
+          "backup.mutate": "fn_backup_create",
+          "backup.list": "fn_backup_list",
+          "backup.jobs": "fn_backup_jobs",
+          "backup.download.mutate": "fn_backup_download",
+          "backup.export.read": "fn_backup_download_metadata",
+          "personal.export.read": "fn_personal_export",
+          "personal.export.mutate": "fn_personal_export",
+          "restore.stage.mutate": "fn_restore_stage",
+          "restore.commit.mutate": "fn_restore_commit",
+          "restore.result.read": "fn_restore_result",
+          "restore.admission.read": "fn_restore_admission",
+          "recovery-key.read": "fn_recovery_key_read",
+          "recovery-key.mutate": "fn_recovery_key_enroll",
+          "recovery-key.rotate.mutate": "fn_recovery_key_rotate",
+        };
+        call.dispatched();
+        const output = await database.sql(`\\set QUIET on
+        BEGIN; ${claims()}
+        DO $capture$ DECLARE result jsonb; state text; message text;
+        BEGIN
+          BEGIN
+            result := public.${names[call.operation]}(${call.operation === "bootstrap" || call.operation === "bootstrap.refresh" ? "" : json(call.request)});
+            PERFORM set_config('synthetic.adapter',jsonb_build_object('ok',true,'value',result)::text,true);
+          EXCEPTION WHEN OTHERS THEN
+            GET STACKED DIAGNOSTICS state=RETURNED_SQLSTATE, message=MESSAGE_TEXT;
+            PERFORM set_config('synthetic.adapter',jsonb_build_object('ok',false,'error',jsonb_build_object('code',state,'message',message))::text,true);
+          END;
+        END $capture$;
+        SELECT current_setting('synthetic.adapter'); COMMIT;`);
+        const reply = z
+          .discriminatedUnion("ok", [
+            z.object({ ok: z.literal(true), value: z.unknown() }),
+            z.object({ ok: z.literal(false), error: z.unknown() }),
+          ])
+          .parse(JSON.parse(output.split("\n").at(-1) ?? ""));
+        if (!reply.ok)
+          throw databaseFailure(reply.error, {
+            authority: "user",
+            operation: isDataMutation(call.operation) ? "mutation" : "read",
+          });
+        return reply.value;
+      },
+    },
+  });
+  const session = scope.bind(connection, await adapter.bootstrap(connection));
+  await expect(adapter.refreshBootstrap(session)).resolves.toMatchObject({
+    state: "ready",
+    instanceId: session.instanceId,
+    user: { id: session.userId },
+  });
+  await expect(
+    adapter.readBudgetOwnership(session, { budgetId: budget }),
+  ).resolves.toMatchObject({ budgetId: budget, version: 1, ownerCount: 2 });
+  const result = await dataConformance(adapter, session);
+  expect(result.mutationFamilies).toBe(7);
+  const [accounts, categories, flows] = await Promise.all([
+    adapter.listAccounts(session, { budgetId: result.budgetId }),
+    adapter.listCategories(session, { budgetId: result.budgetId }),
+    adapter.listFlows(session, { budgetId: result.budgetId }),
+  ]);
+  for (const collection of [accounts, categories, flows]) {
+    expect(collection.budgetId).toBe(result.budgetId);
+    expect(collection.permission).toBe("owner");
+    expect(collection.scopeRevision).toBeGreaterThan(0);
+  }
+  expect(
+    accounts.items.find((row) => row.id === result.accountId)?.balance,
+  ).toBe(1000);
+  expect(categories.items.length).toBeGreaterThan(0);
+  expect(flows.items.find((row) => row.id === result.flowId)?.version).toBe(6);
+  expect(
+    new Set([
+      accounts.scopeRevision,
+      categories.scopeRevision,
+      flows.scopeRevision,
+    ]).size,
+  ).toBe(1);
+
+  const impact = await adapter.readAccountDeletionImpact(session, {
+    budgetId: result.budgetId,
+    accountId: result.accountId,
+  });
+  expect(impact).toMatchObject({
+    budgetId: result.budgetId,
+    permission: "owner",
+    scopeRevision: accounts.scopeRevision,
+    account: { id: result.accountId, balance: 1000 },
+    affected: {
+      flows: 1,
+      schedules: 1,
+      occurrenceChanges: 1,
+      transactions: 0,
+      history: 0,
+    },
+    replacements: [],
+  });
+
+  const flowImpact = await adapter.readFlowDeletionImpact(session, {
+    budgetId: result.budgetId,
+    flowId: result.flowId,
+  });
+  expect(flowImpact.flow).toEqual(
+    flows.items.find((row) => row.id === result.flowId),
+  );
+  expect(flowImpact).toMatchObject({
+    permission: "owner",
+    scopeRevision: flows.scopeRevision,
+    affected: {
+      schedules: 1,
+      occurrenceChanges: 1,
+      resolvedOccurrences: 0,
+      deletedOccurrences: 0,
+      history: 0,
+      transactions: 0,
+      linkedReceipts: 0,
+      receiptPostings: 0,
+      mappedProducts: 0,
+      receiptSyncRules: 0,
+    },
+    replacements: [],
+  });
+
+  const flowCategory = flows.items.find(
+    (row) => row.id === result.flowId,
+  )!.categoryId;
+  const categoryImpact = await adapter.readCategoryDeletionImpact(session, {
+    budgetId: result.budgetId,
+    categoryId: flowCategory,
+  });
+  expect(categoryImpact).toEqual({
+    budgetId: result.budgetId,
+    permission: "owner",
+    scopeRevision: categories.scopeRevision,
+    category: categories.items.find((row) => row.id === flowCategory),
+    affected: { subcategories: 0, flows: 1, occurrenceChanges: 0, history: 0 },
+    replacements: [],
+  });
+
+  const queued = await adapter.requestReindex(session, {
+    requestId: id(9901),
+    scope: { kind: "personal" },
+    resource: "user_themes",
+    language: "es",
+  });
+  const job = await adapter.jobs.read(session, { jobId: queued.jobId });
+  expect(job).toMatchObject({ state: "queued", version: 1 });
+  const cancellation = {
+    jobId: job.id,
+    requestId: id(9902),
+    expectedVersion: job.version,
+  };
+  const cancelled = await adapter.jobs.cancel(session, cancellation);
+  expect(cancelled.job).toMatchObject({ state: "cancelled", version: 2 });
+  await expect(adapter.jobs.cancel(session, cancellation)).resolves.toEqual(
+    cancelled,
+  );
+  await expect(adapter.jobs.read(session, { jobId: job.id })).resolves.toEqual(
+    cancelled.job,
+  );
+
+  const cursor = await adapter.readChanges(session, {
+    scope: { kind: "personal", id: session.userId },
+    afterRevision: 0,
+  });
+  expect(cursor.state).toBe("changes");
+  if (cursor.state !== "changes")
+    throw new Error("Expected a complete synthetic cursor");
+  expect(
+    cursor.changes.some(
+      (change) => change.entityKind === "job" && change.entityId === job.id,
+    ),
+  ).toBe(true);
+  expect(
+    await adapter.readChanges(session, {
+      scope: cursor.scope,
+      afterRevision: cursor.scopeRevision,
+    }),
+  ).toMatchObject({
+    state: "changes",
+    changes: [],
+    scopeRevision: cursor.scopeRevision,
+  });
+
+  const readback = await database.sql(`\\set QUIET on
+    SELECT jsonb_build_object(
+      'balance',(SELECT balance FROM public.accounts WHERE id=(${json(result.accountId)}#>>'{}')::uuid),
+      'flowVersion',(SELECT version FROM public.flows WHERE id=(${json(result.flowId)}#>>'{}')::uuid),
+      'occurrenceChanges',(SELECT count(*) FROM public.occurrence_changes WHERE budget_id=(${json(result.budgetId)}#>>'{}')::uuid),
+      'history',(SELECT count(*) FROM public.history WHERE budget_id=(${json(result.budgetId)}#>>'{}')::uuid),
+      'transactions',(SELECT count(*) FROM public.transactions WHERE budget_id=(${json(result.budgetId)}#>>'{}')::uuid));`);
+  expect(JSON.parse(readback)).toEqual({
+    balance: 1000,
+    flowVersion: 6,
+    occurrenceChanges: 1,
+    history: 0,
+    transactions: 0,
+  });
+  for (const action of ["account.adjustBalance", "account.edit"] as const) {
+    const currentAccounts = await adapter.listAccounts(session, {
+      budgetId: result.budgetId,
+    });
+    const accountJournal = createBrowserAccountJournal(
+      memoryStorage(),
+      { instance: session.instanceId, user: session.userId },
+      result.budgetId,
+    );
+    const accountLifetime = new AbortController();
+    const accountCollection = createAccountCollection({
+      context: session,
+      lifetime: accountLifetime.signal,
+      initial: currentAccounts,
+      journal: accountJournal,
+      data: {
+        listAccounts: adapter.listAccounts,
+        async mutateAccount(context, command, options) {
+          await adapter.mutateAccount(context, command, options);
+          // The real transaction commits, but the first response is lost in transit.
+          throw platformError("transport_outcome_unknown");
+        },
+      },
+    });
+    const adjusted = accountCommandSchema.parse({
+      command: action,
+      requestId: id(action === "account.edit" ? 9940 : 9939),
+      budgetId: result.budgetId,
+      accountId: result.accountId,
+      expectedVersion: currentAccounts.items.find(
+        (row) => row.id === result.accountId,
+      )!.version,
+      input:
+        action === "account.edit"
+          ? {
+              name: "Synthetic edited savings",
+              description: "Synthetic editor detail",
+              iconName: null,
+              type: "savings",
+              balance: 1750,
+            }
+          : { balance: 1500 },
+    });
+    if (
+      adjusted.command !== "account.adjustBalance" &&
+      adjusted.command !== "account.edit"
+    )
+      throw new Error("Invalid synthetic account adjustment");
+    await expect(accountCollection.mutate(adjusted)).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    expect(accountJournal.read()).toEqual([adjusted]);
+    accountCollection.dispose();
+    const reloadedAccounts = await adapter.listAccounts(session, {
+      budgetId: result.budgetId,
+    });
+    const recoveredAccounts = createAccountCollection({
+      context: session,
+      lifetime: accountLifetime.signal,
+      initial: reloadedAccounts,
+      journal: accountJournal,
+      data: adapter,
+    });
+    expect(recoveredAccounts.getSnapshot().pending).toHaveLength(1);
+    await recoveredAccounts.retry(adjusted.requestId);
+    expect(recoveredAccounts.getSnapshot().pending).toEqual([]);
+    expect(accountJournal.read()).toEqual([]);
+    const independentlyReadAccount = JSON.parse(
+      await database.sql(`\\set QUIET on
+    SELECT jsonb_build_object('balance',balance,'version',version,'name',name,'type',type,'description',description,'iconName',icon_name,'sortOrder',trim_scale(sort_order)::text,'bankAccountId',bank_account_id) FROM public.accounts WHERE id='${result.accountId}';`),
+    );
+    expect(independentlyReadAccount).toEqual({
+      name: currentAccounts.items.find((row) => row.id === result.accountId)!
+        .name,
+      type: currentAccounts.items.find((row) => row.id === result.accountId)!
+        .type,
+      description: currentAccounts.items.find(
+        (row) => row.id === result.accountId,
+      )!.description,
+      iconName: currentAccounts.items.find(
+        (row) => row.id === result.accountId,
+      )!.iconName,
+      sortOrder: currentAccounts.items.find(
+        (row) => row.id === result.accountId,
+      )!.sortOrder,
+      bankAccountId: currentAccounts.items.find(
+        (row) => row.id === result.accountId,
+      )!.bankAccountId,
+      ...adjusted.input,
+      version: adjusted.expectedVersion + 1,
+    });
+    expect(
+      recoveredAccounts
+        .getSnapshot()
+        .rows.find((row) => row.id === result.accountId),
+    ).toMatchObject(independentlyReadAccount);
+    accountLifetime.abort();
+  }
+  let parentCategoryId: string | undefined;
+  let childCategoryId: string | undefined;
+  for (const step of [
+    "parent",
+    "child",
+    "edit",
+    "detach",
+    "reorder",
+    "delete-child",
+    "delete-parent",
+  ] as const) {
+    const currentCategories = await adapter.listCategories(session, {
+      budgetId: result.budgetId,
+    });
+    const categoryJournal = createBrowserCategoryJournal(
+      memoryStorage(),
+      { instance: session.instanceId, user: session.userId },
+      result.budgetId,
+    );
+    const categoryLifetime = new AbortController();
+    const categoryCollection = createCategoryCollection({
+      context: session,
+      lifetime: categoryLifetime.signal,
+      initial: currentCategories,
+      journal: categoryJournal,
+      data: {
+        listCategories: adapter.listCategories,
+        async mutateCategory(context, command, options) {
+          await adapter.mutateCategory(context, command, options);
+          throw platformError("transport_outcome_unknown");
+        },
+      },
+    });
+    const command = categoryCommandSchema.parse(
+      step === "delete-child" || step === "delete-parent"
+        ? {
+            command: "category.delete",
+            requestId: id(step === "delete-child" ? 9955 : 9956),
+            budgetId: result.budgetId,
+            categoryId:
+              step === "delete-child" ? childCategoryId : parentCategoryId,
+            expectedVersion: currentCategories.items.find(
+              (row) =>
+                row.id ===
+                (step === "delete-child" ? childCategoryId : parentCategoryId),
+            )!.version,
+            expectedScopeRevision: currentCategories.scopeRevision,
+            replacement: null,
+          }
+        : step === "reorder"
+          ? {
+              command: "category.reorder",
+              requestId: id(9954),
+              budgetId: result.budgetId,
+              categoryId: childCategoryId,
+              type: "income",
+              order: currentCategories.items
+                .filter((row) => row.type === "income")
+                .reverse()
+                .map((row) => ({
+                  categoryId: row.id,
+                  expectedVersion: row.version,
+                  parentId:
+                    row.id === childCategoryId
+                      ? parentCategoryId
+                      : row.parentId,
+                })),
+            }
+          : step === "edit"
+            ? {
+                command: "category.edit",
+                requestId: id(9953),
+                budgetId: result.budgetId,
+                categoryId: parentCategoryId,
+                expectedVersion: currentCategories.items.find(
+                  (row) => row.id === parentCategoryId,
+                )!.version,
+                input: {
+                  name: "Synthetic edited subtree",
+                  description: "Atomic recovery",
+                  iconName: "FolderKanban",
+                  type: "income",
+                  parentId: null,
+                },
+                children: [
+                  {
+                    categoryId: childCategoryId,
+                    expectedVersion: currentCategories.items.find(
+                      (row) => row.id === childCategoryId,
+                    )!.version,
+                  },
+                ],
+              }
+            : step === "detach"
+              ? {
+                  command: "category.update",
+                  requestId: id(9952),
+                  budgetId: result.budgetId,
+                  categoryId: childCategoryId,
+                  expectedVersion: currentCategories.items.find(
+                    (row) => row.id === childCategoryId,
+                  )!.version,
+                  patch: {
+                    name: "Synthetic independent income",
+                    description: "Synthetic category editor detail",
+                    iconName: "FolderKanban",
+                    type: "income",
+                    parentId: null,
+                  },
+                }
+              : {
+                  command: "category.create",
+                  requestId: id(step === "parent" ? 9950 : 9951),
+                  budgetId: result.budgetId,
+                  input: {
+                    name: `Synthetic recovery ${step}`,
+                    type: "expense",
+                    parentId: step === "parent" ? null : parentCategoryId,
+                  },
+                },
+    );
+    await expect(categoryCollection.mutate(command)).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    expect(categoryJournal.read()).toEqual([command]);
+    categoryCollection.dispose();
+    const reloadedCategories = await adapter.listCategories(session, {
+      budgetId: result.budgetId,
+    });
+    expect(reloadedCategories.scopeRevision).toBe(
+      currentCategories.scopeRevision + 1,
+    );
+    const recoveredCategories = createCategoryCollection({
+      context: session,
+      lifetime: categoryLifetime.signal,
+      initial: reloadedCategories,
+      journal: categoryJournal,
+      data: adapter,
+    });
+    expect(recoveredCategories.getSnapshot().pending).toHaveLength(1);
+    const replay = await recoveredCategories.retry(command.requestId);
+    if (command.command === "category.delete") {
+      expect(replay).toEqual({
+        requestId: command.requestId,
+        scopeRevision: currentCategories.scopeRevision + 1,
+        entities: [],
+        deleted: [
+          {
+            kind: "category",
+            id: command.categoryId,
+            budgetId: result.budgetId,
+            version: command.expectedVersion + 1,
+          },
+        ],
+      });
+      expect(
+        reloadedCategories.items.some((row) => row.id === command.categoryId),
+      ).toBe(false);
+      expect(recoveredCategories.getSnapshot().confirmed).toEqual(
+        reloadedCategories.items,
+      );
+      expect(recoveredCategories.getSnapshot().pending).toEqual([]);
+      expect(categoryJournal.read()).toEqual([]);
+      expect(
+        await database.sql(
+          `SELECT count(*) FROM public.categories WHERE id='${command.categoryId}'`,
+        ),
+      ).toBe("0");
+      expect(
+        await database.sql(
+          `SELECT count(*) FROM public.mutation_receipts WHERE request_id='${command.requestId}'`,
+        ),
+      ).toBe("1");
+      categoryLifetime.abort();
+      continue;
+    }
+    const saved = replay.entities[0]!.entity;
+    expect(replay.scopeRevision).toBe(reloadedCategories.scopeRevision);
+    expect(recoveredCategories.getSnapshot().pending).toEqual([]);
+    expect(categoryJournal.read()).toEqual([]);
+    expect(recoveredCategories.getSnapshot().confirmed).toEqual(
+      reloadedCategories.items,
+    );
+    const independentCategory = JSON.parse(
+      await database.sql(`\\set QUIET on
+    SELECT jsonb_build_object('id',id,'budgetId',budget_id,'version',version,'name',name,'type',type,'description',description,'iconName',icon_name,'parentId',parent_id,'sortOrder',trim_scale(sort_order)::text) FROM public.categories WHERE id='${saved.id}';`),
+    );
+    expect(saved).toMatchObject(independentCategory);
+    expect(independentCategory).toMatchObject(
+      command.command === "category.reorder"
+        ? {
+            parentId: command.order[0]!.parentId,
+            sortOrder: "1",
+            version: command.order[0]!.expectedVersion + 1,
+          }
+        : command.command === "category.create"
+          ? { ...command.input, version: 1 }
+          : {
+              ...(command.command === "category.edit"
+                ? command.input
+                : command.patch),
+              version: command.expectedVersion + 1,
+            },
+    );
+    expect(
+      (await adapter.listCategories(session, { budgetId: result.budgetId }))
+        .scopeRevision,
+    ).toBe(reloadedCategories.scopeRevision);
+    if (command.command === "category.reorder") {
+      expect(replay.entities).toHaveLength(command.order.length);
+      for (const [index, entry] of command.order.entries()) {
+        const before = currentCategories.items.find(
+          (row) => row.id === entry.categoryId,
+        )!;
+        const after = reloadedCategories.items.find(
+          (row) => row.id === entry.categoryId,
+        )!;
+        expect(after).toEqual({
+          ...before,
+          parentId: entry.parentId,
+          sortOrder: String(index + 1),
+          version: entry.expectedVersion + 1,
+          updatedAt: saved.updatedAt,
+        });
+        expect(replay.entities[index]!.entity).toEqual(after);
+      }
+    }
+    if (step === "edit") {
+      expect(replay.entities).toHaveLength(2);
+      const savedChild = replay.entities.find(
+        (row) => row.entity.id === childCategoryId,
+      )!.entity;
+      expect(savedChild).toMatchObject({
+        type: "income",
+        parentId: parentCategoryId,
+        version: 2,
+      });
+      expect(
+        reloadedCategories.items.find((row) => row.id === childCategoryId),
+      ).toEqual(savedChild);
+      expect(
+        await database.sql(
+          `SELECT type||':'||version::text FROM public.categories WHERE id='${savedChild.id}'`,
+        ),
+      ).toBe("income:2");
+    }
+    if (step === "parent") parentCategoryId = saved.id;
+    if (step === "child") childCategoryId = saved.id;
+    categoryLifetime.abort();
+  }
+  const expectedFlowCreate = flowCommandSchema.parse({
+    command: "flow.create",
+    requestId: id(9970),
+    budgetId: result.budgetId,
+    input: {
+      name: " Synthetic aggregate receipt ",
+      accountId: result.accountId,
+      categoryId: flowCategory,
+      schedules: [
+        {
+          amount: 123,
+          timing: {
+            kind: "one-time",
+            oneTimeDate: "2024-02-29",
+            endDate: null,
+            startingPosition: 1,
+          },
+        },
+        {
+          amount: 456,
+          timing: {
+            kind: "weekly",
+            startDate: "2024-03-10",
+            endDate: null,
+            startingPosition: 1,
+            intervalEvery: 2,
+            weekdays: [7, 1],
+          },
+        },
+        {
+          amount: 789,
+          timing: {
+            kind: "monthly",
+            startDate: "2024-01-31",
+            endDate: null,
+            startingPosition: 1,
+            intervalEvery: 1,
+            monthDays: [32, 1],
+          },
+        },
+      ],
+    },
+  });
+  const [formAccounts, formCategories] = await Promise.all([
+    adapter.listAccounts(session, { budgetId: result.budgetId }),
+    adapter.listCategories(session, { budgetId: result.budgetId }),
+  ]);
+  const createDraft = initialFlowForm(
+    null,
+    "2024-02-29",
+    "USD",
+    "en-US",
+    "first",
+  );
+  createDraft.name = " Synthetic aggregate receipt ";
+  createDraft.accountId = result.accountId;
+  createDraft.categoryId = flowCategory;
+  const firstDraft = createDraft.schedules[0]!;
+  createDraft.schedules = [
+    { ...firstDraft, amountText: "1.23" },
+    {
+      ...firstDraft,
+      key: "weekly",
+      amountText: "4.56",
+      kind: "weekly",
+      startDate: "2024-03-10",
+      intervalText: "2",
+      weekdays: [7, 1],
+    },
+    {
+      ...firstDraft,
+      key: "monthly",
+      amountText: "7.89",
+      kind: "monthly",
+      startDate: "2024-01-31",
+      intervalText: "1",
+      monthDays: [32, 1],
+    },
+  ];
+  const createFields = flowFormInput(
+    createDraft,
+    result.budgetId,
+    formAccounts.items,
+    formCategories.items,
+    "USD",
+    "en-US",
+  );
+  expect(createFields).not.toBeNull();
+  const flowCreate = flowFormCommand(
+    id(9970),
+    result.budgetId,
+    null,
+    createFields!,
+  );
+  expect(flowCreate).toEqual(expectedFlowCreate);
+  const createdFlow = await adapter.mutateFlow(session, flowCreate);
+  await expect(adapter.mutateFlow(session, flowCreate)).resolves.toEqual(
+    createdFlow,
+  );
+  const aggregate = createdFlow.entities[0]!.entity;
+  expect(aggregate).toMatchObject({
+    name: "Synthetic aggregate receipt",
+    version: 1,
+  });
+  const retained = aggregate.schedules.find(
+    (schedule) => schedule.kind === "weekly",
+  )!;
+  const expectedFlowUpdate = flowCommandSchema.parse({
+    command: "flow.update",
+    requestId: id(9971),
+    budgetId: result.budgetId,
+    flowId: aggregate.id,
+    expectedVersion: 1,
+    patch: {
+      name: "Synthetic complete schedule save",
+      schedules: [
+        {
+          amount: 456,
+          timing: {
+            kind: "weekly",
+            startDate: "2024-03-10",
+            endDate: null,
+            startingPosition: 1,
+            intervalEvery: 2,
+            weekdays: [1, 7],
+          },
+        },
+        {
+          id: retained.id,
+          amount: 456,
+          timing: {
+            kind: "weekly",
+            startDate: "2024-03-10",
+            endDate: null,
+            startingPosition: 1,
+            intervalEvery: 2,
+            weekdays: [7, 1],
+          },
+        },
+      ],
+    },
+  });
+  const reviewedFlow = flowFormBaseline(aggregate, [aggregate]);
+  const editDraft = initialFlowForm(
+    reviewedFlow,
+    "2024-03-10",
+    "USD",
+    "en-US",
+    "unused",
+  );
+  const retainedDraft = editDraft.schedules.find(
+    (schedule) => schedule.id === retained.id,
+  )!;
+  editDraft.name = "Synthetic complete schedule save";
+  editDraft.schedules = [
+    { ...retainedDraft, id: null, key: "new-identical", weekdays: [1, 7] },
+    { ...retainedDraft, weekdays: [7, 1] },
+  ];
+  const updateFields = flowFormInput(
+    editDraft,
+    result.budgetId,
+    formAccounts.items,
+    formCategories.items,
+    "USD",
+    "en-US",
+  );
+  expect(updateFields).not.toBeNull();
+  const flowUpdate = flowFormCommand(
+    id(9971),
+    result.budgetId,
+    reviewedFlow,
+    updateFields!,
+  );
+  expect(flowUpdate).toMatchObject(expectedFlowUpdate);
+  const flowJournal = createBrowserFlowJournal(
+    memoryStorage(),
+    { instance: session.instanceId, user: session.userId },
+    result.budgetId,
+  );
+  const flowLifetime = new AbortController();
+  const beforeFlowUpdate = await adapter.listFlows(session, {
+    budgetId: result.budgetId,
+  });
+  const pendingFlows = createFlowCollection({
+    context: session,
+    lifetime: flowLifetime.signal,
+    initial: beforeFlowUpdate,
+    journal: flowJournal,
+    data: {
+      listFlows: adapter.listFlows,
+      async mutateFlow(context, command, options) {
+        await adapter.mutateFlow(context, command, options);
+        throw platformError("transport_outcome_unknown");
+      },
+    },
+  });
+  await expect(pendingFlows.mutate(flowUpdate)).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  expect(flowJournal.read()).toEqual([flowUpdate]);
+  pendingFlows.dispose();
+  const reloadedFlowState = await adapter.listFlows(session, {
+    budgetId: result.budgetId,
+  });
+  const recoveredFlows = createFlowCollection({
+    context: session,
+    lifetime: flowLifetime.signal,
+    initial: reloadedFlowState,
+    journal: flowJournal,
+    data: adapter,
+  });
+  expect(recoveredFlows.getSnapshot().pending).toHaveLength(1);
+  const updatedFlow = await recoveredFlows.retry(flowUpdate.requestId);
+  expect(recoveredFlows.getSnapshot().pending).toEqual([]);
+  expect(flowJournal.read()).toEqual([]);
+  expect(recoveredFlows.getSnapshot().confirmed).toEqual(
+    reloadedFlowState.items,
+  );
+  await expect(adapter.mutateFlow(session, flowUpdate)).resolves.toEqual(
+    updatedFlow,
+  );
+  flowLifetime.abort();
+  const savedFlow = updatedFlow.entities[0]!.entity;
+  expect(savedFlow).toMatchObject({
+    id: aggregate.id,
+    version: 2,
+    name: "Synthetic complete schedule save",
+  });
+  expect(savedFlow.schedules).toHaveLength(2);
+  expect(
+    savedFlow.schedules.find((schedule) => schedule.id === retained.id),
+  ).toEqual(retained);
+  const added = savedFlow.schedules.find(
+    (schedule) => schedule.id !== retained.id,
+  )!;
+  expect(added).toMatchObject({
+    amount: 456,
+    version: 1,
+    weekdays: [1, 7],
+    resolvedPositions: [],
+    deletedPositions: [],
+  });
+  expect(
+    (
+      await adapter.listFlows(session, { budgetId: result.budgetId })
+    ).items.find((flow) => flow.id === aggregate.id),
+  ).toEqual(savedFlow);
+  expect(
+    JSON.parse(
+      await database.sql(`SELECT jsonb_build_object(
+    'rootVersion',(SELECT version FROM public.flows WHERE id='${aggregate.id}'),
+    'children',(SELECT count(*) FROM public.schedules WHERE flow_id='${aggregate.id}'),
+    'amounts',(SELECT sum(amount) FROM public.schedules WHERE flow_id='${aggregate.id}'),
+    'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE request_id IN ('${id(9970)}','${id(9971)}')),
+    'balance',(SELECT balance FROM public.accounts WHERE id='${result.accountId}'));`),
+    ),
+  ).toEqual({
+    rootVersion: 2,
+    children: 2,
+    amounts: 912,
+    receipts: 2,
+    balance: 1750,
+  });
+  const beforeOrder = await adapter.listFlows(session, {
+    budgetId: result.budgetId,
+  });
+  const flowOrder = flowCommandSchema.parse({
+    command: "flow.reorder",
+    requestId: id(9972),
+    budgetId: result.budgetId,
+    order: [...beforeOrder.items]
+      .reverse()
+      .map((row) => ({ flowId: row.id, expectedVersion: row.version })),
+  });
+  const orderLifetime = new AbortController();
+  const orderJournal = createBrowserFlowJournal(
+    memoryStorage(),
+    { instance: session.instanceId, user: session.userId },
+    result.budgetId,
+  );
+  const pendingOrder = createFlowCollection({
+    context: session,
+    lifetime: orderLifetime.signal,
+    initial: beforeOrder,
+    journal: orderJournal,
+    data: {
+      listFlows: adapter.listFlows,
+      mutateFlow: async (...args) => {
+        await adapter.mutateFlow(...args);
+        throw platformError("transport_outcome_unknown");
+      },
+    },
+  });
+  await expect(pendingOrder.mutate(flowOrder)).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  expect(orderJournal.read()).toEqual([flowOrder]);
+  pendingOrder.dispose();
+  const afterOrder = await adapter.listFlows(session, {
+    budgetId: result.budgetId,
+  });
+  const recoveredOrder = createFlowCollection({
+    context: session,
+    lifetime: orderLifetime.signal,
+    initial: afterOrder,
+    journal: orderJournal,
+    data: adapter,
+  });
+  const orderReceipt = await recoveredOrder.retry(flowOrder.requestId);
+  expect(orderReceipt.entities.map(({ entity }) => entity.id)).toEqual(
+    [...beforeOrder.items].reverse().map((row) => row.id),
+  );
+  expect(recoveredOrder.getSnapshot().confirmed).toEqual(afterOrder.items);
+  expect(orderJournal.read()).toEqual([]);
+  for (const { entity } of orderReceipt.entities) {
+    const before = beforeOrder.items.find((row) => row.id === entity.id)!;
+    expect(entity.version).toBe(before.version + 1);
+    expect(entity.schedules).toEqual(before.schedules);
+  }
+  await expect(adapter.mutateFlow(session, flowOrder)).resolves.toEqual(
+    orderReceipt,
+  );
+  expect(
+    await database.sql(
+      `SELECT balance FROM public.accounts WHERE id='${result.accountId}'`,
+    ),
+  ).toBe("1750");
+  orderLifetime.abort();
+  await database.sql(personalExportSeed);
+  const personalRequest = {
+    operation: "begin" as const,
+    requestId: id(9920),
+    devicePreferences: {
+      language: "es" as const,
+      formatLocale: "es-ES",
+      theme: "dark" as const,
+    },
+  };
+  const personal = await adapter.personalExports.execute(
+    session,
+    personalRequest,
+  );
+  expect(
+    await adapter.personalExports.execute(session, personalRequest),
+  ).toEqual(personal);
+  const metadata = await adapter.personalExports.execute(session, {
+    operation: "context",
+    exportId: personal.exportId,
+  });
+  if (metadata.operation !== "context")
+    throw new Error("Expected personal capture context");
+  const { operation: contextOperation, ...personalContext } = metadata;
+  expect(contextOperation).toBe("context");
+  const captured = personalExportContextSchema.parse(personalContext);
+  await database.sql(
+    `UPDATE public.product_records SET name='Synthetic edited after capture' WHERE id='${id(50007)}';`,
+  );
+  let position: PersonalExportReadContext = {
+    context: captured,
+    cursor: { row: 1, byte: 0 },
+    limitBytes: 137,
+    offsets: {},
+  };
+  const source: Uint8Array[] = [];
+  let sourceRows = 0;
+  for (let steps = 0; steps < 1000; steps++) {
+    const reply = await adapter.personalExports.execute(session, {
+      operation: "read",
+      exportId: personal.exportId,
+      cursor: position.cursor,
+      limitBytes: position.limitBytes,
+    });
+    const decoded = await decodePersonalExportPart(reply, position);
+    source.push(decoded.bytes);
+    sourceRows += decoded.part.rows;
+    if (decoded.part.next === null) break;
+    position = {
+      ...position,
+      cursor: decoded.part.next,
+      offsets: {
+        ...position.offsets,
+        [decoded.part.entity]: decoded.part.offset + decoded.part.byteCount,
+      },
+    };
+  }
+  expect(sourceRows).toBe(captured.rowCount);
+  const plaintext = Buffer.concat(source).toString();
+  expect(plaintext).toContain("Synthetic á🌲");
+  expect(plaintext).not.toContain("Synthetic edited after capture");
+  expect(plaintext).toContain('"interface_language": "es"');
+  expect(
+    await adapter.personalExports.execute(session, {
+      operation: "renew",
+      exportId: personal.exportId,
+    }),
+  ).toMatchObject({ operation: "renew", rowCount: captured.rowCount });
+  expect(
+    await adapter.personalExports.execute(session, {
+      operation: "discard",
+      exportId: personal.exportId,
+    }),
+  ).toMatchObject({ operation: "discard", state: "absent" });
+  expect(
+    await adapter.personalExports.execute(session, personalRequest),
+  ).toEqual(personal);
+  expect(
+    await database.sql(
+      "SELECT count(*) FROM eb_private.personal_export_sessions",
+    ),
+  ).toBe("0");
+  const exportSession = createPersonalExportSession({
+    connection,
+    scope,
+    exports: adapter.personalExports,
+  });
+  const heldExport = await exportSession.run(
+    session,
+    { ...personalRequest, requestId: id(9921) },
+    async (held) => {
+      held.assertActive();
+      expect(held.capture.sourceId).toBe(session.userId);
+      expect(held.capture.rowCount).toBe(captured.rowCount);
+      expect(
+        await adapter.personalExports.execute(session, {
+          operation: "context",
+          exportId: held.capture.exportId,
+        }),
+      ).toMatchObject({ ...held.capture, operation: "context" });
+      return held.capture.exportId;
+    },
+  );
+  expect(heldExport.release).toBe("confirmed");
+  expect(
+    await database.sql(
+      "SELECT (SELECT count(*) FROM eb_private.personal_export_sessions),(SELECT count(*) FROM public.object_pins),(SELECT count(*) FROM eb_private.personal_export_receipts)",
+    ),
+  ).toBe("0|0|2");
+  const restore = restoreStageRequestSchema.parse({
+    operation: "begin",
+    requestId: id(9903),
+    manifest: restoreManifest(),
+  });
+  const opened = await adapter.restoreStaging.stage(session, restore);
+  expect(opened.operation).toBe("begin");
+  expect(await adapter.restoreStaging.stage(session, restore)).toEqual(opened);
+  const stageId = opened.stageId;
+  for (const [entity, row] of [
+    ["budget", budgetRow],
+    ["budget-guard", { budget_id: budgetRow.id, currency_locked: false }],
+  ] as const) {
+    const chunk = restoreStageRequestSchema.parse({
+      operation: "append",
+      stageId,
+      entity,
+      offset: 0,
+      payload: encodedRow(row).toString("base64"),
+    });
+    const accepted = await adapter.restoreStaging.stage(session, chunk);
+    expect(await adapter.restoreStaging.stage(session, chunk)).toEqual(
+      accepted,
+    );
+  }
+  await adapter.restoreStaging.stage(session, { operation: "finish", stageId });
+  await adapter.restoreStaging.stage(session, {
+    operation: "select",
+    stageId,
+    selectedStageIds: [stageId],
+  });
+  expect(
+    await adapter.restoreStaging.stage(session, {
+      operation: "project",
+      stageId,
+      offset: 0,
+    }),
+  ).toMatchObject({ state: "projected", rows: 2 });
+  expect(
+    await adapter.restoreStaging.stage(session, {
+      operation: "review",
+      stageId,
+    }),
+  ).toMatchObject({
+    state: "reviewed",
+    validation: { budgets: 1 },
+    images: { images: 0 },
+  });
+  expect(
+    await adapter.restoreStaging.stage(session, {
+      operation: "renew",
+      stageId,
+    }),
+  ).toMatchObject({ state: "rows-ready", projectionOffset: 2 });
+  expect(
+    await adapter.restoreStaging.stage(session, {
+      operation: "status",
+      stageId,
+    }),
+  ).toMatchObject({ selectedStageIds: [stageId] });
+  expect(
+    await adapter.restoreStaging.stage(session, {
+      operation: "discard",
+      stageId,
+    }),
+  ).toMatchObject({ state: "absent" });
+  expect(
+    await database.sql(
+      "SELECT count(*) FROM eb_private.portable_restore_publications;",
+    ),
+  ).toBe("0");
+  const staged = await database.sql(`BEGIN;${auth()}
+    SELECT eb_private.fn_hosted_dispatch_configure('abcdefghijklmnopqrst','sb_publishable_${"p".repeat(32)}','sb_secret_${"s".repeat(32)}');
+    SELECT eb_private.fn_hosted_dispatch_schedule(true);
+    ${restoreJobSetup({ budgetOnly: true, requestOffset: 100000 })}
+    SELECT current_setting('synthetic.publish_request');COMMIT;`);
+  const commitRequest = restoreCommitRequestSchema.parse(
+    JSON.parse(staged.split("\n").at(-2) ?? "null"),
+  );
+  const admitted = await adapter.restoreJobs.commit(session, commitRequest);
+  expect(await adapter.restoreJobs.commit(session, commitRequest)).toEqual(
+    admitted,
+  );
+  expect(
+    await adapter.restoreJobs.read(session, { jobId: admitted.jobId }),
+  ).toMatchObject({
+    requestId: commitRequest.requestId,
+    stageId: commitRequest.stageId,
+    job: { state: "queued" },
+    publication: null,
+  });
+  await database.sql("SELECT eb_private.fn_hosted_dispatch_tick()");
+  expect(
+    await adapter.restoreJobs.read(session, { jobId: admitted.jobId }),
+  ).toMatchObject({ job: { state: "running" }, publication: null });
+  await database.sql("SELECT eb_private.fn_hosted_dispatch_tick()");
+  const restored = await adapter.restoreJobs.read(session, {
+    jobId: admitted.jobId,
+  });
+  expect(restored).toMatchObject({
+    job: { state: "succeeded", progressDone: 1 },
+    publication: { state: "published", sourceRows: 2, selectedStages: 1 },
+  });
+  expect(
+    await database.sql(
+      `SELECT count(*) FROM public.budget_access WHERE budget_id=(${json(restored.publication!.budgets[0])}#>>'{}')::uuid AND user_id='${id(1)}' AND role='owner'`,
+    ),
+  ).toBe("1");
+  const completion = {
+    command: "onboarding.complete",
+    requestId: id(9930),
+  } as const;
+  const beforeWelcome = await adapter.listBudgets(session);
+  const completed = await adapter.completeOnboarding(session, completion);
+  expect(completed).toMatchObject({
+    requestId: completion.requestId,
+    welcomeComplete: true,
+  });
+  await expect(
+    adapter.completeOnboarding(session, completion),
+  ).resolves.toEqual(completed);
+  expect((await adapter.listBudgets(session)).budgets).toEqual(
+    beforeWelcome.budgets,
+  );
+  await expect(adapter.bootstrap(connection)).resolves.toMatchObject({
+    welcomeComplete: true,
+  });
+  const navigation = await adapter.readBudgetNavigation(session);
+  const orderedBudgetIds = [...navigation.orderedBudgetIds].reverse();
+  const reordered = await adapter.mutateBudgetNavigation(session, {
+    command: "budget.reorder",
+    requestId: id(9931),
+    expectedVersion: navigation.version,
+    orderedBudgetIds,
+  });
+  expect(reordered.orderedBudgetIds).toEqual(orderedBudgetIds);
+  expect(
+    (await adapter.listBudgets(session)).budgets.map((budget) => budget.id),
+  ).toEqual(orderedBudgetIds);
+  const selection = {
+    command: "budget.select",
+    requestId: id(9932),
+    expectedVersion: reordered.version,
+    budgetId: orderedBudgetIds[0] ?? null,
+  } as const;
+  const selected = await adapter.mutateBudgetNavigation(session, selection);
+  await expect(
+    adapter.mutateBudgetNavigation(session, selection),
+  ).resolves.toEqual(selected);
+  await expect(adapter.bootstrap(connection)).resolves.toMatchObject({
+    selectedBudgetId: selection.budgetId,
+  });
+  scope.clear();
+});

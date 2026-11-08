@@ -1,0 +1,55 @@
+# Phase 07: Sharing, group provisioning, and administration
+
+Status: Planned. Requires phases 02-06 and the early hosted proof from phase 00.
+
+Decisions: L1, L5, L8, L13, L23, L37-L38, L47-L48. Evidence: R1, R3-R4, R8, R33-R35; X6, X14-X15.
+
+## Outcome
+
+A nontechnical owner can create a group and invite members without configuring SQL or an application server. Membership, instance administration, and service-management authority remain distinct.
+
+## Incremental slices
+
+### 07.1 Sharing and identity lifecycle
+
+Implement budget invitations, acceptance, view/edit/owner permissions, member removal, co-owner rules, and last-owner protection. Disable public signup and test the one-time owner bootstrap. Display members by email without public profile requirements.
+
+No-email flow: owner copies an expiring single-use link; member sets a password. Optional email uses the same authorization contract. Implement owner-assisted member reset with safe temporary-password handling and an explicit recovery path for the instance owner through proven management authority. Do not let a budget owner reset unrelated instance users.
+
+Test used/expired/revoked links, duplicate invitations, concurrent acceptance, deleted accounts, role changes, lost sessions, and access revocation while actions/jobs are pending.
+
+### 07.2 Resumable provisioning state machine
+
+From the native side, implement the measured Management API contracts: organization selection, project creation/readiness, migrations, function deployment, Auth/Realtime settings, keys, Vault bootstrap, and initial owner creation. Store the generated database password and scoped management token in protected native storage; do not persist the project secret key after setup.
+
+Persist nonsecret setup progress so a crash resumes the existing project rather than creating duplicates. Use proven idempotency contracts and reconcile uncertain results. Handle expired/missing permissions, unsupported endpoints, rate limits, failed migrations, partial function upload, and user cancellation without silently deleting a project containing data.
+
+Use build-owned migration names/checksums and an instance version ledger. Upload a complete function set before switching versions; verify what atomicity the actual API provides. Protect concurrent owner upgrades with a durable lock/fencing strategy.
+
+### 07.3 Guided UX and secure joins
+
+First launch offers local mode, create group, and join group. Fit setup screens in a 1280x720 window and use plain-language progress. Keep owner setup within the agreed five user steps; include organization/token instructions and a measured first-time token-creation trial.
+
+Join links place connection and invitation material in the fragment, validate HTTPS project origins and expected formats, show group identity, and ask before joining. Clear sensitive fragments after use and prevent logging/referrer leakage. Deep links must be validated as untrusted input and forwarded through single-instance handling.
+
+Support pasted links and remembered-group switching. Test identical restored entity IDs in different groups and stale requests/subscriptions after switching. Budget removal clears only the relevant access, not unrelated group memberships.
+
+### 07.4 Administration and availability
+
+Implement owner/co-owner reconnection on another computer, disconnecting management rights, and documented organization handover. Token expiry blocks management operations, not ordinary group use. Show paused-project state and an authorized Resume action.
+
+Implement opt-in/configured keep-alive layers: owner's desktop daily external activity with disclosed tray/autostart behavior, measured self-ping, and documented optional external scheduler. Keep the local-only app free of login autostart. Show last success and a four-day warning; do not claim scheduled database work alone prevents pauses.
+
+Developer direction on 2026-10-16 defers the separate ten-day keep-alive
+observations until migration implementation is complete, with 14.5 owning the
+results. Implement and test scheduling/authorization locally here, preserving
+hosted capacity for migration acceptance. Do not restart those long observations
+during this phase or claim their outcomes from shorter feature checks.
+
+### 07.5 Hosted acceptance
+
+Run real zero-to-working setup, member web/desktop join, private-channel rejection, wrong-token permissions, resume, and interrupted deployment. Capture redacted contract evidence. Do not count local substitutes as hosted acceptance. Repeat on the release candidate with final routing/redirect settings.
+
+## Gate
+
+R1/R33 pass locally and hosted. Rights and recovery paths do not depend on the original owner's computer. Co-owner concurrency, setup resumption, group switching, and member-removal scenarios pass. Real credentials never enter fixtures or docs.

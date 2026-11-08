@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.json",
+  "exclude": ["probes/browser", "tests/browser", "tests/android"],
+  "include": [
+    "src/**/*.ts",
+    "tests/**/*.ts",
+    "probes/**/*.ts",
+    "*.config.ts",
+    "*-guard.ts"
+  ]
+}

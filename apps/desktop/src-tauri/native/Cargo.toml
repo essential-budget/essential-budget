@@ -1,0 +1,16 @@
+[package]
+name = "essential-budget-native"
+version = "0.0.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[dependencies]
+zeroize = { version = "=1.9.1", features = ["std"] }
+base64 = "=0.23.1"
+serde_json = "=1.0.154"
+uuid = "=1.28.0"
+
+[profile.dev]
+debug = 0
+incremental = false

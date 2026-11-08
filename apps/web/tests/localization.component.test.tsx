@@ -1,0 +1,269 @@
+import { act, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { useTranslation } from "react-i18next";
+import type * as SettingsCatalog from "@essential-budget/platform/settings-catalog";
+import { createLocaleSession } from "../src/localization.js";
+import { LocaleProvider, useLocaleSession } from "../src/LocaleProvider.js";
+
+function SessionConsumer() {
+  const { t } = useTranslation();
+  const { session, preferences } = useLocaleSession();
+  return (
+    <>
+      <p>{t("items", { count: 2 })}</p>
+      <output>{preferences.formatLocale}</output>
+      <button
+        onClick={() => {
+          void session.save(
+            { ...preferences, language: "es" },
+            new AbortController().signal,
+          );
+        }}
+      >
+        {t("save")}
+      </button>
+    </>
+  );
+}
+const options = () => ({
+  store: { read: vi.fn((): unknown => undefined), write: vi.fn() },
+  browserLanguage: "en-US",
+  timeZone: "America/New_York",
+  development: false,
+  reportMissing: vi.fn(),
+});
+
+describe("session localization", () => {
+  it("initializes once, changes language accessibly and preserves formatting locale", async () => {
+    const input = options();
+    const session = await createLocaleSession(input);
+    render(
+      <LocaleProvider session={session}>
+        <SessionConsumer />
+      </LocaleProvider>,
+    );
+    expect(screen.getByText("2 items")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(await screen.findByText("2 elementos")).toBeInTheDocument();
+    expect(screen.getByText("en-US")).toBeInTheDocument();
+    expect(document.documentElement.lang).toBe("es");
+    expect(session.timeZone).toBe("America/New_York");
+    expect(input.store.read).toHaveBeenCalledTimes(1);
+    session.dispose();
+  });
+  it("keeps independent user sessions and rejects disposed session writes", async () => {
+    const input = options();
+    const first = await createLocaleSession(input);
+    const second = await createLocaleSession(options());
+    await first.save(
+      { language: "es", formatLocale: "en-US", theme: "dark" },
+      new AbortController().signal,
+    );
+    expect(second.i18n.language).toBe("en");
+    first.dispose();
+    await expect(
+      first.save(
+        { language: "en", formatLocale: "en-US", theme: "system" },
+        new AbortController().signal,
+      ),
+    ).rejects.toThrow("preferences_save");
+    expect(input.store.write).toHaveBeenCalledTimes(1);
+    second.dispose();
+  });
+  it("rolls back UI language and leaves preferences unchanged after storage failure", async () => {
+    const input = options();
+    input.store.write.mockImplementation(() => {
+      throw new Error("private storage detail");
+    });
+    const session = await createLocaleSession(input);
+    const before = session.getPreferences();
+    await expect(
+      session.save({ ...before, language: "es" }, new AbortController().signal),
+    ).rejects.toThrow("preferences_save");
+    expect(session.i18n.language).toBe("en");
+    expect(session.getPreferences()).toBe(before);
+    session.dispose();
+  });
+  it("reports blocked and corrupt storage while supplying usable defaults", async () => {
+    for (const read of [
+      () => {
+        throw new Error("blocked");
+      },
+      () => ({ language: "unknown" }),
+    ]) {
+      const session = await createLocaleSession({
+        ...options(),
+        store: { read, write: vi.fn() },
+        browserLanguage: "es-MX",
+      });
+      expect(session.readFailed).toBe(true);
+      expect(session.i18n.language).toBe("es");
+      session.dispose();
+    }
+  });
+  it("loads feature resources once and retries a failed load without using stale results", async () => {
+    const loadSettings = vi.fn(
+      () => import("@essential-budget/platform/settings-catalog"),
+    );
+    loadSettings.mockRejectedValueOnce(new Error("offline"));
+    const session = await createLocaleSession({ ...options(), loadSettings });
+    expect(session.i18n.hasResourceBundle("en", "settings")).toBe(false);
+    await expect(session.loadSettings()).rejects.toThrow("translation_load");
+    await Promise.all([session.loadSettings(), session.loadSettings()]);
+    expect(loadSettings).toHaveBeenCalledTimes(2);
+    expect(session.i18n.t("title", { ns: "settings" })).toBe("Settings");
+    session.dispose();
+    await expect(session.loadSettings()).rejects.toThrow("translation_load");
+  });
+  it("drops late namespace results when a user session is disposed", async () => {
+    let finish!: (value: typeof SettingsCatalog) => void;
+    const session = await createLocaleSession({
+      ...options(),
+      loadSettings: () =>
+        new Promise((resolve) => {
+          finish = resolve;
+        }),
+    });
+    const request = session.loadSettings();
+    await Promise.resolve();
+    const rejected = expect(request).rejects.toThrow("translation_load");
+    session.dispose();
+    finish(await import("@essential-budget/platform/settings-catalog"));
+    await rejected;
+    expect(session.i18n.hasResourceBundle("en", "settings")).toBe(false);
+  });
+  it("bounds a stalled namespace load and allows a later retry", async () => {
+    const loader = vi.fn(
+      () => import("@essential-budget/platform/settings-catalog"),
+    );
+    loader.mockImplementationOnce(() => new Promise(() => {}));
+    const session = await createLocaleSession({
+      ...options(),
+      loadSettings: loader,
+      namespaceTimeoutMs: 10,
+    });
+    await expect(session.loadSettings()).rejects.toThrow("translation_load");
+    await session.loadSettings();
+    expect(session.i18n.t("title", { ns: "settings" })).toBe("Settings");
+    session.dispose();
+  });
+  it("prevents duplicate and canceled preference writes", async () => {
+    const input = options();
+    const session = await createLocaleSession(input);
+    const controller = new AbortController();
+    const pending = session.save(
+      { language: "es", formatLocale: "en-US", theme: "dark" },
+      controller.signal,
+    );
+    controller.abort();
+    await expect(
+      session.save(session.getPreferences(), controller.signal),
+    ).rejects.toThrow("preferences_save");
+    await expect(pending).rejects.toThrow("preferences_save");
+    expect(input.store.write).not.toHaveBeenCalled();
+    expect(session.i18n.language).toBe("en");
+    session.dispose();
+  });
+  it.each([true, false])(
+    "logs missing keys only in development=%s",
+    async (development) => {
+      const input = { ...options(), development };
+      const session = await createLocaleSession(input);
+      const handler = session.i18n.options.missingKeyHandler;
+      if (typeof handler !== "function") throw new Error("Missing handler");
+      handler(["en"], "common", "synthetic_missing", "", false, {});
+      expect(input.reportMissing).toHaveBeenCalledTimes(development ? 1 : 0);
+      session.dispose();
+    },
+  );
+  it("renders RTL and expanded feature resources without changing stored language", async () => {
+    const session = await createLocaleSession({
+      ...options(),
+      preview: "en-XB",
+    });
+    await session.loadSettings();
+    render(
+      <LocaleProvider session={session}>
+        <SessionConsumer />
+      </LocaleProvider>,
+    );
+    expect(document.documentElement.dir).toBe("rtl");
+    expect(session.i18n.t("title", { ns: "settings" })).toContain("[Settings]");
+    await act(() =>
+      session.save(
+        { language: "es", formatLocale: "es-ES", theme: "dark" },
+        new AbortController().signal,
+      ),
+    );
+    expect(session.i18n.language).toBe("en-XB");
+    expect(session.getPreferences().language).toBe("es");
+    session.dispose();
+  });
+});
+
+it("saves grid layouts in the current locale scope, preserves other preferences and leaves failed/disposed writes unapplied", async () => {
+  const {
+    defaultBudgetGridLayout,
+    defaultAccountGridLayout,
+    defaultFlowGridLayout,
+  } = await import("@essential-budget/platform");
+  const input = options();
+  const session = await createLocaleSession(input);
+  const listener = vi.fn();
+  const unsubscribe = session.subscribe(listener);
+  const layout = defaultBudgetGridLayout(false);
+  session.saveBudgetGrid(layout);
+  expect(session.getPreferences()).toMatchObject({
+    language: "en",
+    gridLayouts: { budgets: layout },
+  });
+  expect(listener).toHaveBeenCalledTimes(1);
+  await session.save(
+    { ...session.getPreferences(), language: "es", fontScale: 1.5 },
+    new AbortController().signal,
+  );
+  session.saveBudgetGrid(defaultBudgetGridLayout(true));
+  expect(session.getPreferences()).toMatchObject({
+    language: "es",
+    fontScale: 1.5,
+    gridLayouts: { budgets: { sizingMode: "autoSize" } },
+  });
+  const accounts = defaultAccountGridLayout(false);
+  session.saveAccountGrid(accounts);
+  expect(session.getPreferences().gridLayouts).toEqual({
+    budgets: defaultBudgetGridLayout(true),
+    accounts,
+  });
+  session.saveBudgetGrid(layout);
+  expect(session.getPreferences().gridLayouts).toEqual({
+    budgets: layout,
+    accounts,
+  });
+  const flows = defaultFlowGridLayout(true);
+  session.saveFlowGrid(flows);
+  expect(session.getPreferences().gridLayouts).toEqual({
+    budgets: layout,
+    accounts,
+    flows,
+  });
+  session.saveAccountGrid(accounts);
+  expect(session.getPreferences().gridLayouts?.flows).toEqual(flows);
+  const before = session.getPreferences();
+  input.store.write.mockImplementation(() => {
+    throw new Error("unavailable");
+  });
+  expect(() => session.saveBudgetGrid(layout)).toThrow("preferences_save");
+  expect(() => session.saveAccountGrid(defaultAccountGridLayout(true))).toThrow(
+    "preferences_save",
+  );
+  expect(() => session.saveFlowGrid(defaultFlowGridLayout(false))).toThrow(
+    "preferences_save",
+  );
+  expect(session.getPreferences()).toBe(before);
+  unsubscribe();
+  session.dispose();
+  expect(() => session.saveBudgetGrid(layout)).toThrow("preferences_save");
+  expect(() => session.saveAccountGrid(accounts)).toThrow("preferences_save");
+  expect(() => session.saveFlowGrid(flows)).toThrow("preferences_save");
+});

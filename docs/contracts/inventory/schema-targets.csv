@@ -1,0 +1,356 @@
+source_kind,source_object,target_objects,implementation_state,remaining_owner_phases,remaining_work
+relation,accounts,public.accounts,structural-baseline,02;06,"Authorized creation, metadata and absolute balance commands with exact aggregates tested in 02.3; dependent replacement/deletion and adapters remain 06/09"
+relation,ai_cost_monthly,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,ai_credit_ledger,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,ai_usage,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,app_settings,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,app_updates,,platform-replacement-pending,04;13,Service worker and signed desktop updater in phase 13
+relation,attestations,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,audit_logs,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,blocked_users,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,budget_access,public.budget_access;public.invitations;public.instance_members,structural-baseline,02;07,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,budget_access_audit_log,public.access_audit,structural-baseline,02;07,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,budget_creation_log,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,budget_likes,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,budget_update_notifications,public.notification_dedup,structural-baseline,02;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,budgets,public.budgets,structural-baseline,02;06,"Atomic authorized create/owner, metadata update, empty delete, versions and receipts tested in 02.3; populated disposal, feature reads and adapters remain pending"
+relation,categories,public.categories,structural-baseline,02;06,"Authorized create/update, parent/type/depth/cycle guards, versions and receipts tested in 02.3; replacement/deletion, dependent retyping and adapters remain pending"
+relation,community_area_density,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,community_price_rollups,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,consultants,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,credit_packs,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,fcm_tokens,public.push_subscriptions;public.notification_deliveries,structural-baseline,02;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,financial_audit_log,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,flagged_budgets,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,flow_event_changes,public.occurrence_changes,structural-baseline,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,flows,public.flows,structural-baseline,02;06,Authorized create/update aggregate commands with versions and receipts implemented in 02.3; dependent reversal/reposting and deletion remain pending
+relation,frontend_errors,,platform-replacement-pending,04;12,Redacted local diagnostics in phase 12
+relation,google_fonts,,platform-replacement-pending,11,Catalog capability and licensed bundled font assets in phase 11
+relation,history,public.history,structural-baseline,02;06,"Complete snapshots, occurrence membership and private typed mapper tested in 02.3; authorized reads/edits and financial reversal remain pending"
+relation,icon_item_likes,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,icon_set_bookmarks,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,icon_set_items,public.icon_set_items,structural-baseline,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,icon_set_likes,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,icon_sets,public.icon_sets,structural-baseline,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,index_performance_baseline,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,job_execution_log,public.jobs;public.job_attempts;public.job_schedules,structural-baseline,02;04;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,merchant_aliases,public.merchant_aliases,structural-baseline,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,migrations,eb_private.schema_migrations;eb_private.installation,implemented,02;07,"Initialization, checksum/replay and rollback verified; populated-data upgrades await verified backup in phase 05"
+relation,notification_prefs,public.notification_preferences;public.notification_kind_preferences,structural-baseline,02;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,notifications,public.notifications,structural-baseline,02;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,pending_storage_deletions,public.pending_object_deletions;public.file_objects;public.object_pins,structural-baseline,02;05;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,plaid_account_month,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,plaid_accounts,public.bank_accounts,structural-baseline,02;09,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,plaid_balance_call_month,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,plaid_institutions,public.bank_connections,structural-baseline,02;09,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,plaid_items,public.bank_connections;public.bank_sync_checkpoints,structural-baseline,02;09,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,plaid_recurring_streams,public.flows;public.bank_transactions,structural-baseline,02;09,Source-neutral bank descriptions and normalized transaction evidence; matching and recurring hints remain phase 09
+relation,plaid_synced_transactions,public.bank_transactions;public.import_batches;public.source_identities,structural-baseline,02;09,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,product_budget_mappings,public.product_mappings,structural-baseline,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,public_budget_users,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,published_item_sets,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,purchase_blocklist,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,receipt_line_items,public.receipt_lines,structural-baseline,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,receipt_package_reads,public.package_reads,structural-baseline,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,receipt_product_names,public.product_names,structural-baseline,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,receipt_product_pairings,public.product_pairings,structural-baseline,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,receipt_product_records,public.product_records,structural-baseline,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,receipt_scan_usage,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,receipt_share_settings,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,receipt_sync_build_cache,public.receipt_sync_proposals,structural-baseline,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,receipt_sync_jobs,public.jobs;public.job_attempts,structural-baseline,02;04;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,receipt_sync_rules,public.receipt_sync_rules,structural-baseline,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,receipt_transaction_lines,public.receipt_postings;public.receipt_posting_lines,structural-baseline,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,receipts,public.receipts;public.receipt_batches;public.receipt_images;public.receipt_match_dismissals,structural-baseline,02;10,"Acyclic duplicate/adjustment links and matching history occurrence tested in 02.3; complete parsing/posting/reversal, versions and commands remain pending"
+relation,recipe_images,public.recipe_images;public.file_objects,structural-baseline,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,recipe_ingredients,public.recipe_ingredients,structural-baseline,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,recipes,public.recipes,structural-baseline,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,schedule_deleted_positions,public.schedule_positions,structural-baseline,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,schedule_monthly_dates,public.schedules,structural-baseline,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,schedule_resolved_positions,public.schedule_positions,structural-baseline,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,schedule_weekdays,public.schedules,structural-baseline,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,schedules,public.schedules,structural-baseline,02;06,Atomic flow-owned create/update and unused removal implemented in 02.3; dependent schedule edits require the later explicit reversal protocol
+relation,shared_contributor_quarantine,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,shared_price_contribution_queue,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,shared_price_facts,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,shopping_list_items,public.shopping_items,structural-baseline,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,shopping_lists,public.shopping_lists,structural-baseline,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,staff_audit_log,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,stats_aggregates,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,subscription_origins,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,subscriptions,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,support_attachments,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,support_macros,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,support_messages,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,support_ticket_events,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,support_tickets,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,theme_bookmarks,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,theme_likes,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,transaction_hashes,public.source_identities,structural-baseline,02;06,"Durable source-pair links and retained keys after transaction removal tested in 02.3; re-import, collision and financial idempotency decisions remain 02/09"
+relation,transactions,public.transactions,structural-baseline,02;06,"History occurrence and unique durable source-pair constraints tested in 02.3; authorized financial effects, versions and import reconciliation remain pending"
+relation,ugc_consent_log,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,us_zip_codes,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,user_app_update_dismissals,,platform-replacement-pending,04;13,Platform update state in phase 13
+relation,user_budget_sort,public.user_budget_sort,structural-baseline,02;06;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,user_consent,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,user_icon_overrides,public.user_icon_overrides,structural-baseline,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,user_icon_set_cache_state,public.asset_revisions,structural-baseline,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,user_settings,public.user_settings,structural-baseline,02;06;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,user_theme_list_state,public.asset_revisions,structural-baseline,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,user_themes,public.user_themes,structural-baseline,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+relation,users,public.users;eb_private.identity_state;public.fn_session_bootstrap,structural-baseline,02;04;07;12,"02.2 implements local implicit identity and Auth-aligned hosted projection/session checks; client lifecycle, invitations/resets and complete content disposal remain pending"
+relation,v_accounts,public.accounts,projection-pending,02;06,Private complete mapper feeds authorized account mutation results in 02.3; general feature read remains pending; no legacy view is installed
+relation,v_budget_access,public.budget_access,projection-pending,02;07,Authorized typed read projection replaces the compact view; no legacy view is installed
+relation,v_budgets,public.budgets,projection-pending,02;06,Private complete mapper feeds authorized budget mutation results in 02.3; general feature read remains pending; no legacy view is installed
+relation,v_categories,public.categories,projection-pending,02;06,Private complete mapper feeds authorized category mutation results in 02.3; general feature reads remain pending; no legacy view is installed
+relation,v_flows,public.flows;public.schedules,projection-pending,02;06,Private complete flow/schedule mapper feeds authorized command results in 02.3; general feature reads remain pending; no legacy view is installed
+relation,v_history,public.history,projection-pending,02;06,Private typed history mapper implemented and tested in 02.3; authorized feature read/search remains pending; no legacy view is installed
+relation,v_job_execution_summary,public.jobs;public.job_attempts,projection-pending,02;04;12,Authorized typed read projection replaces the compact view; no legacy view is installed
+relation,v_settings,public.user_settings,projection-pending,02;06;12,Authorized typed read projection replaces the compact view; no legacy view is installed
+relation,v_user_accessible_budgets,public.budgets;public.budget_access,projection-pending,02;07,Authorized typed read projection replaces the compact view; no legacy view is installed
+relation,v_user_credit_balance,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,v_users,public.users,projection-pending,02;06;12,Authorized typed read projection replaces the compact view; no legacy view is installed
+relation,zip_code_dataset_sync,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,admin_ai_usage_by_endpoint,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,admin_ai_usage_by_model,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,admin_ai_usage_by_user,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,admin_ai_usage_cache_stats,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,admin_ai_usage_daily_trend,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,admin_ai_usage_error_rate,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,admin_ai_usage_per_icon,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,admin_ai_usage_response_times,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,admin_ai_usage_summary,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,admin_audit_log_counts,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,admin_consultant_book,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,admin_consultant_equity,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,admin_icon_gen_avg_cost_by_quality,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,admin_icon_gen_cost_per_gen,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,admin_new_user_counts,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,admin_premium_unit_economics_detail,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,admin_premium_unit_economics_summary,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_add_consultant,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_add_public_budget,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_audit_manual_premium_override,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_budget_has_premium_owner,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_calculate_next_occurrence,packages/core/src/schedules.ts#generateScheduleDueDates,portable-core-tested,02;12,Core responsibility tested; consuming notification/adapter integration remains pending
+routine,fn_can_share_budget,public.users;public.instance_members;public.budget_access;public.invitations;public.access_audit,protocol-pending,02;07,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_cascade_delete_changes_on_budget_delete,public.occurrence_changes,constraint-structural,02;06,Composite references or lifecycle foreign keys exist; hostile authorized-client and financial command cases remain 02.3/06
+routine,fn_cascade_delete_changes_on_flow_delete,public.occurrence_changes,constraint-structural,02;06,Composite references or lifecycle foreign keys exist; hostile authorized-client and financial command cases remain 02.3/06
+routine,fn_cascade_delete_history_on_budget_delete,public.budgets;public.accounts;public.categories;public.flows;public.schedules;public.occurrence_changes;public.history;public.transactions,protocol-pending,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_cascade_delete_history_on_flow_delete,public.budgets;public.accounts;public.categories;public.flows;public.schedules;public.occurrence_changes;public.history;public.transactions,protocol-pending,02;06,History snapshots survive live flow deletion; implement coherent authorized financial commands and regression coverage in 02.3/06
+routine,fn_cascade_delete_notifications_on_budget_delete,public.notifications;public.notification_preferences;public.notification_dedup,protocol-pending,02;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_cascade_delete_transactions_on_budget_delete,public.budgets;public.accounts;public.categories;public.flows;public.schedules;public.occurrence_changes;public.history;public.transactions,protocol-pending,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_cascade_delete_transactions_on_flow_delete,public.budgets;public.accounts;public.categories;public.flows;public.schedules;public.occurrence_changes;public.history;public.transactions,protocol-pending,02;06,Do not silently reverse or discard prior financial effects; authorized command/history behavior remains 02.3/06
+routine,fn_cascade_delete_transactions_on_history_delete,public.budgets;public.accounts;public.categories;public.flows;public.schedules;public.occurrence_changes;public.history;public.transactions,protocol-pending,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_check_budget_creation_limit,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_check_budget_share_limit,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_check_monthly_ai_budget,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_check_resource_count,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_cleanup_budget_access_audit_logs,public.users;public.instance_members;public.budget_access;public.invitations;public.access_audit,protocol-pending,02;07,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_cleanup_job_execution_logs,public.jobs;public.job_attempts;public.job_schedules,protocol-pending,02;04;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_cleanup_old_audit_logs,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_cleanup_old_frontend_errors,,platform-replacement-pending,04;12,No SQL replacement; retain portable/platform responsibility in the recorded phases
+routine,fn_cleanup_old_stats_aggregates,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_cleanup_old_transaction_hashes,public.budgets;public.accounts;public.categories;public.flows;public.schedules;public.occurrence_changes;public.history;public.transactions,protocol-pending,02;06,No age-based identity expiry; retain import guards across undo/delete/replacement and define safe retention in phase 09
+routine,fn_cleanup_private_content_on_user_delete,eb_private.fn_assert_identity_removal;public.users;public.user_settings;public.user_budget_sort,protocol-pending,02;06;12,"02.2 protects active owners and retains co-owned budgets; complete personal cleanup, secret retirement and pinned recovery-file disposal remain in 02.4/05/12"
+routine,fn_consultant_book,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_create_notification,public.notifications;public.notification_preferences;public.notification_dedup,protocol-pending,02;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_create_plaid_partition,public.bank_transactions,ordinary-table-replacement,02;09,No partition lifecycle remains; exact ordinary-table catalog is verified
+routine,fn_create_user,public.users;public.instance_members;public.budget_access;public.invitations;public.access_audit,protocol-pending,02;07,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_create_user_budget_sort_on_owner_access,public.users;public.user_settings;public.user_budget_sort,protocol-pending,02;06;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_create_user_budget_sort_on_public_subscribe,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_delete_budget,public.budgets;public.accounts;public.categories;public.flows;public.schedules;public.occurrence_changes;public.history;public.transactions,protocol-pending,02;06,"Authorized empty-budget deletion, selection versions and durable tombstones tested in 02.3; populated disposal remains 05/06/12"
+routine,fn_delete_budget_when_last_owner_removed,eb_private.fn_guard_budget_members;eb_private.fn_assert_identity_removal;public.budget_access,protocol-pending,02;07,"02.2 implements serialized active-owner protection without automatic budget deletion; authorized membership/deletion commands, versions and change delivery remain in 02.3/04/07"
+routine,fn_delete_user,public.users;public.instance_members;public.budget_access;public.invitations;public.access_audit,protocol-pending,02;07,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_dismiss_app_update,,platform-replacement-pending,04;13,No SQL replacement; retain portable/platform responsibility in the recorded phases
+routine,fn_draw_ai_purchased_credits,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_drop_plaid_partition,public.bank_transactions,ordinary-table-replacement,02;09,No partition lifecycle remains; exact ordinary-table catalog is verified
+routine,fn_enforce_history_retention,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_enqueue_receipt_contribution,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_enqueue_receipt_contribution_delete,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_enqueue_support_attachment_deletion,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_frontend_errors_for_user,,platform-replacement-pending,04;12,No SQL replacement; retain portable/platform responsibility in the recorded phases
+routine,fn_generate_entity_hash,public.budgets;public.accounts;public.categories;public.flows;public.schedules;public.occurrence_changes;public.history;public.transactions,protocol-pending,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_get_effective_icons,public.user_themes;public.icon_sets;public.icon_set_items;public.user_icon_overrides;public.asset_revisions,protocol-pending,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_get_icon_set_version,public.user_themes;public.icon_sets;public.icon_set_items;public.user_icon_overrides;public.asset_revisions,protocol-pending,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_get_icon_set_with_icons,public.user_themes;public.icon_sets;public.icon_set_items;public.user_icon_overrides;public.asset_revisions,protocol-pending,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_get_icon_sets_for_selection,public.user_themes;public.icon_sets;public.icon_set_items;public.user_icon_overrides;public.asset_revisions,protocol-pending,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_get_last_day_of_month,packages/core/src/dates.ts#getLastDayOfMonth,portable-core-tested,02;12,Core responsibility tested; consuming notification/adapter integration remains pending
+routine,fn_get_pending_app_update,,platform-replacement-pending,04;13,No SQL replacement; retain portable/platform responsibility in the recorded phases
+routine,fn_get_public_budget_user_count,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_get_public_profile,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_get_theme_list_version,public.user_themes;public.icon_sets;public.icon_set_items;public.user_icon_overrides;public.asset_revisions,protocol-pending,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_get_theme_version,public.user_themes;public.icon_sets;public.icon_set_items;public.user_icon_overrides;public.asset_revisions,protocol-pending,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_get_top_icon_sets,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_get_top_icons,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_get_top_themes,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_get_user_monthly_ai_usage,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_grant_manual_premium,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_grant_promotional_credits,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_guard_users_is_staff,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_icon_set_usage,public.user_themes;public.icon_sets;public.icon_set_items;public.user_icon_overrides;public.asset_revisions,protocol-pending,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_increment_plaid_balance_calls,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_increment_version,public.budgets;public.accounts;public.categories;public.flows;public.schedules;public.occurrence_changes;public.history;public.transactions,protocol-pending,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_is_last_day_indicator,packages/core/src/dates.ts#isLastDayIndicator,portable-core-tested,02;12,Core responsibility tested; consuming notification/adapter integration remains pending
+routine,fn_is_user_blocked,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_is_username_available,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_list_consultants,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_list_manual_premium_users,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_log_budget_access_event,public.users;public.instance_members;public.budget_access;public.invitations;public.access_audit,protocol-pending,02;07,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_make_budget_private,public.users;public.instance_members;public.budget_access;public.invitations;public.access_audit,protocol-pending,02;07,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_make_budget_public,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_make_budget_shared,public.users;public.instance_members;public.budget_access;public.invitations;public.access_audit,protocol-pending,02;07,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_normalize_date_to_noon_utc,packages/core/src/dates.ts#dateOnlyToNoonUtc,portable-core-tested,02;06,Core responsibility tested; consuming notification/adapter integration remains pending
+routine,fn_normalize_text,public.receipts;public.receipt_lines;public.product_records,protocol-pending,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_normalize_us_state,public.receipts;public.receipt_lines;public.product_records,protocol-pending,02;10,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_notification_references_budget,public.notifications;public.notification_preferences;public.notification_dedup,protocol-pending,02;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_period_to_interval,packages/core/src/schedules.ts,portable-core-tested,02;12,Core responsibility tested; consuming notification/adapter integration remains pending
+routine,fn_prevent_owner_modification,public.users;public.instance_members;public.budget_access;public.invitations;public.access_audit,protocol-pending,02;07,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_protect_plaid_data_present,public.bank_connections;public.bank_accounts;public.bank_transactions;public.source_identities,protocol-pending,02;09,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_prune_old_notifications,public.notifications;public.notification_preferences;public.notification_dedup,protocol-pending,02;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_publish_icon_set,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_receipt_scan_usage_record,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_receipt_scan_usage_sync,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_record_plaid_account_months,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_record_subscription_origin,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_register_app_version,,platform-replacement-pending,04;13,No SQL replacement; retain portable/platform responsibility in the recorded phases
+routine,fn_remove_public_budget,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_revoke_icon_set,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_revoke_manual_premium,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_revoke_theme,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_search_history,public.budgets;public.accounts;public.categories;public.flows;public.schedules;public.occurrence_changes;public.history;public.transactions,protocol-pending,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_search_public_icon_sets,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_search_public_themes,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_set_account_last_modified_by,public.budgets;public.accounts;public.categories;public.flows;public.schedules;public.occurrence_changes;public.history;public.transactions,protocol-pending,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_set_null_on_account_delete,public.history,constraint-structural,02;06,Composite references or lifecycle foreign keys exist; hostile authorized-client and financial command cases remain 02.3/06
+routine,fn_set_null_on_category_delete,public.history,constraint-structural,02;06,Composite references or lifecycle foreign keys exist; hostile authorized-client and financial command cases remain 02.3/06
+routine,fn_set_null_on_changes_delete,public.history,constraint-structural,02;06,Composite references or lifecycle foreign keys exist; hostile authorized-client and financial command cases remain 02.3/06
+routine,fn_set_staff,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_set_username,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_should_notify_budget_update,public.notifications;public.notification_preferences;public.notification_dedup,protocol-pending,02;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_snapshot_ai_costs,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_snapshot_plaid_account_months,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_snapshot_unit_economics,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_staff_add_consultant,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_staff_consultant_equity,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_staff_list_consultants,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_stamp_owner_dissociation,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_theme_usage,public.user_themes;public.icon_sets;public.icon_set_items;public.user_icon_overrides;public.asset_revisions,protocol-pending,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_track_budget_delete_unreferenced,public.file_objects;public.pending_object_deletions;public.object_pins,protocol-pending,02;05;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_track_icon_set_unreferenced,public.file_objects;public.pending_object_deletions;public.object_pins,protocol-pending,02;05;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_track_theme_unreferenced,public.file_objects;public.pending_object_deletions;public.object_pins,protocol-pending,02;05;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_transaction_hash_exists,public.bank_connections;public.bank_accounts;public.bank_transactions;public.source_identities,protocol-pending,02;09,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_trigger_budget_like_count,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_trigger_cascade_schedule_delete,public.occurrence_changes;public.schedule_positions,constraint-structural,02;06,Composite references or lifecycle foreign keys exist; hostile authorized-client and financial command cases remain 02.3/06
+routine,fn_trigger_enforce_history_retention,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_trigger_icon_item_like_count,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_trigger_icon_set_like_count,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_trigger_icon_set_version,public.user_themes;public.icon_sets;public.icon_set_items;public.user_icon_overrides;public.asset_revisions,protocol-pending,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_trigger_theme_like_count,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_trigger_theme_list_version,public.user_themes;public.icon_sets;public.icon_set_items;public.user_icon_overrides;public.asset_revisions,protocol-pending,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_trigger_theme_version,public.user_themes;public.icon_sets;public.icon_set_items;public.user_icon_overrides;public.asset_revisions,protocol-pending,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_trigger_transactions_set_budget_id,public.budgets;public.accounts;public.categories;public.flows;public.schedules;public.occurrence_changes;public.history;public.transactions,protocol-pending,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_trigger_update_icon_set_icon_count,public.user_themes;public.icon_sets;public.icon_set_items;public.user_icon_overrides;public.asset_revisions,protocol-pending,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_trigger_update_updated_at,public.budgets;public.accounts;public.categories;public.flows;public.schedules;public.occurrence_changes;public.history;public.transactions,protocol-pending,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_trigger_user_override_version,public.user_themes;public.icon_sets;public.icon_set_items;public.user_icon_overrides;public.asset_revisions,protocol-pending,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_unit_economics_cents,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_update_budget,public.budgets;public.accounts;public.categories;public.flows;public.schedules;public.occurrence_changes;public.history;public.transactions,protocol-pending,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_update_credit_packs_updated_at,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_update_user,public.users;public.user_settings;public.user_budget_sort,protocol-pending,02;06;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_update_user_budget_sort,public.users;public.user_settings;public.user_budget_sort,protocol-pending,02;06;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_update_user_login,public.users;public.user_settings;public.user_budget_sort,protocol-pending,02;06;12,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_update_user_profile,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_use_icon_set,public.user_themes;public.icon_sets;public.icon_set_items;public.user_icon_overrides;public.asset_revisions,protocol-pending,02;11,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_user_can_access_budget,public.users;public.instance_members;public.budget_access;public.invitations;public.access_audit,protocol-pending,02;07,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
+routine,fn_user_can_view_icon_set,public.user_themes;public.icon_sets;public.icon_set_items;public.user_icon_overrides;public.asset_revisions,protocol-pending,02;11,Personal owner policy plus validated render-only budget selection projection remains 02.3/11
+routine,fn_user_can_view_theme,public.user_themes;public.icon_sets;public.icon_set_items;public.user_icon_overrides;public.asset_revisions,protocol-pending,02;11,Personal owner policy plus validated render-only budget selection projection remains 02.3/11
+routine,fn_user_has_premium,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_validate_account_budget,public.flows;public.history,constraint-structural,02;06,Composite references or lifecycle foreign keys exist; hostile authorized-client and financial command cases remain 02.3/06
+routine,fn_validate_category_budget,public.flows;public.categories;public.history,constraint-structural,02;06,Composite references or lifecycle foreign keys exist; hostile authorized-client and financial command cases remain 02.3/06
+routine,fn_validate_changes_fk_on_insert,public.occurrence_changes,constraint-structural,02;06,Composite references or lifecycle foreign keys exist; hostile authorized-client and financial command cases remain 02.3/06
+routine,fn_validate_history_fk_on_insert,public.history,constraint-structural,02;06,Composite references or lifecycle foreign keys exist; hostile authorized-client and financial command cases remain 02.3/06
+routine,fn_validate_transactions_fk_on_insert,public.transactions,constraint-structural,02;06,Composite references or lifecycle foreign keys exist; hostile authorized-client and financial command cases remain 02.3/06
+trigger,accounts.tr_accounts_last_modified_by,public.accounts,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,accounts.tr_accounts_version,public.accounts,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,accounts.trigger_set_null_partitioned_on_account_delete,public.accounts,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,accounts.update_accounts_updated_at,public.accounts,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,budget_access.trigger_check_budget_share_limit,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+trigger,budget_access.trigger_create_user_budget_sort_on_owner_access_insert,public.budget_access;public.invitations;public.instance_members,protocol-pending,02;06;12,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,budget_access.trigger_create_user_budget_sort_on_owner_access_update,public.budget_access;public.invitations;public.instance_members,protocol-pending,02;06;12,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,budget_access.trigger_delete_budget_when_last_owner_removed,eb_private.fn_guard_budget_members;eb_private.fn_assert_identity_removal;public.budget_access,protocol-pending,02;07,"02.2 implements serialized active-owner protection without automatic budget deletion; authorized membership/deletion commands, versions and change delivery remain in 02.3/04/07"
+trigger,budget_access.trigger_prevent_owner_modification_delete,public.budget_access;public.invitations;public.instance_members,protocol-pending,02;07,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,budget_access.trigger_prevent_owner_modification_update,public.budget_access;public.invitations;public.instance_members,protocol-pending,02;07,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,budget_likes.trg_budget_like_count,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+trigger,budgets.tr_budgets_version,public.budgets,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,budgets.trg_track_budget_delete_unreferenced,public.budgets,protocol-pending,02;05;12,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,budgets.trg_track_icon_set_unreferenced,public.budgets,protocol-pending,02;05;12,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,budgets.trg_track_theme_unreferenced,public.budgets,protocol-pending,02;05;12,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,budgets.trigger_cascade_delete_changes_on_budget_delete,public.budgets,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,budgets.trigger_cascade_delete_history_on_budget_delete,public.budgets,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,budgets.trigger_cascade_delete_notifications_on_budget_delete,public.budgets,protocol-pending,02;12,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,budgets.trigger_cascade_delete_transactions_on_budget_delete,public.budgets,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,budgets.trigger_protect_plaid_data_present,public.budgets,protocol-pending,02;09,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,budgets.update_budgets_updated_at,public.budgets,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,categories.tr_categories_version,public.categories,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,categories.trigger_set_null_partitioned_on_category_delete,public.categories,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,categories.update_categories_updated_at,public.categories,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,credit_packs.trg_credit_packs_updated_at,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+trigger,flow_event_changes.tr_flow_event_changes_version,public.occurrence_changes,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,flow_event_changes.trigger_set_null_history_on_changes_delete,public.occurrence_changes,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,flow_event_changes.trigger_validate_changes_fk_on_insert,public.occurrence_changes,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,flows.tr_flows_version,public.flows,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,flows.trigger_cascade_delete_changes_on_flow_delete,public.flows,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,flows.trigger_cascade_delete_history_on_flow_delete,public.flows,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,flows.trigger_cascade_delete_transactions_on_flow_delete,public.flows,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,flows.update_flows_updated_at,public.flows,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,history.trigger_cascade_delete_transactions_on_history_delete,public.history,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,history.trigger_enforce_history_retention,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+trigger,history.trigger_validate_history_fk_on_insert,public.history,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,icon_item_likes.trg_icon_item_like_count,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+trigger,icon_set_items.trg_icon_set_items_version,public.icon_set_items,protocol-pending,02;11,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,icon_set_items.trg_update_icon_set_icon_count,public.icon_set_items,protocol-pending,02;11,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,icon_set_likes.trg_icon_set_like_count,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+trigger,icon_sets.trg_icon_sets_updated_at,public.icon_sets,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,merchant_aliases.update_merchant_aliases_updated_at,public.merchant_aliases,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,notifications.trigger_prune_notifications,public.notifications,protocol-pending,02;12,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,product_budget_mappings.update_product_budget_mappings_updated_at,public.product_mappings,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,public_budget_users.trigger_create_user_budget_sort_on_public_subscribe,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+trigger,public_budget_users.trigger_update_public_budget_users_updated_at,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+trigger,published_item_sets.update_published_item_sets_updated_at,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+trigger,receipt_product_names.update_receipt_product_names_updated_at,public.product_names,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,receipt_product_pairings.trg_stamp_dissociation_on_product_pairing,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+trigger,receipt_product_pairings.update_receipt_product_pairings_updated_at,public.product_pairings,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,receipt_product_records.trg_stamp_dissociation_on_product_record,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+trigger,receipt_product_records.update_receipt_product_records_updated_at,public.product_records,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,receipt_sync_jobs.update_receipt_sync_jobs_updated_at,public.jobs;public.job_attempts,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,receipt_sync_rules.update_receipt_sync_rules_updated_at,public.receipt_sync_rules,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,receipt_transaction_lines.update_receipt_transaction_lines_updated_at,public.receipt_postings;public.receipt_posting_lines,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,receipts.trg_receipt_scan_usage_record,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+trigger,receipts.trg_receipt_scan_usage_sync,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+trigger,receipts.trg_receipts_enqueue_contribution,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+trigger,receipts.trg_receipts_enqueue_contribution_delete,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+trigger,receipts.update_receipts_updated_at,public.receipts;public.receipt_batches;public.receipt_images;public.receipt_match_dismissals,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,recipe_images.update_recipe_images_updated_at,public.recipe_images;public.file_objects,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,recipes.update_recipes_updated_at,public.recipes,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,schedules.trigger_cascade_schedule_delete,public.schedules,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,schedules.update_schedules_updated_at,public.schedules,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,shopping_list_items.update_shopping_list_items_updated_at,public.shopping_items,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,shopping_lists.update_shopping_lists_updated_at,public.shopping_lists,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,stats_aggregates.trg_stats_aggregates_updated_at,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+trigger,subscriptions.update_subscriptions_updated_at,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+trigger,support_attachments.trg_support_attachments_storage_delete,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+trigger,theme_likes.trg_theme_like_count,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+trigger,transactions.trigger_transactions_set_budget_id,public.transactions,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,transactions.trigger_validate_transactions_fk_on_insert,public.transactions,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,user_budget_sort.update_user_budget_sort_updated_at,public.user_budget_sort,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,user_consent.update_user_consent_updated_at,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+trigger,user_icon_overrides.trg_user_icon_overrides_updated_at,public.user_icon_overrides,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,user_icon_overrides.trg_user_overrides_version,public.user_icon_overrides,protocol-pending,02;11,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,user_settings.update_user_settings_updated_at,public.user_settings,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,user_themes.trg_theme_list_version,public.user_themes,protocol-pending,02;11,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,user_themes.trg_user_themes_updated_at,public.user_themes,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,user_themes.trigger_theme_version,public.user_themes,protocol-pending,02;11,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,users.audit_manual_premium_override_changes,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+trigger,users.trg_cleanup_private_content_before_user_delete,public.users,protocol-pending,02;06;12,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"
+trigger,users.trg_users_is_staff_guard,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+trigger,users.update_users_updated_at,public.users,protocol-pending,02;06,"Parent storage exists; transactional version, actor, financial and cleanup protocol remains pending"

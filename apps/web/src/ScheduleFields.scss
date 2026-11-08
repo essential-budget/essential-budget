@@ -1,0 +1,126 @@
+.schedule-fields {
+  ion-select::part(error-text) {
+    font-size: 0.9rem;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .schedule-date-field {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    min-width: calc(130px * var(--user-font-scale-factor, 1));
+    max-width: 100%;
+
+    &.schedule-date-field-wide {
+      min-width: calc(170px * var(--user-font-scale-factor, 1));
+    }
+  }
+
+  .schedule-frequency-controls > .form-error,
+  .schedule-end-date > .form-error {
+    flex-basis: 100%;
+  }
+
+  ion-select::part(label) {
+    display: none;
+  }
+
+  .schedule-field-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+
+    > ion-label {
+      min-width: calc(120px * var(--user-font-scale-factor, 1));
+      flex: 0 0 auto;
+      max-width: 100%;
+      white-space: normal;
+    }
+  }
+
+  .schedule-day-row {
+    align-items: flex-start;
+
+    > ion-label {
+      margin-top: 11px;
+    }
+
+    > ion-select {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  .schedule-read-value {
+    padding: 10px 0;
+    font-size: 1rem;
+  }
+
+  .schedule-first-payment {
+    max-width: 50px;
+    flex: 0 0 auto;
+  }
+
+  .schedule-end-date {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .schedule-field-value {
+    flex: 1 1 100px;
+    min-width: 0;
+  }
+
+  .schedule-frequency-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+    flex-wrap: wrap;
+
+    ion-select {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    ion-select:first-child:not(:last-child) {
+      max-width: 80px;
+    }
+
+    &:has(ion-input) {
+      flex-basis: 236px;
+
+      ion-select:last-child {
+        min-width: 100px;
+      }
+    }
+
+    ion-input {
+      min-width: 40px;
+      max-width: 40px;
+      flex: 0 0 40px;
+    }
+  }
+
+  .schedule-range-note {
+    display: block;
+    padding: 8px 16px 8px 0;
+    font-size: 0.8125rem;
+  }
+
+  ion-item {
+    --ripple-color: transparent;
+    --background-hover: transparent;
+    --background-focused: transparent;
+    --background-activated: transparent;
+    --highlight-height: 0;
+  }
+}

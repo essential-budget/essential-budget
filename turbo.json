@@ -1,0 +1,533 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "globalDependencies": [
+    "eslint.config.mjs",
+    "stylelint.config.mjs",
+    "tsconfig.json",
+    "tsconfig.scripts.json",
+    "source-inventory.json",
+    "workspace-policy.json",
+    "knip.json",
+    "scripts/**",
+    "vitest.unit.config.ts",
+    "hygiene-policy.json",
+    "third-party-licenses.json",
+    "supabase/**",
+    "vitest.database.config.ts"
+  ],
+  "tasks": {
+    "lint": {
+      "outputs": [],
+      "dependsOn": ["^build"]
+    },
+    "type-check": {
+      "outputs": [],
+      "dependsOn": ["^build"]
+    },
+    "test:unit": {
+      "outputs": [],
+      "dependsOn": ["^build"]
+    },
+    "test:coverage": {
+      "outputs": ["coverage/**"]
+    },
+    "test:integration": {
+      "cache": false
+    },
+    "@essential-budget/platform#test:integration": {
+      "dependsOn": ["^build"],
+      "cache": false
+    },
+    "build:probe": {
+      "cache": false,
+      "passThroughEnv": ["CARGO_HOME", "CARGO_BUILD_JOBS"]
+    },
+    "probe:native": {
+      "cache": false,
+      "passThroughEnv": [
+        "DISPLAY",
+        "DBUS_SESSION_BUS_ADDRESS",
+        "XDG_RUNTIME_DIR",
+        "WAYLAND_DISPLAY"
+      ]
+    },
+    "probe:restricted-network": {
+      "cache": false
+    },
+    "probe:coverage": {
+      "cache": false
+    },
+    "probe:linux": {
+      "cache": false
+    },
+    "probe:offline-host": {
+      "cache": false
+    },
+    "probe:recovery": {
+      "cache": false
+    },
+    "probe:browser-recovery": {
+      "cache": false
+    },
+    "probe:physical-recovery": {
+      "cache": false
+    },
+    "build:recovery": {
+      "outputs": ["probes/browser/dist/**"]
+    },
+    "probe:android-recovery": {
+      "cache": false,
+      "dependsOn": ["build:recovery"],
+      "passThroughEnv": [
+        "EB_ANDROID_DISPOSABLE",
+        "EB_ANDROID_SERIAL",
+        "EB_ANDROID_MODEL",
+        "EB_ANDROID_API"
+      ]
+    },
+    "build:hosted-resource": {
+      "outputs": ["probes/resource/dist/**"]
+    },
+    "probe:ios-controls": {
+      "cache": false
+    },
+    "probe:loopback": {
+      "cache": false
+    },
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "lint:styles": {
+      "outputs": []
+    },
+    "test:component": {
+      "dependsOn": ["^build"],
+      "cache": false
+    },
+    "test:e2e": {
+      "dependsOn": ["build", "@essential-budget/desktop#build"],
+      "cache": false
+    },
+    "build:native": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_BUILD_JOBS",
+        "CARGO_NET_OFFLINE"
+      ]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true,
+      "dependsOn": ["^build"]
+    },
+    "//#check:source": {
+      "cache": false
+    },
+    "//#check:unused": {
+      "cache": false,
+      "dependsOn": ["@essential-budget/platform#build"]
+    },
+    "//#check:types": {
+      "cache": false,
+      "dependsOn": ["@essential-budget/platform#build"]
+    },
+    "//#check:unit": {
+      "cache": false,
+      "dependsOn": ["@essential-budget/platform#build"]
+    },
+    "//#check:coverage": {
+      "cache": false,
+      "dependsOn": ["@essential-budget/platform#build"]
+    },
+    "//#check:controls": {
+      "cache": false
+    },
+    "//#check:cache": {
+      "cache": false
+    },
+    "//#check:network": {
+      "cache": false
+    },
+    "//#check:smoke-readiness": {
+      "cache": false,
+      "dependsOn": ["@essential-budget/web#build"]
+    },
+    "//#check:lint": {
+      "cache": false
+    },
+    "check:native": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "CARGO_BUILD_JOBS"
+      ]
+    },
+    "//#check:hygiene-artifacts": {
+      "cache": false,
+      "dependsOn": [
+        "@essential-budget/web#build",
+        "@essential-budget/desktop#build",
+        "@essential-budget/platform#build:image-services"
+      ]
+    },
+    "//#check:hygiene-controls": {
+      "cache": false,
+      "dependsOn": ["@essential-budget/platform#build:image-services"]
+    },
+    "//#check:database": {
+      "cache": false
+    },
+    "@essential-budget/platform#build:image-services": {
+      "dependsOn": ["^build"],
+      "outputs": ["edge/dist/**"]
+    },
+    "check:windows-storage": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG"
+      ]
+    },
+    "check:windows-resources": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "EB_POSTGRES_ARCHIVE",
+        "EB_WINDOWS_MANIFEST_TOOL",
+        "EB_WINDOWS_PE_READER",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG"
+      ]
+    },
+    "check:windows-installation": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG"
+      ]
+    },
+    "check:windows-environment": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG"
+      ]
+    },
+    "check:windows-entropy": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG"
+      ]
+    },
+    "check:windows-library": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG",
+        "EB_DATABASE_RESOURCE_PATH",
+        "EB_DATABASE_TARGET",
+        "EB_DATABASE_MANIFEST_SHA256"
+      ]
+    },
+    "check:windows-credentials": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG"
+      ]
+    },
+    "check:windows-process": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG",
+        "EB_DATABASE_RESOURCE_PATH",
+        "EB_DATABASE_TARGET",
+        "EB_DATABASE_MANIFEST_SHA256"
+      ]
+    },
+    "check:windows-connection": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG",
+        "EB_DATABASE_RESOURCE_PATH",
+        "EB_DATABASE_TARGET",
+        "EB_DATABASE_MANIFEST_SHA256"
+      ]
+    },
+    "check:windows-data-directory": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG",
+        "EB_DATABASE_RESOURCE_PATH",
+        "EB_DATABASE_TARGET",
+        "EB_DATABASE_MANIFEST_SHA256"
+      ]
+    },
+    "check:windows-initialization-process": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG",
+        "EB_DATABASE_RESOURCE_PATH",
+        "EB_DATABASE_TARGET",
+        "EB_DATABASE_MANIFEST_SHA256"
+      ]
+    },
+    "check:windows-password": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG",
+        "EB_DATABASE_RESOURCE_PATH",
+        "EB_DATABASE_TARGET",
+        "EB_DATABASE_MANIFEST_SHA256"
+      ]
+    },
+    "check:windows-fallback": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG"
+      ]
+    },
+    "check:windows-resource-preparation": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG",
+        "EB_DATABASE_RESOURCE_PATH",
+        "EB_DATABASE_TARGET",
+        "EB_DATABASE_MANIFEST_SHA256"
+      ]
+    },
+    "check:windows-locations": {
+      "cache": false,
+      "dependsOn": ["check:windows-ownership"],
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG",
+        "EB_DATABASE_RESOURCE_PATH",
+        "EB_DATABASE_TARGET",
+        "EB_DATABASE_MANIFEST_SHA256"
+      ]
+    },
+    "check:windows-server": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG",
+        "EB_DATABASE_RESOURCE_PATH",
+        "EB_DATABASE_TARGET",
+        "EB_DATABASE_MANIFEST_SHA256"
+      ]
+    },
+    "check:windows-adoption": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG",
+        "EB_DATABASE_RESOURCE_PATH",
+        "EB_DATABASE_TARGET",
+        "EB_DATABASE_MANIFEST_SHA256"
+      ],
+      "dependsOn": ["check:windows-ownership"]
+    },
+    "check:windows-ownership": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG"
+      ]
+    },
+    "check:windows-supervisor": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_NET_OFFLINE",
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "INCLUDE",
+        "LIB",
+        "LIBPATH",
+        "VSLANG",
+        "EB_DATABASE_RESOURCE_PATH",
+        "EB_DATABASE_TARGET",
+        "EB_DATABASE_MANIFEST_SHA256"
+      ],
+      "dependsOn": ["check:windows-ownership"]
+    },
+    "test:e2e:web": {
+      "dependsOn": ["build"],
+      "cache": false
+    },
+    "//#check:web-artifacts": {
+      "dependsOn": [
+        "@essential-budget/web#build",
+        "@essential-budget/platform#build:image-services"
+      ],
+      "cache": false
+    },
+    "@essential-budget/platform#test:recovery": {
+      "dependsOn": ["^build"],
+      "cache": false
+    },
+    "//#check:archive-storage": {
+      "cache": false,
+      "dependsOn": ["@essential-budget/platform#build"]
+    },
+    "//#check:archive-delivery": {
+      "cache": false,
+      "dependsOn": [
+        "@essential-budget/platform#build",
+        "@essential-budget/web#build"
+      ]
+    },
+    "//#check:pwa": {
+      "cache": false,
+      "dependsOn": ["@essential-budget/web#build"]
+    },
+    "check:linux-credentials": {
+      "cache": false,
+      "passThroughEnv": [
+        "CARGO_TARGET_DIR",
+        "CARGO_HOME",
+        "CARGO_BUILD_JOBS",
+        "PKG_CONFIG_PATH"
+      ]
+    },
+    "check:windows-packaged-lifecycle": {
+      "cache": false,
+      "dependsOn": ["^build"],
+      "passThroughEnv": [
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "CARGO_TARGET_DIR",
+        "EB_DATABASE_MANIFEST_SHA256",
+        "EB_WINDOWS_PE_READER",
+        "EB_WINDOWS_PACKAGE_MODE",
+        "EB_WINDOWS_PACKAGE_PLAN",
+        "CARGO_BUILD_JOBS"
+      ]
+    }
+  },
+  "globalPassThroughEnv": [
+    "NODE_OPTIONS",
+    "TURBO_TELEMETRY_DISABLED",
+    "DO_NOT_TRACK"
+  ]
+}

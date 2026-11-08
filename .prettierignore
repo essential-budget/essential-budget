@@ -1,0 +1,12 @@
+bun.lock
+coverage/
+.turbo/
+target/
+dist/
+.local/
+packages/native-probe/src-tauri/gen/
+packages/native-probe/src-tauri/resources/
+apps/desktop/src-tauri/resources/
+
+.reports/
+apps/desktop/src-tauri/gen/

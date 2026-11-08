@@ -1,0 +1,2210 @@
+# Acceptance and evidence matrix
+
+The [pending desktop work consolidation](evidence/pending-desktop-merge.md)
+commits the existing Windows/Linux drafts and integrates them into local `main`.
+Portable checks, coverage, compiler targets and browser smoke pass within the
+recorded scope; D944 preserves the combined-run timeout and unchanged successful
+rerun. Actual platform/package obligations remain pending, and no acceptance row
+advances because the work is now committed.
+
+The [06.3 current flow-deletion impact checkpoint](evidence/06.3-flow-deletion-impact.md)
+adds an authorized stable dependency snapshot, retained-history counts, eligible
+replacement summaries and exact scoped correlation. All 82 SQL cases, 1,077 platform
+integrations, 1,394 units, seventeen static/build/component tasks and twenty
+mutation/recovery smoke cases pass. All 200 pure files meet four-metric 100%.
+Frontend remains 0.0.108. Continue immediately with atomic flow deletion and
+product-mapping reassignment, durable tombstone recovery and the retained bilingual
+confirmation, then dependent-schedule/history operations, occurrence changes and
+Planner, followed by complete first-empty navigation. Phase 06.2, 06.3 and Phase 06
+remain In progress. GCP and deferred desktop are not prerequisites; a passing
+checkpoint is a continuation point.
+
+Earlier checkpoints below retain their original scope and results; the continuation
+boundary above supersedes their next-action notes.
+
+The [06.3 active flow lifetime](evidence/06.3-flow-lifetime.md) now binds accounts,
+categories and complete flow aggregates to one budget/session lifetime. All 74
+focused and 1,066 full platform integrations pass, including four-slot admission,
+exact recovery, current authority and bounded restore/grouped refresh. All 1,358
+units, seventeen static/build/component tasks, ten Auth cases, 26 financial browser
+regressions and twenty mutation/recovery smoke cases pass. All 193 pure files meet
+four-metric 100%. Frontend remains 0.0.105. Continue retained Flows/schedule controls,
+then Planner and complete first-empty Open Budget navigation. Phase 06.2, 06.3 and
+Phase 06 remain In progress; GCP and deferred desktop are not prerequisites.
+
+The [06.3 flow state dependency](evidence/06.3-flow-state.md) now validates complete
+aggregate receipts, preserves immutable schedule state and recovers exact uncertain
+writes through a scoped journal. Accounts, categories and flows share the tested
+request/journal owner while retaining their domain policies and public types.
+All 33 SQL cases, 1,048 final platform integrations, 1,358 units, seventeen final
+static/build/component tasks, 26 financial browser regressions and twenty smoke
+cases pass. All 193 pure files meet four-metric 100%. Frontend remains 0.0.105.
+Continue active flow lifetime, retained Flows/Planner consumers and complete
+first-empty navigation. Phase 06.2 and Phase 06 remain In progress; 06.3 has started.
+GCP and deferred desktop are not website/PWA prerequisites.
+
+The [06.2 retained category deletion confirmation](evidence/06.2-category-delete-ui.md)
+adds explicit replacement, current-impact retry/review, preserved financial history
+and exact uncertain recovery in English/Spanish. All 42 deletion cases and 84
+existing category/account regressions pass under the recorded combined-run scope;
+eighteen corrected cross-tab executions and forty retained visual pairs pass.
+All 1,350 units, 1,028 platform integrations, seventeen final static/build/component
+tasks, ten Auth cases and twenty mutation/recovery smoke cases pass. All 191 pure
+files meet four-metric 100%. Frontend advances to 0.0.105. Continue first-empty
+financial navigation through its missing Flows/Planner consumers. Phase 06.2 and
+Phase 06 remain In progress; GCP and deferred desktop are not prerequisites.
+
+The [06.2 atomic category deletion checkpoint](evidence/06.2-category-delete.md)
+adds reviewed replacement, preserved definitions/history, coherent manual-payment
+balances, exact tombstones and durable replay. All 175 final SQL/privilege cases,
+61 expanded deletion/actual-adapter cases, 1,028 platform integrations, 1,350 units,
+seventeen static/build/component tasks and twenty mutation/recovery smoke cases
+pass. All 191 pure TypeScript files meet four-metric 100%. Frontend remains
+0.0.104. Continue immediately with the retained bilingual deletion confirmation,
+then first-empty financial navigation. Phase 06.2 and Phase 06 remain In progress;
+GCP and deferred desktop validation are not website/PWA prerequisites.
+
+The [06.2 current category deletion-impact checkpoint](evidence/06.2-category-deletion-impact.md)
+adds an authorized stable read with separate child, base-flow, override and historical
+reference counts, eligible replacements and exact scoped correlation. All 95 final
+SQL/privilege cases, seventeen actual adapter/SQL cases, 1,023 platform integrations,
+1,345 units, seventeen static/build/component tasks and twenty mutation/recovery
+smoke cases pass. All 191 pure TypeScript files meet four-metric 100%. Frontend
+remains 0.0.104. Continue immediately with atomic category deletion/replacement,
+its retained confirmation and first-empty financial navigation. Phase 06.2/Phase 06
+remain In progress; GCP and deferred desktop validation are not website/PWA
+prerequisites.
+
+The [06.2 retained category dragging checkpoint](evidence/06.2-category-drag.md)
+adds pointer/touch/keyboard ordering, complete pinned reviews, translated conflict
+handling and exact uncertain recovery. Twenty final ordering cases and corrected
+category/account regressions pass under the recorded combined scope. Forty enhanced
+retained visual pairs, 1,343 units, 1,018 platform integrations, seventeen final
+static/build/component tasks, ten Auth cases and twenty mutation/recovery smoke
+cases pass. All 190 pure TypeScript files meet four-metric 100%. D1098–D1112 preserve
+the corrected implementation and fixture findings, including retired drag callbacks
+and ancestor opacity. Frontend advances to 0.0.104. Continue immediately with current
+category deletion impact, atomic replacement deletion and the retained confirmation,
+then first-empty financial navigation. Phase 06.2/Phase 06 remain In progress;
+GCP and deferred desktop validation are not website/PWA prerequisites.
+
+The [06.2 atomic category ordering checkpoint](evidence/06.2-category-order.md)
+adds complete-group ordering and single-leaf reparenting with server-derived ranks,
+exact receipts and durable recovery. All 128 selected SQL cases plus sixteen
+privilege cases, 1,016 platform integrations, 1,339 units and seventeen static/
+build/component tasks pass. All 189 pure files meet four-metric 100%; all twenty
+mutation/recovery smoke cases pass. D1097 preserves the corrected nonmember-error
+expectation. Frontend remains 0.0.103. Continue immediately with retained pointer,
+touch and keyboard ordering controls, then category replacement deletion and
+first-empty financial navigation. Phase 06.2/Phase 06 remain In progress; GCP and
+deferred desktop validation are not website/PWA prerequisites.
+
+The [06.2 retained category screens](evidence/06.2-category-ui.md) now support the
+shared financial route, two-level forms/tree, explicit parent/child conflict review
+and durable exact retry in English/Spanish. All 36 category cases, 28 deletion
+regressions, 38 account regressions and forty scoped reference visual pairs pass.
+All 1,332 units and seventeen final static/build/component tasks pass; all 188 pure
+files meet four-metric 100%. Ten sign-in/session checks and twenty mutation/recovery
+smoke cases pass. D1084–D1096 preserve the corrected findings, including WebKit's
+post-touch compatibility click. Frontend advances to 0.0.103. Continue immediately
+with transactional category ordering/reparenting, replacement deletion and
+first-empty financial navigation. D1080 retains its financial-use retyping
+obligation; Phase 06.2/Phase 06 remain In progress without GCP or desktop prerequisites.
+
+The [06.2 atomic category editor](evidence/06.2-category-edit.md) now commits a
+reviewed parent/child type change with exact multirow receipts and durable retry.
+All eighty selected SQL cases, 1,014 platform integrations, 1,319 units and seventeen
+static/build/component tasks pass. All 185 pure files meet four-metric 100%; all
+twenty mutation/recovery smoke cases pass. D1082 preserves the corrected duplicate
+race assertion; D1079 retains its earlier default-concurrency timing limitation.
+Frontend remains 0.0.102. Continue the retained category tree/editor, ordering,
+replacement deletion and financial navigation. D1080 and Phase 06.2/Phase 06 remain
+In progress. GCP and desktop checks are not website/PWA prerequisites.
+
+The [06.2 category lifetime](evidence/06.2-category-lifetime.md) now binds both
+financial collections to one shared lifetime implementation, drains canceled work
+before budget switches and preserves scoped uncertain category recovery. All 1,011
+platform cases pass with four workers, retaining every case/deadline; D1079 records
+two default-concurrency archive timing failures. All 1,313 units, seventeen final
+static/build/component tasks, ten Auth cases, sixteen financial browser regressions
+and twenty mutation/recovery smoke cases pass. All 185 pure files meet four-metric
+100%. Frontend remains 0.0.102. Continue the atomic category editor/type cascade
+(D1080), retained tree/editor, ordering, replacement deletion and financial navigation.
+Phase 06.2/Phase 06 remain In progress without GCP or desktop prerequisites.
+
+The [06.2 category-state checkpoint](evidence/06.2-category-state.md) adds
+strict receipts, validated two-level trees and durable scoped recovery. All 31
+selected SQL cases, 1,001 platform integrations, 1,313 units and seventeen final
+static/build/component tasks pass. All 185 pure files meet per-file four-metric
+100%; all twenty mutation/recovery smoke cases pass. Frontend remains 0.0.102.
+Continue category lifetime/convergence, retained tree/editor, ordering and
+replacement deletion, then complete financial navigation. Phase 06.2/Phase 06
+remain In progress without GCP or desktop prerequisites.
+
+The [06.2 retained account deletion dialog](evidence/06.2-account-delete-ui.md)
+now supports current-impact review, eligible replacement, preserved financial
+history and exact uncertain-request recovery in English/Spanish. All 28 deletion
+browser cases, 38 account regressions, 24 reference visual pairs, 1,307 units and
+seventeen final static/build/component tasks pass. All 183 pure files meet
+four-metric 100%; all twenty mutation/recovery smoke cases pass. Frontend advances
+to 0.0.102. Continue category state, retained
+tree/editor, ordering and replacement deletion, then financial navigation.
+Phase 06.2/Phase 06 remain In progress without GCP or desktop prerequisites.
+
+The [06.2 transactional account deletion](evidence/06.2-account-delete.md)
+now preserves history, payments and import identities through removal/replacement,
+with exact replay, reviewed-impact checks and financial refresh. All 150 selected
+SQL cases plus two actual backup-materialization cases, 1,307 units, 984 platform
+cases and seventeen final static/build/component tasks pass. All 183 pure files
+meet four-metric 100%; all twenty mutation/recovery smoke cases pass. Frontend
+remains 0.0.101. Continue the retained bilingual
+deletion dialog and browser/visual proof, then categories and financial navigation.
+Phase 06.2/Phase 06 remain In progress without GCP or desktop prerequisites.
+
+The [06.2 account deletion impact](evidence/06.2-account-deletion-impact.md)
+adds current authorized dependency counts and replacement transfer checks through
+the platform boundary. All 1,302 units, 982 platform cases and seventeen static/
+build/component tasks pass; all 183 pure files meet four-metric 100%. All 42 final SQL cases, five final root checks and twenty mutation/recovery
+smoke cases pass. Frontend remains 0.0.101.
+Continue the transactional delete/replacement command and retained confirmation,
+then categories and complete financial navigation. Phase 06.2/Phase 06 remain
+In progress; GCP and desktop validation are not website/PWA prerequisites.
+
+The [06.2 account ordering checkpoint](evidence/06.2-account-order.md) adds one
+transactional complete-list reorder with current versions, server-derived ranks,
+exact replay and filtered dragging. All 91 selected SQL cases, 978 platform cases,
+1,300 units and seventeen final static/build/component tasks pass. All 182 pure
+files meet per-file four-metric 100%. All 38 account browser cases and eight
+enabled-grid reference comparisons and all twenty mutation/recovery smoke cases
+pass. Frontend is 0.0.101.
+Continue replacement deletion with dependent cleanup, then categories and complete
+financial navigation. Phase 06.2/Phase 06 remain In progress without GCP or desktop.
+
+The [06.2 retained account screens](evidence/06.2-account-ui.md) now support an
+actual Accounts route, exact currency editing, repeated-conflict review, durable
+uncertain-save recovery, name search and independent column preferences. All 28
+account and 42 budget regression cases pass across Chromium/WebKit after the
+recorded fixture corrections; 56 scoped reference visual pairs pass. All 977
+platform integrations, 1,295 units and seventeen static/build/component tasks pass.
+All 181 pure files meet per-file four-metric 100%; all twenty mutation/recovery
+smoke cases pass. Frontend is 0.0.100.
+Continue transactional account ordering, replacement deletion and categories.
+Phase 06.2/Phase 06 remain In progress; GCP and desktop are not prerequisites.
+
+The [06.2 atomic account editor](evidence/06.2-account-edit.md) commits balance and
+all editor metadata under one version, with strict receipts and durable recovery.
+All 69 SQL cases, 977 platform integrations, 1,284 units and seventeen static tasks
+pass. All 178 pure files meet the four-metric 100% gate. All twenty mutation/recovery smoke cases pass.
+Frontend remains 0.0.99; retained account/category screens and full 06.2 remain
+In progress. Continue website/PWA implementation without GCP or desktop work.
+
+The [06.2 active-account checkpoint](evidence/06.2-account-lifetime.md) binds
+account state to the active budget and browser session, with live/periodic reads,
+durable recovery and bounded restore resynchronization. The full platform run
+passes 975 cases; the final affected run passes 73 after cancelable admission was
+added. All 1,282 units pass and 178 pure files meet the four-metric 100% gate.
+Frontend remains 0.0.99. All seventeen static/build/component tasks and ten browser
+Auth cases and twenty mutation/recovery smoke cases pass. Continue retained account/category UI; 06.2/Phase 06 remain In progress
+without GCP or desktop work.
+
+The [06.2 account-state checkpoint](evidence/06.2-account-state.md) adds correlated
+account receipts, immutable/optimistic records and durable scoped mutation recovery.
+All 36 account/adapter SQL cases, 954 platform integrations and 1,281 units pass;
+all 178 pure files meet the four-metric 100% gate. Frontend remains 0.0.99.
+All seventeen static/build/component tasks and twenty mutation/recovery smoke cases
+pass. Continue
+account lifetime/convergence composition and retained account/category UI; Phase
+06.2/Phase 06 remain In progress and require no GCP.
+
+The [06.2 budget-entry checkpoint](evidence/06.2-budget-entry.md) adds concurrent,
+coherent financial opening with bounded retries and explicit session ownership.
+All 937 platform integrations, 1,277 units and seventeen static/build/component
+tasks pass; all 176 pure files meet the four-metric 100% gate. Frontend remains
+0.0.99. Continue retained account/category screens, financial mutations and live
+route consumers. Full 06.2/Phase 06 remain In progress.
+
+The [06.2 financial-read checkpoint](evidence/06.2-budget-contents.md) adds scoped
+account/category/flow reads with current budget authority and consistent statement
+snapshots. Seventy-four SQL cases, 923 platform integrations, 1,275 units and
+seventeen static/build/component tasks pass. All 175 pure files meet the four-metric
+100% gate. Frontend remains 0.0.99. Continue budget-entry lifetime/coherence and the
+retained account/category consumers; full 06.2/Phase 06 remain In progress.
+
+The [06.2 responsive toolbar checkpoint](evidence/06.2-budget-toolbar.md) keeps
+budget actions reachable through More Options on narrow screens and with enlarged
+text. All 42 form/grid/toolbar browser cases pass in Chromium/WebKit, including
+touch, keyboard, focus and live permission changes. All 174 pure files meet the
+four-metric 100% gate; all 1,271 units pass. Frontend is 0.0.99. Continue actual
+financial Open readiness and accounts/categories. Full 06.2/Phase 06 remain
+In progress; desktop and GCP are not prerequisites.
+
+The [06.2 grouped-grid checkpoint](evidence/06.2-budget-grid.md) implements retained
+grouping, within-group ordering and instance/person-scoped column settings, including
+explicit layout recovery after encrypted export. All 911 platform integrations,
+1,268 units, seventeen static/build/component tasks, twenty mutation/recovery smoke
+cases, ten authentication cases and nine applicable PWA runtime cases pass. All
+173 pure files meet per-file four-metric 100%. Eight replacement-browser cases pass;
+retained visual comparison and native grid interactions have scoped evidence.
+Frontend is 0.0.98. Continue responsive toolbar overflow (D1014), financial Open
+readiness and accounts/categories. Full 06.2/Phase 06 remain In progress.
+
+The [06.2 grouping read checkpoint](evidence/06.2-budget-sharing-reads.md) carries
+persisted state through current reads and new receipts while preserving exact old
+receipt replay. All 46 selected SQL cases pass after the recorded fixture correction;
+all 910 platform integrations, 1,260 units, seventeen static/build/component tasks
+and twenty mutation/recovery smoke cases pass. All 171 pure files meet per-file
+four-metric 100%. The retained grouped grid and scoped settings remain next; full
+06.2/Phase 06 stay In progress. Frontend remains 0.0.97.
+
+The [06.2 grouping storage checkpoint](evidence/06.2-budget-sharing-storage.md)
+persists explicit Personal/Shared state and preserves version-1 recovery while new
+budget captures use version 2. The selected SQL scope has 293 passing cases after
+its recorded fixture correction. All 907 platform integrations, 1,258 units,
+seventeen static/build/component tasks, final root typing/lint and twenty smoke
+cases pass; all 171 pure files meet per-file four-metric 100%. All eight replacement-browser
+recovery cases pass. Budget read/mutation consumers and the retained grid
+remain next; complete 06.2/Phase 06 and existing-data upgrade acceptance stay open.
+Frontend remains 0.0.97.
+
+The [06.2 ownership checkpoint](evidence/06.2-budget-ownership.md) resolves D988
+with transactional co-owner deletion refusal, an owner-only count read and the
+retained bilingual warning. All 85 selected SQL cases, 907 platform integrations,
+1,256 units, seventeen static/build/component tasks, 24 form/ownership browser
+cases and twenty mutation/recovery smoke cases pass. All 171 pure files meet the
+four-metric gate. Thirty-two reference comparisons pass with the complete shared
+style baseline. Frontend is 0.0.97. Continue explicit personal/shared state and the
+grouped grid, then accounts/categories; full 06.2/Phase 06 remain open.
+
+The [06.2 manual-form checkpoint](evidence/06.2-budget-forms.md) ports retained
+create/edit and conflict dialogs, preserves confirmed full settings and protects
+currency-only drafts. All 904 platform integrations, 1,254 units, seventeen static
+and build tasks, twenty mutation/recovery smoke and 34 native form/onboarding
+cases pass. All 170 pure files meet the per-file four-metric gate; 24 scoped
+reference comparisons pass. Frontend is 0.0.96. Continue directly into the D988
+co-owner delete boundary and grouped grid, then accounts/categories. Appearance,
+sharing and later creation modes remain incomplete; full 06.2/Phase 06 stay open.
+GCP, desktop work and a chat handoff are not prerequisites.
+
+The [06.2 navigation controller](evidence/06.2-budget-navigation-session.md) adds
+scoped durable selection/order, uncertain recovery, monotonic receipts and concurrent
+settings convergence. It fixes a transport refresh boundary without changing SQL.
+All 903 platform integrations, 1,251 units and seventeen static/build/component
+tasks pass; all 169 pure files meet the per-file four-metric gate. All twenty
+mutation/recovery smoke, ten Auth and eighteen native-browser onboarding cases pass. The retained budget grid/create/edit UI, accounts and categories
+are next; full 06.2 and Phase 06 remain In progress.
+
+The [06.2 navigation data checkpoint](evidence/06.2-budget-navigation.md) adds
+current-user selection and complete ordering with version conflicts, current rights,
+exact receipts and portable-source coverage. All 84 affected SQL cases, 882
+platform integrations and 1,248 units pass; all 168 pure files meet the per-file
+four-metric gate. All twenty mutation/recovery smoke cases pass. The retained grid
+and financial-screen consumers remain pending; full 06.2 and Phase 06 remain In progress.
+
+The [persisted welcome increment](evidence/06.1-welcome.md) implements hosted
+welcome state, no-budget completion, the retained bilingual welcome, exact sample
+retries and current selection. All 146 affected SQL cases, 879 platform integrations
+and 1,245 units pass; all 167 pure files meet the per-file four-metric gate. The broad PWA run passes 79 cases with one existing unsupported WebKit
+installation-protocol skip. After the final modal correction, eighteen onboarding,
+twenty mutation/recovery smoke and 23 Auth/preferences cases pass. Sixteen retained
+visual step comparisons pass across eight viewport/theme/text-size scenarios.
+Continue directly into 06.2 budgets/accounts/categories; Phase 06 and mixed-platform R18 remain In progress. GCP and desktop
+validation are not prerequisites.
+
+The [explicit sample transaction](evidence/06.1-onboarding-sample.md) implements
+first-budget eligibility, complete English/Spanish sample data, atomic selection
+and welcome completion through shared mutations. Exact replay and concurrent
+selection are verified with current authority and all-or-nothing rollback. The
+final source passes 89 SQL cases, 873 platform integrations and 1,243 units; all
+166 pure files meet per-file four-metric 100%. Phase 06.1 and R18 remain In progress:
+bootstrap welcome state, persisted skip and the original welcome modal/browser
+journeys are next. Continue website/PWA work without GCP or desktop prerequisites.
+
+The [hosted capacity admission](evidence/05.4-hosted-capacity-admission.md) checks
+current database headroom and private bucket configuration before creating a
+snapshot. Exact claims, ownership, historical actors and previous generations are
+preserved. All 152 selected SQL cases pass across the corrected runs; all 871
+platform integrations, 1,237 units and sixteen budget-backup browser cases pass.
+All 165 pure files meet per-file four-metric 100%. Phase 05 remains In progress
+for deferred native and later upgrade obligations. All twenty mutation/recovery smoke cases pass. Continue directly into Phase 06.1
+under the [website dependency review](evidence/05-web-dependencies.md), without GCP.
+
+The [hosted capacity reader](evidence/05.4-hosted-capacity-reader.md) validates
+current database-volume space and health through the existing server secret.
+A guarded isolated free-project probe confirms the supported endpoint and actual
+response shape, followed by verified deletion and independent absence. All 864
+platform integrations and 1,234 units pass; all 164 pure files meet per-file
+four-metric 100%. Backup-job admission still needs estimation and this observation
+before capture. Phase 05 remains In progress; continue that integration without
+GCP or desktop prerequisites.
+
+The [replacement-browser proof](evidence/05.6-replacement-browser.md) removes
+both the original database and persistent browser profile before recovery. Eight
+focused cases pass across all four Chromium/WebKit source/destination combinations,
+using separately saved budget/personal ZIPs and their passphrases. Exact rows,
+images and explicit device choices survive. Destination authentication uses a
+separate synthetic fixture; this is not real hosted or desktop evidence. Phase 05
+remains In progress. Continue hosted storage headroom preflight without GCP or
+desktop prerequisites.
+
+The [passphrase-rotation increment](evidence/05.6-passphrase-rotation.md)
+adds verified rewrapping of the existing identity, current-owner versioned SQL,
+exact uncertain-save retries and English/Spanish controls. Four native browser
+cases preserve old and new downloaded backups after source removal. All 116
+affected integrations, four standalone CLI cases, 135 affected SQL/catalog cases
+and 1,224 units pass; all 163 pure files meet per-file four-metric 100%.
+All 57 PWA regression cases pass, with the existing WebKit installation-protocol
+exception skipped. All twenty smoke cases, 25 components, ten affected archive
+cases and final artifact checks pass. Phase 05 remains In progress. Continue fresh-profile replacement-browser proof without GCP or desktop.
+
+The [owner-facing budget backup increment](evidence/05.5-budget-export-ui.md)
+connects localized creation, durable uncertain-request replay, bounded job controls,
+generation discovery and verified saved ZIPs. Eight native cases pass in Chromium
+and WebKit, including actual SQL publication, independent decryption, recovery
+into a fresh database after source removal, cancellation and ownership revocation.
+All 52 affected integrations, 1,220 units and 53 PWA regression cases pass;
+the existing WebKit installation-protocol case remains skipped. Builds, styles,
+components and artifact checks pass. Phase 05 remains In progress; continue the applicable
+05.6 passphrase rotation and replacement-browser requirements without GCP or desktop.
+
+The [disposable budget export Worker increment](evidence/05.5-budget-export-worker.md)
+binds one renewable generation hold to current-session metadata, bounded byte
+transfers, verified encrypted assembly and streamed delivery. All 48 focused
+integrations and 1,215 units pass, including consumed/late image-buffer clearing.
+All 222 native storage cases pass, including eight new budget Worker cases across
+Chromium and WebKit. Owner-facing generation discovery, creation and saved-file
+recovery are next. Phase 05 remains In progress; continue
+website/PWA work without GCP or desktop prerequisites.
+
+The [startup archive cleanup increment](evidence/05.5-startup-archive-cleanup.md)
+reclaims abandoned encrypted scratch work through a disposable Worker. Exact
+ownership and exclusive locks preserve active and unverified files. Committed
+metadata batches continue automatically; uncertain native work stops with a
+localized retry. Both languages and browser engines verify offline cleanup and
+600-name recovery, while all 214 storage and 45 PWA regression cases pass. Budget
+export controls remain required. Continue website/PWA work without GCP or desktop.
+
+The [localized restore increment](evidence/05.5-restore-ui.md) connects actual
+selected ZIPs, independent passphrases, grouped SQL projection, verified images and
+three explicit preference choices. Durable tracking survives reload; serialized
+resolution distinguishes a committed receipt from confirmed absence. Completion
+requires exact publication readback before device adoption. Native English/Spanish
+recovery, missing-companion/duplicate refusals and uncertain submission pass in both
+browser engines. Phase 05 remains In progress. Budget export controls and startup
+temporary-job recovery remain required; continue without GCP or desktop gates.
+
+The [production recovery runtime](evidence/05.5-recovery-runtime.md) bundles the
+selected-file Worker and pinned image decoder with the website/PWA. Exact package,
+asset and notice verification pass. Both browsers recover real saved archives with
+the built decoder; offline byte checks and update controls pass after a bounded
+static-cache correction. Localized restore, durable completion/device adoption and
+combined native SQL/image evidence remain required. Continue without GCP or desktop.
+
+The [grouped recovery controller](evidence/05.5-grouped-restore.md) processes selected
+files sequentially, renews every stage through review and projects the whole group
+before image upload. Explicit destination settings, notifications and device choices
+remain independent. All 58 affected integrations and 57 focused SQL checks pass,
+including durable publication of 130 accounts. Production decoder packaging, native
+SQL/image composition and localized recovery remain required. Continue website/PWA
+implementation without GCP or desktop prerequisites.
+
+The [disposable recovery Worker](evidence/05.5-recovery-worker.md) verifies one
+selected File per attempt, streams rows under the current session and binds a
+separate image pass to the first authenticated manifest. Native Chromium/WebKit
+controls cover saved files, retry, cancellation, transfer erasure and exact cleanup.
+Production decoder packaging, whole-group SQL/image composition and localized
+recovery remain required. Continue website/PWA implementation without GCP or desktop.
+
+The [renewable restore coordinator](evidence/05.5-restore-coordinator.md) binds
+staged archives to the current session, appends exact bounded chunks and resumes
+per-stage projection from committed progress. Real local SQL composes a 130-account
+budget and personal settings into one durable atomic restore, confirmed by readback.
+Full Worker/group orchestration, verified image delivery and localized recovery
+remain required. Continue website/PWA implementation without GCP or desktop.
+
+The [ordered recovery increment](evidence/05.5-restore-image-order.md) validates
+all source rows before processing any image, using bounded encrypted descriptors.
+A cooperative projection boundary preserves cancellation and original failures.
+All 44 affected integration cases and sixteen native delivery cases pass locally.
+Full SQL restore composition, grouped selection, durable completion and the recovery
+screen remain required. Continue website/PWA implementation without GCP or desktop.
+
+The [localized personal export increment](evidence/05.5-personal-export-ui.md)
+adds the signed-in English/Spanish export dialog, explicit device preferences,
+passphrase recovery preparation and bounded service-worker registration. Both
+browsers save actual encrypted attachments that independently recover all thirteen
+personal SQL kinds and images after capture removal. Retry, cancel and modal closure
+revoke native offers and release staging files. Full streamed restore, budget export
+controls and pending-job startup recovery remain required. Continue website/PWA work
+without GCP or desktop prerequisites.
+
+The [disposable personal export Worker increment](evidence/05.5-personal-export-worker.md)
+connects active-session capture and image reads to a dedicated archive Worker.
+Only validated requests, image bytes and encrypted recovery material cross the
+boundary. Actual browser delivery survives capture release, stops on session end
+and terminates the Worker after bounded cleanup. Source/key correlation, message
+ordering and original budget behavior remain enforced. Localized save/download and
+full restore screens remain required. Continue website/PWA work without GCP.
+
+The [current-session personal image increment](evidence/05.5-personal-image-download.md)
+connects captured image reads to active Auth credentials, strict signed destinations,
+bounded verified bytes and session cancellation. An actual disposable SQL capture
+now composes all thirteen personal kinds and images into an encrypted archive, then
+independently recovers exact bytes after confirmed capture disposal. Worker delivery,
+streamed restore ordering and localized recovery UI remain required. Continue
+website/PWA implementation without GCP or desktop prerequisites.
+
+The [personal archive assembly increment](evidence/05.5-personal-archive-writer.md)
+composes captured personal rows and images into encrypted portable archives using
+bounded memory and encrypted temporary descriptors. Budget and personal exports
+share browser ownership, complete ZIP receipt verification and session-scoped
+retained reads. Independent passphrase recovery verifies exact source bytes and
+catalog boundaries. Current image transport, delivery UI and streamed recovery
+composition remain required. Continue website/PWA work without GCP or desktop.
+
+The [encrypted temporary descriptor increment](evidence/05.5-personal-part-spool.md)
+adds bounded, authenticated browser scratch storage for personal archive catalogs.
+Only encrypted descriptors reach disk; a disposable key binds each record to its
+capture and position. Native storage errors remain specific after cancellation,
+and owned plaintext copies are cleared after encryption. Complete personal archive
+assembly, captured images, delivery and localized recovery UI remain required.
+Continue website/PWA implementation without GCP or desktop prerequisites.
+
+The [personal export lifetime increment](evidence/05.5-personal-export-session.md)
+connects captures to the active browser session, renews before use and during long
+work, and attempts bounded disposal afterward. Budget and personal exports share
+one lifetime manager while retaining separate validated data contracts. Sign-out,
+clock changes, stale replies and changed capture metadata stop work. All 78 affected
+integration cases and the real SQL adapter round trip pass. Continue encrypted
+personal archive composition and localized recovery UI without GCP or desktop.
+
+The [immutable personal export increment](evidence/05.5-personal-export-capture.md)
+adds current-user capture, durable exact retry, image holds and bounded reads,
+renewal and disposal. Scheduled cleanup reuses the existing restore maintenance
+path. Shared contracts verify source identity, cursors, checksums and byte counts;
+the web data capability cancels on session changes. All 154 affected SQL cases
+and 61 transport/orchestration cases pass. Encryption, browser delivery and complete
+localized recovery screens remain required. Continue website/PWA work without GCP.
+
+The [personal export source increment](evidence/05.5-personal-export-source.md)
+adds exact fixed serializers for all thirteen personal kinds and current-session
+source validation. Explicit device language, locale, appearance and text scale can
+be copied into archive settings without changing live settings. Operational backup
+objects are excluded; unsupported documents and credential-bearing provider fields
+are refused. Immutable capture, image holds, bounded public reads, encryption and
+browser delivery remain required. Continue website/PWA work without GCP or desktop.
+
+The [restored-image service increment](evidence/05.5-restore-image-api.md) connects
+bounded browser uploads to current-user preparation, actual stored-byte decoding,
+service-only evidence and current-user confirmation. Browser metadata cannot mark
+an image verified. The initial image deadline survives concurrent staging renewal;
+publication remains separate and atomic. Verification results are recorded in the
+increment. Personal export/device choices, streamed recovery and localized recovery
+screens remain required. Continue website/PWA work without GCP or desktop gates.
+
+The [durable restore job increment](evidence/05.5-restore-jobs.md) accepts a
+current-session commit and executes through the existing SQL scheduler after the
+browser closes. Publication and successful job settlement share one transaction;
+current session, membership, instance, selection, preferences and claim deadlines
+remain mandatory. The shared platform exposes strictly correlated admission and
+completion. Compatibility and final browser evidence are recorded in the increment.
+Image-service composition, personal export/device preferences and complete localized
+recovery UI remain required. Continue website/PWA work without GCP or desktop gates.
+
+The [restore lease deadline fix](evidence/05.5-restore-lease-fencing.md) preserves
+original expiry through append and whole-selection renewal. An operation that
+crosses that deadline rolls back its extension and staged writes. Both original
+counterexamples now refuse; all 158 affected SQL cases pass. Durable restore jobs
+and complete browser composition remain required. Continue website/PWA work
+without GCP or desktop prerequisites.
+
+The [restore session authority fix](evidence/05.5-restore-session-fencing.md)
+serializes Auth session changes with current identity checks and rejects expiry
+by actual wall-clock time during long restore statements. A reproduced stale
+snapshot previously retained access after session deletion; the corrected control
+refuses it. Existing mutation authorization is preserved, and maintenance can
+still discard expired stages after user session loss. Final compatibility proof
+is recorded in the increment evidence. Continue durable restore jobs and browser
+composition without GCP or desktop gates.
+
+The [authenticated staging API](evidence/05.5-restore-staging-api.md) exposes bounded
+row upload, immutable selection, projection, review, progress, renewal and disposal
+through the shared platform adapter. Current membership and stage ownership remain
+mandatory; private image attestation and publication stay closed. Strict portable
+schemas correlate responses and retain exact preference versions. SQL, transport
+and final artifact verification are recorded in the increment evidence. Durable
+commit authorization, image-service composition, personal export and localized UI
+remain required. Continue website/PWA implementation without GCP or desktop gates.
+
+The [atomic publication increment](evidence/05.5-restore-publication.md) commits
+restored native rows, fresh owner access, explicit personal choices, revisions,
+durable replay receipts and staging disposal together. Receipts survive cleanup
+without regranting access. Browser session invalidation rehydrates server state;
+device preference archive composition remains separate. All 26 publication cases
+pass; corrected catalog/constraint checks pass 69 cases after two inventory findings.
+Original wide-run failures remain recorded. Current-session public restore/jobs,
+personal export and localized UI remain required. Continue website/PWA work without
+GCP or desktop gates, through verified checkpoints and compaction.
+
+The [explicit preference decision guard](evidence/05.5-restore-preference-decisions.md)
+binds both keep/use-backup choices to current destination settings and selected
+recovery stages. Missing rows and unversioned notification kinds are covered by the
+same transaction lock. Timestamp hashing is canonical across database timezones.
+No preference is written or publication granted by a review alone. All 194 corrected SQL cases across twelve suites and eighteen browser smoke cases
+pass, along with static and artifact checks. Original failures remain in evidence. Atomic publication, personal export, current-session restore/jobs
+and localized UI remain required. Continue website/PWA work without GCP.
+
+The [shared native writer](evidence/05.5-restore-native-materialization.md) gives
+rollback validation and later publication one 43-kind database write/check path.
+Every financial invariant, retained-value comparison, cycle completion and current
+selected authority check remains. Private execution is closed to application roles.
+All 375 SQL cases across 26 suites and eighteen browser smoke cases pass, along
+with static, package and artifact gates. Actual evidence and hashes are retained.
+Atomic publication, preference conflict decisions, personal export, current-session
+restore/jobs and localized recovery UI remain required. Continue website/PWA work
+through verified checkpoints without GCP or deferred desktop gates.
+
+The [interrupted-operation checkpoint](evidence/05.5-restore-operation-state.md)
+returns archived active work to resumable data states without creating jobs. Counts,
+prior completed images and source history remain. After a fixture currency-guard
+correction, all twelve state controls and 54 compatibility checks pass on unchanged
+production bytes; the wide run's 213 passes/one failure remain recorded. All 1,136
+units and 148 per-file pure coverage gates pass. D841–D843 are resolved. Atomic
+publication and export/UI composition remain required. Continue website/PWA work
+without GCP through verified checkpoints and compaction.
+
+The [theme checkpoint](evidence/05.5-restore-theme-data.md) preserves complete
+light/dark appearance, exact typography values and safe color/font syntax. All 156
+SQL cases/twelve suites pass after D840's qualified-column correction; all 1,136
+units and 148 pure-file four-metric coverage gates pass. The PWA gate passes thirteen
+cases with its one existing Chromium-only installation check skipped in WebKit,
+including four new browser color controls. D839's CSS-whitespace mismatch is fixed.
+Restore publication and export/UI composition remain required. Continue website/PWA
+implementation without GCP through checkpoints and compaction.
+
+The [system-message checkpoint](evidence/05.5-restore-system-messages.md)
+retains optional literal title/message text and refuses unsupported action or
+authority fields. All 104 SQL cases across eight suites and 1,062 units pass;
+146 pure files meet per-file four-metric 100%. All fifteen retained notification
+kinds now have semantic payload validation. Appearance, atomic publication and
+export/UI composition remain required. Continue website/PWA implementation without
+GCP through checkpoints and compaction.
+
+The [event-notice checkpoint](evidence/05.5-restore-notification-notices.md)
+validates thirteen retained notice kinds, keeps actor/invitation history inactive
+and maps bank connections only within selected source budgets. The 139-case SQL
+run has 138 passes and one test-arrangement failure; all seventeen corrected
+personal-projection cases pass on unchanged production bytes. All 139 cases have
+passing evidence across those runs. D838 is resolved. All 1,035 units pass and
+145 pure files meet per-file four-metric 100%. System messages, appearance data,
+publication and export/UI composition remain required. Continue website/PWA work
+without GCP through verified checkpoints and compaction.
+
+The [bill-due digest checkpoint](evidence/05.5-restore-notification-digest.md)
+retains exact per-currency totals and maps selected budget/flow references while
+keeping unavailable or historical references inactive. The initial 126-case SQL
+run has 123 passes/three fixture-ID failures; all ten corrected digest controls
+pass on unchanged production bytes, giving all 126 cases passing evidence across
+the retained runs. All 1,030 units pass and 144 pure files meet four-metric 100%.
+D837 is resolved. Other notifications, appearance data, publication and export/UI
+composition remain required. Continue website/PWA work without a GCP dependency.
+
+The [provider preference checkpoint](evidence/05.5-restore-provider-preferences.md)
+retains provider/model choices without credentials, endpoint configuration or
+capability authority. All 116 SQL cases across nine suites and 985 units pass;
+143 pure files meet per-file four-metric 100%. D836's trailing-newline mismatch is
+resolved. Notification bodies, appearance data, publication and export/UI composition
+remain required. Continue website/PWA implementation without a GCP prerequisite.
+
+The [chart preference checkpoint](evidence/05.5-restore-chart-preferences.md)
+adds strict retained chart choices and shared source-budget/account mapping with
+planner columns. Historical references remain inactive. All 208 SQL cases across
+thirteen suites and 926 units pass; 142 pure files meet per-file four-metric 100%.
+D835's migration parser failure is resolved. Provider choices, notification bodies,
+appearance data, publication and export/UI composition remain required. Continue
+website/PWA implementation through checkpoints without a GCP dependency.
+
+The [planner preference guard](evidence/05.5-restore-planner-preferences.md)
+retains layout choices and maps account columns through explicitly selected source
+budgets. Deleted columns receive durable inactive markers, including across later
+restores. The wide SQL run records 195 passes and one stale routine-count assertion;
+all 28 corrected planner/staging controls pass on unchanged production bytes. All
+891 units pass; 140 pure files meet per-file four-metric 100%. Chart and other
+personal JSON, publication and export/UI composition remain required. Continue
+website/PWA implementation without GCP through checkpoints and compaction.
+
+The [saved display preference guard](evidence/05.5-restore-display-preferences.md)
+retains optional text scale and typed budget destinations without inventing defaults
+or accepting arbitrary routes. Native validation rechecks exact settings; current
+live settings remain untouched. All 138 affected SQL checks and 862 units pass;
+139 pure files meet per-file four-metric 100%. Planner/chart/provider/notification/
+appearance semantics, publication and export/UI composition remain required.
+Continue website/PWA implementation without GCP through checkpoints and compaction.
+
+The [retained receipt proposal guard](evidence/05.5-restore-receipt-proposals.md)
+validates complete versioned review facts and consistently remaps every embedded
+category, flow and schedule reference. Selected live resources reuse destination
+IDs; deleted resources and original authors remain inert. All 245 affected SQL
+checks and 841 units pass; 138 pure files meet per-file four-metric 100%. Other
+personal JSON and atomic publication remain required. Continue website/PWA work
+without GCP, including after checkpoints and compaction.
+
+The [saved import interpretation guard](evidence/05.5-restore-import-options.md)
+validates explicit versioned CSV/OFX/QFX settings before restore projection and
+native revalidation. Format/source mismatches, ambiguous financial columns,
+unsafe counters and unknown authority fields fail atomically. Empty settings stay
+unspecified, while generic archive capture remains lossless. All 191 affected SQL
+checks and 808 units pass; 137 pure files meet per-file four-metric 100%. Other
+retained JSON and atomic publication remain required; continue website/PWA work.
+
+The [retained shopping closeout validation](evidence/05.5-restore-closeout.md)
+preserves original item names and exact decimal quantities independently of live
+item edits. Shared TypeScript and private PostgreSQL rules reject malformed,
+unsafe or unrecognized snapshot facts before projection commits and during native
+revalidation. All 161 affected SQL checks and 803 units pass; all 136 pure files
+meet per-file four-metric 100%. Other retained JSON semantics and atomic publication
+remain required. Continue website/PWA implementation without GCP.
+
+The [scheduled restore maintenance](evidence/05.5-restore-housekeeping.md)
+uses the existing authenticated worker to purge at most 256 private staging records
+and clean one retired image per invocation. Service selection excludes active
+restores and accepts no caller-selected identity. Independent maintenance uses
+explicit elapsed/UTC clocks and a four-request concurrency bound. Local SQL,
+HTTP, unit/coverage and browser checks verify this increment; complete restore
+publication and its user interface remain required. Continue website/PWA work
+without GCP.
+
+The [retired-image cleanup service](evidence/05.5-restored-image-cleanup.md)
+composes fenced SQL claims with exact Storage deletion and object-specific absence
+readback. Late uploads remain eligible for another sweep; live published metadata
+and active reservations remain protected. All 796 units, 604 platform integrations
+and 84 affected SQL checks pass, with all 132 pure files individually at four-metric
+100%. Scheduled invocation, retained JSON semantics and atomic restore publication
+remain required. Continue website/PWA implementation without GCP.
+
+The [restored-image byte pipeline](evidence/05.5-restored-image-bytes.md) composes
+private reservations, immutable uploads, actual stored-byte decoding and exact SQL
+verification receipts. Lost replies, cancellation and revocation preserve recoverable
+state and cleanup ownership. All 789 units pass, with all 130 pure files at per-file
+four-metric 100%; 595 platform integrations and the affected real SQL controls pass.
+Cleanup service composition, remaining JSON semantics and atomic publication remain
+required. Continue website/PWA implementation without GCP.
+
+The [private restored-image protocol](evidence/05.5-portable-restore-images.md)
+reserves allocated file IDs without publishing metadata, binds exact trusted image
+attestations and retains cleanup identities after cancellation. Retired IDs cannot
+be reused while late storage deletions may still finish. Complete byte-upload/runtime
+composition, remaining JSON semantics and atomic publication remain required.
+Continue website/PWA implementation without GCP.
+
+The [native financial trial](evidence/05.5-native-restore-trial.md) exercises actual
+financial tables, triggers, deferred relationships and shared calculations, then
+rolls back every trial write. All 208 affected SQL checks pass. Exact retained values,
+permanent currency guards and complete selected dependencies must survive native
+application. Images, remaining JSON semantics and atomic publication still require
+completion. Continue website/PWA implementation without GCP; a successful trial is
+not a publication receipt or complete recovery acceptance.
+
+The [personal projection increment](evidence/05.5-portable-personal-projection.md)
+projects all thirteen personal kinds through the shared durable receipt protocol.
+Selected budgets and personal dependencies validate as one native graph. Unavailable
+notification budget links and all original invitations survive as inert history,
+without recreating users, invitations or access. Financial trigger validation,
+remaining JSON semantics, verified images and atomic publication remain required.
+Continue website/PWA implementation without GCP; no complete recovery row advances.
+
+The [projected native-validation increment](evidence/05.5-projected-budget-validation.md)
+checks durable output against actual native constraints, exact values and selected
+references, including synthesized inert actors. All 168 SQL checks pass. Source
+and projected rows must agree; partial, altered, occupied or expired stages fail
+without live writes. Personal dependencies, financial triggers, remaining JSON
+semantics, verified images and atomic publication remain required. Continue
+website/PWA implementation without GCP; no complete recovery acceptance advances.
+
+The [durable projection increment](evidence/05.5-durable-budget-projection.md)
+persists at most 64 projected rows per transaction with exact retry receipts and
+resumption across database sessions. Partial failure, expiry and conflicting cursors
+leave committed progress intact; cancellation removes provisional output within the
+existing cleanup bound. All 154 SQL checks pass. Native financial validation,
+remaining JSON semantics, images and atomic publication remain required.
+Continue website/PWA implementation without GCP.
+
+The [budget projection increment](evidence/05.5-portable-budget-projection.md)
+applies allocated IDs, restoring-user ownership and inert actor bindings to retained
+budget rows. Historical snapshots and occurrence overrides receive consistent mapped
+references while scalar precision survives. Restored bank connections require fresh
+authorization. All 141 SQL checks pass. Durable projected rows, remaining JSON
+semantics, financial validation, images and atomic publication remain required.
+Continue website/PWA implementation without GCP.
+
+The [actor binding increment](evidence/05.5-portable-restore-actors.md)
+assigns replay-stable inert identities to selected original actors, including IDs
+matching the current login. Exact origin namespaces may reuse selected historical
+records; no users, memberships or live attribution records are created. All 124
+relevant SQL cases have passing evidence across the wider graph and corrected
+staging suite. Full row projection, financial triggers, images and atomic
+publication remain required. Continue website/PWA implementation without GCP.
+
+The [inert attribution increment](evidence/05.5-portable-attribution.md)
+preserves original actors in budget-scoped historical records without creating users
+or access grants. Sixteen live/inert alternatives retain required attribution and
+scope constraints. The full local database graph passes 1,396 checks; subsequent
+scope-test and shopping-transition corrections pass all 119 affected checks.
+Actor binding, full row projection, financial triggers, images and atomic
+publication remain required. Continue website/PWA implementation without GCP.
+
+The [historical identity increment](evidence/05.5-portable-restore-history.md)
+keeps stable schedule, account, category and flow identities after original resource
+deletion, including transfer accounts and parent categories in historical snapshots.
+Selected live rows reuse their allocated IDs; missing rows receive scoped inert IDs
+without creating live resources. All 96 SQL checks and package checks pass. Inert
+actor attribution, full row projection, financial triggers, images and atomic
+publication remain required. Continue website/PWA work without desktop or GCP.
+
+The [destination mapping increment](evidence/05.5-portable-restore-mapping.md)
+allocates replay-stable resource IDs and maps ownership/composite keys through an
+immutable selected-source set. Existing destination collisions and late expiry
+roll back allocation. All 84 SQL checks and package build/lint/type checks pass.
+Captured ready bank connections validate without restoring excluded credentials.
+Historical identities, inert attribution, row projection, financial triggers, images
+and atomic publication remain required; no whole acceptance row advances.
+
+The [native constraint/reference increment](evidence/05.5-portable-restore-constraints.md)
+checks actual native table constraints and all 127 retained foreign keys against
+explicitly selected staged sources. Silent numeric rounding is rejected; JSON null
+and nested numeric precision survive validation. All 70 database checks and package
+build/lint/type checks pass. Financial triggers, destination identities, inert
+attribution, images and atomic publication remain required. No acceptance row
+advances; continue website/PWA implementation without desktop or GCP dependencies.
+
+The [authorized row-staging increment](evidence/05.5-portable-restore-staging.md)
+accepts 64 KiB units, assembles large native rows, rejects duplicate source keys and
+scope mismatches, and commits exact retry receipts with transactional cleanup.
+All 55 database checks, package build/type/lint checks, eighteen mutation smoke
+cases and final static/artifact checks pass. Staging remains
+private and never writes live financial rows. Dependency/table/financial validation,
+identity remapping, images, atomic publication, public transport and shared UI remain
+required. Continue website/PWA implementation without desktop or GCP dependencies.
+
+The [lossless row-validation increment](evidence/05.5-portable-row-validation.md)
+binds all 47 retained entity profiles to the actual schema and validates exact field
+sets, canonical wire types and native domains inside PostgreSQL. All 39 database
+checks and 782 units pass; 128 pure files retain per-file four-metric 100%.
+Both type catalogs and the complete privilege matrix pass. All 574 integrations
+and 25 components pass on the unchanged second package graph; D795 retains two
+setup-hook timeouts from the first graph. All eighteen mutation smoke cases and
+final artifact checks pass. Authorized staging, dependency/table
+constraints, atomic restore, personal-asset export and shared UI remain required.
+Continue website/PWA implementation without desktop or GCP dependencies.
+
+The [logical row-framing increment](evidence/05.5-portable-row-framing.md)
+validates actual newline counts, safe contiguous offsets and incremental UTF-8 across
+authenticated data parts, requiring complete entity streams before recovery finishes.
+All twenty focused recovery integrations and 782 units pass; 128 pure files retain
+per-file four-metric 100%. Rows larger than one processing unit retain bounded state.
+The final graph passes 574 integrations, 25 components, sixteen actual delivery
+cases, nine PWA cases and eighteen mutation smoke cases. One Chromium-only audit
+is inapplicable in WebKit. Final source/artifact checks pass.
+Exhaustive JSON/field/dependency validation, personal-asset export, durable atomic
+restore and shared UI remain required. Continue website/PWA work without desktop or GCP.
+
+The [authenticated recovery increment](evidence/05.5-authenticated-archive-recovery.md)
+composes bounded production key/root/page/part authentication over the native catalog,
+with actual image decoding and persistent global object uniqueness. All eighteen
+focused recovery integrations and sixteen actual saved-download controls pass;
+775 units across 113 files and 127 pure files retain per-file four-metric 100%.
+The final package graph passes 572 integrations and 25 components; all 188 native
+storage/index/catalog cases, sixteen delivery cases, nine PWA cases and eighteen
+mutation smoke cases pass. One Chromium-only audit is inapplicable in WebKit.
+Final source/artifact checks pass.
+Logical row/dependency validation, personal-asset export, durable atomic restore and
+shared UI remain required. D772's earlier raw-file timeout stays open. Continue
+website/PWA implementation without desktop or GCP dependencies.
+
+The [indexed recovery increment](evidence/05.5-indexed-archive-recovery.md)
+fully scans immutable selected archives into a scoped persistent catalog and reads
+entries once through the shared strict CRC reader. All 770 units, 554 integrations,
+25 components, 186 actual storage/index/catalog cases, sixteen delivery cases and
+nine PWA cases pass; 126 pure files retain per-file four-metric 100%. Both engines
+verify atomic consumption, rollback, lost commit acknowledgment, corrupt records,
+261-entry recovery, admission and cancellation. All eighteen mutation smoke cases and final source/artifact checks pass. Production authenticated recovery and exhaustive row/dependency
+validation, personal-asset export, atomic restore and shared UI remain required;
+D772's earlier raw-file timeout stays open. Continue without desktop or GCP dependencies.
+
+The [selected-archive staging increment](evidence/05.5-selected-archive-staging.md)
+copies user-selected files into exclusive owned storage and verifies every bounded
+range against intended-byte receipts before recovery validation. All 765 units,
+550 integrations, 25 components, 152 actual storage cases, sixteen delivery cases
+and nine PWA cases pass; 125 pure files retain per-file four-metric 100%. Both engines
+preserve staged bytes after original-file replacement and reject tampering, quota,
+cancellation and stalled reads with independent cleanup. All eighteen local smoke cases and final artifact review pass. D772's earlier raw selected-file timeout remains open.
+Production entry catalogs, authentication, exhaustive row/dependency codecs,
+personal-asset export, atomic restore and shared UI remain required. Continue
+website/PWA implementation without desktop or GCP dependencies.
+
+The [PWA and archive delivery increment](evidence/05.5-pwa-archive-delivery.md)
+adds one-use bounded native browser downloads and explicit service-worker
+registration with offline navigation and user-approved localized updates. All 763
+units, 539 integrations, 25 components, 124 storage cases, sixteen delivery cases
+and nine PWA cases pass; 124 pure files retain per-file four-metric 100%. One
+Chromium-only installability audit is inapplicable in WebKit. UI advances to 0.0.76.
+All eighteen local smoke cases and final artifact review pass. D772 retains a distinct
+raw selected-file recovery timeout. Selected-file staging, exhaustive row/dependency
+validation, personal-asset export, atomic restore and shared financial UI integration
+remain required; no whole recovery acceptance row advances. Continue website/PWA
+implementation without desktop or GCP dependencies.
+
+The [encrypted budget export increment](evidence/05.5-encrypted-budget-export.md)
+composes held metadata, exact data ciphertext, encrypted captured images, linked
+portable pages, recovery key and encrypted root into a fully verified owned archive.
+All 756 units, 518 integrations, 21 components and 124 actual Chromium/WebKit cases
+pass; 123 pure files retain per-file four-metric 100%. Both engines independently
+recover all 261 entries in the two-page boundary fixture, reject cross-page identity
+collisions, and preserve verified local readback after hosted hold release. All eighteen local smoke cases and final artifact review pass. Actual user
+download delivery, personal-asset
+export and atomic restore remain required. Continue without desktop or GCP dependencies.
+
+The [archive receipt and accounting increment](evidence/05.5-archive-receipts.md)
+adds fixed-size intended-content digests and exact reverse export totals. All 756
+units, 506 integrations, 21 components and 112 actual Chromium/WebKit cases pass;
+123 pure files retain per-file four-metric 100%. Both browsers reject same-size
+valid-ZIP replacements that pass CRC, and completely verify 2,600-entry archives
+before bounded cleanup. All eighteen local smoke cases and final artifact review pass. Encrypted
+export composition, download ownership and atomic restore remain required. Continue
+implementation without desktop or GCP dependencies.
+
+The [browser archive assembly](evidence/05.5-browser-archive-assembly.md) adds
+bounded abandoned-job discovery and an owned archive/directory-spool writer.
+All 749 units, 500 integrations, 21 components and 104 actual Chromium/WebKit cases
+pass; 121 pure files retain per-file four-metric 100%. Both browsers fully recover
+2,600 entries across bounded directory-copy windows and eleven cleanup steps.
+All eighteen browser/database smoke cases and final artifact review pass. Encrypted
+export composition,
+content validation, download ownership and atomic restore remain required. Continue
+implementation without desktop or GCP dependencies.
+
+The [owned browser jobs](evidence/05.5-browser-archive-jobs.md) compose exclusive
+Web Locks, scoped OPFS files, canonical markers and bounded indexed cleanup.
+All 749 units, 500 integrations, 21 components and 72 actual Chromium/WebKit cases
+pass; 121 pure files retain per-file four-metric 100%. Actual uncertain native
+acknowledgments retain ownership until Worker termination and fresh reclamation.
+Foreign files and mismatched markers are preserved. All eighteen browser/database
+smoke cases and final artifact review pass. Stale-job discovery, complete encrypted archives and atomic
+restore remain required. Continue implementation without desktop or GCP dependencies.
+
+The [transactional browser index](evidence/05.5-browser-archive-index.md) adds
+committed technical job ownership, atomic name uniqueness and bounded cleanup.
+All 746 units, 500 integrations, 21 components, 32 actual Chromium/WebKit storage/index
+cases and eighteen browser/database smoke cases pass; 120 pure files retain
+per-file four-metric 100%. Actual abort-after-request-success and lost-commit-delivery
+controls distinguish committed state from provisional requests. Owned OPFS job
+composition, complete encrypted archives and atomic restore remain pending. Continue
+implementation without a checkpoint pause or GCP dependency.
+
+The [browser storage foundation](evidence/05.5-browser-archive-storage.md) adds
+bounded checked native writes and an exclusive read lease, fixing an actual Chromium
+File mutation finding. All 741 units, 500 integrations, 21 components, fourteen real
+Chromium/WebKit storage cases and eighteen browser/database smoke cases pass; all
+119 pure files retain per-file four-metric 100%. UI advances to 0.0.75 for complete
+English/Spanish recovery error copy. Persistent indexed job staging, complete
+encrypted archive composition and atomic restore remain pending; no whole acceptance
+row advances. Continue implementation without a checkpoint pause or GCP dependency.
+
+The [bounded reader increment](evidence/05.5-bounded-zip-reader.md) adds contiguous
+archive traversal and strict per-entry CRC extraction through bounded range IO.
+All 735 units, 473 integrations, 21 components and eighteen browser smoke cases
+pass; 118 pure files retain per-file four-metric 100%. The production reader recovers
+every entry in complete 65,536-entry and over-4-GiB synthetic archives, with independent
+CRC validation and cleanup. Browser storage staging, complete encrypted archive
+composition and atomic restore remain pending; no whole acceptance row advances.
+
+The [bounded ZIP increment](evidence/05.5-bounded-zip.md) adds exact stored-ZIP64
+framing and a bounded one-entry writer using the approved library. All 730 units,
+463 integrations, 21 components and eighteen browser smoke cases pass; 117 pure
+files retain per-file four-metric 100%. Complete synthetic containers cross 4 GiB
+and 65,535 entries with independent CRC validation. D730 preserves an interrupted
+diagnostic controller; fresh bounded validation completes. Production range reading,
+disk staging, complete encrypted archives and atomic restore remain pending.
+
+The [captured-image increment](evidence/05.5-captured-images.md) adds exact held-image
+authorization and verified byte copies through the bounded noncacheable endpoint.
+All 722 units, 457 integrations, 21 components, 104 scoped SQL and eighteen browser
+smoke cases pass; 116 pure files retain per-file four-metric 100%. Actual managed
+metadata/image composition, renewal, denial after release/expiry/revocation, runtime
+budgets and independent disposable absence pass. Streamed archives, atomic restore
+and storage headroom remain pending; no whole acceptance row advances.
+
+The [retained export metadata increment](evidence/05.5-export-metadata.md) adds
+current-owner held context and bounded reverse descriptor pages after plaintext
+snapshot cleanup. All 719 units, 450 integrations and 21 components pass; 115 pure
+files retain per-file four-metric 100%. All 116 relevant SQL cases across nine suites pass.
+All eighteen browser/database smoke cases pass. Final artifact review passes. The subsequent captured-image replay also verifies actual
+managed metadata composition. No acceptance row
+advances; continue captured-image access, streamed archives and atomic restore.
+
+The [automatic download lifecycle](evidence/05.5-download-renewal.md) adds immediate
+renewal after begin replay, periodic renewal, conservative suspension-aware deadlines
+and bounded cleanup with explicit confirmation. All 713 units, 446 integrations and
+21 components pass; 114 pure files retain per-file four-metric 100%. All eighteen browser/database smoke cases and final artifact review pass. No whole acceptance row advances.
+Continue immutable export metadata and archive/restore implementation.
+
+The [05.5 authenticated download increment](evidence/05.5-download-access.md)
+exposes strict scoped lease controls and bounded user-token Edge reads. The endpoint
+checks current ownership and a personal hold before and after verified private IO;
+direct Storage remains closed. All 712 units, 427 integrations, 21 components and
+84 relevant SQL cases pass; 114 pure files retain four-metric 100%. All eighteen browser/database smoke cases pass. Actual managed reads, denial after release/expiry/revocation, runtime budgets and
+independent disposable absence also pass. Final artifact and document review pass. Automatic renewal,
+complete archive/restore and headroom preflight remain unfinished; no whole acceptance
+row advances. Continue website/PWA work without desktop or GCP.
+
+The [05.4 public backup management increment](evidence/05.4-backup-management.md)
+adds authenticated owner creation with exact replay, published-generation discovery
+and separate actor-private job discovery through the shared scoped adapter. All 710
+units, 407 integrations, 21 components and 173 relevant SQL cases across eleven suites
+pass; 114 pure files retain four-metric 100%. All eighteen browser/database smoke cases and actual managed
+public creation, replay, discovery, revocation and independent decryption pass. Complete browser export/restore and storage headroom preflight
+remain unfinished; no whole acceptance row advances. Continue without desktop or GCP.
+
+The [05.4 automatic housekeeping increment](evidence/05.4-backup-housekeeping.md)
+adds bounded scheduled staging purge, retirement, terminal discard and independently
+verified ciphertext deletion. All 706 units, 401 integrations, 21 components,
+153 relevant SQL cases across eleven suites and 18 browser/database smoke cases pass;
+114 pure files retain four-metric 100%. Actual free Supabase cron preserves an active
+download, retires the oldest generation, deletes eight ciphertext objects and a late
+arrival, then independently recovers all sixteen objects in the retained pair.
+Temporary-project absence is independently verified. Public creation/discovery and
+complete browser export/restore remain unfinished; continue without desktop or GCP.
+No whole acceptance row advances.
+
+The [05.4 backup scheduler increment](evidence/05.4-backup-scheduler.md) registers
+bounded backup execution with durable progress, earned continuation and atomic success
+reconciliation. All 701 units, 389 integrations, 21 components, 215 focused SQL and
+18 browser/database smoke cases pass; all 114 pure files retain four-metric 100%.
+Actual isolated free Edge execution completes nine work units and independently
+recovers all eight ciphertext objects. Temporary-project absence is independently
+verified. All 1,264 full SQL cases across 63 suites pass. Public creation, automatic
+housekeeping and complete browser export/restore remain unfinished. Continue those
+dependencies without desktop or GCP; no whole acceptance row advances.
+
+The [05.4 internal backup job increment](evidence/05.4-backup-job-execution.md)
+adds SQL-selected durable phases, verified-byte progress and atomic publication/job
+settlement, with original-deadline rollback. All 699 units, 379 integrations,
+21 components, 184 focused SQL and 18 browser/database smoke cases pass; 114 pure
+files retain four-metric 100%. Final artifacts pass. Public creation, scheduler
+registration, automatic housekeeping, actual Edge execution and complete browser
+recovery remain unfinished. Continue those dependencies without desktop or GCP.
+
+The [05.4 unsuccessful-generation cleanup increment](evidence/05.4-terminal-discard.md)
+adds bounded discard for failed or cancelled unpublished work. Current/prior recovery
+sets, live images and active holds remain protected; opaque cleanup identities survive
+for late arrivals. All 694 units, 374 integrations, 81 focused SQL and 18 browser
+smoke cases pass, with four-metric 100% across 112 pure files. Actual isolated free
+Supabase validation passes uncertain-upload cleanup and repeated decryption of sixteen
+retained objects, with independent temporary-project absence. All 1,229 full SQL
+cases across 61 suites and the final artifact audit pass. Continue public backup job execution
+and complete browser export/restore without desktop or GCP prerequisites.
+
+The [05.4 retirement increment](evidence/05.4-generation-retirement.md) adds
+bounded service retirement while retaining the current/prior recovery generations,
+active download holds and permanent late-upload cleanup identities. Scoped local
+checks and actual isolated free Supabase validation pass: three encrypted generations,
+real owner download controls, oldest-generation removal and repeated independent
+decryption of both retained sets. The temporary project is independently absent.
+All 1,215 full SQL cases across sixty suites and the final artifact audit pass.
+Public backup jobs, complete downloads and atomic restore remain unfinished. Continue
+website/PWA implementation without a desktop or GCP dependency.
+
+The [05.4 download-lease increment](evidence/05.4-download-leases.md) adds current-owner
+holds, exact request replay, atomic renewal/release and bounded expiry that retains
+request identities. All 686 units, 363 integrations, 21 components and 88 focused SQL
+cases pass; all 109 pure files retain four-metric 100%. Actual production ciphertext
+and captured recovery material remain usable after staging purge. All 18 browser/database
+smoke cases, 1,199 full SQL cases across 59 suites and final artifacts pass.
+Whole-generation retirement, public backup jobs, complete downloads and restore
+remain unfinished; continue directly.
+
+The [05.4 abandoned-object cleanup increment](evidence/05.4-abandoned-objects.md)
+adds retained opaque identities, fenced one-object deletion/readback and later sweeps
+for delayed uploads. Recoverable objects and pins stay protected. All 682 units,
+363 integrations, 21 components, 80 focused SQL cases and 18 browser/database smoke
+cases pass; all 108 pure modules retain four-metric 100%. Actual isolated free
+Supabase cleanup, repeated late arrival, independent recovery and resource absence
+pass. All 1,179 full SQL cases across 58 suites pass. Public jobs, download leases,
+complete export and restore remain unfinished; continue directly.
+
+The [05.4 bounded cleanup increment](evidence/05.4-snapshot-purge.md) removes at
+most 256 staging rows per transaction after verified publication, retaining all
+recovery headers, ciphertext receipts, files, pins and current/prior generations.
+All 677 units, 355 integrations, 21 components, 60 focused SQL cases and 18
+browser/database smoke cases pass; all 106 pure files retain four-metric 100%.
+Actual production encryption and decryption still pass after all staging rows are
+purged, including a lost committed cleanup reply. All 1,163 full SQL cases across
+57 suites pass. Abandoned ciphertext cleanup, public jobs, complete export and
+restore remain unfinished.
+
+The [05.4 publication increment](evidence/05.4-hosted-publication.md) verifies actual
+pinned images and atomically publishes complete internal data/catalog generations,
+retaining the previous good generation and reconciling lost replies. All 673 units,
+351 integrations, 21 components, 79 focused SQL cases and 18 browser/database smoke
+cases pass; all 104 pure files retain four-metric 100%. Actual isolated free Supabase
+publication and independent recovery/cleanup pass for 504 rows, eight ciphertext
+objects and one pinned image. All 1,153 full SQL cases across 56 suites pass. Public
+job composition, bounded
+cleanup, exports and complete restore remain pending; continue immediately.
+
+The [05.4 catalog worker increment](evidence/05.4-catalog-worker.md) connects strict
+exact-byte decoding, public-key encryption, immutable reservation/upload/readback
+and fenced catalog receipts through four service-only RPC operations. All 665 units,
+341 integrations, 21 components, 41 focused SQL cases and 18 browser/database smoke
+cases pass; all 101 pure files retain four-metric 100%. All 1,127 full SQL cases
+across 54 suites and the final artifact audit also pass. Image verification, atomic
+publication, cleanup, exports and complete
+restore remain pending; continue immediately.
+
+The [05.4 durable catalog increment](evidence/05.4-durable-catalogs.md) prepares
+bounded immutable pages from verified data and captured images, links pages from
+last to first, and records exact ciphertext reservations and verification. All 48
+focused SQL cases, 659 units, 326 integrations and 18 browser/database smoke cases
+pass; all 100 pure files retain four-metric 100%. All 1,118 full SQL cases across
+54 suites also pass. Catalog worker composition, publication and complete restore
+remain pending; continue.
+
+The [05.4 hosted catalog increment](evidence/05.4-hosted-catalog-format.md) adds
+strict bounded encrypted metadata and captured live-image references, with generic
+immutable ciphertext transport. All 659 units, 326 integration cases and four
+actual SQL upload-coordinator cases pass; all 100 pure files meet four-metric 100%.
+Durable catalog construction, publication and complete restore remain pending.
+Continue directly through these dependencies without a checkpoint pause.
+
+The [05.4 service RPC increment](evidence/05.4-backup-rpc.md) composes six strictly
+validated service-only operations with bounded own-project transport and an outer
+lease check that rolls back late writes. All 652 units, 325 integration cases,
+1,102 SQL cases across 53 suites and 18 browser/database smoke cases pass; all 99
+pure files meet four-metric 100%. Actual managed uploads, independent decryption, tamper rejection, lost replies
+and complete cleanup also pass.
+Catalogs, publication and complete restore remain pending; continue directly.
+
+The [05.4 upload-coordinator increment](evidence/05.4-upload-coordinator.md) connects
+captured-context validation, bounded encryption, immutable reservations, actual
+Storage readback and fenced receipt transitions. All 647 units and 319 integration
+cases pass; all 97 pure files meet four-metric 100%. All 67 targeted SQL cases
+across five suites pass, including complete real-database upload coordination. Service RPC composition, catalogs, publication and complete
+restore remain pending; continue directly through these dependencies.
+
+The [05.4 Storage increment](evidence/05.4-backup-storage.md) adds private immutable
+ciphertext uploads and bounded readback that verifies actual bytes. Lost replies
+reconcile without repeating uploads; browser roles cannot access the backup bucket.
+All 642 units and 304 integration cases pass; 96 pure files meet four-metric 100%.
+All 1,086 SQL cases across 51 suites, 46 focused SQL and 18 browser/database smoke
+cases pass. Private worker composition, catalogs, publication and
+complete restore remain pending; continue through these dependencies.
+
+The [05.4 upload-receipt increment](evidence/05.4-upload-receipts.md) adds private
+captured-context reads, immutable reservations, exact source verification,
+idempotent progress and abandonment without replacing the current generation.
+All 1,079 SQL cases, 631 units, 294 integration and 18 browser/database smoke
+cases pass; 93 pure files meet four-metric 100%. Real Storage transport, catalogs,
+publication and complete restore remain pending. Continue through these dependencies.
+
+The [05.4 part-preparation increment](evidence/05.4-part-preparation.md) joins
+validated same-entity reads into one bounded encrypted part, preserves lookahead
+cursors and cancels without exposing partial output. All 628 units, 294 integration
+cases and 17 targeted SQL cases pass; 92 pure files meet four-metric 100%. Actual
+SQL preparation recovers 502 records in three encrypted parts. Durable upload
+receipts, publication and complete restore remain pending; continue immediately.
+
+The [05.4 bounded-reader increment](evidence/05.4-snapshot-reader.md) validates
+immutable byte ranges, exact digests, entity offsets and continuation cursors,
+including oversized records and split UTF-8. All 1,057 SQL cases across 49 suites,
+18 browser/database smoke cases and 623 units pass; 91 pure files meet four-metric
+100%. Publication, complete downloads and restore remain pending. Continue into
+durable encrypted parts and catalogs; website/PWA work needs no desktop or GCP gate.
+
+The [05.4 encrypted-part increment](evidence/05.4-portable-encryption.md) adds
+bounded canonical X25519 preflight and actual independent public-key encryption
+with exact sizes and digests. All 616 unit, 285 integration and three standalone
+CLI cases pass; all 90 pure files meet four-metric 100%. The CLI recovers a full
+4 MiB production part and rejects corruption. Complete generation, download and
+restore remain pending. Continue bounded snapshot reads and durable publication;
+no desktop/GCP dependency or whole-row acceptance change is introduced.
+
+The [05.4 snapshot increment](evidence/05.4-hosted-snapshot.md) adds private fenced
+owner capture, 38 fixed serializers, permanent currency state, captured encrypted
+keys and immutable image pins. The inventory covers 78 tables and 870 columns.
+All 52 final focused SQL cases pass after correcting the privilege inventory;
+the preceding full run records 1,031 passes and nine inventory failures, preserved
+in the evidence. All 611 units, 18 browser/SQL smoke and 32 browser cases pass;
+89 pure files meet four-metric 100%. Complete encrypted generations, archive IO
+and restore remain pending. Continue bounded reads and encryption without stopping
+at this checkpoint; desktop and GCP remain deferred. No whole acceptance row advances.
+
+The [05.2 portable format increment](evidence/05.2-portable-format.md) implements
+strict scoped content inventories, permanent currency-lock metadata, checksum-bound
+catalog links, safe archive entry contracts and bounded progress with fragment
+continuity and exact totals. All 606 unit cases pass; all 88 pure files meet
+four-metric 100%. This is a format boundary, not a complete backup: row codecs,
+coherent snapshots, archive IO and atomic restore remain pending. Continue directly
+into the hosted snapshot proof; desktop and GCP remain deferred.
+
+The [05.1 browser setup increment](evidence/05.1-recovery-setup.md) adds localized
+owner enrollment, existing-key verification, exact uncertain retries, an explicit
+recovery sheet and transient-secret cleanup with the production scoped Worker.
+All 18 browser/PostgreSQL smoke and 32 browser regression cases pass, including
+sign-out, permission loss and shared modal accessibility cleanup. All 86 pure
+files retain four-metric 100%. Complete backups/restore and phase 05 remain
+pending; no whole acceptance row advances. Continue directly into portable
+content and coherent hosted generations without desktop or GCP work.
+
+The [managed worker increment](evidence/04.4-managed-worker.md) now passes actual
+isolated Supabase scheduling, interrupted ten-year job recovery, stale fences,
+revocation, acknowledged HTTP publication, retention and redirect/header controls.
+All 993 SQL cases, nine browser/SQL smoke cases and 32 controller controls pass;
+all 84 pure TypeScript files retain four-metric 100% coverage. Eight observed normal
+shutdowns report at most 217 ms CPU and 15,257,911 bytes memory. Source/bundle hashes
+remain unchanged; independent inventories confirm cleanup. Continue directly into
+05.1 hosted backup-key setup and browser recovery, then retained website/PWA
+features. D600 browser owner provisioning remains open. No whole acceptance row
+advances; desktop/GCP work stays deferred.
+
+The [browser cursor and worker cleanup increment](evidence/04.4-cursor-runtime.md)
+now consumes authorized cursors, recovers from pruned history through full reads,
+and bounds fresh-session recovery without losing uncertain writes. The worker
+performs one bounded cleanup after delivery under its existing deadline. All 28
+browser cases, nine browser/SQL smoke cases, 45 focused SQL cases, 249 integration
+cases and 583 unit cases pass; all 84 pure files meet four-metric 100%. Combined
+actual managed proof remains next; no whole acceptance row advances.
+
+The [acknowledged retention/cursor increment](evidence/04.4-change-retention.md)
+implements bounded old-hint cleanup and current-authority cursor/full-resync reads.
+All 120 final focused SQL cases, 579 unit cases, 239 integration cases and eight
+browser/SQL smoke cases pass. The earlier full regression records 965 passes and
+one subsequently corrected fixture failure. All 82 pure files meet four-metric
+100%. Automatic maintenance, browser cursor composition and actual managed proof
+remain next; no whole acceptance row advances.
+
+The [bounded HTTP delivery increment](evidence/04.4-delivery-runtime.md) now
+publishes private identifier batches, requires the exact empty HTTP 202 response,
+and settles only the claimed fences. Jobs and delivery run independently under
+one absolute deadline. All 239 integration cases and 575 unit cases pass; all 81
+pure files meet four-metric 100% coverage. Actual managed acknowledgement,
+retention/full resync and runtime budgets remain pending; no whole row advances.
+
+The [04.4 fenced delivery increment](evidence/04.4-change-delivery.md) passes all
+922 SQL cases, strict core coverage and platform regressions. Initial hints remain
+unacknowledged until explicit fenced settlement. HTTP publication, retention/full
+resync and actual managed runtime proof remain required; no whole row advances.
+
+The [04.4 private scheduler](evidence/04.4-hosted-scheduler.md) passes its
+867-case SQL regression and subsequent 70-case recovery/catalog/privilege checks.
+Configuration remains owner-only and initially disabled. Actual managed cron,
+redirect safety, acknowledged outbox delivery and runtime budgets remain pending;
+no whole acceptance row advances.
+
+The [04.4 hosted dispatcher](evidence/04.4-hosted-dispatch.md) passes local service
+integration, strict builds/types, pure coverage and browser regression. Service
+credentials remain outside browser capabilities. Actual Edge/cron execution and
+runtime-budget measurements remain pending; no whole acceptance row advances.
+
+The [04.4 continuation increment](evidence/04.4-job-continuation.md) adds progress-safe
+fenced yield. Focused SQL, unit/coverage, static/build and browser smoke checks pass;
+all 824 SQL cases pass with independent cleanup. No whole acceptance row advances.
+
+The [04.4 user job capability](evidence/04.4-job-capability.md) adds current-authority
+status/cancellation, receipt replay and reindex enqueue through the scoped platform
+boundary. Focused checks pass 105 SQL, 188 integration and 557 unit cases; the full
+aggregate passes 782 SQL and eight browser/SQL smoke cases with independent cleanup.
+Hosted dispatch, maintenance, retained UI consumers and
+external/native execution remain open. No whole acceptance row becomes Passed.
+
+The [04.4 SQL worker increment](evidence/04.4-sql-worker.md) adds R6/R9/G2 evidence
+for atomic claims, bounded retries, fencing, cancellation and execution-time
+resource authorization around a real reindex consumer. All 45 focused worker cases
+and 24 catalog/privilege cases pass, with all eight browser/SQL smoke cases.
+The complete SQL regression passes 750 cases with independent cleanup. Public job
+capability, hosted dispatcher,
+maintenance, external effects and deferred native execution remain required;
+no whole acceptance row becomes Passed from this increment.
+
+The [04.3 browser realtime increment](evidence/04.3-browser-realtime.md) adds local
+R3/R4/R7/R8 and G7 evidence for private identifier publication, authorized budget
+reconciliation, silent event loss and cooperative revocation. Eight real-SQL browser
+cases pass; measured forwarded delivery is 389 ms and silent recovery is 30,026 ms.
+The [managed proof](evidence/04.3-hosted-realtime.md) also passes actual authorization,
+130 ms committed publication, revocation and token expiry with independent cleanup.
+The complete retained event matrix, durable maintenance and native parity remain required. No acceptance row becomes Passed from this increment.
+
+The [04.2 browser mutation increment](evidence/04.2-browser-mutations.md) now
+verifies real create/rename/delete round trips, two-writer conflict behavior and
+same-ID recovery after a lost committed response and reload. It adds no acceptance
+row marked Passed: realtime, complete feature ports, managed-service validation and
+deferred native obligations remain open.
+
+Status values: Planned, In progress, Passed, Blocked, or Explicitly deferred by developer. Every row starts Planned. A mandatory release row cannot become Passed through a mock, skipped test, unavailable device, or merely the presence of a file. Record actual evidence and the tested revision when it exists.
+
+The [04.1 browser identity increment](evidence/04.1-browser-auth.md) verifies
+selected-group authentication, scoped bootstrap/preferences and cross-tab sign-out
+through local SDK and built-browser scenarios. It adds evidence to R16, R26, R32,
+R36 and R37 without completing their full product scope. Provisioning, invitations,
+financial mutation UI, real mutation smoke and managed-service acceptance remain
+required; no row becomes Passed from this increment.
+
+## Product acceptance
+
+| ID  | Observable acceptance                                                                                                                                                                                                                       | Primary plan                | Status                           |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- | -------------------------------- |
+| R1  | A new online owner completes the guided five-step setup; real hosted runs validate permissions, deployment, and security headers against stub contracts.                                                                                    | 00, 07, 14                  | Planned                          |
+| R2  | Every supported packaged desktop target starts offline, reaches onboarding, configures recovery, saves a budget, and retains it after relaunch.                                                                                             | 03, 13                      | Explicitly deferred by developer |
+| R3  | All application tables have the correct policies/grants; unauthenticated and nonmember callers cannot access protected data; each resource's full role matrix passes.                                                                       | 02                          | In progress                      |
+| R4  | Every mutation enforces authorization atomically, including revocation races and direct-call attempts to bypass RPC invariants.                                                                                                             | 02, 04                      | In progress                      |
+| R5  | Money columns and schemas use safe integer minor units; shared conversion boundaries and currency-specific fixtures pass.                                                                                                                   | 01, 02, 09                  | In progress                      |
+| R6  | Two-session stale edits produce typed conflicts with current data, never silent overwrites.                                                                                                                                                 | 04                          | Planned                          |
+| R7  | Every retained event type updates another authorized session within the normal three-second delivery target; missed events converge within a documented recovery bound.                                                                     | 04                          | Planned                          |
+| R8  | Forged/private/public topic access, removed membership, token expiry, and payload-field checks enforce the realtime policy on local and hosted systems.                                                                                     | 02, 04, 07                  | In progress                      |
+| R9  | Own writes apply once despite early, late, duplicate, or reordered events and responses.                                                                                                                                                    | 04                          | Planned                          |
+| R10 | Provider-by-feature contract fixtures and authorized live checks cover all supported structured-data and image capabilities.                                                                                                                | 08                          | Planned                          |
+| R11 | Invalid, refused, truncated, or schema-incompatible provider output yields a typed error and no persisted result.                                                                                                                           | 08                          | Planned                          |
+| R12 | Keys are absent from browser responses/storage, event payloads, databases, logs, and backups; personal secret access and local fallback protections pass.                                                                                   | 03, 08                      | In progress                      |
+| R13 | Shared-budget actions use only the acting person's provider key; an owner key never supplies missing member credentials.                                                                                                                    | 08                          | Planned                          |
+| R14 | CSV/OFX/QFX import handles at least three formats per type, mapping, duplicate re-imports, legitimate identical transactions, and currency rejection.                                                                                       | 09                          | Planned                          |
+| R15 | SimpleFIN claim/link/sync, schedules, limits, error handling, secret isolation, matching, and Resolve pass fixtures and available live verification.                                                                                        | 09                          | Planned                          |
+| R16 | Every retained feature preserves the original UI through source ports and visual comparison, has behavioral coverage on each applicable adapter and a documented test disposition, and loses no capabilities silently.                      | 01, 06-12                   | In progress                      |
+| R17 | All retained features are available without commercial gates or usage-credit state.                                                                                                                                                         | 01, 06-12, 14               | Planned                          |
+| R18 | Skipping the optional sample leaves zero budgets; selecting it creates one localized sample after local recovery setup.                                                                                                                     | 06                          | In progress                      |
+| R19 | Reviewed repository-wide checks find no retired branding, obsolete product machinery, private identifiers, or development provenance; necessary third-party identifiers have narrow documented exceptions.                                  | 01, 14                      | In progress                      |
+| R20 | Architecture, platform/security/realtime contracts, provider/bank setup, platform setup, and every retained feature are documented and exercised.                                                                                           | All, 14                     | In progress                      |
+| R21 | Every AI entry point uses the shared disabled-state UI, shows the actual reason, opens settings, and re-enables without reload.                                                                                                             | 08, 10, 11                  | Planned                          |
+| R22 | Random database/app termination cannot lose acknowledged writes or leave partial transactions; run the specified 100-cycle stress tests.                                                                                                    | 03, 04                      | Planned                          |
+| R23 | Physical restore points and portable round trips reproduce logical data and image bytes, with explicit identity mapping, immutable images, and table coverage.                                                                              | 05                          | In progress                      |
+| R24 | Backups start automatically after mandatory key setup, follow retention/catch-up, handle failure visibly, and preserve the last complete hosted generation.                                                                                 | 05                          | In progress                      |
+| R25 | Upgrades of existing data require a fresh verified backup; failure leaves data intact; test every released schema and seeded pre-release compatibility fixtures.                                                                            | 05, 13                      | Planned                          |
+| R26 | Default build/unit/integration/e2e gates require no hosted account or provider credentials and cannot quietly call live services.                                                                                                           | 00, 01, 14                  | In progress                      |
+| R27 | Both targets use the same backup UI and shared behavior scenarios, exercised through supported browser and native test transports.                                                                                                          | 05, 13                      | In progress                      |
+| R28 | All supported currency codes round-trip safely; JPY, USD/EUR, KWD/BHD, comma decimals, locale display, and money-related prompts are verified.                                                                                              | 01, 06, 08, 09              | In progress                      |
+| R29 | Icons normalize to validated PNGs with explicit size/transparency behavior; no vector tracing; byte equality applies only when no transform is required.                                                                                    | 08, 11                      | Planned                          |
+| R30 | Web catalog fonts work and every bundled desktop/fallback font renders offline; unavailable theme fonts have a clear notice.                                                                                                                | 11                          | Planned                          |
+| R31 | Complete recovery sets remain encrypted, interoperate with age, and restore on a replacement machine with only the set and independently retrieved passphrase.                                                                              | 05                          | In progress                      |
+| R32 | Complete en/es keys, variables/plurals, live language switch, pseudo-locales, RTL, translated server text, offline glyphs, search, and prompts pass.                                                                                        | 01, 06-12, 14               | In progress                      |
+| R33 | Single-use invites work on web and installed desktop, with pasted/deep links, expired-link errors, correct group display, and tested member removal.                                                                                        | 07                          | Planned                          |
+| R34 | Default uninstall preserves local data/backups and never deletes a hosted project; explicit group deletion requires the documented confirmation.                                                                                            | 07, 12, 13                  | Planned                          |
+| R35 | N/N, N/N-1, and N-1/N client/schema/function combinations work within the declared support window; waiting/fallback screens and owner upgrades are tested.                                                                                  | 07, 13                      | Planned                          |
+| R36 | Every shipped workspace follows the approved Turborepo/Bun/Vite/Vitest baseline and engineering inventory; dependency boundaries, task invalidation, and equivalent local/CI gates are verified.                                            | 01, 14                      | In progress                      |
+| R37 | All handwritten pure functions have unit-only per-file 100% language-appropriate metrics under STANDARDS.md; the complete source inventory includes unimported files, negative controls fail, and native measurement has no unresolved gap. | 01, 03, all code phases, 14 | In progress                      |
+| R38 | Every implementation slice has SOLID/pure-function design review, utility/dependency dispositions, and meaningful applicable unit/component/integration/browser/native/hosted evidence under the engineering standards.                     | All, 14                     | In progress                      |
+
+## Contracts required before dependent implementation
+
+| ID  | Artifact under docs/contracts | Required content                                                                                                                                                                        | Owner               |
+| --- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
+| G1  | schema-inventory.md           | Effective retained schema, constraints, triggers, ownership, dependencies, platform split, exclusions, and invariant matrix.                                                            | 01, 02              |
+| G2  | data-boundary.md              | API fields, nullability, safe numbers, dates, timestamps, defaults, errors, and mapper fixtures.                                                                                        | 01, 02              |
+| G3  | ai-features.md                | Feature inputs, prompt semantics, output schemas, capability needs, and expected invalid-output behavior.                                                                               | 01, 08              |
+| G4  | provider-wire-formats.md      | Dated official request/response contracts, schema subset, limits, capabilities, refusal and truncation handling.                                                                        | 00, 08              |
+| G5  | simplefin.md                  | Token claim, access URL restrictions, protocol/version, account identity, windows, limits, and errors.                                                                                  | 00, 09              |
+| G6  | bank-imports.md               | CSV/OFX/QFX field definitions, sanitized fixtures, decimal parsing, stable identity, and duplicates.                                                                                    | 01, 09              |
+| G7  | change-events.md              | All retained entities, scopes, payloads, invalidation effects, tombstones/revisions, and affected views.                                                                                | 01, 04              |
+| G8  | engineering-inventory.md      | Approved library dispositions, actual shared utility exports/paths, source ownership and pure/effectful classifications, coverage inclusions/exclusions, and test-layer/gate ownership. | 01, all code phases |
+
+Do not commit raw private schemas, database contents, credentials, or reference-repository paths. Build a normalized public contract describing only the new product. Coverage inventories must enumerate individual features/tables/functions; placeholders are not complete evidence.
+
+## Research and measurement ownership
+
+| ID  | Required proof                                                                                                                                 | Owner          | Status                           |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | -------------------------------- |
+| X1  | Native database builds, dependencies, locales/paths, installs, supervisor, updates, keychain handover, and supported OS/CPU measurements.      | 00, 03, 13     | Explicitly deferred by developer |
+| X2  | Common hosted/local PostgreSQL major, extensions, UUID behavior, generated types, and upgrade constraints.                                     | 00, 02         | In progress                      |
+| X3  | Private Broadcast authorization, replay, revocation, loss recovery, limits, and hosted public-channel rejection.                               | 00, 04         | Planned                          |
+| X4  | Actual Edge CPU/memory/time budgets with image encoding and backup chunk encryption; direct RPC latency on large data.                         | 00, 04, 05, 08 | In progress                      |
+| X5  | Vault ownership and execute grants locally and hosted; no personal key cross-use.                                                              | 02, 08         | In progress                      |
+| X6  | Owner setup and developer deployment path against actual services, not only local substitutes.                                                 | 00, 07         | In progress                      |
+| X7  | Personal receipt-report classification with no pooled-data dependencies.                                                                       | 01, 10         | Planned                          |
+| X8  | Native plugin/API capabilities, permissions, keychain availability, HTTP, notifications, dialogs, and updater behavior.                        | 00, 03, 13     | Explicitly deferred by developer |
+| X9  | Storage policies, immutable names, signatures/MIME, limits, signed URL lifetime, and garbage collection.                                       | 02, 05, 10, 11 | Planned                          |
+| X10 | Ten-year backup/restore time and streamed large downloads on actual iPhone, iPad, and Android.                                                 | 00, 05         | In progress                      |
+| X11 | Streaming encryption, independent CLI recovery, passphrase memory cost, key/identity lifecycle, and fresh-machine recovery.                    | 00, 05         | In progress                      |
+| X12 | Language search configurations, trigram fallback, reindex jobs, and upgrade-safe stored types.                                                 | 02, 06         | In progress                      |
+| X13 | Browser-specific loopback permission/CORS behavior and honest disabled states; native Ollama transport.                                        | 00, 08         | In progress                      |
+| X14 | Current key formats, JWT/function authentication, signup disabled, admin invitation and reset contracts.                                       | 00, 02, 07     | In progress                      |
+| X15 | Scoped Management API endpoints/permissions, idempotent deployment, token usability, deep links, version routing, and keep-alive observations. | 00, 07, 13     | In progress                      |
+
+## Evidence rules
+
+The [04.1 browser bootstrap increment](evidence/04.1-browser-session.md) passes
+518 unit, 130 integration, 17 component, 682 database and 18 browser cases. All
+68 pure TypeScript files have per-file 100% across four metrics. The browser task
+graph needs no desktop/native-probe tasks or GCP commands. Auth/navigation consumers,
+reconciliation, feature implementation and the real mutation smoke remain pending.
+No product row advances to Passed; native-only evidence remains explicitly deferred.
+
+Developer direction, 2026-10-31: prioritize complete website/PWA behavior and
+defer desktop work until that track is complete. GCP is not required for web/PWA
+implementation or acceptance. Native-only rows R2, X1 and X8 are explicitly
+deferred; mixed-platform rows retain their outstanding desktop evidence and cannot
+be marked globally Passed from browser results. Shared security, recovery, complete
+feature coverage and real Supabase verification remain required. See the
+[active browser track](web-pwa-track.md).
+
+The 2026-10-31 resumption verifies all 28 Windows preparation scripts after
+isolating payload controls from host disk capacity (D544), correcting inherited
+payload count bounds (D545), and using an allowed progress filename (D546).
+Exact-manifest, boundary and changed-guard controls pass; all implementation inputs
+and original runtime requirements remain unchanged.
+Cloud access still requires interactive reauthentication, and approximately
+7.9 GiB free is below both native admission floors. The x64 guest's eleven pinned
+inputs verify unchanged. Neither validation host starts, and no acceptance row
+advances. Resume from the [current checkpoint](checkpoint.md).
+
+The 2026-10-31 continuation passes both original AArch64 minimum-runtime GUI
+modes on glibc 2.34 with WebKitGTK 2.54.2. Debug/release and all nine initializer
+controls pass; complete archives, 676 source inputs, native/container cleanup and
+idle release independently verify. Fixture commit `623e4d1` preserves impostor
+arguments without weakening identity checks. D533 and D536–D542 resolve within their
+recorded scopes; D543 retains portal warnings for native UX. Windows diagnostics
+pass twenty-six preparation scripts, but hosted reauthentication is required.
+The x64 guest remains unlaunched pending storage headroom. No phase or product
+acceptance row advances; follow the [current checkpoint](checkpoint.md).
+
+The 2026-10-30 continuation completes the internal Windows five-variant build
+contract: twenty location methods, all five exact source-matched artifacts, native
+absence, typed completion and independent cloud/idle cleanup pass. The original
+four-variant scope remains failed; D520/D526 are resolved for collection and build
+completion. The runtime scope passes all 205 predecessor queries but expires at its original
+preparation deadline before supervisor completion or any packaged case (D534).
+Four diagnostic files, unchanged 174/671 inputs and complete cloud/idle cleanup
+verify; native completion and account cleanup remain unverified. Linux's fresh
+glob-stamp scope passes complete build repetition, installation and thirty-eight
+library loads on glibc 2.34; all 70,772 archive entries and cleanup independently
+verify. D523/D527/D532 resolve for verifier corrections. The subsequent minimum-GUI
+run stops at its execution storage floor during Cargo fetching (D533), before either
+mode runs; its complete archives and cleanup verify. Both GUI modes and x64 evidence
+remain required. All earlier failures and D522/D524 dependency warnings are retained.
+No phase or product acceptance status advances. See the [current checkpoint](checkpoint.md).
+
+The controlled Windows retry correction passes all three original release
+lifecycles, with two real starting-to-ready transitions observed in each case.
+Complete terminal/final archives, native/account cleanup, typed completion,
+independent cloud absence, all 671 inputs and released idle assertions verify.
+The preceding three-case failure remains preserved. D499 records a further
+predecessor-PID review candidate before the draft correction can be finalized;
+D500 preserves and resolves the independent review's strict banner mismatch.
+The complete corrected package gate and all 03.3 requirements remain required
+before 03.4/03.5. See the [current checkpoint](checkpoint.md) and
+[corrected controlled evidence](evidence/03.3-windows-packaged-lifecycle.md#corrected-controlled-replay-completed-2026-10-29).
+
+The completed three-case traced Windows diagnostic verifies all original release
+assertions, complete native/account cleanup, both archives, typed completion and
+independent absence of all five cloud resource types. D467 and D472 resolve within
+their corrected workflow/preparation scopes. All 671 inputs match and the source
+freeze and temporary idle assertion end. The earlier six-case proof and all failed
+workflows remain preserved. D392 does not reproduce; D487 records a separate
+readiness-transition timing candidate requiring a controlled diagnostic. No
+production correction or complete 03.3 acceptance is claimed. See the
+[Windows evidence](evidence/03.3-windows-packaged-lifecycle.md#completed-traced-diagnostic-workflow-2026-10-29).
+
+The shared production-builder macOS regression passes. The recovered x64 GTK
+library passes its complete component review despite the preserved vendor-build
+timeout. The x64 production debug Debian artifact passes; AppImage tooling fails
+(D488) and is under isolated investigation. Eleven minimum-runtime components and
+35 ELF loading checks pass on glibc 2.34. WebKit configuration retains its missing
+Perl/Expat failures and continues with those prerequisites supplied. Complete
+minimum GUI D216, remaining production packages and all phase dependencies remain
+required. No product acceptance advances.
+
+The verified Linux resource handover passes both native architectures,
+all twenty macOS regressions, both ARM64 and x64 debug/release Debian packages,
+and actual ARM64 AppImage ordinary/forced-detach handover. D425 and D433 are
+resolved for those scopes. D434 recovery and fresh capacity-bound execution pass;
+original failed workloads and unavailable native cleanup remain preserved.
+ARM64 production debug/release DEB and AppImage verification now pass. The final AppImage
+also passes an actual FUSE mount review of all 1,262 entries and 699 database
+files, plus the corrected GTK component. Four actual GUI launches with that
+component and ordinary/forced-detach handover also pass. The release artifact
+also passes actual mounted verification. x64 evidence remains required under
+D439/D429. D437/D438 resolve checksum-runtime and extraction-mode
+compatibility with actual evidence. The same GTK distribution source compiles
+with only six non-rendering metadata attributes removed; all six icon renders
+are byte-identical. D429/D430, minimum GUI D216 and remaining Windows evidence
+stay open. No product row or phase dependency advances. See the
+[current package evidence](evidence/03.3-linux-packaged-lifecycle.md#production-verifier-failures-and-corrections-2026-10-29).
+
+The [Linux packaged continuation](evidence/03.3-linux-packaged-lifecycle.md)
+composes the verified credential worker with the shared native commands and
+private database storage. Fresh ARM64 debug/release packages pass the complete
+lifecycle, 703-file resource/privacy audits and exact native cleanup; all 671
+source inputs remain unchanged and the container is independently absent.
+The comparison with a non-reaping container preserves its original failed
+postmaster recovery; D414–D420 retain scoped findings and corrections. Corrected x64 target discovery now builds and audits the debug package (D422
+resolved). Explicit kernel-backed initializer controls and exact-package replay
+pass the earlier debug replay (D426/D427 resolved); the fresh debug/release
+matrix and actual mount handover above complete D425's correction evidence.
+Glibc 2.35 supplies no D216 minimum-GUI acceptance. Production AppImage packaging,
+remaining Windows cases and all 03.3 dependencies remain before 03.4/03.5.
+No product row advances. D421 retains a separate Windows collection-bound
+preparation finding with local controls and pending actual Windows evidence.
+
+The [Linux credential prerequisite](evidence/03.3-linux-credentials.md) now has
+actual ARM64/x64 Secret Service and worker-cancellation evidence at glibc 2.34.
+Both final twelve-method runs per architecture pass with independent credential
+and container absence. Application composition, packaged lifecycle and D216
+remain pending; 03.4/03.5 and all product acceptance rows retain their dependencies.
+
+The [packaged Windows continuation](evidence/03.3-windows-packaged-lifecycle.md)
+now verifies all five rebuilt MSI variants after storage commit `4cb78d5`.
+All twenty native location methods, five owner controls, both full initializations
+and five independent 720-file artifact reviews pass. Native absence, typed
+completion and all five cloud absence checks pass; the controller exits zero in
+60.448 minutes. D378 removes the unnecessary AC-only admission rule, and the
+completed workflow includes observed battery operation without interruption.
+The scheduled shared-probe correction now passes both actual Windows build modes
+for held startup, progress, cancellation and native admission, resolving D380
+within that scope. The independently archived debug lifecycle passes in 180.427
+seconds. Release fails after its second owned postmaster crash: the next bootstrap
+returns `retry_later` again instead of the committed identity (D392). Its case ends
+after 93.195 seconds; four initializer controls remain unexecuted. The 42-file
+terminal archive precedes account cleanup, and the 44-file final archive preserves
+all case bytes. Native, account, network and cloud cleanup pass.
+
+The bounded replay verifies all 140 predecessor queries, nineteen payload hashes
+and early operation controls, resolving D395 within its command-verification scope.
+Both diagnostic modes fail before startup at credential reads (D396); their exact
+671-input copied source is independently verified. All six ordinary cases execute,
+but status replacement fails twice after the final case (D397), leaving a running
+receipt despite task exit one. The bounded network restoration passes; late archive
+admission fails (D398). Case archives and native/account cleanup remain unavailable.
+The controller exits -2 in 70.327 minutes, and all five cloud types are independently
+absent. No reported case exit substitutes for the missing complete evidence.
+D379/D381, D386/D387, D338 and the earlier build/control findings retain their
+recorded unresolved scope; original failures remain in the linked evidence.
+Follow the [checkpoint](checkpoint.md). Complete Windows long-path and Linux 03.3
+work before 03.4/03.5; no product acceptance row advances.
+
+The Windows supervisor and shared worker backend are verified after `d44cdd8`.
+All twelve supervisor/worker methods, fifteen adoption methods, sixty ownership
+controls per native gate and three exact negative controls pass. Native scopes,
+credentials and account resources are absent; typed completion, controller
+cleanup and five fresh complete cloud queries pass. The unchanged 661-input map
+is recorded in the [supervisor evidence](evidence/03.3-windows-supervisor.md).
+D348–D356 are resolved within their recorded scopes. D338 remains unexplained.
+Packaged Windows application composition, complete 03.3 acceptance and 03.4/03.5
+remain required. No product acceptance row advances.
+
+The [shared native result runner](evidence/03.3-windows-suite-completeness.md)
+resolves D347 across eleven Windows entry points. The actual location entry
+reproduces four false successes; the correction and weakened-source rejection
+pass seven new controls, eleven receipt controls and the full native/static
+graphs. Native implementation inputs are unchanged, and no new Windows feature
+result is inferred. Continue supervisor/stale-record/packaged work and 03.4/03.5.
+
+The [unique Windows metadata writer](evidence/03.3-windows-metadata-writer.md)
+now preserves one mutable publication capability beside pinned data and servers.
+Both compiler targets pass 52 ownership controls; native execution passes all
+17 location methods, fifteen adoption methods and three ordinary-account writer
+methods. Native absence, typed completion and independent five-kind cloud absence
+pass. D346 is resolved with failed evidence preserved. D347 records remaining
+legacy runner completeness checks and is next, before supervisor integration.
+D338 remains unexplained; full supervisor, stale-record and packaged lifecycle
+work, 03.4/03.5 and product acceptance remain pending.
+
+The [guarded Windows adoption replay](evidence/03.3-windows-adoption-guarded.md)
+now passes all fifteen adoption methods, thirty ownership compiler controls,
+eight evidence controls, native diagnostics and exact receipt completeness.
+Ordinary-account diagnostics, all native absence checks, typed completion,
+controller cleanup and five independent complete service queries pass. The
+finished session has no remaining cloud resource. D338's historical cause and
+full adoption acceptance stay pending. Continue the unique metadata writer,
+then supervisor/stale-record/packaged work and 03.4/03.5; no product row advances.
+
+The [cloud-query correction](evidence/03.3-cloud-query-completeness.md)
+resolves D344 for the native controller: warning-bearing empty or partial lists
+cannot establish absence or authorize cleanup. The actual denied zero-exit query
+is rejected; 495 unit cases, six controller controls, focused integration and all
+21 static tasks pass. The refreshed account lacks project permissions while the
+configured account still requires sign-in. No host starts. D345 records the
+unrelated verifier candidate; D338 and all native acceptance remain pending.
+
+The [Windows receipt completeness correction](evidence/03.3-windows-receipt-completeness.md)
+resolves D343: empty suites, expected failures and incomplete execution can no
+longer publish successful native receipts. Eleven portable methods, all five
+native tasks and all 21 static tasks pass. Actual Windows replay is blocked by
+interactive cloud reauthentication. D338, adoption acceptance and the unintegrated
+writer prototype retain their existing status; no product row advances.
+
+The [Windows ownership compiler gate](evidence/03.3-windows-ownership-gate.md)
+resolves D342 by replacing private-only lifetime controls with a repository task.
+Both Windows compiler targets pass thirty ownership controls and eight portable
+evidence controls; a complete weakened-destructor run is correctly rejected.
+The native/static graphs pass. Production behavior and the private writer
+prototype are unchanged; D338 and complete adoption remain pending. No product
+row advances, and remote CI wiring is not an executed CI result.
+
+The [Windows deletion observation continuation](evidence/03.3-windows-deletion-observation.md)
+adds bounded file-user diagnostics and verifies known open-file and image-mapping
+holders in both account contexts. All 24 crash exits pass without reproducing
+D338. Corrected ten-method fallback and two-method ordinary-account replays,
+ten portable receipt controls and independent native absence checks pass. D341's
+mapping-control cleanup guard is corrected with the original failing control
+preserved. D338 and complete adoption remain pending; no product row advances.
+
+The [Windows adoption recovery continuation](evidence/03.3-windows-adoption-recovery.md)
+resolves D336 with checked ancestor descent, native junction refusals and a
+weakened-walk control. Complete ordinary-account and final replays each pass
+fifteen methods; all 47 adjacent regressions, six receipt controls and native
+absence checks pass. Compiler, native/static and thirteen lifetime controls pass.
+D339/D340 retain their original findings and verified corrections. D338 remains
+open: the diagnostic image-mapping control proves fresh failure collection, not
+the earlier failure's cause. The previous failed replay remains failed. The bounded
+controller exits zero, and independent queries confirm all five cloud resource
+types absent. No complete adoption or product acceptance advances.
+
+The [authenticated Windows adoption increment](evidence/03.3-windows-authenticated-adoption.md)
+passes fourteen initial and ordinary-account methods, all 33 regressions and four
+fault controls with seven reviewed expected failures. Local gates, thirteen
+lifetime controls and both Linux regressions pass. The final replay has thirteen
+passing methods and one teardown error (D338); native fallback-scope absence fails.
+All receipts are collected. The controller ends without workload success, and
+VM/disk/firewall/subnet/network absence is independently confirmed. D335/D337 are
+resolved at that checkpoint, with D336 and D338 then open. At the developer's
+subsequent request, implementation, fixtures and handoff documentation were
+retained together in a local checkpoint commit. That historical pause is
+superseded by the recovery continuation above; complete product acceptance
+remains pending. Resume from the current checkpoint.
+
+The [signed signal guard](evidence/03.3-windows-signal-identifiers.md) follows
+created-server commit `a8fef87`. Exact numeric boundaries, 97 policy cases,
+22-file four-metric Rust coverage, both Windows compiler targets and local gates
+pass. D333/D334 are resolved with the initial compiler failure preserved. The
+next native adoption replay must include creation/shutdown on this correction;
+complete 03.3, 03.4 and 03.5 acceptance remains pending.
+
+The [persistent Windows creation continuation](evidence/03.3-windows-server-creation.md)
+passes the focused record correction, all six ordinary-account and final server
+methods, three native fault controls and 33 regressions. The initial five passing
+methods and three fixture failures remain preserved. Thirteen lifetime controls,
+local native/static gates and both Linux regressions pass; unchanged pure owners
+retain per-file four-metric 100%. D329–D332 are resolved with original failures
+retained. Final native absence, typed controller completion and independent
+VM/disk/firewall/subnet/network absence pass. Authenticated adoption, supervisor
+composition, 03.4 and 03.5 remain pending; D286/D272 and all product gates retain
+their remaining obligations.
+
+The [Windows process-record prerequisite](evidence/03.3-windows-server-ownership.md)
+adds bounded incremental observations without process authority. All 95 native
+policy cases, 22 pure-file four-metric coverage gates, Windows compiler targets
+and native/static graphs pass. D326–D328 are resolved with the failed coverage
+import, malformed-field regression and capacity interruption retained. Persistent
+creation/adoption, 03.4 and 03.5 remain in progress; no acceptance row advances.
+
+The [Windows installation-location continuation](evidence/03.3-windows-installation-selection.md)
+holds both roots in a fixed order, preserves recorded data and checks original-path
+compatibility before selection. Both fourteen-method Windows replays, five exact
+refusal controls, all fourteen ordinary-account location methods and 47 regression
+methods pass. All 21 pure Rust files reach four-metric 100%; local gates and both
+Linux regressions pass. D317–D325 are resolved with original failures retained.
+The expired controller remains failed; its separate regression collection is
+unavailable after VM/disk deletion. Its remaining network resources were removed
+under exact ownership guards. A fresh bounded final-only controller exits zero,
+verifies its durable outcome and completes cleanup; independent queries confirm
+all five resource types absent for both sessions. Persistent server ownership and
+packaged composition remain next. No product acceptance row advances; D286/D272
+retain their scope.
+
+The [Windows resource-preparation continuation](evidence/03.3-windows-resource-preparation.md)
+passes both complete fifteen-method native replays, four exact refusal controls,
+seven resource/initialization methods under an authenticated ordinary account,
+and the fallback/storage/password regressions. Protected copying, interrupted
+recovery, nonreplacement publication and consumer file ownership are verified.
+All nineteen pure Rust files reach four-metric 100%; local gates and both Linux
+regressions pass. D313–D316 are resolved with original failures retained. The
+native checks pass independently of the failed controller transport (D317);
+all owned native/cloud resources are independently absent. Safe installation
+selection and persistent supervisor ownership remain next; D286/D272 and product
+acceptance retain their scope.
+
+The [private Windows fallback storage continuation](evidence/03.3-windows-fallback-storage.md)
+passes three eight-method actual replays, six standard-account methods, four verified
+refusal controls, fourteen storage regressions and seven credential methods in an
+authenticated user session. Pinned initialization through the fallback passes
+with a verified copy from a long Unicode source. The focused redirection control
+observes the redirected child and fails at the exact required assertion; its
+review also rejects the preserved false-positive log. All owned resources are
+absent. D302–D310 are resolved with failed attempts retained. D286 remains open
+for production resource staging and safe supervisor selection. No product
+acceptance row advances.
+
+The [Windows password/full-initialization continuation](evidence/03.3-windows-password-initialization.md)
+passes two complete actual ten-method password replays, six refusal controls,
+three standard-account methods and twelve authenticated transport regressions.
+Full initialization, SCRAM, checksums, exact client authorization and supported
+shutdown are verified. Local gates, sixteen-file pure Rust coverage and both Linux
+regressions pass. All native fixture scopes and temporary account/profile resources
+are absent. The controller exits zero and all five cloud resource types are
+independently absent; earlier failed workflows remain preserved. D286's three measured
+long-path failures require the approved owner-only ASCII fallback next. Supervisor,
+package and every product acceptance row remain pending.
+
+The [restricted Windows initialization-process continuation](evidence/03.3-windows-initialization-process.md)
+passes both eleven-method actual Windows replays, six weakened-source controls,
+twelve data regressions and twelve authenticated connection regressions. Native
+job ownership, restricted tokens, argument handling and exact event isolation are
+verified. Both compiler targets, local gates, fifteen-file pure Rust coverage and
+both Linux regressions pass. The controller exits zero; all retained owned scopes
+and all five cloud resource types are independently absent. D289/D290 are resolved
+with the original failed workflow preserved. The later password boundary establishes full initialization and the separate
+standard-account case; supervisor/package acceptance remains pending.
+No product acceptance row advances.
+
+The [protected Windows data-directory continuation](evidence/03.3-windows-data-directory.md)
+passes both complete twelve-method actual Windows replays, three native refusal
+controls and reproduction of the original fixture-privilege failure. Protected
+creation, held directory ownership and bounded private inherited-record reads
+are verified. Storage/metadata and twelve authenticated connection regressions
+pass, as do both compiler targets, local gates and thirteen-file pure coverage.
+All retained database fixtures stop and remove owned storage; the controller exits
+zero and all five cloud resource types are independently absent. D287/D288 are
+resolved with the original failures preserved. Restricted initialization, supervisor
+composition and packaged acceptance remain pending. No product acceptance row advances.
+
+The [authenticated Windows transport continuation](evidence/03.3-windows-authenticated-transport.md)
+passes all twelve actual Windows connection methods, two refusal controls and
+a complete restored-source replay. The shared client verifies the connected
+loopback tuple against a held native process before authentication. Both compiler
+targets, local gates, thirteen-file native coverage and macOS/Linux regressions
+pass. All five database fixtures stop and remove owned storage; the controller
+exits zero and all five cloud resource types are independently absent. Supervisor
+composition and packaged/client acceptance remain pending. No acceptance row advances.
+
+The [Windows process-ownership prerequisite](evidence/03.3-windows-process-ownership.md)
+passes all nine actual child/user methods, pinned PostgreSQL identity and shutdown,
+four native refusal controls, the original-launcher control and restored-source
+replay. The connected reverse tuple belongs to the held postmaster in both
+successful observations. Both compiler targets and scoped local gates pass;
+all owned cloud resources are independently absent. D284/D285 are resolved; the
+original nonzero controller result is preserved with a verified receipt correction.
+Supervisor composition and packaged/client acceptance remain pending. No product acceptance row advances.
+
+The [Windows credential-persistence prerequisite](evidence/03.3-windows-credential-persistence.md)
+passes all seven actual Windows credential methods, fourteen storage methods,
+eight metadata regressions, five refusal controls and a second-boot persistence
+proof. The restored and post-boot strict tasks pass; all 31 historical synthetic
+credential scopes and all five cloud resource types are independently absent.
+Local/cross-target checks pass. D282/D283 are resolved; authenticated Windows
+connections, supervisor composition and packaged/client acceptance remain pending.
+No product acceptance row advances.
+
+The [Windows client-library prerequisite](evidence/03.3-windows-client-library.md)
+passes all eight actual Windows methods, three independent refusal controls and
+a complete restored-source replay. Unicode paths, resource integrity, loader
+lifetime, search restrictions and preloaded-library conflicts are verified.
+Both compiler targets, local native/static gates and macOS/Linux connection
+regressions pass. Its controller exits zero and all owned cloud resources and
+containers are independently absent. Windows credential persistence, authenticated
+connections, supervisor composition and packaged/client gates remain pending.
+No product acceptance row advances.
+
+The [Windows credential entropy prerequisite](evidence/03.3-windows-credential-entropy.md)
+passes both actual Windows generation/failure methods, native analysis and fifty
+policy cases. Both compiler targets, all 21 scoped static tasks, the native graph
+and both focused Linux regressions pass. Its controller exits zero; all owned
+cloud resources, containers and local socket scopes are independently absent.
+Credential persistence, authenticated Windows connections and full supervisor
+composition remain pending. No product acceptance row advances.
+
+The [03.2 Windows production resource preflight](evidence/03.2-windows-resource-preflight.md)
+adds static archive/dependency evidence for X1 and G8. All 711 selected files and
+51 x64 binaries are inspected; four existing publication/privacy tests pass.
+D272 retains production redistribution obligations for dependency source/build
+correspondence and runtime distribution. The
+[implementation continuation](evidence/03.2-windows-resource-preparation.md)
+now passes complete preparation and reconstruction of all 711 files, four tamper
+controls, compiled trust and Unicode binary/data initialization on actual Windows
+Server 2022 x64. Eleven applicable resource methods, fifty policy cases and native
+analysis pass; one Unix-only method is skipped. The eighth strict task takes
+2 minutes 56.607 seconds, its controller exits zero and all five cloud resource
+types are independently absent. D279/D281 are resolved within this scope, with
+seven failed workflows preserved. D272 remains open. No authenticated-server,
+packaged-app, Windows client/minimum-version or product acceptance pass is inferred.
+No row status changes.
+
+The [engineering standards](../../architecture/STANDARDS.md) are mandatory for every phase. R36-R38 are In progress from the executable 01.1 workspace gates and scoped evidence; subsequent foundation/feature phases extend enforcement and verification before final acceptance.
+
+Each completed row links actual test/measurement evidence, identifies the applicable platform and versions, and states any unsupported cases. Device gaps and paid-service checks remain pending until run or explicitly excluded by a developer decision. Do not claim current service limits from old research without rechecking them.
+
+For each L1-L48 decision, the phase that owns its implementation must record where it is enforced and which R/G/X evidence demonstrates it. The final release review performs both directions: every requirement has implementation/evidence, and every shipped feature belongs to an approved requirement.
+
+Latest device checkpoint, 2026-10-16 UTC: The final current-source physical Android regression passes all six cases. The same signed readback package passes archive download, generation/save-prompt cancellation, physical storage refusal, staging cleanup, release and retry on both iPhone and iPad. Both saved 1,000,244,893-byte Apple archives independently pass cloud SHA-256, ZIP CRC and age-header verification. All device reservations are terminal, all verifier/Android host resources and Apple buckets are independently absent. D092 is resolved; D090 retains the unexplained earlier pressure variation without converting failed attempts into passes. No mid-copy Apple cancellation, current-iPadOS release coverage or physical low-memory termination is claimed. See the [00.4 evidence](evidence/00.4-recovery-progress.md).
+
+## Current evidence
+
+The [Windows connection-environment prerequisite](evidence/03.3-windows-environment-isolation.md)
+passes all six actual Windows process methods, including the independent native
+runtime negative control. Both compiler targets, the local native/static gates
+and both focused Linux runs pass. D280 is resolved and cloud/container cleanup
+is independently verified. Authenticated Windows connections, application entry
+and full supervisor composition remain pending; no acceptance row advances.
+
+The [Windows metadata prerequisite](evidence/03.3-windows-initialization-state.md)
+adds scoped X1/G8/R37/R38 evidence. Actual Windows Server 2022 x64 passes eleven
+storage methods, eight metadata methods and fifty native policy cases. Both
+Windows compiler targets and both focused Linux regressions pass; all twelve
+pure native files and 67 pure TypeScript files retain their four-metric gates.
+Independent audits confirm cloud/container/socket cleanup. Complete supervision,
+client/minimum-version and packaged acceptance remain pending; no row advances.
+
+The [Windows storage prerequisite](evidence/03.3-windows-storage.md) adds scoped
+G8/R37/R38 policy, compilation and local regression evidence, plus scoped X1
+execution on Windows Server 2022 x64. Eleven actual ACL/process methods and fifty
+native policy cases pass. All twelve pure native files meet their four-metric
+gates; both Windows compiler targets pass analysis. Earlier failures and cleanup
+audits remain recorded. Windows client/minimum-version and packaged runtime
+requirements remain pending; no product row or supported-platform gate advances.
+
+The [connection-scoped startup progress continuation](evidence/03.3-startup-progress.md)
+adds scoped X1/X8/G2/G8/R16/R32/R37/R38 evidence. Sanitized snapshots bypass startup
+admission, remain connection-scoped and never establish identity or recovery.
+The retained loading presentation passes eighteen exact original/port comparisons;
+477 unit, 136 integration, 682 database, seventeen component and twenty-four
+browser cases pass. All 67 pure TypeScript and eleven pure native files meet their per-file
+four-metric gates. All four macOS lifecycles, four ordinary packages and both
+Linux process suites pass. Full mode-entry composition and phase acceptance retain their owners;
+no product row becomes Passed.
+
+The [local bootstrap lifetime prerequisite](evidence/03.3-bootstrap-lifetime.md)
+adds scoped X1/X8/G8/R37/R38 evidence and resolves D257. Local startup remains
+cancellable beyond ordinary deadlines; actual packaged tests verify retained
+native admission and late-result isolation. All four current lifecycles and
+ordinary production packages pass, along with 476 unit, 682 database, 125
+integration, thirteen component and twenty browser cases. D258 preserves an
+earlier failed driver request. Progress UI and complete phase acceptance remain
+pending; no product row becomes Passed.
+
+The [post-restart packaged replay](evidence/03.3-post-restart-lifecycle.md)
+resolves D249's measured host blocker and D255's outdated readiness selector.
+All four current macOS ARM/x64 debug/release lifecycle scenarios and ordinary
+packages pass with the original shared UI. Independent cleanup and resource
+restoration, static/privacy checks and twenty browser cases pass. This extends
+X1/X8/G8/R38 evidence; no product row becomes Passed.
+
+The [original shared UI foundation port](evidence/03.3-original-ui-foundation.md)
+adds scoped R16/R32/R36–R38/G8 evidence and resolves D248. Matching synthetic
+captures include ninety exact pixel pairs and thirty explained composition or
+accessibility differences. The scoped gate passes 475 unit, thirteen component,
+one preference integration and twenty browser cases, plus build/static/privacy
+checks. Full retained-feature fidelity and native packaged visual acceptance
+remain pending. No product row becomes Passed.
+
+The [actual packaged lifecycle continuation](evidence/03.3-packaged-lifecycle.md)
+adds scoped X1/X8/G8/R38 evidence through actual macOS ARM debug/release and x64
+debug WebView/keychain/exit lifecycles. Native relaunch/adoption/crash recovery
+passes in those runs. The initial x64 release host allocation failure D249 is
+preserved; its current replay is covered above. The full foundation and Linux
+regressions passed at that earlier checkpoint. The temporary shell used in those
+native runs is no visual acceptance evidence; the later shared UI correction
+is separately scoped above. No row becomes Passed.
+
+The [running-worker correction](evidence/03.3-worker-recovery.md) adds scoped
+X1/X8/R38 evidence for retry after a database crash while the app remains open.
+Both macOS and both Linux process suites, native coverage and four macOS packages
+pass. Actual packaged event-loop lifecycle remains pending. No product acceptance
+row changes to Passed.
+
+The [temporary socket recovery correction](evidence/03.3-socket-recovery.md)
+adds scoped X1/X8/R38 crash/relaunch evidence while preserving credential,
+process and storage refusal boundaries. Both macOS and both Linux process runs,
+native coverage and all four macOS package checks pass. Running-worker recovery
+and packaged event-loop lifecycle remain pending. No row changes to Passed.
+
+The [authenticated supervisor continuation](evidence/03.3-supervisor-lifecycle.md)
+adds scoped X1/X8/G8/R37/R38 evidence for committed initialization, restricted
+native login, authenticated adoption, cancellation and supported shutdown.
+Both macOS process/keychain runs, both Linux process runs, native policy coverage,
+all four macOS packages and the full foundation aggregate pass. Actual packaged
+event-loop lifecycle, independent recovery and 03.5 financial transaction stress
+remain pending. No acceptance row becomes Passed.
+
+The [initialization metadata and compiled baseline](evidence/03.3-initialization-state.md)
+add scoped X1/G8/R37/R38 evidence for ordered private metadata, interrupted
+publication, unknown-data refusal and embedded checked local SQL. Actual
+database execution retains stable identity and recovery-required bootstrap.
+The complete foundation aggregate, final native replays, four macOS package
+checks and review pass. Supervisor lifecycle, independent recovery and product
+acceptance remain pending. No row changes to Passed.
+
+The [private socket prerequisite](evidence/03.3-private-sockets.md) adds short
+namespaces and refuses missing-state replacement. macOS/Linux native checks,
+coverage, scoped database regressions and package/review checks pass. Durable
+initialization remains pending. No product row changes to Passed.
+
+The [local database credential prerequisite](evidence/03.3-local-credentials.md)
+adds atomic macOS keychain storage and portable secret representation/entropy.
+Actual macOS and Linux scoped checks and final review pass; complete integration,
+OS prompt/update behavior and other-platform credentials remain pending. No row
+changes to Passed and the independent recovery requirement is unchanged.
+
+The [authenticated Unix connection prerequisite](evidence/03.3-authenticated-connection.md)
+adds native environment isolation, required SCRAM/peer authentication and fixed
+readiness with cleanup. All four native target replays and both macOS
+architectures’ debug/release package checks pass for their explicit scopes;
+no acceptance row changes to Passed. Durable initialization, secret storage,
+recovery enrollment and the outstanding platform requirements remain pending.
+
+The [Unix storage prerequisite](evidence/03.3-storage-locks.md) adds verified
+private-entry/ancestor/ACL policy, persistent process locking and explicit release.
+The complete macOS native gate and both glibc 2.34 Linux storage replays pass;
+all five pure native files meet per-file 100% across four LLVM metrics. D220–D223
+preserve original findings and scoped corrections. Windows ACLs, the application
+consumer, authenticated database lifecycle and packaged durability remain pending.
+No acceptance row or complete phase is marked Passed by this prerequisite.
+
+The [supported-target resource continuation](evidence/03.2-resource-integrity.md#supported-target-continuation-after-44a9510)
+adds passing macOS ARM/x64 debug/release package inspection and database-tool
+scenarios, plus both Linux resource/runtime targets at glibc 2.34. All source
+builds now require 699 files including component notices; each reproduces the
+previous 698 files byte for byte. Mac packages contain 704 files and reject an
+omitted notice. x64 execution uses local translation/emulation, not Intel or
+minimum-macOS hardware. The complete aggregate passes 473 unit, 677 database,
+121 integration, 13 component and 14 browser cases, native coverage and every
+rejection/cache control. All four final macOS packages also pass with frontend `0.0.51`. D216 retains the old
+GUI fixture issue; D217-D219 preserve corrected findings and earlier failures.
+Full Linux/Windows packaging, Windows redistribution and durable supervision
+remain pending; no requirement row changes to Passed.
+
+[Database resource continuation](evidence/03.2-resource-integrity.md) adds strict
+complete resource policy, bounded native filesystem checks and compiled manifest
+trust. The macOS ARM source build, corrected 703-file debug package, actual
+compiled-anchor tamper controls and authenticated packaged database-tool fixture
+pass. Twenty-four policy tests reach per-file 100% LLVM coverage; five filesystem
+and three publication/privacy/permission cases pass. D212–D215 preserve corrected
+failures. The complete aggregate passes 473 unit, 677 database, 121 integration,
+13 component and 14 browser cases, all native and rejection/cache controls.
+The final scoped permission correction and a byte-identical second source build
+also pass. Other production targets and durable native supervision remain pending.
+No requirement row changes to Passed.
+
+[Native HTTP continuation](evidence/03.1-native-http.md) passes focused shared
+platform tests, native command/network tests, actual untrusted-certificate
+refusal and per-file TypeScript/Rust coverage. The first isolated managed proof
+passes all eight operations and image regression with verified cleanup. D209/D210
+corrections pass local checks and a fresh managed data run with independent
+cleanup. The complete foundation aggregate passes 473 unit, 677 database, 121
+integration, 13 component and 14 browser cases, native checks and all rejection/
+cache controls. Frontend `0.0.49` is preserved. These checks add
+scoped R12/R37/R38 evidence without changing any product row to Passed.
+
+[Phase 03.1 in progress](evidence/03.1-adapter-boundary.md) adds connection/session
+isolation, shared typed data orchestration and the bounded current-user hosted
+transport. The complete foundation gate passes 446 unit, 677 database, 109
+integration, 13 component and 14 browser cases, native coverage and all rejection/
+cache controls. All 57 pure files reach per-file 100% across four metrics
+(1351/881/359/1232); frontend `0.0.47` is preserved. Actual hosted execution passes
+all eight operations, replay/conflict controls, independent financial readback,
+revoked-session refusal and image-service regression. Independent deletion audit
+at 2026-10-18T17:09:07 UTC confirms all 66 historical targets absent and the
+original healthy. R4/R5/R37/R38 gain scoped evidence; native execution, other
+capabilities and packaged conformance remain pending. No complete phase or
+product row becomes Passed from these checks.
+
+[Completed slice 01.4](evidence/01.4-localization-ui.md) establishes typed complete
+English/Spanish common/error catalogs, lazy feature namespaces, scoped session
+preferences, separate language/format locales, development pseudo-locales/RTL,
+shared modal/navigation and visible-literal/key rejection controls. The final
+foundation aggregate passes 312 unit cases, all 26 pure TypeScript files at
+per-file 100% across four metrics, 13 component, 20 integration and 12 browser
+cases, native checks, eleven foundation rejection controls and cache controls.
+R32 is now In progress; complete feature/server/search/prompt/glyph evidence
+remains with its phase owners. D113–D115 are resolved. D098/D100 and actual
+mutation-smoke availability remain unchanged. 01.5 hygiene is next.
+
+[Completed slice 01.3](evidence/01.3-core-utilities.md) implements inferred
+primitive schemas, exact money/rank conversion, explicit calendar/instant
+utilities, stable schedules, immutable occurrence/balance/planner projections
+and canonical versioned hashing. All 162 runtime currencies pass seeded
+round trips; four process zones each pass 44 calendar/calculation cases.
+The full local foundation gate passes 262 unit cases, all 21 pure TypeScript
+files at per-file 100% across four metrics, the separate Rust LLVM gate,
+19 integration cases, two component/two browser cases, macOS native checks,
+nine foundation rejection controls and sequential cache controls. R5/R28/
+R36–R38 gain scoped core evidence, not product acceptance. SQL, adapters,
+imports, prompts, localization and feature consumers remain pending. D106's
+remaining enforcement work, D098 audit and D100 bundle warnings remain open.
+Mutation smoke still refuses to pass before the real database/platform contract.
+No hosted resource was used or deferred observation restarted. 01.4 has since added the scoped evidence above.
+
+[Completed slice 01.2](evidence/01.2-behavior-schema.md) establishes substantive
+G1–G3/G6–G8 inventories/contracts: retained features/screens/storage, 355 schema
+objects, 347 route operations, 1,152 test-file dispositions, 89 wrapper calls
+and 172 utility exports/public methods. Two corrected PostgreSQL 18 reference
+replays apply all 154 migrations, with empty financial data and guarded cleanup.
+PostgreSQL 17 fails at the reference UUID dependency (D105); unsafe/currency
+boundaries remain D106. R5/R16/R20 are In progress from contracts and identified
+implementation obligations, not passing feature tests. Actual target schema,
+adapters, localization and feature verification remain pending; 01.3 now supplies
+the core utilities described above.
+No product row is Passed and no hosted capacity was used.
+
+[Completed slice 01.1](evidence/01.1-workspace-gates.md) establishes the shared
+web/desktop workspace, core/platform boundaries, source classification,
+per-file coverage and matching local/CI command definitions. The full local
+aggregate passes 190 unit cases, 19 integration cases, two component cases,
+two built Chromium shells, macOS native formatting/Clippy/build, twelve
+TypeScript files at per-file 100% across all four metrics, separate Rust LLVM
+coverage, eight foundation/four native rejection controls and cold/warm/source/
+configuration cache checks. A fresh source copy installs frozen dependencies
+and executes all four builds without cache hits or hosted credentials. G8 and
+R26/R36–R38 remain In progress: retained behavior/utilities, localization,
+actual mutation smoke, hosted CI and the new application's full native matrix
+are not yet verified. D098 retains the unpatched tooling advisory; D100 retains
+the bundle warning. The next implementation slice is 01.5, following the completed localization/UI foundation. No observation was
+restarted and no product acceptance row is newly passed.
+
+[Slice 00.5](evidence/00.5-external-capabilities.md) establishes initial
+[G4](../../contracts/provider-wire-formats.md) and
+[G5](../../contracts/simplefin.md) contracts, plus scoped Chrome, macOS
+keychain, font-delivery and synthetic bank-demo proofs. D093 retains the
+production SimpleFIN/version discrepancy. X8/X13/X15 remain In progress:
+the short self-ping run was stopped by developer direction and its disposable
+project deleted, with absence independently verified. The desktop arm never
+started. Both ten-day observations are deferred until migration implementation
+is complete, with 14.5 owning their eventual evidence. The existing validation
+project remains healthy and the spare slot is available for migration tests.
+Phase 01 proceeds from the completed initial harness/platform proofs.
+No production adapter, full device matrix, provider inference or product
+acceptance is passed by these fixtures. Read-only reference reconciliation is
+complete for this slice; the full feature inventory remains phase 01 work.
+
+[Completed slice 00.4](evidence/00.4-recovery-progress.md) records passing age/CLI interoperability, eleven desktop Worker/archive cases, native physical recovery on all three OS families, six current-source physical Android cases, all three current-source Apple scenarios on both devices, independent saved-archive integrity and nine hosted resource measurements. Fresh Linux and Windows repetitions pass the approved non-WAL under-5% metric while retaining all WAL and reporting both ratios. All twelve Android reservations are independently FINISHED; all host resources and Apple test buckets are independently absent. Hosted measurements support a provisional 4 MiB part bound; peak/concurrent memory and direct-RPC latency remain pending in their owning phases. D092 is resolved by stored-byte readback and its negative/regression controls. D090 preserves earlier unexplained pressure variation; current strict refusal/cleanup/retry proofs pass on both Apple devices. Free Personal Team signing is established for the disposable harness; mobile PWA users require no store developer account. Large archives stay on device/cloud hosts. X4, X10 and X11 remain In progress for complete product implementation and release coverage. No product acceptance row passes from these fixture results.
+
+[Slice 00.1](evidence/00.1-environment.md) establishes the environment and guarded local PostgreSQL harness. R26 is in progress for that scope only. No product acceptance row is Passed. Full local/CI enforcement, native/browser/hosted checks, and the phase 00 gate remain pending.
+
+[Completed slice 00.2](evidence/00.2-native-progress.md) records passing shared packaged scenarios on macOS arm64, Linux arm64/x64, and an interactive Windows x64 fixture. [Linux evidence](evidence/00.2-linux-progress.md) distinguishes fresh Ubuntu builds from the passing x64 minimum-runtime continuation; a fresh arm64 minimum-runtime replay also passed and its cloud cleanup is independently verified. [Windows evidence](evidence/00.2-windows-progress.md) records the noninteractive-session failure, passing interactive continuation and fresh native task, and passing byte-preserving collection. The final public replay including that correction passed with outer exit zero and independently verified cleanup. At completion of 00.2, independent provider queries confirmed all test VMs, disks, and networks were removed; no controller or cloud proof from that slice remained active. The fully disconnected Mac run passed on 2026-10-15: nine network observations, one passed native scenario, and matching current executable/scenario hashes. Supported desktop/minimum-version, real installer, and OS-prompt checks retain their explicit pending scopes. Windows Server does not prove Windows 10/11 desktop compatibility.
+
+The approved Rust LLVM regions/branches/functions/lines gate and rejection controls pass for the classified fixture guard. The latest root verification also executed 67 unit cases with three pure TypeScript files at 100% for all four metrics, plus four real PostgreSQL integration cases. X1/X8 remain In progress, and R37 remains pending for complete production classification and enforcement. No product acceptance row is newly passed.
+
+[Completed slice 00.3](evidence/00.3-hosted-preflight.md#current-checkpoint) records a complete passing hosted scenario: disposable creation, signup enforcement, owner bootstrap and RLS readback, migration rollback/retry, valid restricted-token read/write denial, private/public/anonymous Realtime, authenticated function access, pause/resume, and guarded cleanup. Independent complete organization listings confirmed all eleven targets absent. The shared local Management API scenario passes against real disposable PostgreSQL. The latest 135 unit cases cover all five pure TypeScript files at 100% across all four metrics; the local gate passes all 11 integration cases. X6/X14/X15 remain In progress because complete product provisioning, invitation/reset, lifecycle, and long observations belong to later slices. Failed attempts and D051/D054 uncertainty remain recorded. No product row or phase gate is passed.
+
+Slice 01.5 adds [repository hygiene evidence](evidence/01.5-repository-hygiene.md):
+source/frontend privacy and retired-identifier checks, exact exceptions and
+binary receipts, all 1,219 locked license declarations and sixteen rejection
+controls. R19 is In progress; final native payloads, notices and D091 historical
+metadata remain publication obligations. The local aggregate passes 320 unit
+cases, 28 pure TypeScript files at per-file 100% and unchanged native/component/
+integration/browser scopes. The clean-clone phase gate passes at `bce757a`, with all 27 initial tasks
+uncached and all sequential controls passing. Phase 01 is complete for that
+local foundation scope; product acceptance rows retain their later obligations.
+
+The [first 02.1 checkpoint](evidence/02.1-database-baseline.md) adds real
+PostgreSQL 17 initialization/replay, safe domains, currency parity, current
+same-budget constraints, deny-by-default grants/RLS and catalog-derived types.
+R3 is In progress for this narrow baseline denial scope; authorized-role matrices,
+remaining tables, financial RPCs and hosted execution are still required.
+R5/R36–R38 gain scoped evidence without passing any product or phase 02 gate.
+
+Identity/bootstrap evidence is recorded in [slice 02.2](evidence/02.2-identity-bootstrap.md).
+R3/R4/R8/X2/X14 have partial database and hosted evidence: narrow grants, atomic
+owner selection, active-owner guards and session revocation. Invitation/reset,
+full resource matrices, financial commands and client/group invalidation remain
+pending. No row becomes Passed from this slice alone.
+
+The first [02.3 checkpoint](evidence/02.3-database-invariants.md) adds exact
+principal/resource privileges, category and transfer coherence, numeric input
+helpers and durable currency locking. The full local aggregate and corrected
+hosted privilege/identity validation pass. R3/R5/X2 gain scoped evidence while
+financial commands, history, adapters and recovery retain their pending owners.
+D130/D131 preserve corrected failures. No product row becomes Passed.
+
+The [02.3 continuation](evidence/02.3-database-invariants.md#receipt-occurrence-and-exact-decimal-continuation)
+adds receipt-cycle, occurrence/source-pair and exact decimal storage/input evidence.
+The corrected 121-case database/full foundation gate and final hosted installation/
+privilege/identity proof pass, with all disposable resources independently absent.
+R3/R5/X2 remain In progress; complete snapshots, authorized financial commands,
+adapters, imports and recovery remain required. D132–D136 preserve the failed
+attempts and corrections. No product row becomes Passed.
+
+The [complete history continuation](evidence/02.3-database-invariants.md#complete-history-snapshot-continuation)
+adds strict retained snapshots and an actual private SQL-to-schema mapper, with
+129 database cases and the full foundation gate passing. Real hosted installation/privilege/identity continuation and independent cleanup
+pass. R3/R5/G2/G8/X2 remain In progress: authorized commands, feature reads,
+adapters, aggregates and recovery remain required. D137/D138 preserve the failed
+expectation/cast regressions and corrections. No product row becomes Passed.
+
+The [budget command continuation](evidence/02.3-database-invariants.md#authorized-budget-command-continuation)
+adds scoped R3/R4/G2/G7/G8 evidence for atomic budget ownership, versions, durable
+request receipts, minimal change records and revocation races. All 164 database
+cases and the corrected full foundation aggregate pass. Real hosted RPC and
+identity validation, guarded deletion and independent cleanup pass. R3/R4 and every other incomplete product row remain In progress or
+Planned: local recovery readiness, accounting commands, populated disposal,
+adapters, typed UI conflicts and actual delivery remain pending. D139–D141
+preserve the deadlock, fixture and hosted conflict failures plus corrections.
+
+The [account continuation](evidence/02.3-database-invariants.md#authorized-account-and-exact-aggregate-continuation)
+adds scoped R3/R5/G2/G7/G8 evidence for account commands, exact final aggregates,
+Unicode uniqueness, current editor authorization and durable committed results.
+The corrected 199-case database/full foundation gate and expanded real hosted
+account validation pass, with independent cleanup confirmed. D142/D143 preserve the original aggregate and collation
+findings. Account deletion, category/flow/occurrence and receipt commands,
+adapters, imports and recovery remain required. No product row becomes Passed.
+
+The [category continuation](evidence/02.3-database-invariants.md#authorized-category-metadata-and-tree-continuation)
+adds scoped R3/R5/G2/G7/G8 evidence for category metadata/tree commands,
+Unicode uniqueness, canonical replay, current editor authorization and complete
+committed results. The 224-case database/full foundation gate passes. Expanded
+real hosted category validation and independent cleanup pass. Flow/occurrence
+commands, dependent retyping/deletion, feature reads, adapters, imports and
+recovery remain required. No product row becomes Passed.
+
+The [flow continuation](evidence/02.3-database-invariants.md#authorized-flow-and-stable-schedule-continuation)
+adds scoped R3/R5/G2/G7/G8 evidence for flow aggregates, atomic schedule edits,
+complete flat schedule results, strict timing/money, current editor permission
+and preserved financial dependencies. All 256 database cases and the full local
+foundation aggregate pass. Expanded real hosted flow proof and independent cleanup pass.
+D144/D145 retain the corrected build/import overlap and incomplete synthetic
+fixture. Occurrence commands, explicit reversal/reposting, dependent deletion,
+feature reads, adapters, imports and recovery remain required. No product row
+becomes Passed.
+
+The [occurrence-date continuation](evidence/02.3-database-invariants.md#authoritative-occurrence-dates-and-skipped-zone-correction)
+adds scoped G2/G8 evidence for stable authoritative dates and D147's corrected
+skipped-zone formatting. All 267 database cases and the full local foundation
+gate pass. Expanded hosted calendar verification and independent cleanup pass.
+Financial commands, D146's full-identity archival regression and all
+remaining adapter/product requirements retain their owners. No product row
+becomes Passed.
+
+The [manual-transaction continuation](evidence/02.3-database-invariants.md#authorized-manual-transactions-and-grouped-financial-commits)
+adds scoped R3/R4/R5/G2/G7/G8 evidence for authoritative manual posting,
+exact deltas and aggregates, protected source/receipt links, grouped changes,
+current access and reversal. All 320 database cases and the full foundation
+gate pass, including ten new synchronized financial scenarios. Expanded real
+hosted transaction validation and independent cleanup pass. D148–D150
+preserve the reproduced sign error and both initial SQL failures. Occurrence
+resolution, D146 archival coverage, feature reads/adapters and all remaining
+product obligations retain their owners. No product row becomes Passed.
+
+The [occurrence override continuation](evidence/02.3-database-invariants.md#authorized-occurrence-overrides-and-combined-account-effects)
+adds explicit set/inherit and versioned update/reset, preserving transaction
+identities while atomically reposting manual payments. All 354 unit cases and
+39 pure files at per-file 100% pass; the expanded focused database run passes
+146 cases. The complete foundation gate passes all 365 database cases and
+every remaining check; expanded hosted verification and independent cleanup
+pass. Resolution, receipt/
+import integration, UI and adapter acceptance remain pending; no row advances
+to passing from this intermediate evidence.
+
+The [resolution continuation](evidence/02.3-database-invariants.md#authoritative-resolution-and-full-identity-archival)
+adds stored snapshots, signed actuals, stable manual payment archival, skip and
+explicit undo reversal. All 360 unit cases and 40 pure files at per-file 100%
+pass; the corrected focused database run passes 172 cases. D146's full new
+command regression preserves another same-flow schedule at the same position.
+The complete foundation gate passes all 416 database cases and every remaining
+check; expanded real hosted verification and independent cleanup pass. Receipt/import lifecycle,
+manual history editing, bulk operations, adapters and UI remain future owners;
+no acceptance row changes to passing from this partial evidence.
+
+The [02.4 image boundary](evidence/02.4-files-secrets.md) is in progress. The full
+local gate passes 416 database, 366 unit and 28 integration cases; 41 pure files
+meet per-file 100%. Real hosted decoder verification and independent cleanup
+pass. Private storage confirmation,
+secret protocols and D157 embedded-engine review remain pending. This partial
+evidence does not pass an acceptance row.
+
+The image-intent continuation passes 462 database cases, 369 unit cases and
+per-file 100% across all four metrics for 42 pure files in the final complete
+aggregate. Actual isolated hosted verification establishes immutable private
+Storage behavior, exact stored-byte validation, current-user confirmation and
+personal/budget isolation, with independent cleanup. The strengthened distinct-payload race control also passes. Signed reads/pins, reference-safe cleanup,
+production transport, secret protocols and D157 remain pending. This is partial
+phase 02.4 evidence; no product acceptance row changes to Passed.
+
+The file-lifecycle continuation passes the full aggregate with 507 database,
+370 unit, 28 integration, 13 component and 12 browser cases. All 42 pure files
+meet per-file 100% across four metrics. Actual hosted signing/expiry, revoked
+reader denial, protected retirement, API deletion and controlled late-completion
+reconciliation pass; all 38 historical disposable targets are independently
+absent. Separate local/hosted catalogs and unchanged lock-order races pass.
+Production transport, secret protocols, native adaptation and D157 remain
+pending. No product acceptance row changes to Passed.
+
+The shared file-service continuation passes 377 unit, 507 database and
+39 integration cases in the complete aggregate, plus component/browser/native
+checks and thirteen foundation rejection controls. All 44 pure files meet
+per-file 100% across all four metrics. Service confirmation, signed delivery and
+cleanup now share the implemented orchestration; concrete HTTP/Edge transport
+and actual hosted execution of that code remain pending. Previous hosted proof
+continues to cover only the recorded database/Storage protocol. No product row
+changes to Passed.
+
+The concrete hosted image HTTP continuation passes the complete aggregate with
+391 unit, 507 database, 77 integration, 13 component and 12 browser cases;
+47 pure files meet per-file 100% across all four metrics. Both actual deployed
+handlers pass confirmation/replay, authenticated signed delivery, revocation,
+URL/pin expiry, cleanup and signed-out session classification. All 40 historical
+disposable targets are independently absent. Source, frontend and Edge artifact
+privacy, thirteen foundation controls, seventeen hygiene/license controls and
+all five build cache checks pass. Vault secrets, native adaptation, scheduling
+and D157 remain with their explicit owners. No product row changes to Passed.
+
+The personal Vault continuation adds scoped X5/R12/G2/G8 evidence. Sixty focused
+secret PostgreSQL cases and actual hosted encryption, ownership, rotation,
+rollback, expiry/session revocation, removal and observed-log checks pass. All
+60 historical disposable projects are independently absent. The service role
+remains a trusted backend principal; no containment of a compromised service key
+is promised. Intermediate managed row/WAL observation and direct ciphertext
+corruption injection are unavailable. The full local aggregate, native keychain,
+provider consumers and rollout integration retain their remaining owners. X5/R12
+stay In progress; no product row changes to Passed.
+
+The [personal Vault continuation](evidence/02.4-files-secrets.md#complete-personal-secret-local-gate-and-review)
+now passes the complete local gate: 394 unit, 567 database, 77 integration,
+13 component and 12 browser cases, with all 48 pure files at per-file 100% across
+four metrics. Actual hosted owner/session isolation, ciphertext, rollback,
+revocation and bounded observed-log controls pass with independent cleanup.
+Native/provider consumers, automated rollout and D157 retain their explicit
+owners. X5 and R12 remain In progress; no product row becomes Passed.
+
+The [02.5 maintained-document continuation](evidence/02.5-search-errors.md) adds
+68 focused database/catalog cases across both modes, including 44 search cases.
+It preserves private grants, language-aware text, exact canonical history terms
+and full-text/trigram index eligibility. Managed validation and independent
+cleanup pass. The complete aggregate passes 611 database, 394 unit, 77 integration,
+13 component and 12 browser cases, with 48 pure files at per-file 100% across four
+metrics. Reindex jobs, localized feature queries, translated errors and adapter
+acceptance remain pending. X12 is In progress; no product row becomes Passed.
+
+The [02.5 error continuation](evidence/02.5-search-errors.md) implements strict
+portable failures and complete English/Spanish dialog messages. Focused checks
+pass 432 unit, ten real PostgreSQL, 59 platform integration and 14 browser cases;
+all 50 pure files meet per-file 100% across four metrics. Actual managed replay
+and independent cleanup pass. Its complete aggregate passes 432 unit, 621 database,
+78 integration, 13 component and 14 browser cases; final catalog-only checks pass. R32 remains In progress; complete G2 adapter verification and required
+native/hosted adapter lifecycle, runtime reconciliation and reindex jobs are not
+replaced by schema or browser evidence.
+
+The [02.5 reindex continuation](evidence/02.5-search-errors.md) adds canonical
+language generations, bounded resource pages, private claim fencing, current
+authority and complete rollback when a lease expires during writes. All 55
+reindex database cases pass in both modes, including content/revocation/generation
+races and exact managed-fixture replay. Actual isolated hosted validation and
+independent cleanup pass. X12 remains In progress: generic workers, settings
+consumers, feature queries and scale evidence still belong to later phases.
+The corrected full local aggregate passes 436 unit, 676 database, 78 integration,
+13 component and 14 browser cases; all 51 pure files meet per-file 100% across
+four metrics. The first aggregate failure and its corrected exact trigger
+inventory remain recorded. No acceptance row becomes Passed from this increment.
+
+The [03.1 native boundary increment](evidence/03.1-native-boundary.md) passes
+focused command permissions, strict protocol, cancellation, bounded admission
+and pure coverage checks. Native database execution, packaged WebView behavior,
+remaining capability families and full adapter conformance remain pending. The
+mock-runtime IPC tests do not establish packaged acceptance. No product row
+changes to Passed.
+
+The complete native-boundary aggregate now passes 452 unit, 677 database,
+117 integration, 13 component and 14 browser cases, plus native checks and all
+rejection/cache controls. All 58 pure TypeScript files and both native policy
+owners meet their per-file four-metric coverage gates. This strengthens the
+scoped 03.1/G8 evidence; packaged execution and remaining capability implementations
+are still pending. No product row changes to Passed.
+
+The [typed capability continuation](evidence/03.1-capability-contracts.md) defines
+all ten platform families and passes focused static, 469 unit, 98 integration,
+36 identity database, 13 component and 14 browser checks. All 65 pure TypeScript
+files meet their per-file four-metric coverage gate. Type/schema validation does
+not establish service delivery, worker execution, backup integrity, restored
+recovery or packaged native availability. No product row changes to Passed.

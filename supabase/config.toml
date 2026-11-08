@@ -1,0 +1,21 @@
+project_id = "essential-budget"
+
+[functions.eb-images]
+verify_jwt = true
+entrypoint = "../packages/platform/edge/dist/images.js"
+
+[functions.eb-image-cleanup]
+verify_jwt = false
+entrypoint = "../packages/platform/edge/dist/image-cleanup.js"
+
+[functions.eb-job-dispatch]
+verify_jwt = false
+entrypoint = "../packages/platform/edge/dist/job-dispatch.js"
+
+[functions.eb-backup-download]
+verify_jwt = true
+entrypoint = "../packages/platform/edge/dist/backup-download.js"
+
+[functions.eb-restore-image]
+verify_jwt = true
+entrypoint = "../packages/platform/edge/dist/restore-image.js"

@@ -1,0 +1,2702 @@
+{
+  "format": 1,
+  "stage": "policies-in-progress",
+  "principals": [
+    {
+      "name": "unauthenticated",
+      "databaseRole": "anon",
+      "mode": "hosted"
+    },
+    {
+      "name": "unapproved",
+      "databaseRole": "authenticated",
+      "mode": "hosted"
+    },
+    {
+      "name": "unrelated",
+      "databaseRole": "authenticated",
+      "mode": "hosted"
+    },
+    {
+      "name": "view",
+      "databaseRole": "authenticated",
+      "mode": "hosted"
+    },
+    {
+      "name": "edit",
+      "databaseRole": "authenticated",
+      "mode": "hosted"
+    },
+    {
+      "name": "owner",
+      "databaseRole": "authenticated",
+      "mode": "hosted"
+    },
+    {
+      "name": "instance-administrator",
+      "databaseRole": "authenticated",
+      "mode": "hosted"
+    },
+    {
+      "name": "service-provisioning",
+      "databaseRole": "service_role",
+      "mode": "hosted"
+    },
+    {
+      "name": "local-app",
+      "databaseRole": "eb_local_app",
+      "mode": "local"
+    }
+  ],
+  "tables": [
+    {
+      "name": "eb_private.installation",
+      "resourcePolicy": "instance-administration",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "eb_private.schema_migrations",
+      "resourcePolicy": "instance-administration",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.users",
+      "resourcePolicy": "personal-identity",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.instance_members",
+      "resourcePolicy": "instance-administration",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.user_settings",
+      "resourcePolicy": "personal-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.currencies",
+      "resourcePolicy": "reference-catalog",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.budgets",
+      "resourcePolicy": "budget-or-invitation-authority",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.budget_access",
+      "resourcePolicy": "budget-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.user_budget_sort",
+      "resourcePolicy": "personal-budget-membership",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.invitations",
+      "resourcePolicy": "invitation-authority",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.access_audit",
+      "resourcePolicy": "budget-owner-or-instance-administration-by-action",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.accounts",
+      "resourcePolicy": "budget-or-invitation-authority",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.categories",
+      "resourcePolicy": "budget-or-invitation-authority",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.flows",
+      "resourcePolicy": "budget-or-invitation-authority",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.schedules",
+      "resourcePolicy": "budget-or-invitation-authority",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.occurrence_changes",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.history",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.schedule_positions",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.transactions",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.source_identities",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.file_objects",
+      "resourcePolicy": "historical-file-or-recovery-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.upload_staging",
+      "resourcePolicy": "historical-file-or-recovery-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.pending_object_deletions",
+      "resourcePolicy": "historical-file-or-recovery-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.backup_generations",
+      "resourcePolicy": "historical-file-or-recovery-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.backup_current",
+      "resourcePolicy": "historical-file-or-recovery-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.object_pins",
+      "resourcePolicy": "historical-file-or-recovery-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.user_themes",
+      "resourcePolicy": "personal-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.icon_sets",
+      "resourcePolicy": "personal-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.icon_set_items",
+      "resourcePolicy": "personal-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.user_icon_overrides",
+      "resourcePolicy": "personal-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.asset_revisions",
+      "resourcePolicy": "personal-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.bank_connections",
+      "resourcePolicy": "budget-and-acting-secret-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.bank_accounts",
+      "resourcePolicy": "budget-and-acting-secret-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.import_batches",
+      "resourcePolicy": "budget-and-acting-secret-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.bank_transactions",
+      "resourcePolicy": "budget-and-acting-secret-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.bank_sync_checkpoints",
+      "resourcePolicy": "budget-and-acting-secret-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.product_records",
+      "resourcePolicy": "personal-or-budget-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.product_pairings",
+      "resourcePolicy": "personal-or-budget-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.product_names",
+      "resourcePolicy": "personal-or-budget-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.package_reads",
+      "resourcePolicy": "personal-or-budget-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.receipt_batches",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.receipts",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.receipt_images",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.receipt_lines",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.receipt_postings",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.receipt_posting_lines",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.receipt_match_dismissals",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.merchant_aliases",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.product_mappings",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.receipt_sync_rules",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.receipt_sync_proposals",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.shopping_lists",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.shopping_items",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.recipes",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.recipe_ingredients",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.recipe_images",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.scope_revisions",
+      "resourcePolicy": "historical-scope-and-acting-identity",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.mutation_receipts",
+      "resourcePolicy": "historical-scope-and-acting-identity",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.scope_changes",
+      "resourcePolicy": "historical-scope-and-acting-identity",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.change_delivery",
+      "resourcePolicy": "historical-scope-and-acting-identity",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.jobs",
+      "resourcePolicy": "historical-scope-and-acting-identity",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.job_attempts",
+      "resourcePolicy": "historical-scope-and-acting-identity",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.job_schedules",
+      "resourcePolicy": "historical-scope-and-acting-identity",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.notification_preferences",
+      "resourcePolicy": "personal-recipient",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.notification_kind_preferences",
+      "resourcePolicy": "personal-recipient",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.notifications",
+      "resourcePolicy": "personal-recipient",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.notification_dedup",
+      "resourcePolicy": "personal-recipient",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.push_subscriptions",
+      "resourcePolicy": "personal-recipient",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "public.notification_deliveries",
+      "resourcePolicy": "personal-recipient",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "eb_private.identity_state",
+      "resourcePolicy": "privileged-provisioning-and-serialized-owner-guards",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "eb_private.budget_guards",
+      "resourcePolicy": "budget-internal-serialization",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "eb_private.personal_secret_bindings",
+      "presentIn": ["hosted"],
+      "resourcePolicy": "personal-owner-and-live-session",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.personal_secret_authorizations",
+      "presentIn": ["hosted"],
+      "resourcePolicy": "personal-owner-and-live-session",
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.search_reindex_targets",
+      "resourcePolicy": "recorded-actor-and-resource-owner",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "eb_private.hosted_dispatch",
+      "resourcePolicy": "trusted-hosted-owner-only",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.budget_recovery_keys",
+      "resourcePolicy": "budget-owner-recovery",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_snapshots",
+      "resourcePolicy": "fenced-budget-owner-snapshot",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_snapshot_rows",
+      "resourcePolicy": "fenced-budget-owner-snapshot",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_upload_progress",
+      "resourcePolicy": "fenced-budget-owner-upload",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_upload_parts",
+      "resourcePolicy": "fenced-budget-owner-upload",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_catalog_progress",
+      "resourcePolicy": "fenced-budget-owner-catalog",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_catalog_objects",
+      "resourcePolicy": "fenced-budget-owner-catalog",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_image_progress",
+      "resourcePolicy": "fenced-budget-owner-publication",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_publications",
+      "resourcePolicy": "fenced-budget-owner-publication",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_snapshot_purges",
+      "resourcePolicy": "verified-publication-housekeeping",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_object_cleanup",
+      "resourcePolicy": "abandoned-object-tombstone",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_downloads",
+      "resourcePolicy": "current-budget-owner-download-hold",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_retirements",
+      "resourcePolicy": "service-verified-generation-retirement",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.portable_restore_sessions",
+      "resourcePolicy": "private-actor-and-instance-bound-staging",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.portable_restore_streams",
+      "resourcePolicy": "private-actor-and-instance-bound-staging",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.portable_restore_fragments",
+      "resourcePolicy": "private-actor-and-instance-bound-staging",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.portable_restore_rows",
+      "resourcePolicy": "private-actor-and-instance-bound-staging",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.portable_restore_receipts",
+      "resourcePolicy": "private-actor-and-instance-bound-staging",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.portable_restore_historical_ids",
+      "resourcePolicy": "private-actor-and-instance-bound-staging",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "public.budget_attributions",
+      "resourcePolicy": "budget",
+      "directRead": [],
+      "directWrite": [],
+      "presentIn": ["local", "hosted"]
+    },
+    {
+      "name": "eb_private.portable_restore_actor_ids",
+      "resourcePolicy": "private-actor-and-instance-bound-staging",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.portable_restore_images",
+      "resourcePolicy": "private-actor-and-instance-bound-staging",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.portable_restore_image_cleanup",
+      "resourcePolicy": "private-actor-and-instance-bound-staging",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.portable_restore_publications",
+      "resourcePolicy": "private-actor-and-instance-bound-publication-receipt",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.portable_restore_job_requests",
+      "resourcePolicy": "private-current-session-restore-job",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.portable_restore_execution",
+      "resourcePolicy": "private-current-session-restore-job",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.personal_export_sessions",
+      "resourcePolicy": "private-current-user-personal-export-capture",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.personal_export_rows",
+      "resourcePolicy": "private-current-user-personal-export-capture",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.personal_export_receipts",
+      "resourcePolicy": "private-current-user-personal-export-capture",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.backup_source_rows",
+      "resourcePolicy": "private-fenced-budget-owner",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    }
+  ],
+  "functions": [
+    {
+      "name": "public.fn_uuid_v7",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_uuid_v7_parts",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_schedule_days",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_valid_gtin14",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_lock_identity",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_instance_members",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_budget_members",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_user_lifecycle",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_current_actor",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_initialize_local_identity",
+      "presentIn": ["local", "hosted"],
+      "execute": ["local-app"]
+    },
+    {
+      "name": "public.fn_provision_first_owner",
+      "presentIn": ["local", "hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_session_bootstrap",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "eb_private.fn_sync_auth_user",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_identity_active",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_assert_identity_removal",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_auth_lifecycle",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_initialize_budget_guard",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_lock_budget",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_category_tree",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_json_minor_units",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_json_quantity",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_mark_financial_currency",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_budget_currency",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_flow_structure",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_receipt_links",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_history_identity",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_json_decimal",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_json_sort_rank",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_json_object_shape",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_json_uuid_valid",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_json_date_valid",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_json_integer_valid",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_history_snapshot_valid",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_history_json",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_lock_identity_statement",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_json_budget_name",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_budget_command_input",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_require_mutation_actor",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_budget_json",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_record_budget_change",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_budget_mutate",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "eb_private.fn_account_command_input",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_account_json",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_account_totals",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_record_budget_entity_change",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_account_mutate",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "eb_private.fn_category_command_input",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_category_json",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_category_mutate",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "eb_private.fn_flow_schedule_input",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_flow_command_input",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_schedule_definition",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_schedule_has_dependencies",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_flow_json",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_flow_mutate",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "eb_private.fn_schedule_timing_input",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_schedule_occurrence_date",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_date_only_text",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_occurrence_overrides",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_open_occurrence_context",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_transaction_command_input",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_transaction_json",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_apply_occurrence_balance",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_record_budget_entity_changes",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_transaction_mutate",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "eb_private.fn_apply_account_deltas",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_occurrence_command_input",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_occurrence_change_json",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_occurrence_mutate",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "eb_private.fn_resolution_command_input",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_category_snapshot",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_resolution_mutate",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "eb_private.fn_image_metadata_input",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_image_json",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_file_scope_allowed",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_immutable_file",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_image_prepare",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "public.fn_image_confirm",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "public.fn_image_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "public.fn_image_upload_allowed",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "public.fn_image_verify",
+      "presentIn": ["local", "hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_guard_file_reference",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_file_referenced",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_file_retirement",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_image_pin",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "public.fn_image_retire",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "public.fn_image_cleanup_claim",
+      "presentIn": ["local", "hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_image_cleanup_finish",
+      "presentIn": ["local", "hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_image_cleanup_retry",
+      "presentIn": ["local", "hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_image_cleanup_reconcile",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_secret_provider",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_secret_logging_safe",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_secret_service_ready",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_personal_secret_status",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_personal_secret_status",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "public.fn_personal_secret_authorize",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "eb_private.fn_take_secret_authorization",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_personal_secret_store",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_personal_secret_use",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_remove_bound_secret",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_personal_secret_remove",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_personal_secret_prune",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_search_language",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_search_configuration",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_search_literal_pattern",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_search_document",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_search_money",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_search_scope_allowed",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_search_reindex_request",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_search_target_language",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_search_reindex_batch",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_budgets_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "public.fn_can_receive_changes",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "eb_private.fn_broadcast_committed_changes",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_job_settle",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_job_claim",
+      "presentIn": ["local", "hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_job_run",
+      "presentIn": ["local", "hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_job_visible",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_job_json",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_publish_job_change",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_record_job_change",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_job_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "public.fn_job_cancel",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "public.fn_search_reindex",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "public.fn_job_yield",
+      "presentIn": ["local", "hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_hosted_dispatch_runtime",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_hosted_dispatch_owned",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_hosted_dispatch_configure",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_hosted_dispatch_schedule",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_hosted_dispatch_tick",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_change_message",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_change_delivery_claim",
+      "presentIn": ["local", "hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_change_delivery_finish",
+      "presentIn": ["local", "hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_changes_prune",
+      "presentIn": ["local", "hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_changes_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "eb_private.fn_recovery_identity_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_recovery_key_json",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_recovery_key_read",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "public.fn_recovery_key_enroll",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "public.fn_recovery_key_rotate",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "eb_private.fn_backup_snapshot_schema_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_snapshot_capture",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_snapshot_read",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_upload_authorize",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_upload_descriptor_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_upload_context",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_upload_reserve",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_upload_verify",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_upload_abandon",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_backup_worker",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_backup_catalog_reply",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_catalog_prepare",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_catalog_reserve",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_catalog_verify",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_catalog_abandon",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_image_work",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_image_prepare",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_image_verify",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_publication_authorize",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_publish",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_snapshot_purge",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_backup_maintenance",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_backup_cleanup_track",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_cleanup_allowed",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_cleanup_claim",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_cleanup_finish",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_backup_object_cleanup",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_backup_download_payload",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_backup_download",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "public.fn_backup_download_expire",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_backup_retirement_allowed",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_backup_retire",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_backup_unlink_batch",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_backup_discard",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_backup_job_allowed",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_job_progress",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_registered_job_preflight",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_backup_job",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_job_continue",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_job_reconcile",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_discard_allowed",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_snapshot_purge_allowed",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_backup_housekeeping",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_backup_require_owner",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_generation_json",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_page_input",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_backup_create",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "public.fn_backup_read",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "public.fn_backup_list",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "public.fn_backup_jobs",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "public.fn_backup_object_read_allowed",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "eb_private.fn_backup_export_context",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_backup_export_page",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_backup_download_metadata",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "public.fn_backup_image_read_allowed",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "eb_private.fn_portable_row_profile",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_scalar_valid",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_row_validate",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_manifest_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_require",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_begin",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_append",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_rows_finish",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_purge",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_reference_profile",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_native_rows",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_validate",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_map",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_key",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_selection",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_history_map",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_history_key",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_attribution_identity",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_replace_inert_attribution",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_actor_map",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_actor_key",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_project_budget_row",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_project_budget_step",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_projected_budget_rows",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_validate_projected_budget",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_project_personal_row",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_project_row",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_project_step",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_projected_rows",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_validate_projected_selection",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_trial_order",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_validate_financial",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_image_context",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_image_reserve",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_image_verify",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_images_complete",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_image_track",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_restore_image_identity",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_image_cleanup_allowed",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_image_cleanup_claim",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_image_cleanup_finish",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_portable_restore_image_cleanup",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_portable_restore_housekeeping",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "eb_private.fn_shopping_closeout_snapshot_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_bank_import_options_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_receipt_proposal_basis_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_receipt_proposal_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_receipt_proposal_references",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_display_preferences_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_planner_preferences_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_planner_account_references",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_budget_stage",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_chart_preferences_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_chart_account_references",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_saved_view_account_references",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_provider_preferences_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_notification_digest_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_notification_digest",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_notification_notice_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_notification_notice",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_notification_system_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_appearance_color_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_theme_data_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_materialize_graph",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_preferences",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_require_preferences",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_publish",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_restore_stage",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "eb_private.fn_require_restore_actor",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_restore_job_actor",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_restore_actor",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_restore_job_tick",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_restore_commit",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "public.fn_restore_result",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "eb_private.fn_restore_image_attestation_context",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_restore_image_prepare",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "public.fn_restore_image_attest",
+      "presentIn": ["hosted"],
+      "execute": ["service-provisioning"]
+    },
+    {
+      "name": "public.fn_restore_image_confirm",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "eb_private.fn_personal_export_rows",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_personal_export_device_settings",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_personal_export_source",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_personal_export_require",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_personal_export_context",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_personal_export_capture",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_personal_export_read",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_personal_export_purge",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_personal_export",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "eb_private.fn_portable_restore_device_preferences",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_restore_admission",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "eb_private.fn_backup_capacity_required",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_onboarding_template",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_seed_sample_budget",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_onboarding_complete",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "eb_private.fn_budget_navigation_json",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_budget_navigation_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "public.fn_budget_navigation_mutate",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "public.fn_budget_ownership_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "eb_private.fn_portable_row_profile_version",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_portable_row_validate_version",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_budget_contents_context",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_accounts_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "public.fn_categories_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "public.fn_flows_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "eb_private.fn_grid_layouts_valid",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_account_deletion_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "public.fn_category_deletion_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "public.fn_flow_deletion_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "eb_private.fn_account_affected_flows",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_account_delete",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_category_edit",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_category_reorder",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_category_delete",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    }
+  ]
+}

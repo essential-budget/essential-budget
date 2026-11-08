@@ -1,0 +1,356 @@
+kind,observed_object,disposition,owner_phases,contract_family,reason,required_verification
+relation,accounts,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+relation,ai_cost_monthly,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+relation,ai_credit_ledger,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+relation,ai_usage,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+relation,app_settings,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+relation,app_updates,replace,04;13,update,Service-worker or signed desktop updates; no global announcement database,real SQL/adapter contracts; feature regressions
+relation,attestations,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+relation,audit_logs,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+relation,blocked_users,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+relation,budget_access,replace,02;07,sharing,Auth/local identity and atomic membership/invitation authorization,real SQL/adapter contracts; feature regressions
+relation,budget_access_audit_log,replace,02;07,sharing,Auth/local identity and atomic membership/invitation authorization,real SQL/adapter contracts; feature regressions
+relation,budget_creation_log,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+relation,budget_likes,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+relation,budget_update_notifications,adapt,02;12,notification,Recipient ownership; retained event kinds; current access at delivery,real SQL/adapter contracts; feature regressions
+relation,budgets,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+relation,categories,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+relation,community_area_density,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+relation,community_price_rollups,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+relation,consultants,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+relation,credit_packs,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+relation,fcm_tokens,replace,02;12,notification,Web Push subscriptions and OS notifications replace messaging-service tokens,real SQL/adapter contracts; feature regressions
+relation,financial_audit_log,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+relation,flagged_budgets,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+relation,flow_event_changes,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+relation,flows,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+relation,frontend_errors,replace,04;12,local-errors,Redacted local diagnostics and user-reviewed issue draft,real SQL/adapter contracts; feature regressions
+relation,google_fonts,replace,11,font,Supported web catalog and bundled licensed offline fonts,real SQL/adapter contracts; feature regressions
+relation,history,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+relation,icon_item_likes,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+relation,icon_set_bookmarks,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+relation,icon_set_items,adapt,02;11,assets,Personal ownership and PNG files; no publishing or moderation,real SQL/adapter contracts; feature regressions
+relation,icon_set_likes,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+relation,icon_sets,adapt,02;11,assets,Personal ownership and PNG files; no publishing or moderation,real SQL/adapter contracts; feature regressions
+relation,index_performance_baseline,exclude,01.5;14,legacy-operations,Replace obsolete server performance/telemetry machinery with new local gates,absence/dependency scan
+relation,job_execution_log,replace,02;04;12,jobs,Shared durable jobs with leases/fencing and bounded retention,real SQL/adapter contracts; feature regressions
+relation,merchant_aliases,adapt,02;10,receipt,Budget-owned receipts and product evidence; no pooled contribution,real SQL/adapter contracts; feature regressions
+relation,migrations,replace,02;07,ledger,Build-owned checksummed migration ledger,real SQL/adapter contracts; feature regressions
+relation,notification_prefs,adapt,02;12,notification,Recipient ownership; retained event kinds; current access at delivery,real SQL/adapter contracts; feature regressions
+relation,notifications,adapt,02;12,notification,Recipient ownership; retained event kinds; current access at delivery,real SQL/adapter contracts; feature regressions
+relation,pending_storage_deletions,replace,02;05;12,files,Immutable private objects; backup pins; transactional deletion queue,real SQL/adapter contracts; feature regressions
+relation,plaid_account_month,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+relation,plaid_accounts,replace,02;09,bank,SimpleFIN/file source identity; no legacy provider or monthly partitions,real SQL/adapter contracts; feature regressions
+relation,plaid_balance_call_month,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+relation,plaid_institutions,replace,02;09,bank,SimpleFIN/file source identity; no legacy provider or monthly partitions,real SQL/adapter contracts; feature regressions
+relation,plaid_items,replace,02;09,bank,SimpleFIN/file source identity; no legacy provider or monthly partitions,real SQL/adapter contracts; feature regressions
+relation,plaid_recurring_streams,replace,02;09,bank,SimpleFIN/file source identity; no legacy provider or monthly partitions,real SQL/adapter contracts; feature regressions
+relation,plaid_synced_transactions,replace,02;09,bank,SimpleFIN/file source identity; no legacy provider or monthly partitions,real SQL/adapter contracts; feature regressions
+relation,product_budget_mappings,adapt,02;10,shopping,Budget-owned lists and recipes; personal/manual price estimates,real SQL/adapter contracts; feature regressions
+relation,public_budget_users,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+relation,published_item_sets,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+relation,purchase_blocklist,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+relation,receipt_line_items,adapt,02;10,receipt,Budget-owned receipts and product evidence; no pooled contribution,real SQL/adapter contracts; feature regressions
+relation,receipt_package_reads,adapt,02;10,receipt,Budget-owned receipts and product evidence; no pooled contribution,real SQL/adapter contracts; feature regressions
+relation,receipt_product_names,adapt,02;10,receipt,Budget-owned receipts and product evidence; no pooled contribution,real SQL/adapter contracts; feature regressions
+relation,receipt_product_pairings,adapt,02;10,receipt,Budget-owned receipts and product evidence; no pooled contribution,real SQL/adapter contracts; feature regressions
+relation,receipt_product_records,adapt,02;10,receipt,Budget-owned receipts and product evidence; no pooled contribution,real SQL/adapter contracts; feature regressions
+relation,receipt_scan_usage,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+relation,receipt_share_settings,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+relation,receipt_sync_build_cache,adapt,02;10,receipt,Budget-owned receipts and product evidence; no pooled contribution,real SQL/adapter contracts; feature regressions
+relation,receipt_sync_jobs,replace,02;04;12,jobs,Shared durable jobs with leases/fencing and bounded retention,real SQL/adapter contracts; feature regressions
+relation,receipt_sync_rules,adapt,02;10,receipt,Budget-owned receipts and product evidence; no pooled contribution,real SQL/adapter contracts; feature regressions
+relation,receipt_transaction_lines,adapt,02;10,receipt,Budget-owned receipts and product evidence; no pooled contribution,real SQL/adapter contracts; feature regressions
+relation,receipts,adapt,02;10,receipt,Budget-owned receipts and product evidence; no pooled contribution,real SQL/adapter contracts; feature regressions
+relation,recipe_images,adapt,02;10,shopping,Budget-owned lists and recipes; personal/manual price estimates,real SQL/adapter contracts; feature regressions
+relation,recipe_ingredients,adapt,02;10,shopping,Budget-owned lists and recipes; personal/manual price estimates,real SQL/adapter contracts; feature regressions
+relation,recipes,adapt,02;10,shopping,Budget-owned lists and recipes; personal/manual price estimates,real SQL/adapter contracts; feature regressions
+relation,schedule_deleted_positions,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+relation,schedule_monthly_dates,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+relation,schedule_resolved_positions,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+relation,schedule_weekdays,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+relation,schedules,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+relation,shared_contributor_quarantine,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+relation,shared_price_contribution_queue,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+relation,shared_price_facts,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+relation,shopping_list_items,adapt,02;10,shopping,Budget-owned lists and recipes; personal/manual price estimates,real SQL/adapter contracts; feature regressions
+relation,shopping_lists,adapt,02;10,shopping,Budget-owned lists and recipes; personal/manual price estimates,real SQL/adapter contracts; feature regressions
+relation,staff_audit_log,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+relation,stats_aggregates,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+relation,subscription_origins,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+relation,subscriptions,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+relation,support_attachments,exclude,01.5;12,support,L34 replaces remote helpdesk with local diagnostics and reviewed issue draft,absence/dependency scan
+relation,support_macros,exclude,01.5;12,support,L34 replaces remote helpdesk with local diagnostics and reviewed issue draft,absence/dependency scan
+relation,support_messages,exclude,01.5;12,support,L34 replaces remote helpdesk with local diagnostics and reviewed issue draft,absence/dependency scan
+relation,support_ticket_events,exclude,01.5;12,support,L34 replaces remote helpdesk with local diagnostics and reviewed issue draft,absence/dependency scan
+relation,support_tickets,exclude,01.5;12,support,L34 replaces remote helpdesk with local diagnostics and reviewed issue draft,absence/dependency scan
+relation,theme_bookmarks,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+relation,theme_likes,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+relation,transaction_hashes,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+relation,transactions,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+relation,ugc_consent_log,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+relation,us_zip_codes,exclude,01.5,geographic,L9 remove area comparisons and geographic data synchronization,absence/dependency scan
+relation,user_app_update_dismissals,replace,04;13,update,Service-worker or signed desktop updates; no global announcement database,real SQL/adapter contracts; feature regressions
+relation,user_budget_sort,adapt,02;06;12,personal,Personal ownership; scoped settings; no public profile or commercial state,real SQL/adapter contracts; feature regressions
+relation,user_consent,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+relation,user_icon_overrides,adapt,02;11,assets,Personal ownership and PNG files; no publishing or moderation,real SQL/adapter contracts; feature regressions
+relation,user_icon_set_cache_state,adapt,02;11,assets,Personal ownership and PNG files; no publishing or moderation,real SQL/adapter contracts; feature regressions
+relation,user_settings,adapt,02;06;12,personal,Personal ownership; scoped settings; no public profile or commercial state,real SQL/adapter contracts; feature regressions
+relation,user_theme_list_state,adapt,02;11,assets,Personal ownership and PNG files; no publishing or moderation,real SQL/adapter contracts; feature regressions
+relation,user_themes,adapt,02;11,assets,Personal ownership and PNG files; no publishing or moderation,real SQL/adapter contracts; feature regressions
+relation,users,adapt,02;06;12,personal,Personal ownership; scoped settings; no public profile or commercial state,real SQL/adapter contracts; feature regressions
+relation,v_accounts,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; authorized projection replaces legacy compact view,real SQL/adapter contracts; feature regressions
+relation,v_budget_access,replace,02;07,sharing,Auth/local identity and atomic membership/invitation authorization; authorized projection replaces legacy compact view,real SQL/adapter contracts; feature regressions
+relation,v_budgets,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; authorized projection replaces legacy compact view,real SQL/adapter contracts; feature regressions
+relation,v_categories,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; authorized projection replaces legacy compact view,real SQL/adapter contracts; feature regressions
+relation,v_flows,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; authorized projection replaces legacy compact view,real SQL/adapter contracts; feature regressions
+relation,v_history,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; authorized projection replaces legacy compact view,real SQL/adapter contracts; feature regressions
+relation,v_job_execution_summary,replace,02;04;12,jobs,Shared durable jobs with leases/fencing and bounded retention; authorized projection replaces legacy compact view,real SQL/adapter contracts; feature regressions
+relation,v_settings,replace,02;06;12,personal,Personal ownership; scoped settings; no public profile or commercial state; authorized projection replaces legacy compact view,real SQL/adapter contracts; feature regressions
+relation,v_user_accessible_budgets,replace,02;07,sharing,Auth/local identity and atomic membership/invitation authorization; authorized projection replaces legacy compact view,real SQL/adapter contracts; feature regressions
+relation,v_user_credit_balance,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+relation,v_users,replace,02;06;12,personal,Personal ownership; scoped settings; no public profile or commercial state; authorized projection replaces legacy compact view,real SQL/adapter contracts; feature regressions
+relation,zip_code_dataset_sync,exclude,01.5,geographic,L9 remove area comparisons and geographic data synchronization,absence/dependency scan
+routine,admin_ai_usage_by_endpoint,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,admin_ai_usage_by_model,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,admin_ai_usage_by_user,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,admin_ai_usage_cache_stats,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,admin_ai_usage_daily_trend,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,admin_ai_usage_error_rate,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,admin_ai_usage_per_icon,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,admin_ai_usage_response_times,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,admin_ai_usage_summary,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,admin_audit_log_counts,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,admin_consultant_book,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,admin_consultant_equity,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,admin_icon_gen_avg_cost_by_quality,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,admin_icon_gen_cost_per_gen,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,admin_new_user_counts,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,admin_premium_unit_economics_detail,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,admin_premium_unit_economics_summary,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_add_consultant,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_add_public_budget,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_audit_manual_premium_override,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_budget_has_premium_owner,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_calculate_next_occurrence,adapt,02;12,notification,Recipient ownership; retained event kinds; current access at delivery,real SQL/adapter contracts; feature regressions
+routine,fn_can_share_budget,replace,02;07,sharing,Auth/local identity and atomic membership/invitation authorization,real SQL/adapter contracts; feature regressions
+routine,fn_cascade_delete_changes_on_budget_delete,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_cascade_delete_changes_on_flow_delete,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_cascade_delete_history_on_budget_delete,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_cascade_delete_history_on_flow_delete,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_cascade_delete_notifications_on_budget_delete,adapt,02;12,notification,Recipient ownership; retained event kinds; current access at delivery,real SQL/adapter contracts; feature regressions
+routine,fn_cascade_delete_transactions_on_budget_delete,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_cascade_delete_transactions_on_flow_delete,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_cascade_delete_transactions_on_history_delete,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_check_budget_creation_limit,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_check_budget_share_limit,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_check_monthly_ai_budget,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_check_resource_count,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_cleanup_budget_access_audit_logs,replace,02;07,sharing,Auth/local identity and atomic membership/invitation authorization,real SQL/adapter contracts; feature regressions
+routine,fn_cleanup_job_execution_logs,replace,02;04;12,jobs,Shared durable jobs with leases/fencing and bounded retention,real SQL/adapter contracts; feature regressions
+routine,fn_cleanup_old_audit_logs,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_cleanup_old_frontend_errors,replace,04;12,local-errors,Redacted local diagnostics and user-reviewed issue draft,real SQL/adapter contracts; feature regressions
+routine,fn_cleanup_old_stats_aggregates,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_cleanup_old_transaction_hashes,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_cleanup_private_content_on_user_delete,adapt,02;06;12,personal,Personal ownership; scoped settings; no public profile or commercial state,real SQL/adapter contracts; feature regressions
+routine,fn_consultant_book,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_create_notification,adapt,02;12,notification,Recipient ownership; retained event kinds; current access at delivery,real SQL/adapter contracts; feature regressions
+routine,fn_create_plaid_partition,replace,02;09,bank,SimpleFIN/file source identity; no legacy provider or monthly partitions,real SQL/adapter contracts; feature regressions
+routine,fn_create_user,replace,02;07,sharing,Auth/local identity and atomic membership/invitation authorization,real SQL/adapter contracts; feature regressions
+routine,fn_create_user_budget_sort_on_owner_access,adapt,02;06;12,personal,Personal ownership; scoped settings; no public profile or commercial state,real SQL/adapter contracts; feature regressions
+routine,fn_create_user_budget_sort_on_public_subscribe,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_delete_budget,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_delete_budget_when_last_owner_removed,replace,02;07,sharing,Auth/local identity and atomic membership/invitation authorization,real SQL/adapter contracts; feature regressions
+routine,fn_delete_user,replace,02;07,sharing,Auth/local identity and atomic membership/invitation authorization,real SQL/adapter contracts; feature regressions
+routine,fn_dismiss_app_update,replace,04;13,update,Service-worker or signed desktop updates; no global announcement database,real SQL/adapter contracts; feature regressions
+routine,fn_draw_ai_purchased_credits,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_drop_plaid_partition,replace,02;09,bank,SimpleFIN/file source identity; no legacy provider or monthly partitions,real SQL/adapter contracts; feature regressions
+routine,fn_enforce_history_retention,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_enqueue_receipt_contribution,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_enqueue_receipt_contribution_delete,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_enqueue_support_attachment_deletion,exclude,01.5;12,support,L34 replaces remote helpdesk with local diagnostics and reviewed issue draft,absence/dependency scan
+routine,fn_frontend_errors_for_user,replace,04;12,local-errors,Redacted local diagnostics and user-reviewed issue draft,real SQL/adapter contracts; feature regressions
+routine,fn_generate_entity_hash,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_get_effective_icons,adapt,02;11,assets,Personal ownership and PNG files; no publishing or moderation,real SQL/adapter contracts; feature regressions
+routine,fn_get_icon_set_version,adapt,02;11,assets,Personal ownership and PNG files; no publishing or moderation,real SQL/adapter contracts; feature regressions
+routine,fn_get_icon_set_with_icons,adapt,02;11,assets,Personal ownership and PNG files; no publishing or moderation,real SQL/adapter contracts; feature regressions
+routine,fn_get_icon_sets_for_selection,adapt,02;11,assets,Personal ownership and PNG files; no publishing or moderation,real SQL/adapter contracts; feature regressions
+routine,fn_get_last_day_of_month,adapt,02;12,notification,Recipient ownership; retained event kinds; current access at delivery,real SQL/adapter contracts; feature regressions
+routine,fn_get_pending_app_update,replace,04;13,update,Service-worker or signed desktop updates; no global announcement database,real SQL/adapter contracts; feature regressions
+routine,fn_get_public_budget_user_count,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_get_public_profile,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_get_theme_list_version,adapt,02;11,assets,Personal ownership and PNG files; no publishing or moderation,real SQL/adapter contracts; feature regressions
+routine,fn_get_theme_version,adapt,02;11,assets,Personal ownership and PNG files; no publishing or moderation,real SQL/adapter contracts; feature regressions
+routine,fn_get_top_icon_sets,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_get_top_icons,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_get_top_themes,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_get_user_monthly_ai_usage,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_grant_manual_premium,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_grant_promotional_credits,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_guard_users_is_staff,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_icon_set_usage,adapt,02;11,assets,Personal ownership and PNG files; no publishing or moderation,real SQL/adapter contracts; feature regressions
+routine,fn_increment_plaid_balance_calls,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_increment_version,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_is_last_day_indicator,adapt,02;12,notification,Recipient ownership; retained event kinds; current access at delivery,real SQL/adapter contracts; feature regressions
+routine,fn_is_user_blocked,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_is_username_available,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_list_consultants,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_list_manual_premium_users,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_log_budget_access_event,replace,02;07,sharing,Auth/local identity and atomic membership/invitation authorization,real SQL/adapter contracts; feature regressions
+routine,fn_make_budget_private,replace,02;07,sharing,Auth/local identity and atomic membership/invitation authorization,real SQL/adapter contracts; feature regressions
+routine,fn_make_budget_public,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_make_budget_shared,replace,02;07,sharing,Auth/local identity and atomic membership/invitation authorization,real SQL/adapter contracts; feature regressions
+routine,fn_normalize_date_to_noon_utc,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_normalize_text,adapt,02;10,receipt,Budget-owned receipts and product evidence; no pooled contribution,real SQL/adapter contracts; feature regressions
+routine,fn_normalize_us_state,adapt,02;10,receipt,Budget-owned receipts and product evidence; no pooled contribution,real SQL/adapter contracts; feature regressions
+routine,fn_notification_references_budget,adapt,02;12,notification,Recipient ownership; retained event kinds; current access at delivery,real SQL/adapter contracts; feature regressions
+routine,fn_period_to_interval,adapt,02;12,notification,Recipient ownership; retained event kinds; current access at delivery,real SQL/adapter contracts; feature regressions
+routine,fn_prevent_owner_modification,replace,02;07,sharing,Auth/local identity and atomic membership/invitation authorization,real SQL/adapter contracts; feature regressions
+routine,fn_protect_plaid_data_present,replace,02;09,bank,SimpleFIN/file source identity; no legacy provider or monthly partitions,real SQL/adapter contracts; feature regressions
+routine,fn_prune_old_notifications,adapt,02;12,notification,Recipient ownership; retained event kinds; current access at delivery,real SQL/adapter contracts; feature regressions
+routine,fn_publish_icon_set,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_receipt_scan_usage_record,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_receipt_scan_usage_sync,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_record_plaid_account_months,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_record_subscription_origin,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_register_app_version,replace,04;13,update,Service-worker or signed desktop updates; no global announcement database,real SQL/adapter contracts; feature regressions
+routine,fn_remove_public_budget,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_revoke_icon_set,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_revoke_manual_premium,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_revoke_theme,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_search_history,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_search_public_icon_sets,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_search_public_themes,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_set_account_last_modified_by,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_set_null_on_account_delete,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_set_null_on_category_delete,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_set_null_on_changes_delete,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_set_staff,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_set_username,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_should_notify_budget_update,adapt,02;12,notification,Recipient ownership; retained event kinds; current access at delivery,real SQL/adapter contracts; feature regressions
+routine,fn_snapshot_ai_costs,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_snapshot_plaid_account_months,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_snapshot_unit_economics,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_staff_add_consultant,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_staff_consultant_equity,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_staff_list_consultants,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_stamp_owner_dissociation,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_theme_usage,adapt,02;11,assets,Personal ownership and PNG files; no publishing or moderation,real SQL/adapter contracts; feature regressions
+routine,fn_track_budget_delete_unreferenced,replace,02;05;12,files,Immutable private objects; backup pins; transactional deletion queue,real SQL/adapter contracts; feature regressions
+routine,fn_track_icon_set_unreferenced,replace,02;05;12,files,Immutable private objects; backup pins; transactional deletion queue,real SQL/adapter contracts; feature regressions
+routine,fn_track_theme_unreferenced,replace,02;05;12,files,Immutable private objects; backup pins; transactional deletion queue,real SQL/adapter contracts; feature regressions
+routine,fn_transaction_hash_exists,replace,02;09,bank,SimpleFIN/file source identity; no legacy provider or monthly partitions,real SQL/adapter contracts; feature regressions
+routine,fn_trigger_budget_like_count,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_trigger_cascade_schedule_delete,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_trigger_enforce_history_retention,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_trigger_icon_item_like_count,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_trigger_icon_set_like_count,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_trigger_icon_set_version,adapt,02;11,assets,Personal ownership and PNG files; no publishing or moderation,real SQL/adapter contracts; feature regressions
+routine,fn_trigger_theme_like_count,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_trigger_theme_list_version,adapt,02;11,assets,Personal ownership and PNG files; no publishing or moderation,real SQL/adapter contracts; feature regressions
+routine,fn_trigger_theme_version,adapt,02;11,assets,Personal ownership and PNG files; no publishing or moderation,real SQL/adapter contracts; feature regressions
+routine,fn_trigger_transactions_set_budget_id,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_trigger_update_icon_set_icon_count,adapt,02;11,assets,Personal ownership and PNG files; no publishing or moderation,real SQL/adapter contracts; feature regressions
+routine,fn_trigger_update_updated_at,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_trigger_user_override_version,adapt,02;11,assets,Personal ownership and PNG files; no publishing or moderation,real SQL/adapter contracts; feature regressions
+routine,fn_unit_economics_cents,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_update_budget,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_update_credit_packs_updated_at,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_update_user,adapt,02;06;12,personal,Personal ownership; scoped settings; no public profile or commercial state,real SQL/adapter contracts; feature regressions
+routine,fn_update_user_budget_sort,adapt,02;06;12,personal,Personal ownership; scoped settings; no public profile or commercial state,real SQL/adapter contracts; feature regressions
+routine,fn_update_user_login,adapt,02;06;12,personal,Personal ownership; scoped settings; no public profile or commercial state,real SQL/adapter contracts; feature regressions
+routine,fn_update_user_profile,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_use_icon_set,adapt,02;11,assets,Personal ownership and PNG files; no publishing or moderation,real SQL/adapter contracts; feature regressions
+routine,fn_user_can_access_budget,replace,02;07,sharing,Auth/local identity and atomic membership/invitation authorization,real SQL/adapter contracts; feature regressions
+routine,fn_user_can_view_icon_set,adapt,02;11,assets,Personal ownership and PNG files; no publishing or moderation,real SQL/adapter contracts; feature regressions
+routine,fn_user_can_view_theme,adapt,02;11,assets,Personal ownership and PNG files; no publishing or moderation,real SQL/adapter contracts; feature regressions
+routine,fn_user_has_premium,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+routine,fn_validate_account_budget,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_validate_category_budget,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_validate_changes_fk_on_insert,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_validate_history_fk_on_insert,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+routine,fn_validate_transactions_fk_on_insert,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
+trigger,accounts.tr_accounts_last_modified_by,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,accounts.tr_accounts_version,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,accounts.trigger_set_null_partitioned_on_account_delete,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,accounts.update_accounts_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,budget_access.trigger_check_budget_share_limit,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+trigger,budget_access.trigger_create_user_budget_sort_on_owner_access_insert,replace,02;06;12,personal,Personal ownership; scoped settings; no public profile or commercial state; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,budget_access.trigger_create_user_budget_sort_on_owner_access_update,replace,02;06;12,personal,Personal ownership; scoped settings; no public profile or commercial state; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,budget_access.trigger_delete_budget_when_last_owner_removed,replace,02;07,sharing,Auth/local identity and atomic membership/invitation authorization; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,budget_access.trigger_prevent_owner_modification_delete,replace,02;07,sharing,Auth/local identity and atomic membership/invitation authorization; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,budget_access.trigger_prevent_owner_modification_update,replace,02;07,sharing,Auth/local identity and atomic membership/invitation authorization; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,budget_likes.trg_budget_like_count,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+trigger,budgets.tr_budgets_version,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,budgets.trg_track_budget_delete_unreferenced,replace,02;05;12,files,Immutable private objects; backup pins; transactional deletion queue; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,budgets.trg_track_icon_set_unreferenced,replace,02;05;12,files,Immutable private objects; backup pins; transactional deletion queue; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,budgets.trg_track_theme_unreferenced,replace,02;05;12,files,Immutable private objects; backup pins; transactional deletion queue; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,budgets.trigger_cascade_delete_changes_on_budget_delete,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,budgets.trigger_cascade_delete_history_on_budget_delete,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,budgets.trigger_cascade_delete_notifications_on_budget_delete,replace,02;12,notification,Recipient ownership; retained event kinds; current access at delivery; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,budgets.trigger_cascade_delete_transactions_on_budget_delete,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,budgets.trigger_protect_plaid_data_present,replace,02;09,bank,SimpleFIN/file source identity; no legacy provider or monthly partitions; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,budgets.update_budgets_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,categories.tr_categories_version,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,categories.trigger_set_null_partitioned_on_category_delete,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,categories.update_categories_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,credit_packs.trg_credit_packs_updated_at,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+trigger,flow_event_changes.tr_flow_event_changes_version,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,flow_event_changes.trigger_set_null_history_on_changes_delete,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,flow_event_changes.trigger_validate_changes_fk_on_insert,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,flows.tr_flows_version,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,flows.trigger_cascade_delete_changes_on_flow_delete,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,flows.trigger_cascade_delete_history_on_flow_delete,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,flows.trigger_cascade_delete_transactions_on_flow_delete,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,flows.update_flows_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,history.trigger_cascade_delete_transactions_on_history_delete,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,history.trigger_enforce_history_retention,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+trigger,history.trigger_validate_history_fk_on_insert,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,icon_item_likes.trg_icon_item_like_count,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+trigger,icon_set_items.trg_icon_set_items_version,replace,02;11,assets,Personal ownership and PNG files; no publishing or moderation; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,icon_set_items.trg_update_icon_set_icon_count,replace,02;11,assets,Personal ownership and PNG files; no publishing or moderation; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,icon_set_likes.trg_icon_set_like_count,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+trigger,icon_sets.trg_icon_sets_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,merchant_aliases.update_merchant_aliases_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,notifications.trigger_prune_notifications,replace,02;12,notification,Recipient ownership; retained event kinds; current access at delivery; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,product_budget_mappings.update_product_budget_mappings_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,public_budget_users.trigger_create_user_budget_sort_on_public_subscribe,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+trigger,public_budget_users.trigger_update_public_budget_users_updated_at,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+trigger,published_item_sets.update_published_item_sets_updated_at,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+trigger,receipt_product_names.update_receipt_product_names_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,receipt_product_pairings.trg_stamp_dissociation_on_product_pairing,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+trigger,receipt_product_pairings.update_receipt_product_pairings_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,receipt_product_records.trg_stamp_dissociation_on_product_record,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+trigger,receipt_product_records.update_receipt_product_records_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,receipt_sync_jobs.update_receipt_sync_jobs_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,receipt_sync_rules.update_receipt_sync_rules_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,receipt_transaction_lines.update_receipt_transaction_lines_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,receipts.trg_receipt_scan_usage_record,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+trigger,receipts.trg_receipt_scan_usage_sync,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+trigger,receipts.trg_receipts_enqueue_contribution,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+trigger,receipts.trg_receipts_enqueue_contribution_delete,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+trigger,receipts.update_receipts_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,recipe_images.update_recipe_images_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,recipes.update_recipes_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,schedules.trigger_cascade_schedule_delete,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,schedules.update_schedules_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,shopping_list_items.update_shopping_list_items_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,shopping_lists.update_shopping_lists_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,stats_aggregates.trg_stats_aggregates_updated_at,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+trigger,subscriptions.update_subscriptions_updated_at,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+trigger,support_attachments.trg_support_attachments_storage_delete,exclude,01.5;12,support,L34 replaces remote helpdesk with local diagnostics and reviewed issue draft,absence/dependency scan
+trigger,theme_likes.trg_theme_like_count,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+trigger,transactions.trigger_transactions_set_budget_id,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,transactions.trigger_validate_transactions_fk_on_insert,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,user_budget_sort.update_user_budget_sort_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,user_consent.update_user_consent_updated_at,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+trigger,user_icon_overrides.trg_user_icon_overrides_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,user_icon_overrides.trg_user_overrides_version,replace,02;11,assets,Personal ownership and PNG files; no publishing or moderation; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,user_settings.update_user_settings_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,user_themes.trg_theme_list_version,replace,02;11,assets,Personal ownership and PNG files; no publishing or moderation; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,user_themes.trg_user_themes_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,user_themes.trigger_theme_version,replace,02;11,assets,Personal ownership and PNG files; no publishing or moderation; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,users.audit_manual_premium_override_changes,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+trigger,users.trg_cleanup_private_content_before_user_delete,replace,02;06;12,personal,Personal ownership; scoped settings; no public profile or commercial state; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks
+trigger,users.trg_users_is_staff_guard,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
+trigger,users.update_users_updated_at,replace,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units; ordinary-table constraints or authorized transactional RPC; no partition emulation,hostile SQL; rollback; concurrent writes; cascade/snapshot checks

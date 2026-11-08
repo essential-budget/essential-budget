@@ -1,0 +1,13 @@
+.budgets-content::part(scroll) {
+  display: flex;
+  flex-direction: column;
+}
+
+.budgets-content .custom-grid-theme {
+  flex: 1;
+  min-height: 14rem;
+}
+
+.budget-notice {
+  padding: 0.75rem 1rem;
+}
