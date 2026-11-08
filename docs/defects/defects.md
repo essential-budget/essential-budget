@@ -36,6 +36,14 @@ owned disposable cleanup, then rerun the unchanged full smoke graph with capacit
 restored. Do not treat the initial incomplete graph as passing or infer that a
 passing repeat alone diagnoses every sanitized Docker error.
 
+Resumed verification: Docker readiness and capacity are restored. One stopped
+owned database passes the existing strict disposable-target guard before removal.
+The unchanged complete smoke graph passes 20/20 cases, four uncached tasks in
+1m34.173s; post-run inspection finds no owned disposable databases. All ten
+implementation hashes and 215 pure-source bindings remain unchanged. Evidence is
+under `.local/occurrence-intent-resume/`. Keep this finding open: the passing repeat
+and capacity recovery do not diagnose every original sanitized runtime error.
+
 ## D1301: Reopened Spanish Planner date picker does not reach dependency readiness
 
 The first complete Planner graph finishes 36/38 in 5m7.938s. In addition to D1299,

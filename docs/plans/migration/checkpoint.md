@@ -1,5 +1,33 @@
 # Migration session checkpoint
 
+## Occurrence intent gate restored; continue mutation ownership (2026-11-08)
+
+Implementation is committed as **b483551** on **feature/schedule-timing**. The
+requested private draft PR is open using neutral snapshot ancestry. Original
+local branches/history remain private and unchanged. Do not republish original
+ancestry or repeat the completed publication commands. No additional remote update
+is required for this continuation.
+
+The unchanged smoke repeat passes **20/20** cases, four uncached tasks in
+**1m34.173s**. Docker is ready and capacity is restored. One stopped disposable
+database passed the strict identity/image/network/mount guard before removal;
+post-run inspection finds zero owned disposable databases. All ten implementation
+hashes and all 215 pure-source bindings still match preceding evidence. Earlier
+unit, platform and static checks retain their scope. Original failed smoke remains
+preserved; D1331 remains open because recovery does not diagnose every runtime
+error. Private repeat evidence is under `.local/occurrence-intent-resume/`.
+
+**Exact next action:** implement scoped occurrence mutation state and ownership
+through the existing shared financial pipeline. Retain complete read data/revisions
+separately from committed-unread receipts and explicit pending presentation. Use
+validated original intent for replay and strip its baseline before the strict RPC.
+Preserve original transaction IDs, denial, conflicts, storage recovery, stale reply
+handling and retired-scope cleanup. Keep existing read-only collection controls.
+Then wire actual editor/resolution, history and encrypted reports. Continue through
+local commits and checkpoints. Next unused defect **D1334**. Frontend/migrations
+remain **0.0.115 / 0147 / 0146**. Phase 06 remains In progress. GCP and deferred
+desktop remain outside the website/PWA critical path.
+
 ## Durable occurrence intent; restore local verification runtime (2026-11-08)
 
 Pinned forms are committed as **13a40f3** on **feature/schedule-timing**. Durable

@@ -1,5 +1,20 @@
 # Phase 06: Core budgeting and onboarding
 
+The [durable occurrence intent](evidence/06.3-occurrence-intent.md#resumed-verification)
+now has a passing unchanged mutation/recovery smoke repeat: **20/20** cases,
+four uncached tasks in **1m34.173s**. Docker readiness and capacity are restored;
+one positively identified stopped disposable database was removed before testing,
+and no owned disposable database remains afterward. All ten implementation hashes
+and 215 pure-source bindings still match the preceding unit/platform/static gates.
+The original failed graph remains recorded; D1331 stays open for the unexplained
+runtime failure. The requested private draft PR is open with neutral snapshot
+ancestry; original local history remains private and unchanged.
+
+Continue scoped occurrence mutation ownership, then actual editor/resolution,
+history and encrypted reports. Frontend/migrations remain **0.0.115 / 0147 / 0146**.
+Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row advances.
+Follow the [current checkpoint](checkpoint.md). No new remote update is included.
+
 The [06.3 durable occurrence intent](evidence/06.3-occurrence-intent.md)
 retains the original customization across recovery and strips internal context
 before the strict public command. Journals share scoped storage with unchanged
