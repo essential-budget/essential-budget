@@ -1,6 +1,17 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1548 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1550 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Pinned History undo preparation in 06.4
+
+One new pure module and 29 unit cases preserve original undo identity, financial
+readiness and explicit balance reversal. Inventory is 1,550 handwritten files and
+234 pure TypeScript files, all at per-file four-metric 100% across 2,122 units.
+All 1,280 platform cases, 124 SQL cases, twenty smoke cases and seventeen static/build
+tasks pass, including 38 mounted component cases. Six new SQL journeys verify
+actual context/command/receipt compatibility, balances, restored identities and
+exact replay. Frontend/migrations remain 0.0.119/0149/0149. See
+[undo preparation evidence](../plans/migration/evidence/06.4-history-undo.md).
 
 ## Frozen History inspection in 06.4
 

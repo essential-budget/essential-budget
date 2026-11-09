@@ -1,7 +1,22 @@
+import {
+  historyUndoContext,
+  historyUndoIntent,
+} from "../../packages/core/src/history-undo.js";
+import { historyViewBaseline } from "../../packages/core/src/history-view.js";
+import {
+  historyTransactionPageSchema,
+  assembleHistoryTransactionPages,
+} from "../../packages/core/src/history-transactions.js";
+import {
+  budgetOccurrenceFamilySchema,
+  budgetOccurrencePageSchema,
+  assembleBudgetOccurrencePages,
+} from "../../packages/core/src/budget-occurrence-pages.js";
 import { readFileSync } from "node:fs";
 import { z } from "zod";
 import {
   resolutionMutationIntent,
+  resolutionIntentCommand,
   matchesResolutionIntent,
 } from "../../packages/core/src/resolution-intent.js";
 import { transactionEntitySchema } from "../../packages/core/src/transactions.js";
@@ -113,6 +128,158 @@ describe("scoped resolution, archival and restoration", () => {
         actor,
       ),
     ).toBe(true);
+  it.each([
+    {
+      name: "empty resolution with reversal",
+      paid: false,
+      deleted: false,
+      reverse: true,
+      transfer: false,
+      expected: [100, 200],
+    },
+    {
+      name: "empty resolution without reversal",
+      paid: false,
+      deleted: false,
+      reverse: false,
+      transfer: false,
+      expected: [-23, 200],
+    },
+    {
+      name: "paid resolution",
+      paid: true,
+      deleted: false,
+      reverse: true,
+      transfer: false,
+      expected: [70, 200],
+    },
+    {
+      name: "paid deletion",
+      paid: true,
+      deleted: true,
+      reverse: true,
+      transfer: false,
+      expected: [70, 200],
+    },
+    {
+      name: "empty deletion",
+      paid: false,
+      deleted: true,
+      reverse: true,
+      transfer: false,
+      expected: [100, 200],
+    },
+    {
+      name: "empty transfer resolution",
+      paid: false,
+      deleted: false,
+      reverse: true,
+      transfer: true,
+      expected: [100, 200],
+    },
+  ])(
+    "prepares and confirms original History undo for $name",
+    async (scenario) => {
+      const isolated = await DisposableDatabase.create();
+      try {
+        await initialize(isolated);
+        const transferSetup = scenario.transfer
+          ? `UPDATE public.flows SET category_id='${transfer}',transfer_to_account_id='${destination}' WHERE id='${flow}';`
+          : "";
+        const post = scenario.paid
+          ? `SELECT public.fn_transaction_mutate(${json({ ...target, command: "transaction.create", requestId: id(990), input: { date: "2011-12-30", amount: 30 } })});`
+          : "";
+        const resolution = {
+          ...(scenario.deleted ? skip : resolve),
+          expectedFlowVersion: scenario.paid ? 2 : 1,
+        };
+        const receipt = resolutionMutationResultSchema.parse(
+          lastJson(
+            await isolated.sql(
+              `BEGIN;${fixture}${seed}${transferSetup}${claims()}${post}SELECT public.fn_resolution_mutate(${json(resolution)});COMMIT;`,
+            ),
+          ),
+        );
+        const recorded = receipt.entities.find((row) => row.kind === "history");
+        if (recorded?.kind !== "history")
+          throw new Error("Missing original history");
+        const reads = budgetOccurrenceFamilySchema.options
+          .map(
+            (family) =>
+              `public.fn_budget_occurrences_read(${json({ budgetId: budget, family, afterId: null, expectedScopeRevision: null })})`,
+          )
+          .join(",");
+        const pages = budgetOccurrencePageSchema
+          .array()
+          .parse(
+            lastJson(
+              await isolated.sql(
+                `BEGIN;${claims()}SELECT jsonb_build_array(${reads});COMMIT;`,
+              ),
+            ),
+          );
+        const snapshot = assembleBudgetOccurrencePages(budget, pages);
+        const baseline = historyViewBaseline(snapshot, recorded.entity.id);
+        const page = historyTransactionPageSchema.parse(
+          lastJson(
+            await isolated.sql(
+              `BEGIN;${claims()}SELECT public.fn_history_transactions_read(${json({ ...baseline.request, afterId: null })});COMMIT;`,
+            ),
+          ),
+        );
+        const archive = assembleHistoryTransactionPages(baseline.request, [
+          page,
+        ]);
+        const context = historyUndoContext(
+          snapshot,
+          recorded.entity.id,
+          archive,
+        );
+        expect(context.blocker).toBeNull();
+        expect(context.allowsBalanceReversal).toBe(
+          !scenario.paid && !scenario.deleted,
+        );
+        const intent = historyUndoIntent(id(991), context, scenario.reverse);
+        expect(intent.expectedFlowVersion).toBe(scenario.paid ? 3 : 2);
+        expect(intent.baseline.transactions.map((row) => row.id)).toEqual(
+          recorded.entity.transactionIds,
+        );
+        const command = resolutionIntentCommand(intent);
+        const restored = resolutionMutationResultSchema.parse(
+          lastJson(
+            await isolated.sql(
+              `BEGIN;${claims()}SELECT public.fn_resolution_mutate(${json(command)});COMMIT;`,
+            ),
+          ),
+        );
+        expect(matchesResolutionIntent(intent, restored)).toBe(true);
+        const replay = resolutionMutationResultSchema.parse(
+          lastJson(
+            await isolated.sql(
+              `BEGIN;${claims()}SELECT public.fn_resolution_mutate(${json(command)});COMMIT;`,
+            ),
+          ),
+        );
+        expect(replay).toEqual(restored);
+        expect(JSON.parse(await isolated.sql(`SELECT ${balances}`))).toEqual(
+          scenario.expected,
+        );
+        expect(await isolated.sql("SELECT count(*) FROM public.history")).toBe(
+          "0",
+        );
+        expect(
+          await isolated.sql(
+            "SELECT count(*) FROM public.transactions WHERE history_id IS NULL",
+          ),
+        ).toBe(scenario.paid ? "1" : "0");
+        expect(
+          await isolated.sql("SELECT count(*) FROM public.mutation_receipts"),
+        ).toBe(scenario.paid ? "3" : "2");
+      } finally {
+        await isolated.dispose();
+      }
+    },
+  );
   it.each([1, 2, 4])(
     "lets writer %s resolve from stored values and returns complete snapshots",
     async (actor) => {

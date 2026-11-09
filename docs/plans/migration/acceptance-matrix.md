@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [06.4 pinned History undo preparation](evidence/06.4-history-undo.md) retains
+original history/parent versions and complete actual payments, safe financial
+readiness and explicit balance-reversal choices through the shared unresolve
+intent. All **2,122 units/218 files**, **234 pure files at per-file four-metric
+100%**, **1,280 platform cases**, **124 SQL cases**, **twenty smoke cases** and
+**seventeen static/build tasks** pass, including 38 mounted component cases.
+D1411 preserves the reviewed assertion correction. Frontend/migrations remain
+**0.0.119 / 0149 / 0149**. Continue indexed search/read and retained History UI,
+manual/bulk work and encrypted reports. Phase 06 remains In progress; no whole
+acceptance row advances.
+
 The [06.4 frozen History inspection boundary](evidence/06.4-history-view.md)
 pins recorded labels, exact history version/scope revision and complete actual
 archived-payment membership. All **2,093 units/217 files**, **233 pure files at

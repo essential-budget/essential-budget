@@ -5,6 +5,20 @@ The unit suites in `packages/core/tests/` exercise the pure boundary. These
 schemas describe calculation inputs and primitives, not complete entity RPCs
 or evidence that database permissions and persistence work.
 
+## Pinned History undo
+
+`historyUndoContext` freezes the original parent alongside exact complete archived
+records. Its financial blocker distinguishes missing live targets/markers, affected
+timing, changed posting references, protected payments and exhausted versions.
+Unchanged or unaffected timing and changed live schedule amounts remain eligible.
+Current authority and hidden links remain server enforced.
+
+`historyUndoIntent` carries original parent/history versions and actual payments
+into the existing shared unresolve intent. Only a resolved event without archived
+payments offers balance reversal; both explicit choices are retained. Paid/deleted
+history canonicalizes the unused reversal choice to false. No financial totals or
+persisted identities are constructed by these helpers.
+
 ## Frozen History inspection
 
 `historyViewBaseline` detaches and freezes the actual recorded history, including

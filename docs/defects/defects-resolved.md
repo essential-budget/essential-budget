@@ -1,5 +1,16 @@
 # Resolved defects
 
+## D1411: Undo assertions directly access a field on the shared command union
+
+Pre-static review finds three new assertions accessing reverseBalance on the
+shared resolution intent union without narrowing its command. Runtime focused
+tests pass 29 cases, but this property belongs only to the unresolve member.
+Keep the established shared return contract and assert the exact expected field
+through object matching. Preserve `.local/history-undo/unit-first.txt` (6.632s)
+and the original draft. Strict typing and the full gates remain required.
+
+Resolution: Assert the exact reverseBalance field using object matching while retaining the shared intent union. All 2,122 units, per-file four-metric coverage, strict typing and seventeen static/build tasks pass, along with 124 SQL and twenty smoke cases. No production contract or expected boolean changes. Evidence: `.local/history-undo/` and [the undo preparation record](../plans/migration/evidence/06.4-history-undo.md).
+
 ## D1410: Archived History fixture passes a closed identity to an open-payment helper
 
 The first History static graph rejects two new fixture calls: the shared payment

@@ -6190,5 +6190,13 @@
   "packages/core/tests/history-view.unit.test.ts": {
     "kind": "test",
     "reason": "Historical snapshot freezing and exact complete archived-payment correlation boundary tests."
+  },
+  "packages/core/src/history-undo.ts": {
+    "kind": "pure",
+    "reason": "Pinned History undo context, original financial eligibility and exact shared resolution intent preparation without IO."
+  },
+  "packages/core/tests/history-undo.unit.test.ts": {
+    "kind": "test",
+    "reason": "Original History undo identity, explicit reversal, timing/reference/protected/version boundaries and immutability tests."
   }
 }

@@ -1,3 +1,4 @@
+export * from "./history-undo.js";
 export * from "./history-view.js";
 export * from "./occurrence-resolution.js";
 export * from "./category-order.js";

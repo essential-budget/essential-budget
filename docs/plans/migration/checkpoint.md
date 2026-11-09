@@ -1,5 +1,41 @@
 # Migration session checkpoint
 
+## History undo preparation verified; continue indexed search (2026-11-08)
+
+Based on **26c0a9f** on **feature/schedule-timing**. The [undo preparation evidence](evidence/06.4-history-undo.md)
+records **2,122 units/218 files**, **234 pure files at per-file four-metric 100%**,
+**1,280 platform cases**, **124 SQL cases/two files**, **twenty smoke cases** and
+**seventeen static/build tasks** passing, including **38 mounted component cases**.
+Inventory is **1,550 handwritten files**. Frontend/shared/hosted migrations remain
+**0.0.119 / 0149 / 0149**. Phase 06 remains In progress; no whole acceptance row
+advances. D1411 preserves the pre-static assertion correction; next unused D1412.
+Existing D1301 stays open. Private exact source/report/artifact bindings and logs
+are under `.local/history-undo/`; its one-shot finalizer has run.
+
+Repository formatting and all nine final root checks pass; the root graph takes
+**10.048s**. Hygiene covers **2,044 source files**, **62 combined web/Edge artifacts**
+and seven exact exceptions. License inventory remains 1,287. The final audit checks
+**fourteen changed files**, **1,588 portable links**, **six implementation hashes**,
+all **234 pure source/report bindings**, **57 browser artifacts** and **zero owned
+disposable databases**. Privacy checks pass. Next unused defect is D1412.
+
+**Exact next action:** record this verified dependency locally, then implement
+indexed History search/read. Read `.local/history-search/current.md` and
+`docs/contracts/search.md`. Preserve stored-language phrase/OR/negation and escaped
+literal fallback, localized money/date/action-timezone forms and stable reachable
+pages. Financial scope revision alone does not pin reindex batches: correlate the
+existing History reindex profile's generation/after_id/completed token as well.
+Add strict pure query/cursor schemas, narrow authorized SQL and the shared adapter,
+with actual reindex, paging and ten-year synthetic performance evidence.
+
+Then mount the retained bilingual History grid, Event/Flow detail, undo, scoped
+filters/grid settings and routes. Use existing owner/journal, pinned original
+versions/actual archived rows, explicit reversal, current authority, exact uncertain
+retry and explicit conflict review. Complete actual browser and matching retained
+visual evidence. Manual/bulk work and encrypted reports follow. Continue website/
+PWA before desktop; GCP and deferred desktop checks remain non-blockers. No remote
+action; original ancestry stays private.
+
 ## History inspection verified; continue pinned undo (2026-11-08)
 
 Based on **eb1090f** on **feature/schedule-timing**. Inventory is **1,548

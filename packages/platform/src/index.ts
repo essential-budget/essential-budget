@@ -1,4 +1,9 @@
 export {
+  historyUndoContext,
+  historyUndoIntent,
+  type HistoryUndoContext,
+} from "@essential-budget/core";
+export {
   historyViewBaseline,
   historyViewPayments,
   type HistoryViewBaseline,
