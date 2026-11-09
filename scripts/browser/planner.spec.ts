@@ -1193,6 +1193,7 @@ test("enlarged Spanish financial tabs keep complete labels and keyboard navigati
     commonEs.categories,
     commonEs.flows,
     commonEs.planner,
+    commonEs.history,
   ]);
   for (const label of await labels.all()) {
     await expect
@@ -1201,17 +1202,20 @@ test("enlarged Spanish financial tabs keep complete labels and keyboard navigati
       )
       .toBe(true);
   }
-  for (const width of [393, 1024, 393]) {
-    await page.setViewportSize({ width, height: 900 });
-    await expect
-      .poll(async () => {
-        const box = await page
-          .locator('ion-segment:visible ion-segment-button[value="planner"]')
-          .boundingBox();
-        return box !== null && box.x >= 0 && box.x + box.width <= width + 1;
-      })
-      .toBe(true);
+  async function expectActiveTabBounds(tab: "planner" | "history") {
+    for (const width of [393, 1024, 393]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect
+        .poll(async () => {
+          const box = await page
+            .locator(`ion-segment:visible ion-segment-button[value="${tab}"]`)
+            .boundingBox();
+          return box !== null && box.x >= 0 && box.x + box.width <= width + 1;
+        })
+        .toBe(true);
+    }
   }
+  await expectActiveTabBounds("planner");
   const categories = page.getByRole("tab", {
     name: commonEs.categories,
     exact: true,
@@ -1224,6 +1228,16 @@ test("enlarged Spanish financial tabs keep complete labels and keyboard navigati
     page.getByRole("treeitem", { name: "Food", exact: true }),
   ).toBeVisible();
   await expect(categories).toHaveAttribute("aria-selected", "true");
+  const history = page.getByRole("tab", {
+    name: commonEs.history,
+    exact: true,
+  });
+  await history.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(new RegExp(`/budgets/${budget}/history$`));
+  await expect(page.getByTestId("history-empty")).toBeVisible();
+  await expect(history).toHaveAttribute("aria-selected", "true");
+  await expectActiveTabBounds("history");
   const planner = page.getByRole("tab", {
     name: commonEs.planner,
     exact: true,

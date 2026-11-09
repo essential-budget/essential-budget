@@ -1,6 +1,17 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1565 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1573 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Mounted History in 06.4
+
+Seven new production UI modules and one browser suite mount and verify History through the existing financial
+session, shared occurrence owner, indexed/archive reads, mutation journal and
+grid-preference store. Inventory is **1,573 handwritten files**; the unchanged
+**238 pure files** retain per-file four-metric 100% across **2,237 units**. The new
+58-case History browser suite covers bilingual behavior, committed SQL writes,
+durable recovery, conflict review, storage failure and authority retirement.
+Static/PWA and matching visual checks pass. Frontend advances to **0.0.121**;
+migrations remain **0151**. See [mounted evidence](../plans/migration/evidence/06.4-history-ui.md).
 
 ## History presentation and preferences in 06.4
 

@@ -2,6 +2,76 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  historyResolvedDate: "Resolved Date",
+  historyDeletedDate: "Deleted Date",
+  historyUndoResolutionAction: "Undo Resolution",
+  historyUndoDeletionAction: "Undo Deletion",
+  historyUndoWill: "This action will:",
+  historyRestorePlanner: "Restore to Planner",
+  historyReverseBalanceHelp:
+    "Adjust your account balance to reverse the transaction.",
+  historyCurrentFlowName: "Current flow: {{name}}",
+  historyNoResolved: "No Resolved Events",
+  historyNoDeleted: "No Deleted Events",
+  historyPaymentCount: "Recorded payments: {{count}}",
+  history: "History",
+  historySearch: "Search History",
+  historyOpening: "Opening history…",
+  historyView: "View History Item",
+  historyTitle: "Event History",
+  historyEvent: "Event",
+  historyEventName: "Event Name",
+  historyAction: "Action",
+  historyResolved: "Resolved",
+  historyDeleted: "Deleted",
+  historyAmount: "Amount",
+  historyActualAmount: "Actual Amount",
+  historyBudgetedAmount: "Budgeted Amount",
+  historyPaid: "Paid",
+  historyActionDate: "Action Date",
+  historyNotes: "Notes",
+  historyDestination: "Transfer to Account",
+  historyFilter: "Filter by Status",
+  historyEmpty: "No History",
+  historyNoResults: "No Matching History",
+  historyEmptyDescription: "Resolved and deleted events appear here.",
+  historyNoResultsDescription:
+    "Try another search or change the status filter.",
+  historyNoStatuses: "Choose a Status",
+  historyNoStatusesDescription: "Select Resolved or Deleted to show history.",
+  historyRefresh: "Refresh History",
+  historyStale: "History changed. Refresh to load the current records.",
+  historyCurrentFlowHelp:
+    "This is the current flow. Its details may differ from the recorded event.",
+  historyMissingFlow:
+    "The original flow is no longer available. Its recorded event details are preserved.",
+  historyRecordedPayments: "These are the payments recorded with this event.",
+  historyUndo: "Undo Action",
+  historyUndoResolution: "Undo Resolution of {{name}}",
+  historyUndoDeletion: "Undo Deletion of {{name}}",
+  historyUndoHelp: "This event will return to the Planner.",
+  historyUndoPayments:
+    "Recorded payments will become active again. Their balance changes will be kept.",
+  historyUndoDeleted: "Account balances will stay the same.",
+  historyReverseBalance: "Reverse Balance Change",
+  historyReverseBalanceOn:
+    "Undo the account balance change made when this event was resolved.",
+  historyReverseBalanceOff:
+    "Keep the account balance change made when this event was resolved.",
+  historyUndoMissingParent:
+    "This event cannot return to the Planner because its original flow or schedule is missing.",
+  historyUndoVersionLimit: "This record cannot accept another version.",
+  historyUndoMissingMarker:
+    "The original event is no longer marked as closed. Refresh before continuing.",
+  historyUndoChangedSchedule:
+    "The original schedule has changed for this event. It cannot be restored safely.",
+  historyUndoChangedReferences:
+    "The original accounts or category have changed. This event cannot be restored safely.",
+  historyUndoProtectedPayment:
+    "A recorded payment is managed by another source and cannot be restored here.",
+  historyUndoChanged:
+    "The event or its flow changed after you opened it. Review the current event and payments before retrying.",
+  historyUndoReview: "Review Current Event",
   transactionDuplicate_one:
     "A transaction with this date and amount is already listed. Save only if this is another payment.",
   transactionDuplicate_other:
@@ -1055,6 +1125,78 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  historyResolvedDate: "Fecha de resolución",
+  historyDeletedDate: "Fecha de eliminación",
+  historyUndoResolutionAction: "Deshacer la resolución",
+  historyUndoDeletionAction: "Deshacer la eliminación",
+  historyUndoWill: "Esta acción hará lo siguiente:",
+  historyRestorePlanner: "Restaurar en el planificador",
+  historyReverseBalanceHelp:
+    "Ajustar el saldo de la cuenta para revertir la transacción.",
+  historyCurrentFlowName: "Flujo actual: {{name}}",
+  historyNoResolved: "No hay eventos resueltos",
+  historyNoDeleted: "No hay eventos eliminados",
+  historyPaymentCount: "Pagos registrados: {{count}}",
+  history: "Historial",
+  historySearch: "Buscar en el historial",
+  historyOpening: "Abriendo el historial…",
+  historyView: "Ver registro del historial",
+  historyTitle: "Historial del evento",
+  historyEvent: "Evento",
+  historyEventName: "Nombre del evento",
+  historyAction: "Acción",
+  historyResolved: "Resuelto",
+  historyDeleted: "Eliminado",
+  historyAmount: "Importe",
+  historyActualAmount: "Importe real",
+  historyBudgetedAmount: "Importe presupuestado",
+  historyPaid: "Pagado",
+  historyActionDate: "Fecha de la acción",
+  historyNotes: "Notas",
+  historyDestination: "Cuenta de destino",
+  historyFilter: "Filtrar por estado",
+  historyEmpty: "No hay historial",
+  historyNoResults: "No hay registros coincidentes",
+  historyEmptyDescription: "Aquí aparecen los eventos resueltos y eliminados.",
+  historyNoResultsDescription:
+    "Prueba otra búsqueda o cambia el filtro de estado.",
+  historyNoStatuses: "Elige un estado",
+  historyNoStatusesDescription:
+    "Selecciona Resuelto o Eliminado para mostrar el historial.",
+  historyRefresh: "Actualizar el historial",
+  historyStale:
+    "El historial cambió. Actualiza para cargar los registros actuales.",
+  historyCurrentFlowHelp:
+    "Este es el flujo actual. Sus detalles pueden diferir del evento registrado.",
+  historyMissingFlow:
+    "El flujo original ya no está disponible. Se conservan los detalles del evento registrado.",
+  historyRecordedPayments: "Estos son los pagos registrados con este evento.",
+  historyUndo: "Deshacer acción",
+  historyUndoResolution: "Deshacer la resolución de {{name}}",
+  historyUndoDeletion: "Deshacer la eliminación de {{name}}",
+  historyUndoHelp: "Este evento volverá al planificador.",
+  historyUndoPayments:
+    "Los pagos registrados volverán a estar activos. Se conservarán sus cambios en los saldos.",
+  historyUndoDeleted: "Los saldos de las cuentas no cambiarán.",
+  historyReverseBalance: "Revertir el cambio de saldo",
+  historyReverseBalanceOn:
+    "Deshacer el cambio de saldo realizado al resolver este evento.",
+  historyReverseBalanceOff:
+    "Conservar el cambio de saldo realizado al resolver este evento.",
+  historyUndoMissingParent:
+    "Este evento no puede volver al planificador porque falta su flujo o calendario original.",
+  historyUndoVersionLimit: "Este registro no puede aceptar otra versión.",
+  historyUndoMissingMarker:
+    "El evento original ya no está marcado como cerrado. Actualiza antes de continuar.",
+  historyUndoChangedSchedule:
+    "El calendario original cambió para este evento. No se puede restaurar de forma segura.",
+  historyUndoChangedReferences:
+    "Las cuentas o la categoría originales cambiaron. Este evento no se puede restaurar de forma segura.",
+  historyUndoProtectedPayment:
+    "Un pago registrado se administra desde otro origen y no se puede restaurar aquí.",
+  historyUndoChanged:
+    "El evento o su flujo cambió después de abrirlo. Revisa el evento y los pagos actuales antes de volver a intentarlo.",
+  historyUndoReview: "Revisar el evento actual",
   transactionDuplicate_one:
     "Ya hay una transacción con esta fecha e importe. Guarda solo si se trata de otro pago.",
   transactionDuplicate_other:

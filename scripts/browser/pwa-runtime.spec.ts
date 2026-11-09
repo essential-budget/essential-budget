@@ -57,18 +57,19 @@ async function waiting(page: Page, context: BrowserContext) {
     Boolean((await navigator.serviceWorker.getRegistration())?.waiting),
   );
 }
-test("opens Planner mode and target links offline using only the static shell", async ({
+test("opens Planner and History links offline using only the static shell", async ({
   page,
   context,
 }) => {
   await context.setOffline(true);
   const budget = "00000000-0000-4000-8000-000000000020";
   for (const suffix of [
-    "/grid",
-    "/calendar?itemId=00000000-0000-4000-8000-000000000051&dueDate=2026-11-09",
+    "/planner/grid",
+    "/history?search=rent",
+    "/planner/calendar?itemId=00000000-0000-4000-8000-000000000051&dueDate=2026-11-09",
   ]) {
     const response = await page.goto(
-      `${origins.get(context)!}/budgets/${budget}/planner${suffix}`,
+      `${origins.get(context)!}/budgets/${budget}${suffix}`,
     );
     expect(response?.status()).toBe(200);
     await expect(page.locator("#root ion-app")).toBeVisible();

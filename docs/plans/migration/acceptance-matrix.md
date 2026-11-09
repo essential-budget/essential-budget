@@ -1,5 +1,21 @@
 # Acceptance and evidence matrix
 
+The [06.4 mounted History](evidence/06.4-history-ui.md) now provides bilingual
+indexed search, frozen Event/current Flow inspection, persistent grid/status
+choices and pinned Undo with durable recovery and explicit conflict review.
+All **2,237 units/222 files**, **238 pure files at per-file four-metric 100%**,
+**264 SQL cases**, **1,302 platform cases**, **227 distinct browser regression cases**,
+**twenty smoke cases** and **seventeen static/build tasks** pass, including 38
+component cases. Original tab-list/test-expectation failures are preserved; the
+corrected complete 52-case Planner suite passes. One existing WebKit installability protocol check is skipped.
+Visual evidence covers 60 reference/current pairs and 60 Spanish captures, with
+16 exact reviewed narrow-screen geometry differences and zero unexpected changes.
+D1424–D1436 and D1438–D1442 are resolved with original findings retained; D1301 and the inherited
+bulk-test finding D1437 remain open. Frontend/shared/hosted migrations are
+**0.0.121 / 0151 / 0151**. Continue atomic Planner moves and remaining manual/bulk
+scope, then encrypted reports. Phase 06 remains In progress; no whole acceptance
+row advances.
+
 The [06.4 History presentation and preferences](evidence/06.4-history-presentation.md)
 retain frozen labels/colors, signed amounts, exact archived-payment totals and
 portable eight-column layouts with explicit status filters. All **2,237 units/222

@@ -17,6 +17,7 @@ import { SessionHome } from "./SessionHome.js";
 import { FlowsPage } from "./FlowsPage.js";
 import { BudgetOpenPage } from "./BudgetOpenPage.js";
 import { PlannerPage } from "./PlannerPage.js";
+import { HistoryPage } from "./HistoryPage.js";
 import { CategoriesPage } from "./CategoriesPage.js";
 import { AccountsPage } from "./AccountsPage.js";
 import { BudgetsPage } from "./BudgetsPage.js";
@@ -82,6 +83,11 @@ export function App({
               exact
               path="/budgets/:budgetId/open"
               component={BudgetOpenPage}
+            />
+            <Route
+              exact
+              path="/budgets/:budgetId/history"
+              component={HistoryPage}
             />
             <Route exact path="/budgets" component={BudgetsPage} />
             <Route path="/budgets/:budgetId/planner" component={PlannerPage} />

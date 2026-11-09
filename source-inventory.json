@@ -6258,5 +6258,37 @@
   "packages/core/src/history-status.ts": {
     "kind": "pure",
     "reason": "Shared History status and canonical filter validation without financial module dependencies."
+  },
+  "apps/web/src/useHistorySearch.ts": {
+    "kind": "effect",
+    "reason": "Scoped History presentation, lifecycle and shared owner interactions; domain decisions use covered core boundaries."
+  },
+  "apps/web/src/useHistoryUndo.ts": {
+    "kind": "effect",
+    "reason": "Scoped History presentation, lifecycle and shared owner interactions; domain decisions use covered core boundaries."
+  },
+  "apps/web/src/HistoryUndoDialog.tsx": {
+    "kind": "component",
+    "reason": "Scoped History presentation, lifecycle and shared owner interactions; domain decisions use covered core boundaries."
+  },
+  "apps/web/src/HistoryDetailDialog.tsx": {
+    "kind": "component",
+    "reason": "Scoped History presentation, lifecycle and shared owner interactions; domain decisions use covered core boundaries."
+  },
+  "apps/web/src/HistoryView.tsx": {
+    "kind": "component",
+    "reason": "Scoped History presentation, lifecycle and shared owner interactions; domain decisions use covered core boundaries."
+  },
+  "apps/web/src/HistoryPage.tsx": {
+    "kind": "component",
+    "reason": "Scoped History presentation, lifecycle and shared owner interactions; domain decisions use covered core boundaries."
+  },
+  "apps/web/src/grid/HistoryGrid.tsx": {
+    "kind": "component",
+    "reason": "Scoped History presentation, lifecycle and shared owner interactions; domain decisions use covered core boundaries."
+  },
+  "scripts/browser/history.spec.ts": {
+    "kind": "test",
+    "reason": "Real SQL-backed History inspection, portable filters and undo browser journeys."
   }
 }

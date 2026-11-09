@@ -28,6 +28,7 @@ import { DelayedSpinner } from "./components/DelayedSpinner.js";
 import { CategoriesView } from "./CategoriesView.js";
 import { FlowsView } from "./FlowsView.js";
 import { PlannerView } from "./PlannerView.js";
+import { HistoryView } from "./HistoryView.js";
 import { AccountsView } from "./AccountsView.js";
 
 function ActiveFinancial({
@@ -41,7 +42,7 @@ function ActiveFinancial({
   ready: ReturnType<BrowserSession["ready"]>;
   budgetId: string;
   active: boolean;
-  kind: "accounts" | "categories" | "flows" | "planner" | "open";
+  kind: "accounts" | "categories" | "flows" | "planner" | "history" | "open";
 }) {
   const {
     budgetEntry,
@@ -240,7 +241,8 @@ function ActiveFinancial({
                   (next === "accounts" ||
                     next === "categories" ||
                     next === "flows" ||
-                    next === "planner") &&
+                    next === "planner" ||
+                    next === "history") &&
                   next !== kind
                 )
                   navigate(`/budgets/${budgetId}/${next}`);
@@ -257,6 +259,9 @@ function ActiveFinancial({
               </IonSegmentButton>
               <IonSegmentButton value="planner">
                 <IonLabel>{t("planner")}</IonLabel>
+              </IonSegmentButton>
+              <IonSegmentButton value="history">
+                <IonLabel>{t("history")}</IonLabel>
               </IonSegmentButton>
             </IonSegment>
           )
@@ -347,6 +352,16 @@ function ActiveFinancial({
               query={query}
               onFilteredCount={setFilteredCount}
             />
+          ) : kind === "history" ? (
+            <HistoryView
+              controller={controller}
+              key={budgetId + ":" + entry.entry!.scopeRevision}
+              store={occurrenceOwner.collection!}
+              convergence={occurrenceOwner.convergence}
+              currency={budget.currency}
+              query={query}
+              onFilteredCount={setFilteredCount}
+            />
           ) : (
             <PlannerView
               controller={controller}
@@ -374,7 +389,9 @@ function ActiveFinancial({
                       ? "categoryOpening"
                       : kind === "flows"
                         ? "flowOpening"
-                        : "plannerOpening",
+                        : kind === "history"
+                          ? "historyOpening"
+                          : "plannerOpening",
               )}
             />
           )
@@ -392,7 +409,7 @@ function FinancialSession({
   controller: BrowserSession;
   budgetId: string;
   active: boolean;
-  kind: "accounts" | "categories" | "flows" | "planner" | "open";
+  kind: "accounts" | "categories" | "flows" | "planner" | "history" | "open";
 }) {
   const state = useBrowserSnapshot(controller);
   const { t } = useTranslation();
@@ -417,7 +434,7 @@ function FinancialSession({
 export function FinancialPage({
   kind,
 }: {
-  kind: "accounts" | "categories" | "flows" | "planner" | "open";
+  kind: "accounts" | "categories" | "flows" | "planner" | "history" | "open";
 }) {
   const browser = useBrowserSession();
   const { budgetId } = useParams<{ budgetId: string }>();

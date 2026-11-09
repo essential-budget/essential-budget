@@ -1,5 +1,16 @@
 # Open defects
 
+## D1437: Inherited bulk-operation tests accept an absent endpoint
+
+Read-only reference review for the remaining 06.4 bulk scope finds that the
+bulk-event success case accepts either HTTP 200 or 404, and may return before
+asserting behavior when setup creates no flows. Its access case also accepts 404.
+These checks cannot establish that the requested operation exists or commits the
+intended financial changes. Preserve this finding when adapting T0088; require
+successful setup, the exact supported result, authoritative financial state and
+permission/rollback assertions. No replacement bulk-operation acceptance is claimed
+from the inherited test names or tolerant assertions. The reference is unchanged.
+
 ## D1332: Unpublished ancestry contains personal author metadata
 
 The initial remote-publication audit identifies configured personal author

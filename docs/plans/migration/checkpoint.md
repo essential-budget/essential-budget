@@ -1,5 +1,58 @@
 # Migration session checkpoint
 
+## Mounted History verified; continue Planner moves and bulk scope (2026-11-09)
+
+Based on **bb813a9** on **feature/schedule-timing**. The
+[mounted History evidence](evidence/06.4-history-ui.md) records **2,237 units/222
+files**, **238 pure files at per-file four-metric 100%**, **264 SQL cases/five
+files**, **1,302 platform cases/116 files**, **227 distinct browser regression cases**,
+**twenty smoke cases** and **seventeen static/build tasks**, including 38 component
+cases. Original tab-list/test-expectation failures are preserved; the corrected
+complete 52-case Planner suite passes. One existing protocol-specific WebKit installability case is skipped.
+Inventory is **1,573 handwritten files**. Frontend/shared/hosted migrations are
+**0.0.121 / 0151 / 0151**; preserve both automatic frontend advances.
+
+History now supports indexed bilingual search, persisted columns/statuses, frozen
+Event detail, current Flow detail and actual archived payments. Undo pins the
+original identities, versions, payments and reversal choice through unknown
+outcomes, offline recovery, different selection and reload. Explicit conflict
+review reads current rows before a new command. Only empty resolved events allow
+balance reversal; paid/deleted events restore original payments without repeating
+balance effects. Revocation/sign-out and retired reads cannot publish old detail.
+
+Visual comparison passes 60 reference/current pairs and 60 Spanish captures at
+393/1024/1440 px, both themes and 100%/200% text. Sixteen exact geometry differences
+in two phone/enlarged-text Event pairs are reviewed accessible stacking; all bounds
+pass and there are no unexpected differences. This compares adapted retained
+markup and actual current components, not a full reference application or hosted
+service. Private evidence/bindings are under `.local/history-mounted/`.
+D1424–D1436 and D1438–D1442 are resolved with original failures preserved. D1301 stays open;
+unchanged Planner success does not establish its root cause. D1437 records weak
+inherited bulk assertions; next unused defect D1443. Phase 06 remains In progress.
+
+Repository formatting and all nine final root checks pass. Hygiene covers
+**2,074 source files**, **63 combined web/Edge artifacts** and seven exact exceptions.
+The final audit verifies **30 changed files**, **1,648 portable links**, **20
+implementation hashes**, all **238 pure source/report bindings**, **58 browser
+artifacts**, **268 visual source/report/image artifacts** and **zero owned disposable
+databases**. Rebuilding during the final root gate reproduces the exact browser
+artifact hashes used by the regression and smoke runs. Privacy checks pass.
+D1301 and D1437 remain open; next unused defect is D1443.
+
+**Exact next action:** implement pure Planner move preparation and the authoritative atomic date/rank
+batch. Reuse exact decimal ordering, date-only utilities, original schedule
+identity and the complete occurrence owner. Preserve hidden peers, financial-type
+priority and all unrelated fields/payments. Follow with receipt correlation,
+durable original intent, shared owner, retained grid/calendar controls and actual
+SQL-backed recovery/conflict/authority evidence. Research is in
+`.local/planner-move/design.md`.
+
+Reconcile manual History scope with the retained existing-occurrence create/Undo
+behavior; no arbitrary editor is established by the reference. Keep matched bulk
+transactions and their source/receipt dependencies explicit in phases 06/09.
+Continue encrypted reports and remaining website/PWA work before desktop. GCP and
+deferred desktop validation are not blockers. No remote action is authorized.
+
 ## History presentation and preferences verified; mount History (2026-11-08)
 
 Based on **3f9dff0** on **feature/schedule-timing**. The

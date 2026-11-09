@@ -74,8 +74,8 @@ in history after confirmation. Any recorded payments are archived, and their
 existing account balance changes remain in place. Check the event name and number
 in the confirmation. If the event changed, review its current values and payments
 before retrying. If the result is unconfirmed, **Try again** checks the original
-request; you can also recover it from Planner after reopening the app. History
-viewing and undo controls are still being implemented.
+request; you can also recover it from Planner after reopening the app. Open
+[History](history.md) to inspect recorded events and undo eligible actions.
 
 **Grid Settings** also lets you show, hide and reorder columns, choose flexible
 or fixed widths, automatically size columns, and reset the current layout.
@@ -173,8 +173,8 @@ y sus cambios de saldo existentes se conservan. Comprueba el nombre y el número
 del evento en la confirmación. Si el evento cambió, revisa sus valores actuales y
 pagos antes de reintentar. Si el resultado no está confirmado, **Reintentar** comprueba
 la solicitud original; también puedes recuperarla desde el planificador al volver
-a abrir la aplicación. La consulta del historial y los controles para deshacer
-siguen en desarrollo.
+a abrir la aplicación. Abre [Historial](history.md#historial) para consultar los
+eventos registrados y deshacer las acciones permitidas.
 
 **Ajustes de la tabla** también permite mostrar, ocultar y ordenar columnas,
 elegir anchos flexibles o fijos, ajustar los anchos automáticamente y restablecer

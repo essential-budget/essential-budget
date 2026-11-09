@@ -1,5 +1,235 @@
 # Resolved defects
 
+## D1442: Global animation suppression produces blank History modal captures
+
+The third full visual run passes its pre-capture geometry checks, but direct
+inspection of the wide dark Flow image finds only a flat background. Applying
+the screenshot API's global finite-animation suppression does not preserve the
+visible modal during capture. Preserve `visual-verified-third/` and its reports;
+the reported geometry result is not accepted as screenshot evidence. Keep the
+explicit selected-tab assertion, wait for segment transitions through their actual
+animation lifecycle, and capture normally. Add image-content validation so a
+blank image cannot pass solely because earlier DOM measurements were valid. No
+application source, behavioral assertion or visual expectation is changed.
+
+Resolution: The harness captures normally after selected-tab and actual segment-transition readiness. All 252 final images pass the new high-contrast content check; the same check rejects all 252 blank third-run images. Direct final screenshot review confirms visible content and the correct selected Flow indicator. Earlier DOM-only geometry success is retained as rejected screenshot evidence. Evidence: `.local/history-mounted/` and [the mounted History record](../plans/migration/evidence/06.4-history-ui.md).
+
+## D1441: Smoke deadlines are interrupted by machine sleep
+
+The post-Planner smoke run records 17 passes and three timeouts: silent-event
+recovery, budget-revocation selection and English recovery-key verification.
+The graph reports 32m39.121s while its controller records 127.094 monotonic
+seconds. File timestamps establish 1,959.231 wall seconds, and the OS power log
+records sleep/dark-wake events inside that interval. Preserve
+`review-second-smoke.txt`, `review-second-smoke-results/` and the sanitized
+`smoke-power-window.json` under `.local/history-mounted/`. Do not interpret this
+interrupted run as passing or extend the original deadlines. Repeat unchanged
+checks while preventing idle sleep for the test process, retain both outcomes,
+and distinguish environment interruption from a demonstrated application fix.
+The fail-fast controller does not start its planned visual stage.
+
+Resolution: OS power-state records establish two sleep intervals inside the failed smoke run. The unchanged twenty-case repeat passes with a process-scoped idle-sleep assertion; source/artifact hashes and original deadlines are unchanged. The interrupted run remains failed evidence. This verifies the awake test execution and does not claim an application-code correction. Evidence: `.local/history-mounted/` and [the mounted History record](../plans/migration/evidence/06.4-history-ui.md).
+
+## D1440: Expanded tab test requires inactive scrolling tabs to be simultaneously visible
+
+The first focused D1439 repeat fails both engines after the corrected label list.
+Its new viewport loop requires both Planner and History to fit at once. The
+retained financial navigation is explicitly scrollable and reveals its active tab;
+the narrow screenshot correctly shows the selected Planner at the viewport edge.
+Preserve `review-focused.txt` and `review-focused-results/`. Keep the original
+Planner resize bounds and check History bounds after keyboard navigation selects
+History. Full labels and actual keyboard activation remain required. This is an
+incorrect added test expectation, not evidence that all tabs should be squeezed
+into one narrow row. No application source or deadline is changed.
+
+Resolution: Viewport checks cover each active tab after actual keyboard navigation, retaining complete labels and the original Planner resize assertions. Both focused cases and the complete Planner suite pass; the retained scrollable navigation and deadlines are unchanged. Evidence: `.local/history-mounted/` and [the mounted History record](../plans/migration/evidence/06.4-history-ui.md).
+
+## D1439: Financial-tab regression still expects the four pre-History labels
+
+The complete mounted regression finishes with 225 passes, two failures and one
+existing protocol-specific skip in 28m21.521s. Both enlarged Spanish tab cases
+expect four labels and reject the newly implemented fifth label, Historial.
+Preserve `gate-second-regression.txt` and both traces/screenshots under
+`.local/history-mounted/gate-second-regression-results/`. Update the exact label
+list, retain full-label and viewport checks, and extend keyboard navigation through
+History before returning to Planner. Rerun the complete Planner suite against the
+unchanged application artifact. The fail-fast controller does not run smoke after
+this failure. Earlier progress reporting that called all Planner cases passing was
+premature; the complete result above is authoritative.
+
+Resolution: The exact Spanish tab list includes History. Keyboard navigation visits History before returning to Planner, and both active tabs retain enlarged resize bounds. Both focused cases and the complete 52-case Planner suite pass on the unchanged application artifact. The original 225-pass/two-failure run is retained. Evidence: `.local/history-mounted/` and [the mounted History record](../plans/migration/evidence/06.4-history-ui.md).
+
+## D1438: History visual capture can record a tab indicator during its transition
+
+Final screenshot review finds Flow content with the Event indicator still visible
+in the first wide/dark capture; the immediately following bottom capture shows
+the settled Flow indicator. The visual harness waits for a snapshot of existing
+animations but does not assert the selected segment or ensure that finite
+component transitions finish before capture. Preserve `visual-verified-second/` and its passing
+content-geometry measurements. Add explicit selected-tab readiness and settled
+animation capture, then repeat the complete comparison. This finding does not
+establish a persistent application selection defect or invalidate unchanged
+SQL/browser behavior; visual closeout remains pending the corrected capture.
+
+Resolution: The visual harness explicitly waits for the selected segment and waits for the actual segment transitions before normal capture. The independent full comparison and direct screenshot review confirm the settled Flow indicator; all prior captures remain preserved. Application source and behavioral assertions are unchanged. Evidence: `.local/history-mounted/` and [the mounted History record](../plans/migration/evidence/06.4-history-ui.md).
+
+## D1436: History revocation test omits its browser-global declaration
+
+The first full graph passes formatting, 2,237 units with all 238 pure files at
+four-metric 100%, the production build and 38 component cases, but its root script
+type gate rejects `window` in the new revocation test. The scripts configuration
+intentionally excludes unrestricted DOM globals. Add the same narrow dispatchEvent
+declaration used by the existing browser suites; retain the unchanged runtime
+assertion. Preserve `gate-first-static.txt`. SQL, platform, regression and smoke
+stages have not run in this graph.
+
+Resolution: The test declares only the dispatchEvent browser capability already used in the suite. Script DOM restrictions remain intact; all seventeen static/build tasks and the actual revocation journey pass. Evidence: `.local/history-mounted/` and [the mounted History record](../plans/migration/evidence/06.4-history-ui.md).
+
+## D1435: Responsive History field widths apply the font scale twice
+
+The first final visual comparison passes all geometry bounds but rejects two
+unreviewed Event differences at 1024 px and 200% text, in both themes. Using
+`8rem` multiplied by the font-scale factor scales an already enlarged root-relative
+unit again, stacking paired fields before necessary. Use the root-relative width
+once and keep the previously reviewed expected comparison unchanged. Preserve
+`visual-verified/` and `visual-verified-comparison.txt`. The guarded command stops
+before the full verification controller starts; none of its planned checks pass
+by implication.
+
+Resolution: The paired fields use 8rem once. The unchanged reviewed expectation passes the independent full 60-pair comparison; wider enlarged views keep their columns. Evidence: `.local/history-mounted/` and [the mounted History record](../plans/migration/evidence/06.4-history-ui.md).
+
+## D1434: Live-edit History fixture mistakes an aborted initial search for current data
+
+The fifth browser graph passes 43 cases and fails three. The English WebKit
+inspection fails because its request-count readiness assertion accepts two initial
+revision-4 searches, one aborted. The archive request still pins revision 4 and
+correctly receives EB_VERSION_CONFLICT; the revision-7 search completes later.
+Wait for the actual committed revision in the fixture instead of counting all
+requests. Preserve the original trace and unchanged five-second assertion.
+
+Resolution: Readiness now observes the actual committed scope revision instead of counting requests. Both bilingual frozen/current detail cases pass in Chromium and WebKit under the unchanged assertion deadline. Evidence: `.local/history-mounted/` and [the mounted History record](../plans/migration/evidence/06.4-history-ui.md).
+
+## D1433: Missing-parent History fixture detaches only one side of an archived identity
+
+The fifth browser graph fails the missing-parent case in both engines. Its direct
+fixture update clears only history.flow_id while the archived payment still has
+the live flow identity. The exact archive validator refuses the inconsistent
+pair, so the intended missing-parent presentation cannot load. Use the actual
+authorized flow-deletion impact/read and command to produce a coherent detached
+archive; retain exact identity validation and all original failure evidence in
+`.local/history-mounted/fifth-browser-results/` and `browser-fifth.txt`.
+
+Resolution: The fixture uses the authorized flow-deletion impact and command, producing coherent detached history/payment identities. Missing-parent inspection and blocked Undo pass in both engines. Evidence: `.local/history-mounted/` and [the mounted History record](../plans/migration/evidence/06.4-history-ui.md).
+
+## D1432: Retained History markup uses incompatible optional and icon props
+
+The presentation adaptation type gate reports four errors: an explicit undefined
+Ionic className conflicts with exact optional properties, and three icon color
+props are unsupported by the shared Icon component. Use the existing supported
+class/style APIs without changing the shared contract. Preserve
+`.local/history-mounted/types-fourth.txt`; rerun the static gate after correction.
+
+Resolution: The retained markup uses supported class/style props. Exact optional types remain enabled; all static/build and mounted browser cases pass. Evidence: `.local/history-mounted/` and [the mounted History record](../plans/migration/evidence/06.4-history-ui.md).
+
+## D1431: A delayed History refresh can reopen a closed inspection
+
+Source review finds `HistoryView.refreshDialog` captures its target before
+awaiting the complete owner refresh, then publishes that target unconditionally.
+Closing or replacing the dialog during the read can reopen the retired inspection.
+Guard publication with the original dialog epoch and request lifetime; verify a
+held refresh after dismissal. Current review must also reject an errored or
+still-refreshing owner before constructing its next baseline.
+
+Resolution: Dialog refresh publication checks the original epoch and request lifetime; current review rejects errored/refreshing owners. Held refresh dismissal and archive retirement pass in both engines. Evidence: `.local/history-mounted/` and [the mounted History record](../plans/migration/evidence/06.4-history-ui.md).
+
+## D1430: Mounted History draft changes retained presentation
+
+The first mounted draft simplifies the retained field layout, inset spacing,
+paired action/due dates, payment cards, current-flow note and undo icon/label/note
+rows. Thirty functional Chromium/WebKit cases pass, but they do not establish
+visual preservation. Restore the retained presentation with the approved frozen
+snapshot, localization, conflict and recovery adaptations, then compare matching
+synthetic views before claiming acceptance.
+
+D1430 visual follow-up: the first thirty phone captures find three Spanish field
+width failures. They also measure a 16 px current list inset versus the retained
+32 px and extra name/notes row heights caused by flex children preventing margin
+collapse. All six undo comparisons have zero measured differences. Preserve
+`visual-first/` and its measurements; restore inset precedence and block field
+layout, and permit translated labels to wrap. No visual acceptance is claimed.
+
+Resolution: Retained field, inset, payment, Flow note and Undo presentation is restored. All 60 matching pairs and 60 Spanish captures pass bounds with 16 exact reviewed phone/enlarged-text stacking differences and zero unexpected differences. Evidence: `.local/history-mounted/` and [the mounted History record](../plans/migration/evidence/06.4-history-ui.md).
+
+## D1429: History local-date fixture leaves the authoritative profile timezone at UTC
+
+The scoped browser diagnostic confirms the locale session uses the stored UTC
+profile despite the browser test's timezone option. The planned previous-day
+assertion requires the profile's explicit New York timezone. Preserve
+`.local/history-mounted/diagnostic-state.txt`. Seed that synthetic profile value
+before bootstrap and keep the actual shared local-date formatting and assertion.
+
+Resolution: The synthetic authoritative user profile explicitly selects the New York timezone. Both languages and engines verify the prior-day action date through the shared formatter. Evidence: `.local/history-mounted/` and [the mounted History record](../plans/migration/evidence/06.4-history-ui.md).
+
+## D1428: History grid lacks a bounded flex viewport and cannot receive row clicks
+
+The second Chromium graph passes both status-filter journeys but both undo cases
+reach the original 45-second deadline while clicking Rent. The trace shows the
+row scrolling beneath the toolbar and the grid container intercepting pointer
+events. A scoped state diagnostic confirms ready data, unchanged revision and a
+complete successful search, ruling out the suspected read retirement. Preserve
+`browser-second.txt`, its traces/screenshots and `diagnostic-state.txt` under
+`.local/history-mounted/`. Give the page a definite height and the grid its own
+bounded flex container, following the existing financial list layout. Keep real
+clicks and original deadlines; verify visible grid geometry and both undo choices.
+
+Resolution: History has a definite page height and a bounded flex grid viewport. Original pointer interactions, geometry bounds and Undo cases pass without deadline changes. Evidence: `.local/history-mounted/` and [the mounted History record](../plans/migration/evidence/06.4-history-ui.md).
+
+## D1427: History live-edit fixture expects revision changes from direct table edits
+
+Both bilingual detail cases in the second Chromium run expect another search call
+after privileged direct name updates, which bypass the normal mutation revision
+contract. Only the initial search runs. Preserve
+`.local/history-mounted/browser-second.txt` and both detail traces. Read the current
+synthetic versions before assuming the authenticated role, then make account,
+category and flow changes through their authorized mutation functions. Preserve
+the real convergence and frozen-label assertions.
+
+Resolution: The fixture performs authorized account/category/flow mutations and waits for the committed financial revision. Frozen labels and current Flow detail pass in both languages and engines. Evidence: `.local/history-mounted/` and [the mounted History record](../plans/migration/evidence/06.4-history-ui.md).
+
+## D1426: History browser seed reads protected tables as an authenticated caller
+
+All six first Chromium journeys fail during fixture setup before opening the
+application. The guarded disposable diagnostic identifies permission denied on
+`flows`: the fixture tries to select command inputs directly from tables after
+assuming the authenticated role. Preserve `.local/history-mounted/browser-first.txt`,
+its browser artifacts and `diagnose-seed.txt`. Build the known synthetic command
+inputs from fixture values, then call the authorized mutation functions. Review
+also finds the resolve inputs need the required explicit null paid date. Keep all
+table restrictions and command validation unchanged; rerun the seed and journeys.
+
+Resolution: Known synthetic input values seed authorized resolution commands with explicit null paid dates. Table grants remain unchanged; all 58 History journeys pass. Evidence: `.local/history-mounted/` and [the mounted History record](../plans/migration/evidence/06.4-history-ui.md).
+
+## D1425: History grid passes a readonly collection to the mutable grid-array prop
+
+The second mounted History static graph passes ten of eleven tasks, then web type
+checking rejects the readonly row array passed to the grid library. Preserve
+`.local/history-mounted/static-second.txt`. Supply a memoized shallow array copy,
+keeping the frozen row objects and actual identities intact. Do not cast away
+readonly or weaken the public presentation type. Verify the corrected build and
+mounted grid behavior.
+
+Resolution: The grid receives a memoized shallow mutable array while retaining immutable actual rows. Types/build and actual mounted selection/paging pass. Evidence: `.local/history-mounted/` and [the mounted History record](../plans/migration/evidence/06.4-history-ui.md).
+
+## D1424: History undo review composes its payment count outside a translation
+
+The first mounted History static graph stops at the localization gate. The conflict
+preview places literal punctuation between a translated label and a payment count.
+Preserve `.local/history-mounted/static-first.txt`. Use one complete English/Spanish
+message with the count interpolation; keep the localization rule unchanged. Verify
+the corrected mounted feature before resolving this finding.
+
+Resolution: The review count uses one complete typed English/Spanish message. The unchanged localization/static gate and both-engine conflict journeys pass. Evidence: `.local/history-mounted/` and [the mounted History record](../plans/migration/evidence/06.4-history-ui.md).
+
 ## D1423: History filter preference dependency pulls financial modules into recovery bundles
 
 The second static graph passes sixteen of seventeen tasks but its artifact privacy
