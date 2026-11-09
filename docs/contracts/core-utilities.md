@@ -1,5 +1,18 @@
 # Core utility contracts
 
+## Shared report presentation
+
+`presentBudgetReportOccurrences` reuses the same private read/receipt/draft assembly
+as Planner. Complete payment-date selection sees calculation-only pending updates,
+resets and grouped moves; original payment context remains intact. Strict committed
+versions and tombstones, newer-read suppression and current authority retain their
+existing owner. The output separates `readRevision` from `latestRevision`, preserves
+actual entity values and frozen History, and contains no fabricated complete read
+or persisted draft identity. `projectReportOccurrences` validates strict calculation
+input before discarding only known window fields for exact ordinal projection.
+The complete-read wrapper and Planner API preserve their contracts. See
+[presentation evidence](../plans/migration/evidence/06.4-report-presentation.md).
+
 ## Deterministic report periods
 
 `getReportPeriodRange` validates `reportPeriodInputSchema` and returns the shared

@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## Shared report presentation verified; continue aggregations (2026-11-09)
+
+Based on **7552214** on **feature/schedule-timing**. The
+[presentation evidence](evidence/06.4-report-presentation.md) records **2,474 units/
+233 files**, **246 pure files at per-file four-metric 100%**, **1,328 platform
+cases**, **66 occurrence browser regressions**, **twenty smoke cases** and **seventeen static/
+build tasks**, including 48 component cases. Inventory is **1,603 handwritten
+files**. Frontend/shared/hosted migrations are **0.0.124 / 0152 / 0152**.
+Phase 06 remains In progress; no whole acceptance row advances. Private bindings
+are under `.local/report-presentation/`; next unused defect is D1464.
+
+The same preparation now feeds Planner and complete payment-date report selection.
+Reads, committed versions/tombstones and original draft checks retain one owner.
+Reports keep read and latest revisions separate and preserve existing financial
+amounts and frozen archives. No new authoritative read or persisted draft ID is introduced. D1463 corrects
+conflict Retry Changes availability during background reads; its deterministic
+red reproduction and corrected repeats/full occurrence suite are preserved.
+The first broad graph remains recorded as 259 passed/one failed. No SQL or
+dependency change is introduced.
+
+**Exact next action:** read `.local/report-presentation/next-scope.md`, review the
+private report aggregation draft, and apply/test it after this verified commit.
+Derive period facts from the full supplied event set before filters. Retain integer
+minor units, frozen history direction, zero calendar bins, occupied pay-period
+bins and unresolved expense urgency/overdue behavior. Then continue data-aware
+navigation, retained chart interactions and encrypted spreadsheet/PDF downloads.
+
+Preserve A119/T0106 hard History deletion, A094/A095 standalone reference replacement,
+T0088/T0111 mappings, D1437 and source-dependent B09/B10 banking Resolve obligations.
+Continue through website/PWA completion. GCP and deferred desktop validation remain
+non-blockers; no remote action is authorized. The one-shot documentation finalizer
+for this slice must not be rerun after completion.
+
 ## Report periods verified; continue shared presentation (2026-11-09)
 
 Based on **c50d060** on **feature/schedule-timing**. The

@@ -6406,5 +6406,9 @@
   "packages/core/tests/report-periods.unit.test.ts": {
     "kind": "test",
     "reason": "Verifies report calendar bounds, pay-period navigation, injected current date, disjoint extrapolation and safe offset boundaries."
+  },
+  "packages/core/tests/report-presentation.unit.test.ts": {
+    "kind": "test",
+    "reason": "Verifies shared report presentation of pending moves, committed receipts, reset payments, stale reads, authority and frozen history."
   }
 }

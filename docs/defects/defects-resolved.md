@@ -1,5 +1,21 @@
 # Resolved defects
 
+## D1463: Occurrence conflict retry is enabled during a background read
+
+The shared report presentation regression run finishes with 259 browser passes and
+one WebKit failure in the transaction conflict retry scenario. The editor remains
+open after Retry Changes; the screenshot shows the bounded retry-later error. The
+trace contains the expected initial version-conflict write but no second write,
+with another complete occurrence read starting around the retry. Source review
+finds that Save refuses a refreshing/incoherent collection while the conflict's
+Retry Changes button does not include that same readiness condition. Keep the
+existing financial/original guards and disable retry until references are ready;
+prove the boundary with a deliberately held read and preserve exact committed
+amount/version/description assertions. Original trace and screenshots remain under
+`.local/report-presentation/first-browser-results/`. The smoke stage did not run.
+
+Resolution: the conflict Retry Changes button now shares the existing reference-readiness guard. A deliberately held complete read fails in both engines before the correction, then twelve focused repeats, all 66 occurrence browser cases and twenty mutation/recovery smoke cases pass with exact financial and version assertions unchanged. Frontend is 0.0.124. The original broad failure and traces remain preserved; see [presentation evidence](../plans/migration/evidence/06.4-report-presentation.md).
+
 ## D1459: Reference pay-period forward navigation repeats the last range
 
 Read-only report review finds that extrapolation beyond the final income date

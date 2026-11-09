@@ -1,6 +1,18 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1602 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+## Shared report presentation in 06.4
+
+One new test file brings the inventory to **1,603 handwritten files**. Fourteen
+new cases cover pending/committed range membership, grouped identities, resets,
+newer reads, tombstones, read-only authority and frozen archives. All **246 pure
+TypeScript files** meet per-file four-metric 100% across **2,474 units**. Existing
+Planner preparation is shared once, with its original output preserved. Full
+platform and pure-source evidence remains bound; corrected occurrence browser
+and mutation smoke checks pass. The new report API remains unmounted. D1463 also
+disables existing conflict retry during a pending read; frontend is 0.0.124. See
+[presentation evidence](../plans/migration/evidence/06.4-report-presentation.md).
+
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1603 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
 
 ## Report period selection in 06.4
 

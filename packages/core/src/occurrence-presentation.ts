@@ -1,3 +1,5 @@
+import { dateRangeSchema } from "./dates.js";
+import { projectReportOccurrences } from "./report-occurrences.js";
 import {
   budgetOccurrenceProjectionInput,
   type BudgetOccurrences,
@@ -27,8 +29,8 @@ function replaceNewer<Row extends { id: string; version: number }>(
   if (row.version > (rows.get(row.id)?.version ?? 0)) rows.set(row.id, row);
 }
 
-/** Display actual receipts and calculation-only drafts without creating a new complete read. */
-export function presentBudgetOccurrences(
+/** One shared receipt/draft assembly for Planner and report calculation. */
+function prepareOccurrencePresentation(
   view: OccurrenceView,
   window: Pick<FlowCalculation, "from" | "until" | "locale">,
 ) {
@@ -148,16 +150,45 @@ export function presentBudgetOccurrences(
     }
     drafts.set(key(command), next);
   }
-  const projection = projectFlowOccurrences({
-    ...calculation,
-    current: { ...calculation.current, changes: [...drafts.values()] },
-  });
   return {
     readRevision: data.scopeRevision,
     latestRevision: state.scopeRevision,
     accounts: presentationAccounts,
     categories: data.categories,
     flows: presentationFlows,
-    ...projection,
+    calculation: {
+      ...calculation,
+      current: { ...calculation.current, changes: [...drafts.values()] },
+    },
   };
 }
+
+/** Display actual receipts and calculation-only drafts without creating a new complete read. */
+export function presentBudgetOccurrences(
+  view: OccurrenceView,
+  window: Pick<FlowCalculation, "from" | "until" | "locale">,
+) {
+  const { calculation, ...presentation } = prepareOccurrencePresentation(
+    view,
+    window,
+  );
+  return { ...presentation, ...projectFlowOccurrences(calculation) };
+}
+
+/** Reports share receipt ownership and drafts while selecting complete payment-date membership. */
+export function presentBudgetReportOccurrences(
+  view: OccurrenceView,
+  rangeInput: unknown,
+  locale: string,
+) {
+  const range = dateRangeSchema.parse(rangeInput);
+  const { calculation, ...presentation } = prepareOccurrencePresentation(view, {
+    from: range.start,
+    until: range.end,
+    locale,
+  });
+  return { ...presentation, ...projectReportOccurrences(calculation, range) };
+}
+export type BudgetReportPresentation = ReturnType<
+  typeof presentBudgetReportOccurrences
+>;

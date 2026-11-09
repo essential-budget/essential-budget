@@ -456,7 +456,7 @@ export function OccurrenceFormDialog({
           description={t("occurrenceChangedSinceOpen")}
           serverName={serverName}
           busy={readingConflict || retrying}
-          retryDisabled={!reviewed || state.recoveryError}
+          retryDisabled={!reviewed || state.recoveryError || referencesBlocked}
           error={conflictError}
           onClose={() => setShowConflict(false)}
           onRefresh={beginConflict}

@@ -1,5 +1,17 @@
 # Migration execution guide
 
+The [06.4 shared report presentation](evidence/06.4-report-presentation.md) now
+reuses Planner's receipt/draft preparation for complete payment-date membership.
+Pending moves, updates/reset, newer reads, tombstones and frozen History preserve
+existing identity and payment rules. All **2,474 units/233 files**, **246 pure
+files at per-file four-metric 100%**, **1,328 platform cases**, **66 occurrence browser
+regressions**, **twenty smoke cases** and **seventeen static/build tasks**, including
+48 component cases, pass. D1463 is corrected with a held read regression; the
+original broad run remains recorded as 259 passed/one failed. Inventory is **1,603 handwritten files**. Frontend/shared/
+hosted migrations are **0.0.124 / 0152 / 0152**. Continue report date facts,
+aggregations/bins, navigation, retained charts and encrypted downloads. Phase 06
+remains In progress; no whole acceptance row advances.
+
 The [06.4 report period dependency](evidence/06.4-report-periods.md) supplies strict
 inclusive calendar and pay-period ranges with explicit current date, safe offsets,
 deduplicated income boundaries and disjoint extrapolation. D1459 is resolved by

@@ -1126,61 +1126,78 @@ for (const reload of [false, true]) {
   });
 }
 
-test("transaction conflict review preserves current unedited fields and retries only the explicit amount", async ({
-  page,
-  context,
-}) => {
-  const realtime = await setup(page, origins.get(context)!);
-  await open(page);
-  await transactionRow(page)
-    .getByRole("button", { name: commonEn.editTransaction, exact: true })
-    .click();
-  await form(page)
-    .getByRole("textbox", { name: commonEn.transactionAmount, exact: true })
-    .fill("6.50");
-  await form(page)
-    .getByRole("button", { name: commonEn.saveTransaction, exact: true })
-    .click();
-  await state!.query(
-    `BEGIN;${claims()}SELECT public.fn_occurrence_save(${json({ command: "occurrence.save", requestId: id(800), budgetId: budget, flowId: id(51), scheduleId: id(61), position: 1, expectedFlowVersion: 1, change: null, transactions: [{ operation: "update", operationId: id(300), transactionId: id(300), expectedVersion: 1, patch: { amount: 750, description: "Current payment text" } }] })});COMMIT;`,
-  );
-  realtime.broadcast(`eb:v1:budget:${budget}`, "reconcile", {
-    protocolVersion: 1,
-    scope: { kind: "budget", id: budget },
-    reason: "queue-overflow",
-  });
-  await expect(row(page)).toContainText("$5.00");
-  await expect(transactionRow(page)).toContainText("$6.50");
-  await save(page);
-  await expect(conflict(page)).toContainText("Current payment text");
-  await expect(conflict(page)).toContainText("$7.50");
-  await conflict(page)
-    .getByRole("button", { name: commonEn.conflictRetryChanges, exact: true })
-    .click();
-  await expect(form(page)).toHaveCount(0);
-  expect(saves().map((value) => value.expectedFlowVersion)).toEqual([1, 2]);
-  expect(saves()[1]).toMatchObject({
-    change: null,
-    transactions: [
-      {
-        operation: "update",
-        transactionId: id(300),
-        expectedVersion: 2,
-        patch: { amount: 650 },
-      },
-    ],
-  });
-  expect(
+for (const duringRead of [false, true]) {
+  test(`transaction conflict review preserves current unedited fields and retries only the explicit amount${duringRead ? " while another complete read is pending" : ""}`, async ({
+    page,
+    context,
+  }) => {
+    const realtime = await setup(page, origins.get(context)!);
+    await open(page);
+    await transactionRow(page)
+      .getByRole("button", { name: commonEn.editTransaction, exact: true })
+      .click();
+    await form(page)
+      .getByRole("textbox", { name: commonEn.transactionAmount, exact: true })
+      .fill("6.50");
+    await form(page)
+      .getByRole("button", { name: commonEn.saveTransaction, exact: true })
+      .click();
     await state!.query(
-      `SELECT jsonb_build_object('amount',amount,'description',description,'version',version,'balance',(SELECT balance FROM public.accounts WHERE id='${id(30)}')) FROM public.transactions WHERE id='${id(300)}';`,
-    ),
-  ).toEqual({
-    amount: 650,
-    description: "Current payment text",
-    version: 3,
-    balance: 9850,
+      `BEGIN;${claims()}SELECT public.fn_occurrence_save(${json({ command: "occurrence.save", requestId: id(800), budgetId: budget, flowId: id(51), scheduleId: id(61), position: 1, expectedFlowVersion: 1, change: null, transactions: [{ operation: "update", operationId: id(300), transactionId: id(300), expectedVersion: 1, patch: { amount: 750, description: "Current payment text" } }] })});COMMIT;`,
+    );
+    realtime.broadcast(`eb:v1:budget:${budget}`, "reconcile", {
+      protocolVersion: 1,
+      scope: { kind: "budget", id: budget },
+      reason: "queue-overflow",
+    });
+    await expect(row(page)).toContainText("$5.00");
+    await expect(transactionRow(page)).toContainText("$6.50");
+    await save(page);
+    await expect(conflict(page)).toContainText("Current payment text");
+    await expect(conflict(page)).toContainText("$7.50");
+    const retry = conflict(page).getByRole("button", {
+      name: commonEn.conflictRetryChanges,
+      exact: true,
+    });
+    if (duringRead) {
+      state!.holdNext("fn_budget_occurrences_read");
+      realtime.broadcast(`eb:v1:budget:${budget}`, "reconcile", {
+        protocolVersion: 1,
+        scope: { kind: "budget", id: budget },
+        reason: "queue-overflow",
+      });
+      await expect.poll(() => state!.waiting()).toBe(true);
+      await expect(retry).toBeDisabled();
+      expect(saves()).toHaveLength(1);
+      await expect(transactionRow(page)).toContainText("$6.50");
+      state!.release();
+    }
+    await retry.click();
+    await expect(form(page)).toHaveCount(0);
+    expect(saves().map((value) => value.expectedFlowVersion)).toEqual([1, 2]);
+    expect(saves()[1]).toMatchObject({
+      change: null,
+      transactions: [
+        {
+          operation: "update",
+          transactionId: id(300),
+          expectedVersion: 2,
+          patch: { amount: 650 },
+        },
+      ],
+    });
+    expect(
+      await state!.query(
+        `SELECT jsonb_build_object('amount',amount,'description',description,'version',version,'balance',(SELECT balance FROM public.accounts WHERE id='${id(30)}')) FROM public.transactions WHERE id='${id(300)}';`,
+      ),
+    ).toEqual({
+      amount: 650,
+      description: "Current payment text",
+      version: 3,
+      balance: 9850,
+    });
   });
-});
+}
 
 test("protected transactions remain inspectable while another manual payment saves", async ({
   page,

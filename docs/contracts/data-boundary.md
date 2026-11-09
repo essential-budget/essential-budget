@@ -1,5 +1,18 @@
 # Database and platform data boundary
 
+## Shared report presentation
+
+`presentBudgetReportOccurrences` reuses the same private read/receipt/draft assembly
+as Planner. Complete payment-date selection sees calculation-only pending updates,
+resets and grouped moves; original payment context remains intact. Strict committed
+versions and tombstones, newer-read suppression and current authority retain their
+existing owner. The output separates `readRevision` from `latestRevision`, preserves
+actual entity values and frozen History, and contains no fabricated complete read
+or persisted draft identity. `projectReportOccurrences` validates strict calculation
+input before discarding only known window fields for exact ordinal projection.
+The complete-read wrapper and Planner API preserve their contracts. See
+[presentation evidence](../plans/migration/evidence/06.4-report-presentation.md).
+
 Status: G2 established in slice 01.2. Slice 01.3 implements the [core primitives and calculation contracts](core-utilities.md), including inferred Zod shapes, money/date conversion, schedules and occurrence projections. The aggregate shapes below remain normative feature requirements, not claims of complete persisted-entity schemas. Phase 02.1 now generates catalog-checked raw database types; 02.2 implements a [strict session bootstrap](identity-bootstrap.md) and checks real SQL and hosted responses against it. Budget/account/category/flow/manual transaction/occurrence override/resolution command RPCs exist for their scoped contracts below; the new phase 03.1 shared adapter scenario exercises all seven mutation families against committed SQL with independent financial readback. Complete feature, native and packaged adapter conformance remains pending.
 
 ## Report occurrence presentation
