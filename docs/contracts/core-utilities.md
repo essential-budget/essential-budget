@@ -1,5 +1,13 @@
 # Core utility contracts
 
+## Complete report forecast composition
+
+`prepareReportForecast` reuses shared occurrence presentation, ordinal selection,
+labels, date facts and prepared balances. A finite open horizon retains all
+recorded archives and complete unfiltered anchors. Period changes reuse this
+result. Nested open events and payments are frozen through the shared detached
+parser. See [forecast verification](../plans/migration/evidence/06.4-report-forecast.md).
+
 ## Prepared report balances
 
 `prepareReportBalances` reuses the shared running calculator once for a coherent

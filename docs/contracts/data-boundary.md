@@ -1,5 +1,14 @@
 # Database and platform data boundary
 
+## Complete report forecast ownership
+
+Platform exposes `prepareReportForecast` and its inferred result type from core.
+The existing coherent occurrence view remains the only read/receipt/draft owner.
+Forecast preparation retains all History while selecting finite open events;
+complete date facts precede visibility filters. Neither immutable display rows
+nor prepared balances grant mutation authority. See
+[forecast evidence](../plans/migration/evidence/06.4-report-forecast.md).
+
 ## Prepared report balance projection
 
 Platform exposes `prepareReportBalances`, `reportBalancePeriod` and inferred

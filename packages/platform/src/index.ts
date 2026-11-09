@@ -1,4 +1,8 @@
 export {
+  prepareReportForecast,
+  type ReportForecast,
+} from "@essential-budget/core";
+export {
   prepareReportBalances,
   reportBalancePeriod,
   type ReportBalances,

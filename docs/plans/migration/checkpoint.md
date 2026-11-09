@@ -1,5 +1,29 @@
 # Migration session checkpoint
 
+## Complete report forecast verified; mount retained charts (2026-11-09)
+
+Based on **57e985d** on **feature/schedule-timing**. The
+[forecast evidence](evidence/06.4-report-forecast.md) records **2,565 units/238 files**,
+**251 pure files at per-file four-metric 100%**, **seventeen static/build tasks**,
+including fifty components, and **twenty Chromium smoke cases**. Inventory is
+**1,615 handwritten files**. Frontend/shared/hosted migrations remain
+**0.0.125 / 0152 / 0153**. Phase 06.4 remains In progress; no whole acceptance row
+advances. Private bindings and failed/passing logs are under
+`.local/report-forecast/`. D1469 is corrected; next unused defect D1470.
+
+**Exact next action:** mount retained report controls and account-balance D3
+interactions through FinancialPage's existing lifetime. Memoize
+`prepareReportForecast` by coherent view/options and reuse its full date facts,
+frozen rows and balances across periods/visibility. Include more than five
+accounts, carried empty ranges, resizing, hidden/visible transitions, actual
+animation updates and keyboard/pointer behavior in mounted evidence. Preserve
+scoped preference persistence and shared committed editing/History inspection.
+Then continue the other retained charts and encrypted spreadsheet/PDF delivery.
+
+Preserve A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10.
+Continue website/PWA work; GCP and deferred desktop validation remain non-blockers.
+No remote action is authorized. The completed one-shot finalizer must not run again.
+
 ## Report balance data verified; continue complete report composition (2026-11-09)
 
 Based on **00686c9** on **feature/schedule-timing**. The

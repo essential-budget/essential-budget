@@ -6449,6 +6449,14 @@
   },
   "packages/core/tests/report-balances.unit.test.ts": {
     "kind": "test",
-    "reason": "Verifies retained-history navigation, exact inclusive bounds, unresolved membership, full-budget anchors, current-period limits and adjacent calculation errors."
+    "reason": "Verifies complete visible account totals, carried balance periods, transfer visibility, payment states, immutable preparation and financial failure boundaries"
+  },
+  "packages/core/src/report-forecast.ts": {
+    "kind": "pure",
+    "reason": "Compose coherent finite open forecasts, complete retained History, frozen display rows, unfiltered date facts and prepared balances through shared owners"
+  },
+  "packages/core/tests/report-forecast.unit.test.ts": {
+    "kind": "test",
+    "reason": "Verifies complete report composition, archived and moved-in anchors, overdue bills, shared receipt/draft fencing, immutable data and reusable period selection"
   }
 }

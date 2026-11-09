@@ -1,3 +1,4 @@
+import { dateOnlySchema } from "./primitives.js";
 import { dateRangeSchema } from "./dates.js";
 import { projectReportOccurrences } from "./report-occurrences.js";
 import {
@@ -192,3 +193,27 @@ export function presentBudgetReportOccurrences(
 export type BudgetReportPresentation = ReturnType<
   typeof presentBudgetReportOccurrences
 >;
+
+/** Prepare open events through a finite forecast while retaining every recorded archive. */
+export function presentBudgetReportForecast(
+  view: OccurrenceView,
+  untilInput: unknown,
+  locale: string,
+) {
+  const until = dateOnlySchema.parse(untilInput);
+  const { calculation, ...presentation } = prepareOccurrencePresentation(view, {
+    from: null,
+    until,
+    locale,
+  });
+  const { openOccurrences } = projectReportOccurrences(calculation, {
+    start: "0001-01-01",
+    end: until,
+  });
+  return {
+    ...presentation,
+    forecastEnd: until,
+    openOccurrences,
+    history: calculation.history,
+  };
+}

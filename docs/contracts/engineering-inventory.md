@@ -1,5 +1,14 @@
 # Engineering inventory
 
+## Complete report forecast in 06.4
+
+One pure composition module and its test bring inventory to **1,615 handwritten
+files**. All **251 pure TypeScript files** meet per-file four-metric 100% across
+**2,565 units**. Ten new cases exercise coherent complete projections, retained
+archives, full date facts, overdue bills, shared receipts/drafts and immutable
+reusable preparation. No SQL, dependency or mounted UI change occurs. See
+[forecast evidence](../plans/migration/evidence/06.4-report-forecast.md).
+
 ## Report balance data in 06.4
 
 One pure module and its test bring inventory to **1,613 handwritten files**.

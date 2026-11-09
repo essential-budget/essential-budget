@@ -1,5 +1,19 @@
 # Resolved defects
 
+## D1469: Report display rows leave nested open occurrences mutable
+
+The complete report forecast regression finds that report display rows freeze
+their outer metadata while retaining a newly parsed, mutable open occurrence.
+A consumer can mutate the displayed occurrence independently of the frozen
+forecast projection and prepared balances. The third focused run preserves the
+failing nested-freeze assertion under `.local/report-forecast/third-unit.txt`.
+The existing report-view adapter has the same open-event construction. Reuse the
+shared detached-value freezer for the complete nested occurrence, including
+payments, without changing historical snapshots or financial calculations.
+Correction and verification remain pending.
+
+Resolution: Shared bounded and complete report display rows now detach and freeze the nested open occurrence and payment data through the existing parser. The focused regression and all 2,565 units pass, with 251 pure files at per-file four-metric 100%. Static/build/privacy and mutation smoke gates pass. Financial and historical calculations are unchanged. See [forecast evidence](../plans/migration/evidence/06.4-report-forecast.md).
+
 ## D1468: Reference balance chart resets an empty later period to original balances
 
 Read-only account-balance chart review finds a synthetic start point initialized

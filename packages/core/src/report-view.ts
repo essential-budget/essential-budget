@@ -1,3 +1,5 @@
+import { parseFrozenOccurrenceValue } from "./budget-occurrence-state.js";
+import { occurrenceSchema } from "./occurrences.js";
 import {
   initialCategoryRecords,
   optimisticCategoryRows,
@@ -8,7 +10,10 @@ import {
   defaultHistoryCategoryColor,
 } from "./category-color.js";
 import { freezeHistoryEntity } from "./history-view.js";
-import { presentBudgetReportOccurrences } from "./occurrence-presentation.js";
+import {
+  presentBudgetReportOccurrences,
+  type BudgetReportPresentation,
+} from "./occurrence-presentation.js";
 import type { OccurrenceView } from "./occurrence-state.js";
 import { reportEvents } from "./report-data.js";
 
@@ -29,6 +34,18 @@ export function createReportView(
   dark: boolean,
 ) {
   const presentation = presentBudgetReportOccurrences(view, range, locale);
+  return {
+    ...presentation,
+    rows: reportPresentationRows(view, presentation, dark),
+  };
+}
+
+/** Internal display adapter shared by bounded reports and complete forecast preparation. */
+export function reportPresentationRows(
+  view: Pick<OccurrenceView, "data">,
+  presentation: Omit<BudgetReportPresentation, "range">,
+  dark: boolean,
+) {
   const accounts = new Map(presentation.accounts.map((row) => [row.id, row]));
   const categoryRows = optimisticCategoryRows(
     initialCategoryRecords({
@@ -58,11 +75,15 @@ export function createReportView(
         color: defaultHistoryCategoryColor(history.categorySnapshot, dark),
       });
     }
-    const occurrence = event.occurrence;
+    const occurrence = parseFrozenOccurrenceValue(
+      occurrenceSchema,
+      event.occurrence,
+    );
     // Shared complete snapshot and projection establish all same-budget references.
     const category = categories.get(occurrence.categoryId)!;
     return Object.freeze({
       ...event,
+      occurrence,
       name: occurrence.name,
       description: occurrence.description,
       account: accountLabel(accounts.get(occurrence.accountId)!),
@@ -81,7 +102,7 @@ export function createReportView(
       color: color(category),
     });
   });
-  return { ...presentation, rows: Object.freeze(rows) };
+  return Object.freeze(rows);
 }
 export type ReportView = ReturnType<typeof createReportView>;
 export type ReportViewRow = ReportView["rows"][number];

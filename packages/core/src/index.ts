@@ -1,4 +1,8 @@
 export {
+  prepareReportForecast,
+  type ReportForecast,
+} from "./report-forecast.js";
+export {
   prepareReportBalances,
   reportBalancePeriod,
   type ReportBalances,

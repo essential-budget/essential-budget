@@ -1,5 +1,15 @@
 # Acceptance and evidence matrix
 
+The [06.4 complete report forecast](evidence/06.4-report-forecast.md) composes
+finite open events, all retained History, unfiltered date facts, frozen labels
+and reusable balances through the existing shared owner. D1469's mutable nested
+open-event data is corrected. All **2,565 units/238 files**, **251 pure files at
+per-file four-metric 100%**, **seventeen static/build tasks**, including fifty
+components, and **twenty Chromium smoke cases** pass. Inventory is **1,615
+handwritten files**. Frontend/shared/hosted migrations remain
+**0.0.125 / 0152 / 0153**. Continue mounted retained charts and encrypted downloads.
+Phase 06.4 remains In progress; no whole acceptance row advances.
+
 The [06.4 report balance dependency](evidence/06.4-report-balances.md) calculates
 one complete open timeline and selects inclusive periods with carried balances.
 Every visible account participates, and hidden transfer endpoints remain correct.
