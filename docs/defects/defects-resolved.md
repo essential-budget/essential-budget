@@ -1,5 +1,26 @@
 # Resolved defects
 
+## D1462: Long pay-period report bins extend beyond the selected period
+
+Read-only extraction of the reference aggregation function, with an explicit UTC
+date-helper shim and synthetic daily data, reproduces an out-of-range final bin.
+Sixteen occupied days from June 1 through June 16, with June 17 as the exclusive
+period end, produce a last bin labeled June 15 through June 21. Its two events are
+inside the period, but the bin extent includes five days outside it. Preserve the
+occupied-day threshold and week grouping while clamping the displayed final bin
+to the actual selected interval in the replacement. The original source remains
+unchanged. Private reproduction is
+`.local/report-aggregates/reference-bin-probe.json`. A private replacement draft
+has an isolated boundary assertion; integration, full coverage and actual report
+UI evidence remain pending. This is not a completed report acceptance claim.
+
+Resolution: the replacement report aggregation clamps the last occupied pay-period
+week to the selected inclusive end. Integrated tests retain the sixteen-date
+threshold, sparse week ordinals and exact totals, and the complete pure coverage,
+static/build and mutation smoke gates pass. The reference remains unchanged.
+Report UI integration remains pending; see
+[aggregation evidence](../plans/migration/evidence/06.4-report-aggregates.md).
+
 ## D1463: Occurrence conflict retry is enabled during a background read
 
 The shared report presentation regression run finishes with 259 browser passes and

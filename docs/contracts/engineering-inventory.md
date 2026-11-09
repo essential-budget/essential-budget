@@ -1,5 +1,14 @@
 # Engineering inventory
 
+## Report aggregation in 06.4
+
+One pure module and its test file bring the inventory to **1,605 handwritten
+files**. All **247 pure TypeScript files** meet per-file four-metric 100% across
+**2,497 unit cases**. The new 23 cases cover stable/frozen identities, retained bins,
+long-range totals, effective amounts, overflow and unresolved expense summaries.
+No dependency, UI, SQL or migration change is introduced. See
+[aggregation evidence](../plans/migration/evidence/06.4-report-aggregates.md).
+
 ## Shared report presentation in 06.4
 
 One new test file brings the inventory to **1,603 handwritten files**. Fourteen
@@ -12,7 +21,7 @@ and mutation smoke checks pass. The new report API remains unmounted. D1463 also
 disables existing conflict retry during a pending read; frontend is 0.0.124. See
 [presentation evidence](../plans/migration/evidence/06.4-report-presentation.md).
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1603 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1605 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
 
 ## Report period selection in 06.4
 

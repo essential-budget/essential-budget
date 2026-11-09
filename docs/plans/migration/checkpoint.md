@@ -1,5 +1,32 @@
 # Migration session checkpoint
 
+## Report aggregation verified; continue navigation (2026-11-09)
+
+Based on **0062e70** on **feature/schedule-timing**. The
+[aggregation evidence](evidence/06.4-report-aggregates.md) records **2,497 units/
+234 files**, **247 pure files at per-file four-metric 100%**, **seventeen static/
+build tasks**, including 48 component cases, and **twenty mutation/recovery smoke
+cases**. Inventory is **1,605 handwritten files**. Frontend/shared/hosted migrations
+remain **0.0.124 / 0152 / 0152**. Phase 06 remains In progress. Private bindings are
+under `.local/report-aggregates/`; next unused defect is D1464.
+
+Shared report facts, safe integer totals, retained bins and unresolved expense
+summaries preserve original actionable occurrences and frozen History. D1462 is
+corrected by clamping the final pay-period bin. The new helpers remain unmounted;
+this is not report UI or whole-feature acceptance evidence.
+
+**Exact next action:** read `.local/report-aggregates/navigation-disposition.md`
+and implement/test report navigation using complete date facts and shared period
+ranges. Preserve the repeated synthetic-period guard, any-future versus next-period
+checks and data filters. Replace the obsolete five-year retention cutoff with
+actual retained-data/calendar bounds. Then mount retained localized charts and
+encrypted spreadsheet/PDF downloads.
+
+Preserve A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10
+obligations. Continue website/PWA work; GCP and deferred desktop validation remain
+non-blockers. No remote action is authorized. The one-shot finalizer must not be
+rerun after completion.
+
 ## Shared report presentation verified; continue aggregations (2026-11-09)
 
 Based on **7552214** on **feature/schedule-timing**. The

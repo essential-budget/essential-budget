@@ -1,5 +1,17 @@
 # Acceptance and evidence matrix
 
+The [06.4 report aggregation dependency](evidence/06.4-report-aggregates.md)
+preserves integer totals, frozen archive direction, payment-date membership,
+calendar/occupied pay-period bins and unresolved expense urgency. D1462's final
+bin overrun is corrected in the replacement calculation; report UI remains pending.
+All **2,497 units/234 files**, **247 pure files at per-file four-metric 100%**,
+**seventeen static/build tasks**, including 48 component cases, and **twenty
+mutation/recovery smoke cases** pass. Ten-year checks preserve 12,000 identities
+and exact totals. Inventory is **1,605 handwritten files**. Frontend/shared/hosted
+migrations remain **0.0.124 / 0152 / 0152**. Continue data-aware navigation, retained
+charts and encrypted downloads. Phase 06 remains In progress; no whole acceptance
+row advances.
+
 The [06.4 shared report presentation](evidence/06.4-report-presentation.md) now
 reuses Planner's receipt/draft preparation for complete payment-date membership.
 Pending moves, updates/reset, newer reads, tombstones and frozen History preserve

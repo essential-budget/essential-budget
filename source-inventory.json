@@ -6410,5 +6410,13 @@
   "packages/core/tests/report-presentation.unit.test.ts": {
     "kind": "test",
     "reason": "Verifies shared report presentation of pending moves, committed receipts, reset payments, stale reads, authority and frozen history."
+  },
+  "packages/core/src/report-data.ts": {
+    "kind": "pure",
+    "reason": "Validates report projections, derives non-deleted date facts, aggregates safe minor-unit totals into retained bins and prepares unresolved expense summaries."
+  },
+  "packages/core/tests/report-data.unit.test.ts": {
+    "kind": "test",
+    "reason": "Verifies archived direction, stable identities, calendar/pay-period bins, overpayments, transfers, deleted rows, urgency, ten-year totals and safe arithmetic."
   }
 }

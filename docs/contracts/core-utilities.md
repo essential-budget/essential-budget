@@ -1,5 +1,17 @@
 # Core utility contracts
 
+## Integer report aggregation
+
+`reportDateFacts`, `reportPeriodData` and `upcomingReportExpenses` validate shared
+projection input, preserve schedule/ordinal identity and retain original open or
+frozen archive sources. Facts precede report filters. Payment dates determine
+membership; safe integer effective open/actual archived amounts determine totals.
+Transfers/deleted rows contribute no income or expense. Calendar bins include zero
+periods; pay periods use occupied days or weeks and clamp the final extent.
+Unresolved expense urgency uses explicit current date and includes supplied overdue
+open bills only for offset zero. These pure helpers remain unmounted. See
+[aggregation evidence](../plans/migration/evidence/06.4-report-aggregates.md).
+
 ## Shared report presentation
 
 `presentBudgetReportOccurrences` reuses the same private read/receipt/draft assembly

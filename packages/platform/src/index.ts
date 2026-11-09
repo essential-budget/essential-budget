@@ -1,4 +1,12 @@
 export {
+  reportDateFacts,
+  reportPeriodData,
+  upcomingReportExpenses,
+  type ReportEvent,
+  type ReportPeriodData,
+  type UpcomingReportExpenses,
+} from "@essential-budget/core";
+export {
   presentBudgetReportOccurrences,
   type BudgetReportPresentation,
 } from "@essential-budget/core";
