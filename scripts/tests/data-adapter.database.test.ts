@@ -1654,121 +1654,211 @@ it("runs every shared data method against actual committed SQL and independent f
       sortOrder: String(index + 1),
     })),
   });
-  const pinnedMove = occurrenceMoveIntent(moveCommand, originalMoveRead);
-  const moved = occurrenceMoveResultSchema.parse(
-    await adapter.mutateOccurrenceMove(session, moveCommand),
+  const moveLifetime = new AbortController();
+  const moveStorage = memoryStorage();
+  const moveJournal = createBrowserOccurrenceJournal(
+    moveStorage,
+    { instance: session.instanceId, user: session.userId },
+    saveBudget,
   );
-  await expect(
-    adapter.mutateOccurrenceMove(session, moveCommand),
-  ).resolves.toEqual(moved);
-  expect(matchesOccurrenceMoveIntent(pinnedMove, moved)).toBe(true);
-  expect(
-    matchesOccurrenceMoveIntent(JSON.parse(JSON.stringify(pinnedMove)), moved),
-  ).toBe(true);
-  expect(
-    moved.entities
-      .filter((row) => row.kind === "flow")
-      .map((row) => row.entity.version),
-  ).toEqual([4]);
-  expect(
-    moved.entities
-      .filter((row) => row.kind === "occurrence-change")
-      .map((row) => ({
-        scheduleId: row.entity.scheduleId,
-        position: row.entity.position,
-        payOnDate: row.entity.payOnDate,
-        sortOrder: row.entity.sortOrder,
-        version: row.entity.version,
-      })),
-  ).toEqual(
-    [saveSchedule, moveSchedule].map((scheduleId, index) => ({
-      scheduleId,
-      position: 1,
-      payOnDate: "2026-02-10",
-      sortOrder: String(index + 1),
-      version: 1,
-    })),
-  );
-  expect(moved.scopeRevision).toBe(originalMoveRead.scopeRevision + 1);
-  expect(
-    JSON.parse(
-      await database.sql(
-        `SELECT jsonb_build_object('balance',(SELECT balance FROM public.accounts WHERE id='${saveAccount}'),'version',(SELECT version FROM public.flows WHERE id='${saveFlow}'),'payments',(SELECT jsonb_agg(jsonb_build_array(id,amount,description,version)) FROM public.transactions WHERE budget_id='${saveBudget}'),'changes',(SELECT count(*) FROM public.occurrence_changes WHERE budget_id='${saveBudget}'),'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE scope_id='${saveBudget}'))`,
+  let loseMoveReply = false;
+  const moveOwner = createBudgetOccurrenceCollection({
+    context: session,
+    lifetime: moveLifetime.signal,
+    journal: moveJournal,
+    initial: {
+      budgetId: saveBudget,
+      permission: "owner",
+      scopeRevision: originalMoveRead.scopeRevision,
+    },
+    data: {
+      ...adapter,
+      async mutateOccurrenceMove(context, command, options) {
+        expect(command).not.toHaveProperty("baseline");
+        expect(command).not.toHaveProperty("planner");
+        expect(moveJournal.read()).toHaveLength(1);
+        const actual = await adapter.mutateOccurrenceMove(
+          context,
+          command,
+          options,
+        );
+        if (loseMoveReply) throw platformError("transport_outcome_unknown");
+        return actual;
+      },
+    },
+  });
+  let recoveredMove:
+    ReturnType<typeof createBudgetOccurrenceCollection> | undefined;
+  try {
+    await moveOwner.refresh();
+    const pinnedMove = occurrenceMoveIntent(moveCommand, originalMoveRead);
+    const moved = occurrenceMoveResultSchema.parse(
+      await moveOwner.mutate(pinnedMove),
+    );
+    expect(moveOwner.getSnapshot().data).toEqual(originalMoveRead);
+    expect(moveOwner.getSnapshot().presentation?.committed).toEqual([moved]);
+    expect(moveJournal.read()).toEqual([]);
+    await expect(
+      adapter.mutateOccurrenceMove(session, moveCommand),
+    ).resolves.toEqual(moved);
+    expect(matchesOccurrenceMoveIntent(pinnedMove, moved)).toBe(true);
+    expect(
+      matchesOccurrenceMoveIntent(
+        JSON.parse(JSON.stringify(pinnedMove)),
+        moved,
       ),
-    ),
-  ).toEqual({
-    balance: 995,
-    version: 4,
-    payments: [[oldPayment, 30, "Original", 2]],
-    changes: 2,
-    receipts: 3,
-  });
-  const beforePreparedMove = await adapter.readBudgetOccurrences(session, {
-    budgetId: saveBudget,
-  });
-  const preparedMove = preparePlannerMove(
-    beforePreparedMove,
-    {
-      eventId: `${moveSchedule}:1`,
-      payOnDate: "2026-02-10",
-      afterId: null,
-    },
-    id(9983),
-    "en-US",
-  )!;
-  expect(preparedMove.moves).toEqual([
-    {
-      flowId: saveFlow,
-      scheduleId: moveSchedule,
-      position: 1,
-      expectedFlowVersion: 4,
-      expectedVersion: 1,
-      payOnDate: "2026-02-10",
+    ).toBe(true);
+    expect(
+      moved.entities
+        .filter((row) => row.kind === "flow")
+        .map((row) => row.entity.version),
+    ).toEqual([4]);
+    expect(
+      moved.entities
+        .filter((row) => row.kind === "occurrence-change")
+        .map((row) => ({
+          scheduleId: row.entity.scheduleId,
+          position: row.entity.position,
+          payOnDate: row.entity.payOnDate,
+          sortOrder: row.entity.sortOrder,
+          version: row.entity.version,
+        })),
+    ).toEqual(
+      [saveSchedule, moveSchedule].map((scheduleId, index) => ({
+        scheduleId,
+        position: 1,
+        payOnDate: "2026-02-10",
+        sortOrder: String(index + 1),
+        version: 1,
+      })),
+    );
+    expect(moved.scopeRevision).toBe(originalMoveRead.scopeRevision + 1);
+    expect(
+      JSON.parse(
+        await database.sql(
+          `SELECT jsonb_build_object('balance',(SELECT balance FROM public.accounts WHERE id='${saveAccount}'),'version',(SELECT version FROM public.flows WHERE id='${saveFlow}'),'payments',(SELECT jsonb_agg(jsonb_build_array(id,amount,description,version)) FROM public.transactions WHERE budget_id='${saveBudget}'),'changes',(SELECT count(*) FROM public.occurrence_changes WHERE budget_id='${saveBudget}'),'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE scope_id='${saveBudget}'))`,
+        ),
+      ),
+    ).toEqual({
+      balance: 995,
+      version: 4,
+      payments: [[oldPayment, 30, "Original", 2]],
+      changes: 2,
+      receipts: 3,
+    });
+    const beforePreparedMove = await adapter.readBudgetOccurrences(session, {
+      budgetId: saveBudget,
+    });
+    await moveOwner.refresh();
+    expect(moveOwner.getSnapshot().data).toEqual(beforePreparedMove);
+    const preparedMove = preparePlannerMove(
+      beforePreparedMove,
+      {
+        eventId: `${moveSchedule}:1`,
+        payOnDate: "2026-02-10",
+        afterId: null,
+      },
+      id(9983),
+      "en-US",
+    )!;
+    expect(preparedMove.moves).toEqual([
+      {
+        flowId: saveFlow,
+        scheduleId: moveSchedule,
+        position: 1,
+        expectedFlowVersion: 4,
+        expectedVersion: 1,
+        payOnDate: "2026-02-10",
+        sortOrder: "0",
+      },
+    ]);
+    expect(preparedMove.planner).toMatchObject({
+      moving: {
+        scheduleId: moveSchedule,
+        dueDate: "2026-02-01",
+        payOnDate: "2026-02-10",
+      },
+      anchor: null,
+    });
+    const preparedCommand = occurrenceMoveIntentCommand(preparedMove);
+    expect(preparedCommand).not.toHaveProperty("planner");
+    loseMoveReply = true;
+    await expect(moveOwner.mutate(preparedMove)).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    expect(moveOwner.getSnapshot().data).toEqual(beforePreparedMove);
+    expect(moveOwner.getSnapshot().presentation?.committed).toEqual([]);
+    expect(moveJournal.read()).toEqual([preparedMove]);
+    moveOwner.dispose();
+    const recoveredMoveJournal = createBrowserOccurrenceJournal(
+      moveStorage,
+      { instance: session.instanceId, user: session.userId },
+      saveBudget,
+    );
+    recoveredMove = createBudgetOccurrenceCollection({
+      context: session,
+      lifetime: moveLifetime.signal,
+      journal: recoveredMoveJournal,
+      initial: {
+        budgetId: saveBudget,
+        permission: "owner",
+        scopeRevision: beforePreparedMove.scopeRevision,
+      },
+      data: adapter,
+    });
+    await recoveredMove.refresh();
+    const confirmedAfterLostMove = recoveredMove.getSnapshot().data;
+    expect(confirmedAfterLostMove?.scopeRevision).toBe(
+      beforePreparedMove.scopeRevision + 1,
+    );
+    expect(recoveredMove.getSnapshot().presentation?.pending).toEqual([]);
+    expect(recoveredMoveJournal.read()).toEqual([preparedMove]);
+    const preparedReceipt = occurrenceMoveResultSchema.parse(
+      await recoveredMove.retry(preparedMove.requestId),
+    );
+    expect(recoveredMove.getSnapshot().data).toEqual(confirmedAfterLostMove);
+    expect(recoveredMove.getSnapshot().presentation?.committed).toEqual([]);
+    expect(recoveredMoveJournal.read()).toEqual([]);
+    expect(
+      matchesOccurrenceMoveIntent(
+        JSON.parse(JSON.stringify(preparedMove)),
+        preparedReceipt,
+      ),
+    ).toBe(true);
+    await expect(
+      adapter.mutateOccurrenceMove(session, preparedCommand),
+    ).resolves.toEqual(preparedReceipt);
+    const afterPreparedMove = await adapter.readBudgetOccurrences(session, {
+      budgetId: saveBudget,
+    });
+    expect(afterPreparedMove.scopeRevision).toBe(
+      beforePreparedMove.scopeRevision + 1,
+    );
+    expect(afterPreparedMove.accounts).toEqual(beforePreparedMove.accounts);
+    expect(afterPreparedMove.openTransactions).toEqual(
+      beforePreparedMove.openTransactions,
+    );
+    expect(afterPreparedMove.flows[0]!.schedules).toEqual(
+      beforePreparedMove.flows[0]!.schedules,
+    );
+    expect(
+      afterPreparedMove.changes.find((row) => row.scheduleId === moveSchedule),
+    ).toMatchObject({
       sortOrder: "0",
-    },
-  ]);
-  expect(preparedMove.planner).toMatchObject({
-    moving: {
-      scheduleId: moveSchedule,
-      dueDate: "2026-02-01",
       payOnDate: "2026-02-10",
-    },
-    anchor: null,
-  });
-  const preparedCommand = occurrenceMoveIntentCommand(preparedMove);
-  expect(preparedCommand).not.toHaveProperty("planner");
-  const preparedReceipt = await adapter.mutateOccurrenceMove(
-    session,
-    preparedCommand,
-  );
-  expect(
-    matchesOccurrenceMoveIntent(
-      JSON.parse(JSON.stringify(preparedMove)),
-      preparedReceipt,
-    ),
-  ).toBe(true);
-  await expect(
-    adapter.mutateOccurrenceMove(session, preparedCommand),
-  ).resolves.toEqual(preparedReceipt);
-  const afterPreparedMove = await adapter.readBudgetOccurrences(session, {
-    budgetId: saveBudget,
-  });
-  expect(afterPreparedMove.scopeRevision).toBe(
-    beforePreparedMove.scopeRevision + 1,
-  );
-  expect(afterPreparedMove.accounts).toEqual(beforePreparedMove.accounts);
-  expect(afterPreparedMove.openTransactions).toEqual(
-    beforePreparedMove.openTransactions,
-  );
-  expect(afterPreparedMove.flows[0]!.schedules).toEqual(
-    beforePreparedMove.flows[0]!.schedules,
-  );
-  expect(
-    afterPreparedMove.changes.find((row) => row.scheduleId === moveSchedule),
-  ).toMatchObject({
-    sortOrder: "0",
-    payOnDate: "2026-02-10",
-    version: 2,
-  });
+      version: 2,
+    });
+    expect(
+      JSON.parse(
+        await database.sql(
+          `SELECT jsonb_build_object('version',(SELECT version FROM public.flows WHERE id='${saveFlow}'),'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE scope_id='${saveBudget}'))`,
+        ),
+      ),
+    ).toEqual({ version: 5, receipts: 4 });
+  } finally {
+    moveLifetime.abort();
+    moveOwner.dispose();
+    recoveredMove?.dispose();
+  }
   scope.clear();
 });

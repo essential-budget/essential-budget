@@ -1,5 +1,19 @@
 # Resolved defects
 
+## D1446: Active occurrence session omits the new move method from its declared boundary
+
+Review of the in-progress grouped move owner finds that the collection accepts
+`mutateOccurrenceMove`, while the active-budget session's optional DataAdapter
+method selection still lists only the older occurrence families. A full adapter
+passed by reference retains the method at runtime, so this is not evidence of a
+failed browser dispatch. The declared session contract and direct lifecycle
+regression nevertheless omit the new supported capability. Expose the move method
+through that existing boundary and verify unchanged recovery across active
+sessions and cancellation on budget switch. Keep existing lifecycle ownership,
+journal namespace and request identity rules intact. Resolution remains pending.
+
+Resolution: The existing active occurrence session now declares the optional move adapter method. Two new lifecycle cases verify lost-reply recovery across active sessions with unchanged command dispatch and newer-read protection, plus cancellation and preserved scoped intent on budget switch. All 37 focused session/owner cases pass; the final full platform gate passes 1,327 cases. Existing lifecycle ownership, v1 journal keys and strict receipt validation remain intact. Evidence: [shared Planner move ownership](../plans/migration/evidence/06.4-occurrence-move-ownership.md).
+
 ## D1445: Move recovery display context unnecessarily repeats open payments
 
 Review of the uncommitted complete move preparation finds that its optional

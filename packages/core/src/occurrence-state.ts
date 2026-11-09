@@ -12,6 +12,7 @@ import {
 } from "./occurrence-write.js";
 import { DomainError } from "./primitives.js";
 import type { PlatformError } from "./errors.js";
+import { matchesOccurrenceMoveOriginal } from "./occurrence-move-intent.js";
 
 export interface OccurrenceRecords {
   readonly budgetId: string;
@@ -186,6 +187,14 @@ export function optimisticOccurrenceRows(
         entry.command,
       );
       if (command.budgetId !== state.budgetId) continue;
+      if (command.command === "occurrence.move") {
+        if (
+          state.scopeRevision === command.expectedScopeRevision &&
+          matchesOccurrenceMoveOriginal(command, data)
+        )
+          visible.push(Object.freeze({ command, status: entry.status }));
+        continue;
+      }
       // A later read/commit must not be overlaid with an older pinned draft.
       const flow = data.flows.find((row) => row.id === command.flowId);
       if (

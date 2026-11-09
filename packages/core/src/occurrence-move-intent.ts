@@ -117,6 +117,34 @@ export function occurrenceMoveIntentCommand(
   );
 }
 
+/** Optimistic visibility requires every original affected row and the same complete scope. */
+export function matchesOccurrenceMoveOriginal(
+  intentInput: unknown,
+  snapshotInput: unknown,
+): boolean {
+  const parsed = occurrenceMoveIntentSchema.safeParse(intentInput);
+  if (!parsed.success) return false;
+  try {
+    const current = occurrenceMoveIntent(
+      occurrenceMoveIntentCommand(parsed.data),
+      snapshotInput,
+    );
+    const content = (baseline: OccurrenceMoveIntent["baseline"]) =>
+      JSON.stringify({
+        ...baseline,
+        flows: baseline.flows.toSorted((a, b) =>
+          a.id.localeCompare(b.id, "en"),
+        ),
+        changes: baseline.changes.toSorted((a, b) =>
+          a.id.localeCompare(b.id, "en"),
+        ),
+      });
+    return content(current.baseline) === content(parsed.data.baseline);
+  } catch {
+    return false;
+  }
+}
+
 /** Match stable original IDs, unchanged parent definitions and every unrelated override. */
 export function matchesOccurrenceMoveIntent(
   intentInput: unknown,

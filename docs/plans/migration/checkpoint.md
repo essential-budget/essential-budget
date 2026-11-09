@@ -1,5 +1,41 @@
 # Migration session checkpoint
 
+## Shared move ownership verified; continue retained controls (2026-11-09)
+
+Based on **2e8b5d6** on **feature/schedule-timing**. The
+[ownership evidence](evidence/06.4-occurrence-move-ownership.md) records **2,408 units/229
+files**, **244 pure files at per-file four-metric 100%**, **86 SQL cases/three files**,
+**1,327 platform cases/118 files**, **twenty smoke cases** and **seventeen static/build
+tasks**, including 38 component cases. Inventory is **1,593 handwritten files**;
+frontend/shared/hosted migrations remain **0.0.121 / 0152 / 0152**. Source, coverage
+and browser artifact bindings are under `.local/planner-move-owner/`. D1446 is
+resolved; D1301 and D1437 remain open. Next unused D1447. Phase 06 remains In progress;
+no whole acceptance row advances.
+
+Move intent/results now join the shared occurrence owner and v1 journal. Complete
+originals and scope gate whole-batch optimistic display; all date/rank patches
+preserve payments. A pending revision-pinned move overlaps every same-budget
+occurrence write. Private baseline/Planner context stays in recovery storage and
+is stripped before RPC. Strict receipt matching prevents partial publication;
+newer complete reads suppress older drafts/receipts. Active sessions preserve
+unchanged recovery and retire held writes on budget switch. Actual SQL owner tests
+verify two-schedule commit, lost prepared reply, reload/replay and exact receipt
+count without altering payments, balances or schedules.
+
+**Exact next action:** port retained grid/calendar movement controls through
+`preparePlannerMove` and the owner. Preserve grid heading semantics, calendar
+same-day ordering, cross-date and empty-day drops, complete hidden peers and
+synchronous optimistic presentation. Keep original semantic uncertainty context
+and explicit current conflict review; no silent rebasing. Complete bilingual UI,
+keyboard/pointer accessibility, actual browser/SQL tests, retained visual comparison
+and a frontend version advance. Read-only reference notes for drag behavior are
+under `.local/planner-move-owner/next-ui.md`.
+
+Then continue manual/bulk dependencies and encrypted reports on the website/PWA
+track. GCP and deferred desktop validation remain non-blockers. No remote action
+is authorized. This slice's documentation finalizer has run; do not rerun it
+against a later base.
+
 ## Complete move preparation verified; continue shared ownership (2026-11-09)
 
 Based on **1177a3a** on **feature/schedule-timing**. The

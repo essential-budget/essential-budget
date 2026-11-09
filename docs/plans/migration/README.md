@@ -1,5 +1,16 @@
 # Migration execution guide
 
+The [06.4 shared Planner move owner](evidence/06.4-occurrence-move-ownership.md)
+persists complete original batches, serializes same-budget occurrence writes,
+validates all affected originals before optimistic display and adopts complete
+committed receipts together. Uncertain requests survive reload and newer reads
+for unchanged replay. All **2,408 units/229 files**, **244 pure files at per-file
+four-metric 100%**, **86 SQL cases**, **1,327 platform cases**, **twenty smoke cases**
+and **seventeen static/build tasks** pass, including 38 component cases. D1446 is
+resolved; frontend/shared/hosted migrations remain **0.0.121 / 0152 / 0152**.
+Continue retained grid/calendar movement controls. Phase 06 remains In progress;
+no whole acceptance row advances.
+
 The [06.4 complete Planner move preparation](evidence/06.4-planner-move-preparation.md)
 uses bounded exact schedule lookup and shared financial projection to include all
 target-day peers, including hidden rows and dates outside the display window.

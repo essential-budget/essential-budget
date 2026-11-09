@@ -6358,5 +6358,17 @@
   "packages/core/tests/planner-move-preparation.unit.test.ts": {
     "kind": "test",
     "reason": "Unit and property checks for bounded schedule positions, complete original move preparation and recovery context"
+  },
+  "packages/core/tests/occurrence-move-write.unit.test.ts": {
+    "kind": "test",
+    "reason": "Grouped move state, optimistic publication, overlap, strict receipt adoption and durable recovery boundaries"
+  },
+  "packages/platform/tests/occurrence-move-owner.integration.test.ts": {
+    "kind": "test",
+    "reason": "Grouped move state, optimistic publication, overlap, strict receipt adoption and durable recovery boundaries"
+  },
+  "packages/platform/tests/occurrence-move-owner-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic multi-flow move originals and receipts for shared owner and recovery integration"
   }
 }

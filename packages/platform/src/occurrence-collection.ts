@@ -11,6 +11,7 @@ import {
   resolutionIntentCommand,
   transactionIntentCommand,
   occurrenceSaveIntentCommand,
+  occurrenceMoveIntentCommand,
   matchesOccurrenceWrite,
   type BudgetOccurrences,
   type OccurrenceRecords,
@@ -34,6 +35,7 @@ export function createOccurrenceCollection(input: {
     | "mutateResolution"
     | "mutateTransaction"
     | "mutateOccurrenceSave"
+    | "mutateOccurrenceMove"
   >;
   initial: unknown;
   journal: OccurrenceMutationJournal;
@@ -52,32 +54,38 @@ export function createOccurrenceCollection(input: {
     read: (budgetId, signal) =>
       input.data.readBudgetOccurrences(input.context, { budgetId }, { signal }),
     write: (intent, signal) =>
-      intent.command === "occurrence.save"
-        ? input.data.mutateOccurrenceSave(
+      intent.command === "occurrence.move"
+        ? input.data.mutateOccurrenceMove(
             input.context,
-            occurrenceSaveIntentCommand(intent),
+            occurrenceMoveIntentCommand(intent),
             { signal },
           )
-        : intent.command === "transaction.create" ||
-            intent.command === "transaction.update" ||
-            intent.command === "transaction.delete"
-          ? input.data.mutateTransaction(
+        : intent.command === "occurrence.save"
+          ? input.data.mutateOccurrenceSave(
               input.context,
-              transactionIntentCommand(intent),
+              occurrenceSaveIntentCommand(intent),
               { signal },
             )
-          : intent.command === "occurrence.update" ||
-              intent.command === "occurrence.reset"
-            ? input.data.mutateOccurrence(
+          : intent.command === "transaction.create" ||
+              intent.command === "transaction.update" ||
+              intent.command === "transaction.delete"
+            ? input.data.mutateTransaction(
                 input.context,
-                occurrenceIntentCommand(intent),
+                transactionIntentCommand(intent),
                 { signal },
               )
-            : input.data.mutateResolution(
-                input.context,
-                resolutionIntentCommand(intent),
-                { signal },
-              ),
+            : intent.command === "occurrence.update" ||
+                intent.command === "occurrence.reset"
+              ? input.data.mutateOccurrence(
+                  input.context,
+                  occurrenceIntentCommand(intent),
+                  { signal },
+                )
+              : input.data.mutateResolution(
+                  input.context,
+                  resolutionIntentCommand(intent),
+                  { signal },
+                ),
     domain: {
       command: occurrenceWriteIntentSchema,
       initial: initialOccurrenceRecords,

@@ -10,6 +10,8 @@ import {
   occurrenceIntentCommand,
   occurrenceSaveIntentCommand,
   type OccurrenceSaveResult,
+  occurrenceMoveIntentCommand,
+  type OccurrenceMoveResult,
 } from "@essential-budget/core";
 import { changeReadResultSchema } from "@essential-budget/core/change-cursor";
 import { platformError } from "@essential-budget/core/errors";
@@ -21,6 +23,7 @@ import { deferredAuth } from "./browser-auth-fixture.js";
 import { createBrowserOccurrenceJournal } from "../src/occurrence-journal.js";
 import { memoryStorage } from "./restore-setup-fixture.js";
 import { occurrenceSaveOwnerFixture } from "./occurrence-save-owner-fixture.js";
+import { occurrenceMoveOwnerFixture } from "./occurrence-move-owner-fixture.js";
 import {
   budgetId,
   otherBudgetId,
@@ -56,6 +59,11 @@ function fixture(
     return { budgetId, permission, scopeRevision, items: [] };
   }
   const data = {
+    mutateOccurrenceMove: vi.fn<DataAdapter["mutateOccurrenceMove"]>(
+      async () => {
+        throw platformError("capability_unavailable");
+      },
+    ),
     mutateOccurrenceSave: vi.fn<DataAdapter["mutateOccurrenceSave"]>(
       async () => {
         throw platformError("capability_unavailable");
@@ -159,6 +167,98 @@ function fixture(
   };
 }
 describe("active occurrence snapshot lifetime", () => {
+  it("forwards the complete move and exact semantic recovery across active sessions", async () => {
+    const storage = memoryStorage();
+    const f = occurrenceMoveOwnerFixture();
+    const first = fixture(true, undefined, storage);
+    first.records.set(budgetId, f.initial);
+    await first.entry.open(budgetId);
+    await vi.advanceTimersByTimeAsync(100);
+    const old = first.session.getSnapshot().collection!;
+    first.data.mutateOccurrenceMove.mockImplementationOnce(async () => {
+      first.records.set(budgetId, f.committed);
+      throw platformError("transport_outcome_unknown");
+    });
+    await expect(old.mutate(f.intent)).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    await vi.advanceTimersByTimeAsync(100);
+    expect(old.getSnapshot().data).toEqual(f.committed);
+    expect(old.getSnapshot().presentation?.pending).toEqual([]);
+    first.lifetime.abort();
+    await first.session.settled();
+    const second = fixture(true, undefined, storage);
+    second.records.set(budgetId, { ...f.committed, scopeRevision: 6 });
+    await second.entry.open(budgetId);
+    await vi.advanceTimersByTimeAsync(100);
+    const current = second.session.getSnapshot().collection!;
+    expect(current.getSnapshot().pending).toMatchObject([
+      { requestId: f.intent.requestId, status: "uncertain" },
+    ]);
+    second.data.mutateOccurrenceMove.mockResolvedValueOnce(f.receipt);
+    await expect(current.retry(f.intent.requestId)).resolves.toEqual(f.receipt);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(second.data.mutateOccurrenceMove.mock.calls[0]![1]).toEqual(
+      occurrenceMoveIntentCommand(f.intent),
+    );
+    expect(current.getSnapshot()).toMatchObject({
+      scopeRevision: 6,
+      latestRevision: 6,
+      pending: [],
+    });
+    expect(current.getSnapshot().presentation?.committed).toEqual([]);
+    expect(
+      subscriptionRequestSchema.parse(
+        second.data.readChanges.mock.calls.at(-1)![1],
+      ).afterRevision,
+    ).toBe(6);
+    expect(first.data.mutateOccurrenceMove).toHaveBeenCalledOnce();
+    expect(second.data.mutateOccurrenceMove).toHaveBeenCalledOnce();
+    expect(storage.length).toBe(0);
+  });
+  it("retires a held grouped move on budget switch and keeps its original scoped journal", async () => {
+    const storage = memoryStorage();
+    const f = occurrenceMoveOwnerFixture();
+    const state = fixture(true, undefined, storage);
+    state.records.set(budgetId, f.initial);
+    await state.entry.open(budgetId);
+    await vi.advanceTimersByTimeAsync(100);
+    const previous = state.session.getSnapshot().collection!;
+    const write = deferredAuth<OccurrenceMoveResult>();
+    state.data.mutateOccurrenceMove.mockReturnValueOnce(write.promise);
+    const saving = previous.mutate(f.intent);
+    const cancelled = expect(saving).rejects.toEqual(
+      platformError("cancelled"),
+    );
+    await vi.advanceTimersByTimeAsync(0);
+    await state.entry.open(otherBudgetId);
+    await cancelled;
+    await state.session.settled();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(
+      state.data.mutateOccurrenceMove.mock.calls[0]![2]?.signal?.aborted,
+    ).toBe(true);
+    const current = state.session.getSnapshot().collection!;
+    expect(previous.getSnapshot()).toMatchObject({
+      closed: true,
+      data: null,
+      presentation: null,
+    });
+    expect(current.getSnapshot()).toMatchObject({
+      budgetId: otherBudgetId,
+      pending: [],
+    });
+    write.resolve(f.receipt);
+    await previous.settled();
+    expect(current.getSnapshot().presentation?.committed).toEqual([]);
+    expect(
+      createBrowserOccurrenceJournal(
+        storage,
+        { instance: context.instanceId, user: context.userId },
+        budgetId,
+      ).read(),
+    ).toEqual([f.intent]);
+  });
   it.each([false, true])(
     "forwards combined Save and exact recovery across active sessions, reset=%s",
     async (reset) => {

@@ -69,15 +69,19 @@ export function matchesOccurrenceIntent(
   );
 }
 
-/** Every occurrence write versions its parent flow, including another schedule. */
+type MoveScope = { budgetId: string; moves: readonly { flowId: string }[] };
+/** A grouped move also pins the complete budget revision. */
 export function occurrenceMutationResource(
-  intent: Pick<OccurrenceMutationIntent, "flowId">,
+  intent: Pick<OccurrenceMutationIntent, "flowId"> | MoveScope,
 ): string {
-  return intent.flowId;
+  return "moves" in intent ? `budget:${intent.budgetId}` : intent.flowId;
 }
 export function occurrenceMutationsOverlap(
-  first: Pick<OccurrenceMutationIntent, "budgetId" | "flowId">,
-  second: Pick<OccurrenceMutationIntent, "budgetId" | "flowId">,
+  first: Pick<OccurrenceMutationIntent, "budgetId" | "flowId"> | MoveScope,
+  second: Pick<OccurrenceMutationIntent, "budgetId" | "flowId"> | MoveScope,
 ): boolean {
-  return first.budgetId === second.budgetId && first.flowId === second.flowId;
+  return (
+    first.budgetId === second.budgetId &&
+    ("moves" in first || "moves" in second || first.flowId === second.flowId)
+  );
 }

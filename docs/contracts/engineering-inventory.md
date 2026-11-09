@@ -1,6 +1,18 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1590 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1593 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Shared Planner move ownership in 06.4
+
+Three new inventoried files add fifteen pure state tests, a synthetic multi-flow
+fixture and sixteen owner integrations; the existing active-session suite adds
+two lifecycle cases. Inventory is **1,593 handwritten files**, with all **244 pure
+TypeScript files** at per-file four-metric 100% across **2,408 units**. The existing
+financial journal, owner, receipt presentation and scoped session support grouped
+moves without another persistence implementation. Actual SQL verifies owner commit,
+lost reply, original replay and unchanged financial readback. D1446 completes the
+declared session method selection. See the
+[ownership evidence](../plans/migration/evidence/06.4-occurrence-move-ownership.md).
 
 ## Complete Planner move preparation in 06.4
 

@@ -17,6 +17,7 @@ export function createBudgetOccurrenceSession(
           | "mutateResolution"
           | "mutateTransaction"
           | "mutateOccurrenceSave"
+          | "mutateOccurrenceMove"
         >
       >;
     journal?(budgetId: string): OccurrenceMutationJournal;

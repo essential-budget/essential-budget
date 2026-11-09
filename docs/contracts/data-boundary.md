@@ -39,8 +39,17 @@ Customizations moved in from other due dates participate; moved-out and archived
 rows do not. Optional strict `planner` context stores only original display
 identity, labels, dates and open status. It survives peer-only repairs while public
 command extraction strips it together with the baseline. Existing intents without
-that context remain valid. Shared-owner/journal adoption and mounted movement
-controls remain next.
+that context remain valid.
+
+The shared occurrence write union, owner, journal and active-budget session accept
+grouped moves. Durable intent is written before dispatch. Since a move pins budget
+revision, it overlaps every pending occurrence write in the same budget; ordinary
+writes retain same-parent overlap. `matchesOccurrenceMoveOriginal` checks complete
+affected originals before the whole optimistic batch becomes visible. All patches
+preserve payment context and authoritative reads. Strict original receipt matching
+precedes one complete publication; malformed or partial replies stay uncertain.
+Exact replay after newer reads cannot replace current complete data. Version-one
+journals and the 8 MiB bound stay unchanged. Mounted movement controls remain next.
 
 ## Indexed History read
 

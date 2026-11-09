@@ -101,6 +101,25 @@ export function presentBudgetOccurrences(
     calculation.current.changes.map((row) => [key(row), row]),
   );
   for (const { command } of visible.pending) {
+    if (command.command === "occurrence.move") {
+      for (const move of command.moves) {
+        const previous = drafts.get(key(move));
+        drafts.set(
+          key(move),
+          occurrenceChangeSchema.parse({
+            ...previous,
+            flowId: move.flowId,
+            scheduleId: move.scheduleId,
+            position: move.position,
+            payOnDate: move.payOnDate,
+            sortOrder: move.sortOrder,
+            transactions: previous?.transactions ?? [],
+            actualAmount: previous?.actualAmount ?? null,
+          }),
+        );
+      }
+      continue;
+    }
     if (
       command.command !== "occurrence.update" &&
       command.command !== "occurrence.reset"
