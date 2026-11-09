@@ -6398,5 +6398,13 @@
   "packages/core/tests/schedule-range.unit.test.ts": {
     "kind": "test",
     "reason": "Verifies bounded range ordinal lookup against independent generation, calendar extremes and safe materialization limits."
+  },
+  "packages/core/src/report-periods.ts": {
+    "kind": "pure",
+    "reason": "Selects strict deterministic report periods through shared date-only utilities and explicit income boundaries."
+  },
+  "packages/core/tests/report-periods.unit.test.ts": {
+    "kind": "test",
+    "reason": "Verifies report calendar bounds, pay-period navigation, injected current date, disjoint extrapolation and safe offset boundaries."
   }
 }

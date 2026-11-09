@@ -1,18 +1,5 @@
 # Open defects
 
-## D1459: Reference pay-period forward navigation repeats the last range
-
-Read-only report review finds that extrapolation beyond the final income date
-subtracts one from the number of periods after that date. An isolated evaluation
-of the reference period function, with the shared UTC date helpers as a shim,
-uses income dates January 1 and January 15, 2026 and a January 16 base date.
-Offsets zero and one both produce January 15 through January 29 exclusive;
-offset two produces January 29 through February 12. The first forward action
-therefore does not advance. The reference remains unchanged. Preserve the
-reproduction under `.local/report-projection/reference-period-probe.json` and
-verify distinct adjacent ranges when implementing report period navigation.
-This is not a mounted target defect or a completed navigation fix.
-
 ## D1437: Inherited bulk-operation tests accept an absent endpoint
 
 Read-only reference review for the remaining 06.4 bulk scope finds that the

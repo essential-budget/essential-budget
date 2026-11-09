@@ -1,5 +1,25 @@
 # Resolved defects
 
+## D1459: Reference pay-period forward navigation repeats the last range
+
+Read-only report review finds that extrapolation beyond the final income date
+subtracts one from the number of periods after that date. An isolated evaluation
+of the reference period function, with the shared UTC date helpers as a shim,
+uses income dates January 1 and January 15, 2026 and a January 16 base date.
+Offsets zero and one both produce January 15 through January 29 exclusive;
+offset two produces January 29 through February 12. The first forward action
+therefore does not advance. The reference remains unchanged. Preserve the
+reproduction under `.local/report-projection/reference-period-probe.json` and
+verify distinct adjacent ranges when implementing report period navigation.
+This is not a mounted target defect or a completed navigation fix.
+
+Resolution: the shared replacement report-period helper returns distinct adjacent
+intervals at and beyond the final income, with exact boundary assertions and
+100 seeded randomized continuity/current-date checks. All 24 new cases, complete
+2,460-unit/four-metric coverage, static/build checks and mutation smoke pass. The
+reference remains unchanged; mounted report navigation remains pending. See
+[period evidence](../plans/migration/evidence/06.4-report-periods.md).
+
 ## D1461: Calendar authority test waits for a dialog title instead of toolbar label
 
 The first pointer-boundary repeat run fails its permission scenario while the

@@ -1,4 +1,8 @@
 export {
+  getReportPeriodRange,
+  type ReportPeriodInput,
+} from "@essential-budget/core";
+export {
   projectBudgetReportOccurrences,
   type BudgetReportOccurrences,
 } from "@essential-budget/core";

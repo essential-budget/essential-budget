@@ -1,5 +1,16 @@
 # Migration execution guide
 
+The [06.4 report period dependency](evidence/06.4-report-periods.md) supplies strict
+inclusive calendar and pay-period ranges with explicit current date, safe offsets,
+deduplicated income boundaries and disjoint extrapolation. D1459 is resolved by
+the verified replacement; the reference remains unchanged. All **2,460 units/232
+files**, **246 pure files at per-file four-metric 100%**, **seventeen static/build
+tasks** including 48 component cases, and **twenty mutation/recovery smoke cases**
+pass. Inventory is **1,602 handwritten files**. Frontend/shared/hosted migrations
+remain **0.0.123 / 0152 / 0152**. Continue shared report presentation, aggregations,
+navigation controls, retained charts, encrypted downloads and outstanding manual/
+bulk obligations. Phase 06 remains In progress; no whole acceptance row advances.
+
 The [06.4 report selection dependency](evidence/06.4-report-occurrences.md) selects
 complete payment-date ranges through shared bounded schedule lookup and financial
 projection. Moved-in/out events and frozen History retain exact identities.

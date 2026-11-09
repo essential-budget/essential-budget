@@ -1,5 +1,21 @@
 # Core utility contracts
 
+## Deterministic report periods
+
+`getReportPeriodRange` validates `reportPeriodInputSchema` and returns the shared
+inclusive `DateRange`. Its explicit base date, saved chart period, integer offset,
+income dates and nullable earliest event date keep it independent of wall time.
+Calendar periods reuse shared UTC date-only boundaries. Pay periods sort and
+deduplicate non-deleted income dates, retain rolling thirty-day fallback and
+single-income cadence, and use rounded average gaps only after the final income.
+Adjacent extrapolated intervals never repeat or overlap, and the current interval
+contains the supplied base date. A clamped early synthetic interval includes
+pre-income data. Unsafe arithmetic and unsupported calendar results are rejected.
+Callers derive non-deleted income facts from current and frozen archive direction;
+separate navigation guards still enforce available data. The platform exposes
+this pure helper and its inferred input type. See
+[period evidence](../plans/migration/evidence/06.4-report-periods.md).
+
 ## Complete date-range report selection
 
 `schedulePositionsInRange` accepts strict inclusive date-only bounds and reuses

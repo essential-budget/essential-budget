@@ -1,6 +1,16 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1600 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1602 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Report period selection in 06.4
+
+Two new inventoried files add the pure period helper and 24 unit cases, including
+100 seeded randomized interval checks. Inventory is **1,602 handwritten files**.
+All **246 pure TypeScript files** meet per-file four-metric 100% across **2,460
+units**. Existing saved period schemas and UTC date utilities remain the owners;
+no new calendar implementation, UI version or dependency is introduced. D1459 is
+resolved with exact non-repeating extrapolation and explicit current-date evidence.
+See [period evidence](../plans/migration/evidence/06.4-report-periods.md).
 
 ## Complete report selection in 06.4
 

@@ -1,5 +1,37 @@
 # Migration session checkpoint
 
+## Report periods verified; continue shared presentation (2026-11-09)
+
+Based on **c50d060** on **feature/schedule-timing**. The
+[period evidence](evidence/06.4-report-periods.md) records **2,460 units/232 files**,
+**246 pure files at per-file four-metric 100%**, **seventeen static/build tasks**
+including 48 component cases, and **twenty mutation/recovery smoke cases**.
+Inventory is **1,602 handwritten files**; frontend/shared/hosted migrations remain
+**0.0.123 / 0152 / 0152**. D1459 is resolved by replacement range behavior; the
+reference is unchanged. Next unused defect is D1462. Phase 06 remains In progress;
+no whole acceptance row advances. Private bindings are under `.local/report-periods/`.
+
+The pure helper validates explicit base date, saved period, offset, income dates
+and earliest event date. Shared UTC calendar bounds and inclusive ranges preserve
+leap/year behavior. Pay periods retain rolling thirty-day fallback, exact adjacent
+income dates and a clamped early interval; future extrapolation is disjoint and
+keeps the supplied current date inside its current range. No UI, SQL or dependency
+changes are introduced. Data-aware navigation remains pending.
+
+**Exact next action:** read `.local/report-periods/next-scope.md` and extend report
+selection through `occurrence-presentation.ts`'s existing receipt/draft assembly.
+Refactor shared preparation once; do not copy reconciliation or fabricate persisted
+IDs for drafts. Preserve old Planner output and verify report membership for
+pending moves, updates/reset, newer reads, exact receipts and frozen History.
+Then implement shared reporting facts, safe aggregations/bins, navigation guards,
+retained chart interactions and encrypted spreadsheet/PDF downloads.
+
+Preserve A119/T0106 hard History deletion, A094/A095 standalone reference replacement,
+T0088/T0111 mappings, D1437 and source-dependent B09/B10 banking Resolve obligations.
+Continue through website/PWA completion. GCP and deferred desktop validation remain
+non-blockers; no remote action is authorized. This slice's one-shot documentation
+finalizer has run and must not be rerun against a later base.
+
 ## Report selection verified; continue report periods (2026-11-09)
 
 Based on **f1f9424** on **feature/schedule-timing**. The
