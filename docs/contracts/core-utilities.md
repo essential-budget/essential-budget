@@ -1,5 +1,17 @@
 # Core utility contracts
 
+## Data-aware report navigation
+
+`reportNavigation` reuses strict shared report events and period calculation.
+Previous follows actual retained data or an explicit stop-at-current chart mode.
+Next checks any future candidate or only the next inclusive interval, with explicit
+all/expense/unresolved filters. Paid open occurrences stay reachable; resolved/
+deleted archives do not count as unresolved. Optional strict full-budget date
+facts preserve anchors when candidates are filtered. Current input errors propagate;
+only supported adjacent-bound failures disable a direction. The old five-year
+retention cutoff is replaced under T0106/B11/B12. See
+[navigation evidence](../plans/migration/evidence/06.4-report-navigation.md).
+
 ## Integer report aggregation
 
 `reportDateFacts`, `reportPeriodData` and `upcomingReportExpenses` validate shared

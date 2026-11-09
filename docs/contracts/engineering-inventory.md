@@ -1,5 +1,15 @@
 # Engineering inventory
 
+## Report navigation in 06.4
+
+One pure navigation module and its test file bring the inventory to **1,607
+handwritten files**. All **248 pure TypeScript files** meet per-file four-metric
+100% across **2,528 units**. The new 31 cases retain exact period bounds, old
+archives, candidate/anchor separation, unresolved membership and adjacent errors.
+The event normalizer is exported for shared core reuse without a body change.
+No dependency, UI, SQL or migration change is introduced. See
+[navigation evidence](../plans/migration/evidence/06.4-report-navigation.md).
+
 ## Report aggregation in 06.4
 
 One pure module and its test file bring the inventory to **1,605 handwritten
@@ -21,7 +31,7 @@ and mutation smoke checks pass. The new report API remains unmounted. D1463 also
 disables existing conflict retry during a pending read; frontend is 0.0.124. See
 [presentation evidence](../plans/migration/evidence/06.4-report-presentation.md).
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1605 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1607 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
 
 ## Report period selection in 06.4
 

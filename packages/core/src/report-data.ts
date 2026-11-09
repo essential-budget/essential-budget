@@ -16,7 +16,7 @@ import {
 } from "./primitives.js";
 
 /** Preserve the original actionable occurrence or frozen archive beside report facts. */
-function reportEvents(input: unknown) {
+export function reportEvents(input: unknown) {
   const projection = occurrenceProjectionSchema.parse(input);
   const events = [
     ...projection.openOccurrences.map((occurrence) => ({

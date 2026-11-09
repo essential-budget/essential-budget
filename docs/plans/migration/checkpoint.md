@@ -1,5 +1,33 @@
 # Migration session checkpoint
 
+## Report navigation verified; continue retained charts (2026-11-09)
+
+Based on **c532a33** on **feature/schedule-timing**. The
+[navigation evidence](evidence/06.4-report-navigation.md) records **2,528 units/
+235 files**, **248 pure files at per-file four-metric 100%**, **seventeen static/
+build tasks**, including 48 component cases, and **twenty mutation/recovery smoke
+cases**. Inventory is **1,607 handwritten files**. Frontend/shared/hosted migrations
+remain **0.0.124 / 0152 / 0152**. Phase 06 remains In progress; no whole acceptance
+row advances. Private bindings are under `.local/report-navigation/`; next unused
+defect is D1465.
+
+Navigation preserves exact adjacent periods, retained data, full-budget anchors
+with filtered candidates and the unresolved chart's stop-at-current Previous mode.
+D1464 is corrected by matching displayed bills to open/closed identity. The retired
+five-year retention cutoff is replaced by actual data/calendar bounds under T0106,
+B11 and B12. Malformed current inputs and unexpected failures remain errors.
+
+**Exact next action:** read `.local/report-navigation/next-scope.md` and complete
+retained report UI/data composition, account filters/frozen labels, typed bilingual
+copy and shared occurrence editing. Port D3 interactions with actual lifecycle
+measurement and matching visual evidence, then encrypted spreadsheet/PDF delivery.
+These pure helpers are not mounted report acceptance evidence.
+
+Preserve A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10
+obligations. Continue website/PWA work; GCP and deferred desktop validation remain
+non-blockers. No remote action is authorized. The one-shot finalizer must not be
+rerun after completion.
+
 ## Report aggregation verified; continue navigation (2026-11-09)
 
 Based on **0062e70** on **feature/schedule-timing**. The

@@ -1,4 +1,8 @@
 export {
+  reportNavigation,
+  type ReportNavigation,
+} from "@essential-budget/core";
+export {
   reportDateFacts,
   reportPeriodData,
   upcomingReportExpenses,

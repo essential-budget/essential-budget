@@ -1,5 +1,27 @@
 # Resolved defects
 
+## D1464: Unresolved-expense navigation disagrees with displayed bills
+
+Read-only extraction of the reference Next-period and upcoming-bill functions,
+using fixed date/range and currency/status shims with synthetic inputs, reproduces
+inconsistent membership. A future resolved expense enables Next in both any-future
+and next-period-only modes although the bill function displays zero bills. A paid
+but unresolved expense disables Next in both modes although the bill function
+displays one bill. Deleted and scheduled controls agree. The chart passes the same
+account/date-range-filtered event set to both functions, leaving status filtering
+to each helper. Preserve actual open/closed identity in the replacement so paid
+open occurrences stay reachable while resolved/deleted archives do not enable an
+unresolved period. The reference remains unchanged. Private reproduction is
+`.local/report-navigation/reference-membership-probe.json`. Integrated navigation
+and mounted report evidence remain pending.
+
+Resolution: replacement navigation uses actual open occurrence versus archived
+History identity. A fully paid open occurrence enables navigation and remains a
+displayed unresolved bill; a resolved archive does neither. Integrated regression,
+full unit/coverage, static/build and mutation smoke checks pass. The reference and
+its reproduced mismatch remain unchanged. Mounted chart evidence is still pending;
+see [navigation evidence](../plans/migration/evidence/06.4-report-navigation.md).
+
 ## D1462: Long pay-period report bins extend beyond the selected period
 
 Read-only extraction of the reference aggregation function, with an explicit UTC

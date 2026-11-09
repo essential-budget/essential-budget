@@ -6418,5 +6418,13 @@
   "packages/core/tests/report-data.unit.test.ts": {
     "kind": "test",
     "reason": "Verifies archived direction, stable identities, calendar/pay-period bins, overpayments, transfers, deleted rows, urgency, ten-year totals and safe arithmetic."
+  },
+  "packages/core/src/report-navigation.ts": {
+    "kind": "pure",
+    "reason": "Validates report navigation, preserves full date anchors with filtered candidates, and bounds adjacent periods by data, current-period policy and supported calendars."
+  },
+  "packages/core/tests/report-navigation.unit.test.ts": {
+    "kind": "test",
+    "reason": "Verifies retained-history navigation, exact inclusive bounds, unresolved membership, full-budget anchors, current-period limits and adjacent calculation errors."
   }
 }

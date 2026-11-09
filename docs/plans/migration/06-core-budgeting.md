@@ -1,5 +1,16 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.4 report navigation dependency](evidence/06.4-report-navigation.md) uses
+retained-data/calendar bounds, shared period ranges, explicit full-budget date
+facts and chart candidate filters. Unresolved charts can stop Previous at the
+current period. D1464's displayed-bill/navigation mismatch is corrected in the
+replacement; report UI remains pending. All **2,528 units/235 files**, **248 pure
+files at per-file four-metric 100%**, **seventeen static/build tasks**, including
+48 component cases, and **twenty mutation/recovery smoke cases** pass. Inventory
+is **1,607 handwritten files**. Frontend/shared/hosted migrations remain
+**0.0.124 / 0152 / 0152**. Continue retained charts/interactions and encrypted
+downloads. Phase 06 remains In progress; no whole acceptance row advances.
+
 The [06.4 report aggregation dependency](evidence/06.4-report-aggregates.md)
 preserves integer totals, frozen archive direction, payment-date membership,
 calendar/occupied pay-period bins and unresolved expense urgency. D1462's final
