@@ -1,3 +1,4 @@
+export type { SavedChartPreferences } from "@essential-budget/core";
 export {
   reportNavigation,
   type ReportNavigation,

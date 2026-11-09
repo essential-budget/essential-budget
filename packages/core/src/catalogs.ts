@@ -907,7 +907,7 @@ export const commonEn = {
   restoreNotifications:
     "Use notification preferences from the personal backup.",
   restoreDevice:
-    "Use this backup’s language, regional format, appearance, text size, grid layouts, and Planner choices on this device.",
+    "Use this backup’s language, regional format, appearance, text size, grid layouts, Planner choices, and report choices on this device.",
   restoreConfirm: "Restore selected backups",
   restoreSubmitting: "Submitting your restore…",
   restoreChecking: "Checking restore progress…",
@@ -928,7 +928,7 @@ export const commonEn = {
     "Includes your saved settings, themes, icons, product information, and notifications. Budget data requires a separate budget backup.",
   personalExportSheetTitle: "Personal export recovery sheet",
   personalExportDevice:
-    "Include this device’s language, regional format, appearance, text size, grid layouts, and Planner choices.",
+    "Include this device’s language, regional format, appearance, text size, grid layouts, Planner choices, and report choices.",
   personalExportCreate: "Create encrypted export",
   personalExportPreparing: "Preparing and verifying your encrypted export…",
   personalExportSending: "Sending the download to your browser…",
@@ -2068,7 +2068,7 @@ export const commonEs = {
   restoreNotifications:
     "Usar las preferencias de notificación de la copia personal.",
   restoreDevice:
-    "Usar el idioma, formato regional, apariencia, tamaño de texto, diseño de tablas y opciones del Planificador de esta copia en este dispositivo.",
+    "Usar el idioma, formato regional, apariencia, tamaño de texto, diseño de tablas y opciones del Planificador y de informes de esta copia en este dispositivo.",
   restoreConfirm: "Restaurar copias seleccionadas",
   restoreSubmitting: "Enviando tu restauración…",
   restoreChecking: "Consultando el progreso de la restauración…",
@@ -2089,7 +2089,7 @@ export const commonEs = {
     "Incluye tus ajustes guardados, temas, iconos, información de productos y notificaciones. Los datos de presupuestos requieren una copia de seguridad aparte.",
   personalExportSheetTitle: "Hoja de recuperación de la exportación personal",
   personalExportDevice:
-    "Incluir el idioma, formato regional, apariencia, tamaño de texto, diseño de tablas y opciones del Planificador de este dispositivo.",
+    "Incluir el idioma, formato regional, apariencia, tamaño de texto, diseño de tablas y opciones del Planificador y de informes de este dispositivo.",
   personalExportCreate: "Crear exportación cifrada",
   personalExportPreparing: "Preparando y verificando tu exportación cifrada…",
   personalExportSending: "Enviando la descarga a tu navegador…",

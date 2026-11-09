@@ -6426,5 +6426,13 @@
   "packages/core/tests/report-navigation.unit.test.ts": {
     "kind": "test",
     "reason": "Verifies retained-history navigation, exact inclusive bounds, unresolved membership, full-budget anchors, current-period limits and adjacent calculation errors."
+  },
+  "supabase/migrations/0153_chart_device_preferences.sql": {
+    "kind": "effect",
+    "reason": "Private SQL export overlay and validated explicit recovery adoption reuse projected Planner identities; verified against disposable PostgreSQL"
+  },
+  "scripts/tests/chart-device-preferences.database.test.ts": {
+    "kind": "test",
+    "reason": "Real SQL device capture, exact bounds, omission/reset, remapped recovery adoption, corruption and helper privilege boundaries"
   }
 }

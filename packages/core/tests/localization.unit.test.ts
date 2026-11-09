@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { chartPreferencesFixture } from "./chart-preferences-fixture.js";
 import {
   catalogIssues,
   captureDevicePreferences,
@@ -16,10 +17,11 @@ import { settingsEn, settingsEs } from "../src/settings-catalog.js";
 import { domainErrorCodeSchema } from "../src/primitives.js";
 
 describe("localization contracts", () => {
-  it("captures effective Planner device defaults and preserves explicit choices without mutation", () => {
+  it("captures effective report and Planner device defaults and preserves explicit choices without mutation", () => {
     const base = { language: "en", formatLocale: "en-US", theme: "system" };
     expect(captureDevicePreferences(base)).toEqual({
       ...base,
+      chartPreferences: {},
       plannerPreferences: {},
       plannerHeaderType: 1,
       maxEventsPerDay: 5,
@@ -31,6 +33,7 @@ describe("localization contracts", () => {
     });
     const explicit = {
       ...base,
+      chartPreferences: chartPreferencesFixture(),
       plannerPreferences: {
         version: 1,
         viewMode: "calendar",
@@ -41,6 +44,7 @@ describe("localization contracts", () => {
     };
     const captured = captureDevicePreferences(explicit);
     expect(captured).toEqual(explicit);
+    expect(captured.chartPreferences).not.toBe(explicit.chartPreferences);
     expect(captured.plannerPreferences).not.toBe(explicit.plannerPreferences);
     expect(
       captureDevicePreferences({ ...explicit, maxEventsPerDay: 30 }),
@@ -53,6 +57,14 @@ describe("localization contracts", () => {
       {},
       { ...base, plannerHeaderType: 6 },
       { ...base, extra: true },
+      {
+        ...base,
+        chartPreferences: {
+          version: 1,
+          sankey: { nodeWidthEm: 12.5, columnSpacingEm: 15.49 },
+        },
+      },
+      { ...base, chartPreferences: { version: 1, report: "receipt-area" } },
     ])
       expect(() => captureDevicePreferences(input)).toThrow();
   });

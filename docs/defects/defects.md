@@ -1,5 +1,18 @@
 # Open defects
 
+## D1465: Reference reports replace archived labels and join recreated categories by name
+
+Read-only report composition review finds a category fallback by name and type,
+and current account/category labels replacing recorded history labels. A synthetic
+probe executing the actual reference merger confirms both: an archive referring
+to a removed category is assigned a distinct recreated category with the same
+name/type, and current renamed labels replace frozen account/category names.
+Preserve `.local/report-labels/reference-probe.json`; the reference is unchanged.
+The new report presentation must keep frozen labels and recorded identities,
+resolve current actions only through explicit live references and never infer a
+join from a name. Existing raw projection preservation is not mounted report-label
+acceptance. Replacement presentation and regression evidence remain pending.
+
 ## D1437: Inherited bulk-operation tests accept an absent endpoint
 
 Read-only reference review for the remaining 06.4 bulk scope finds that the

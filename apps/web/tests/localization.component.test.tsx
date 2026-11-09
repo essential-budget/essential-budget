@@ -350,3 +350,72 @@ it("fences reentrant and retired preference writes and refuses a Planner update 
   ).toThrow("preferences_save");
   expect(session.getPreferences()).toBe(before);
 });
+
+it("persists report choices before publication, retains other preferences and recovers failed writes", async () => {
+  const input = options();
+  const session = await createLocaleSession(input);
+  session.savePlannerHeaderType(3);
+  const beforeCharts = session.getPreferences();
+  const chart = {
+    version: 1 as const,
+    report: "cashflow-sankey" as const,
+    period: "yearly" as const,
+    sankey: { nodeWidthEm: 12.5, columnSpacingEm: 15.5 },
+  };
+  const listener = vi.fn(() =>
+    expect(input.store.write).toHaveBeenLastCalledWith(
+      session.getPreferences(),
+    ),
+  );
+  session.subscribe(listener);
+  session.saveChartPreferences(chart);
+  expect(session.getPreferences()).toEqual({
+    ...beforeCharts,
+    chartPreferences: chart,
+  });
+  const before = session.getPreferences();
+  expect(() =>
+    session.saveChartPreferences({
+      ...chart,
+      sankey: { ...chart.sankey, columnSpacingEm: 15.49 },
+    }),
+  ).toThrow("invalid_input");
+  expect(listener).toHaveBeenCalledTimes(1);
+  input.store.write.mockImplementation(() => {
+    throw new Error("unavailable");
+  });
+  expect(() => session.saveChartPreferences({})).toThrow("preferences_save");
+  expect(session.getPreferences()).toBe(before);
+  expect(listener).toHaveBeenCalledTimes(1);
+  input.store.write.mockImplementation(() => {});
+  session.saveChartPreferences({});
+  expect(session.getPreferences()).toEqual({ ...before, chartPreferences: {} });
+  expect(listener).toHaveBeenCalledTimes(2);
+  session.dispose();
+  expect(() => session.saveChartPreferences(chart)).toThrow("preferences_save");
+});
+
+it("fences reentrant, language-change and retired report preference writes", async () => {
+  const input = options();
+  const session = await createLocaleSession(input);
+  input.store.write.mockImplementation(() => {
+    expect(() =>
+      session.saveChartPreferences({ version: 1, period: "yearly" }),
+    ).toThrow("preferences_save");
+  });
+  session.saveChartPreferences({ version: 1, period: "daily" });
+  const language = session.save(
+    { ...session.getPreferences(), language: "es" },
+    new AbortController().signal,
+  );
+  expect(() => session.saveChartPreferences({})).toThrow("preferences_save");
+  await language;
+  expect(session.getPreferences().chartPreferences).toEqual({
+    version: 1,
+    period: "daily",
+  });
+  const before = session.getPreferences();
+  input.store.write.mockImplementation(() => session.dispose());
+  expect(() => session.saveChartPreferences({})).toThrow("preferences_save");
+  expect(session.getPreferences()).toBe(before);
+});

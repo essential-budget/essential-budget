@@ -1,5 +1,31 @@
 # Migration session checkpoint
 
+## Report device preferences verified; continue report presentation (2026-11-09)
+
+Based on **aeaee41** on **feature/schedule-timing**. The
+[preference evidence](evidence/06.4-report-preferences.md) records **2,531 units/
+235 files**, **248 pure files at per-file four-metric 100%**, **117 selected SQL
+cases**, **1,328 platform cases**, **sixteen Chromium/WebKit export/recovery cases**,
+**twenty Chromium smoke cases** and **seventeen static/build tasks**, including
+fifty components. Inventory is **1,609 handwritten files**. Frontend/shared/hosted
+migrations are **0.0.125 / 0152 / 0153**. Phase 06 remains In progress; no whole
+acceptance row advances. Private bindings are under `.local/report-preferences/`.
+
+D1466 is corrected by exact bounded layout comparison without importing a financial
+library into recovery metadata. Privacy and license rules are unchanged. D1465's
+reference name-join/current-label finding remains open; next unused defect D1467.
+
+**Exact next action:** read `.local/report-labels/next-scope.md`, compose report
+rows through the existing presentation owner, preserve frozen labels/identities
+and current scoped filters, then mount retained report controls and D3 interactions.
+Resolve complete date facts before filters without unbounded prefix regeneration.
+Continue encrypted spreadsheet/PDF delivery. These preferences are not mounted
+report acceptance evidence.
+
+Preserve A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10.
+Continue website/PWA work; GCP and deferred desktop validation remain non-blockers.
+No remote action is authorized. The completed one-shot finalizer must not run again.
+
 ## Report navigation verified; continue retained charts (2026-11-09)
 
 Based on **c532a33** on **feature/schedule-timing**. The

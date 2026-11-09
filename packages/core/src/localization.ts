@@ -1,3 +1,4 @@
+import { savedChartPreferencesSchema } from "./chart-preferences.js";
 import { gridLayoutsSchema } from "./grid-preferences.js";
 import { z } from "zod";
 import { fontScaleSchema } from "./display-preferences.js";
@@ -42,6 +43,7 @@ export const preferencesSchema = z.strictObject({
   fontScale: fontScaleSchema.optional(),
   gridLayouts: gridLayoutsSchema.optional(),
   plannerPreferences: savedPlannerPreferencesSchema.optional(),
+  chartPreferences: savedChartPreferencesSchema.optional(),
   plannerHeaderType: plannerHeaderTypeSchema.optional(),
   maxEventsPerDay: plannerMaxEventsSchema.optional(),
 });
@@ -53,6 +55,7 @@ export function captureDevicePreferences(input: unknown) {
   return {
     ...preferences,
     plannerPreferences: preferences.plannerPreferences ?? {},
+    chartPreferences: preferences.chartPreferences ?? {},
     plannerHeaderType: preferences.plannerHeaderType ?? 1,
     maxEventsPerDay:
       preferences.maxEventsPerDay === undefined

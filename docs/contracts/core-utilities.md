@@ -1,5 +1,15 @@
 # Core utility contracts
 
+## Saved report device choices
+
+The optional `Preferences.chartPreferences` uses the same strict saved chart schema
+as portable settings. Sankey spacing is validated by the schema itself, including
+exact decimal layout relationships; the domain wrapper preserves its error contract.
+Effective explicit capture adds an empty chart object when no choice exists. Older
+omitted device fields remain valid. One scoped locale session persists report
+choices before publication and refuses invalid, failed, reentrant, concurrent or
+retired writes. See [verification](../plans/migration/evidence/06.4-report-preferences.md).
+
 ## Data-aware report navigation
 
 `reportNavigation` reuses strict shared report events and period calculation.

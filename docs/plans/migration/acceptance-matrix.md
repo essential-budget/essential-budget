@@ -1,5 +1,18 @@
 # Acceptance and evidence matrix
 
+The [06.4 report preference dependency](evidence/06.4-report-preferences.md)
+connects strict scoped chart choices to explicit encrypted device capture and
+restoration. Omitted old choices preserve stored values; explicit defaults reset;
+projected account references remain correctly live or inactive. All **2,531 units/
+235 files**, **248 pure files at per-file four-metric 100%**, **117 selected SQL
+cases**, **1,328 platform cases**, **sixteen Chromium/WebKit export/recovery cases**,
+**twenty Chromium smoke cases** and **seventeen static/build tasks**, including
+fifty component cases, pass. D1466 is resolved without privacy or license exceptions;
+D1465 remains open for report-label presentation. Inventory is **1,609 handwritten
+files**. Frontend/shared/hosted migrations are **0.0.125 / 0152 / 0153**. Continue
+retained report composition, controls and encrypted downloads. Phase 06 remains
+In progress; no whole acceptance row advances.
+
 The [06.4 report navigation dependency](evidence/06.4-report-navigation.md) uses
 retained-data/calendar bounds, shared period ranges, explicit full-budget date
 facts and chart candidate filters. Unresolved charts can stop Previous at the

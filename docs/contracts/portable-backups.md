@@ -1,5 +1,16 @@
 # Portable recovery sets
 
+## Report choices in explicit device capture and adoption
+
+Hosted migration 0153 carries validated chart choices through existing personal
+settings capture and complete projected device adoption. New explicit captures
+include effective empty defaults; old omitted fields preserve saved settings.
+An explicit empty object resets chart choices. Adoption returns projected budget/
+account identities without remapping twice, preserving inactive historical filters.
+It rechecks complete selected projection and authority. Live settings, public RPCs,
+private grants and archive format are unchanged. See
+[verification](../plans/migration/evidence/06.4-report-preferences.md).
+
 Status: versioned encrypted archives, private hosted capture/publication,
 current-owner management/download access, immutable browser staging and indexed
 authentication are implemented. Exact row validation, isolated staging, durable

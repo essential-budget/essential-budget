@@ -14,6 +14,7 @@ import {
   type FlowGridLayout,
   type HistoryGridLayout,
   type SavedPlannerPreferences,
+  type SavedChartPreferences,
   type Preferences,
   type PreviewLocale,
   UiError,
@@ -177,6 +178,8 @@ export async function createLocaleSession(options: SessionOptions) {
       saveGrid("accounts", layout),
     saveFlowGrid: (layout: FlowGridLayout) => saveGrid("flows", layout),
     saveHistoryGrid: (layout: HistoryGridLayout) => saveGrid("history", layout),
+    saveChartPreferences: (chartPreferences: SavedChartPreferences) =>
+      savePresentation({ ...preferences, chartPreferences }),
     savePlannerPreferences: (plannerPreferences: SavedPlannerPreferences) =>
       savePresentation({ ...preferences, plannerPreferences }),
     savePlannerHeaderType: (plannerHeaderType: number) =>

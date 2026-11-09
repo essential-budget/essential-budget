@@ -1,5 +1,19 @@
 # Resolved defects
 
+## D1466: Device chart validation pulls a financial library into recovery artifacts
+
+The second report-preference static graph passes sixteen of seventeen tasks. Its
+artifact privacy gate rejects ten upstream account-URL findings after chart spacing
+validation becomes reachable through device preferences in recovery workers and
+hosted services. No developer identity or secret is found; the account URL is not
+copied here. Preserve `.local/report-preferences/second-static.txt`, sanitized
+artifact findings and the passing unit/database evidence. Keep privacy rules and
+library notices unchanged. Compare the bounded, positive layout dimensions using
+exact decimal parts without the financial-library dependency, and verify the
+same validation boundary, rebuilt artifacts and affected runtime gates.
+
+Resolution: The shared schema compares bounded positive layout dimensions by exact integer/fractional parts. The same SQL boundary accepts and rejects the new decimal regressions; all 248 pure files meet four-metric 100%. Rebuilt artifacts pass the unchanged privacy policy with original library notices preserved. Full platform, selected SQL, encrypted browser recovery and mutation smoke gates pass. See [report preference evidence](../plans/migration/evidence/06.4-report-preferences.md); original failures remain preserved.
+
 ## D1464: Unresolved-expense navigation disagrees with displayed bills
 
 Read-only extraction of the reference Next-period and upcoming-bill functions,

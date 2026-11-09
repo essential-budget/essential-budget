@@ -1,4 +1,3 @@
-import { Decimal } from "decimal.js";
 import { z } from "zod";
 import { countSchema, DomainError } from "./primitives.js";
 import { reportIdSchema } from "./display-preferences.js";
@@ -14,31 +13,53 @@ export const chartPeriodSchema = z.enum([
 ]);
 const hiddenAccounts = savedViewAccountReferencesSchema.optional();
 const toggle = z.boolean().optional();
-const sankeySchema = z.strictObject({
-  hiddenAccounts,
-  displayLevels: z
-    .strictObject({
-      incomeCategories: toggle,
-      incomeSubcategories: toggle,
-      incomeItems: toggle,
-      accounts: toggle,
-      expenseCategories: toggle,
-      expenseSubcategories: toggle,
-      expenseItems: toggle,
-    })
-    .optional(),
-  showInnerLabels: toggle,
-  showAmountsInDiagram: toggle,
-  showPercentagesInDiagram: toggle,
-  percentDecimals: countSchema.max(4).optional(),
-  nodePaddingEm: z.number().min(0.9375).max(3.75).optional(),
-  nodeWidthEm: z.number().min(0.625).max(12.5).optional(),
-  columnSpacingEm: z.number().min(6.25).max(31.25).optional(),
-  showIndividualIncomeEvents: toggle,
-  includeIncomeEventName: toggle,
-  showIndividualExpenseEvents: toggle,
-  includeExpenseEventName: toggle,
-});
+const sankeySchema = z
+  .strictObject({
+    hiddenAccounts,
+    displayLevels: z
+      .strictObject({
+        incomeCategories: toggle,
+        incomeSubcategories: toggle,
+        incomeItems: toggle,
+        accounts: toggle,
+        expenseCategories: toggle,
+        expenseSubcategories: toggle,
+        expenseItems: toggle,
+      })
+      .optional(),
+    showInnerLabels: toggle,
+    showAmountsInDiagram: toggle,
+    showPercentagesInDiagram: toggle,
+    percentDecimals: countSchema.max(4).optional(),
+    nodePaddingEm: z.number().min(0.9375).max(3.75).optional(),
+    nodeWidthEm: z.number().min(0.625).max(12.5).optional(),
+    columnSpacingEm: z.number().min(6.25).max(31.25).optional(),
+    showIndividualIncomeEvents: toggle,
+    includeIncomeEventName: toggle,
+    showIndividualExpenseEvents: toggle,
+    includeExpenseEventName: toggle,
+  })
+  .superRefine(({ nodeWidthEm, columnSpacingEm }, context) => {
+    if (nodeWidthEm !== undefined && columnSpacingEm !== undefined) {
+      // Accepted em bounds use ordinary positive decimal notation. Compare the
+      // integer shift and padded fractions exactly, without binary rounding.
+      const [nodeWhole, nodeFraction = ""] = String(nodeWidthEm).split(".");
+      const [columnWhole, columnFraction = ""] =
+        String(columnSpacingEm).split(".");
+      const shiftedWhole = Number(nodeWhole) + 3;
+      const digits = Math.max(nodeFraction.length, columnFraction.length);
+      if (
+        shiftedWhole > Number(columnWhole) ||
+        (shiftedWhole === Number(columnWhole) &&
+          nodeFraction.padEnd(digits, "0") > columnFraction.padEnd(digits, "0"))
+      )
+        context.addIssue({
+          code: "custom",
+          path: ["columnSpacingEm"],
+          message: "invalid_input",
+        });
+    }
+  });
 const configuredChartPreferencesSchema = z.strictObject({
   version: z.literal(1),
   report: reportIdSchema.optional(),
@@ -98,14 +119,5 @@ export function requireSavedChartPreferences(
 ): SavedChartPreferences {
   const parsed = savedChartPreferencesSchema.safeParse(input);
   if (!parsed.success) throw new DomainError("invalid_input");
-  const value = parsed.data;
-  if ("sankey" in value && value.sankey !== undefined) {
-    const { nodeWidthEm, columnSpacingEm } = value.sankey;
-    if (nodeWidthEm !== undefined && columnSpacingEm !== undefined) {
-      const Exact = Decimal.clone({ precision: 40 });
-      if (new Exact(nodeWidthEm).plus(3).gt(columnSpacingEm))
-        throw new DomainError("invalid_input");
-    }
-  }
-  return value;
+  return parsed.data;
 }

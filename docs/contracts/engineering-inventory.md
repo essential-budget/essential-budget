@@ -1,5 +1,16 @@
 # Engineering inventory
 
+## Report device preferences in 06.4
+
+One hosted migration and its database test bring inventory to **1,609 handwritten
+files**. The existing **248 pure TypeScript files** all meet per-file four-metric
+100% across **2,531 unit cases**. Shared chart schema, scoped preferences and locale
+persistence own report choices; private capture/adoption helpers use existing
+projected references. Bounded decimal layout comparison avoids bringing an
+unnecessary financial library into recovery metadata. No dependency, lockfile,
+privacy rule or library notice changes. See
+[preference evidence](../plans/migration/evidence/06.4-report-preferences.md).
+
 ## Report navigation in 06.4
 
 One pure navigation module and its test file bring the inventory to **1,607

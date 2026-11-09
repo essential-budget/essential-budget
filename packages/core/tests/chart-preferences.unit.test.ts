@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   chartPeriodSchema,
   requireSavedChartPreferences,
+  savedChartPreferencesSchema,
 } from "../src/chart-preferences.js";
 import { reportIdSchema } from "../src/display-preferences.js";
 import {
@@ -47,9 +48,14 @@ describe("retained chart controls and account visibility", () => {
       },
       { version: 1, sankey: { nodeWidthEm: 12.5 } },
       { version: 1, sankey: { columnSpacingEm: 6.25 } },
+      { version: 1, sankey: { nodeWidthEm: 7, columnSpacingEm: 10 } },
+      { version: 1, sankey: { nodeWidthEm: 3.72, columnSpacingEm: 6.72 } },
+      { version: 1, sankey: { nodeWidthEm: 7.1, columnSpacingEm: 10.11 } },
+      { version: 1, sankey: { nodeWidthEm: 7.01, columnSpacingEm: 10.1 } },
     ];
     for (const input of values) {
       const before = JSON.stringify(input);
+      expect(savedChartPreferencesSchema.parse(input)).toEqual(input);
       const result = requireSavedChartPreferences(input);
       expect(result).toEqual(input);
       expect(result).not.toBe(input);
@@ -120,6 +126,12 @@ describe("retained chart controls and account visibility", () => {
       { version: 1, sankey: { columnSpacingEm: 6.2499 } },
       { version: 1, sankey: { columnSpacingEm: 31.2501 } },
       { version: 1, sankey: { nodeWidthEm: 12.5, columnSpacingEm: 15.49 } },
+      { version: 1, sankey: { nodeWidthEm: 12.5, columnSpacingEm: 6.25 } },
+      {
+        version: 1,
+        sankey: { nodeWidthEm: 7.000000000000001, columnSpacingEm: 10 },
+      },
+      { version: 1, sankey: { nodeWidthEm: 7.01, columnSpacingEm: 10.009 } },
       { version: 1, sankey: { displayLevels: { unexpected: true } } },
       { version: 1, category: { displayLevels: { accounts: null } } },
       { version: 1, receiptSpending: { groupBy: "location" } },
@@ -178,6 +190,7 @@ describe("retained chart controls and account visibility", () => {
       })),
     ].map((input) => ({ input })),
   )("rejects malformed, unsupported or ambiguous choices %#", ({ input }) => {
+    expect(savedChartPreferencesSchema.safeParse(input).success).toBe(false);
     expect(() => requireSavedChartPreferences(input)).toThrow("invalid_input");
   });
 });

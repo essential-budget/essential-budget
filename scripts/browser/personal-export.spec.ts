@@ -1,3 +1,4 @@
+import { chartPreferencesFixture } from "../../packages/core/tests/chart-preferences-fixture.js";
 import { defaultBudgetGridLayout } from "../../packages/core/src/grid-preferences.js";
 import { preferencesSchema } from "../../packages/core/src/localization.js";
 import { account as companionAccount } from "../tests/portable-restore-fixture.js";
@@ -348,6 +349,33 @@ const archivedPlanner = {
   },
 };
 
+const archivedChartLive = {
+  kind: "account" as const,
+  budgetId: companionAccount.budget_id,
+  accountId: companionAccount.id,
+};
+const archivedChartHistory = {
+  ...archivedChartLive,
+  kind: "historical-account" as const,
+  accountId: id(89001),
+};
+const archivedCharts = {
+  ...chartPreferencesFixture(),
+  accountBalance: { hiddenAccounts: [archivedChartLive, archivedChartHistory] },
+  cashFlowBars: {
+    ...chartPreferencesFixture().cashFlowBars,
+    hiddenAccounts: [archivedChartLive],
+  },
+  category: {
+    ...chartPreferencesFixture().category,
+    hiddenAccounts: [archivedChartLive],
+  },
+  sankey: {
+    ...chartPreferencesFixture().sankey,
+    hiddenAccounts: [archivedChartLive, archivedChartHistory],
+  },
+};
+
 for (const language of ["en", "es"] as const) {
   for (const scenario of ["recovery", "refusals", "unsubmitted"] as const) {
     test(`personal export and restore ${language} ${scenario}: actual UI, SQL, encrypted Workers and verified images round trip`, async ({
@@ -373,21 +401,29 @@ for (const language of ["en", "es"] as const) {
         await settings
           .getByRole("button", { name: "Cerrar", exact: true })
           .click();
-        await page.evaluate((plannerPreferences) => {
-          const entry = Object.entries(localStorage).find(([key]) =>
-            key.startsWith("preferences:v1:"),
-          );
-          if (!entry) throw new Error("Expected scoped synthetic preferences");
-          localStorage.setItem(
-            entry[0],
-            JSON.stringify({
-              ...JSON.parse(entry[1]),
-              plannerPreferences,
-              plannerHeaderType: 3,
-              maxEventsPerDay: null,
-            }),
-          );
-        }, archivedPlanner);
+        await page.evaluate(
+          ({ plannerPreferences, chartPreferences }) => {
+            const entry = Object.entries(localStorage).find(([key]) =>
+              key.startsWith("preferences:v1:"),
+            );
+            if (!entry)
+              throw new Error("Expected scoped synthetic preferences");
+            localStorage.setItem(
+              entry[0],
+              JSON.stringify({
+                ...JSON.parse(entry[1]),
+                plannerPreferences,
+                chartPreferences,
+                plannerHeaderType: 3,
+                maxEventsPerDay: null,
+              }),
+            );
+          },
+          {
+            plannerPreferences: archivedPlanner,
+            chartPreferences: archivedCharts,
+          },
+        );
         await page.reload();
         await expect(
           page.getByRole("button", { name: "Synthetic original", exact: true }),
@@ -559,6 +595,7 @@ for (const language of ["en", "es"] as const) {
               theme: "system",
               gridLayouts: { budgets: archivedGridLayout },
               plannerPreferences: archivedPlanner,
+              chartPreferences: archivedCharts,
               plannerHeaderType: 3,
               maxEventsPerDay: null,
             }
@@ -827,6 +864,7 @@ for (const language of ["en", "es"] as const) {
                   formatLocale: "en-US",
                   theme: "system",
                   gridLayouts: { budgets: archivedGridLayout },
+                  chartPreferences: expect.anything(),
                   plannerPreferences: {
                     ...archivedPlanner,
                     grid: {
@@ -866,6 +904,32 @@ for (const language of ["en", "es"] as const) {
             historical.kind !== "historical-account"
           )
             throw new Error("Expected live and inactive restored references");
+          const chartLive = {
+            kind: live.kind,
+            accountId: live.accountId,
+            budgetId: live.budgetId,
+          };
+          const chartHistory = {
+            kind: historical.kind,
+            accountId: historical.accountId,
+            budgetId: historical.budgetId,
+          };
+          expect(adopted.chartPreferences).toEqual({
+            ...archivedCharts,
+            accountBalance: { hiddenAccounts: [chartLive, chartHistory] },
+            cashFlowBars: {
+              ...archivedCharts.cashFlowBars,
+              hiddenAccounts: [chartLive],
+            },
+            category: {
+              ...archivedCharts.category,
+              hiddenAccounts: [chartLive],
+            },
+            sankey: {
+              ...archivedCharts.sankey,
+              hiddenAccounts: [chartLive, chartHistory],
+            },
+          });
           expect(live.accountId).not.toBe(companionAccount.id);
           expect(live.budgetId).not.toBe(companionAccount.budget_id);
           expect(historical.budgetId).toBe(live.budgetId);
@@ -986,6 +1050,7 @@ test("personal export retries a transient capture refusal, then cancels the nati
       begin.data.operation === "begin" &&
       begin.data.devicePreferences,
   ).toMatchObject({
+    chartPreferences: {},
     plannerPreferences: {},
     plannerHeaderType: 1,
     maxEventsPerDay: 5,

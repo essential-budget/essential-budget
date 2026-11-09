@@ -82,6 +82,7 @@ describe("explicit archived device preference review", () => {
       if (parsed.operation !== "device-preferences")
         throw new Error("Unexpected synthetic reply");
       expect(Object.keys(parsed.preferences!).sort()).toEqual([
+        "chartPreferences",
         ...("fontScale" in display ? ["fontScale"] : []),
         "formatLocale",
         "language",
@@ -91,6 +92,7 @@ describe("explicit archived device preference review", () => {
         "theme",
       ]);
       expect(parsed.preferences).toMatchObject({
+        chartPreferences: {},
         plannerPreferences: {},
         plannerHeaderType: 0,
         maxEventsPerDay: null,

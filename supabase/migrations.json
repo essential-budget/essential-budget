@@ -913,6 +913,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0152_occurrence_move.sql",
       "sha256": "11b2adaedc9c1d3af00949c8004f90919bd284c8cb3c6928e99b2b83c82b4f24"
+    },
+    {
+      "id": "0153_chart_device_preferences",
+      "scope": "hosted",
+      "file": "supabase/migrations/0153_chart_device_preferences.sql",
+      "sha256": "07142a2e237b6b3de1c53e7a9d7a97c5e9445c85cf3e080646ff569cc305dedd"
     }
   ]
 }
