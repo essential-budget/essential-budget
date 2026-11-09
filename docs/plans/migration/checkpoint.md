@@ -1,5 +1,39 @@
 # Migration session checkpoint
 
+## History query terms verified; continue indexed paging (2026-11-08)
+
+Based on **7b85060** on **feature/schedule-timing**. The [query evidence](evidence/06.4-history-query.md)
+records **2,170 units/219 files**, **235 pure files at per-file four-metric 100%**,
+**1,280 platform cases**, **twenty smoke cases** and **seventeen static/build tasks**
+passing, including **38 mounted component cases**. Inventory is **1,552 handwritten
+files**. Frontend/shared/hosted migrations remain **0.0.119 / 0149 / 0149**. Phase 06
+remains In progress; no whole acceptance row advances. D1412 preserves the original
+fixture finding; next unused D1413. Existing D1301 remains open.
+Private bindings/logs are under `.local/history-search/`; query-finalizer has run.
+
+Repository formatting and all nine final root checks pass; the root graph takes
+**10.338s**. Hygiene covers **2,047 source files**, **62 combined web/Edge artifacts**
+and seven exact exceptions. License inventory remains 1,287. The final audit checks
+**thirteen changed files**, **1,594 portable links**, **five implementation hashes**,
+all **235 pure source/report bindings**, **57 browser artifacts** and **zero owned
+disposable databases**. Privacy checks pass. Next unused defect is D1413.
+
+**Exact next action:** commit the query dependency locally, then implement strict
+History search page schemas, authorized indexed SQL and the shared adapter. Read
+`.local/history-search/current.md`, `protocol-next.md` in that directory and
+`docs/contracts/search.md`. Pin chronological createdAt/id cursors, budget revision
+and reindex generation/after_id/completed. Preserve text phrase/OR/negation, typed
+money/date matching, literal fallback and explicit action timezone. A recognized
+negative amount must not also become full-text negation. Verify actual dictionary
+batch/supersession changes, foreign cursor/count refusal, 100+ rows, local-day
+boundaries and ten-year synthetic performance. No complete SQL search is claimed.
+
+Then retained bilingual History grid, Event/Flow detail, undo, scoped filters/grid
+settings/routes, shared original owner/journal and explicit retry/conflict/authority
+handling. Complete browser and matching retained visual evidence. Manual/bulk work
+and encrypted reports follow. Continue website/PWA before desktop; GCP and deferred
+desktop checks remain non-blockers. No remote action; original ancestry stays private.
+
 ## History undo preparation verified; continue indexed search (2026-11-08)
 
 Based on **26c0a9f** on **feature/schedule-timing**. The [undo preparation evidence](evidence/06.4-history-undo.md)

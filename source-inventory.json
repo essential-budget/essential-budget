@@ -6198,5 +6198,13 @@
   "packages/core/tests/history-undo.unit.test.ts": {
     "kind": "test",
     "reason": "Original History undo identity, explicit reversal, timing/reference/protected/version boundaries and immutability tests."
+  },
+  "packages/core/src/history-search-query.ts": {
+    "kind": "pure",
+    "reason": "Strict History search terms and locale-aware whole monetary/date interpretation preserve raw operator queries and explicit action timezone."
+  },
+  "packages/core/tests/history-search-query.unit.test.ts": {
+    "kind": "test",
+    "reason": "Localized History search terms, exact money precision, date order, Unicode, raw operators, strict wire variants and invalid input tests."
   }
 }

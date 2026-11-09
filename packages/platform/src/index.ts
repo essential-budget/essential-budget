@@ -1,4 +1,9 @@
 export {
+  historySearchQuery,
+  historySearchQuerySchema,
+  type HistorySearchQuery,
+} from "@essential-budget/core";
+export {
   historyUndoContext,
   historyUndoIntent,
   type HistoryUndoContext,

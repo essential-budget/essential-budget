@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [06.4 localized History query boundary](evidence/06.4-history-query.md)
+preserves raw operators and recognizes complete localized money/date terms with
+explicit action timezone. All **2,170 units/219 files**, **235 pure files at per-file
+four-metric 100%**, **1,280 platform cases**, **twenty smoke cases** and **seventeen
+static/build tasks** pass, including 38 mounted component cases. D1412 preserves
+the original Spanish fixture finding and correction. Frontend/migrations remain
+**0.0.119 / 0149 / 0149**. Continue strict paging, indexed SQL/adapter and retained
+History UI, then manual/bulk work and encrypted reports. Phase 06 remains In
+progress; no whole acceptance row advances.
+
 The [06.4 pinned History undo preparation](evidence/06.4-history-undo.md) retains
 original history/parent versions and complete actual payments, safe financial
 readiness and explicit balance-reversal choices through the shared unresolve

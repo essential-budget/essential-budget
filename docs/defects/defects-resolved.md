@@ -1,5 +1,18 @@
 # Resolved defects
 
+## D1412: Spanish search fixture assumes a noncanonical four-digit grouping
+
+The first localized History query run passes 45 of 47 cases and fails two monetary
+fixtures. They supply a grouping separator for four-digit es-ES amounts, while
+the established currency utility deliberately validates grouping against Intl's
+selected locale. Actual display emits `1234,56 €` and groups five digits as
+`12.345,67 €`. Preserve `.local/history-search/unit-first.txt` (6.9s).
+Correct the positive/negative grouped fixtures to the canonical five-digit form
+and add the actual ungrouped four-digit display. Keep strict shared parsing and
+exact integer expectations; no production money utility change is indicated.
+
+Resolution: Use the actual selected-locale five-digit grouping for positive/negative fixtures and add the ungrouped four-digit display. All 48 focused cases and 2,170 complete units pass, with per-file four-metric coverage, static/platform and twenty smoke cases passing. Production money parsing is unchanged. Evidence: `.local/history-search/` and [the query record](../plans/migration/evidence/06.4-history-query.md).
+
 ## D1411: Undo assertions directly access a field on the shared command union
 
 Pre-static review finds three new assertions accessing reverseBalance on the

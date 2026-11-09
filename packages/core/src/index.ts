@@ -1,3 +1,4 @@
+export * from "./history-search-query.js";
 export * from "./history-undo.js";
 export * from "./history-view.js";
 export * from "./occurrence-resolution.js";

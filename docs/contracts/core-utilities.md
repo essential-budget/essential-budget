@@ -5,6 +5,17 @@ The unit suites in `packages/core/tests/` exercise the pure boundary. These
 schemas describe calculation inputs and primitives, not complete entity RPCs
 or evidence that database permissions and persistence work.
 
+## Localized History query terms
+
+`historySearchQuery` preserves raw phrases/operators and recognizes only complete
+money/date terms. Money uses the shared currency parser and safe integer minor
+units; date recognition follows actual locale order/month labels and shared
+date-only validation. Date variants retain an explicit user timezone. Ambiguous
+two-digit years and invalid mixed/numeric/date forms remain literal text, while
+malformed configuration/text is rejected. The strict wire schema distinguishes
+text, money and date so a negative monetary term need not become full-text negation.
+The indexed SQL consumer and complete search behavior remain subsequent work.
+
 ## Pinned History undo
 
 `historyUndoContext` freezes the original parent alongside exact complete archived
