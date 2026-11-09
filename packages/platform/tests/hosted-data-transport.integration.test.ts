@@ -1,3 +1,4 @@
+import { occurrenceMoveFixture } from "./occurrence-move-fixture.js";
 import { occurrenceSaveFixture } from "./occurrence-save-fixture.js";
 import { z } from "zod";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -197,6 +198,36 @@ function harness(...replies: Responder[]) {
 afterEach(() => vi.useRealTimers());
 
 describe("hosted data transport boundary", () => {
+  it("sends a Planner move through one scoped authenticated RPC after bootstrap", async () => {
+    const { command, receipt } = occurrenceMoveFixture();
+    const state = harness(json(ready), json(receipt));
+    try {
+      const session = await state.initialize();
+      await expect(
+        state.adapter.mutateOccurrenceMove(session, command),
+      ).resolves.toEqual(receipt);
+      expect(state.fetch.mock.calls.map(([url]) => url)).toEqual([
+        origin + "/rest/v1/rpc/fn_session_bootstrap",
+        origin + "/rest/v1/rpc/fn_occurrence_move",
+      ]);
+      expect(state.fetch.mock.calls[1]![1]).toMatchObject({
+        method: "POST",
+        redirect: "error",
+        credentials: "omit",
+        cache: "no-store",
+        body: JSON.stringify({ request: command }),
+        headers: {
+          apikey: config.publishableKey,
+          Authorization: `Bearer ${accessToken}`,
+        },
+      });
+      expect(state.fetch.mock.calls[1]![1].signal?.aborted).toBe(true);
+      expect(state.credentials).toHaveBeenCalledTimes(2);
+    } finally {
+      state.scope.clear();
+    }
+  });
+
   it("uses selected-user credentials and exact RPC envelopes, returning a committed receipt", async () => {
     const state = harness(json(ready), json(receipt));
     const session = await state.initialize();

@@ -1,4 +1,11 @@
 export {
+  occurrenceMoveCommandSchema,
+  occurrenceMoveResultSchema,
+  matchesOccurrenceMoveReceipt,
+  type OccurrenceMoveCommand,
+  type OccurrenceMoveResult,
+} from "@essential-budget/core";
+export {
   plannerMoveTargetSchema,
   plannerGridMoveTarget,
   planPlannerMove,

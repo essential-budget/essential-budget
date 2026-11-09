@@ -1,5 +1,42 @@
 # Migration session checkpoint
 
+## Planner move receipts verified; continue durable intent (2026-11-09)
+
+Based on **dc79f9d** on **feature/schedule-timing**. The
+[receipt evidence](evidence/06.4-occurrence-move-receipts.md) records **2,327 units/225
+files**, **241 pure files at per-file four-metric 100%**, **51 SQL cases/two files**,
+**1,309 platform cases/117 files**, **twenty smoke cases** and **seventeen static/build
+tasks**, including 38 component cases. Inventory is **1,583 handwritten files**;
+frontend/shared/hosted migrations remain **0.0.121 / 0152 / 0152**. Private source,
+coverage and browser artifact bindings are under `.local/planner-move-receipts/`.
+No new defect is recorded; D1301 and D1437 remain open. Next unused D1445. Phase 06
+remains In progress; no whole acceptance row advances.
+
+The pure matcher validates exact request/budget/next scope revision, complete
+affected parent/customization membership, safe next versions, open schedule
+positions and requested date/rank values. The data adapter now exposes
+`mutateOccurrenceMove`; browser hosted dispatch uses one RPC after bootstrap.
+Mismatched replies remain uncertain with request-slot cleanup and unchanged retry.
+Retired scopes cannot publish held results; both native transports refuse before
+credentials/call-ID/IPC. Actual SQL adapter conformance verifies a two-schedule
+move, stored replay and independent financial readback.
+
+**Exact next action:** implement durable original move intent with complete
+original scope and affected parent/customization rows, keeping baseline context
+out of public commands. Verify stable existing IDs and all untouched fields in
+receipts. Then extend the journal/shared occurrence owner for multi-flow overlap,
+all-or-none adoption, old-journal compatibility and uncertain recovery. Preserve
+original semantic event/day/anchor: the dragged row can need no patch when only
+its peers are rebased. Never assume the first patch is the dragged event.
+Research notes are in `.local/planner-move-receipts/next-design.md`.
+
+After that, port retained grid/calendar controls with complete target-day
+projection for hidden peers and dates beyond the display window. Conflicts need
+explicit current review before a new request. Continue manual/bulk dependencies
+and encrypted reports on the website/PWA track. GCP and deferred desktop validation
+remain non-blockers. No remote action is authorized. This slice's documentation
+finalizer has run; do not rerun it against the subsequent base.
+
 ## Atomic Planner moves verified; continue receipt adoption (2026-11-09)
 
 Based on **b8e116e** on **feature/schedule-timing**. The

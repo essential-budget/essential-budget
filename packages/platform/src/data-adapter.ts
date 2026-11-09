@@ -131,6 +131,9 @@ import {
   flowCommandSchema,
   flowMutationResultSchema,
   matchesTransactionReceipt,
+  occurrenceMoveCommandSchema,
+  occurrenceMoveResultSchema,
+  matchesOccurrenceMoveReceipt,
   occurrenceSaveCommandSchema,
   occurrenceSaveResultSchema,
   matchesOccurrenceSaveReceipt,
@@ -376,6 +379,11 @@ export function createDataAdapter(input: {
       if (
         operation === "flow.mutate" &&
         !matchesFlowReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "occurrence-move.mutate" &&
+        !matchesOccurrenceMoveReceipt(request, result.data)
       )
         throw platformError("transport_outcome_unknown");
       if (
@@ -1038,6 +1046,11 @@ export function createDataAdapter(input: {
       "transaction.mutate",
       transactionCommandSchema,
       transactionMutationResultSchema,
+    ),
+    mutateOccurrenceMove: mutation(
+      "occurrence-move.mutate",
+      occurrenceMoveCommandSchema,
+      occurrenceMoveResultSchema,
     ),
     mutateOccurrenceSave: mutation(
       "occurrence-save.mutate",

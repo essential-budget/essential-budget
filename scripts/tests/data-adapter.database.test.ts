@@ -1,4 +1,8 @@
 import {
+  occurrenceMoveCommandSchema,
+  occurrenceMoveResultSchema,
+} from "../../packages/core/src/occurrence-move.js";
+import {
   occurrenceSaveCommandSchema,
   occurrenceSaveResultSchema,
 } from "../../packages/core/src/occurrence-save.js";
@@ -111,6 +115,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "transaction.mutate": "fn_transaction_mutate",
           "occurrence.mutate": "fn_occurrence_mutate",
           "occurrence-save.mutate": "fn_occurrence_save",
+          "occurrence-move.mutate": "fn_occurrence_move",
           "resolution.mutate": "fn_resolution_mutate",
           "job.read": "fn_job_read",
           "job.mutate": "fn_job_cancel",
@@ -1621,5 +1626,71 @@ it("runs every shared data method against actual committed SQL and independent f
     saveOwner.dispose();
     recoveredSave?.dispose();
   }
+  const moveSchedule = id(9981);
+  await database.sql(
+    `INSERT INTO public.schedules(id,budget_id,flow_id,amount,kind,one_time_date) VALUES('${moveSchedule}','${saveBudget}','${saveFlow}',100,'one-time','2026-02-01');`,
+  );
+  const originalMoveRead = await adapter.readBudgetOccurrences(session, {
+    budgetId: saveBudget,
+  });
+  const moveCommand = occurrenceMoveCommandSchema.parse({
+    command: "occurrence.move",
+    requestId: id(9982),
+    budgetId: saveBudget,
+    expectedScopeRevision: originalMoveRead.scopeRevision,
+    moves: [saveSchedule, moveSchedule].map((scheduleId, index) => ({
+      flowId: saveFlow,
+      scheduleId,
+      position: 1,
+      expectedFlowVersion: originalMoveRead.flows[0]!.version,
+      expectedVersion: null,
+      payOnDate: "2026-02-10",
+      sortOrder: String(index + 1),
+    })),
+  });
+  const moved = occurrenceMoveResultSchema.parse(
+    await adapter.mutateOccurrenceMove(session, moveCommand),
+  );
+  await expect(
+    adapter.mutateOccurrenceMove(session, moveCommand),
+  ).resolves.toEqual(moved);
+  expect(
+    moved.entities
+      .filter((row) => row.kind === "flow")
+      .map((row) => row.entity.version),
+  ).toEqual([4]);
+  expect(
+    moved.entities
+      .filter((row) => row.kind === "occurrence-change")
+      .map((row) => ({
+        scheduleId: row.entity.scheduleId,
+        position: row.entity.position,
+        payOnDate: row.entity.payOnDate,
+        sortOrder: row.entity.sortOrder,
+        version: row.entity.version,
+      })),
+  ).toEqual(
+    [saveSchedule, moveSchedule].map((scheduleId, index) => ({
+      scheduleId,
+      position: 1,
+      payOnDate: "2026-02-10",
+      sortOrder: String(index + 1),
+      version: 1,
+    })),
+  );
+  expect(moved.scopeRevision).toBe(originalMoveRead.scopeRevision + 1);
+  expect(
+    JSON.parse(
+      await database.sql(
+        `SELECT jsonb_build_object('balance',(SELECT balance FROM public.accounts WHERE id='${saveAccount}'),'version',(SELECT version FROM public.flows WHERE id='${saveFlow}'),'payments',(SELECT jsonb_agg(jsonb_build_array(id,amount,description,version)) FROM public.transactions WHERE budget_id='${saveBudget}'),'changes',(SELECT count(*) FROM public.occurrence_changes WHERE budget_id='${saveBudget}'),'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE scope_id='${saveBudget}'))`,
+      ),
+    ),
+  ).toEqual({
+    balance: 995,
+    version: 4,
+    payments: [[oldPayment, 30, "Original", 2]],
+    changes: 2,
+    receipts: 3,
+  });
   scope.clear();
 });

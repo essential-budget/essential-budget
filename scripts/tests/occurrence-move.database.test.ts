@@ -1,3 +1,4 @@
+import { matchesOccurrenceMoveReceipt } from "../../packages/core/src/occurrence-move-receipt.js";
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
@@ -100,6 +101,7 @@ describe("atomic Planner date and rank moves", () => {
   it("commits three exact occurrences across two flows with one coherent revision and unchanged financial rows", async () => {
     expect(occurrenceMoveCommandSchema.parse(request)).toEqual(request);
     const actual = occurrenceMoveResultSchema.parse(await run(save(request)));
+    expect(matchesOccurrenceMoveReceipt(request, actual)).toBe(true);
     expect(actual.scopeRevision).toBe(1);
     expect(actual.deleted).toEqual([]);
     expect(

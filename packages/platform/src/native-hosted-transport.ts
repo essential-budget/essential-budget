@@ -51,7 +51,10 @@ export function createNativeHostedDataTransport(
   });
   return {
     async execute(call) {
-      if (call.operation === "occurrence-save.mutate")
+      if (
+        call.operation === "occurrence-save.mutate" ||
+        call.operation === "occurrence-move.mutate"
+      )
         throw platformError("capability_unavailable");
       return transport.execute(call);
     },

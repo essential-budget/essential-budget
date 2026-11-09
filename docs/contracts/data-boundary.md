@@ -19,8 +19,13 @@ customization IDs/fields survive; new IDs come from SQL. Replay returns the stor
 receipt after checking current authority. Reusing a request ID with different
 normalized input is rejected. The strict result schema checks unique entities,
 complete parent membership, common budget/day and required date/rank fields.
-Command-to-receipt correlation and adapter/owner adoption are subsequent work;
-this protocol alone does not mount movement controls.
+`matchesOccurrenceMoveReceipt` additionally checks the exact requested identities,
+next scope/row versions, open positions and date/rank values. The shared adapter
+exposes `mutateOccurrenceMove`; `occurrence-move.mutate` maps to one
+`fn_occurrence_move` RPC. Mismatches remain uncertain and request slots are released
+for unchanged retry. Retired sessions cannot publish held replies. Both deferred
+native transports refuse before credentials or IPC. Original durable intent,
+shared-owner/journal adoption and mounted movement controls remain next.
 
 ## Indexed History read
 

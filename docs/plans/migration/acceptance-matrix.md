@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [06.4 Planner move receipt boundary](evidence/06.4-occurrence-move-receipts.md)
+validates exact request/scope, complete affected membership, open targets, next
+versions and requested dates/ranks before accepting the committed response.
+Browser hosted dispatch uses one RPC; deferred native transports refuse before
+credentials or IPC. All **2,327 units/225 files**, **241 pure files at per-file
+four-metric 100%**, **51 SQL cases**, **1,309 platform cases**, **twenty smoke cases**
+and **seventeen static/build tasks** pass, including 38 component cases. No new
+defect is recorded. Frontend/shared/hosted migrations remain **0.0.121 / 0152 / 0152**.
+Continue durable original move intent, journal/shared ownership and retained
+movement controls. Phase 06 remains In progress; no whole acceptance row advances.
+
 The [06.4 atomic Planner date/rank command](evidence/06.4-occurrence-move.md)
 pins original scope and row versions, commits every affected occurrence together,
 and advances each parent once with one grouped revision and durable replay receipt.
