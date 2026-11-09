@@ -1,4 +1,10 @@
 export {
+  prepareReportBalances,
+  reportBalancePeriod,
+  type ReportBalances,
+  type ReportBalancePeriod,
+} from "@essential-budget/core";
+export {
   createReportView,
   type ReportView,
   type ReportViewRow,

@@ -1,5 +1,14 @@
 # Engineering inventory
 
+## Report balance data in 06.4
+
+One pure module and its test bring inventory to **1,613 handwritten files**.
+All **250 pure TypeScript files** meet per-file four-metric 100% across **2,555
+units**. Fifteen new cases cover all-account totals, carried periods, transfer
+visibility, payment states, immutable preparation, retained long ranges and
+failure boundaries. No SQL, dependency or mounted UI change occurs. See
+[balance evidence](../plans/migration/evidence/06.4-report-balances.md).
+
 ## Report display rows in 06.4
 
 One pure module and its test bring inventory to **1,611 handwritten files**.

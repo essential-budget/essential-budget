@@ -1,5 +1,14 @@
 # Database and platform data boundary
 
+## Prepared report balance projection
+
+Platform exposes `prepareReportBalances`, `reportBalancePeriod` and inferred
+result types from core. The caller supplies the coherent complete open forecast;
+preparation does not create another read, cache or storage authority. Visibility
+never changes the shared transfer calculation, and historical preferences cannot
+become active current-account filters. See
+[balance evidence](../plans/migration/evidence/06.4-report-balances.md).
+
 ## Shared report display composition
 
 Platform exposes `createReportView` and its inferred row/view types from core.

@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [06.4 report balance dependency](evidence/06.4-report-balances.md) calculates
+one complete open timeline and selects inclusive periods with carried balances.
+Every visible account participates, and hidden transfer endpoints remain correct.
+D1467/D1468 are corrected at the shared-data boundary; mounted chart regressions
+remain pending. All **2,555 units/237 files**, **250 pure files at per-file
+four-metric 100%**, **seventeen static/build tasks**, including fifty components,
+and **twenty Chromium smoke cases** pass. Inventory is **1,613 handwritten files**.
+Frontend/shared/hosted migrations remain **0.0.125 / 0152 / 0153**. Continue complete
+forecast/date-fact composition, retained charts and encrypted downloads. Phase 06
+and slice 06.4 remain In progress; no whole acceptance row advances.
+
 The [06.4 report display dependency](evidence/06.4-report-view.md) preserves
 coherent current labels and frozen History identities, parent hierarchy, icons,
 transfer destinations and colors through the shared occurrence owner. D1465 is

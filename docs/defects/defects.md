@@ -1,17 +1,5 @@
 # Open defects
 
-## D1467: Reference account-balance report silently limits starting totals and detail to five accounts
-
-Read-only chart review finds the ending total includes every visible account while
-starting-total, legend/detail and plotted-line paths slice the same list to five.
-A synthetic probe executing the actual total callbacks with six visible accounts,
-each holding 100 and with no events, returns an ending total of 600 and a starting
-total of 500 instead of 600. Preserve
-`.local/report-balances/reference-limit-probe.json`; the reference is unchanged.
-The migrated balance report must include every visible authorized account and
-preserve transfer-aware shared balance arithmetic, without an arbitrary account
-cap. Replacement calculation, mounted chart and regression evidence remain pending.
-
 ## D1437: Inherited bulk-operation tests accept an absent endpoint
 
 Read-only reference review for the remaining 06.4 bulk scope finds that the

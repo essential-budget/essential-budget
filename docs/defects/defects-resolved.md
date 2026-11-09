@@ -1,5 +1,34 @@
 # Resolved defects
 
+## D1468: Reference balance chart resets an empty later period to original balances
+
+Read-only account-balance chart review finds a synthetic start point initialized
+from original account balances when the selected period has no event on its first
+day. It ignores earlier calculated balances. Executing the actual period callback
+with an original balance of 100, a preceding event leaving 80 and an empty later
+range returns start/end points of 100 instead of 80. Preserve
+`.local/report-balances/reference-carry-probe.json`; the reference is unchanged.
+The replacement must carry the last preceding shared running balance into period
+boundaries, including empty ranges and periods with a later first event. Preserve
+inclusive dates and initial-versus-ending balance semantics. Replacement calculation
+and mounted regression evidence remain pending.
+
+Resolution: The shared balance-data dependency includes all visible accounts and carries preceding calculated balances through selected periods, including empty ranges. Fifteen new cases and all 2,555 units pass with per-file four-metric 100% coverage. Static/build/privacy and mutation smoke gates pass. This corrects replacement data preparation; mounted lines, legend and interaction regressions remain required before report acceptance. See [balance evidence](../plans/migration/evidence/06.4-report-balances.md).
+
+## D1467: Reference account-balance report silently limits starting totals and detail to five accounts
+
+Read-only chart review finds the ending total includes every visible account while
+starting-total, legend/detail and plotted-line paths slice the same list to five.
+A synthetic probe executing the actual total callbacks with six visible accounts,
+each holding 100 and with no events, returns an ending total of 600 and a starting
+total of 500 instead of 600. Preserve
+`.local/report-balances/reference-limit-probe.json`; the reference is unchanged.
+The migrated balance report must include every visible authorized account and
+preserve transfer-aware shared balance arithmetic, without an arbitrary account
+cap. Replacement calculation, mounted chart and regression evidence remain pending.
+
+Resolution: The shared balance-data dependency includes all visible accounts and carries preceding calculated balances through selected periods, including empty ranges. Fifteen new cases and all 2,555 units pass with per-file four-metric 100% coverage. Static/build/privacy and mutation smoke gates pass. This corrects replacement data preparation; mounted lines, legend and interaction regressions remain required before report acceptance. See [balance evidence](../plans/migration/evidence/06.4-report-balances.md).
+
 ## D1465: Reference reports replace archived labels and join recreated categories by name
 
 Read-only report composition review finds a category fallback by name and type,

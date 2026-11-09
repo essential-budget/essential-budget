@@ -6442,5 +6442,13 @@
   "packages/core/tests/report-view.unit.test.ts": {
     "kind": "test",
     "reason": "Verifies retained-history navigation, exact inclusive bounds, unresolved membership, full-budget anchors, current-period limits and adjacent calculation errors."
+  },
+  "packages/core/src/report-balances.ts": {
+    "kind": "pure",
+    "reason": "Prepare shared projected balances once, then select inclusive report periods and scoped account visibility with exact integer summaries"
+  },
+  "packages/core/tests/report-balances.unit.test.ts": {
+    "kind": "test",
+    "reason": "Verifies retained-history navigation, exact inclusive bounds, unresolved membership, full-budget anchors, current-period limits and adjacent calculation errors."
   }
 }

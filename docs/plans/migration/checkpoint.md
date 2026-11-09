@@ -1,5 +1,30 @@
 # Migration session checkpoint
 
+## Report balance data verified; continue complete report composition (2026-11-09)
+
+Based on **00686c9** on **feature/schedule-timing**. The
+[balance evidence](evidence/06.4-report-balances.md) records **2,555 units/237 files**,
+**250 pure files at per-file four-metric 100%**, **seventeen static/build tasks**,
+including fifty components, and **twenty Chromium smoke cases**. Inventory is
+**1,613 handwritten files**. Frontend/shared/hosted migrations remain
+**0.0.125 / 0152 / 0153**. Phase 06.4 remains In progress; no whole acceptance row
+advances. Private source/artifact bindings and probes are under
+`.local/report-balances/`.
+
+D1467/D1468 are corrected at the shared balance-data boundary. Mounted lines,
+legend and period-navigation regressions remain pending. Next unused defect D1469.
+
+**Exact next action:** compose the full coherent report forecast/date facts through
+the existing occurrence owner. Preserve complete income anchors and earliest data
+before filters, moved-in events, offset-zero overdue expenses and the prepared
+balance timeline. Do not regenerate ancient schedule prefixes on period changes.
+Then mount retained controls/D3 through FinancialPage, preserve scoped visibility
+and frozen labels, and continue encrypted spreadsheet/PDF delivery.
+
+Preserve A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10.
+Continue website/PWA work; GCP and deferred desktop validation remain non-blockers.
+No remote action is authorized. The completed one-shot finalizer must not run again.
+
 ## Report display rows verified; continue retained charts (2026-11-09)
 
 Based on **8206e8c** on **feature/schedule-timing**. The

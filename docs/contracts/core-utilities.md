@@ -1,5 +1,14 @@
 # Core utility contracts
 
+## Prepared report balances
+
+`prepareReportBalances` reuses the shared running calculator once for a coherent
+complete open forecast. `reportBalancePeriod` binary-selects inclusive periods,
+carries prior balances, includes every visible account and filters visibility
+after transfer calculation. Current scoped references, explicit locale, immutable
+outputs and safe integer sums remain enforced. Historical rows cannot project
+again. See [balance verification](../plans/migration/evidence/06.4-report-balances.md).
+
 ## Coherent report display rows
 
 `createReportView` reuses complete report occurrence presentation and strict event

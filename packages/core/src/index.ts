@@ -1,4 +1,10 @@
 export {
+  prepareReportBalances,
+  reportBalancePeriod,
+  type ReportBalances,
+  type ReportBalancePeriod,
+} from "./report-balances.js";
+export {
   createReportView,
   type ReportView,
   type ReportViewRow,
