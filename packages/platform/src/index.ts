@@ -1,4 +1,9 @@
 export {
+  historyViewBaseline,
+  historyViewPayments,
+  type HistoryViewBaseline,
+} from "@essential-budget/core";
+export {
   occurrenceResolutionContext,
   occurrenceResolutionIntent,
   occurrenceTransactionPrefill,

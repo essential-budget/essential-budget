@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## History inspection verified; continue pinned undo (2026-11-08)
+
+Based on **eb1090f** on **feature/schedule-timing**. Inventory is **1,548
+handwritten files**. The [History inspection evidence](evidence/06.4-history-view.md)
+records all **2,093 units/217 files**, **233 pure files at per-file four-metric
+100%**, **1,280 platform cases**, **34 SQL cases**, **twenty smoke cases** and
+**seventeen static/build tasks** passing, including **38 mounted component cases**.
+Frontend/shared/hosted migrations remain **0.0.119 / 0149 / 0149**. Phase 06 remains
+In progress; no whole acceptance row advances.
+
+D1409–D1410 retain original command/fixture failures and corrections; next unused
+defect is D1411. Existing D1301 remains open. Private evidence is under
+`.local/history-ui/`, including six implementation hashes, all 233 pure source/
+report bindings and 57 browser artifacts. The finalizer is one-shot and has run.
+
+Repository formatting and all nine final root checks pass; the root graph takes
+**10.393s**. Hygiene covers **2,041 source files**, **62 combined web/Edge artifacts**
+and seven exact exceptions. License inventory remains 1,287. The final audit checks
+**fourteen changed files**, **1,582 portable links**, **six implementation hashes**,
+all **233 pure source/report bindings**, **57 browser artifacts** and **zero owned
+disposable databases**. Privacy checks pass. Next unused defect is D1411.
+
+**Exact next action:** commit this verified boundary locally, then implement pinned
+undo context using complete original history and actual archived rows. Private
+untested drafts are under `.local/history-undo/`; review before adoption. Reuse the
+existing shared resolution intent/owner/journal, original parent/history versions,
+explicit optional reversal and current authority. Then indexed search/read and the
+retained bilingual History grid, Event/Flow detail, undo, filters/settings/routes.
+Preserve stored-language websearch phrase/OR/negation, literal fallback and localized
+money/date/action-timezone forms. Manual/bulk operations and encrypted reports
+follow. Continue website/PWA before desktop; GCP and deferred desktop checks remain
+non-blockers. No remote action; original ancestry remains private.
+
 ## Resolution controls verified; continue History (2026-11-08)
 
 Based on **3929104** on **feature/schedule-timing**. All **2,066 units/216 files**,

@@ -6182,5 +6182,13 @@
   "scripts/browser/resolution.spec.ts": {
     "kind": "test",
     "reason": "Real browser resolution and skip journeys against isolated disposable PostgreSQL with synthetic Auth and Realtime"
+  },
+  "packages/core/src/history-view.ts": {
+    "kind": "pure",
+    "reason": "Frozen historical view baseline and complete archived-payment correlation preserve original scope, revision and actual identities without IO."
+  },
+  "packages/core/tests/history-view.unit.test.ts": {
+    "kind": "test",
+    "reason": "Historical snapshot freezing and exact complete archived-payment correlation boundary tests."
   }
 }

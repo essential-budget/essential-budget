@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [06.4 frozen History inspection boundary](evidence/06.4-history-view.md)
+pins recorded labels, exact history version/scope revision and complete actual
+archived-payment membership. All **2,093 units/217 files**, **233 pure files at
+per-file four-metric 100%**, **1,280 platform cases**, **34 SQL cases**, **twenty
+smoke cases** and **seventeen static/build tasks** pass, including 38 mounted
+component cases. D1409–D1410 preserve original command/fixture failures and verified
+corrections. Frontend/migrations remain **0.0.119 / 0149 / 0149**. Continue pinned
+undo preparation, indexed search and retained History UI, then manual/bulk work and
+encrypted reports. Phase 06 remains In progress; no whole acceptance row advances.
+
 The [06.4 Planner resolution controls](evidence/06.4-resolution-ui.md) now support
 pinned resolve/delete actions, clean Add Transaction prefills, exact durable retry
 and explicit current-payment review. All **2,066 units**, **232 pure files at

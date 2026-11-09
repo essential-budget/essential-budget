@@ -1,5 +1,33 @@
 # Resolved defects
 
+## D1410: Archived History fixture passes a closed identity to an open-payment helper
+
+The first History static graph rejects two new fixture calls: the shared payment
+helper deliberately accepts only an open row with a null history identity.
+Runtime units pass 2,093 cases, but strict typing correctly refuses the archived
+ID in that helper argument. Preserve `.local/history-ui/first-static.txt`
+(12 of 17 tasks, 16.027s). Construct a closed fixture from the returned open row
+and its explicit history identity, retaining the existing helper contract and
+all original assertions. Do not loosen payment typing.
+
+The initial fixture correction omits parentheses around the array callback's
+object expression. Formatting reports the syntax error, and the subsequent
+coverage graph passes 2,066 existing cases but cannot load this suite (22.087s).
+Preserve `fixture-format.txt` and `second-coverage.txt` in the same directory.
+Correct the object expression and require formatting success before verification.
+
+Resolution: Construct the archived fixture with an explicit object expression after the open helper returns. Corrected coverage passes 2,093 units, strict typing and all seventeen static/build tasks pass, and all 34 SQL and twenty smoke cases pass. No production source, helper type or assertion is weakened. Evidence: `.local/history-ui/` and [the History inspection record](../plans/migration/evidence/06.4-history-view.md).
+
+## D1409: History focused command dispatches a task with no root implementation
+
+The first focused command uses test:unit with the root-only filter. The task
+graph exits zero with zero executed tasks, so it establishes no test result.
+Preserve `.local/history-ui/unit-first.txt`. Invoke the existing root check:unit
+task through the passthrough wrapper and require the actual focused case count.
+No source or assertion change is indicated.
+
+Resolution: Invoke check:unit through the passthrough wrapper. All 27 focused cases execute and pass in 7.575s; the complete corrected coverage graph also executes them. Zero-task success is not counted as verification. Evidence: `.local/history-ui/` and [the History inspection record](../plans/migration/evidence/06.4-history-view.md).
+
 ## D1408: Resolution readiness guard drops immediate editor reopening
 
 The final resolution regression graph fails the existing parent-navigation case

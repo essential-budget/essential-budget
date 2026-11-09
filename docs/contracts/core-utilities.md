@@ -5,6 +5,19 @@ The unit suites in `packages/core/tests/` exercise the pure boundary. These
 schemas describe calculation inputs and primitives, not complete entity RPCs
 or evidence that database permissions and persistence work.
 
+## Frozen History inspection
+
+`historyViewBaseline` detaches and freezes the actual recorded history, including
+nested labels, ancestry, transfer destination, schedule timing and payment IDs.
+Its archived read request pins original history version and complete-read revision.
+Missing live definitions do not replace or remove the historical labels.
+
+`historyViewPayments` validates the complete actual archived set against that
+original identity and revision. Counts, distinct membership and every payment's
+budget/history/parent/schedule/position must match before publication. Empty and
+multiple-page sets are supported, and protected rows remain readable. These pure
+helpers provide inspection context; they do not infer authority or compute balances.
+
 ## Planner resolution context
 
 `occurrenceResolutionContext` pins the complete original occurrence and every

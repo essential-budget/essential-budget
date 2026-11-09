@@ -1,3 +1,13 @@
+import { z } from "zod";
+import {
+  historyViewBaseline,
+  historyViewPayments,
+} from "../../packages/core/src/history-view.js";
+import {
+  assembleBudgetOccurrencePages,
+  budgetOccurrenceFamilySchema,
+  budgetOccurrencePageSchema,
+} from "../../packages/core/src/budget-occurrence-pages.js";
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
@@ -61,6 +71,47 @@ describe("authorized pinned archived payments", () => {
       EXCEPTION WHEN OTHERS THEN IF SQLSTATE='${code}' AND SQLERRM='${message}' THEN RETURN;END IF;RAISE;END;
       RAISE EXCEPTION 'Expected history payment refusal';END $assert$;ROLLBACK;`);
   }
+  it.each([1, 6])(
+    "reader %s pins actual SQL history and its complete archived payments",
+    async (actor) => {
+      const reads = budgetOccurrenceFamilySchema.options
+        .map(
+          (family) =>
+            `public.fn_budget_occurrences_read(${json({ budgetId: budget, family, afterId: null, expectedScopeRevision: null })})`,
+        )
+        .join(",");
+      const result = z
+        .strictObject({
+          snapshot: budgetOccurrencePageSchema.array(),
+          archive: historyTransactionPageSchema,
+        })
+        .parse(
+          lastJson(
+            await database.sql(
+              `BEGIN;${rows}${payment}${claims(actor)}SELECT jsonb_build_object('snapshot',jsonb_build_array(${reads}),'archive',public.fn_history_transactions_read(${json(pageRequest)}));ROLLBACK;`,
+            ),
+          ),
+        );
+      const snapshot = assembleBudgetOccurrencePages(budget, result.snapshot);
+      const baseline = historyViewBaseline(snapshot, request.historyId);
+      expect(baseline.request).toEqual(request);
+      const archive = assembleHistoryTransactionPages(baseline.request, [
+        result.archive,
+      ]);
+      const payments = historyViewPayments(baseline, archive);
+      expect(payments).toEqual(result.archive.items);
+      expect(payments.map((row) => row.id)).toEqual([id(81)]);
+      expect(baseline.history.transactionIds).toEqual([id(81)]);
+      expect(Object.isFrozen(baseline.history.accountSnapshot)).toBe(true);
+      expect(Object.isFrozen(payments[0])).toBe(true);
+      expect(() =>
+        historyViewPayments(baseline, {
+          ...archive,
+          scopeRevision: archive.scopeRevision + 1,
+        }),
+      ).toThrow();
+    },
+  );
   it.each([1, 2, 4, 6])(
     "reader %s sees exact archived fields without changing financial rows",
     async (actor) => {
