@@ -1,5 +1,82 @@
 # Resolved defects
 
+## D1419: History search byte accounting omits the echoed query envelope
+
+Review finds a fixed 1 KiB allowance copied from narrower read responses. Search
+accepts 4,096 Unicode code points, so the echoed query alone can exceed that
+allowance and push ordinary pages or a large single row over the transport byte
+ceiling. Measure the actual serialized response envelope, including a reserved
+complete continuation cursor, before adding rows. Preserve all row and total
+reachability rules. Verify multi-byte queries at both the 1 MiB page limit and
+8 MiB single-row ceiling with real stored rows.
+
+Resolution: Include the measured UTF-8 response envelope and a reserved complete next cursor in both byte guards. A temporary old-accounting negative control fails both new Unicode boundary cases; exact current SQL/manifest are restored. The corrected actual 1 MiB page and 8 MiB single-row cases pass. Evidence: `.local/history-sql/` and [the indexed History record](../plans/migration/evidence/06.4-history-search.md).
+
+## D1418: Expanded ten-year performance fixture fails during database setup
+
+The 36,530-row performance case exits with a disposable SQL execution error before
+producing its measurement artifact. The original fixture inserts records and then
+rewrites all action timestamps. Preserve `.local/history-sql/performance-first.txt`
+and diagnose setup separately before claiming a capacity cause or reducing data.
+The 3,653-row case reached all endpoint measurements before its separate plan
+assertion failure, recorded as D1417.
+
+D1418 diagnosis: the isolated reproduction reaches 29,224 committed rows before
+the WAL writer reports no space left on the 256 MiB temporary database volume.
+The guarded container diagnostic shows 99% usage. Keep the 36,530-row case and
+all constraints; recycle WAL through explicit fixture checkpoints and bounded
+local WAL settings, and assign historical action times during insertion to avoid
+an unnecessary whole-table rewrite. The settings apply only to a newly created
+disposable database. Preserve `.local/history-sql/diagnose-performance-third.txt`
+and rerun the same dataset size.
+
+Resolution: The guarded diagnostic confirms WAL exhaustion on the 256 MiB temporary volume. New disposable fixtures bound WAL to 32 MiB, checkpoint between loads, assign action timestamps at insertion and analyze maintained indexes. All 36,530 rows and constraints remain; full traversal passes with 36,530 distinct IDs across 366 pages. Evidence: `.local/history-sql/` and [the indexed History record](../plans/migration/evidence/06.4-history-search.md).
+
+## D1417: Performance fixture assumes the optimizer must choose a bitmap scan
+
+The first ten-year search performance run observes a valid sequential plan for an
+absent literal over 3,653 rows, taking 7.010 ms. Its assertion requires a bitmap
+index scan even though the fixture has just rewritten the whole table. Keep the
+actual planner choice and latency visible. Verify index eligibility separately
+from optimizer choice, preserving endpoint result and latency assertions. Original
+failure: `.local/history-sql/performance-first.txt`.
+
+Resolution: Retain actual optimizer plans and measured endpoint latency; assert trigram eligibility separately. Both ten-year sizes pass with actual chronological index plans and no sort. The original sequential-plan observation remains preserved. Evidence: `.local/history-sql/` and [the indexed History record](../plans/migration/evidence/06.4-history-search.md).
+
+## D1416: Reindex query fixture assumes English cannot stem Spanish plurals
+
+The third History search SQL run passes 98 of 99 cases. The new language-progress
+case expects `gato pequeño` to stop matching `Gatos pequeños` under the English
+dictionary, but both dictionaries remove those plural endings. All six actual
+pages contain both rows. Use a Spanish verb inflection that has a distinct
+Spanish root (`comiendo` / `comer`) and retain the progress, supersession, frozen
+financial-row and exact-token assertions. Preserve
+`.local/history-sql/sql-third.txt` and verify the corrected case.
+
+Resolution: Use the distinct Spanish verb forms comiendo/comer. Actual English-to-Spanish batches now produce counts 0, 0, 1, 2, 2, 2 with exact progress and supersession tokens. A separate unsupported-language case verifies the stored simple dictionary. Evidence: `.local/history-sql/` and [the indexed History record](../plans/migration/evidence/06.4-history-search.md).
+
+## D1415: History search rename fixture violates account-name uniqueness
+
+The first real search run passes 55 of 70 cases; 15 fail before the endpoint call.
+The rename fixture updates every account to the same name. An isolated disposable
+reproduction returns SQLSTATE 23505 and the existing idx_accounts_budget_name
+constraint. Narrow the fixture to the original archived account and category,
+retaining uniqueness and the historical-label assertions. Preserve the original
+run in `.local/history-sql/sql-first.txt` and diagnostic in
+`.local/history-sql/diagnose-first.txt`; rerun the corrected cases.
+
+Resolution: Rename only the archived account/category targets. The corrected historical-label cases pass for owner, editor and viewer roles while uniqueness constraints remain enabled. Evidence: `.local/history-sql/` and [the indexed History record](../plans/migration/evidence/06.4-history-search.md).
+
+## D1414: Draft History search profile read leaves its cursor column unqualified
+
+Pre-execution review finds a profile SELECT referencing after_id without a table
+alias while the PL/pgSQL function also declares an after_id variable. Qualify all
+profile fields before execution so the reindex token cannot depend on ambiguous
+column resolution. No passing SQL result exists yet for migration 0150. Preserve
+the finding and verify actual reindex profile reads in the new SQL cases.
+
+Resolution: Qualify every profile field. Real queued, partial, full, completed and superseded profile reads now pass, with exact tokens and unchanged financial rows. Evidence: `.local/history-sql/` and [the indexed History record](../plans/migration/evidence/06.4-history-search.md).
+
 ## D1413: Paging mismatch fixture retains an unused trailing callback parameter
 
 The first paging static graph stops in ESLint after five successful tasks because

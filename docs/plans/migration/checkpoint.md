@@ -1,5 +1,56 @@
 # Migration session checkpoint
 
+## Indexed History read verified; continue retained History UI (2026-11-08)
+
+Based on **68f27ca** on **feature/schedule-timing**. The
+[indexed search evidence](evidence/06.4-history-search.md) records **2,201 units/220
+files**, **236 pure files at per-file four-metric 100%**, **1,302 platform cases**,
+**201 SQL cases**, **twenty smoke cases** and **seventeen static/build tasks**
+passing, including **38 mounted component cases**. Inventory is **1,560 handwritten
+files**. Frontend/shared/hosted migrations are **0.0.119 / 0150 / 0150**. Both raw
+catalogs are regenerated. Phase 06 remains In progress; no whole acceptance row
+advances. D1414–D1419 are resolved with original findings retained; next unused
+D1420. Existing D1301 remains open. Private bindings/logs are under
+`.local/history-sql/`; its one-shot finalizer has run.
+
+The SQL read validates current budget authority, exact query/status/cursor and
+both budget and reindex tokens. It preserves frozen labels/payment IDs, per-row
+English/Spanish/simple dictionaries, operators and escaped literals, exact signed
+money, explicit local action dates and full reachability. Transport byte limits
+include the actual Unicode response envelope. Actual reindex progress/completion/
+supersession invalidates old tokens. The shared adapter validates every page,
+retires cancelled sessions and returns only complete results. Native IPC remains
+explicitly unavailable for this read; local SQL identity/recovery checks pass.
+
+Ten-year synthetic datasets span 2016–2025 at 3,653 and 36,530 rows. Full server-side
+traversal takes 960.334 ms and 11,022.919 ms across 37 and 366 pages, with all IDs
+distinct and terminal cursors reached. Five query forms have five recorded samples
+each; these are disposable database observations, excluding HTTP/browser latency.
+No hosted performance or mounted History acceptance is claimed.
+
+Repository formatting and all nine final root checks pass; the root graph takes
+**13.779s**. Hygiene covers **2,057 source files**, **62 combined web/Edge artifacts**
+and seven exact exceptions. License inventory remains 1,287. The final audit checks
+**twenty-six changed files**, **1,635 portable links**, **seventeen implementation
+hashes**, all **236 pure source/report bindings**, **57 browser artifacts** and
+**zero owned disposable databases**. Privacy checks pass. Next unused defect is
+D1420. No acceptance row advances from this dependency alone.
+
+**Exact next action:** record this verified dependency locally, then mount the
+retained bilingual History grid, Event/Flow detail and Undo controls. Read
+`.local/history-ui/design.md`, `next.md` in that directory, `docs/contracts/search.md`
+and the existing History view/undo/query/page boundaries. Reuse the shared scoped
+financial session, read adapter, mutation owner and durable journal. Preserve
+original frozen labels/colors, actual archived payments, explicit current-parent
+explanation, unknown-outcome replay and current conflict review. Only an empty
+resolved occurrence offers the balance-reversal switch; paid/deleted cases preserve
+their established financial behavior. Extend scoped preferences and routes.
+
+Complete browser recovery/conflict/authority and matching retained visual evidence.
+Then manual/bulk work and encrypted reports. Continue website/PWA before desktop;
+GCP and deferred desktop checks remain non-blockers. No remote action is authorized;
+original ancestry remains private.
+
 ## History paging verified; continue indexed SQL/read adapter (2026-11-08)
 
 Based on **f2df7f5** on **feature/schedule-timing**. The [paging evidence](evidence/06.4-history-pages.md)

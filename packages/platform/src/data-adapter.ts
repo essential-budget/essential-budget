@@ -1,4 +1,7 @@
 import {
+  historySearchRequestSchema,
+  historySearchPageSchema,
+  matchesHistorySearchPage,
   historyTransactionsRequestSchema,
   historyTransactionPageSchema,
   matchesHistoryTransactionPage,
@@ -150,6 +153,7 @@ import {
   platformErrorSchema,
 } from "@essential-budget/core/errors";
 import { interruptible } from "./async-request.js";
+import { readHistorySearch } from "./history-search-read.js";
 import { readHistoryTransactions } from "./history-transaction-read.js";
 import { readBudgetOccurrenceSnapshot } from "./budget-occurrence-read.js";
 import { transportFailure } from "./database-errors.js";
@@ -244,6 +248,7 @@ export function createDataAdapter(input: {
           operation === "schedule-deletion.read" ||
           operation === "schedule-timing.read" ||
           operation === "flow-schedule-overview.read" ||
+          operation === "history-search.read" ||
           operation === "history-transactions.read" ||
           operation === "budget-occurrences.read" ||
           operation === "account.list" ||
@@ -291,6 +296,11 @@ export function createDataAdapter(input: {
         bootstrapSchema.parse(result.data).mode !== bound.mode
       )
         throw platformError("capability_unavailable");
+      if (
+        operation === "history-search.read" &&
+        !matchesHistorySearchPage(request, result.data)
+      )
+        throw platformError("retry_later");
       if (
         operation === "history-transactions.read" &&
         !matchesHistoryTransactionPage(request, result.data)
@@ -804,6 +814,28 @@ export function createDataAdapter(input: {
         flowListResultSchema,
         options,
       );
+    },
+    async readHistorySearch(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = historySearchRequestSchema.safeParse(request);
+      if (!parsed.success) throw platformError("invalid_input");
+      const result = await readHistorySearch(
+        parsed.data,
+        (request, signal) =>
+          run(
+            context,
+            "history-search.read",
+            request,
+            historySearchPageSchema,
+            { ...options, signal },
+          ),
+        options.signal,
+      );
+      scope.captureSession(sessionContextSchema.parse(context));
+      return result;
     },
     async readHistoryTransactions(
       context: SessionContext,

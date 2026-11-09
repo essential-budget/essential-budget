@@ -6214,5 +6214,29 @@
   "packages/core/tests/history-search-pages.unit.test.ts": {
     "kind": "test",
     "reason": "History search wire, stable cursor, exact query/reindex correlation, complete reachability and hostile response boundary tests."
+  },
+  "supabase/migrations/0150_history_search.sql": {
+    "kind": "effect",
+    "reason": "Scoped authenticated SQL search, indexed chronological paging and financial/reindex snapshot checks"
+  },
+  "scripts/tests/history-search-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Real disposable PostgreSQL History search security and paging evidence with synthetic rows"
+  },
+  "scripts/tests/history-search.database.test.ts": {
+    "kind": "fixture",
+    "reason": "Real disposable PostgreSQL History search security and paging evidence with synthetic rows"
+  },
+  "packages/platform/src/history-search-read.ts": {
+    "kind": "effect",
+    "reason": "Sequential authorized History search reads with abort propagation and final validated assembly"
+  },
+  "packages/platform/tests/history-search-read.integration.test.ts": {
+    "kind": "fixture",
+    "reason": "History search page identity, lifecycle retirement, cancellation and transport integration evidence"
+  },
+  "scripts/tests/history-search-performance.database.test.ts": {
+    "kind": "fixture",
+    "reason": "Ten-year synthetic History endpoint latency, exact counts and actual indexed plan evidence"
   }
 }

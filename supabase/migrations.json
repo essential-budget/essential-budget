@@ -895,6 +895,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0149_occurrence_save.sql",
       "sha256": "77c82b8ae09a6dc1218125e9adc957099a391283228b46889b19b9cfb90e76cf"
+    },
+    {
+      "id": "0150_history_search",
+      "scope": "shared",
+      "file": "supabase/migrations/0150_history_search.sql",
+      "sha256": "975fa6a5f16a5edda4b7a1a87ceb0fd5099ca491cb6d170b710807a00c865808"
     }
   ]
 }

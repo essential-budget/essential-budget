@@ -876,6 +876,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_history_search_input: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_history_snapshot_valid: {
         Args: {
           input: DatabaseJson | null;
@@ -2936,6 +2942,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_flows_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_history_search_read: {
         Args: {
           request: DatabaseJson | null;
         };

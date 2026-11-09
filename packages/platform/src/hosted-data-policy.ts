@@ -40,6 +40,7 @@ const rpcNames = {
   "flow-schedule-overview.read": "fn_flow_schedule_overview_read",
   "budget-occurrences.read": "fn_budget_occurrences_read",
   "history-transactions.read": "fn_history_transactions_read",
+  "history-search.read": "fn_history_search_read",
   "category.list": "fn_categories_read",
   "flow.list": "fn_flows_read",
   "budget-ownership.read": "fn_budget_ownership_read",

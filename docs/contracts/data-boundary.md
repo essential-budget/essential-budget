@@ -2,6 +2,23 @@
 
 Status: G2 established in slice 01.2. Slice 01.3 implements the [core primitives and calculation contracts](core-utilities.md), including inferred Zod shapes, money/date conversion, schedules and occurrence projections. The aggregate shapes below remain normative feature requirements, not claims of complete persisted-entity schemas. Phase 02.1 now generates catalog-checked raw database types; 02.2 implements a [strict session bootstrap](identity-bootstrap.md) and checks real SQL and hosted responses against it. Budget/account/category/flow/manual transaction/occurrence override/resolution command RPCs exist for their scoped contracts below; the new phase 03.1 shared adapter scenario exercises all seven mutation families against committed SQL with independent financial readback. Complete feature, native and packaged adapter conformance remains pending.
 
+## Indexed History read
+
+`readHistorySearch` validates a strict query/status request and returns actual
+frozen History entities only after complete chronological traversal. Each bounded
+`history-search.read` call maps to `fn_history_search_read`; query, cursor, budget
+revision and reindex generation/progress/completion must match. Changed permission,
+counts, scope or tokens discard the entire result without automatic rebasing.
+Caller cancellation, session retirement and transport deadlines reuse the existing
+adapter lifetime. Native IPC reports this capability unavailable until its deferred
+protocol is implemented. Local SQL uses its initialized identity and does not
+remove the financial-entry recovery gate.
+
+Migration 0150 is exercised through owner/editor/viewer reads, actual reindex
+batches and committed SQL traversal through the shared adapter. See the
+[search contract](search.md) and [execution evidence](../plans/migration/evidence/06.4-history-search.md).
+Mounted History and hosted latency remain subsequent evidence.
+
 ## One mapping
 
 SQL uses snake_case; platform results use descriptive camelCase. Compact reference aliases such as budget `nm`/`cur`, entity `bgt`/`upd`/`ver`, and flow `act`/`cat`/`sch` are replaced by `name`/`currency`, `budgetId`/`updatedAt`/`version`, and `accountId`/`categoryId`/`schedules`. The fresh-data contract requires no historical alias parser. Both adapters return identical validated JSON values, never driver-specific dates, numeric strings where a number is promised, or ORM objects.

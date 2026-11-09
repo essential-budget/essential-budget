@@ -1,5 +1,16 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.4 indexed History read](evidence/06.4-history-search.md) implements
+scoped text, money and local-date search with pinned financial/reindex revisions,
+chronological paging and exact archived rows. All **2,201 units/220 files**,
+**236 pure files at per-file four-metric 100%**, **1,302 platform cases**, **201 SQL
+cases**, **twenty smoke cases** and **seventeen static/build tasks** pass, including
+38 mounted component cases. Ten-year fixtures reach all 3,653 and 36,530 distinct
+rows through 37 and 366 pages. D1414–D1419 retain original findings and verified
+corrections. Frontend/shared/hosted migrations are **0.0.119 / 0150 / 0150**.
+Continue retained bilingual History UI, then manual/bulk work and encrypted
+reports. Phase 06 remains In progress; no whole acceptance row advances.
+
 The [06.4 pinned History search pages](evidence/06.4-history-pages.md) correlate
 exact queries, statuses, chronological cursors, budget revision and reindex progress
 across complete actual results. All **2,201 units/220 files**, **236 pure files at
