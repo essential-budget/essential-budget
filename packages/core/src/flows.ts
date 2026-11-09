@@ -377,3 +377,14 @@ export const flowMutationResultSchema = z
 export type FlowEntity = z.infer<typeof flowEntitySchema>;
 export type FlowCommand = z.infer<typeof flowCommandSchema>;
 export type FlowMutationResult = z.infer<typeof flowMutationResultSchema>;
+
+/** Schema-validated parent content, preserving all child metadata and original creation time. */
+export function flowContentWithoutVersion(flow: FlowEntity): string {
+  return JSON.stringify(
+    Object.fromEntries(
+      Object.entries(flow).filter(
+        ([key]) => key !== "version" && key !== "updatedAt",
+      ),
+    ),
+  );
+}

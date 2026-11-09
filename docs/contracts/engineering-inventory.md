@@ -1,6 +1,16 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1583 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1586 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Original Planner move intent in 06.4
+
+Three new inventoried files add the strict pure intent, its 37-case suite and a
+shared synthetic receipt fixture. Inventory is **1,586 handwritten files**; all
+**242 pure TypeScript files** retain per-file four-metric 100% across **2,364 units**.
+Parent-content and override comparisons are shared with existing Save/edit intent.
+Actual multi-flow SQL and adapter conformance validate serialized originals against
+committed receipts. Semantic preparation and journal/owner adoption remain next.
+See the [intent evidence](../plans/migration/evidence/06.4-occurrence-move-intent.md).
 
 ## Planner move receipt and adapter boundary in 06.4
 

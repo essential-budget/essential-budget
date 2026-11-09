@@ -24,7 +24,15 @@ next scope/row versions, open positions and date/rank values. The shared adapter
 exposes `mutateOccurrenceMove`; `occurrence-move.mutate` maps to one
 `fn_occurrence_move` RPC. Mismatches remain uncertain and request slots are released
 for unchanged retry. Retired sessions cannot publish held replies. Both deferred
-native transports refuse before credentials or IPC. Original durable intent,
+native transports refuse before credentials or IPC.
+
+`occurrenceMoveIntent` validates the batch against a complete authorized original
+read and stores only its original scope and affected full parents/customizations.
+`occurrenceMoveIntentCommand` strips baseline context before RPC dispatch.
+`matchesOccurrenceMoveIntent` additionally checks unchanged parent/schedule content,
+stable existing IDs, every unrelated override, original creation times and one
+commit timestamp. Serialized original context preserves those checks. Semantic
+dragged-event/day/anchor preparation, complete target-day projection,
 shared-owner/journal adoption and mounted movement controls remain next.
 
 ## Indexed History read

@@ -6330,5 +6330,17 @@
   "packages/platform/tests/occurrence-move-adapter.integration.test.ts": {
     "kind": "test",
     "reason": "Move adapter dispatch, uncertain reply cleanup, scope retirement and deferred native boundaries."
+  },
+  "packages/core/src/occurrence-move-intent.ts": {
+    "kind": "pure",
+    "reason": "Pinned original Planner move scope, complete affected parents/customizations and unchanged-field receipt matching."
+  },
+  "packages/core/tests/occurrence-move-intent.unit.test.ts": {
+    "kind": "test",
+    "reason": "Original move identity/version membership, untouched fields, recovery serialization and timestamp boundaries."
+  },
+  "packages/core/tests/occurrence-move-receipt-fixture.ts": {
+    "kind": "test",
+    "reason": "Synthetic complete original and committed multi-flow Planner move fixture shared by core receipt and intent suites."
   }
 }

@@ -2,6 +2,8 @@ import {
   occurrenceCommandSchema,
   occurrenceChangeEntitySchema,
   occurrenceMutationResultSchema,
+  type OccurrenceCommand,
+  type OccurrenceChangeEntity,
 } from "./occurrence-changes.js";
 
 export const occurrenceOverrideFields = [
@@ -71,8 +73,17 @@ export function matchesOccurrenceReceipt(
     (previous !== null && saved.id !== previous.id)
   )
     return false;
+  return matchesOccurrenceOverrides(requested.patch, saved, previous);
+}
+
+/** Compare every declared and untouched override after target and version correlation. */
+export function matchesOccurrenceOverrides(
+  patch: Extract<OccurrenceCommand, { command: "occurrence.update" }>["patch"],
+  saved: OccurrenceChangeEntity,
+  previous: OccurrenceChangeEntity | null,
+): boolean {
   return occurrenceOverrideFields.every((field) => {
-    const action = requested.patch[field];
+    const action = patch[field];
     if (action?.operation === "set") return saved[field] === action.value;
     if (action?.operation === "inherit") return !Object.hasOwn(saved, field);
     return (

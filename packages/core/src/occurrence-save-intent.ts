@@ -2,7 +2,7 @@ import { matchesTransactionOriginal } from "./transaction-intent.js";
 import { z } from "zod";
 import { accountEntitySchema } from "./accounts.js";
 import { categoryEntitySchema } from "./categories.js";
-import { flowEntitySchema, type FlowEntity } from "./flows.js";
+import { flowEntitySchema, flowContentWithoutVersion } from "./flows.js";
 import { occurrenceChangeEntitySchema } from "./occurrence-changes.js";
 import { matchesOccurrenceReceipt } from "./occurrence-receipt.js";
 import {
@@ -196,16 +196,6 @@ export function occurrenceSaveIntentCommand(
   );
 }
 
-function flowContent(flow: FlowEntity): string {
-  return JSON.stringify(
-    Object.fromEntries(
-      Object.entries(flow).filter(
-        ([key]) => key !== "version" && key !== "updatedAt",
-      ),
-    ),
-  );
-}
-
 function paymentTotals(intent: ParsedIntent) {
   const original = intent.baseline.transactions.reduce(
     (sum, row) =>
@@ -274,7 +264,11 @@ export function matchesOccurrenceSaveIntent(
     return false;
   const receipt = occurrenceSaveResultSchema.parse(resultInput);
   const flow = receipt.entities.find((row) => row.kind === "flow")!.entity;
-  if (flowContent(flow) !== flowContent(intent.baseline.flow)) return false;
+  if (
+    flowContentWithoutVersion(flow) !==
+    flowContentWithoutVersion(intent.baseline.flow)
+  )
+    return false;
   if (
     receipt.created.some((row) =>
       intent.baseline.transactions.some(

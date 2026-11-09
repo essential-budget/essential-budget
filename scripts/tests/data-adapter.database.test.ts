@@ -1,4 +1,8 @@
 import {
+  occurrenceMoveIntent,
+  matchesOccurrenceMoveIntent,
+} from "../../packages/core/src/occurrence-move-intent.js";
+import {
   occurrenceMoveCommandSchema,
   occurrenceMoveResultSchema,
 } from "../../packages/core/src/occurrence-move.js";
@@ -1648,12 +1652,17 @@ it("runs every shared data method against actual committed SQL and independent f
       sortOrder: String(index + 1),
     })),
   });
+  const pinnedMove = occurrenceMoveIntent(moveCommand, originalMoveRead);
   const moved = occurrenceMoveResultSchema.parse(
     await adapter.mutateOccurrenceMove(session, moveCommand),
   );
   await expect(
     adapter.mutateOccurrenceMove(session, moveCommand),
   ).resolves.toEqual(moved);
+  expect(matchesOccurrenceMoveIntent(pinnedMove, moved)).toBe(true);
+  expect(
+    matchesOccurrenceMoveIntent(JSON.parse(JSON.stringify(pinnedMove)), moved),
+  ).toBe(true);
   expect(
     moved.entities
       .filter((row) => row.kind === "flow")

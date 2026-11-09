@@ -1,3 +1,9 @@
+import { z } from "zod";
+import { budgetOccurrencesSchema } from "../../packages/core/src/budget-occurrences.js";
+import {
+  occurrenceMoveIntent,
+  matchesOccurrenceMoveIntent,
+} from "../../packages/core/src/occurrence-move-intent.js";
 import { matchesOccurrenceMoveReceipt } from "../../packages/core/src/occurrence-move-receipt.js";
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -100,7 +106,32 @@ describe("atomic Planner date and rank moves", () => {
   };
   it("commits three exact occurrences across two flows with one coherent revision and unchanged financial rows", async () => {
     expect(occurrenceMoveCommandSchema.parse(request)).toEqual(request);
-    const actual = occurrenceMoveResultSchema.parse(await run(save(request)));
+    const original = `jsonb_build_object('budgetId','${budget}','permission','owner','scopeRevision',0,
+      'accounts',(SELECT jsonb_agg(eb_private.fn_account_json('${budget}',id) ORDER BY id) FROM public.accounts WHERE budget_id='${budget}'),
+      'categories',(SELECT jsonb_agg(eb_private.fn_category_json('${budget}',id) ORDER BY id) FROM public.categories WHERE budget_id='${budget}'),
+      'flows',(SELECT jsonb_agg(eb_private.fn_flow_json('${budget}',id) ORDER BY id) FROM public.flows WHERE budget_id='${budget}'),
+      'changes',(SELECT jsonb_agg(eb_private.fn_occurrence_change_json('${budget}',id) ORDER BY id) FROM public.occurrence_changes WHERE budget_id='${budget}'),
+      'openTransactions',(SELECT jsonb_agg(eb_private.fn_transaction_json('${budget}',id) ORDER BY id) FROM public.transactions WHERE budget_id='${budget}'),
+      'history','[]'::jsonb)`;
+    const execution = z
+      .strictObject({
+        original: budgetOccurrencesSchema,
+        receipt: occurrenceMoveResultSchema,
+      })
+      .parse(
+        await run(
+          save(request),
+          `jsonb_build_object('original',current_setting('synthetic.original')::jsonb,'receipt',current_setting('synthetic.result')::jsonb)`,
+          seed +
+            `SELECT set_config('synthetic.original',(${original})::text,true);`,
+        ),
+      );
+    const actual = execution.receipt;
+    const pinned = occurrenceMoveIntent(request, execution.original);
+    expect(matchesOccurrenceMoveIntent(pinned, actual)).toBe(true);
+    expect(
+      matchesOccurrenceMoveIntent(JSON.parse(JSON.stringify(pinned)), actual),
+    ).toBe(true);
     expect(matchesOccurrenceMoveReceipt(request, actual)).toBe(true);
     expect(actual.scopeRevision).toBe(1);
     expect(actual.deleted).toEqual([]);

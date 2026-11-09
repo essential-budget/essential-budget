@@ -1,5 +1,40 @@
 # Migration session checkpoint
 
+## Original move intent verified; continue complete preparation (2026-11-09)
+
+Based on **4963900** on **feature/schedule-timing**. The
+[intent evidence](evidence/06.4-occurrence-move-intent.md) records **2,364 units/226
+files**, **242 pure files at per-file four-metric 100%**, **86 SQL cases/three files**,
+**1,309 platform cases/117 files**, **twenty smoke cases** and **seventeen static/build
+tasks**, including 38 component cases. Inventory is **1,586 handwritten files**;
+frontend/shared/hosted migrations remain **0.0.121 / 0152 / 0152**. Private source,
+coverage and browser artifact bindings are under `.local/planner-move-intent/`.
+No new defect is recorded; D1301 and D1437 remain open. Next unused D1445. Phase 06
+remains In progress; no whole acceptance row advances.
+
+The strict original move intent binds scope and affected full parents/customizations
+from one complete authorized read. It rejects stale, foreign, closed, missing,
+duplicate or overflowed originals and strips the baseline from public commands.
+Receipts must preserve original parent/schedule content, existing customization
+IDs and unrelated overrides, creation times and coherent commit timestamps.
+Shared comparisons preserve ordinary edit and combined Save behavior. Real SQL
+and adapter conformance validate direct and serialized intent against committed
+receipts. Semantic target and journal/shared-owner adoption remain unimplemented.
+
+**Exact next action:** implement complete target-day move preparation, preserving
+the dragged event/day/anchor independently of rank-repair rows. Projection windows
+select original due dates; peers moved in from outside the display window must be
+included. Avoid unbounded full-history generation and unsafe ordinal arithmetic.
+The dragged event can require no patch while peers are rebased; never infer it
+from the first patch. Then extend journal/shared ownership for multi-flow overlap,
+all-or-none adoption, old-journal compatibility and unchanged uncertain retries.
+Conflicts require explicit current review before new requests.
+
+After that, port retained grid/calendar controls and continue manual/bulk
+dependencies and encrypted reports on the website/PWA track. GCP and deferred
+desktop validation remain non-blockers. No remote action is authorized. This
+slice's documentation finalizer has run; do not rerun it against a later base.
+
 ## Planner move receipts verified; continue durable intent (2026-11-09)
 
 Based on **dc79f9d** on **feature/schedule-timing**. The

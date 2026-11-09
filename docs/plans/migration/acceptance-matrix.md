@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [06.4 original Planner move intent](evidence/06.4-occurrence-move-intent.md)
+pins the complete original scope and affected parents/customizations, strips that
+context from public commands and verifies untouched fields, stable IDs and coherent
+timestamps in committed receipts. All **2,364 units/226 files**, **242 pure files at
+per-file four-metric 100%**, **86 SQL cases**, **1,309 platform cases**, **twenty smoke
+cases** and **seventeen static/build tasks** pass, including 38 component cases.
+No new defect is recorded. Frontend/shared/hosted migrations remain
+**0.0.121 / 0152 / 0152**. Continue complete semantic move preparation, journal/shared
+ownership and retained movement controls. Phase 06 remains In progress; no whole
+acceptance row advances.
+
 The [06.4 Planner move receipt boundary](evidence/06.4-occurrence-move-receipts.md)
 validates exact request/scope, complete affected membership, open targets, next
 versions and requested dates/ranks before accepting the committed response.
