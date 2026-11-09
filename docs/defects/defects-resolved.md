@@ -1,5 +1,16 @@
 # Resolved defects
 
+## D1413: Paging mismatch fixture retains an unused trailing callback parameter
+
+The first paging static graph stops in ESLint after five successful tasks because
+the missing-cursor fixture declares an unused final parameter. Preserve
+`.local/history-pages/first-static.txt` (5.288s). Its preceding complete coverage
+run passes 2,201 units and all 236 pure files at four-metric 100%. Remove only the
+unused parameter; retain the independent missing-cursor and no-advancement
+assertions. Final static/platform/smoke checks remain required.
+
+Resolution: Remove only the unused trailing callback parameter. The original cursor/refusal assertions remain, and corrected coverage passes 2,201 units at per-file four-metric 100%. All seventeen static/build tasks, 1,280 platform and twenty smoke cases pass. Evidence: `.local/history-pages/` and [the paging record](../plans/migration/evidence/06.4-history-pages.md).
+
 ## D1412: Spanish search fixture assumes a noncanonical four-digit grouping
 
 The first localized History query run passes 45 of 47 cases and fails two monetary

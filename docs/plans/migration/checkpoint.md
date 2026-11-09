@@ -1,5 +1,39 @@
 # Migration session checkpoint
 
+## History paging verified; continue indexed SQL/read adapter (2026-11-08)
+
+Based on **f2df7f5** on **feature/schedule-timing**. The [paging evidence](evidence/06.4-history-pages.md)
+records **2,201 units/220 files**, **236 pure files at per-file four-metric 100%**,
+**1,280 platform cases**, **twenty smoke cases** and **seventeen static/build tasks**
+passing, including **38 mounted component cases**. Inventory is **1,554 handwritten
+files**. Frontend/shared/hosted migrations remain **0.0.119 / 0149 / 0149**. Phase 06
+remains In progress; no whole acceptance row advances. D1413 preserves the original
+lint finding; next unused D1414. Existing D1301 remains open. Private bindings/logs
+are under `.local/history-pages/`; its one-shot finalizer has run.
+
+Repository formatting and all nine final root checks pass; the root graph takes
+**10.982s**. Hygiene covers **2,050 source files**, **62 combined web/Edge artifacts**
+and seven exact exceptions. License inventory remains 1,287. The final audit checks
+**thirteen changed files**, **1,600 portable links**, **five implementation hashes**,
+all **236 pure source/report bindings**, **57 browser artifacts** and **zero owned
+disposable databases**. Privacy checks pass. Next unused defect is D1414.
+
+**Exact next action:** commit this paging dependency locally, then implement
+migration 0150 and the shared indexed History search adapter. Read
+`.local/history-search/current.md`, `protocol-next.md` in that directory and
+`docs/contracts/search.md`. Existing SQL authorization and frozen serialization
+remain authoritative. Pin financial revision and reindex generation/after_id/
+completed within one snapshot; reject stale subsequent pages. Preserve actual
+stored-language text operators, typed money/date matching, literal fallback and
+explicit local action-date intervals. Verify actual hostile scope/cursor access,
+100+ rows, reindex batch/supersession, DST/skipped dates and ten-year performance.
+
+Then retained bilingual History grid, Event/Flow detail, undo, scoped filters/grid
+settings/routes, shared original owner/journal and explicit retry/conflict/authority
+handling. Complete browser and matching retained visual evidence. Manual/bulk work
+and encrypted reports follow. Continue website/PWA before desktop; GCP and deferred
+desktop checks remain non-blockers. No remote action; original ancestry stays private.
+
 ## History query terms verified; continue indexed paging (2026-11-08)
 
 Based on **7b85060** on **feature/schedule-timing**. The [query evidence](evidence/06.4-history-query.md)

@@ -5,6 +5,16 @@ The unit suites in `packages/core/tests/` exercise the pure boundary. These
 schemas describe calculation inputs and primitives, not complete entity RPCs
 or evidence that database permissions and persistence work.
 
+## Pinned History search pages
+
+History search schemas require exact budget/query/status correlation and stable
+createdAt/id cursors. Subsequent pages pin both financial revision and existing
+reindex generation/cursor/completion. Rows retain actual identities and values;
+safe count accounting and complete assembly reject partial, duplicated, surplus,
+foreign or silently rebased results. Canonical status sets include empty selection.
+The 100-row transport page does not cap total history. Actual indexed SQL and
+shared adapter execution remain the next dependency.
+
 ## Localized History query terms
 
 `historySearchQuery` preserves raw phrases/operators and recognizes only complete

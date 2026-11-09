@@ -1,4 +1,16 @@
 export {
+  historySearchRequestSchema,
+  historySearchPageRequestSchema,
+  historySearchPageSchema,
+  matchesHistorySearchPage,
+  advanceHistorySearchPage,
+  assembleHistorySearchPages,
+  type HistorySearchRequest,
+  type HistorySearchPageRequest,
+  type HistorySearchPage,
+  type HistorySearchResults,
+} from "@essential-budget/core";
+export {
   historySearchQuery,
   historySearchQuerySchema,
   type HistorySearchQuery,

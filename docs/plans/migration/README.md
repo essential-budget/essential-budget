@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [06.4 pinned History search pages](evidence/06.4-history-pages.md) correlate
+exact queries, statuses, chronological cursors, budget revision and reindex progress
+across complete actual results. All **2,201 units/220 files**, **236 pure files at
+per-file four-metric 100%**, **1,280 platform cases**, **twenty smoke cases** and
+**seventeen static/build tasks** pass, including 38 mounted component cases.
+D1413 preserves the original lint finding and correction. Frontend/migrations
+remain **0.0.119 / 0149 / 0149**. Continue actual indexed SQL/read adapter and History
+UI, then manual/bulk work and encrypted reports. Phase 06 remains In progress; no
+whole acceptance row advances.
+
 The [06.4 localized History query boundary](evidence/06.4-history-query.md)
 preserves raw operators and recognizes complete localized money/date terms with
 explicit action timezone. All **2,170 units/219 files**, **235 pure files at per-file

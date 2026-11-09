@@ -6206,5 +6206,13 @@
   "packages/core/tests/history-search-query.unit.test.ts": {
     "kind": "test",
     "reason": "Localized History search terms, exact money precision, date order, Unicode, raw operators, strict wire variants and invalid input tests."
+  },
+  "packages/core/src/history-search-pages.ts": {
+    "kind": "pure",
+    "reason": "Strict chronological History search pages and complete query/revision/reindex correlation without IO."
+  },
+  "packages/core/tests/history-search-pages.unit.test.ts": {
+    "kind": "test",
+    "reason": "History search wire, stable cursor, exact query/reindex correlation, complete reachability and hostile response boundary tests."
   }
 }
