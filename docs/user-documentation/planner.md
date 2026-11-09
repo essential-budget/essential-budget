@@ -52,6 +52,31 @@ new save can be sent. View access permits inspection only. If Planner says the
 forecast may be out of date, choose **Try again**. Losing budget access removes
 its financial data from the screen.
 
+In the event editor, **Transactions** shows recorded payments and progress against
+the plan. Use **Add transaction** or select an editable payment to enter a positive
+amount, date and optional description. **Save transaction** stages that row in the
+editor. The event's header **Save** commits all staged payments and event changes
+together; it also includes a valid payment you are still entering. Invalid payment
+fields must be corrected first. Canceling an inline edit preserves its original
+values. Closing a changed event asks before discarding the draft. Protected payments
+can be inspected but cannot be changed here.
+
+Select an event and choose **Resolve Event** to move it from Planner into history.
+An event without recorded payments applies its planned amount to the account;
+recorded payments are archived without applying their balance changes again.
+For an income or expense spanning a date range with no payments, choose
+**Add transaction** to open a draft with the planned amount and payment date, or
+**Resolve Anyway** to resolve the plan directly. Opening the prefilled draft saves
+nothing. Transfers resolve through their two accounts without this prompt.
+
+**Delete Event** removes that scheduled event from Planner and records the deletion
+in history after confirmation. Any recorded payments are archived, and their
+existing account balance changes remain in place. Check the event name and number
+in the confirmation. If the event changed, review its current values and payments
+before retrying. If the result is unconfirmed, **Try again** checks the original
+request; you can also recover it from Planner after reopening the app. History
+viewing and undo controls are still being implemented.
+
 **Grid Settings** also lets you show, hide and reorder columns, choose flexible
 or fixed widths, automatically size columns, and reset the current layout.
 Your layout, grid/calendar choice, forecast period, row grouping and daily event
@@ -62,8 +87,7 @@ and month/week/day views apply to the current visit.
 Personal backups can include these device preferences when you select that
 option. After restoring, adopting the archived preferences is a separate choice.
 Account columns follow the restored accounts; columns for deleted accounts stay
-inactive. Resolving events, editing recorded transactions and history screens
-are still being implemented.
+inactive.
 
 ## Planificador
 
@@ -124,6 +148,34 @@ lectura permite consultar el evento. Si la previsión puede estar desactualizada
 elige **Reintentar**. Al perder acceso al presupuesto, sus datos financieros
 desaparecen de la pantalla.
 
+En el editor del evento, **Transacciones** muestra los pagos registrados y el
+progreso respecto al plan. Usa **Agregar transacción** o selecciona un pago editable
+para ingresar un importe positivo, una fecha y una descripción opcional.
+**Guardar transacción** prepara esa fila en el editor. **Guardar** en el encabezado
+del evento confirma juntos los pagos preparados y los cambios del evento; también
+incluye un pago válido que aún estés ingresando. Primero debes corregir los campos
+inválidos. Cancelar una edición de pago conserva sus valores originales. Al cerrar
+un evento modificado, se pide confirmación antes de descartar el borrador. Los pagos
+protegidos se pueden consultar, pero no cambiar aquí.
+
+Selecciona un evento y elige **Resolver evento** para pasarlo del planificador al
+historial. Si no tiene pagos registrados, se aplica su importe previsto a la cuenta;
+los pagos registrados se archivan sin volver a aplicar sus cambios de saldo.
+Para un ingreso o gasto que abarca un intervalo de fechas sin pagos, elige
+**Agregar transacción** para abrir un borrador con el importe previsto y la fecha
+de pago, o **Resolver de todos modos** para resolver el plan directamente. Abrir el
+borrador prellenado no guarda nada. Las transferencias se resuelven entre sus dos
+cuentas sin este aviso.
+
+**Eliminar evento** quita ese evento programado del planificador y registra la
+eliminación en el historial después de confirmar. Los pagos registrados se archivan
+y sus cambios de saldo existentes se conservan. Comprueba el nombre y el número
+del evento en la confirmación. Si el evento cambió, revisa sus valores actuales y
+pagos antes de reintentar. Si el resultado no está confirmado, **Reintentar** comprueba
+la solicitud original; también puedes recuperarla desde el planificador al volver
+a abrir la aplicación. La consulta del historial y los controles para deshacer
+siguen en desarrollo.
+
 **Ajustes de la tabla** también permite mostrar, ocultar y ordenar columnas,
 elegir anchos flexibles o fijos, ajustar los anchos automáticamente y restablecer
 el diseño actual. El diseño, la vista de tabla o calendario, el período de
@@ -135,6 +187,4 @@ semana o día se aplican a la visita actual.
 Las copias personales pueden incluir estas preferencias del dispositivo si
 seleccionas esa opción. Después de restaurar, puedes elegir por separado si
 adoptas las preferencias archivadas. Las columnas de cuentas siguen a las cuentas
-restauradas; las de cuentas eliminadas permanecen inactivas. La resolución de
-eventos, la edición de transacciones registradas y las pantallas de historial
-siguen en desarrollo.
+restauradas; las de cuentas eliminadas permanecen inactivas.

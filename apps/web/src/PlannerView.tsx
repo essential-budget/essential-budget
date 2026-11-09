@@ -21,6 +21,7 @@ import {
   chevronForwardOutline,
   todayOutline,
   checkmarkOutline,
+  trashOutline,
 } from "ionicons/icons";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
@@ -36,6 +37,10 @@ import {
   advancePlannerNavigation,
   budgetOccurrencesSchema,
   transactionFormBaseline,
+  occurrenceResolutionContext,
+  occurrenceTransactionPrefill,
+  platformError,
+  type TransactionFormDraft,
   type TransactionFormBaseline,
   type BudgetOccurrences,
   type OccurrenceFormBaseline,
@@ -66,6 +71,7 @@ import { DatePicker } from "./components/DatePicker.js";
 import { StandardModalLayout } from "./StandardModalLayout.js";
 import { AccountFormDialog } from "./AccountFormDialog.js";
 import { FlowFormDialog } from "./FlowFormDialog.js";
+import { OccurrenceResolutionAction } from "./OccurrenceResolutionAction.js";
 import { OccurrenceFormDialog } from "./OccurrenceFormDialog.js";
 import type { PlannerCalendarHandle } from "./planner/PlannerCalendar.js";
 import "./planner/PlannerPage.scss";
@@ -191,7 +197,14 @@ export function PlannerView({
     baseline: OccurrenceFormBaseline;
     original: BudgetOccurrences;
     transactions: TransactionFormBaseline;
+    prefill?: TransactionFormDraft | null;
     period: PlannerOccurrenceRow["badgePeriod"];
+  } | null>(null);
+  const [resolution, setResolution] = useState<{
+    original: BudgetOccurrences;
+    context: ReturnType<typeof occurrenceResolutionContext>;
+    period: PlannerOccurrenceRow["badgePeriod"];
+    action: "resolve" | "skip";
   } | null>(null);
   useEffect(() => {
     if (editorClosed === 0) return;
@@ -285,10 +298,14 @@ export function PlannerView({
     if (flow && !blocked) setDialog({ flow });
   };
   const occurrenceBlocked =
+    resolution !== null ||
+    state.closed ||
     state.status !== "ready" ||
     state.recoveryError ||
     state.pending.length > 0 ||
     state.scopeRevision < state.latestRevision;
+  const resolutionBlocked =
+    occurrenceBlocked || state.refreshing || state.error !== null;
   const occurrenceWritable =
     state.permission === "owner" || state.permission === "edit";
   const openOccurrence = (id: string) => {
@@ -315,6 +332,46 @@ export function PlannerView({
         });
       },
       { context: t(occurrenceWritable ? "editOccurrence" : "viewOccurrence") },
+    );
+  };
+  const openResolution = (action: "resolve" | "skip") => {
+    if (!chosen || resolutionBlocked || !occurrenceWritable) return;
+    const row = projection.view?.occurrences.find(
+      (value) => value.id === chosen.id,
+    );
+    if (!row) return;
+    void request(
+      async () => {
+        const current = store.getSnapshot();
+        if (
+          current.closed ||
+          (current.permission !== "owner" && current.permission !== "edit")
+        )
+          throw platformError("denied");
+        if (
+          current.refreshing ||
+          current.error ||
+          current.recoveryError ||
+          current.pending.length ||
+          current.scopeRevision < current.latestRevision
+        )
+          throw platformError("retry_later");
+        const original = budgetOccurrencesSchema.parse(current.data);
+        const target = row.occurrence;
+        const context = occurrenceResolutionContext(original, {
+          budgetId: current.budgetId,
+          flowId: target.flowId,
+          scheduleId: target.scheduleId,
+          position: target.position,
+          dueDate: target.dueDate,
+        });
+        setResolution({ original, context, period: row.badgePeriod, action });
+      },
+      {
+        context: t(
+          action === "resolve" ? "resolveOccurrence" : "deleteOccurrence",
+        ),
+      },
     );
   };
   const changeMode = () => {
@@ -402,6 +459,20 @@ export function PlannerView({
             label: t("createFlow"),
             disabled: !writable || blocked,
             onClick: () => setDialog({ flow: null }),
+          },
+          {
+            id: "resolve",
+            ionIcon: checkmarkOutline,
+            label: t("resolveOccurrence"),
+            disabled: !chosen || resolutionBlocked || !occurrenceWritable,
+            onClick: () => openResolution("resolve"),
+          },
+          {
+            id: "delete",
+            ionIcon: trashOutline,
+            label: t("deleteOccurrence"),
+            disabled: !chosen || resolutionBlocked || !occurrenceWritable,
+            onClick: () => openResolution("skip"),
           },
           {
             id: "edit",
@@ -682,12 +753,62 @@ export function PlannerView({
           }}
         />
       )}
+      {resolution && (
+        <OccurrenceResolutionAction
+          store={store}
+          original={resolution.original}
+          context={resolution.context}
+          action={resolution.action}
+          currency={currency}
+          onClose={() => {
+            setResolution(null);
+            setEditorClosed((value) => value + 1);
+          }}
+          onAddTransaction={() => {
+            const pinned = resolution;
+            void request(
+              async () => {
+                const current = store.getSnapshot();
+                if (
+                  current.closed ||
+                  (current.permission !== "owner" &&
+                    current.permission !== "edit")
+                )
+                  throw platformError("denied");
+                const baseline = pinned.context.baseline.occurrence;
+                const prefill = occurrenceTransactionPrefill(
+                  pinned.original,
+                  {
+                    budgetId: baseline.budgetId,
+                    flowId: baseline.flowId,
+                    scheduleId: baseline.scheduleId,
+                    position: baseline.position,
+                    dueDate: baseline.dueDate,
+                  },
+                  currency,
+                  preferences.formatLocale,
+                );
+                setOccurrenceDialog({
+                  baseline,
+                  original: pinned.original,
+                  transactions: pinned.context.baseline,
+                  period: pinned.period,
+                  prefill,
+                });
+                setResolution(null);
+              },
+              { context: t("addTransaction") },
+            );
+          }}
+        />
+      )}
       {occurrenceDialog && (
         <OccurrenceFormDialog
           store={store}
           baseline={occurrenceDialog.baseline}
           original={occurrenceDialog.original}
           transactionBaseline={occurrenceDialog.transactions}
+          transactionPrefill={occurrenceDialog.prefill ?? null}
           period={occurrenceDialog.period}
           currency={currency}
           onClose={() => {

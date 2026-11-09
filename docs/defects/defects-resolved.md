@@ -1,5 +1,170 @@
 # Resolved defects
 
+## D1408: Resolution readiness guard drops immediate editor reopening
+
+The final resolution regression graph fails the existing parent-navigation case
+and the open-transaction-draft case in both Chromium and WebKit. Each
+failure occurs when the unchanged helper double-clicks an event immediately after
+closing its editor; the editor never opens within the original five-second wait.
+The resolution slice added refreshing/error checks to the shared occurrence
+opening guard. Closing an editor starts a complete background refresh, so that
+new check can silently drop an otherwise valid editor activation. The retained
+editor already pins its complete original and reviews later conflicts.
+
+Keep strict refreshing/error readiness for resolve/delete dispatch, while
+preserving the existing editor opening contract and preventing competing actions
+during an active resolution. Do not insert a sleep, extend the deadline or weaken
+the reopening assertion. Original traces and screenshots are under
+`.local/resolution-ui/final-first-editor-results/`; the original full graph is preserved. The full editor run completes
+with 60 passes and four failures in 8m42.974s. The correction separates resolution
+readiness from editor opening and adds a held-refresh control. All six focused
+cases pass in 58.593s across both engines, preserving the original two failing
+cases and their deadlines. The corrected complete graph passes 42 resolution cases, 64 editor cases, 52 Planner cases, six shared-modal cases and twenty smoke cases, with the final static and exact visual gates passing.
+
+## D1407: Offline resolution retry locator matches two recovery controls
+
+The second browser graph reaches an offline transition with both the failed-read
+refresh control and uncertain-mutation retry available. The fixture selects every
+button named Try again in the modal, violating strict locator uniqueness. Preserve
+`browser-second.txt` and its traces. Scope mutation retries to the action button
+group while retaining the separate read recovery control, offline no-dispatch
+assertion and exact original-command replay assertion. Do not remove a recovery
+path or use an arbitrary first/last locator.
+
+The second graph finishes with 32 passes and two identical locator failures across
+both engines in 4m13.014s. All owned disposable databases are cleaned up.
+
+Resolution: Locate the mutation retry within its explicit action group. All twelve focused cases pass across both engines in 1m38.537s, including both offline retry paths, repeated conflicts and newly protected/retimed originals. The complete 40-case resolution regression remains part of the final gate. Evidence is under `.local/resolution-ui/`; see [the resolution UI record](../plans/migration/evidence/06.4-resolution-ui.md).
+
+## D1406: Resolution browser expectations omit signed expense history
+
+The first browser graph reaches successful resolve/skip SQL effects, then expects
+positive expense-history amounts. The existing history contract and SQL regression
+cases use negative expense amounts, while payment inputs stay nonnegative. Preserve
+`browser-first.txt` and its traces under `.local/resolution-ui/`. Correct only the
+independently asserted history signs; keep exact balances, payment counts, receipt
+counts, paid dates and replay identity assertions. No production arithmetic change
+is indicated by this finding. The first graph finishes with five passes and twelve
+failures in 2m30.696s; all failures belong to D1405 or D1406. Owned disposable
+databases are cleaned up.
+
+Resolution: Expect signed negative expense-history amounts while preserving positive payment inputs and exact balances/counts. Both engines pass the corrected history assertions in browser-second and the offline/repeated-conflict cases in browser-third. No production calculation changed. Evidence is under `.local/resolution-ui/`; see [the resolution UI record](../plans/migration/evidence/06.4-resolution-ui.md).
+
+## D1405: Resolution browser fixture inherits JPY while asserting USD displays
+
+The first English and Spanish prefill browser cases receive the correct JPY
+prefill from the shared base fixture but expect USD formatting. The new setup
+omitted its explicit budget currency update. Preserve the first browser logs and
+screenshots. Select USD in this fixture before connecting the browser and keep the
+exact localized amount/date assertions; the existing JPY/BHD editor regression
+cases remain unchanged.
+
+Resolution: Set this fixture budget to USD before browser connection. English and Spanish amount/date, clean dismissal, explicit Save and subsequent resolution cases pass in both engines in browser-second. The existing JPY/BHD regression cases are unchanged. Evidence is under `.local/resolution-ui/`; see [the resolution UI record](../plans/migration/evidence/06.4-resolution-ui.md).
+
+## D1404: Conditional delete-button class violates exact optional prop typing
+
+The seventh static graph passes 38 component cases but rejects a conditional
+`className` that supplies undefined to Ionic's string-only optional prop. The
+browser command does not run. Preserve `.local/resolution-ui/static-seventh.txt`
+(12.514s). Use an empty class string for other actions; retain strict optional
+property checking and the retained responsive delete-button class.
+
+The eighth graph repeats the same failure (10.312s): the attempted text replacement
+did not match the formatted multiline prop and changed no source. Apply and inspect
+the exact prop edit before rerunning; preserve both original logs.
+
+Resolution: Apply the exact multiline prop edit and use an empty class for other actions. The ninth graph passes all 15 tasks and 38 component cases. Strict optional property checking remains enabled; both failed attempts remain recorded. Evidence is under `.local/resolution-ui/`; see [the resolution UI record](../plans/migration/evidence/06.4-resolution-ui.md).
+
+## D1403: Offline retry can discard the mounted uncertain resolution identity
+
+Pre-browser review finds that the new action clears its command on every error
+other than transport-outcome-unknown. An offline retry is rejected before dispatch
+as retry-later even while the shared owner still retains the original uncertain
+request. Clearing the mounted command would lose the direct retry path. Preserve
+that exact command while its owner reports it uncertain, and verify offline/online
+retry for both resolve and skip. Also expose the existing refresh operation when
+a failed complete read blocks a new action instead of leaving disabled actions
+without a recovery control.
+
+Resolution: Keep the mounted command whenever the shared owner still reports that request uncertain, including offline preflight rejection. Both engines verify no offline dispatch and exact resolve/skip replay in browser-third. Failed-read refresh remains a separate control; the locator correction in D1407 preserves both recovery paths. Evidence is under `.local/resolution-ui/`; see [the resolution UI record](../plans/migration/evidence/06.4-resolution-ui.md).
+
+## D1402: Resolution selection fixture does not exercise a real route change
+
+The fourth static graph rejects an undeclared browser history global in the Node
+script context (19.933s). Review also finds that the drafted query uses unsupported
+parameters and never notifies the mounted router, so it would not prove selection
+pinning. Preserve `.local/resolution-ui/static-fourth.txt`. Use the established
+browser-global declarations and native popstate fixture, valid itemId/dueDate
+parameters, and assert the second row is actually selected before confirming.
+
+Resolution: Use the established browser-only declarations, supported itemId/dueDate query and native popstate notification. Both engines assert that the other row becomes selected while confirmation still resolves the originally pinned event in browser-second. Root script typing passes. Evidence is under `.local/resolution-ui/`; see [the resolution UI record](../plans/migration/evidence/06.4-resolution-ui.md).
+
+## D1401: Competing-payment browser fixture drafts the wrong command field
+
+Pre-execution review finds that the new competing-payment fixture uses `value`
+where transaction.create requires `input`. No browser result is claimed for this
+fixture. Parse the fixture through the existing strict transaction command schema
+before passing it to disposable SQL, retaining the independent amount and replay
+assertions.
+
+Resolution: The competing payment fixture uses input and parses both commands through transactionCommandSchema before disposable SQL. Both engines pass two successive competing-write reviews, three distinct resolution requests and exact final balance/history assertions in browser-third. Evidence is under `.local/resolution-ui/`; see [the resolution UI record](../plans/migration/evidence/06.4-resolution-ui.md).
+
+## D1400: Resolution warning passes an unsupported shared icon prop
+
+The third static graph passes all 38 mounted cases but TypeScript rejects `color`
+on the shared Icon component. That component exposes CSS through `style`. Preserve
+`.local/resolution-ui/static-third.txt` (13.724s). Set its warning color through
+the supported prop and retain strict component typing.
+
+Resolution: Pass the warning color through the supported style prop. Strict web typing and the complete ninth static graph pass. Manual and measured light/dark visual review confirm the warning icon color. Evidence is under `.local/resolution-ui/`; see [the resolution UI record](../plans/migration/evidence/06.4-resolution-ui.md).
+
+## D1399: Prefill component assertions assume an append-only row order
+
+The second UI static graph passes 36 mounted cases and fails two new prefill
+assertions because they inspect row index 1, which is the original payment. New
+rows are inserted at the beginning by the existing editor. Preserve
+`.local/resolution-ui/static-second.txt` (13.307s). Assert the new row by its
+explicit kind and retain its amount, date, description and stable identity checks;
+do not change editor ordering or weaken the expected values.
+
+Resolution: Find the new row by its explicit kind instead of an array position. All 38 mounted cases pass, including the unchanged independent amount/date/description and stable-operation expectations. Production row ordering is unchanged. Evidence is under `.local/resolution-ui/`; see [the resolution UI record](../plans/migration/evidence/06.4-resolution-ui.md).
+
+## D1398: Resolution warning uses a disallowed color-function alias
+
+The first resolution UI static graph stops in Stylelint because the new warning
+background uses `rgba` instead of the required `rgb` alias. No UI type, component
+or build result is claimed from the interrupted graph. Preserve
+`.local/resolution-ui/static-first.txt` (1.22s). Use the accepted syntax without
+changing the warning color or weakening the lint rule, then rerun the graph.
+
+Resolution: Use the accepted rgb alias. The ninth static graph passes all 15 tasks in 11.864s. Full visual comparison retains the warning colors, with no measured color difference. Evidence is under `.local/resolution-ui/`; see [the resolution UI record](../plans/migration/evidence/06.4-resolution-ui.md).
+
+## D1397: Protected-bank resolution fixture uses invalid source metadata
+
+The first resolution-action unit graph passes 28 of 29 cases, then rejects the
+bank fixture before reaching the intended protection assertion. The contract uses
+`bank-reconciled` and a UUID source identity; the fixture supplied `bank` and plain
+text. Preserve `.local/resolution-ui/unit-first.txt` (7.036s). Correct the fixture
+to a valid protected bank payment and retain both resolve/skip refusal checks;
+do not relax the production schema.
+
+Resolution: use the existing `bank-reconciled` source and a synthetic UUID identity.
+All 29 focused cases pass in 6.912s, including both resolve/skip refusals for the
+valid protected row. The production schema is unchanged. Evidence:
+`.local/resolution-ui/unit-second.txt`.
+
+## D1396: Empty-payment prompt offers a transaction destination for transfers
+
+Read-only reference review finds that a range transfer with no payments can open
+the no-transactions prompt, whose Add Transaction action opens an editor that
+intentionally has no transfer transaction section. The action cannot reach the
+promised control. While implementing retained resolve controls, keep the prompt
+for eligible income/expense events and resolve transfers through their actual
+authoritative balance path. Verify transfer behavior and the working non-transfer
+prefill destination in the new browser evidence; do not expose a dead-end control.
+
+Resolution: Transfer events bypass the empty-payment prompt and use authoritative account postings. Both engines verify direct transfer effects and the working English/Spanish non-transfer prefill destination in browser-second. The existing editor transfer exclusion remains intact. Evidence is under `.local/resolution-ui/`; see [the resolution UI record](../plans/migration/evidence/06.4-resolution-ui.md).
+
 ## D1395: Final audit confuses combined artifacts with browser-only bindings
 
 The final transaction-editor audit stops at its assumed count of 62 browser

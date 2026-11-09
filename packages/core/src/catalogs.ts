@@ -36,6 +36,24 @@ export const commonEn = {
   transactionNone: "No transactions.",
   transactionConflictHelp:
     "Current transactions are shown below. Retry applies only your staged changes. A changed or removed payment may require reopening the event.",
+  resolveOccurrence: "Resolve Event",
+  deleteOccurrence: "Delete Event",
+  deleteOccurrenceConfirm: "Confirm Delete",
+  resolveNoTransactions: "No Transactions Recorded",
+  resolveNoTransactionsHelp:
+    "This flow is due over a date range, but no transactions have been recorded on this event. Would you like to add a transaction before resolving?",
+  resolveAnyway: "Resolve Anyway",
+  occurrenceResolving: "Resolving event...",
+  deleteOccurrenceQuestion: 'Are you sure you want to delete event "{{name}}"?',
+  deleteOccurrencePosition:
+    "Event #{{position}} will be removed from the planner and recorded in history.",
+  deleteOccurrenceBalanceTitle: "Account balance won't be adjusted.",
+  deleteOccurrenceBalanceHelp:
+    "The transactions on this event already changed your account balance. Deleting the event archives the transactions and leaves those balance changes in place.",
+  occurrenceResolutionProtected:
+    "This event includes protected transactions or has reached its version limit. It cannot be resolved or deleted here.",
+  occurrenceResolutionChanged:
+    "This event changed after you selected it. Review the current event and every recorded transaction before retrying this action.",
   editOccurrenceAction: "Edit Event",
   viewOccurrenceAction: "View Event",
   editOccurrence: "Edit Flow Event",
@@ -1071,6 +1089,25 @@ export const commonEs = {
   transactionNone: "No hay transacciones.",
   transactionConflictHelp:
     "Las transacciones actuales se muestran a continuación. Reintentar aplica solo tus cambios pendientes. Si un pago cambió o se eliminó, puede que debas volver a abrir el evento.",
+  resolveOccurrence: "Resolver evento",
+  deleteOccurrence: "Eliminar evento",
+  deleteOccurrenceConfirm: "Confirmar eliminación",
+  resolveNoTransactions: "No hay transacciones registradas",
+  resolveNoTransactionsHelp:
+    "Este flujo vence durante un intervalo de fechas, pero no se han registrado transacciones en este evento. ¿Quieres agregar una transacción antes de resolverlo?",
+  resolveAnyway: "Resolver de todos modos",
+  occurrenceResolving: "Resolviendo evento...",
+  deleteOccurrenceQuestion:
+    '¿Seguro que quieres eliminar el evento "{{name}}"?',
+  deleteOccurrencePosition:
+    "El evento n.º {{position}} se quitará del planificador y se registrará en el historial.",
+  deleteOccurrenceBalanceTitle: "El saldo de la cuenta no se ajustará.",
+  deleteOccurrenceBalanceHelp:
+    "Las transacciones de este evento ya cambiaron el saldo de tu cuenta. Eliminar el evento archiva las transacciones y mantiene esos cambios en el saldo.",
+  occurrenceResolutionProtected:
+    "Este evento incluye transacciones protegidas o alcanzó su límite de versiones. No se puede resolver ni eliminar aquí.",
+  occurrenceResolutionChanged:
+    "Este evento cambió después de seleccionarlo. Revisa el evento actual y todas las transacciones registradas antes de reintentar esta acción.",
   editOccurrenceAction: "Editar evento",
   viewOccurrenceAction: "Ver evento",
   editOccurrence: "Editar evento de flujo",

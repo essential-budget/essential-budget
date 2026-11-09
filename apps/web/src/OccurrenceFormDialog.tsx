@@ -23,6 +23,7 @@ import {
   type OccurrenceFormDraft,
   type OccurrenceWriteIntent,
   type TransactionFormBaseline,
+  type TransactionFormDraft,
   type PlannerOccurrenceRow,
 } from "@essential-budget/platform";
 import { useLocaleSession } from "./LocaleProvider.js";
@@ -40,6 +41,7 @@ export function OccurrenceFormDialog({
   baseline,
   original,
   transactionBaseline,
+  transactionPrefill = null,
   period,
   currency,
   onClose,
@@ -49,6 +51,7 @@ export function OccurrenceFormDialog({
   baseline: OccurrenceFormBaseline;
   original: BudgetOccurrences;
   transactionBaseline: TransactionFormBaseline;
+  transactionPrefill?: TransactionFormDraft | null;
   period: PlannerOccurrenceRow["badgePeriod"];
   currency: string;
   onClose(): void;
@@ -66,14 +69,17 @@ export function OccurrenceFormDialog({
     initialOccurrenceForm(baseline, format.currency, format.locale),
   );
   const [draft, setDraft] = useState(initial);
+  const [openingWritable] = useState(
+    () => state.permission === "owner" || state.permission === "edit",
+  );
   const transactions = useTransactionEditor(
     transactionBaseline,
     format.currency,
     format.locale,
     () => DateUtils.toDateOnlyString(new Date(), session.timeZone),
-  );
-  const [openingWritable] = useState(
-    () => state.permission === "owner" || state.permission === "edit",
+    openingWritable && transactionBaseline.category.type !== "transfer"
+      ? transactionPrefill
+      : null,
   );
   const [pinned, setPinned] = useState(false);
   const [conflictEpoch, setConflictEpoch] = useState(0);

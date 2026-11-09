@@ -1,5 +1,48 @@
 # Migration session checkpoint
 
+## Resolution controls verified; continue History (2026-11-08)
+
+Based on **3929104** on **feature/schedule-timing**. All **2,066 units/216 files**,
+**232 pure files at per-file four-metric 100%**, **1,280 platform cases/115 files**,
+**120 SQL cases**, **42 resolution cases**, **64 editor cases**, **52 Planner
+cases**, six shared-modal cases, twenty smoke cases and seventeen static/build
+tasks pass, including 38 component cases. Inventory is **1,546 handwritten files**.
+Frontend/migrations are **0.0.119 / 0149 / 0149**. Phase 06 remains In progress;
+no whole acceptance row advances.
+
+The [resolution evidence](evidence/06.4-resolution-ui.md) records pinned actions,
+clean Add prefills, original-request recovery and explicit current payment review.
+Visual comparison covers 36 pairs and 36 Spanish captures. Twenty-six pairs have
+112 exact reviewed geometry differences for copy, label casing and phone wrapping;
+all other selected measurements match. No pixel-identity claim is made.
+D1396–D1408 retain findings and verified corrections; next unused defect is D1409.
+The first Planner graph passes 51/52 with the existing D1301 readiness symptom.
+The unchanged complete repeat passes; D1301 remains open and is not claimed fixed.
+
+Private logs, seventeen implementation hashes, all pure source/report bindings and
+57 browser artifact hashes are under `.local/resolution-ui/`. Heavy gates remain
+serialized and bound to unchanged source. The document finalizer is one-shot;
+do not rerun it.
+
+Repository formatting and all nine final root checks pass; the root graph takes
+**10.705s**. Hygiene covers **2,038 source files**, **62 combined
+web/Edge artifacts** and seven exact exceptions; the license inventory remains
+1,287. The final audit verifies **27 changed files**,
+**1,584 portable links**, **17 implementation hashes**, all **232
+pure source/report bindings**, **57 exact browser artifacts** and **zero owned
+disposable databases**. Privacy checks pass. Next unused defect is D1409.
+
+**Exact next action:** record this verified dependency locally, then immediately
+implement History presentation and pinned undo context.
+Follow `.local/history-ui/next.md`. Reuse complete frozen history, pinned archived
+payment reads and the existing shared unresolve intent/owner; do not reconstruct
+archived payment IDs or financial totals. Preserve historical labels, optional
+balance reversal, current authority, exact retries and explicit conflict review.
+Inspect indexed search semantics before adding the bilingual History grid, Event/
+Flow detail tabs, filter/settings and actual undo journeys. Then manual/bulk work
+and encrypted reports. Keep website/PWA ahead of desktop; GCP and deferred desktop
+validation remain non-blockers. No remote action; original ancestry stays private.
+
 ## Staged transaction editor verified; continue resolution UI (2026-11-08)
 
 Based on **dccb91b** on **feature/schedule-timing**. All **2,037 units/215 files**,

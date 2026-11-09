@@ -5,6 +5,21 @@ The unit suites in `packages/core/tests/` exercise the pure boundary. These
 schemas describe calculation inputs and primitives, not complete entity RPCs
 or evidence that database permissions and persistence work.
 
+## Planner resolution context
+
+`occurrenceResolutionContext` pins the complete original occurrence and every
+actual payment. It distinguishes financial eligibility from current authority,
+requires the no-payment prompt only for range income/expense events, and retains
+whether existing payments already affect balances. `occurrenceResolutionIntent`
+builds the existing resolve/skip intent with the original parent version and
+explicit paid date; it supplies no derived balances or history totals.
+
+`occurrenceTransactionPrefill` uses the original planned amount and pay date,
+formatted with the selected currency and locale. Transfers return no prefill.
+Opening the editor with that draft does not stage or save it; an explicit Save
+captures valid open work once. Zero amounts remain zero and require correction
+before a positive manual payment can be saved.
+
 ## Staged occurrence transactions
 
 `initialTransactionEditor`, `applyTransactionEditorDraft`,

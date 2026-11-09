@@ -1,4 +1,9 @@
 export {
+  occurrenceResolutionContext,
+  occurrenceResolutionIntent,
+  occurrenceTransactionPrefill,
+} from "@essential-budget/core";
+export {
   budgetOccurrencesSchema,
   dateOnlySchema,
   transactionFormBaseline,

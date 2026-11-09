@@ -21,6 +21,7 @@ export function useTransactionEditor(
   currency: string,
   locale: string,
   currentDate: () => string,
+  prefill: TransactionFormDraft | null = null,
 ) {
   const [rows, setRows] = useState(() =>
     initialTransactionEditor(baseline.transactions),
@@ -29,7 +30,15 @@ export function useTransactionEditor(
     target: TransactionEditorTarget;
     initial: TransactionFormDraft;
     draft: TransactionFormDraft;
-  } | null>(null);
+  } | null>(() =>
+    prefill === null
+      ? null
+      : {
+          target: { kind: "new", operationId: crypto.randomUUID() },
+          initial: { ...prefill },
+          draft: { ...prefill },
+        },
+  );
   const [error, setError] = useState<unknown>(null);
   const [attempted, setAttempted] = useState(false);
   const capture = (ignoreBlank = true) => {

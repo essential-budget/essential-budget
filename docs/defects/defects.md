@@ -62,6 +62,16 @@ hydrated without `datetime-ready` for the original five-second deadline
 (`.local/planner-routes/planner-final.log`, 6m52.105s). Preserve this trace and
 original failure; the route changes do not establish the cause or a correction.
 
+The resolution-control regression graph now records the same readiness symptom
+on the second English WebKit opening: 51 of 52 Planner cases pass in 6m57.614s.
+The original five-second ready-class assertion remains, and modal presentation
+was observed. Evidence is under `.local/resolution-ui/verified-planner-results/`.
+Resolution and editor suites pass 42/42 and 64/64 on this tree. This does not
+establish a new resolution-control cause or correct the existing lifecycle issue.
+The unchanged complete Planner repeat passes 52/52 in 7m13.211s. Both
+outcomes remain preserved; this does not diagnose or correct the lifecycle cause,
+and D1301 stays open.
+
 ## D1289: Realtime dependency retains anonymous window lifecycle listeners
 
 Read-only inspection of the installed socket dependency finds three anonymous

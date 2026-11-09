@@ -228,3 +228,76 @@ it("captures the current scoped date for each new draft without changing an open
   expect(view.result.current.inline?.draft.date).toBe("2026-01-02");
   expect(view.result.current.dirty).toBe(false);
 });
+
+it("pins a clean prefill once and captures it with one stable operation identity", () => {
+  const original = baseline();
+  const prefill = {
+    date: "2026-01-03",
+    amountText: "$1.25",
+    description: "",
+  };
+  const view = renderHook(
+    ({ value }) =>
+      useTransactionEditor(original, "USD", "en-US", () => "2026-01-10", value),
+    { initialProps: { value: prefill } },
+  );
+  expect(view.result.current.dirty).toBe(false);
+  expect(view.result.current.rows).toHaveLength(1);
+  const first = view.result.current.capture();
+  expect(first).toHaveLength(2);
+  expect(first.find((row) => row.kind === "new")!.value).toEqual({
+    date: "2026-01-03",
+    amount: 125,
+    description: null,
+  });
+  expect(view.result.current.capture()).toEqual(first);
+  view.rerender({ value: { ...prefill, amountText: "$9.99" } });
+  expect(view.result.current.inline!.draft.amountText).toBe("$1.25");
+  expect(view.result.current.capture()).toEqual(first);
+  act(() => view.result.current.stage());
+  expect(view.result.current.rows).toEqual(first);
+  expect(view.result.current.inline).toBeNull();
+  expect(view.result.current.dirty).toBe(true);
+});
+
+it("cancels a prefill without staging it and later Add uses a fresh blank draft", () => {
+  const original = baseline();
+  const prefill = { date: "2026-01-03", amountText: "$1.25", description: "" };
+  const view = renderHook(() =>
+    useTransactionEditor(original, "USD", "en-US", () => "2026-01-10", prefill),
+  );
+  const first = view.result.current.inline!.target;
+  act(() => view.result.current.cancel());
+  view.rerender();
+  expect(view.result.current.inline).toBeNull();
+  expect(view.result.current.rows).toHaveLength(1);
+  expect(view.result.current.dirty).toBe(false);
+  act(() => view.result.current.add());
+  expect(view.result.current.inline!.target).not.toEqual(first);
+  expect(view.result.current.inline!.draft).toEqual({
+    date: "2026-01-10",
+    amountText: "",
+    description: "",
+  });
+});
+
+it("retains edited prefill work and validates zero planned amounts at explicit capture", () => {
+  const original = baseline();
+  const prefill = { date: "2026-01-03", amountText: "$0.00", description: "" };
+  const view = renderHook(() =>
+    useTransactionEditor(original, "USD", "en-US", () => "2026-01-10", prefill),
+  );
+  expect(view.result.current.dirty).toBe(false);
+  act(() => view.result.current.stage());
+  expect(view.result.current.error).not.toBeNull();
+  expect(view.result.current.rows).toHaveLength(1);
+  act(() => view.result.current.change({ ...prefill, amountText: "$2.50" }));
+  view.rerender();
+  expect(view.result.current.dirty).toBe(true);
+  expect(view.result.current.inline!.draft.amountText).toBe("$2.50");
+  act(() => view.result.current.stage());
+  expect(
+    view.result.current.rows.find((row) => row.kind === "new")!.value.amount,
+  ).toBe(250);
+  expect(view.result.current.error).toBeNull();
+});

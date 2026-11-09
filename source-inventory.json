@@ -6162,5 +6162,25 @@
   "apps/web/tests/transaction-editor.component.test.tsx": {
     "kind": "test",
     "reason": "Mounted draft staging, repeated capture, validation, dirty state and overflow interaction controls"
+  },
+  "packages/core/src/occurrence-resolution.ts": {
+    "kind": "pure",
+    "reason": "Pinned resolution context, exact original intent and transaction prompt prefill use validated complete reads without IO."
+  },
+  "packages/core/tests/occurrence-resolution.unit.test.ts": {
+    "kind": "test",
+    "reason": "Pure resolution action and prompt prefill boundary regression tests."
+  },
+  "apps/web/src/OccurrenceResolutionAction.tsx": {
+    "kind": "component",
+    "reason": "Ionic/React resolution confirmations and current-value review; separate component and browser tests"
+  },
+  "apps/web/src/useOccurrenceResolution.ts": {
+    "kind": "effect",
+    "reason": "Mounted resolution dispatch, explicit review and cleanup through the shared occurrence owner; domain decisions use measured core helpers"
+  },
+  "scripts/browser/resolution.spec.ts": {
+    "kind": "test",
+    "reason": "Real browser resolution and skip journeys against isolated disposable PostgreSQL with synthetic Auth and Realtime"
   }
 }

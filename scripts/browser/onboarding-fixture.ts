@@ -32,6 +32,7 @@ const names = z.enum([
   "fn_flow_mutate",
   "fn_occurrence_mutate",
   "fn_occurrence_save",
+  "fn_resolution_mutate",
   "fn_account_mutate",
   "fn_category_mutate",
   "fn_budget_mutate",

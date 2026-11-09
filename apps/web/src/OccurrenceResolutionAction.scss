@@ -1,0 +1,57 @@
+.occurrence-resolution-content {
+  overflow-wrap: anywhere;
+
+  .occurrence-empty-help {
+    margin-bottom: 24px;
+  }
+}
+
+.occurrence-resolution-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+
+  ion-button {
+    min-width: 0;
+    height: auto;
+    min-height: 36px;
+    white-space: normal;
+  }
+}
+
+.occurrence-delete-warning {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 1rem;
+  padding: 12px;
+  border: 1px solid var(--ion-color-warning);
+  border-radius: 8px;
+  background: rgb(var(--ion-color-warning-rgb), 0.08);
+
+  > .eb-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.9em;
+  }
+}
+
+.occurrence-resolution-preview {
+  overflow-wrap: anywhere;
+
+  dd {
+    margin: 0 0 0.5rem;
+  }
+}
+
+.occurrence-delete-actions ion-button {
+  height: auto;
+  min-height: 36px;
+  white-space: normal;
+}

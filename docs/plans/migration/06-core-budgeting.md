@@ -1,5 +1,19 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.4 Planner resolution controls](evidence/06.4-resolution-ui.md) now support
+pinned resolve/delete actions, clean Add Transaction prefills, exact durable retry
+and explicit current-payment review. All **2,066 units**, **232 pure files at
+per-file four-metric 100%**, **1,280 platform cases**, **120 SQL cases**, **42
+resolution cases**, **64 editor cases**, **52 Planner cases**, six shared-modal
+cases, twenty smoke cases and seventeen static/build tasks pass, including 38
+component cases. Visual comparison covers 36 pairs and 36 Spanish captures with
+112 exact reviewed geometry differences and no unexpected differences. Frontend/
+migrations are **0.0.119 / 0149 / 0149**. D1396–D1408 preserve original findings and
+corrections. The unchanged Planner repeat passes after the existing D1301 symptom;
+D1301 remains open with both outcomes preserved. Continue History viewing/undo,
+manual/bulk operations and encrypted
+reports. Phase 06 remains In progress; no whole acceptance row advances.
+
 The [06.4 staged transaction editor](evidence/06.4-transaction-editor.md) combines
 inline payment work and occurrence fields in one atomic header Save. Pinned
 originals, exact recovery and reviewed minimal conflict patches remain intact.
