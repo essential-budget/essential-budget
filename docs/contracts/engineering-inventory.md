@@ -1,6 +1,18 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1575 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1579 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Atomic Planner move protocol in 06.4
+
+Four new inventoried files add strict core command/result schemas, their unit suite,
+one shared SQL migration and its real database suite. Inventory is **1,579
+handwritten files**, with all **240 pure TypeScript files** at per-file four-metric
+100% across **2,298 units**. Existing exact rank/date/open-occurrence validators,
+budget locking, grouped publication and durable receipt storage are reused.
+Both raw catalogs and the exact privilege inventory include the new routines;
+272 SQL cases verify the scoped regression. Frontend/shared/hosted migrations are
+0.0.121/0152/0152. Adapter, intent, owner and UI adoption follow. See the
+[atomic move evidence](../plans/migration/evidence/06.4-occurrence-move.md).
 
 ## Planner move preparation in 06.4
 

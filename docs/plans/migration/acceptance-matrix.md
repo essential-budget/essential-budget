@@ -1,5 +1,17 @@
 # Acceptance and evidence matrix
 
+The [06.4 atomic Planner date/rank command](evidence/06.4-occurrence-move.md)
+pins original scope and row versions, commits every affected occurrence together,
+and advances each parent once with one grouped revision and durable replay receipt.
+All **2,298 units/224 files**, **240 pure files at per-file four-metric 100%**,
+**272 SQL cases/seven files**, **1,302 platform cases**, **twenty smoke cases** and
+**seventeen static/build tasks** pass, including 38 component cases. The complete
+local/hosted privilege inventory is reconciled and verified. D1443–D1444 retain
+original findings and verified corrections. Frontend/shared/hosted migrations are
+**0.0.121 / 0152 / 0152**. Continue receipt correlation, adapter dispatch, durable
+intent/ownership and retained movement controls. Phase 06 remains In progress;
+no whole acceptance row advances.
+
 The [06.4 pure Planner move preparation](evidence/06.4-planner-move.md) preserves
 headed-grid drop behavior, complete hidden peers, financial-type priority and
 exact bounded decimal ranks. Only identity/date/rank patches are returned; original

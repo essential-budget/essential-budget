@@ -5,6 +5,29 @@ verification, not a completed financial command API or product acceptance gate.
 The [foundation contract](database-foundation.md) defines migration selection,
 initialization-only upgrades, raw types and the disposable database boundary.
 
+## Planner date and rank batches
+
+Migration `0152_occurrence_move` checks the acting identity and current budget
+edit/owner permission in the mutation transaction, acquires the shared budget
+guard and rechecks permission after waiting. The original scope revision protects
+all ordering peers; each target also requires exact original parent/customization
+versions and valid open-occurrence membership. Missing, closed, foreign, duplicate
+or stale targets reject the whole batch. Stable parent/target lock order composes
+with the existing financial writers.
+
+Only `payOnDate` and `sortOrder` overrides change. Original schedule definitions,
+due dates, paid dates, unrelated overrides, payments, balances and history remain
+intact. Each affected parent advances once, each target customization advances
+once, and all entity change rows share one revision and delivery record. The
+receipt is stored in that transaction. Exact decimal/date validators and safe
+version/revision bounds remain authoritative. Requests and expanded receipts use
+the existing 8 MiB transport protection; there is no commercial item quota.
+
+Private input validation has no application-role grants. Only the public entry
+point is executable by the intended authenticated/local role, with a hardened
+search path. Local recovery enrollment remains a prerequisite. The operation uses
+existing occurrence-change storage and archive fields; no backup format changes.
+
 ## Resource and privilege matrix
 
 `supabase/access-matrix.json` enumerates every installed application/private

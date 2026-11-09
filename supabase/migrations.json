@@ -907,6 +907,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0151_history_preferences.sql",
       "sha256": "faa33ebe2f9d37d93f18e19f8e9c8e7525977973626bccfa10dce91c05ce96a9"
+    },
+    {
+      "id": "0152_occurrence_move",
+      "scope": "shared",
+      "file": "supabase/migrations/0152_occurrence_move.sql",
+      "sha256": "11b2adaedc9c1d3af00949c8004f90919bd284c8cb3c6928e99b2b83c82b4f24"
     }
   ]
 }

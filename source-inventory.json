@@ -6298,5 +6298,21 @@
   "packages/core/tests/planner-move.unit.test.ts": {
     "kind": "test",
     "reason": "Planner move ordering, decimal boundaries, hidden peers, headers, validation and immutability."
+  },
+  "packages/core/src/occurrence-move.ts": {
+    "kind": "pure",
+    "reason": "Strict atomic Planner date/rank command and committed entity membership schemas."
+  },
+  "packages/core/tests/occurrence-move.unit.test.ts": {
+    "kind": "test",
+    "reason": "Planner move command and result boundary unit cases."
+  },
+  "supabase/migrations/0152_occurrence_move.sql": {
+    "kind": "effect",
+    "reason": "Atomic versioned Planner date/rank updates with authorization, replay and grouped publication."
+  },
+  "scripts/tests/occurrence-move.database.test.ts": {
+    "kind": "test",
+    "reason": "Real disposable SQL Planner move atomicity, permissions, exact replay, version and concurrent-write boundaries."
   }
 }

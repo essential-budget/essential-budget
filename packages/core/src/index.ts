@@ -242,3 +242,5 @@ export * from "./resolution-receipt.js";
 export * from "./resolution-intent.js";
 
 export * from "./planner-move.js";
+
+export * from "./occurrence-move.js";

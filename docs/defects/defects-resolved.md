@@ -1,5 +1,32 @@
 # Resolved defects
 
+## D1444: Current 06.4 SQL routines are absent from the privilege inventory
+
+Review for the Planner move migration finds that the exact installed-function
+inventory omits six existing routines from migrations 0148, 0149 and 0150: the
+archived-payment read, combined Save entry point and its two private helpers,
+and indexed History read and its private parser. Individual feature privilege
+checks do not satisfy the complete catalog equality requirement. Reconcile these
+06.4 entries alongside the new move routines and execute the unchanged full
+local/hosted privilege matrix. No database grant widening is required or proposed;
+verification remains pending.
+
+Resolution: The six existing 06.4 entries and two new move routines are added to the inventory with their existing intended grants. All sixteen unchanged complete catalog/privilege cases pass against local and hosted installations, covering 105 tables, 327 routines and nine principal policies. No existing grant is widened. Evidence: [atomic Planner move record](../plans/migration/evidence/06.4-occurrence-move.md).
+
+## D1443: Initial Planner move SQL fixtures misstate existing contracts
+
+The first atomic Planner move suite passes 38 of 45 cases and fails seven in
+18.086s. The success fixture expects one change row, while the grouped publication
+contract emits five entity rows with one revision/delivery. Three rejection
+expectations use the generic input/denied code instead of existing membership,
+decimal and precision codes. Two closed-occurrence fixtures insert positions
+without their required history record; another expects an unsupported ordinal
+error name. Preserve this original result. Correct the exact fixtures and verify
+real archived closed state, grouped publication and rollback without changing the
+production authority, decimal or occurrence guards. Resolution remains pending.
+
+Resolution: The corrected exact fixtures pass all 45 cases in 15.887s. The expanded 50-case suite passes in 24.053s and again inside the complete 272-case regression. Five entity change rows share one revision/delivery; real resolve/skip commands establish archived closed states. Existing precise membership, decimal, precision and ordinal errors are asserted. Production SQL is unchanged across the original and corrected runs. Evidence: [atomic Planner move record](../plans/migration/evidence/06.4-occurrence-move.md).
+
 ## D1442: Global animation suppression produces blank History modal captures
 
 The third full visual run passes its pre-capture geometry checks, but direct

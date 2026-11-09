@@ -436,6 +436,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_occurrence_move_input: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_occurrence_overrides: {
         Args: {
           input: DatabaseJson | null;
@@ -1850,6 +1856,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_job_yield: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_occurrence_move: {
         Args: {
           request: DatabaseJson | null;
         };

@@ -1,5 +1,43 @@
 # Migration session checkpoint
 
+## Atomic Planner moves verified; continue receipt adoption (2026-11-09)
+
+Based on **b8e116e** on **feature/schedule-timing**. The
+[atomic move evidence](evidence/06.4-occurrence-move.md) records **2,298 units/224
+files**, **240 pure files at per-file four-metric 100%**, **272 SQL cases/seven
+files**, **1,302 platform cases/116 files**, **twenty smoke cases** and **seventeen
+static/build tasks**, including 38 component cases. Inventory is **1,579 handwritten
+files**; frontend/shared/hosted migrations are **0.0.121 / 0152 / 0152**. Private
+source/coverage/artifact bindings and original failures are under
+`.local/planner-move-sql/`. D1443–D1444 are resolved with original findings retained;
+D1301 and D1437 remain open. Next unused defect is D1445. Phase 06 remains In progress;
+no whole acceptance row advances.
+
+The strict date/rank batch pins original scope/parent/customization versions,
+requires unique same-day targets and commits one parent advance per affected flow,
+one grouped revision and durable replay. Current authority is checked before
+replay and after the budget guard. Payment/balance/history/schedule rows and
+unrelated overrides stay intact. Fifty new SQL cases cover late rollback, exact
+ranks, multiple schedules/positions, 501 targets, oversized request/receipt,
+revision overflow, both isolation levels and permission revocation. The complete
+105-table/327-routine privilege inventory passes all sixteen checks for both
+runtime catalogs; both raw types are regenerated.
+
+**Exact next action:** add exact command-to-receipt correlation and data-adapter
+dispatch for `occurrence.move`, with explicit capability refusal in both deferred
+native transports. Match exact request/budget/scope revision, complete affected
+flow/occurrence membership, safe next versions and requested dates/ranks before
+accepting a result. Then bind original complete projection and unchanged fields
+in durable intent, journal and shared owner, followed by retained grid/calendar
+controls. Targets outside the display window require complete target-day projection;
+conflicts require explicit current review. Keep SQL authority independent of client
+ordering calculations.
+
+Continue manual/bulk source/receipt dependencies and encrypted reports, preserving
+the website/PWA priority over desktop. GCP and deferred desktop validation remain
+non-blockers. No remote action is authorized. The local documentation finalizer
+has run; do not rerun it after this checkpoint is committed.
+
 ## Pure Planner move preparation verified; continue atomic SQL (2026-11-09)
 
 Based on **92cc07d** on **feature/schedule-timing**. The

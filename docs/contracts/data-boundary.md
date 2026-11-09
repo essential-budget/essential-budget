@@ -2,6 +2,26 @@
 
 Status: G2 established in slice 01.2. Slice 01.3 implements the [core primitives and calculation contracts](core-utilities.md), including inferred Zod shapes, money/date conversion, schedules and occurrence projections. The aggregate shapes below remain normative feature requirements, not claims of complete persisted-entity schemas. Phase 02.1 now generates catalog-checked raw database types; 02.2 implements a [strict session bootstrap](identity-bootstrap.md) and checks real SQL and hosted responses against it. Budget/account/category/flow/manual transaction/occurrence override/resolution command RPCs exist for their scoped contracts below; the new phase 03.1 shared adapter scenario exercises all seven mutation families against committed SQL with independent financial readback. Complete feature, native and packaged adapter conformance remains pending.
 
+## Atomic Planner move protocol
+
+`occurrenceMoveCommandSchema` declares `occurrence.move`, a request/budget ID,
+`expectedScopeRevision` and nonempty `moves`. Each move pins flow/schedule/position,
+original flow version, nullable original customization version, target payment
+date and exact decimal rank. Every target is unique, all moves share one target
+day, and repeated parent references use the same original version. Financial
+amounts, posting accounts, actor identity and unrelated fields are not writable
+through this command.
+
+`fn_occurrence_move` returns actual committed flow and occurrence-change entities
+with a request ID, one scope revision and an empty deletion list. Each affected
+flow advances once even when several schedules or positions change. Existing
+customization IDs/fields survive; new IDs come from SQL. Replay returns the stored
+receipt after checking current authority. Reusing a request ID with different
+normalized input is rejected. The strict result schema checks unique entities,
+complete parent membership, common budget/day and required date/rank fields.
+Command-to-receipt correlation and adapter/owner adoption are subsequent work;
+this protocol alone does not mount movement controls.
+
 ## Indexed History read
 
 `readHistorySearch` validates a strict query/status request and returns actual
