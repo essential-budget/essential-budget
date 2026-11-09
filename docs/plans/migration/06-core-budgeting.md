@@ -1,5 +1,15 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.4 pure Planner move preparation](evidence/06.4-planner-move.md) preserves
+headed-grid drop behavior, complete hidden peers, financial-type priority and
+exact bounded decimal ranks. Only identity/date/rank patches are returned; original
+payments and unrelated fields remain intact. All **2,264 units/223 files**,
+**239 pure files at per-file four-metric 100%**, **1,302 platform cases**, **twenty
+smoke cases** and **seventeen static/build tasks** pass, including 38 component
+cases. Frontend/shared/hosted migrations remain **0.0.121 / 0151 / 0151**. Continue
+the atomic SQL command, receipt correlation, durable ownership and retained
+movement controls. Phase 06 remains In progress; no whole acceptance row advances.
+
 The [06.4 mounted History](evidence/06.4-history-ui.md) now provides bilingual
 indexed search, frozen Event/current Flow inspection, persistent grid/status
 choices and pinned Undo with durable recovery and explicit conflict review.

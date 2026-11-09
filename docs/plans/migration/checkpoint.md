@@ -1,5 +1,36 @@
 # Migration session checkpoint
 
+## Pure Planner move preparation verified; continue atomic SQL (2026-11-09)
+
+Based on **92cc07d** on **feature/schedule-timing**. The
+[move evidence](evidence/06.4-planner-move.md) records **2,264 units/223 files**,
+**239 pure files at per-file four-metric 100%**, **1,302 platform cases/116 files**,
+**twenty smoke cases** and **seventeen static/build tasks**, including 38 component
+cases. Inventory is **1,575 handwritten files**; frontend/shared/hosted migrations
+remain **0.0.121 / 0151 / 0151**. Private logs and implementation/coverage/artifact
+bindings are under `.local/planner-move/`. D1301 and D1437 remain open; next unused
+defect is D1443. Phase 06 remains In progress; no whole acceptance row advances.
+
+The pure helper translates headed-grid drops and plans exact date/rank patches
+against the complete original projected order. Hidden peers, financial-type
+priority, schedule-position identities, original dates and unrelated payments/
+customizations remain intact. Exhausted decimal intervals rebase only affected
+same-day/type peers. No mounted movement or new SQL write is claimed yet.
+
+**Exact next action:** implement the narrow atomic date/rank batch command with
+budget edit authorization/lock, original parent/customization versions and scope
+revision, unique exact targets, one parent advance per affected flow, one grouped
+revision and durable replay. Preserve all unrelated fields/payments/history and
+verify hostile input, rollback, replay, concurrency and multiple schedules of one
+flow. Then receipt correlation, durable original intent, shared owner and retained
+grid/calendar controls. Ensure target-day projection completeness beyond the
+current display window. Research remains in `.local/planner-move/design.md`.
+
+Reconcile manual History with retained existing-occurrence create/Undo, keep
+matched bulk source/receipt dependencies explicit in phases 06/09, and continue
+encrypted reports and the remaining website/PWA work. GCP and deferred desktop
+validation remain non-blockers. No remote action is authorized.
+
 ## Mounted History verified; continue Planner moves and bulk scope (2026-11-09)
 
 Based on **bb813a9** on **feature/schedule-timing**. The

@@ -1,6 +1,15 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1573 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1575 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Planner move preparation in 06.4
+
+One pure core module and its unit suite bring the inventory to **1,575 handwritten
+files** and **239 pure TypeScript files**, all at per-file four-metric 100% across
+**2,264 units**. Public core/platform exports expose headed-grid target selection
+and exact date/rank preparation. Existing ordering, date-only and occurrence
+contracts are reused without new dependencies. The atomic SQL/owner/UI consumers
+remain next. See [move evidence](../plans/migration/evidence/06.4-planner-move.md).
 
 ## Mounted History in 06.4
 

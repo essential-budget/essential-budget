@@ -6290,5 +6290,13 @@
   "scripts/browser/history.spec.ts": {
     "kind": "test",
     "reason": "Real SQL-backed History inspection, portable filters and undo browser journeys."
+  },
+  "packages/core/src/planner-move.ts": {
+    "kind": "pure",
+    "reason": "Exact Planner date/rank move preparation and visible header-aware targets from explicit immutable projection inputs."
+  },
+  "packages/core/tests/planner-move.unit.test.ts": {
+    "kind": "test",
+    "reason": "Planner move ordering, decimal boundaries, hidden peers, headers, validation and immutability."
   }
 }

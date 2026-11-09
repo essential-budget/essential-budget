@@ -1,4 +1,11 @@
 export {
+  plannerMoveTargetSchema,
+  plannerGridMoveTarget,
+  planPlannerMove,
+  type PlannerMoveTarget,
+  type PlannerMove,
+} from "@essential-budget/core";
+export {
   defaultHistoryGridLayout,
   historyGridLayoutSchema,
   historyGridStatuses,
