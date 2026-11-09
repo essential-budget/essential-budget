@@ -1,5 +1,21 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.4 report selection dependency](evidence/06.4-report-occurrences.md) selects
+complete payment-date ranges through shared bounded schedule lookup and financial
+projection. Moved-in/out events and frozen History retain exact identities.
+Calendar pointer-down now pins an eligible original through a read before drag
+activation, with permission and cancellation cleanup. All
+**2,436 units/231 files**, **245 pure files at per-file four-metric 100%**, **86 SQL
+cases**, **1,328 platform cases**, **44 movement browser cases**, **twenty smoke
+cases** and **seventeen static/build tasks** pass, including 48 component cases.
+Ten-year checks verify 12,000 identities and exact totals; separate 120,000-event
+measurements preserve full output hashes after indexed lookup. D1457, D1458, D1460 and D1461 are
+resolved; D1459 remains open for report navigation. Inventory is **1,600 handwritten
+files**. Frontend/shared/hosted migrations are **0.0.123 / 0152 / 0152**. Continue
+report periods, aggregations, retained charts, encrypted downloads and outstanding
+manual/bulk obligations. Phase 06 remains In progress; no whole acceptance row
+advances.
+
 The [06.4 mounted Planner movement](evidence/06.4-planner-move-ui.md) now provides
 bilingual grid dragging, keyboard/form movement, calendar day/order movement and
 explicit conflict review through the shared occurrence owner. Original gestures

@@ -1,4 +1,8 @@
 export {
+  projectBudgetReportOccurrences,
+  type BudgetReportOccurrences,
+} from "@essential-budget/core";
+export {
   preparePlannerMove,
   plannerMoveOccurrences,
   matchesOccurrenceMoveOriginal,

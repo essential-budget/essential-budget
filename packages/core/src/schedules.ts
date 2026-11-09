@@ -24,9 +24,12 @@ import {
 import {
   addTime,
   dateOnlyToNoonUtc,
+  dateRangeSchema,
   getDateRange,
   setDayOfMonth,
 } from "./dates.js";
+
+const maxMaterializedScheduleDates = 100000;
 
 const positions = z
   .array(positionSchema)
@@ -138,7 +141,8 @@ export function generateScheduleDueDates(
     const eligible = dates(cursor).filter((day) => day >= start);
     for (const day of eligible) {
       if (day <= endDate) result.push(day.toISOString().slice(0, 10));
-      if (result.length > 100000) throw new DomainError("invalid_schedule");
+      if (result.length > maxMaterializedScheduleDates)
+        throw new DomainError("invalid_schedule");
     }
     // The first active period is the first with an eligible selection.
     const increment =
@@ -221,21 +225,34 @@ export function scheduleDueDateAtPosition(
   return dates(period)[remaining % selected.length]!.toISOString().slice(0, 10);
 }
 
+/** Every ordinal in inclusive date-only bounds, without generating preceding dates. */
+export function schedulePositionsInRange(
+  input: ScheduleTiming,
+  rangeInput: unknown,
+): number[] {
+  const schedule = scheduleTimingSchema.parse(input);
+  const range = dateRangeSchema.parse(rangeInput);
+  const before =
+    range.start === "0001-01-01"
+      ? 0
+      : countSchedulePositions(schedule, addTime(range.start, -1, "day"));
+  const through = countSchedulePositions(schedule, range.end);
+  const count = through - before;
+  if (count > maxMaterializedScheduleDates)
+    throw new DomainError("invalid_schedule");
+  if (count > 0)
+    safeInteger(BigInt(schedule.startingPosition) + BigInt(through) - 1n);
+  return Array.from({ length: count }, (_, index) =>
+    safeInteger(BigInt(schedule.startingPosition) + BigInt(before + index)),
+  );
+}
+
 /** Every selected ordinal on this day, including distinct clamped monthly selections. */
 export function schedulePositionsOnDate(
   input: ScheduleTiming,
   day: string,
 ): number[] {
-  const schedule = scheduleTimingSchema.parse(input);
-  dateOnlySchema.parse(day);
-  const before =
-    day === "0001-01-01"
-      ? 0
-      : countSchedulePositions(schedule, addTime(day, -1, "day"));
-  const through = countSchedulePositions(schedule, day);
-  return Array.from({ length: through - before }, (_, index) =>
-    safeInteger(BigInt(schedule.startingPosition) + BigInt(before + index)),
-  );
+  return schedulePositionsInRange(input, { start: day, end: day });
 }
 export function calculateEventDateRange(
   input: ScheduleTiming,

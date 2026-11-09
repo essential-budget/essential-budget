@@ -2,6 +2,17 @@
 
 Status: G2 established in slice 01.2. Slice 01.3 implements the [core primitives and calculation contracts](core-utilities.md), including inferred Zod shapes, money/date conversion, schedules and occurrence projections. The aggregate shapes below remain normative feature requirements, not claims of complete persisted-entity schemas. Phase 02.1 now generates catalog-checked raw database types; 02.2 implements a [strict session bootstrap](identity-bootstrap.md) and checks real SQL and hosted responses against it. Budget/account/category/flow/manual transaction/occurrence override/resolution command RPCs exist for their scoped contracts below; the new phase 03.1 shared adapter scenario exercises all seven mutation families against committed SQL with independent financial readback. Complete feature, native and packaged adapter conformance remains pending.
 
+## Report occurrence presentation
+
+The platform exports `projectBudgetReportOccurrences` and its inferred result type
+from the shared core. Input is the complete validated budget occurrence read;
+output is an inclusive payment-date slice with budget ID and scope revision.
+Moved-in and archived rows are included exactly once; frozen history identity is
+preserved. This result cannot replace the authoritative complete read or authorize
+writes. Shared projection and mutation ownership remain separate; no report writer
+or financial calculation is added. See
+[report evidence](../plans/migration/evidence/06.4-report-occurrences.md).
+
 ## Atomic Planner move protocol
 
 `occurrenceMoveCommandSchema` declares `occurrence.move`, a request/budget ID,

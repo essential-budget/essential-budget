@@ -6386,5 +6386,17 @@
   "apps/web/tests/planner-moves.component.test.tsx": {
     "kind": "test",
     "reason": "Checks original gesture review, unchanged recovery, authority retirement and separation of committed writes from acknowledgment failures."
+  },
+  "packages/core/src/report-occurrences.ts": {
+    "kind": "pure",
+    "reason": "Selects complete payment-date report occurrences through bounded shared schedule lookup and existing financial projection."
+  },
+  "packages/core/tests/report-occurrences.unit.test.ts": {
+    "kind": "test",
+    "reason": "Verifies complete report date selection, moved and archived identities, preserved financial amounts and strict input boundaries."
+  },
+  "packages/core/tests/schedule-range.unit.test.ts": {
+    "kind": "test",
+    "reason": "Verifies bounded range ordinal lookup against independent generation, calendar extremes and safe materialization limits."
   }
 }

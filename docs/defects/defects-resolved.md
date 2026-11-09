@@ -1,5 +1,75 @@
 # Resolved defects
 
+## D1461: Calendar authority test waits for a dialog title instead of toolbar label
+
+The first pointer-boundary repeat run fails its permission scenario while the
+snapshot already shows a disabled `View Event` toolbar action. The new test uses
+`viewOccurrence` (`View Flow Event`), the dialog title, instead of the retained
+`viewOccurrenceAction` toolbar label. The read-race and already-reading scenarios
+pass. Correct the test's typed key without changing the product text, permission
+wait, mutation assertions or deadlines. Preserve the failed repeats and their
+snapshots under `.local/report-projection/third-pointer-results/`.
+
+Resolution: The permission scenario now uses the retained viewOccurrenceAction toolbar key. All twelve boundary repeats, including authority loss and later successful fresh gestures in both engines, pass. The full 44-case movement suite and static/build checks also pass without changing product text or deadlines. See [report selection evidence](../plans/migration/evidence/06.4-report-occurrences.md).
+
+## D1460: WebKit calendar second drag loses the owned insertion target
+
+The report dependency's second movement regression records 36 passes and two
+WebKit failures, one per language, in the same-day then empty-day scenario. The
+first reorder commits exactly once. During the next pointer drag, the calendar
+shows its library drag mirror but never adds the owned November 12 insertion
+marker. The original trace shows another read beginning between pointer-down and
+movement; the calendar becomes disabled during movement. Only the first mutation
+request is recorded. The prior full movement gates passed. Determine whether
+initial gesture capture races the new read before changing behavior; do not
+increase the timeout or remove the insertion and exact financial assertions.
+Original screenshots, traces and logs are retained under
+`.local/report-projection/second-movement-results/` and `second-movement.txt`.
+
+Diagnostic follow-up: six WebKit repeats with temporary lifecycle logging record
+two failures and four passes. One failed second drag explicitly enters the library
+start callback with `movementDisabled: true` and `movementWritable: true`; the
+owned gesture is rejected after pointer-down. Another never starts the library
+callback as editability changes. The temporary logging is removed. Capture the
+eligible pointer-down original and preserve that pending gesture across the read,
+while refusing gestures begun after a read or authority loss.
+
+A deterministic regression holds the real complete read after pointer-down and
+before pointer movement. It fails in both Chromium and WebKit before correction.
+The corrected calendar pins rows, callback and identity at an eligible primary
+pointer-down, preserves pending editability through the read, and activates the
+owned target only when the library starts the drag. Pointer-up before activation,
+cancellation, unmount and authority retirement clear that pending gesture. The
+first corrected focused run passes all six cases, including both languages of the
+original sequential drag and the new held-read case in both engines. Broader
+boundary tests and final gates remain pending. Frontend advances to 0.0.123.
+
+Resolution: The calendar pins an eligible primary pointer-down before library drag activation and preserves that pending original across a read. Boundary tests refuse new gestures during a read or after authority loss and verify later cleanup. Twelve repeated pointer cases, all 44 movement cases, twenty smoke cases and the final static/build graph pass. Original traces and diagnostics remain private; temporary instrumentation is removed. See [report selection evidence](../plans/migration/evidence/06.4-report-occurrences.md).
+
+## D1458: Ten-year report fixture widens schedule union
+
+Complete units and all 245 pure-file coverage gates pass, but the first static
+graph rejects the ten-year fixture with TS2322. Spreading a schedule typed as the
+whole persisted union and assigning monthly fields leaves incompatible one-time
+and weekly alternatives in the inferred return type. Narrow the fixture's
+schedule to its actual monthly kind before copying it. Keep strict types and the
+12,000-event identity/total assertions; do not cast away the mismatch. The original
+static failure is retained under `.local/report-projection/first-static.txt`.
+
+Resolution: The ten-year fixture narrows its persisted schedule to the actual monthly variant before copying. No unsafe cast or weakened assertion is introduced. The final seventeen-task static/build graph and repeated complete coverage pass. See [report selection evidence](../plans/migration/evidence/06.4-report-occurrences.md).
+
+## D1457: Report projection fixtures assume one monthly selection
+
+The first report selection unit run records three failures with 24 other cases
+passing. Distinct-schedule and archived-row fixtures expect one date per month,
+but the shared `monthly()` fixture selects days 1 and 15. The received extra
+ordinals and February 15 row follow that existing cadence. Make the intended
+single-date timing explicit in these three fixtures; preserve the separate
+multiple-selection cases and all original identity/archive assertions. The
+original log is retained privately under `.local/report-projection/first-unit.txt`.
+
+Resolution: Explicit day-1 fixtures preserve the original assertions; all 28 new cases and the complete 2,436-unit gate pass. Multiple-selection coverage remains. The final static, SQL, platform and browser gates pass. See [report selection evidence](../plans/migration/evidence/06.4-report-occurrences.md).
+
 ## D1456 — Heading-drag regression samples an animating row's coordinates
 
 The third broad movement gate passes the Chromium suite, then WebKit's heading

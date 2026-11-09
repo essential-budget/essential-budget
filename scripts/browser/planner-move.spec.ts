@@ -374,6 +374,127 @@ test("outside and canceled grid gestures clean up before the next valid drag", a
   await expect.poll(receipts).toBe(1);
 });
 
+test("calendar pointer-down retains its original through a read before drag activation", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const realtime = await setup(page, origins.get(context)!, "en", "calendar");
+  const calendar = page.locator(".planner-calendar");
+  await expect(calendar).not.toHaveClass(/drag-disabled/);
+  const source = await page
+    .locator(`[data-planner-event-id="${eventId(62)}"]`)
+    .boundingBox();
+  const target = await page
+    .locator('[data-planner-day="2026-11-12"] .fc-daygrid-day-events')
+    .boundingBox();
+  if (!source || !target) throw new Error("Visible calendar targets required");
+  await page.mouse.move(
+    source.x + source.width / 2,
+    source.y + source.height / 2,
+  );
+  await page.mouse.down();
+  state!.holdNext("fn_budget_occurrences_read");
+  realtime.broadcast(`eb:v1:budget:${budget}`, "reconcile", {
+    protocolVersion: 1,
+    scope: { kind: "budget", id: budget },
+    reason: "queue-overflow",
+  });
+  await expect.poll(() => state!.waiting()).toBe(true);
+  await expect(calendar).toHaveClass(/drag-disabled/);
+  await page.mouse.move(target.x + target.width / 2, target.y + 2, {
+    steps: 15,
+  });
+  await expect(page.locator('[data-planner-day="2026-11-12"]')).toHaveClass(
+    /fc-day-drop-target/,
+  );
+  await page.mouse.up();
+  await expect(page.locator(".fc-day-drop-target")).toHaveCount(0);
+  expect(commands()).toHaveLength(0);
+  state!.release();
+  await expect(
+    page.locator(
+      `[data-planner-day="2026-11-12"] [data-planner-event-id="${eventId(62)}"]`,
+    ),
+  ).toBeVisible();
+  await expect.poll(receipts).toBe(1);
+  expect(commands()).toHaveLength(1);
+  await unchangedFinancials();
+});
+
+for (const boundary of ["read", "permission"] as const)
+  test(`calendar pointer-down refuses a ${boundary} boundary and permits a later fresh gesture`, async ({
+    page,
+    context,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    const realtime = await setup(page, origins.get(context)!, "en", "calendar");
+    const calendar = page.locator(".planner-calendar");
+    await expect(calendar).not.toHaveClass(/drag-disabled/);
+    const source = await page
+      .locator(`[data-planner-event-id="${eventId(62)}"]`)
+      .boundingBox();
+    const target = await page
+      .locator('[data-planner-day="2026-11-12"] .fc-daygrid-day-events')
+      .boundingBox();
+    if (!source || !target)
+      throw new Error("Visible calendar targets required");
+    await page.mouse.move(
+      source.x + source.width / 2,
+      source.y + source.height / 2,
+    );
+    if (boundary === "permission") {
+      await page.mouse.down();
+      await state!.query(
+        `UPDATE public.budget_access SET role='view' WHERE budget_id='${budget}' AND user_id='${id(1)}';SELECT to_jsonb(true);`,
+      );
+    } else state!.holdNext("fn_budget_occurrences_read");
+    realtime.broadcast(`eb:v1:budget:${budget}`, "reconcile", {
+      protocolVersion: 1,
+      scope: { kind: "budget", id: budget },
+      reason: "queue-overflow",
+    });
+    if (boundary === "read")
+      await expect.poll(() => state!.waiting()).toBe(true);
+    else
+      await expect(
+        page.getByRole("button", {
+          name: commonEn.viewOccurrenceAction,
+          exact: true,
+        }),
+      ).toBeVisible();
+    await expect(calendar).toHaveClass(/drag-disabled/);
+    if (boundary === "read") await page.mouse.down();
+    await page.mouse.move(target.x + target.width / 2, target.y + 2, {
+      steps: 15,
+    });
+    await expect(page.locator(".fc-day-drop-target")).toHaveCount(0);
+    await page.mouse.up();
+    if (boundary === "read") state!.release();
+    else {
+      await state!.query(
+        `UPDATE public.budget_access SET role='owner' WHERE budget_id='${budget}' AND user_id='${id(1)}';SELECT to_jsonb(true);`,
+      );
+      realtime.broadcast(`eb:v1:budget:${budget}`, "reconcile", {
+        protocolVersion: 1,
+        scope: { kind: "budget", id: budget },
+        reason: "queue-overflow",
+      });
+    }
+    await expect(calendar).not.toHaveClass(/drag-disabled/);
+    expect(commands()).toHaveLength(0);
+    expect(await receipts()).toBe(0);
+    await dragCalendar(page, 62, "2026-11-12");
+    await expect(
+      page.locator(
+        `[data-planner-day="2026-11-12"] [data-planner-event-id="${eventId(62)}"]`,
+      ),
+    ).toBeVisible();
+    await expect.poll(receipts).toBe(1);
+    expect(commands()).toHaveLength(1);
+    await unchangedFinancials();
+  });
+
 test("a grid drop waits for an existing read while retaining its original review", async ({
   page,
   context,

@@ -1,5 +1,24 @@
 # Core utility contracts
 
+## Complete date-range report selection
+
+`schedulePositionsInRange` accepts strict inclusive date-only bounds and reuses
+shared counting to materialize only selected ordinals. It preserves all cadence,
+clamped duplicate and starting-position semantics. The existing 100,000-entry
+operational materialization bound remains shared with full generation. Safe final
+ordinal validation precedes allocation; empty selections do not falsely overflow.
+`schedulePositionsOnDate` delegates to a one-day range without changing its API.
+
+`projectBudgetReportOccurrences` requires a complete validated budget read, adds
+customizations moved into the requested payment dates and removes archived keys
+before shared exact financial projection. Final payment-date filtering excludes
+moved-out rows and independently includes frozen History. It never matches live
+replacement entities by name. Its budget/revision/range and selected rows form a
+presentation result, not an authoritative read or a write permission. Exact
+projection indexes membership and groups positions once while retaining existing
+reference, uniqueness and financial guards. See
+[report evidence](../plans/migration/evidence/06.4-report-occurrences.md).
+
 ## Exact schedule selection for Planner moves
 
 `scheduleDueDateAtPosition` resolves a supported ordinal without generating earlier

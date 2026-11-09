@@ -148,23 +148,25 @@ export function calculateSelectedFlowEvents(
   assertUnique(
     parsed.positions.map((row) => `${row.scheduleId}:${row.position}`),
   );
-  for (const row of parsed.positions)
-    if (
-      !parsed.flows.some(
-        (flow) =>
-          flow.id === row.flowId &&
-          flow.schedules.some((schedule) => schedule.id === row.scheduleId),
-      )
-    )
+  const members = new Set(
+    parsed.flows.flatMap((flow) =>
+      flow.schedules.map((schedule) => `${flow.id}:${schedule.id}`),
+    ),
+  );
+  const positionsBySchedule = new Map<string, number[]>();
+  for (const row of parsed.positions) {
+    if (!members.has(`${row.flowId}:${row.scheduleId}`))
       throw new DomainError("missing_reference");
+    const positions = positionsBySchedule.get(row.scheduleId) ?? [];
+    positions.push(row.position);
+    positionsBySchedule.set(row.scheduleId, positions);
+  }
   return calculateEvents(parsed, (schedule) =>
-    parsed.positions
-      .filter((row) => row.scheduleId === schedule.id)
-      .map(({ position }) => {
-        const dueDate = scheduleDueDateAtPosition(schedule.timing, position);
-        if (dueDate === null) throw new DomainError("invalid_schedule");
-        return { position, dueDate };
-      }),
+    (positionsBySchedule.get(schedule.id) ?? []).map((position) => {
+      const dueDate = scheduleDueDateAtPosition(schedule.timing, position);
+      if (dueDate === null) throw new DomainError("invalid_schedule");
+      return { position, dueDate };
+    }),
   );
 }
 

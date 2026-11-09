@@ -82,6 +82,7 @@ const PlannerCalendar = forwardRef<
   const alive = useRef(true);
   const gesture = useRef<{
     id: string;
+    started: boolean;
     rows: readonly PlannerOccurrenceRow[];
     apply: typeof onMove;
     target: PlannerMoveTarget | null;
@@ -96,13 +97,14 @@ const PlannerCalendar = forwardRef<
     if (edge.current) clearTimeout(edge.current.timer);
     edge.current = null;
   };
+  const [hasGesture, setHasGesture] = useState(false);
   const [dropTarget, setDropTarget] = useState<PlannerMoveTarget | null>(null);
   const clearHighlight = () => {
     if (alive.current) setDropTarget(null);
   };
   const track = (event: MouseEvent | TouchEvent) => {
     const current = gesture.current;
-    if (!current) return;
+    if (!current?.started) return;
     const point = event instanceof MouseEvent ? event : event.changedTouches[0];
     clearHighlight();
     current.target = null;
@@ -185,6 +187,10 @@ const PlannerCalendar = forwardRef<
       gesture.current = null;
       clearEdge();
       clearHighlight();
+      if (alive.current) setHasGesture(false);
+    };
+    const finishPending = () => {
+      if (gesture.current && !gesture.current.started) cancel();
     };
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape") cancel();
@@ -193,6 +199,7 @@ const PlannerCalendar = forwardRef<
     document.addEventListener("touchmove", track, { passive: true });
     document.addEventListener("touchcancel", cancel);
     document.addEventListener("pointercancel", cancel);
+    document.addEventListener("pointerup", finishPending);
     document.addEventListener("keydown", escape);
     window.addEventListener("blur", cancel);
     return () => {
@@ -202,6 +209,7 @@ const PlannerCalendar = forwardRef<
       document.removeEventListener("touchmove", track);
       document.removeEventListener("touchcancel", cancel);
       document.removeEventListener("pointercancel", cancel);
+      document.removeEventListener("pointerup", finishPending);
       document.removeEventListener("keydown", escape);
       window.removeEventListener("blur", cancel);
     };
@@ -209,6 +217,7 @@ const PlannerCalendar = forwardRef<
   useEffect(() => {
     if (!movementWritable) {
       gesture.current = null;
+      setHasGesture(false);
       clearEdge();
       clearHighlight();
     }
@@ -335,6 +344,35 @@ const PlannerCalendar = forwardRef<
     <div
       ref={host}
       className={`planner-calendar${movementDisabled ? " drag-disabled" : ""}`}
+      onPointerDownCapture={(event) => {
+        if (
+          event.button !== 0 ||
+          !event.isPrimary ||
+          movementDisabled ||
+          !movementWritable ||
+          !alive.current ||
+          gesture.current ||
+          !(event.target instanceof Element)
+        )
+          return;
+        const element = event.target.closest<HTMLElement>(
+          "[data-planner-event-id]",
+        );
+        const id = element?.dataset.plannerEventId;
+        if (!element || !id || !rows.some((row) => row.id === id)) return;
+        // Pin the eligible press before the library's drag distance/long press.
+        // A read in between must not replace or erase this original gesture.
+        gesture.current = {
+          id,
+          started: false,
+          rows,
+          apply: onMove,
+          target: null,
+          width: element.getBoundingClientRect().width,
+          lastNavigation: performance.now() - 800,
+        };
+        setHasGesture(true);
+      }}
       onClickCapture={openOverflow}
       onKeyDownCapture={(event) => {
         if (event.key === "Enter" || event.key === " ") openOverflow(event);
@@ -363,7 +401,7 @@ const PlannerCalendar = forwardRef<
             DateUtils.toDateOnlyString(view.calendar.getDate(), "UTC"),
           );
         }}
-        editable={!movementDisabled}
+        editable={!movementDisabled || hasGesture}
         dayCellClassNames={({ date }) =>
           dropTarget?.payOnDate === DateUtils.toDateOnlyString(date, "UTC")
             ? [
@@ -381,23 +419,24 @@ const PlannerCalendar = forwardRef<
         eventDidMount={({ el, event }) => {
           el.dataset.plannerEventId = event.id;
         }}
-        eventDragStart={({ event, jsEvent, el }) => {
-          if (movementDisabled || !alive.current) return;
-          gesture.current = {
-            id: event.id,
-            rows,
-            apply: onMove,
-            target: null,
-            width: el.getBoundingClientRect().width,
-            lastNavigation: performance.now() - 800,
-          };
+        eventDragStart={({ event, jsEvent }) => {
+          const current = gesture.current;
+          if (
+            !current ||
+            current.id !== event.id ||
+            !movementWritable ||
+            !alive.current
+          )
+            return;
+          current.started = true;
           onSelect(event.id);
           track(jsEvent);
         }}
         eventDragStop={({ event, jsEvent }) => {
           const current = gesture.current;
-          if (current && current.id === event.id) track(jsEvent);
+          if (current?.started && current.id === event.id) track(jsEvent);
           gesture.current = null;
+          setHasGesture(false);
           clearEdge();
           clearHighlight();
           // Stop also fires for same-day moves. Drop only reverts the library's

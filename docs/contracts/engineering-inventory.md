@@ -1,6 +1,18 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1597 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1600 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Complete report selection in 06.4
+
+Three new inventoried files add pure report selection and two unit suites with
+28 new cases. Inventory is **1,600 handwritten files**. All **245 pure TypeScript
+files** meet per-file four-metric 100% across **2,436 units**. Shared schedule
+counting, exact projection and financial amounts remain the owners. Complete
+payment-date selection handles moved and archived identities; indexed membership
+and grouped positions avoid repeated scans. D1460 also fixes pending calendar gesture capture before a read starts; three
+new browser scenarios cover that read and authority boundary. Frontend is 0.0.123;
+no dependency changes are introduced.
+See [report evidence](../plans/migration/evidence/06.4-report-occurrences.md).
 
 ## Mounted Planner movement in 06.4
 

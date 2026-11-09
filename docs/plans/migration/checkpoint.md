@@ -1,5 +1,41 @@
 # Migration session checkpoint
 
+## Report selection verified; continue report periods (2026-11-09)
+
+Based on **f1f9424** on **feature/schedule-timing**. The
+[report selection evidence](evidence/06.4-report-occurrences.md) records **2,436
+units/231 files**, **245 pure files at per-file four-metric 100%**, **86 SQL cases**,
+**1,328 platform cases**, **44 movement browser cases**, **twenty smoke cases** and
+**seventeen static/build tasks**, including 48 component cases. Inventory is
+**1,600 handwritten files**; frontend/shared/hosted migrations are
+**0.0.123 / 0152 / 0152**. Phase 06 remains In progress; no whole acceptance row
+advances. Private bindings and measurements are under `.local/report-projection/`.
+D1457, D1458, D1460 and D1461 are resolved; D1459 remains open.
+Next unused defect is D1462.
+
+The bounded inclusive selector counts only endpoints and preserves exact cadence,
+calendar edges and safe ordinals. Report projection includes moved-in events,
+excludes moved-out and closed keys, retains frozen history and reuses shared
+financial calculations. It is not authoritative writable state. Indexed exact
+selection preserves all output fields in ten-year 12,000/120,000-event measurements.
+Calendar gestures also pin their eligible pointer-down original before drag
+activation, preserving it across reads while canceling on authority loss.
+
+**Exact next action:** implement and verify report period/navigation and common
+aggregation facts using shared date/money utilities and saved chart preferences.
+Read `.local/report-projection/next-scope.md`, including D1459's repeated final
+pay-period reproduction and the actual rolling 30-day no-income fallback. Preserve
+current-date injection, disjoint boundaries, frozen identity, complete range
+selection and existing optimistic ownership. Then mount retained report controls
+and encrypted spreadsheet/PDF downloads with real lifecycle/browser evidence.
+
+Continue manual/bulk reconciliation: A119/T0106 hard History deletion, A094/A095
+standalone reference replacement and exact T0088/T0111 mappings remain pending;
+source-dependent B09/B10 bulk Resolve belongs with canonical banking data and matching. D1437 remains open.
+Do not advance the whole phase while requirements remain. GCP and deferred desktop
+validation are non-blockers; no remote action is authorized. This slice's
+one-shot documentation finalizer has run; never rerun it against a later base.
+
 ## Mounted Planner movement verified; continue remaining 06.4 work (2026-11-09)
 
 Based on **3e9bb3d** on **feature/schedule-timing**. The
