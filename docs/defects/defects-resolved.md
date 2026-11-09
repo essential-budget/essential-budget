@@ -1,5 +1,22 @@
 # Resolved defects
 
+## D1445: Move recovery display context unnecessarily repeats open payments
+
+Review of the uncommitted complete move preparation finds that its optional
+Planner context stores entire projected moving and anchor occurrences, including
+open payment arrays and derived financial totals. Date/rank moves do not modify
+those payments. A synthetic diagnostic grows context from 728 bytes with no
+payments to 82,722 bytes with 1,000 payments. This unnecessary growth can consume
+the existing 8 MiB recovery-journal allowance even though the public move and
+original parent/customization context remain small. This is a storage-risk finding,
+not a demonstrated failed journal write or a shipped defect. Preserve the original
+measurement and narrow recovery display context to original identity, label,
+due/payment dates and open status. Keep original financial command validation and
+the journal bound unchanged; verify context size is independent of payment count.
+Resolution remains pending.
+
+Resolution: Strict display-field selection removes payment arrays and derived financial totals. The preserved diagnostic now reports 337 context bytes and 1,682 intent bytes with either zero or 1,000 payments. A regression also places 1,000 payments on both the moving and anchor rows and requires identical serialized intent. Original financial validation, strict recovery parsing and the 8 MiB journal bound are unchanged. All final unit, coverage, SQL, integration, static/build and smoke gates pass. Evidence: [complete Planner move preparation](../plans/migration/evidence/06.4-planner-move-preparation.md).
+
 ## D1444: Current 06.4 SQL routines are absent from the privilege inventory
 
 Review for the Planner move migration finds that the exact installed-function

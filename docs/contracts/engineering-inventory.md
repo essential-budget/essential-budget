@@ -1,6 +1,16 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1586 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1590 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Complete Planner move preparation in 06.4
+
+Four new inventoried files add two pure preparation/context modules and two unit
+suites with 29 cases. Inventory is **1,590 handwritten files**; all **244 pure
+TypeScript files** retain per-file four-metric 100% across **2,393 units**. Calendar
+selection and financial/archive projection are shared with existing behavior.
+Complete target-day selection and compact semantic originals precede journal/owner
+adoption. D1445 removes unnecessary payment arrays from display context. See the
+[preparation evidence](../plans/migration/evidence/06.4-planner-move-preparation.md).
 
 ## Original Planner move intent in 06.4
 

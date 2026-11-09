@@ -20,6 +20,8 @@ import {
   calculateEventDateRange,
   generateScheduleDueDates,
   scheduleSchema,
+  scheduleDueDateAtPosition,
+  type Schedule,
 } from "./schedules.js";
 
 export const accountSchema = z.strictObject({
@@ -90,18 +92,34 @@ export type Category = z.infer<typeof categorySchema>;
 export type Flow = z.infer<typeof flowSchema>;
 export type OccurrenceChange = z.infer<typeof occurrenceChangeSchema>;
 export type Occurrence = z.infer<typeof occurrenceSchema>;
+const calculationFields = {
+  flows: z.array(flowSchema),
+  accounts: z.array(accountSchema),
+  categories: z.array(categorySchema),
+  changes: z.array(occurrenceChangeSchema),
+  locale: z.string().min(1),
+};
 export const flowCalculationSchema = z
   .strictObject({
-    flows: z.array(flowSchema),
-    accounts: z.array(accountSchema),
-    categories: z.array(categorySchema),
-    changes: z.array(occurrenceChangeSchema),
+    ...calculationFields,
     until: dateOnlySchema,
     from: dateOnlySchema.nullable(),
-    locale: z.string().min(1),
   })
   .refine((value) => value.from === null || value.from <= value.until);
 export type FlowCalculation = z.infer<typeof flowCalculationSchema>;
+export const occurrencePositionSchema = z.strictObject({
+  flowId: uuidSchema,
+  scheduleId: uuidSchema,
+  position: positionSchema,
+});
+export const selectedFlowCalculationSchema = z.strictObject({
+  ...calculationFields,
+  positions: z.array(occurrencePositionSchema),
+});
+export type SelectedFlowCalculation = z.infer<
+  typeof selectedFlowCalculationSchema
+>;
+export type OccurrencePosition = z.infer<typeof occurrencePositionSchema>;
 
 function assertUnique(ids: readonly string[]): void {
   if (new Set(ids).size !== ids.length)
@@ -109,8 +127,57 @@ function assertUnique(ids: readonly string[]): void {
 }
 /** Inputs are authorized snapshots. This projection never authorizes a database write. */
 export function calculateFlowEvents(input: FlowCalculation): Occurrence[] {
-  const { flows, accounts, categories, changes, until, from, locale } =
-    flowCalculationSchema.parse(input);
+  const parsed = flowCalculationSchema.parse(input);
+  return calculateEvents(parsed, (schedule) =>
+    generateScheduleDueDates(schedule.timing, parsed.until)
+      .map((dueDate, index) => ({
+        dueDate,
+        position: safeInteger(
+          BigInt(schedule.timing.startingPosition) + BigInt(index),
+        ),
+      }))
+      .filter(({ dueDate }) => parsed.from === null || dueDate >= parsed.from),
+  );
+}
+
+/** Calculate exact requested ordinals through the same financial projection and ordering. */
+export function calculateSelectedFlowEvents(
+  input: SelectedFlowCalculation,
+): Occurrence[] {
+  const parsed = selectedFlowCalculationSchema.parse(input);
+  assertUnique(
+    parsed.positions.map((row) => `${row.scheduleId}:${row.position}`),
+  );
+  for (const row of parsed.positions)
+    if (
+      !parsed.flows.some(
+        (flow) =>
+          flow.id === row.flowId &&
+          flow.schedules.some((schedule) => schedule.id === row.scheduleId),
+      )
+    )
+      throw new DomainError("missing_reference");
+  return calculateEvents(parsed, (schedule) =>
+    parsed.positions
+      .filter((row) => row.scheduleId === schedule.id)
+      .map(({ position }) => {
+        const dueDate = scheduleDueDateAtPosition(schedule.timing, position);
+        if (dueDate === null) throw new DomainError("invalid_schedule");
+        return { position, dueDate };
+      }),
+  );
+}
+
+function calculateEvents(
+  {
+    flows,
+    accounts,
+    categories,
+    changes,
+    locale,
+  }: Pick<FlowCalculation, keyof typeof calculationFields>,
+  datesFor: (schedule: Schedule) => { position: number; dueDate: string }[],
+): Occurrence[] {
   assertUnique(flows.map((flow) => flow.id));
   assertUnique(accounts.map((account) => account.id));
   assertUnique(categories.map((category) => category.id));
@@ -138,12 +205,7 @@ export function calculateFlowEvents(input: FlowCalculation): Occurrence[] {
   const events: Occurrence[] = [];
   for (const flow of flows)
     for (const schedule of flow.schedules) {
-      const dates = generateScheduleDueDates(schedule.timing, until);
-      for (const [index, dueDate] of dates.entries()) {
-        const position = safeInteger(
-          BigInt(schedule.timing.startingPosition) + BigInt(index),
-        );
-        if (from !== null && dueDate < from) continue;
+      for (const { position, dueDate } of datesFor(schedule)) {
         if (schedule.deletedPositions.includes(position)) continue;
         const change = changes.find(
           (value) =>

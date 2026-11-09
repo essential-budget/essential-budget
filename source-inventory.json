@@ -6342,5 +6342,21 @@
   "packages/core/tests/occurrence-move-receipt-fixture.ts": {
     "kind": "test",
     "reason": "Synthetic complete original and committed multi-flow Planner move fixture shared by core receipt and intent suites."
+  },
+  "packages/core/src/planner-move-target.ts": {
+    "kind": "pure",
+    "reason": "Portable semantic move preparation and bounded original target validation; no effects"
+  },
+  "packages/core/src/planner-move-preparation.ts": {
+    "kind": "pure",
+    "reason": "Portable semantic move preparation and bounded original target validation; no effects"
+  },
+  "packages/core/tests/schedule-positions.unit.test.ts": {
+    "kind": "test",
+    "reason": "Unit and property checks for bounded schedule positions, complete original move preparation and recovery context"
+  },
+  "packages/core/tests/planner-move-preparation.unit.test.ts": {
+    "kind": "test",
+    "reason": "Unit and property checks for bounded schedule positions, complete original move preparation and recovery context"
   }
 }

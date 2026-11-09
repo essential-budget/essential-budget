@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## Complete move preparation verified; continue shared ownership (2026-11-09)
+
+Based on **1177a3a** on **feature/schedule-timing**. The
+[preparation evidence](evidence/06.4-planner-move-preparation.md) records **2,393
+units/228 files**, **244 pure files at per-file four-metric 100%**, **86 SQL cases/three
+files**, **1,309 platform cases/117 files**, **twenty smoke cases** and **seventeen
+static/build tasks**, including 38 component cases. Inventory is **1,590 handwritten
+files**; frontend/shared/hosted migrations remain **0.0.121 / 0152 / 0152**. Source,
+coverage, browser artifact bindings and original context measurements are under
+`.local/planner-move-preparation/`. D1445 is resolved; D1301 and D1437 remain open.
+Next unused D1446. Phase 06 remains In progress; no whole acceptance row advances.
+
+Bounded schedule lookup and shared selected financial projection prepare complete
+target-day peers, including customizations moved in from outside the display
+window. Archived and moved-out rows are excluded. Compact optional Planner context
+pins original moving/anchor identities, labels and dates even when only peers need
+patches. It survives serialization and is stripped with baseline context before
+public dispatch. Existing financial intents remain valid. Actual adapter SQL
+conformance executes prepared reorder, exact replay and unchanged financial readback.
+
+**Exact next action:** adopt move intent/results in the shared write union, journal
+and owner. Serialize same-budget occurrence writes while a revision-pinned move is
+pending. Validate all affected original rows before optimistic visibility, apply
+all date/rank drafts together, preserve payments and accept actual committed IDs.
+Keep old journals, unchanged uncertain retries and explicit conflict review.
+Newer complete reads suppress stale drafts and older receipts. See precise owner
+notes in `.local/planner-move-preparation/next-owner.md`.
+
+Then port retained grid/calendar controls and continue manual/bulk dependencies
+and encrypted reports on the website/PWA track. GCP and deferred desktop validation
+remain non-blockers. No remote action is authorized. This slice's documentation
+finalizer has run; do not rerun it against a later base.
+
 ## Original move intent verified; continue complete preparation (2026-11-09)
 
 Based on **4963900** on **feature/schedule-timing**. The

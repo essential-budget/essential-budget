@@ -31,9 +31,16 @@ read and stores only its original scope and affected full parents/customizations
 `occurrenceMoveIntentCommand` strips baseline context before RPC dispatch.
 `matchesOccurrenceMoveIntent` additionally checks unchanged parent/schedule content,
 stable existing IDs, every unrelated override, original creation times and one
-commit timestamp. Serialized original context preserves those checks. Semantic
-dragged-event/day/anchor preparation, complete target-day projection,
-shared-owner/journal adoption and mounted movement controls remain next.
+commit timestamp. Serialized original context preserves those checks.
+
+`preparePlannerMove` binds the semantic dragged event/day/anchor to complete
+target-day peers from one original read, using exact schedule-position lookup.
+Customizations moved in from other due dates participate; moved-out and archived
+rows do not. Optional strict `planner` context stores only original display
+identity, labels, dates and open status. It survives peer-only repairs while public
+command extraction strips it together with the baseline. Existing intents without
+that context remain valid. Shared-owner/journal adoption and mounted movement
+controls remain next.
 
 ## Indexed History read
 

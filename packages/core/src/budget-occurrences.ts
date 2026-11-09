@@ -8,12 +8,14 @@ import { historyEntitySchema } from "./history.js";
 import { occurrenceChangeEntitySchema } from "./occurrence-changes.js";
 import {
   projectFlowOccurrences,
+  projectSelectedFlowOccurrences,
   type OccurrenceProjectionInput,
 } from "./occurrence-projection.js";
 import {
   occurrenceChangeSchema,
   type FlowCalculation,
   type OccurrenceChange,
+  type OccurrencePosition,
 } from "./occurrences.js";
 import { countSchema, uuidSchema } from "./primitives.js";
 import { transactionEntitySchema } from "./transactions.js";
@@ -136,6 +138,24 @@ export function budgetOccurrenceProjectionInput(
   input: BudgetOccurrences,
   window: Pick<FlowCalculation, "from" | "until" | "locale">,
 ): OccurrenceProjectionInput {
+  const projection = budgetOccurrenceCalculationInput(input);
+  return { ...projection, current: { ...projection.current, ...window } };
+}
+
+/** Project exact open ordinals without generating unrelated due-date windows. */
+export function projectBudgetOccurrencePositions(
+  input: BudgetOccurrences,
+  positions: readonly OccurrencePosition[],
+  locale: string,
+) {
+  const projection = budgetOccurrenceCalculationInput(input);
+  return projectSelectedFlowOccurrences({
+    ...projection,
+    current: { ...projection.current, positions: [...positions], locale },
+  });
+}
+
+function budgetOccurrenceCalculationInput(input: BudgetOccurrences) {
   const data = budgetOccurrencesSchema.parse(input);
   const changes = new Map<string, OccurrenceChange>(
     data.changes.map((row) => [
@@ -167,7 +187,6 @@ export function budgetOccurrenceProjectionInput(
     budgetId: data.budgetId,
     history: data.history,
     current: {
-      ...window,
       accounts: data.accounts.map(({ id, name, balance }) => ({
         id,
         name,

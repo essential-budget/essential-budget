@@ -2,6 +2,8 @@ import { z } from "zod";
 import { historyEntitySchema } from "./history.js";
 import {
   calculateFlowEvents,
+  calculateSelectedFlowEvents,
+  selectedFlowCalculationSchema,
   flowCalculationSchema,
   occurrenceSchema,
 } from "./occurrences.js";
@@ -12,6 +14,14 @@ export const occurrenceProjectionInputSchema = z.strictObject({
   current: flowCalculationSchema,
   history: z.array(historyEntitySchema),
 });
+export const selectedOccurrenceProjectionInputSchema = z.strictObject({
+  budgetId: uuidSchema,
+  current: selectedFlowCalculationSchema,
+  history: z.array(historyEntitySchema),
+});
+export type SelectedOccurrenceProjectionInput = z.infer<
+  typeof selectedOccurrenceProjectionInputSchema
+>;
 export const occurrenceProjectionSchema = z.strictObject({
   openOccurrences: z.array(
     occurrenceSchema.extend({ status: z.enum(["scheduled", "pending"]) }),
@@ -38,8 +48,27 @@ function assertUnique(values: readonly string[]): void {
 export function projectFlowOccurrences(
   input: OccurrenceProjectionInput,
 ): OccurrenceProjection {
-  const { budgetId, current, history } =
-    occurrenceProjectionInputSchema.parse(input);
+  return projectValidatedOccurrences(
+    occurrenceProjectionInputSchema.parse(input),
+  );
+}
+
+/** Exact ordinal projection retains the same archived guards and financial rules. */
+export function projectSelectedFlowOccurrences(
+  input: SelectedOccurrenceProjectionInput,
+): OccurrenceProjection {
+  return projectValidatedOccurrences(
+    selectedOccurrenceProjectionInputSchema.parse(input),
+  );
+}
+
+function projectValidatedOccurrences({
+  budgetId,
+  current,
+  history,
+}:
+  | OccurrenceProjectionInput
+  | SelectedOccurrenceProjectionInput): OccurrenceProjection {
   assertUnique(history.map((entry) => entry.id));
   assertUnique(
     history.map((entry) => occurrenceKey(entry.scheduleId, entry.position)),
@@ -102,7 +131,7 @@ export function projectFlowOccurrences(
 
   // Local calculation copies exclude closed keys before any current date, label,
   // account lookup or amount is used. Persisted guards are never rewritten.
-  const openOccurrences = calculateFlowEvents({
+  const open = {
     ...current,
     flows: current.flows.map((flow) => ({
       ...flow,
@@ -112,7 +141,11 @@ export function projectFlowOccurrences(
         deletedPositions: [...(closed.get(schedule.id) ?? [])],
       })),
     })),
-  });
+  };
+  const openOccurrences =
+    "positions" in open
+      ? calculateSelectedFlowEvents(open)
+      : calculateFlowEvents(open);
   return occurrenceProjectionSchema.parse({
     openOccurrences,
     history: history.toSorted(

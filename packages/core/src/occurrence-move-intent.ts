@@ -10,6 +10,7 @@ import {
 } from "./occurrence-move.js";
 import { matchesOccurrenceMoveReceipt } from "./occurrence-move-receipt.js";
 import { countSchema, DomainError } from "./primitives.js";
+import { plannerMoveContextSchema } from "./planner-move-target.js";
 
 const key = (row: { scheduleId: string; position: number }) =>
   `${row.scheduleId}:${row.position}`;
@@ -23,10 +24,15 @@ const baselineSchema = z.strictObject({
 
 /** Only exact affected originals travel in recovery storage; none enters the RPC. */
 export const occurrenceMoveIntentSchema = occurrenceMoveCommandSchema
-  .safeExtend({ baseline: baselineSchema })
+  .safeExtend({
+    baseline: baselineSchema,
+    planner: plannerMoveContextSchema.optional(),
+  })
   .refine((intent) => {
     const { baseline, moves } = intent;
     if (
+      (intent.planner !== undefined &&
+        intent.planner.target.payOnDate !== moves[0]!.payOnDate) ||
       intent.expectedScopeRevision === Number.MAX_SAFE_INTEGER ||
       baseline.scopeRevision !== intent.expectedScopeRevision ||
       !unique(baseline.flows.map((row) => row.id)) ||
@@ -104,7 +110,9 @@ export function occurrenceMoveIntentCommand(
   const intent = occurrenceMoveIntentSchema.parse(input);
   return occurrenceMoveCommandSchema.parse(
     Object.fromEntries(
-      Object.entries(intent).filter(([field]) => field !== "baseline"),
+      Object.entries(intent).filter(
+        ([field]) => field !== "baseline" && field !== "planner",
+      ),
     ),
   );
 }

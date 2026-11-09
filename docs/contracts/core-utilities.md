@@ -1,5 +1,24 @@
 # Core utility contracts
 
+## Exact schedule selection for Planner moves
+
+`scheduleDueDateAtPosition` resolves a supported ordinal without generating earlier
+dates; nonexistent ordinals return null. `schedulePositionsOnDate` retains every
+same-day ordinal, including distinct month-end selections that clamp to one date.
+Both reuse existing recurring calendar selection, preserve inclusive schedule
+bounds and guard safe integer arithmetic. The existing 100,000-entry generation
+bound remains intact.
+
+`calculateSelectedFlowEvents`, `projectSelectedFlowOccurrences` and
+`projectBudgetOccurrencePositions` reuse the ordinary financial calculation,
+ordering and archive guards for explicit unique identities. Selection does not use
+a display date window. `preparePlannerMove` combines regular target-day positions,
+all payment-date customizations moved onto that day and the original dragged row;
+it removes archived and moved-out peers before shared rank planning. Recovery
+context retains compact original semantic identity and dates, including when only
+peers need patches. See the
+[preparation evidence](../plans/migration/evidence/06.4-planner-move-preparation.md).
+
 Implemented in slice 01.3. Import these exports from `@essential-budget/core`.
 The unit suites in `packages/core/tests/` exercise the pure boundary. These
 schemas describe calculation inputs and primitives, not complete entity RPCs

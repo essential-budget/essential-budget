@@ -7,15 +7,16 @@ import {
   moveEntityOrder,
 } from "./order.js";
 import { occurrenceSchema, type Occurrence } from "./occurrences.js";
-import { dateOnlySchema, DomainError } from "./primitives.js";
+import { DomainError } from "./primitives.js";
 import { plannerOccurrenceId, type PlannerViewRow } from "./planner-view.js";
-
-export const plannerMoveTargetSchema = z.strictObject({
-  eventId: z.string().min(1),
-  payOnDate: dateOnlySchema,
-  afterId: z.string().min(1).nullable(),
-});
-export type PlannerMoveTarget = z.infer<typeof plannerMoveTargetSchema>;
+import {
+  plannerMoveTargetSchema,
+  type PlannerMoveTarget,
+} from "./planner-move-target.js";
+export {
+  plannerMoveTargetSchema,
+  type PlannerMoveTarget,
+} from "./planner-move-target.js";
 const moveSchema = occurrenceSchema
   .pick({ flowId: true, scheduleId: true, position: true, payOnDate: true })
   .extend({ sortOrder: sortRankSchema });

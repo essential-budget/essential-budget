@@ -1,7 +1,9 @@
 import {
   occurrenceMoveIntent,
   matchesOccurrenceMoveIntent,
+  occurrenceMoveIntentCommand,
 } from "../../packages/core/src/occurrence-move-intent.js";
+import { preparePlannerMove } from "../../packages/core/src/planner-move-preparation.js";
 import {
   occurrenceMoveCommandSchema,
   occurrenceMoveResultSchema,
@@ -1700,6 +1702,73 @@ it("runs every shared data method against actual committed SQL and independent f
     payments: [[oldPayment, 30, "Original", 2]],
     changes: 2,
     receipts: 3,
+  });
+  const beforePreparedMove = await adapter.readBudgetOccurrences(session, {
+    budgetId: saveBudget,
+  });
+  const preparedMove = preparePlannerMove(
+    beforePreparedMove,
+    {
+      eventId: `${moveSchedule}:1`,
+      payOnDate: "2026-02-10",
+      afterId: null,
+    },
+    id(9983),
+    "en-US",
+  )!;
+  expect(preparedMove.moves).toEqual([
+    {
+      flowId: saveFlow,
+      scheduleId: moveSchedule,
+      position: 1,
+      expectedFlowVersion: 4,
+      expectedVersion: 1,
+      payOnDate: "2026-02-10",
+      sortOrder: "0",
+    },
+  ]);
+  expect(preparedMove.planner).toMatchObject({
+    moving: {
+      scheduleId: moveSchedule,
+      dueDate: "2026-02-01",
+      payOnDate: "2026-02-10",
+    },
+    anchor: null,
+  });
+  const preparedCommand = occurrenceMoveIntentCommand(preparedMove);
+  expect(preparedCommand).not.toHaveProperty("planner");
+  const preparedReceipt = await adapter.mutateOccurrenceMove(
+    session,
+    preparedCommand,
+  );
+  expect(
+    matchesOccurrenceMoveIntent(
+      JSON.parse(JSON.stringify(preparedMove)),
+      preparedReceipt,
+    ),
+  ).toBe(true);
+  await expect(
+    adapter.mutateOccurrenceMove(session, preparedCommand),
+  ).resolves.toEqual(preparedReceipt);
+  const afterPreparedMove = await adapter.readBudgetOccurrences(session, {
+    budgetId: saveBudget,
+  });
+  expect(afterPreparedMove.scopeRevision).toBe(
+    beforePreparedMove.scopeRevision + 1,
+  );
+  expect(afterPreparedMove.accounts).toEqual(beforePreparedMove.accounts);
+  expect(afterPreparedMove.openTransactions).toEqual(
+    beforePreparedMove.openTransactions,
+  );
+  expect(afterPreparedMove.flows[0]!.schedules).toEqual(
+    beforePreparedMove.flows[0]!.schedules,
+  );
+  expect(
+    afterPreparedMove.changes.find((row) => row.scheduleId === moveSchedule),
+  ).toMatchObject({
+    sortOrder: "0",
+    payOnDate: "2026-02-10",
+    version: 2,
   });
   scope.clear();
 });

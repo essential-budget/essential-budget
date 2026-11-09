@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [06.4 complete Planner move preparation](evidence/06.4-planner-move-preparation.md)
+uses bounded exact schedule lookup and shared financial projection to include all
+target-day peers, including hidden rows and dates outside the display window.
+Compact original semantic context survives peer-only rank repair and stays out of
+public commands. All **2,393 units/228 files**, **244 pure files at per-file
+four-metric 100%**, **86 SQL cases**, **1,309 platform cases**, **twenty smoke cases**
+and **seventeen static/build tasks** pass, including 38 component cases. D1445 is
+resolved; frontend/shared/hosted migrations remain **0.0.121 / 0152 / 0152**.
+Continue journal/shared ownership and retained movement controls. Phase 06 remains
+In progress; no whole acceptance row advances.
+
 The [06.4 original Planner move intent](evidence/06.4-occurrence-move-intent.md)
 pins the complete original scope and affected parents/customizations, strips that
 context from public commands and verifies untouched fields, stable IDs and coherent
