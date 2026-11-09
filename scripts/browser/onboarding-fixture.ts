@@ -32,6 +32,7 @@ const names = z.enum([
   "fn_flow_mutate",
   "fn_occurrence_mutate",
   "fn_occurrence_save",
+  "fn_occurrence_move",
   "fn_resolution_mutate",
   "fn_history_search_read",
   "fn_history_transactions_read",
@@ -76,6 +77,7 @@ export async function createOnboardingFixture(
     [];
   const failures: unknown[] = [];
   let lose: z.infer<typeof names> | undefined;
+  let loseBefore: z.infer<typeof names> | undefined;
   let lostRepliesRemaining = 0;
   let hold: z.infer<typeof names> | undefined;
   let release: () => void = () => {};
@@ -94,6 +96,9 @@ export async function createOnboardingFixture(
     loseNext: (name: z.infer<typeof names>, count: 1 | 2 = 1) => {
       lose = name;
       lostRepliesRemaining = count;
+    },
+    loseBeforeNext: (name: z.infer<typeof names>) => {
+      loseBefore = name;
     },
     holdNext: (name: z.infer<typeof names>) => {
       hold = name;
@@ -140,6 +145,13 @@ export async function createOnboardingFixture(
             .strict()
             .parse(await request.json());
           requests.push({ name, ...body });
+          if (name === loseBefore) {
+            loseBefore = undefined;
+            return Response.json(
+              { message: "Synthetic request lost before commit" },
+              { status: 503 },
+            );
+          }
           const args =
             name === "fn_session_bootstrap" ? "" : json(body.request);
           const value = reply.parse(

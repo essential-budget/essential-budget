@@ -12,6 +12,7 @@ export default defineConfig({
     "categories.spec.ts",
     "flows.spec.ts",
     "planner.spec.ts",
+    "planner-move.spec.ts",
     "occurrences.spec.ts",
     "resolution.spec.ts",
     "history.spec.ts",

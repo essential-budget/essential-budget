@@ -1,4 +1,8 @@
-export { preparePlannerMove } from "@essential-budget/core";
+export {
+  preparePlannerMove,
+  plannerMoveOccurrences,
+  matchesOccurrenceMoveOriginal,
+} from "@essential-budget/core";
 export {
   occurrenceMoveIntentSchema,
   occurrenceMoveIntent,

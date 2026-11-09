@@ -463,6 +463,16 @@
   min-width: 0;
 }
 
+.planner-calendar {
+  .planner-move-after {
+    box-shadow: 0 3px 0 var(--ion-color-primary);
+  }
+
+  .planner-move-first .fc-daygrid-day-events {
+    border-top: 3px solid var(--ion-color-primary);
+  }
+}
+
 .planner-calendar .fc-event-amount {
   display: flex;
   justify-content: space-between;

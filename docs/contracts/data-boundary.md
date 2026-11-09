@@ -49,7 +49,16 @@ affected originals before the whole optimistic batch becomes visible. All patche
 preserve payment context and authoritative reads. Strict original receipt matching
 precedes one complete publication; malformed or partial replies stay uncertain.
 Exact replay after newer reads cannot replace current complete data. Version-one
-journals and the 8 MiB bound stay unchanged. Mounted movement controls remain next.
+journals and the 8 MiB bound stay unchanged.
+
+Mounted grid, calendar and Move Event controls use that same owner. Gestures pin
+their complete original read, survive background reads and recheck current
+permission/lifetime before dispatch. `plannerMoveOccurrences` supplies complete
+peer options independently of display filters. `getPendingIntent` returns a
+validated defensive copy for unchanged recovery and explicit conflict review.
+An older successful replay selects the event at its current authoritative date
+when that read covers the receipt. Acknowledgment errors cannot reverse confirmed
+writes. See [mounted evidence](../plans/migration/evidence/06.4-planner-move-ui.md).
 
 ## Indexed History read
 

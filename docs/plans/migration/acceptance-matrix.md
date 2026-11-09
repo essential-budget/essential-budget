@@ -1,5 +1,20 @@
 # Acceptance and evidence matrix
 
+The [06.4 mounted Planner movement](evidence/06.4-planner-move-ui.md) now provides
+bilingual grid dragging, keyboard/form movement, calendar day/order movement and
+explicit conflict review through the shared occurrence owner. Original gestures
+survive background reads; unknown outcomes retain exact recovery intent and
+older receipt replay focuses the current event date. All **2,408 units/229 files**,
+**244 pure files at per-file four-metric 100%**, **86 SQL cases**, **1,328 platform
+cases**, **265 distinct browser regression cases**, **twenty smoke cases** and **seventeen
+static/build tasks** pass, including 48 component cases. One existing WebKit
+installability protocol case is skipped. Final visual checks cover 48 cases,
+24 static predecessor pairs and 168 screenshots with zero measured differences.
+D1447–D1456 retain their original findings and verified corrections. Frontend/
+shared/hosted migrations are **0.0.122 / 0152 / 0152**. Continue manual/bulk contract
+reconciliation and retained reports with encrypted downloads. Phase 06 remains
+In progress; no whole acceptance row advances.
+
 The [06.4 shared Planner move owner](evidence/06.4-occurrence-move-ownership.md)
 persists complete original batches, serializes same-budget occurrence writes,
 validates all affected originals before optimistic display and adopts complete

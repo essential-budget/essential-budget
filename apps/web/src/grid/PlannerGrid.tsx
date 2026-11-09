@@ -2,7 +2,14 @@ import "./registerGridModules.js";
 import { AgGridReact } from "ag-grid-react";
 import { IonButton } from "@ionic/react";
 import type { ColDef, GridApi, ICellRendererParams } from "ag-grid-community";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { Trans, useTranslation } from "react-i18next";
 import {
   syncOutline,
@@ -39,6 +46,63 @@ import { GridSettingsDialog } from "./GridSettingsDialog.js";
 import "ag-grid-community/styles/ag-grid.min.css";
 import "./DataGrid.scss";
 import "../planner/PlannerPage.scss";
+
+type HandleFocus = { id: string; restore(handle: HTMLButtonElement): void };
+function MoveCell(
+  props: ICellRendererParams<PlannerViewRow> & {
+    disabled: boolean;
+    colors: Map<string, string>;
+    focusRequest: HandleFocus | null;
+    onSelect(id: string): void;
+    onStep(id: string, delta: number): void;
+  },
+) {
+  const ref = useRef<HTMLButtonElement>(null);
+  const { t } = useTranslation();
+  const data = props.data;
+  useEffect(() => {
+    if (ref.current && data?.kind === "occurrence" && !props.disabled)
+      props.registerRowDragger(ref.current, 4);
+  }, [props, data]);
+  useEffect(() => {
+    if (ref.current && !props.disabled && props.focusRequest?.id === data?.id)
+      props.focusRequest?.restore(ref.current);
+  }, [props.disabled, props.focusRequest, data?.id]);
+  if (data?.kind !== "occurrence") return null;
+  return (
+    <div className="item-cell">
+      <button
+        ref={ref}
+        type="button"
+        className="planner-order-handle drag-handle custom-icon"
+        disabled={props.disabled}
+        data-planner-id={data.id}
+        aria-label={t("plannerMoveEvent", { name: data.occurrence.name })}
+        aria-description={t("plannerMoveInstructions")}
+        aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
+        onMouseDown={() => {
+          if (!props.disabled) props.onSelect(data.id);
+        }}
+        onKeyDown={(event) => {
+          if (
+            !props.disabled &&
+            event.altKey &&
+            (event.key === "ArrowUp" || event.key === "ArrowDown")
+          ) {
+            event.preventDefault();
+            event.stopPropagation();
+            props.onStep(data.id, event.key === "ArrowUp" ? -1 : 1);
+          }
+        }}
+      >
+        <BudgetIcon
+          name={data.iconName ?? "FolderKanban"}
+          color={props.colors.get(data.occurrence.categoryId)!}
+        />
+      </button>
+    </div>
+  );
+}
 
 function NameCell({
   data,
@@ -299,6 +363,9 @@ export default function PlannerGrid({
   settingsOpen,
   onSettingsClose,
   headerSettings,
+  movementDisabled,
+  movementWritable,
+  onReorder,
 }: {
   budgetId: string;
   rows: readonly PlannerViewRow[];
@@ -315,11 +382,56 @@ export default function PlannerGrid({
   settingsOpen: boolean;
   onSettingsClose(): void;
   headerSettings: ReactNode;
+  movementDisabled: boolean;
+  movementWritable: boolean;
+  onReorder(id: string, index: number): Promise<boolean>;
 }) {
   const { t } = useTranslation();
   const { session, preferences } = useLocaleSession();
   const grid = useRef<AgGridReact<PlannerViewRow>>(null);
   const rowData = useMemo(() => [...rows], [rows]);
+  const [dragging, setDragging] = useState(false);
+  const [handleFocus, setHandleFocus] = useState<HandleFocus | null>(null);
+  const alive = useRef(true);
+  const gesture = useRef<{
+    id: string;
+    ids: string[];
+    apply: typeof onReorder;
+  } | null>(null);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+      gesture.current = null;
+    };
+  }, []);
+  useEffect(() => {
+    if (!movementWritable) {
+      gesture.current = null;
+      setDragging(false);
+    }
+  }, [movementWritable]);
+  const step = useCallback(
+    (id: string, delta: number) => {
+      if (movementDisabled || !alive.current) return;
+      void onReorder(id, rows.findIndex((row) => row.id === id) + delta).then(
+        (saved) => {
+          if (!saved || !alive.current) return;
+          onSelect(id);
+          let restored = false;
+          setHandleFocus({
+            id,
+            restore(handle) {
+              if (restored || !alive.current) return;
+              restored = true;
+              handle.focus();
+            },
+          });
+        },
+      );
+    },
+    [movementDisabled, onReorder, rows, onSelect],
+  );
   const headerRendererParams = useMemo(() => ({ currency }), [currency]);
   const defaultColDef = useMemo<ColDef<PlannerViewRow>>(
     () => ({
@@ -422,15 +534,19 @@ export default function PlannerGrid({
         lockVisible: true,
         resizable: false,
         cellClass: "icon-cell",
-        cellRenderer: ({ data }: ICellRendererParams<PlannerViewRow>) =>
-          data?.kind === "occurrence" ? (
-            <div className="item-cell">
-              <BudgetIcon
-                name={data.iconName ?? "FolderKanban"}
-                color={colors.get(data.occurrence.categoryId)!}
-              />
-            </div>
-          ) : null,
+        suppressKeyboardEvent: ({ event }) =>
+          event.altKey &&
+          (event.key === "ArrowUp" || event.key === "ArrowDown") &&
+          event.target instanceof Element &&
+          Boolean(event.target.closest(".planner-order-handle")),
+        cellRenderer: MoveCell,
+        cellRendererParams: {
+          colors,
+          disabled: movementDisabled,
+          focusRequest: handleFocus,
+          onSelect,
+          onStep: step,
+        },
       },
       {
         colId: "type",
@@ -558,6 +674,10 @@ export default function PlannerGrid({
       preferences.formatLocale,
       scale,
       t,
+      movementDisabled,
+      handleFocus,
+      onSelect,
+      step,
     ],
   );
   const labels = useMemo(
@@ -584,7 +704,10 @@ export default function PlannerGrid({
           <IonButton onClick={() => change(failed)}>{t("retry")}</IonButton>
         </div>
       )}
-      <div className="custom-grid-theme planner-grid" aria-label={t("planner")}>
+      <div
+        className={`custom-grid-theme planner-grid${dragging ? " is-dragging" : ""}`}
+        aria-label={t("planner")}
+      >
         <AgGridReact<PlannerViewRow>
           onGridReady={({ api }) => {
             api.setGridAriaProperty("label", t("planner"));
@@ -618,6 +741,50 @@ export default function PlannerGrid({
           }}
           suppressColumnVirtualisation
           animateRows
+          rowDragManaged={false}
+          onRowDragEnter={({ node }) => {
+            if (
+              movementDisabled ||
+              !alive.current ||
+              node.data?.kind !== "occurrence"
+            )
+              return;
+            if (!gesture.current)
+              gesture.current = {
+                id: node.data.id,
+                ids: rows.map((row) => row.id),
+                apply: onReorder,
+              };
+            setDragging(true);
+            onSelect(node.data.id);
+          }}
+          onRowDragLeave={() => {
+            // Keep the original callback if the same physical gesture reenters.
+            if (alive.current) setDragging(false);
+          }}
+          onDragStopped={() => {
+            gesture.current = null;
+            if (alive.current) setDragging(false);
+          }}
+          onRowDragCancel={() => {
+            gesture.current = null;
+            if (alive.current) setDragging(false);
+          }}
+          onRowDragEnd={({ node, overNode }) => {
+            const reviewed = gesture.current;
+            gesture.current = null;
+            if (!alive.current) return;
+            setDragging(false);
+            if (
+              !movementWritable ||
+              !reviewed ||
+              node.data?.id !== reviewed.id ||
+              !overNode?.data
+            )
+              return;
+            const index = reviewed.ids.indexOf(overNode.data.id);
+            if (index >= 0) void reviewed.apply(reviewed.id, index);
+          }}
           suppressCellFocus={false}
           onRowClicked={({ data }) => {
             if (data?.kind === "occurrence") onSelect(data.id);

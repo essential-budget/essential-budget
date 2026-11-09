@@ -22,6 +22,7 @@ import {
   todayOutline,
   checkmarkOutline,
   trashOutline,
+  moveOutline,
 } from "ionicons/icons";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
@@ -40,6 +41,7 @@ import {
   occurrenceResolutionContext,
   occurrenceTransactionPrefill,
   platformError,
+  plannerGridMoveTarget,
   type TransactionFormDraft,
   type TransactionFormBaseline,
   type BudgetOccurrences,
@@ -74,6 +76,8 @@ import { FlowFormDialog } from "./FlowFormDialog.js";
 import { OccurrenceResolutionAction } from "./OccurrenceResolutionAction.js";
 import { OccurrenceFormDialog } from "./OccurrenceFormDialog.js";
 import type { PlannerCalendarHandle } from "./planner/PlannerCalendar.js";
+import { usePlannerMoves } from "./planner/usePlannerMoves.js";
+import { PlannerMoveDialog } from "./planner/PlannerMoveDialog.js";
 import "./planner/PlannerPage.scss";
 const PlannerGrid = lazy(() => import("./grid/PlannerGrid.js"));
 const PlannerCalendar = lazy(() => import("./planner/PlannerCalendar.js"));
@@ -268,6 +272,19 @@ export function PlannerView({
     [rows],
   );
   const chosen = events.find((row) => row.id === selected);
+  const movement = usePlannerMoves(
+    store,
+    state.data,
+    preferences.formatLocale,
+    (target) => {
+      setSelected(target.eventId);
+      setFocus((prior) => ({
+        id: target.eventId,
+        date: target.payOnDate,
+        revision: (prior?.revision ?? 0) + 1,
+      }));
+    },
+  );
   useEffect(() => {
     const next = advancePlannerNavigation(navigationMemory.current, {
       search: location.search,
@@ -298,6 +315,7 @@ export function PlannerView({
     if (flow && !blocked) setDialog({ flow });
   };
   const occurrenceBlocked =
+    movement.review !== null ||
     resolution !== null ||
     state.closed ||
     state.status !== "ready" ||
@@ -454,6 +472,15 @@ export function PlannerView({
         leftItems={left}
         rightItems={[
           {
+            id: "move",
+            ionIcon: moveOutline,
+            label: t("plannerMoveAction"),
+            disabled: !chosen || resolutionBlocked || !occurrenceWritable,
+            onClick: () => {
+              if (chosen) movement.open(chosen.id, chosen.occurrence.payOnDate);
+            },
+          },
+          {
             id: "create",
             ionIcon: addOutline,
             label: t("createFlow"),
@@ -514,9 +541,12 @@ export function PlannerView({
             <IonButton
               disabled={state.recoveryError}
               onClick={() => {
-                void request(() => store.retry(value.requestId), {
-                  context: t("retry"),
-                });
+                if (value.operation === "occurrence.move")
+                  void movement.retry(value.requestId);
+                else
+                  void request(() => store.retry(value.requestId), {
+                    context: t("retry"),
+                  });
               }}
             >
               {t("retry")}
@@ -566,6 +596,18 @@ export function PlannerView({
                 focus={focus?.id === chosen?.id ? focus : null}
                 onSelect={setSelected}
                 onOpenOccurrence={openOccurrence}
+                movementWritable={!state.closed && occurrenceWritable}
+                movementDisabled={
+                  resolutionBlocked ||
+                  !occurrenceWritable ||
+                  occurrenceDialog !== null
+                }
+                onReorder={(id, index) => {
+                  const target = plannerGridMoveTarget(rows, id, index);
+                  return target
+                    ? movement.move(target)
+                    : Promise.resolve(false);
+                }}
                 settingsOpen={settings === "grid"}
                 onSettingsClose={() => setSettings(null)}
                 headerSettings={
@@ -628,10 +670,26 @@ export function PlannerView({
                 maxEventsPerDay={maxEvents}
                 onSelect={setSelected}
                 onTitleChange={setTitle}
+                movementWritable={!state.closed && occurrenceWritable}
+                movementDisabled={
+                  resolutionBlocked ||
+                  !occurrenceWritable ||
+                  occurrenceDialog !== null
+                }
+                onMove={movement.move}
               />
             )}
           </Suspense>
         </div>
+      )}
+      {movement.review && (
+        <PlannerMoveDialog
+          key={movement.review.id}
+          store={store}
+          review={movement.review}
+          onApply={movement.move}
+          onClose={movement.close}
+        />
       )}
       {settings && settings !== "grid" && (
         <StandardModalLayout

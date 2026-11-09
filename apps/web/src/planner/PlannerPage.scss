@@ -231,3 +231,37 @@
     }
   }
 }
+
+.planner-order-handle {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 4px;
+  cursor: grab;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ion-color-primary);
+  }
+}
+
+.planner-move-position {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+
+  select {
+    padding: 12px;
+    width: 100%;
+    color: var(--ion-text-color);
+    background: var(--ion-background-color);
+    font: inherit;
+    border: 1px solid var(--ion-color-medium);
+    border-radius: 8px;
+  }
+}

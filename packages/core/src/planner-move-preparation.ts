@@ -21,15 +21,13 @@ import { scheduleEntityToProjection } from "./flows.js";
 import { DomainError, uuidSchema } from "./primitives.js";
 
 /** Reconstruct complete target-day peers from one original read, before any display filtering. */
-export function preparePlannerMove(
+export function plannerMoveOccurrences(
   snapshotInput: unknown,
   targetInput: unknown,
-  requestInput: unknown,
   locale: string,
 ) {
   const snapshot = budgetOccurrencesSchema.parse(snapshotInput);
   const target = plannerMoveTargetSchema.parse(targetInput);
-  const requestId = uuidSchema.parse(requestInput);
   if (snapshot.permission !== "edit" && snapshot.permission !== "owner")
     throw new DomainError("denied");
   const [scheduleId, positionText] = target.eventId.split(":");
@@ -64,7 +62,7 @@ export function preparePlannerMove(
         position: change.position,
       });
   const closed = new Set(snapshot.history.map(plannerOccurrenceId));
-  const rows = projectBudgetOccurrencePositions(
+  return projectBudgetOccurrencePositions(
     snapshot,
     [...selected.values()].filter(
       (row) => !closed.has(plannerOccurrenceId(row)),
@@ -75,6 +73,19 @@ export function preparePlannerMove(
       row.payOnDate === target.payOnDate ||
       plannerOccurrenceId(row) === target.eventId,
   );
+}
+
+/** Bind the complete target-day plan to the original read and durable request. */
+export function preparePlannerMove(
+  snapshotInput: unknown,
+  targetInput: unknown,
+  requestInput: unknown,
+  locale: string,
+) {
+  const snapshot = budgetOccurrencesSchema.parse(snapshotInput);
+  const target = plannerMoveTargetSchema.parse(targetInput);
+  const requestId = uuidSchema.parse(requestInput);
+  const rows = plannerMoveOccurrences(snapshot, target, locale);
   const moves = planPlannerMove(rows, target);
   if (moves.length === 0) return null;
   const intent = occurrenceMoveIntent(

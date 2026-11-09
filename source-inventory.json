@@ -6370,5 +6370,21 @@
   "packages/platform/tests/occurrence-move-owner-fixture.ts": {
     "kind": "fixture",
     "reason": "Synthetic multi-flow move originals and receipts for shared owner and recovery integration"
+  },
+  "apps/web/src/planner/PlannerMoveDialog.tsx": {
+    "kind": "component",
+    "reason": "Renders accessible date and complete peer selection with pinned current review before a new Planner move."
+  },
+  "apps/web/src/planner/usePlannerMoves.ts": {
+    "kind": "effect",
+    "reason": "Owns mounted Planner move submission, original gesture retention and explicit conflict recovery through the shared collection."
+  },
+  "scripts/browser/planner-move.spec.ts": {
+    "kind": "test",
+    "reason": "Exercises mounted Planner drag, keyboard, recovery and explicit conflict review against isolated actual SQL."
+  },
+  "apps/web/tests/planner-moves.component.test.tsx": {
+    "kind": "test",
+    "reason": "Checks original gesture review, unchanged recovery, authority retirement and separation of committed writes from acknowledgment failures."
   }
 }

@@ -1,6 +1,17 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1593 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1597 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Mounted Planner movement in 06.4
+
+Four new inventoried files add the mounted coordinator, shared-layout move dialog,
+ten component cases and a browser suite with 38 actual-SQL cases across two
+engines. Inventory is **1,597 handwritten files**. All **244 pure TypeScript files**
+retain per-file four-metric 100% across **2,408 units**. Existing projection,
+mutation ownership, journal, date picker and grids are reused. A defensive pending
+intent accessor preserves original recovery context without exposing mutable
+journal objects. Frontend advances to **0.0.122**; migrations remain **0152**.
+See [movement evidence](../plans/migration/evidence/06.4-planner-move-ui.md).
 
 ## Shared Planner move ownership in 06.4
 

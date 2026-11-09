@@ -1,5 +1,172 @@
 # Resolved defects
 
+## D1456 — Heading-drag regression samples an animating row's coordinates
+
+The third broad movement gate passes the Chromium suite, then WebKit's heading
+case commits a move on November 10 instead of the expected November 16. The later
+older-receipt focus case passes. The failed trace shows the test measuring the
+new week heading just after changing header grouping, then dragging upward from
+the event at y=414.5 to y=295.49. That target is inconsistent with the later week
+heading below the event and has a fractional position during the row transition.
+Visibility alone does not establish settled manual pointer coordinates. Preserve
+the complete third run and its heading trace; inspect the transition and wait for
+actual layout stability before measuring. Keep the exact expected target date,
+original schedule date, balance and receipt count. Do not add a fixed delay or
+change the expected behavior to make this pass. No correction is verified yet.
+
+Resolution (2026-11-09): The test now waits for actual heading and handle actionability before measuring pointer coordinates and verifies the heading lies below the source. Exact target, schedule-date, receipt and balance assertions are unchanged. Six repeated heading cases and the complete 38-case movement suite pass; the original failed broad run is retained.
+See [mounted movement evidence](../plans/migration/evidence/06.4-planner-move-ui.md).
+
+## D1455 — Replacement component fixture includes an unsupported flow field
+
+The first replay-focus regression attempt fails all eight cases during local
+fixture parsing: a shared label spread puts the account/category `iconName` field
+on a strict flow entity. The behavior regression has not run yet. Declare only
+the flow's supported name, description and order fields, preserving strict public
+schema validation. Keep `.local/planner-move-ui/component-replay-red.txt`; rerun
+the original cases and the new replay-focus case before changing implementation.
+
+Resolution (2026-11-09): The fixture declares only supported flow fields. The next red run isolates D1454 with the other seven cases passing; the corrected final ten-case suite passes.
+See [mounted movement evidence](../plans/migration/evidence/06.4-planner-move-ui.md).
+
+## D1454 — Replaying an older move can focus its obsolete destination date
+
+Mounted-controller review finds that successful recovery calls the selection and
+navigation callback with the original target even when a newer complete read has
+already moved that event elsewhere. The owner correctly retains current data,
+but calendar focus can jump to the older date. Add a focused regression with an
+older successful receipt and a newer dated customization. After acknowledgment,
+select the event at its authoritative current date when the complete read covers
+the receipt; preserve the known committed target when acknowledgment is unavailable.
+Do not replay the older financial projection or create another mutation.
+
+D1454 reproduction: after correcting fixture setup, the original seven component
+cases pass and the new case fails because recovery focuses February 10 instead
+of the current March 1. The corrected coordinator acknowledges the write
+separately, then uses the complete current event when its read revision covers
+the receipt. The initial eight-case repeat passes. An actual SQL/browser case
+also covers a lost first reply, a later committed move into another month, reload
+and unchanged replay. Full gates remain pending.
+
+Resolution (2026-11-09): Acknowledgment uses the current authoritative event date when its complete read covers the receipt. The corrected red/green component evidence and actual-SQL older-replay case pass in both engines with exactly two durable writes.
+See [mounted movement evidence](../plans/migration/evidence/06.4-planner-move-ui.md).
+
+## D1453 — Component test imports a private fixture across a workspace boundary
+
+The first full movement gate passes formatting and complete per-file pure
+coverage, then fails the source-boundary check. The new web component suite
+imports two private platform test fixtures. The boundary policy applies to tests
+as well as implementation. Replace those imports with a local synthetic fixture
+built through public schemas and collection APIs; do not add policy exceptions.
+Preserve `.local/planner-move-ui/first-static.txt` and the first gate progress.
+
+Resolution (2026-11-09): The local synthetic fixture uses public schemas and collection APIs. The unchanged source-boundary policy and all static tasks pass.
+See [mounted movement evidence](../plans/migration/evidence/06.4-planner-move-ui.md).
+
+## D1452 — Heading-drop browser readback queries a nonexistent override column
+
+The focused browser run passes cancellation, month-edge navigation, sign-out and
+peer-only recovery. The heading-drop case reaches its final SQL readback and
+fails the disposable database execution. That query selects `c.pay_on_date`, but
+the established customization table stores this value in `patch->>'payOnDate'`.
+Correct the independent readback expression without changing production SQL or
+the exact expected original date, moved date and account balance. Preserve
+`.local/planner-move-ui/seventh-browser.txt` and its trace.
+
+Resolution (2026-11-09): Readback uses the customization patch field. The original schedule date, moved date and account balance are asserted successfully in both engines.
+See [mounted movement evidence](../plans/migration/evidence/06.4-planner-move-ui.md).
+
+## D1451 — Calendar cancellation regression reads durability before commit
+
+The expanded movement browser run passes thirteen cases, then its cancellation
+case sees the final valid drag's optimistic event on the destination date and
+immediately expects a durable SQL receipt. SQL still reports zero at that instant.
+The test has not waited for committed acknowledgment. Poll the independent SQL
+receipt count for the exact expected value within the existing bounded timeout;
+keep both preceding no-mutation assertions and the final financial checks.
+Preserve `.local/planner-move-ui/sixth-browser.txt` and its trace. No production
+failure or passing cancellation gate is inferred before the corrected test runs.
+
+Resolution (2026-11-09): The test waits within the existing bound for the exact committed SQL receipt count. Both preceding no-mutation checks and final financial assertions remain intact; both engines pass.
+See [mounted movement evidence](../plans/migration/evidence/06.4-planner-move-ui.md).
+
+## D1450 — Unchanged-target component fixture actually requests a reorder
+
+The first focused movement component run passes six cases and fails the
+unchanged-target precondition. Its shared fixture places the selected event after
+other same-day peers, but the new test uses a start-of-day target, so preparation
+correctly returns a move. Bind the target to the event's actual preceding peer,
+keep the explicit null-plan assertion, and rerun. No production guard or expected
+conflict result changes. Preserve `.local/planner-move-ui/component-first.txt`.
+
+Resolution (2026-11-09): The fixture now identifies the actual previous peer and retains its explicit null-plan assertion. All ten movement component cases pass.
+See [mounted movement evidence](../plans/migration/evidence/06.4-planner-move-ui.md).
+
+## D1449 — Calendar pointer lookup retains the drag mirror's original day
+
+The second movement browser run passes grid dragging and keyboard/form movement,
+then completes a same-day calendar move. Its following cross-date drag shows the
+library mirror on November 12 while the owned target marker remains on November 10. DOM evidence retains that original-day marker. Pointer lookup accepts the
+first day ancestor in the hit stack without requiring its rectangle to contain
+the pointer, allowing a positioned descendant to identify an obsolete day. Add
+that geometric ownership check and verify cross-date and empty-day movement.
+Preserve `.local/planner-move-ui/second-browser.txt`, its trace and
+`calendar-snapshot.json`. No cross-date browser pass is claimed from this run.
+
+D1449 follow-up: the third run still fails after the geometry guard. A bounded
+pointer diagnostic observes the actual pointer over November 12 while the marker
+is absent after the library render. The original-day snapshot was insufficient
+to establish the initial causal interpretation. The renderer replaces imperative
+classes on its cells. Supply the marker through controlled day/event class
+callbacks, retaining pointer geometry checks. Preserve the third and diagnostic
+logs and both DOM captures; the diagnostic assertion also remains failing.
+
+D1449 lifecycle diagnosis: controlled class callbacks alone also fail. A bounded
+instrumented run shows the second drag active, then `movementDisabled=true`
+during a background read, followed by all remaining pointer events seeing no
+captured gesture. The read later completes. Thus the earlier mirror/class
+interpretations did not establish the cause. The actual cancellation condition
+incorrectly treats transient read activity as authority loss. Retain the original
+gesture through reads, disable new gestures while unsettled, and cancel existing
+gestures on lost write authority or lifetime retirement. Fresh dispatch guards
+and original versions still apply at drop. Preserve `lifecycle-diagnostic.txt`;
+remove temporary instrumentation before final verification.
+
+D1449 fifth-run follow-up: English same-day/cross-day movement now passes, but
+the Spanish drop reaches its correct target then sends no second RPC. Dispatch
+can still encounter the background read in progress. Wait for the existing read
+to settle, recheck lifetime and authority, then compare the original snapshot
+without rebasing it. A held-read component regression covers this transition.
+Preserve the fifth browser failure; do not add arbitrary browser delays.
+
+Resolution (2026-11-09): Active gestures survive background reads; dispatch waits for an existing read and then rechecks the original and authority. Both bilingual calendar journeys and held-read/lifetime cases pass. Earlier causal hypotheses remain recorded above.
+See [mounted movement evidence](../plans/migration/evidence/06.4-planner-move-ui.md).
+
+## D1448 — Document cleanup clears a mounted grid gesture before its drop callback
+
+The first Planner movement browser case reaches the dragging state but keeps the
+original visible order after pointer release; no move RPC is sent. The new global
+pointer/mouse cleanup schedules gesture clearing before the grid delivers its
+asynchronous row-drag-end callback. Replace that competing cleanup with the
+grid's drag-stop lifecycle, retaining the original callback across leave/reentry.
+Preserve `.local/planner-move-ui/first-browser.txt` and its first browser traces.
+Verify actual inside, outside, canceled and repeated gestures before resolution.
+
+Resolution (2026-11-09): Cleanup is owned by grid drag completion. Outside/canceled and subsequent valid drag cases pass in both engines with exact SQL receipt counts.
+See [mounted movement evidence](../plans/migration/evidence/06.4-planner-move-ui.md).
+
+## D1447 — Initial Planner movement build misses new public boundary exports
+
+The first mounted movement type/build graph cannot bundle `plannerMoveOccurrences`
+and `matchesOccurrenceMoveOriginal` through the feature-facing platform boundary.
+Both helpers exist in core, but the explicit platform export list does not expose
+them. The graph stops with five successful tasks out of nine; this is not a
+passing implementation gate. Preserve `.local/planner-move-ui/initial-build.txt`.
+Add the required public exports and verify the complete graph before resolving.
+
+Resolution (2026-11-09): Public helper/original-matcher exports are present. The final build and all seventeen static tasks pass.
+See [mounted movement evidence](../plans/migration/evidence/06.4-planner-move-ui.md).
+
 ## D1446: Active occurrence session omits the new move method from its declared boundary
 
 Review of the in-progress grouped move owner finds that the collection accepts

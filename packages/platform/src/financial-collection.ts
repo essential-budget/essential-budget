@@ -290,6 +290,13 @@ export function createFinancialCollection<
   }
   return {
     getSnapshot: () => state,
+    getPendingIntent(requestId: string): Command | null {
+      if (closed || confirmed.permission === null) return null;
+      const entry = pending.get(requestId);
+      // Recovery UI needs the original semantic target even after a newer read
+      // suppresses its optimistic projection. Never expose the journal's object.
+      return entry ? input.domain.command.parse(entry.command) : null;
+    },
     subscribe(listener: () => void) {
       if (closed) return () => {};
       listeners.add(listener);

@@ -21,6 +21,7 @@ import {
   type CategoryEntity,
   type PlannerOccurrenceRow,
   type PlannerFocusRequest,
+  type PlannerMoveTarget,
 } from "@essential-budget/platform";
 import { useLocaleSession } from "../LocaleProvider.js";
 import { StandardModalLayout } from "../StandardModalLayout.js";
@@ -51,6 +52,9 @@ const PlannerCalendar = forwardRef<
     onSelect(id: string): void;
     onTitleChange(title: string): void;
     onDateChange(date: string): void;
+    movementDisabled: boolean;
+    movementWritable: boolean;
+    onMove(target: PlannerMoveTarget): Promise<boolean>;
   }
 >(function PlannerCalendar(
   {
@@ -67,10 +71,148 @@ const PlannerCalendar = forwardRef<
     onSelect,
     onTitleChange,
     onDateChange,
+    movementDisabled,
+    movementWritable,
+    onMove,
   },
   ref,
 ) {
   const calendar = useRef<FullCalendar>(null);
+  const host = useRef<HTMLDivElement>(null);
+  const alive = useRef(true);
+  const gesture = useRef<{
+    id: string;
+    rows: readonly PlannerOccurrenceRow[];
+    apply: typeof onMove;
+    target: PlannerMoveTarget | null;
+    width: number;
+    lastNavigation: number;
+  } | null>(null);
+  const edge = useRef<{
+    timer: ReturnType<typeof setTimeout>;
+    direction: "prev" | "next";
+  } | null>(null);
+  const clearEdge = () => {
+    if (edge.current) clearTimeout(edge.current.timer);
+    edge.current = null;
+  };
+  const [dropTarget, setDropTarget] = useState<PlannerMoveTarget | null>(null);
+  const clearHighlight = () => {
+    if (alive.current) setDropTarget(null);
+  };
+  const track = (event: MouseEvent | TouchEvent) => {
+    const current = gesture.current;
+    if (!current) return;
+    const point = event instanceof MouseEvent ? event : event.changedTouches[0];
+    clearHighlight();
+    current.target = null;
+    if (!point) return;
+    const bounds = host.current?.getBoundingClientRect();
+    const margin = current.width * (0.5 - 0.33);
+    const direction =
+      bounds && point.clientY >= bounds.top && point.clientY < bounds.bottom
+        ? point.clientX < bounds.left + margin
+          ? "prev"
+          : point.clientX > bounds.right - margin
+            ? "next"
+            : null
+        : null;
+    if (edge.current?.direction !== direction) clearEdge();
+    if (
+      direction &&
+      !edge.current &&
+      performance.now() - current.lastNavigation >= 800
+    ) {
+      edge.current = {
+        direction,
+        timer: setTimeout(() => {
+          edge.current = null;
+          if (!alive.current || gesture.current !== current) return;
+          current.lastNavigation = performance.now();
+          current.target = null;
+          clearHighlight();
+          calendar.current?.getApi()[direction]();
+        }, 300),
+      };
+    }
+    const day = document
+      .elementsFromPoint(point.clientX, point.clientY)
+      .map((element) => element.closest<HTMLElement>("[data-planner-day]"))
+      .find((element) => {
+        if (!element || !host.current?.contains(element)) return false;
+        // A fixed drag mirror can remain a descendant of its original day.
+        // The destination must physically contain the pointer.
+        const rect = element.getBoundingClientRect();
+        return (
+          point.clientX >= rect.left &&
+          point.clientX < rect.right &&
+          point.clientY >= rect.top &&
+          point.clientY < rect.bottom
+        );
+      });
+    const date = day?.dataset.plannerDay;
+    if (!day || !date) return;
+    const peers = new Map(
+      current.rows
+        .filter(
+          (row) => row.id !== current.id && row.occurrence.payOnDate === date,
+        )
+        .map((row) => [row.id, row]),
+    );
+    let after: HTMLElement | null = null;
+    for (const element of day.querySelectorAll<HTMLElement>(
+      "[data-planner-event-id]",
+    )) {
+      if (
+        !peers.has(element.dataset.plannerEventId!) ||
+        element.classList.contains("fc-event-mirror")
+      )
+        continue;
+      const rect = element.getBoundingClientRect();
+      if (rect.height > 0 && point.clientY >= rect.top + rect.height / 2)
+        after = element;
+    }
+    current.target = {
+      eventId: current.id,
+      payOnDate: date,
+      afterId: after?.dataset.plannerEventId ?? null,
+    };
+    setDropTarget(current.target);
+  };
+  useEffect(() => {
+    alive.current = true;
+    const cancel = () => {
+      gesture.current = null;
+      clearEdge();
+      clearHighlight();
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") cancel();
+    };
+    document.addEventListener("mousemove", track);
+    document.addEventListener("touchmove", track, { passive: true });
+    document.addEventListener("touchcancel", cancel);
+    document.addEventListener("pointercancel", cancel);
+    document.addEventListener("keydown", escape);
+    window.addEventListener("blur", cancel);
+    return () => {
+      alive.current = false;
+      cancel();
+      document.removeEventListener("mousemove", track);
+      document.removeEventListener("touchmove", track);
+      document.removeEventListener("touchcancel", cancel);
+      document.removeEventListener("pointercancel", cancel);
+      document.removeEventListener("keydown", escape);
+      window.removeEventListener("blur", cancel);
+    };
+  }, []);
+  useEffect(() => {
+    if (!movementWritable) {
+      gesture.current = null;
+      clearEdge();
+      clearHighlight();
+    }
+  }, [movementWritable]);
   const focusedRevision = useRef<number | null>(null);
   useEffect(() => {
     const api = calendar.current?.getApi();
@@ -191,7 +333,8 @@ const PlannerCalendar = forwardRef<
   };
   return (
     <div
-      className="planner-calendar drag-disabled"
+      ref={host}
+      className={`planner-calendar${movementDisabled ? " drag-disabled" : ""}`}
       onClickCapture={openOverflow}
       onKeyDownCapture={(event) => {
         if (event.key === "Enter" || event.key === " ") openOverflow(event);
@@ -220,7 +363,54 @@ const PlannerCalendar = forwardRef<
             DateUtils.toDateOnlyString(view.calendar.getDate(), "UTC"),
           );
         }}
-        editable={false}
+        editable={!movementDisabled}
+        dayCellClassNames={({ date }) =>
+          dropTarget?.payOnDate === DateUtils.toDateOnlyString(date, "UTC")
+            ? [
+                "fc-day-drop-target",
+                ...(dropTarget.afterId === null ? ["planner-move-first"] : []),
+              ]
+            : []
+        }
+        eventClassNames={({ event }) =>
+          event.id === dropTarget?.afterId ? ["planner-move-after"] : []
+        }
+        dayCellDidMount={({ el, date }) => {
+          el.dataset.plannerDay = DateUtils.toDateOnlyString(date, "UTC");
+        }}
+        eventDidMount={({ el, event }) => {
+          el.dataset.plannerEventId = event.id;
+        }}
+        eventDragStart={({ event, jsEvent, el }) => {
+          if (movementDisabled || !alive.current) return;
+          gesture.current = {
+            id: event.id,
+            rows,
+            apply: onMove,
+            target: null,
+            width: el.getBoundingClientRect().width,
+            lastNavigation: performance.now() - 800,
+          };
+          onSelect(event.id);
+          track(jsEvent);
+        }}
+        eventDragStop={({ event, jsEvent }) => {
+          const current = gesture.current;
+          if (current && current.id === event.id) track(jsEvent);
+          gesture.current = null;
+          clearEdge();
+          clearHighlight();
+          // Stop also fires for same-day moves. Drop only reverts the library's
+          // provisional date; one shared owner publishes the controlled update.
+          if (movementWritable && current?.target) {
+            const target = current.target;
+            queueMicrotask(() => {
+              if (alive.current) void current.apply(target);
+            });
+          }
+        }}
+        eventDrop={({ revert }) => revert()}
+        dragRevertDuration={0}
         eventDurationEditable={false}
         height="100%"
         dayMaxEvents={maxEventsPerDay ?? false}

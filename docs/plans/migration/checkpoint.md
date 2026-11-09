@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## Mounted Planner movement verified; continue remaining 06.4 work (2026-11-09)
+
+Based on **3e9bb3d** on **feature/schedule-timing**. The
+[movement evidence](evidence/06.4-planner-move-ui.md) records **2,408 units/229 files**,
+**244 pure files at per-file four-metric 100%**, **86 SQL cases/three files**,
+**1,328 platform cases/118 files**, **265 distinct browser cases**, **twenty smoke cases** and
+**seventeen static/build tasks**, including 48 component cases. One existing WebKit
+installability protocol case is skipped. Final visual evidence covers 48 cases,
+24 static predecessor pairs and 168 screenshots. Inventory is **1,597 handwritten
+files**; frontend/shared/hosted migrations are **0.0.122 / 0152 / 0152**. Private
+source, coverage, browser artifact and visual bindings are under
+`.local/planner-move-ui/`. D1447–D1456 are resolved; D1301 and D1437 remain open.
+Next unused D1457. Phase 06 remains In progress; no whole acceptance row advances.
+
+Grid pointer and keyboard moves, calendar day/order/empty-day drops and the
+bilingual form use complete peer preparation and the shared owner. Original
+gestures survive transient reads without silent rebasing. Unknown requests retain
+exact journal replay; conflicts preserve semantic context for explicit current
+review. Cancellation, authority retirement and late replies clean up. Older
+successful replay selects the current date, including after peer-only repairs.
+
+**Exact next action:** reconcile remaining manual/bulk obligations with the actual
+retained routes and tests, preserving D1437 and outstanding banking-dependent
+work. Begin bounded date-range schedule selection for retained report projection,
+reusing shared exact ordinal lookup and financial calculations. Read-only research
+and precise next steps are in `.local/planner-move-ui/next-scope.md`. Implement
+report data, period/navigation and all retained interactive reports, followed by
+encrypted spreadsheet/PDF downloads. No plaintext download bypass is authorized.
+
+Continue through the website/PWA track. GCP and deferred desktop validation
+remain non-blockers. No remote action is authorized. This slice's documentation
+finalizer has run; do not rerun it against a later base.
+
 ## Shared move ownership verified; continue retained controls (2026-11-09)
 
 Based on **2e8b5d6** on **feature/schedule-timing**. The

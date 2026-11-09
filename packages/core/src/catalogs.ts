@@ -2,6 +2,25 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  plannerMoveAction: "Move Event",
+  plannerMoveEvent: "Move {{name}}",
+  plannerMoveInstructions:
+    "Drag to move this event. Use Alt+Up Arrow or Alt+Down Arrow to move one row.",
+  plannerMoveChanged:
+    "The Planner changed since this move began. Review the current event and destination before applying the move again.",
+  plannerMoveOriginal: "Original move: {{name}}, from {{from}} to {{to}}.",
+  plannerMoveOriginalPosition: "Original position: {{position}}.",
+  plannerMoveCurrent: "Current event: {{name}}, scheduled for {{date}}.",
+  plannerMoveAfter: "Place After",
+  plannerMoveFirst: "Start of Day",
+  plannerMoveAnchorMissing:
+    "The original neighboring event is no longer on this date. Choose another position.",
+  plannerMovePeer: "{{name}} (due {{date}}, event {{position}})",
+  plannerMoveOrderHelp:
+    "Income, transfers, and expenses keep their order by type. Events hidden by search or forecast settings are included.",
+  plannerMoveUnavailable:
+    "This event is no longer available to move. Close this dialog and refresh the Planner.",
+  plannerMoveConfirmCurrent: "Apply Reviewed Move",
   historyResolvedDate: "Resolved Date",
   historyDeletedDate: "Deleted Date",
   historyUndoResolutionAction: "Undo Resolution",
@@ -1125,6 +1144,25 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  plannerMoveAction: "Mover evento",
+  plannerMoveEvent: "Mover {{name}}",
+  plannerMoveInstructions:
+    "Arrastra para mover este evento. Usa Alt+Flecha arriba o Alt+Flecha abajo para moverlo una fila.",
+  plannerMoveChanged:
+    "El planificador cambió desde que comenzó este movimiento. Revisa el evento actual y el destino antes de volver a aplicar el movimiento.",
+  plannerMoveOriginal: "Movimiento original: {{name}}, de {{from}} a {{to}}.",
+  plannerMoveOriginalPosition: "Posición original: {{position}}.",
+  plannerMoveCurrent: "Evento actual: {{name}}, programado para el {{date}}.",
+  plannerMoveAfter: "Colocar después de",
+  plannerMoveFirst: "Inicio del día",
+  plannerMoveAnchorMissing:
+    "El evento vecino original ya no está en esta fecha. Elige otra posición.",
+  plannerMovePeer: "{{name}} (vence el {{date}}, evento {{position}})",
+  plannerMoveOrderHelp:
+    "Los ingresos, las transferencias y los gastos mantienen su orden por tipo. Se incluyen los eventos ocultos por la búsqueda o la configuración de previsión.",
+  plannerMoveUnavailable:
+    "Este evento ya no está disponible para moverlo. Cierra este diálogo y actualiza el planificador.",
+  plannerMoveConfirmCurrent: "Aplicar movimiento revisado",
   historyResolvedDate: "Fecha de resolución",
   historyDeletedDate: "Fecha de eliminación",
   historyUndoResolutionAction: "Deshacer la resolución",

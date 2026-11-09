@@ -140,6 +140,9 @@ describe("grouped Planner move ownership and durable recovery", () => {
     expect(restored.journal.read()[0]!.command).toBe("occurrence.move");
     expect(restored.journal.read()[0]).toEqual(f.intent);
     expect(restored.store.getSnapshot().presentation?.pending).toEqual([]);
+    expect(restored.store.getPendingIntent(f.intent.requestId)).toEqual(
+      f.intent,
+    );
     await expect(restored.store.retry(f.intent.requestId)).resolves.toEqual(
       restored.receipt,
     );
@@ -149,6 +152,26 @@ describe("grouped Planner move ownership and durable recovery", () => {
     expect(restored.store.getSnapshot().data).toEqual(newer);
     expect(restored.store.getSnapshot().presentation?.committed).toEqual([]);
     expect(restored.journal.read()).toEqual([]);
+    expect(restored.store.getPendingIntent(f.intent.requestId)).toBeNull();
+  });
+  it("returns independent original recovery context without allowing journal mutation", async () => {
+    const f = fixture();
+    await f.store.refresh();
+    expect(f.store.getPendingIntent(id(999))).toBeNull();
+    f.write.mockRejectedValue(platformError("transport_outcome_unknown"));
+    await expect(f.store.mutate(f.intent)).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    const copy = f.store.getPendingIntent(f.intent.requestId)!;
+    expect(copy.command).toBe("occurrence.move");
+    if (copy.command !== "occurrence.move") throw new Error("Move required");
+    copy.moves[0]!.sortOrder = "99";
+    copy.baseline.flows[0]!.name = "Changed copy";
+    copy.planner!.moving.name = "Changed display";
+    expect(f.store.getPendingIntent(f.intent.requestId)).toEqual(f.intent);
+    expect(f.journal.read()).toEqual([f.intent]);
+    f.store.dispose();
+    expect(f.store.getPendingIntent(f.intent.requestId)).toBeNull();
   });
   it.each(["partial", "parent", "existing ID", "override"])(
     "keeps a mismatched %s receipt wholly uncertain",
@@ -272,6 +295,7 @@ describe("grouped Planner move ownership and durable recovery", () => {
         status: "denied",
       });
       expect(f.journal.read()).toEqual([]);
+      expect(f.store.getPendingIntent(f.intent.requestId)).toBeNull();
     },
   );
   it("preserves original recovery intent on scope retirement and ignores a late receipt", async () => {
