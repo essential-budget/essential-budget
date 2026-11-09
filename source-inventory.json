@@ -6434,5 +6434,13 @@
   "scripts/tests/chart-device-preferences.database.test.ts": {
     "kind": "test",
     "reason": "Real SQL device capture, exact bounds, omission/reset, remapped recovery adoption, corruption and helper privilege boundaries"
+  },
+  "packages/core/src/report-view.ts": {
+    "kind": "pure",
+    "reason": "Shared report labels and frozen historical presentation reuse coherent occurrence projection and validated category hierarchy"
+  },
+  "packages/core/tests/report-view.unit.test.ts": {
+    "kind": "test",
+    "reason": "Verifies retained-history navigation, exact inclusive bounds, unresolved membership, full-budget anchors, current-period limits and adjacent calculation errors."
   }
 }

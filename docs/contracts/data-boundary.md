@@ -1,5 +1,14 @@
 # Database and platform data boundary
 
+## Shared report display composition
+
+Platform exposes `createReportView` and its inferred row/view types from core.
+The helper consumes the existing coherent occurrence view; it does not create
+another authoritative read, collection, cache or transport. Original occurrence
+and History identities remain distinct. Recorded metadata cannot authorize a
+current edit, and historical inspection still pins its complete read and actual
+archive. See [display evidence](../plans/migration/evidence/06.4-report-view.md).
+
 ## Data-aware report navigation
 
 `reportNavigation` reuses strict shared report events and period calculation.

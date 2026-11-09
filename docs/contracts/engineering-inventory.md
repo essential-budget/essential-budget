@@ -1,5 +1,14 @@
 # Engineering inventory
 
+## Report display rows in 06.4
+
+One pure module and its test bring inventory to **1,611 handwritten files**.
+All **249 pure TypeScript files** meet per-file four-metric 100% across **2,540
+units**. Nine new cases retain live/archived metadata, transfer labels, frozen
+hierarchy/color, orphaned identities, committed/stale/fresh draft behavior and
+shared input failures. No dependency, SQL or mounted UI change occurs. See
+[display evidence](../plans/migration/evidence/06.4-report-view.md).
+
 ## Report device preferences in 06.4
 
 One hosted migration and its database test bring inventory to **1,609 handwritten

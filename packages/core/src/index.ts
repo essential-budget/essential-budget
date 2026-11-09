@@ -1,3 +1,8 @@
+export {
+  createReportView,
+  type ReportView,
+  type ReportViewRow,
+} from "./report-view.js";
 export type { SavedChartPreferences } from "./chart-preferences.js";
 export * from "./report-navigation.js";
 export * from "./report-data.js";

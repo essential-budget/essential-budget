@@ -1,17 +1,16 @@
 # Open defects
 
-## D1465: Reference reports replace archived labels and join recreated categories by name
+## D1467: Reference account-balance report silently limits starting totals and detail to five accounts
 
-Read-only report composition review finds a category fallback by name and type,
-and current account/category labels replacing recorded history labels. A synthetic
-probe executing the actual reference merger confirms both: an archive referring
-to a removed category is assigned a distinct recreated category with the same
-name/type, and current renamed labels replace frozen account/category names.
-Preserve `.local/report-labels/reference-probe.json`; the reference is unchanged.
-The new report presentation must keep frozen labels and recorded identities,
-resolve current actions only through explicit live references and never infer a
-join from a name. Existing raw projection preservation is not mounted report-label
-acceptance. Replacement presentation and regression evidence remain pending.
+Read-only chart review finds the ending total includes every visible account while
+starting-total, legend/detail and plotted-line paths slice the same list to five.
+A synthetic probe executing the actual total callbacks with six visible accounts,
+each holding 100 and with no events, returns an ending total of 600 and a starting
+total of 500 instead of 600. Preserve
+`.local/report-balances/reference-limit-probe.json`; the reference is unchanged.
+The migrated balance report must include every visible authorized account and
+preserve transfer-aware shared balance arithmetic, without an arbitrary account
+cap. Replacement calculation, mounted chart and regression evidence remain pending.
 
 ## D1437: Inherited bulk-operation tests accept an absent endpoint
 

@@ -1,5 +1,15 @@
 # Core utility contracts
 
+## Coherent report display rows
+
+`createReportView` reuses complete report occurrence presentation and strict event
+normalization. Current labels use validated current entities and one palette;
+History retains recorded labels, parent, icon, transfer destination and palette.
+Original events remain beside immutable display metadata, with no name joins or
+invented live entities. Shared receipt/draft fencing, exact amounts and separate
+read/latest revisions remain unchanged. See
+[display verification](../plans/migration/evidence/06.4-report-view.md).
+
 ## Saved report device choices
 
 The optional `Preferences.chartPreferences` uses the same strict saved chart schema

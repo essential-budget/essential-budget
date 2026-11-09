@@ -1,5 +1,31 @@
 # Migration session checkpoint
 
+## Report display rows verified; continue retained charts (2026-11-09)
+
+Based on **8206e8c** on **feature/schedule-timing**. The
+[display evidence](evidence/06.4-report-view.md) records **2,540 units/236 files**,
+**249 pure files at per-file four-metric 100%**, **seventeen static/build tasks**,
+including fifty components, and **twenty Chromium smoke cases**. Inventory is
+**1,611 handwritten files**. Frontend/shared/hosted migrations remain
+**0.0.125 / 0152 / 0153**. Phase 06 remains In progress; no whole acceptance row
+advances. Bindings and private probes are under `.local/report-labels/`.
+
+D1465 is corrected at the shared display boundary, preserving recorded History
+labels/identities without name joins. D1467's reference starting-total/detail cap
+at five accounts remains open; its six-account callback probe is preserved under
+`.local/report-balances/`. Next unused defect is D1468.
+
+**Exact next action:** read `.local/report-labels/report-ui-next.md` and implement
+full-budget date facts and per-chart account visibility, then mount retained
+report controls and D3 interactions through FinancialPage's existing ownership.
+Keep bounded ordinal selection, moved-in and overdue events, shared balance
+arithmetic and every visible account. Continue encrypted spreadsheet/PDF delivery.
+These pure rows are not mounted chart acceptance evidence.
+
+Preserve A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10.
+Continue website/PWA work; GCP and deferred desktop validation remain non-blockers.
+No remote action is authorized. The completed one-shot finalizer must not run again.
+
 ## Report device preferences verified; continue report presentation (2026-11-09)
 
 Based on **aeaee41** on **feature/schedule-timing**. The

@@ -1,3 +1,8 @@
+export {
+  createReportView,
+  type ReportView,
+  type ReportViewRow,
+} from "@essential-budget/core";
 export type { SavedChartPreferences } from "@essential-budget/core";
 export {
   reportNavigation,

@@ -1,5 +1,20 @@
 # Resolved defects
 
+## D1465: Reference reports replace archived labels and join recreated categories by name
+
+Read-only report composition review finds a category fallback by name and type,
+and current account/category labels replacing recorded history labels. A synthetic
+probe executing the actual reference merger confirms both: an archive referring
+to a removed category is assigned a distinct recreated category with the same
+name/type, and current renamed labels replace frozen account/category names.
+Preserve `.local/report-labels/reference-probe.json`; the reference is unchanged.
+The new report presentation must keep frozen labels and recorded identities,
+resolve current actions only through explicit live references and never infer a
+join from a name. Existing raw projection preservation is not mounted report-label
+acceptance. Replacement presentation and regression evidence remain pending.
+
+Resolution: Shared report display rows retain frozen account/category/parent/transfer snapshots and recorded colors, including orphaned and renamed entities, without name/type joins. Nine new cases and all 2,540 units pass; the new pure module meets four-metric 100%. Static/build/privacy and mutation smoke gates pass. This resolves the presentation dependency; mounted report acceptance remains pending. See [report display evidence](../plans/migration/evidence/06.4-report-view.md).
+
 ## D1466: Device chart validation pulls a financial library into recovery artifacts
 
 The second report-preference static graph passes sixteen of seventeen tasks. Its

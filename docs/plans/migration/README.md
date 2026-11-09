@@ -1,5 +1,16 @@
 # Migration execution guide
 
+The [06.4 report display dependency](evidence/06.4-report-view.md) preserves
+coherent current labels and frozen History identities, parent hierarchy, icons,
+transfer destinations and colors through the shared occurrence owner. D1465 is
+corrected at this presentation boundary; mounted report UI remains pending.
+All **2,540 units/236 files**, **249 pure files at per-file four-metric 100%**,
+**seventeen static/build tasks**, including fifty components, and **twenty Chromium
+smoke cases** pass. Inventory is **1,611 handwritten files**. Frontend/shared/hosted
+migrations remain **0.0.125 / 0152 / 0153**. D1467's reference five-account limit
+remains open. Continue retained chart/data composition and encrypted downloads.
+Phase 06 remains In progress; no whole acceptance row advances.
+
 The [06.4 report preference dependency](evidence/06.4-report-preferences.md)
 connects strict scoped chart choices to explicit encrypted device capture and
 restoration. Omitted old choices preserve stored values; explicit defaults reset;
