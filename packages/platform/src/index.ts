@@ -1,4 +1,21 @@
 export {
+  defaultHistoryGridLayout,
+  historyGridLayoutSchema,
+  historyGridStatuses,
+  resetHistoryGrid,
+  reorderHistoryGridColumns,
+  resizeHistoryGrid,
+  captureHistoryGridLayout,
+  type HistoryGridLayout,
+  type HistoryGridColumn,
+} from "@essential-budget/core/grid-preferences";
+export {
+  historyGridRows,
+  historyPaymentPresentation,
+  defaultHistoryCategoryColor,
+  type HistoryGridRow,
+} from "@essential-budget/core";
+export {
   historySearchRequestSchema,
   historySearchPageRequestSchema,
   historySearchPageSchema,

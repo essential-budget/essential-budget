@@ -1,5 +1,47 @@
 # Migration session checkpoint
 
+## History presentation and preferences verified; mount History (2026-11-08)
+
+Based on **3f9dff0** on **feature/schedule-timing**. The
+[presentation evidence](evidence/06.4-history-presentation.md) records **2,237
+units/222 files**, **238 pure files at per-file four-metric 100%**, **1,302 platform
+cases**, **41 SQL cases**, **twenty smoke cases** and **seventeen static/build tasks**
+passing, including **38 component cases**. Inventory is **1,565 handwritten files**.
+Frontend/shared/hosted migrations are **0.0.119 / 0151 / 0151**. Both raw catalogs
+are regenerated without signature changes. D1420–D1423 are resolved with original
+findings retained; next unused D1424. Existing D1301 remains open. Private source,
+coverage and browser bindings are under `.local/history-presentation/`; its
+one-shot finalizer has run. Phase 06 remains In progress; no whole acceptance row
+advances.
+
+Frozen grid rows preserve recorded labels, category palette position/type/parent,
+real IDs, signed amounts and explicit local action dates. Payment presentation
+validates the complete matching archive before safe totals and uses the historical
+category type and actual payment presence. History layout/status choices use the
+existing scoped preference store and portable export/adoption validator. Empty
+status selection remains valid; column reset preserves filters.
+
+Repository formatting and all nine final root checks pass. Hygiene covers
+**2,063 source files**, **62 combined web/Edge artifacts** and seven exact exceptions;
+the license inventory remains 1,287. The final audit verifies **24 changed files**,
+**1,613 portable links**, **17 implementation hashes**, all **238 pure source/report
+bindings**, **57 browser artifacts** and **zero owned disposable databases**. Privacy
+checks pass. Next unused defect is D1424.
+
+**Exact next action:** commit this verified dependency locally, then implement the
+mounted bilingual History grid, Event/Flow detail and Undo controls. Reuse the
+existing financial session, indexed search adapter, complete occurrence owner,
+archived read, immutable view/undo boundaries and durable mutation journal. Keep
+search/read revisions correlated; preserve original selection and reversal through
+unknown outcomes and explicit conflict review. Only empty resolutions offer balance
+reversal. Update scoped routes, PWA navigation, catalogs and the frontend version.
+Verify actual SQL-backed browser recovery, authority retirement, filters and matching
+retained visuals. Prior research is in `.local/history-ui/design.md` and `next.md`.
+
+Continue manual/bulk work and encrypted reports afterward, then remaining
+website/PWA dependencies before desktop. GCP and deferred desktop checks are not
+blockers. No remote action is authorized; original ancestry stays private.
+
 ## Indexed History read verified; continue retained History UI (2026-11-08)
 
 Based on **68f27ca** on **feature/schedule-timing**. The

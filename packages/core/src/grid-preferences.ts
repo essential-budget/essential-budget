@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { historyStatusesSchema } from "./history-status.js";
 
 export const budgetGridColumnSchema = z.enum([
   "name",
@@ -19,6 +20,16 @@ export const flowGridColumnSchema = z.enum([
   "account",
   "autoPay",
   "spansPeriod",
+]);
+export const historyGridColumnSchema = z.enum([
+  "status",
+  "name",
+  "category",
+  "account",
+  "amount",
+  "due",
+  "paid",
+  "actionDate",
 ]);
 const columnSchema = z.strictObject({
   colId: z.string(),
@@ -58,19 +69,29 @@ export const flowGridLayoutSchema = layoutSchema.safeExtend({
     .array(columnSchema.safeExtend({ colId: flowGridColumnSchema }))
     .length(6),
 });
+export const historyGridLayoutSchema = layoutSchema.safeExtend({
+  columns: z
+    .array(columnSchema.safeExtend({ colId: historyGridColumnSchema }))
+    .length(8),
+  statuses: historyStatusesSchema.optional(),
+});
 export const gridLayoutsSchema = z.strictObject({
   budgets: budgetGridLayoutSchema.optional(),
   accounts: accountGridLayoutSchema.optional(),
   flows: flowGridLayoutSchema.optional(),
+  history: historyGridLayoutSchema.optional(),
 });
 export type BudgetGridLayout = z.infer<typeof budgetGridLayoutSchema>;
 export type AccountGridLayout = z.infer<typeof accountGridLayoutSchema>;
 export type FlowGridLayout = z.infer<typeof flowGridLayoutSchema>;
+export type HistoryGridLayout = z.infer<typeof historyGridLayoutSchema>;
 export type BudgetGridColumn = z.infer<typeof budgetGridColumnSchema>;
 export type AccountGridColumn = z.infer<typeof accountGridColumnSchema>;
 export type FlowGridColumn = z.infer<typeof flowGridColumnSchema>;
+export type HistoryGridColumn = z.infer<typeof historyGridColumnSchema>;
 export type GridLayouts = z.infer<typeof gridLayoutsSchema>;
-export type GridLayout = BudgetGridLayout | AccountGridLayout | FlowGridLayout;
+export type GridLayout =
+  BudgetGridLayout | AccountGridLayout | FlowGridLayout | HistoryGridLayout;
 
 function defaultLayout(mobile: boolean, columns: readonly string[]) {
   return {
@@ -94,6 +115,29 @@ export function defaultFlowGridLayout(mobile: boolean): FlowGridLayout {
   return flowGridLayoutSchema.parse(
     defaultLayout(mobile, flowGridColumnSchema.options),
   );
+}
+export function defaultHistoryGridLayout(mobile: boolean): HistoryGridLayout {
+  return historyGridLayoutSchema.parse(
+    defaultLayout(mobile, historyGridColumnSchema.options),
+  );
+}
+export function historyGridStatuses(
+  input: unknown,
+): z.infer<typeof historyStatusesSchema> {
+  return (
+    historyGridLayoutSchema.parse(input).statuses ?? ["resolved", "deleted"]
+  );
+}
+/** Reset columns independently of the user's status filter. */
+export function resetHistoryGrid(
+  input: HistoryGridLayout,
+  mobile: boolean,
+): HistoryGridLayout {
+  const layout = historyGridLayoutSchema.parse(input);
+  return {
+    ...defaultHistoryGridLayout(mobile),
+    ...(layout.statuses === undefined ? {} : { statuses: layout.statuses }),
+  };
 }
 
 /** Invalid positions leave the layout untouched; the drag handle is never persisted. */
@@ -139,6 +183,15 @@ export function reorderFlowGridColumns(
     reorderColumns(flowGridLayoutSchema.parse(input), from, to),
   );
 }
+export function reorderHistoryGridColumns(
+  input: HistoryGridLayout,
+  from: number,
+  to: number,
+): HistoryGridLayout {
+  return historyGridLayoutSchema.parse(
+    reorderColumns(historyGridLayoutSchema.parse(input), from, to),
+  );
+}
 
 /** Only fixed-width layouts retain a user's measured widths. */
 function resizeGrid(layout: GridLayout, mode: GridLayout["sizingMode"]) {
@@ -171,6 +224,14 @@ export function resizeFlowGrid(
 ): FlowGridLayout {
   return flowGridLayoutSchema.parse(
     resizeGrid(flowGridLayoutSchema.parse(input), mode),
+  );
+}
+export function resizeHistoryGrid(
+  input: HistoryGridLayout,
+  mode: HistoryGridLayout["sizingMode"],
+): HistoryGridLayout {
+  return historyGridLayoutSchema.parse(
+    resizeGrid(historyGridLayoutSchema.parse(input), mode),
   );
 }
 export interface MeasuredGridColumn {
@@ -230,6 +291,18 @@ export function captureFlowGridLayout(
       flowGridLayoutSchema.parse(input),
       columns,
       flowGridColumnSchema.options,
+    ),
+  );
+}
+export function captureHistoryGridLayout(
+  input: HistoryGridLayout,
+  columns: readonly MeasuredGridColumn[],
+): HistoryGridLayout {
+  return historyGridLayoutSchema.parse(
+    captureLayout(
+      historyGridLayoutSchema.parse(input),
+      columns,
+      historyGridColumnSchema.options,
     ),
   );
 }

@@ -6238,5 +6238,25 @@
   "scripts/tests/history-search-performance.database.test.ts": {
     "kind": "fixture",
     "reason": "Ten-year synthetic History endpoint latency, exact counts and actual indexed plan evidence"
+  },
+  "packages/core/src/history-presentation.ts": {
+    "kind": "pure",
+    "reason": "Frozen History labels, local action dates and safely validated archived-payment presentation"
+  },
+  "packages/core/tests/history-presentation.unit.test.ts": {
+    "kind": "fixture",
+    "reason": "Historical palette, immutable labels, exact archived payment membership and safe monetary presentation evidence"
+  },
+  "packages/core/tests/history-grid-preferences.unit.test.ts": {
+    "kind": "fixture",
+    "reason": "Portable History columns and independent status filter validation, measurement, reset and mutation controls"
+  },
+  "supabase/migrations/0151_history_preferences.sql": {
+    "kind": "effect",
+    "reason": "Exact SQL validation of inert History layout and status filter settings through existing archive/device adoption boundaries"
+  },
+  "packages/core/src/history-status.ts": {
+    "kind": "pure",
+    "reason": "Shared History status and canonical filter validation without financial module dependencies."
   }
 }

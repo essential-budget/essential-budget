@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { budgetPermissionSchema } from "./budgets.js";
 import { historyEntitySchema } from "./history.js";
+import { historyStatusesSchema as historySearchStatusesSchema } from "./history-status.js";
+export { historyStatusesSchema as historySearchStatusesSchema } from "./history-status.js";
 import { historySearchQuerySchema } from "./history-search-query.js";
 import {
   countSchema,
@@ -27,15 +29,6 @@ export const historySearchCursorSchema = z.strictObject({
   createdAt: instantSchema,
   id: uuidSchema,
 });
-export const historySearchStatusesSchema = z
-  .array(historyEntitySchema.shape.status)
-  .max(2)
-  .refine((values) => new Set(values).size === values.length)
-  .transform((values) =>
-    (["resolved", "deleted"] as const).filter((value) =>
-      values.includes(value),
-    ),
-  );
 export const historySearchRequestSchema = z.strictObject({
   budgetId: uuidSchema,
   query: historySearchQuerySchema,

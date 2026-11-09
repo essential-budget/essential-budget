@@ -1,5 +1,56 @@
 # Resolved defects
 
+## D1423: History filter preference dependency pulls financial modules into recovery bundles
+
+The second static graph passes sixteen of seventeen tasks but its artifact privacy
+check rejects ten account-URL findings. The shared filter schema imports the full
+History record module from grid preferences, pulling occurrence/order financial
+modules into recovery workers. Existing source checks pass; the generated artifacts
+correctly fail. Preserve `.local/history-presentation/second-static.txt` and the
+original coverage results. Extract the small common status/filter schema into a
+module with only its schema-library dependency; reuse it for History records,
+search and preferences. Keep privacy rules and library notices unchanged, then
+verify actual rebuilt artifacts and all affected gates before resolving.
+
+Resolution: The common status/filter schema now has only the schema-library dependency, and records, search and preferences reuse it. Actual rebuilt artifacts pass the unchanged privacy rule with original library notices preserved. All affected unit, static, database, platform and smoke gates pass. Evidence: `.local/history-presentation/` and [the presentation record](../plans/migration/evidence/06.4-history-presentation.md).
+
+## D1422: Archived presentation fixture patches an open-payment identity
+
+The first broader presentation graph passes all 2,237 unit cases and the full
+pure-function coverage gate, then stops at core type checking. The new fixture
+passes a History ID into the shared open-payment factory, whose patch deliberately
+accepts only a null History ID. Preserve
+`.local/history-presentation/first-static.txt`. Build the open payment first and
+set its archived identity on the resulting archive row, as the existing archived
+payment fixtures do. Keep the production types unchanged and verify the corrected
+fixture with unit and static checks before completing the remaining graph.
+
+Resolution: The archive fixture now spreads the open payment and assigns its archived identity afterward. Production types remain unchanged. All 2,237 units, core type checking and seventeen static/build tasks pass. Evidence: `.local/history-presentation/` and [the presentation record](../plans/migration/evidence/06.4-history-presentation.md).
+
+## D1421: History filter unit table spreads status arrays into callback arguments
+
+After the import-cycle correction, four files pass and four of the 79 focused
+cases fail. The status-preservation table passes arrays directly to the test
+runner, which treats each as positional arguments instead of one status-set
+value. Preserve `.local/history-presentation/unit-second.txt`. Wrap each status
+set in a named fixture object and retain the strict schema, empty selection and
+reorder/resize/measurement/reset assertions. Verify the corrected cases.
+
+Resolution: Named status-set fixture objects preserve empty, single and both selections as one callback argument. All eighteen preference cases pass, including reorder, resize, measurement and reset. Actual SQL adoption verifies empty, resolved and both selections alongside the deleted-selection export/adoption case. Evidence: `.local/history-presentation/` and [the presentation record](../plans/migration/evidence/06.4-history-presentation.md).
+
+## D1420: History filter preferences import a higher-level read schema and create a cycle
+
+The first History preference unit run fails both files during module loading,
+with no tests executed. Importing status selection from the search-page module
+pulls budget permissions, localization and display preferences back into the
+initializing grid schema. Preserve
+`.local/history-presentation/preferences-unit-first.txt`. Move the shared status
+selection schema into the existing lower-level History schema and retain the
+search module's public export. Verify both preference and search suites plus the
+workspace cycle gate before resolving this finding.
+
+Resolution: The common status schema now lives in its dependency-light module; the search-page export remains compatible. All 2,237 units and the workspace cycle/static gate pass, including preference and search suites. Evidence: `.local/history-presentation/` and [the presentation record](../plans/migration/evidence/06.4-history-presentation.md).
+
 ## D1419: History search byte accounting omits the echoed query envelope
 
 Review finds a fixed 1 KiB allowance copied from narrower read responses. Search

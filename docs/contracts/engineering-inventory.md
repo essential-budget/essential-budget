@@ -1,6 +1,15 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1560 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1565 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## History presentation and preferences in 06.4
+
+Five new inventoried files add two pure modules, two unit suites and
+one preference-validator migration. Inventory is 1,565 handwritten files; all 238
+pure TypeScript files retain per-file four-metric 100% across 2,237 units. Existing
+palette, layout persistence and export/adoption boundaries are extended without a
+second storage pipeline. Actual SQL archive and preference cases pass. See
+[presentation evidence](../plans/migration/evidence/06.4-history-presentation.md).
 
 ## Indexed History SQL and shared read in 06.4
 

@@ -1,5 +1,15 @@
 # Acceptance and evidence matrix
 
+The [06.4 History presentation and preferences](evidence/06.4-history-presentation.md)
+retain frozen labels/colors, signed amounts, exact archived-payment totals and
+portable eight-column layouts with explicit status filters. All **2,237 units/222
+files**, **238 pure files at per-file four-metric 100%**, **1,302 platform cases**,
+**41 SQL cases**, **twenty smoke cases** and **seventeen static/build tasks** pass,
+including 38 mounted component cases. D1420–D1423 retain original findings and
+verified corrections. Frontend/shared/hosted migrations are **0.0.119 / 0151 / 0151**.
+Continue mounted bilingual History, then manual/bulk work and encrypted reports.
+Phase 06 remains In progress; no whole acceptance row advances.
+
 The [06.4 indexed History read](evidence/06.4-history-search.md) implements
 scoped text, money and local-date search with pinned financial/reindex revisions,
 chronological paging and exact archived rows. All **2,201 units/220 files**,

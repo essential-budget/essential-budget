@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { historyPaymentPresentation } from "../../packages/core/src/history-presentation.js";
 import {
   historyViewBaseline,
   historyViewPayments,
@@ -99,6 +100,14 @@ describe("authorized pinned archived payments", () => {
         result.archive,
       ]);
       const payments = historyViewPayments(baseline, archive);
+      expect(historyPaymentPresentation(baseline, archive)).toMatchObject({
+        actualAmount: 25,
+        plannedAmount: 10,
+        recordedAmount: -10,
+        splitAmount: true,
+        difference: 15,
+        progress: { progress: 250, progressWidth: 100, progressTone: "danger" },
+      });
       expect(payments).toEqual(result.archive.items);
       expect(payments.map((row) => row.id)).toEqual([id(81)]);
       expect(baseline.history.transactionIds).toEqual([id(81)]);

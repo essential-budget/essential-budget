@@ -12,6 +12,7 @@ import {
   type BudgetGridLayout,
   type AccountGridLayout,
   type FlowGridLayout,
+  type HistoryGridLayout,
   type SavedPlannerPreferences,
   type Preferences,
   type PreviewLocale,
@@ -90,8 +91,9 @@ export async function createLocaleSession(options: SessionOptions) {
     }
   }
   function saveGrid(
-    kind: "budgets" | "accounts" | "flows",
-    layout: BudgetGridLayout | AccountGridLayout | FlowGridLayout,
+    kind: "budgets" | "accounts" | "flows" | "history",
+    layout:
+      BudgetGridLayout | AccountGridLayout | FlowGridLayout | HistoryGridLayout,
   ) {
     savePresentation({
       ...preferences,
@@ -174,6 +176,7 @@ export async function createLocaleSession(options: SessionOptions) {
     saveAccountGrid: (layout: AccountGridLayout) =>
       saveGrid("accounts", layout),
     saveFlowGrid: (layout: FlowGridLayout) => saveGrid("flows", layout),
+    saveHistoryGrid: (layout: HistoryGridLayout) => saveGrid("history", layout),
     savePlannerPreferences: (plannerPreferences: SavedPlannerPreferences) =>
       savePresentation({ ...preferences, plannerPreferences }),
     savePlannerHeaderType: (plannerHeaderType: number) =>
