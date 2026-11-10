@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [06.4 category report hierarchy](evidence/06.4-report-category.md) groups
+coherent expense rows into immutable account/category/subcategory/flow/event
+nodes, preserving frozen labels, explicit live references and safe integer totals.
+All **2,597 units/240 files**, **253 pure files at per-file four-metric 100%**,
+**seventeen static/build tasks**, including **53 components**, and **twenty Chromium
+smoke cases** pass. Inventory is **1,629 handwritten files**. Frontend/shared/hosted
+migrations remain **0.0.126 / 0152 / 0153**. D1476 records the reference's
+position-dependent level toggles; semantic projection and mounted category UI
+remain next. Continue other retained charts, encrypted downloads and manual/bulk
+obligations. Phase 06.4 remains In progress; no whole acceptance row advances.
+
 The [06.4 mounted account-balance reports](evidence/06.4-report-ui.md) add
 retained period controls, all-account/carried balances, shared committed editors,
 responsive details, D3 interactions and scoped settings with retry. Frontend is

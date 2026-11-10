@@ -1,3 +1,8 @@
+export {
+  prepareCategoryReport,
+  type CategoryReport,
+  type CategoryReportNode,
+} from "@essential-budget/core";
 export { plannerPeriodUnits } from "@essential-budget/core";
 export { reportBalanceNavigation } from "@essential-budget/core";
 export {

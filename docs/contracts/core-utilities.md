@@ -1,5 +1,15 @@
 # Core utility contracts
 
+## Category report hierarchy
+
+`prepareCategoryReport` groups the existing coherent forecast's inclusive expense
+rows into frozen account/category/subcategory/flow/event nodes. Shared integer
+sums, current/frozen labels, explicit nullable live references and scoped account
+visibility retain their existing meanings. Sorting is localized and deterministic;
+row payloads remain available for committed editing or frozen History inspection.
+This dependency does not yet project hidden hierarchy levels. See
+[category hierarchy verification](../plans/migration/evidence/06.4-report-category.md).
+
 ## Complete report forecast composition
 
 `prepareReportForecast` reuses shared occurrence presentation, ordinal selection,

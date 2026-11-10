@@ -1,5 +1,19 @@
 # Open defects
 
+## D1476: Category report level toggles depend on earlier flattened positions
+
+A synthetic probe executes the actual read-only category hierarchy transformation
+for all sixteen account/category/subcategory/flow visibility combinations. Six
+transformed trees retain a hidden kind or remove a requested kind; five combinations
+remain visible under the reference's separate all-levels-hidden empty state. For
+example, accounts on with categories/subcategories off leaves an account then a
+subcategory, although only account and flow/event levels should remain. Hiding
+accounts and categories while retaining subcategories leaves a category instead.
+Preserve `.local/report-category/reference-level-probe.json`; the reference is
+unchanged. The replacement must select levels by semantic kind, retain complete
+integer totals and distinguish aggregate flow leaves from actionable events.
+Shared hierarchy and mounted settings regressions remain pending.
+
 ## D1475: Persistent PWA fixture does not forward the declared time zone
 
 Read-only review of `scripts/browser/pwa-app-fixture.ts` finds that its custom

@@ -1,3 +1,8 @@
+export {
+  prepareCategoryReport,
+  type CategoryReport,
+  type CategoryReportNode,
+} from "./report-category.js";
 export { reportBalanceNavigation } from "./report-navigation.js";
 export {
   prepareReportForecast,

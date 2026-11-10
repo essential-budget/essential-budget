@@ -1,5 +1,16 @@
 # Engineering inventory
 
+## Category report hierarchy in 06.4
+
+One pure module and its test bring inventory to **1,629 handwritten files**.
+All **253 pure TypeScript files** meet per-file four-metric 100% across **2,597
+units**. The hierarchy consumes coherent report display rows, preserving frozen
+labels, explicit live references, scoped visibility and safe integer aggregates.
+No calculation, transport or persistence owner is duplicated; no new dependency,
+SQL migration or mounted UI is introduced. Semantic level projection and D1476
+regressions remain next. See
+[category hierarchy evidence](../plans/migration/evidence/06.4-report-category.md).
+
 ## Mounted account-balance reports in 06.4
 
 Inventory is **1,627 handwritten files**, with **252 pure TypeScript files** at

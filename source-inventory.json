@@ -6506,5 +6506,13 @@
   "apps/web/src/reports/AccountBalanceLegend.tsx": {
     "kind": "component",
     "reason": "Localized account and transfer detail presentation, accessible disclosure and shared editor actions; balances remain shared prepared values."
+  },
+  "packages/core/src/report-category.ts": {
+    "kind": "pure",
+    "reason": "Groups coherent expense report rows with immutable recorded labels, live references and safe integer totals."
+  },
+  "packages/core/tests/report-category.unit.test.ts": {
+    "kind": "test",
+    "reason": "Category report hierarchy, recorded identity, scoped visibility, aggregate bounds and deterministic ordering regressions."
   }
 }

@@ -1,5 +1,30 @@
 # Migration session checkpoint
 
+## Category hierarchy verified; continue semantic levels and mounted chart (2026-11-09)
+
+Based on **2ba251d** on **feature/schedule-timing**. The
+[category hierarchy evidence](evidence/06.4-report-category.md) records **2,597
+units/240 files**, **253 pure files at per-file four-metric 100%**, **seventeen
+static/build tasks**, including **53 components**, and **twenty Chromium smoke
+cases**. Inventory is **1,629 handwritten files**. Frontend/shared/hosted migrations
+remain **0.0.126 / 0152 / 0153**. Phase 06.4 remains In progress. D1476 is open;
+next unused defect D1477. Private evidence is under `.local/report-category/`.
+
+**Exact next action:** implement semantic level projection over the frozen
+`prepareCategoryReport` tree, with independently selected account/category/
+subcategory/flow levels and event visibility. Preserve totals and actionable
+identity, including direct flows, hidden ancestors, history-only records and
+all-levels-hidden states. Prove D1476's failing combinations. Then mount the
+retained D3 category chart and scoped settings through the existing Reports,
+StandardModalLayout, ReportLayout and ReportPeriodNavigator owners, with frozen
+History inspection and shared committed editing. Add hierarchy only when consumed.
+
+Continue unresolved expenses, cashflow bars/Sankey and age-encrypted spreadsheet/
+PDF delivery. Preserve A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent
+B09/B10. Continue website/PWA before desktop; GCP and deferred desktop validation
+remain non-blockers. No remote action is authorized. Completed one-shot finalizers
+must not run again.
+
 ## Account-balance reports verified; continue category breakdown (2026-11-09)
 
 Based on **c52279c** on **feature/schedule-timing**. The
