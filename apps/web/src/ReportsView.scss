@@ -1,0 +1,83 @@
+.reports-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.reports-toolbar {
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.report-balance-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0 8px;
+  font-size: 0.875rem;
+}
+
+.report-balance-account {
+  border-bottom: 1px solid var(--ion-border-color, #aaa);
+  padding: 0.5rem 0;
+
+  summary {
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+
+  .report-balance-values {
+    display: block;
+    margin-left: 1rem;
+    font-size: 0.875rem;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li button {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.5rem;
+    background: transparent;
+    color: var(--ion-text-color);
+    border: 0;
+    text-align: start;
+    font: inherit;
+    font-size: 0.8125rem;
+  }
+
+  li button:hover,
+  li button:focus-visible {
+    background: rgb(var(--ion-color-primary-rgb), 0.1);
+  }
+
+  li button:disabled {
+    opacity: 0.6;
+  }
+}
+
+.report-balance-swatch {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.25rem;
+  border-radius: 2px;
+}
+
+.report-balance-account-actions {
+  display: flex;
+  justify-content: end;
+}
+
+.report-zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}

@@ -1,5 +1,34 @@
 # Open defects
 
+## D1475: Persistent PWA fixture does not forward the declared time zone
+
+Read-only review of `scripts/browser/pwa-app-fixture.ts` finds that its custom
+context forwards `locale` but omits Playwright's declared `timezoneId`. Several
+suites, including Reports, request New York time. These runs inherit the host's
+zone instead, so the option alone does not establish portable zone coverage.
+The current host is in New York, and the separate report date-clock probe sets
+that zone explicitly for both engines. Preserve those scopes; do not claim a
+multi-zone PWA matrix. Forwarding and auditing existing time-dependent suites
+needs a separately scoped fixture correction. No production defect is inferred.
+
+## D1471: Fixed browser clock discards native Date subclass behavior
+
+The mounted Reports keyboard case expects the last day of November but receives
+December 1 in the New York time zone. An isolated bundled date-utility probe on
+Chromium and WebKit returns November 30 with the native clock and December 1 with
+the browser runner's fixed clock. UTC-date instances also return local hour 7
+instead of UTC hour 12 under that clock. The native Date subclass contract is
+lost before application code runs. Preserve `.local/report-ui/date-clock-probe.json`
+and the first mounted failures. Keep the correct inclusive end-date assertion
+and production date utilities; use a fixture wall clock that preserves native
+subclass construction. Reports correction and both-engine regression evidence
+remain pending. Other suites using the same clock need a separately scoped review.
+
+Reports scope: native subclass construction with real timers now passes both-engine
+probes and mounted inclusive-range regressions. The original finding above is
+retained. Other suites using the same fixed clock still need separately scoped
+review. See [report UI evidence](../plans/migration/evidence/06.4-report-ui.md).
+
 ## D1437: Inherited bulk-operation tests accept an absent endpoint
 
 Read-only reference review for the remaining 06.4 bulk scope finds that the

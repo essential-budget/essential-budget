@@ -68,6 +68,7 @@ export function StandardModalLayout({
 }: ModalProps) {
   const { t } = useTranslation();
   const modal = useRef<HTMLIonModalElement>(null);
+  const closeFrame = useRef<number | null>(null);
   const operation = useRef<AbortController | null>(null);
   const confirmation = useRef<((value: boolean) => void) | null>(null);
   const dismissConfirmed = useRef(false);
@@ -84,6 +85,12 @@ export function StandardModalLayout({
   };
   useEffect(synchronizeLabel, [title]);
   useEffect(() => releasePageAfterModalRemoval, []);
+  useEffect(
+    () => () => {
+      if (closeFrame.current !== null) cancelAnimationFrame(closeFrame.current);
+    },
+    [],
+  );
   useEffect(() => {
     if (isOpen) {
       dismissConfirmed.current = false;
@@ -208,7 +215,14 @@ export function StandardModalLayout({
       onDidDismiss={() => {
         dismissConfirmed.current = true;
         releasePageAfterModalRemoval();
-        onClose();
+        // Ionic restores its inline host after emitting dismissal. Remove the
+        // React owner only after that work completes, before opening a sibling.
+        if (closeFrame.current !== null)
+          cancelAnimationFrame(closeFrame.current);
+        closeFrame.current = requestAnimationFrame(() => {
+          closeFrame.current = null;
+          onClose();
+        });
       }}
       {...(variant === "sheet"
         ? { breakpoints: [0, 1], initialBreakpoint: 1 }

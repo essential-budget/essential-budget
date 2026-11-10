@@ -1,5 +1,21 @@
 # Engineering inventory
 
+## Mounted account-balance reports in 06.4
+
+Inventory is **1,627 handwritten files**, with **252 pure TypeScript files** at
+per-file four-metric 100% across **2,581 unit cases**. UI modules own D3 drawing,
+responsive measurement, period controls, zoom, legend and existing editor
+composition. Pure geometry is isolated and classified. Core navigation compares
+actual adjacent dates; existing forecast/balance calculations remain shared.
+No new persistence/transport owner or SQL migration is added.
+
+Six pinned D3 runtime modules and their type packages have mounted consumers;
+**28 lock entries** and **1,315 license declarations** are reviewed. The installed
+audit retains D613's eight existing tooling findings. Browser JavaScript grows
+**131,518 bytes / 41,156 gzip bytes** from the reviewed base. Shared modal owner
+closure now waits for Ionic's inline host restoration and has mounted regression
+coverage. See [report UI evidence](../plans/migration/evidence/06.4-report-ui.md).
+
 ## Complete report forecast in 06.4
 
 One pure composition module and its test bring inventory to **1,615 handwritten

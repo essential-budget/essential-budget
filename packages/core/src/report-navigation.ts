@@ -91,3 +91,31 @@ export function reportNavigation(
   };
 }
 export type ReportNavigation = ReturnType<typeof reportNavigation>;
+
+const balanceNavigationSchema = navigationInputSchema
+  .pick({ period: true, baseDate: true, offset: true })
+  .extend({
+    offset: z.number().int().nonnegative(),
+    forecastEnd: dateOnlySchema,
+  });
+
+/** Balance reports can navigate flat periods, bounded by actual forecast dates. */
+export function reportBalanceNavigation(
+  optionsInput: unknown,
+  factsInput: unknown,
+) {
+  const { forecastEnd, ...options } =
+    balanceNavigationSchema.parse(optionsInput);
+  if (forecastEnd < options.baseDate) throw new DomainError("invalid_input");
+  const navigation = reportNavigation(
+    { openOccurrences: [], history: [] },
+    { ...options, previousMode: "current" },
+    factsInput,
+  );
+  return {
+    ...navigation,
+    canNavigateNext:
+      navigation.nextRange !== null &&
+      navigation.nextRange.start <= forecastEnd,
+  };
+}

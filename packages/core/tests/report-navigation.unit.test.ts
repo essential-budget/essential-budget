@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { reportNavigation } from "../src/report-navigation.js";
+import {
+  reportNavigation,
+  reportBalanceNavigation,
+} from "../src/report-navigation.js";
 import * as periods from "../src/report-periods.js";
 import { DomainError } from "../src/primitives.js";
 import { reportDateFacts, upcomingReportExpenses } from "../src/report-data.js";
@@ -447,5 +450,86 @@ describe("report navigation", () => {
       canNavigatePrevious: false,
       nextRange: { start: "2026-07-01", end: "2026-07-31" },
     });
+  });
+});
+
+describe("balance navigation follows the finite forecast", () => {
+  const facts = { incomeDates: [], earliestEventDate: null };
+  it.each(["daily", "weekly", "payperiod", "monthly", "quarterly", "yearly"])(
+    "allows empty %s periods through actual adjacent dates",
+    (period) => {
+      const input = {
+        period,
+        baseDate: "2026-06-15",
+        offset: 0,
+        forecastEnd: "2027-12-31",
+      };
+      const current = reportBalanceNavigation(freeze(input), freeze(facts));
+      expect(current.canNavigatePrevious).toBe(false);
+      expect(current.canNavigateNext).toBe(true);
+      const next = reportBalanceNavigation({ ...input, offset: 1 }, facts);
+      expect(next.range).toEqual(current.nextRange);
+      expect(next.canNavigatePrevious).toBe(true);
+    },
+  );
+  it("bounds income-derived pay periods without assuming fourteen days", () => {
+    const incomeFacts = {
+      incomeDates: ["2026-11-01", "2026-12-01"],
+      earliestEventDate: "2026-11-01",
+    };
+    const result = reportBalanceNavigation(
+      {
+        period: "payperiod",
+        baseDate: "2026-11-09",
+        offset: 28,
+        forecastEnd: "2027-12-31",
+      },
+      incomeFacts,
+    );
+    expect(result.nextRange).toEqual({
+      start: "2029-03-20",
+      end: "2029-04-18",
+    });
+    expect(result.canNavigateNext).toBe(false);
+    expect(result.canNavigatePrevious).toBe(true);
+  });
+  it("includes a forecast-end start and stops as soon as the next start is later", () => {
+    const input = {
+      period: "daily",
+      baseDate: "2026-12-30",
+      offset: 0,
+      forecastEnd: "2026-12-31",
+    };
+    expect(reportBalanceNavigation(input, facts).canNavigateNext).toBe(true);
+    const final = reportBalanceNavigation({ ...input, offset: 1 }, facts);
+    expect(final.range).toEqual({ start: "2026-12-31", end: "2026-12-31" });
+    expect(final.canNavigateNext).toBe(false);
+  });
+  it("does not expose a nonexistent adjacent calendar period", () => {
+    const result = reportBalanceNavigation(
+      {
+        period: "yearly",
+        baseDate: "9999-12-30",
+        offset: 0,
+        forecastEnd: "9999-12-31",
+      },
+      facts,
+    );
+    expect(result.nextRange).toBeNull();
+    expect(result.canNavigateNext).toBe(false);
+  });
+  it("propagates malformed current options, facts and expired forecast horizons", () => {
+    const input = { ...options, forecastEnd: "2027-12-31" };
+    for (const invalid of [
+      null,
+      {},
+      { ...input, offset: -1 },
+      { ...input, forecastEnd: "2025-12-31" },
+      { ...input, forecastEnd: "bad" },
+      { ...input, extra: true },
+    ])
+      expect(() => reportBalanceNavigation(invalid, facts)).toThrow();
+    for (const invalid of [null, {}, { ...facts, incomeDates: ["bad"] }])
+      expect(() => reportBalanceNavigation(input, invalid)).toThrow();
   });
 });

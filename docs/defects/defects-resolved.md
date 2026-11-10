@@ -1,5 +1,65 @@
 # Resolved defects
 
+## D1474: Enlarged report labels are clipped by fixed drawing and navigation widths
+
+The synthetic layout comparison at a 393px viewport and 150% font scale shows
+clipped Y-axis currency labels with a fixed 70px axis and a clipped current
+period title. The reference navigator retains its complete title in the same
+fixture. Preserve `.local/report-ui/visual-first/`. Keep the Y-axis fixed during
+scrolling but measure its rendered labels, retaining 70px as a minimum; remeasure
+after font loading. Let the period control retain readable text and wrap when
+needed. Measured geometry, clipping and both-engine regression checks remain
+pending.
+
+Resolution: Measured rendered tick width with a 70px minimum, font/appearance remeasurement and wrapping titles preserve enlarged labels. Twelve synthetic visual pairs, the component font-ready regression and both-engine mounted DOM-bound checks pass. The failed WebKit locator bounds assertion and fitting DOM diagnostic remain preserved; the final assertion compares rendered DOM rectangles without a clipping tolerance. See [report UI evidence](../plans/migration/evidence/06.4-report-ui.md).
+
+## D1473: Reports parent-flow navigation collides with occurrence overlay removal
+
+The mounted account-and-parent editor case successfully commits an account
+balance, then opening the parent flow from an occurrence fails with a browser
+`removeChild` error and no parent dialog. Preserve the third browser run under
+`.local/report-ui/`. Reports opens the next overlay from the dismissal callback
+while the occurrence owner is still being removed. Stage the parent identity,
+wait for committed occurrence removal, and recheck the scoped flow collection
+before presenting its editor. Keep the shared mutation and dismissal contracts;
+both-engine parent-edit readback and cleanup evidence remains pending.
+
+The first deferred-parent attempt still fails. A DOM removal diagnostic shows
+Ionic removing the inline occurrence host before React removes its portal node;
+the vendor adapter restores only hosts that are still connected. The shared
+modal now schedules owner closure on a cancellable layout frame after Ionic's
+delegate restoration. Reports keeps the parent identity until occurrence removal
+commits and rechecks authority before opening. The focused Chromium account and
+parent-flow readback passes; complete shared-modal and both-engine checks remain
+pending. Preserve both diagnostic runs and the original failure.
+
+Resolution: StandardModalLayout defers owner closure to a cancellable layout frame after inline host restoration. Reports stages/rechecks the parent identity after occurrence removal. Both engines pass parent-flow SQL readback and discard cancellation; shared modal and mutation/recovery checks pass. See [report UI evidence](../plans/migration/evidence/06.4-report-ui.md).
+
+## D1472: Report preference failure is outside the active settings dialog
+
+Review of the mounted report settings finds that failed preference writes retain
+the prior value but render their error and retry only on the underlying page.
+The shared modal hides that page from interaction and accessibility while open.
+The initial browser case closes settings before asserting the error, so it does
+not cover this boundary. Expose the failure and bounded retry inside the active
+settings and period dialogs, retaining the page notice for splitter failures.
+Require retry without dismissing the dialog; regression evidence is pending.
+
+Resolution: The settings and period dialogs now contain the retained failure and bounded retry. Both-engine tests retry without dismissing either modal and assert no financial write. See [report UI evidence](../plans/migration/evidence/06.4-report-ui.md).
+
+## D1470: Reference balance navigation uses fourteen-day counts for income-derived pay periods
+
+The actual read-only Next callback counts pay periods as fourteen-day intervals,
+while report ranges follow supplied income dates. With a November 2026 base,
+monthly income anchors, a December 2027 forecast end and offset 28, the callback
+still enables Next even though the shared next range starts in March 2029.
+Preserve `.local/report-ui/reference-horizon-probe.json`; the reference is
+unchanged. Balance navigation must compare the actual adjacent period start with
+the finite forecast end, including empty forecasts, and retain current-period
+Previous behavior. Shared and mounted regression evidence remains pending.
+
+Resolution: Balance navigation compares the actual adjacent range start against the finite forecast end. Forty-one navigation cases and both-engine monthly-income/empty-period mounted regressions pass. See [report UI evidence](../plans/migration/evidence/06.4-report-ui.md).
+
 ## D1469: Report display rows leave nested open occurrences mutable
 
 The complete report forecast regression finds that report display rows freeze
@@ -29,6 +89,11 @@ and mounted regression evidence remain pending.
 
 Resolution: The shared balance-data dependency includes all visible accounts and carries preceding calculated balances through selected periods, including empty ranges. Fifteen new cases and all 2,555 units pass with per-file four-metric 100% coverage. Static/build/privacy and mutation smoke gates pass. This corrects replacement data preparation; mounted lines, legend and interaction regressions remain required before report acceptance. See [balance evidence](../plans/migration/evidence/06.4-report-balances.md).
 
+Mounted follow-up: the English/Spanish six-account, transfer-visibility and
+carried-empty-period checks pass in Chromium and WebKit, including lines, totals,
+legend details and committed edits. See
+[report UI evidence](../plans/migration/evidence/06.4-report-ui.md).
+
 ## D1467: Reference account-balance report silently limits starting totals and detail to five accounts
 
 Read-only chart review finds the ending total includes every visible account while
@@ -42,6 +107,11 @@ preserve transfer-aware shared balance arithmetic, without an arbitrary account
 cap. Replacement calculation, mounted chart and regression evidence remain pending.
 
 Resolution: The shared balance-data dependency includes all visible accounts and carries preceding calculated balances through selected periods, including empty ranges. Fifteen new cases and all 2,555 units pass with per-file four-metric 100% coverage. Static/build/privacy and mutation smoke gates pass. This corrects replacement data preparation; mounted lines, legend and interaction regressions remain required before report acceptance. See [balance evidence](../plans/migration/evidence/06.4-report-balances.md).
+
+Mounted follow-up: the English/Spanish six-account, transfer-visibility and
+carried-empty-period checks pass in Chromium and WebKit, including lines, totals,
+legend details and committed edits. See
+[report UI evidence](../plans/migration/evidence/06.4-report-ui.md).
 
 ## D1465: Reference reports replace archived labels and join recreated categories by name
 

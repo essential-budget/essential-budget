@@ -1194,6 +1194,7 @@ test("enlarged Spanish financial tabs keep complete labels and keyboard navigati
     commonEs.flows,
     commonEs.planner,
     commonEs.history,
+    commonEs.reports,
   ]);
   for (const label of await labels.all()) {
     await expect
@@ -1202,7 +1203,7 @@ test("enlarged Spanish financial tabs keep complete labels and keyboard navigati
       )
       .toBe(true);
   }
-  async function expectActiveTabBounds(tab: "planner" | "history") {
+  async function expectActiveTabBounds(tab: "planner" | "history" | "reports") {
     for (const width of [393, 1024, 393]) {
       await page.setViewportSize({ width, height: 900 });
       await expect
@@ -1238,6 +1239,42 @@ test("enlarged Spanish financial tabs keep complete labels and keyboard navigati
   await expect(page.getByTestId("history-empty")).toBeVisible();
   await expect(history).toHaveAttribute("aria-selected", "true");
   await expectActiveTabBounds("history");
+  const reports = page.getByRole("tab", {
+    name: commonEs.reports,
+    exact: true,
+  });
+  await reports.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(new RegExp(`/budgets/${budget}/reports$`));
+  await expect(page.locator("path.report-balance-series")).toHaveCount(3);
+  await expect(reports).toHaveAttribute("aria-selected", "true");
+  await expectActiveTabBounds("reports");
+  await expect
+    .poll(async () => {
+      const axis = page.locator(".report-balance-chart-axis");
+      const bounds = await axis.evaluate((element) => {
+        const rect = element.getBoundingClientRect();
+        return { left: rect.left, right: rect.right };
+      });
+      const labels = await axis.locator(".tick text").all();
+      if (labels.length === 0) return false;
+      for (const label of labels) {
+        const box = await label.evaluate((element) => {
+          const rect = element.getBoundingClientRect();
+          return { left: rect.left, right: rect.right };
+        });
+        if (box.left < bounds.left || box.right > bounds.right) return false;
+      }
+      return true;
+    })
+    .toBe(true);
+  await expect
+    .poll(() =>
+      page
+        .getByRole("button", { name: commonEs.reportChangePeriod, exact: true })
+        .evaluate((button) => button.scrollWidth <= button.clientWidth),
+    )
+    .toBe(true);
   const planner = page.getByRole("tab", {
     name: commonEs.planner,
     exact: true,

@@ -1,5 +1,29 @@
 # Migration session checkpoint
 
+## Account-balance reports verified; continue category breakdown (2026-11-09)
+
+Based on **c52279c** on **feature/schedule-timing**. The
+[report UI evidence](evidence/06.4-report-ui.md) records the actual unit, pure
+coverage, static/build, browser, smoke and layout scopes. Frontend is **0.0.126**;
+shared/hosted migrations remain **0152 / 0153**. Phase 06.4 remains In progress;
+no whole acceptance row advances. Private evidence and bindings remain under
+`.local/report-ui/`. D1470/D1472/D1473/D1474 are corrected; D1471/D1475 retain
+broader fixture obligations. Next unused defect D1476.
+
+**Exact next action:** port the retained category breakdown through the existing
+Reports lifetime and shared report aggregation/display contracts. Inspect the
+reference hierarchy and event/History selection behavior read-only, preserve
+settings, keyboard/selection geometry and committed/frozen inspection, and add
+only dependencies with actual consumers. Reuse StandardModalLayout, ReportLayout,
+ReportPeriodNavigator and the existing scoped preferences/occurrence owner. Then
+continue unresolved expenses, cashflow bars/Sankey and encrypted spreadsheet/PDF
+delivery; no plaintext export bypass or fake later-feature controls.
+
+Preserve A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10.
+Continue website/PWA before desktop; GCP and deferred desktop validation remain
+non-blockers. No remote action is authorized. Do not rerun completed one-shot
+finalizers.
+
 ## Complete report forecast verified; mount retained charts (2026-11-09)
 
 Based on **57e985d** on **feature/schedule-timing**. The

@@ -29,6 +29,7 @@ import { CategoriesView } from "./CategoriesView.js";
 import { FlowsView } from "./FlowsView.js";
 import { PlannerView } from "./PlannerView.js";
 import { HistoryView } from "./HistoryView.js";
+import { ReportsView } from "./ReportsView.js";
 import { AccountsView } from "./AccountsView.js";
 
 function ActiveFinancial({
@@ -42,7 +43,14 @@ function ActiveFinancial({
   ready: ReturnType<BrowserSession["ready"]>;
   budgetId: string;
   active: boolean;
-  kind: "accounts" | "categories" | "flows" | "planner" | "history" | "open";
+  kind:
+    | "accounts"
+    | "categories"
+    | "flows"
+    | "planner"
+    | "history"
+    | "reports"
+    | "open";
 }) {
   const {
     budgetEntry,
@@ -225,7 +233,9 @@ function ActiveFinancial({
       <AppHeader
         featureName={t(kind === "open" ? "openBudget" : kind)}
         contextName={budget?.name}
-        {...(kind === "open" ? {} : { onSearch: setQuery })}
+        {...(kind === "open" || kind === "reports"
+          ? {}
+          : { onSearch: setQuery })}
         searchQuery={query}
         filteredCount={filteredCount}
         additionalToolbar={
@@ -242,7 +252,8 @@ function ActiveFinancial({
                     next === "categories" ||
                     next === "flows" ||
                     next === "planner" ||
-                    next === "history") &&
+                    next === "history" ||
+                    next === "reports") &&
                   next !== kind
                 )
                   navigate(`/budgets/${budgetId}/${next}`);
@@ -262,6 +273,9 @@ function ActiveFinancial({
               </IonSegmentButton>
               <IonSegmentButton value="history">
                 <IonLabel>{t("history")}</IonLabel>
+              </IonSegmentButton>
+              <IonSegmentButton value="reports">
+                <IonLabel>{t("reports")}</IonLabel>
               </IonSegmentButton>
             </IonSegment>
           )
@@ -352,6 +366,17 @@ function ActiveFinancial({
               query={query}
               onFilteredCount={setFilteredCount}
             />
+          ) : kind === "reports" ? (
+            <ReportsView
+              controller={controller}
+              key={budgetId + ":" + entry.entry!.scopeRevision}
+              store={occurrenceOwner.collection!}
+              accountStore={accountOwner.collection!}
+              categoryStore={categoryOwner.collection!}
+              flowStore={flowOwner.collection!}
+              convergence={occurrenceOwner.convergence}
+              currency={budget.currency}
+            />
           ) : kind === "history" ? (
             <HistoryView
               controller={controller}
@@ -391,7 +416,9 @@ function ActiveFinancial({
                         ? "flowOpening"
                         : kind === "history"
                           ? "historyOpening"
-                          : "plannerOpening",
+                          : kind === "reports"
+                            ? "reportsOpening"
+                            : "plannerOpening",
               )}
             />
           )
@@ -409,7 +436,14 @@ function FinancialSession({
   controller: BrowserSession;
   budgetId: string;
   active: boolean;
-  kind: "accounts" | "categories" | "flows" | "planner" | "history" | "open";
+  kind:
+    | "accounts"
+    | "categories"
+    | "flows"
+    | "planner"
+    | "history"
+    | "reports"
+    | "open";
 }) {
   const state = useBrowserSnapshot(controller);
   const { t } = useTranslation();
@@ -434,7 +468,14 @@ function FinancialSession({
 export function FinancialPage({
   kind,
 }: {
-  kind: "accounts" | "categories" | "flows" | "planner" | "history" | "open";
+  kind:
+    | "accounts"
+    | "categories"
+    | "flows"
+    | "planner"
+    | "history"
+    | "reports"
+    | "open";
 }) {
   const browser = useBrowserSession();
   const { budgetId } = useParams<{ budgetId: string }>();

@@ -1,5 +1,18 @@
 # Migration execution guide
 
+The [06.4 mounted account-balance reports](evidence/06.4-report-ui.md) add
+retained period controls, all-account/carried balances, shared committed editors,
+responsive details, D3 interactions and scoped settings with retry. Frontend is
+**0.0.126**; shared/hosted migrations remain **0152 / 0153**. All **2,581 units/239
+files**, **252 pure files at per-file four-metric 100%**, **seventeen static/build
+tasks**, including **53 components**, **twenty Chromium/WebKit report/regression
+cases** and **twenty Chromium mutation/recovery smoke cases** pass. Twelve matched
+synthetic layout pairs retain geometry with documented control adaptations.
+Inventory is **1,627 handwritten files**. D1471/D1475 retain broader fixture work;
+D613's existing tooling advisories remain open. Continue category/unresolved/cashflow
+charts, frozen History inspection and encrypted downloads, preserving manual/bulk
+and banking dependencies. Phase 06.4 remains In progress; no whole row advances.
+
 The [06.4 complete report forecast](evidence/06.4-report-forecast.md) composes
 finite open events, all retained History, unfiltered date facts, frozen labels
 and reusable balances through the existing shared owner. D1469's mutable nested

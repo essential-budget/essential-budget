@@ -6458,5 +6458,53 @@
   "packages/core/tests/report-forecast.unit.test.ts": {
     "kind": "test",
     "reason": "Verifies complete report composition, archived and moved-in anchors, overdue bills, shared receipt/draft fencing, immutable data and reusable period selection"
+  },
+  "apps/web/src/reports/ReportPeriodNavigator.tsx": {
+    "kind": "component",
+    "reason": "Retained report controls and measured lifecycle with scoped preference callbacks, component and browser validation"
+  },
+  "apps/web/src/reports/ReportLayout.tsx": {
+    "kind": "component",
+    "reason": "Retained report controls and measured lifecycle with scoped preference callbacks, component and browser validation"
+  },
+  "apps/web/src/reports/chart-layout.ts": {
+    "kind": "pure",
+    "reason": "Measured report splitter bounds and safe prepared-balance drawing domains without financial recalculation"
+  },
+  "apps/web/tests/report-layout.unit.test.ts": {
+    "kind": "test",
+    "reason": "Verifies report splitter reachability, collapse and balance drawing bounds including large and extreme values"
+  },
+  "apps/web/src/reports/AccountBalanceChart.tsx": {
+    "kind": "component",
+    "reason": "Measured D3 rendering and pointer/keyboard lifecycle over prepared immutable balance data; component and browser validation"
+  },
+  "apps/web/src/ReportsPage.tsx": {
+    "kind": "component",
+    "reason": "Mounted report route and shared collection, preference and editor orchestration; component and browser validation"
+  },
+  "apps/web/src/ReportsView.tsx": {
+    "kind": "component",
+    "reason": "Mounted report route and shared collection, preference and editor orchestration; component and browser validation"
+  },
+  "apps/web/src/reports/useReportZoom.ts": {
+    "kind": "effect",
+    "reason": "Mounted D3 wheel/pinch lifecycle and committed-layout scroll coordination; component and browser validation"
+  },
+  "scripts/browser/reports.spec.ts": {
+    "kind": "test",
+    "reason": "Mounted bilingual report behavior, shared editor SQL readback, scoped authority and chart lifecycle regression checks."
+  },
+  "apps/web/tests/report-chart.component.test.tsx": {
+    "kind": "test",
+    "reason": "Mounted chart observation, delayed font cleanup, hidden focus and committed redraw lifecycle regressions."
+  },
+  "scripts/browser/date-clock-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Browser-only fixed wall clock preserves native Date subclass construction and real timer behavior."
+  },
+  "apps/web/src/reports/AccountBalanceLegend.tsx": {
+    "kind": "component",
+    "reason": "Localized account and transfer detail presentation, accessible disclosure and shared editor actions; balances remain shared prepared values."
   }
 }

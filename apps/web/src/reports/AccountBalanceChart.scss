@@ -1,0 +1,96 @@
+.report-balance-chart {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+
+  &-axis {
+    flex-shrink: 0;
+  }
+
+  &-scroll {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: auto;
+  }
+
+  svg {
+    display: block;
+    font: inherit;
+  }
+
+  .tick text {
+    font-family: inherit;
+    font-size: 0.8125rem;
+    fill: var(--ion-text-color);
+  }
+
+  .domain,
+  .tick line {
+    stroke: var(--ion-color-medium);
+  }
+
+  .report-balance-grid line {
+    stroke: var(--ion-border-color, #aaa);
+    stroke-dasharray: 3 3;
+    stroke-width: 1;
+    opacity: 0.4;
+  }
+
+  .report-balance-series {
+    stroke-width: 2.5;
+  }
+
+  .report-balance-series-total {
+    stroke-width: 3.5;
+    stroke-dasharray: 6 3;
+  }
+
+  .report-balance-crosshair {
+    stroke: var(--ion-text-color);
+    stroke-dasharray: 3 3;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .report-balance-focus {
+    stroke: var(--ion-background-color);
+    stroke-width: 2;
+    pointer-events: none;
+  }
+
+  &-tooltip {
+    position: absolute;
+    right: 1rem;
+    top: 0.5rem;
+    max-width: calc(100% - 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--ion-background-color);
+    border: 1px solid var(--ion-color-medium);
+    border-radius: 4px;
+    pointer-events: none;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+
+  &-empty {
+    position: absolute;
+    inset: 0;
+    padding: 1rem;
+    background: var(--ion-background-color);
+  }
+
+  &-help {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
