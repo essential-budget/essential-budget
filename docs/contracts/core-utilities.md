@@ -1,5 +1,15 @@
 # Core utility contracts
 
+## Implemented report routes
+
+`readReportRoute` recognizes strict budget UUID routes for generic Reports,
+Account Balances and Category Breakdown. `reportNavigationPattern` admits the
+same implemented pages and optional queries for the static offline shell while
+excluding API, archive, auth, unknown reports and deeper paths. The platform
+reexports a lean subpath for service-worker use. Financial membership, hierarchy,
+period navigation and amounts continue through the existing shared utilities.
+See [category UI verification](../plans/migration/evidence/06.4-report-category-ui.md).
+
 ## Category report display projection
 
 `projectCategoryReport` selects semantic hierarchy levels and individual events

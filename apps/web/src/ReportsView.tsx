@@ -18,20 +18,26 @@ import {
   refreshOutline,
   addOutline,
   removeOutline,
+  barChartOutline,
+  pencilOutline,
+  trashOutline,
+  checkmarkOutline,
+  walletOutline,
 } from "ionicons/icons";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
 import {
   DateUtils,
   prepareReportForecast,
   reportBalanceNavigation,
+  reportNavigation,
+  readReportRoute,
+  prepareCategoryReport,
+  projectCategoryReport,
   reportBalancePeriod,
   plannerForecastEnd,
   defaultAccountColor,
-  transactionFormBaseline,
-  budgetOccurrencesSchema,
-  plannerPeriodUnits,
   errorTranslationKey,
-  platformError,
   type BrowserSession,
   type BudgetOccurrenceCollection,
   type AccountCollection,
@@ -39,11 +45,6 @@ import {
   type FlowCollection,
   type CollectionConvergence,
   type SavedChartPreferences,
-  type AccountEntity,
-  type FlowEntity,
-  type BudgetOccurrences,
-  type TransactionFormBaseline,
-  type PlannerOccurrenceRow,
 } from "@essential-budget/platform";
 import { useLocaleSession } from "./LocaleProvider.js";
 import { useApiRequest } from "./useApiRequest.js";
@@ -52,9 +53,12 @@ import { Toolbar } from "./components/Toolbar.js";
 import { IconButton } from "./components/IconButton.js";
 import { DelayedSpinner } from "./components/DelayedSpinner.js";
 import { StandardModalLayout } from "./StandardModalLayout.js";
-import { AccountFormDialog } from "./AccountFormDialog.js";
-import { FlowFormDialog } from "./FlowFormDialog.js";
-import { OccurrenceFormDialog } from "./OccurrenceFormDialog.js";
+import { CategoryReportChart } from "./reports/CategoryReportChart.js";
+import { CategoryReportLegend } from "./reports/CategoryReportLegend.js";
+import {
+  categoryChartColors,
+  findCategoryNode,
+} from "./reports/category-chart.js";
 import { ReportPeriodNavigator } from "./reports/ReportPeriodNavigator.js";
 import { ReportLayout } from "./reports/ReportLayout.js";
 import { AccountBalanceLegend } from "./reports/AccountBalanceLegend.js";
@@ -62,11 +66,15 @@ import {
   AccountBalanceChart,
   type BalanceChartFocus,
 } from "./reports/AccountBalanceChart.js";
+import { useReportEditors } from "./reports/useReportEditors.js";
 import "./ReportsView.scss";
 import { useReportZoom } from "./reports/useReportZoom.js";
 
 type ChartChoices = Extract<SavedChartPreferences, { version: 1 }>;
 const noHidden = Object.freeze([]);
+const noCategoryChoices: NonNullable<ChartChoices["category"]> = Object.freeze(
+  {},
+);
 function PreferenceFailure({ retry }: { retry(): void }) {
   const { t } = useTranslation();
   return (
@@ -135,24 +143,57 @@ export function ReportsView({
     };
   }, [session.timeZone]);
   const saved = preferences.chartPreferences ?? {};
+  const location = useLocation();
+  const routeReport = readReportRoute(location.pathname)?.reportId;
+  const storedReport = "report" in saved ? saved.report : undefined;
+  const reportId =
+    routeReport === "category" || routeReport === "account-balance"
+      ? routeReport
+      : storedReport === "category"
+        ? "category"
+        : "account-balance";
+  useEffect(() => {
+    if (routeReport !== reportId)
+      navigate(`/budgets/${state.budgetId}/reports/${reportId}`, true);
+  }, [routeReport, reportId, state.budgetId, navigate]);
+  const categoryChoices =
+    "category" in saved
+      ? (saved.category ?? noCategoryChoices)
+      : noCategoryChoices;
   const period =
     "period" in saved ? (saved.period ?? "payperiod") : "payperiod";
   const hidden =
-    "accountBalance" in saved
-      ? (saved.accountBalance?.hiddenAccounts ?? noHidden)
-      : noHidden;
+    reportId === "category"
+      ? "hiddenAccounts" in categoryChoices
+        ? (categoryChoices.hiddenAccounts ?? noHidden)
+        : noHidden
+      : "accountBalance" in saved
+        ? (saved.accountBalance?.hiddenAccounts ?? noHidden)
+        : noHidden;
   const legend = "legend" in saved ? saved.legend : undefined;
   const planner = preferences.plannerPreferences ?? {};
   const until = plannerForecastEnd(
     today,
     "forecastYears" in planner ? (planner.forecastYears ?? 1) : 1,
   );
-  const [selection, setSelection] = useState({ period, until, offset: 0 });
+  const [selection, setSelection] = useState({
+    reportId,
+    period,
+    until,
+    offset: 0,
+  });
   const offset =
-    selection.period === period && selection.until === until
+    selection.reportId === reportId &&
+    selection.period === period &&
+    selection.until === until
       ? selection.offset
       : 0;
   const [settings, setSettings] = useState(false);
+  const [reportPicker, setReportPicker] = useState(false);
+  const pendingReport = useRef<"account-balance" | "category" | null>(null);
+  const [categoryKey, setCategoryKey] = useState<string | null>(null);
+  const [categoryHover, setCategoryHover] = useState<string | null>(null);
+
   const zoom = useReportZoom();
   const [focus, setFocus] = useState<BalanceChartFocus | null>(null);
   const focusChart = useCallback(
@@ -171,16 +212,18 @@ export function ReportsView({
   } | null>(null);
   const savePreference = (
     change: (value: ChartChoices) => ChartChoices,
+    onSaved?: () => void,
   ): boolean => {
     try {
       const current = session.getPreferences().chartPreferences ?? {};
       session.saveChartPreferences(change({ ...current, version: 1 }));
       setPreferenceFailure(null);
+      onSaved?.();
       return true;
     } catch {
       setPreferenceFailure({
         retry: () => {
-          savePreference(change);
+          savePreference(change, onSaved);
         },
       });
       return false;
@@ -205,6 +248,41 @@ export function ReportsView({
   const selected = useMemo(() => {
     try {
       if (!prepared.value) return { value: null, error: null };
+      if (reportId === "category") {
+        const navigation = reportNavigation(
+          {
+            openOccurrences: prepared.value.openOccurrences,
+            history: prepared.value.history,
+          },
+          {
+            period,
+            baseDate: today,
+            offset,
+            dataType: "expenses",
+            checkFutureData: true,
+          },
+          prepared.value.dateFacts,
+        );
+        const source = prepareCategoryReport(prepared.value, {
+          range: navigation.range,
+          locale: preferences.formatLocale,
+          hiddenAccounts: hidden,
+        });
+        const display = {
+          displayLevels: categoryChoices.displayLevels,
+          showIndividualEvents: categoryChoices.showIndividualEvents,
+          includeEventName: categoryChoices.includeEventName,
+        };
+        return {
+          value: {
+            navigation,
+            category: projectCategoryReport(source, display),
+            colors: categoryChartColors(source, dark),
+            balances: null,
+          },
+          error: null,
+        };
+      }
       const navigation = reportBalanceNavigation(
         { period, baseDate: today, offset, forecastEnd: until },
         prepared.value.dateFacts,
@@ -214,12 +292,18 @@ export function ReportsView({
         locale: preferences.formatLocale,
         hiddenAccounts: hidden,
       });
-      return { value: { navigation, balances }, error: null };
+      return {
+        value: { navigation, balances, category: null, colors: null },
+        error: null,
+      };
     } catch (error) {
       return { value: null, error };
     }
   }, [
     prepared.value,
+    reportId,
+    categoryChoices,
+    dark,
     period,
     today,
     offset,
@@ -237,27 +321,25 @@ export function ReportsView({
       ),
     [prepared.value, dark],
   );
-  const [account, setAccount] = useState<Readonly<AccountEntity> | null>(null);
-  const [flow, setFlow] = useState<Readonly<FlowEntity> | null>(null);
-  const [parentFlowId, setParentFlowId] = useState<string | null>(null);
-  const [editing, setEditing] = useState<{
-    original: BudgetOccurrences;
-    transactions: TransactionFormBaseline;
-    period: PlannerOccurrenceRow["badgePeriod"];
-  } | null>(null);
   const [inspect, setInspect] = useState<{
     focus: BalanceChartFocus;
     open: boolean;
   } | null>(null);
   const pendingInspect = useRef<string | null>(null);
-  const [editorClosed, setEditorClosed] = useState(0);
+  const error = prepared.error ?? selected.error ?? state.error;
+  const balances = selected.value?.balances;
+  const categoryReport = selected.value?.category;
+  const categoryChosen = categoryReport
+    ? findCategoryNode(categoryReport.nodes, categoryKey)
+    : null;
   useEffect(() => {
-    if (editorClosed === 0) return;
-    const frame = requestAnimationFrame(() => {
-      void request(store.refresh, { context: t("reportsRefresh") });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [editorClosed, request, store, t]);
+    setCategoryKey(null);
+    setCategoryHover(null);
+  }, [reportId, period, offset]);
+  useEffect(() => {
+    if (categoryKey && !categoryChosen) setCategoryKey(null);
+  }, [categoryKey, categoryChosen]);
+  const navigation = selected.value?.navigation;
   const blocked =
     state.closed ||
     state.status !== "ready" ||
@@ -266,87 +348,26 @@ export function ReportsView({
     state.error !== null ||
     state.pending.length > 0 ||
     state.scopeRevision < state.latestRevision;
-  const openOccurrence = (key: string) => {
-    if (blocked) return;
-    void request(
-      async () => {
-        const current = store.getSnapshot();
-        if (current.closed || current.permission === null)
-          throw platformError("denied");
-        if (
-          current.refreshing ||
-          current.error ||
-          current.recoveryError ||
-          current.pending.length ||
-          current.scopeRevision < current.latestRevision
-        )
-          throw platformError("retry_later");
-        const row = prepared.value?.rows.find(
-          (value) => value.kind === "occurrence" && value.key === key,
-        );
-        if (!row || row.kind !== "occurrence") throw platformError("not_found");
-        const original = budgetOccurrencesSchema.parse(current.data),
-          occurrence = row.occurrence;
-        const transactions = transactionFormBaseline(original, {
-          budgetId: current.budgetId,
-          flowId: occurrence.flowId,
-          scheduleId: occurrence.scheduleId,
-          position: occurrence.position,
-          dueDate: occurrence.dueDate,
-        });
-        const days = occurrence.period
-          ? DateUtils.getDaysDifference(
-              occurrence.period.end,
-              occurrence.period.start,
-            ) + 1
-          : 0;
-        setEditing({
-          original,
-          transactions,
-          period: days > 1 ? plannerPeriodUnits(days) : null,
-        });
-      },
-      {
-        context: t(
-          state.permission === "view" ? "viewOccurrence" : "editOccurrence",
-        ),
-      },
-    );
-  };
-  const openAccount = (id: string) => {
-    const current = accountStore.getSnapshot();
-    if (
-      current.closed ||
-      current.permission === null ||
-      current.recoveryError ||
-      current.pending.length
-    )
-      return;
-    const row = current.confirmed.find((value) => value.id === id);
-    if (row) setAccount(row);
-  };
-  useEffect(() => {
-    if (!parentFlowId || editing) return;
-    const frame = requestAnimationFrame(() => {
-      const current = flowStore.getSnapshot();
-      if (
-        !current.closed &&
-        current.permission !== null &&
-        !current.recoveryError &&
-        !current.pending.length
-      ) {
-        const row = current.confirmed.find(
-          (value) => value.id === parentFlowId,
-        );
-        if (row) setFlow(row);
-      }
-      setParentFlowId(null);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [parentFlowId, editing, flowStore]);
-  const error = prepared.error ?? selected.error ?? state.error;
-  const balances = selected.value?.balances;
-  const navigation = selected.value?.navigation;
+  const writable = state.permission === "owner" || state.permission === "edit";
+  const chosenEvent =
+    categoryChosen?.kind === "event" ? categoryChosen.events[0]! : null;
+  const editors = useReportEditors({
+    controller,
+    store,
+    accountStore,
+    categoryStore,
+    flowStore,
+    currency,
+    dark,
+    forecast: prepared.value,
+  });
+  const {
+    openOccurrence,
+    openAccount,
+    openCategoryNode,
+    openResolution,
+    createFlow,
+  } = editors;
   const inspectRows = inspect
     ? (prepared.value?.rows.filter(
         (row) =>
@@ -360,8 +381,17 @@ export function ReportsView({
   return (
     <div className="page-layout reports-page">
       <Toolbar className="reports-toolbar">
+        <IconButton
+          ionIcon={barChartOutline}
+          ariaLabel={t("reportSelect")}
+          onClick={() => setReportPicker(true)}
+        />
         <span className="eb-toolbar-title" role="heading" aria-level={2}>
-          {t("reportAccountBalances")}
+          {t(
+            reportId === "category"
+              ? "reportCategory"
+              : "reportAccountBalances",
+          )}
         </span>
         {navigation && (
           <ReportPeriodNavigator
@@ -380,25 +410,83 @@ export function ReportsView({
               )
             }
             onPrevious={() => {
-              setSelection({ period, until, offset: offset - 1 });
+              setSelection({ reportId, period, until, offset: offset - 1 });
               focusChart(null);
             }}
             onNext={() => {
-              setSelection({ period, until, offset: offset + 1 });
+              setSelection({ reportId, period, until, offset: offset + 1 });
               focusChart(null);
             }}
             onToday={() => {
-              setSelection({ period, until, offset: 0 });
+              setSelection({ reportId, period, until, offset: 0 });
               focusChart(null);
             }}
             onPeriod={(value) => {
               if (!savePreference((current) => ({ ...current, period: value })))
                 return false;
-              setSelection({ period: value, until, offset: 0 });
+              setSelection({ reportId, period: value, until, offset: 0 });
               focusChart(null);
               return true;
             }}
           />
+        )}
+        {reportId === "category" && (
+          <div className="report-category-actions">
+            <IconButton
+              ionIcon={addOutline}
+              ariaLabel={t("createFlow")}
+              disabled={Boolean(blocked) || !writable}
+              onClick={createFlow}
+            />
+            <IconButton
+              ionIcon={walletOutline}
+              ariaLabel={t("addTransaction")}
+              disabled={
+                Boolean(blocked) ||
+                !writable ||
+                chosenEvent?.kind !== "occurrence"
+              }
+              onClick={() => {
+                if (chosenEvent?.kind === "occurrence")
+                  openOccurrence(chosenEvent.key, true);
+              }}
+            />
+            <IconButton
+              ionIcon={checkmarkOutline}
+              ariaLabel={t("resolveOccurrence")}
+              disabled={
+                Boolean(blocked) ||
+                !writable ||
+                chosenEvent?.kind !== "occurrence"
+              }
+              onClick={() => {
+                if (categoryChosen) openResolution(categoryChosen, "resolve");
+              }}
+            />
+            <IconButton
+              ionIcon={pencilOutline}
+              ariaLabel={t("reportOpenSelection")}
+              disabled={Boolean(blocked) || !categoryChosen}
+              onClick={() => {
+                if (categoryChosen) openCategoryNode(categoryChosen);
+              }}
+            />
+            <IconButton
+              ionIcon={trashOutline}
+              ariaLabel={t("reportDeleteSelection")}
+              disabled={
+                Boolean(blocked) ||
+                !writable ||
+                !categoryChosen ||
+                (categoryChosen.kind === "event"
+                  ? chosenEvent?.kind !== "occurrence"
+                  : !categoryChosen.liveId)
+              }
+              onClick={() => {
+                if (categoryChosen) openCategoryNode(categoryChosen, true);
+              }}
+            />
+          </div>
         )}
         <div className="eb-toolbar-right">
           <IconButton
@@ -460,7 +548,54 @@ export function ReportsView({
           </IonButton>
         </div>
       )}
-      {balances && prepared.value ? (
+      {categoryReport && selected.value?.colors ? (
+        <ReportLayout
+          className="report-layout-category"
+          width={legend?.width ?? 400}
+          height={legend?.height ?? 200}
+          onSaveSize={(value) =>
+            savePreference((current) => ({ ...current, legend: value }))
+          }
+          legend={
+            <CategoryReportLegend
+              fontScale={preferences.fontScale ?? 1}
+              report={categoryReport}
+              colors={selected.value.colors}
+              currency={currency}
+              locale={preferences.formatLocale}
+              selected={categoryChosen}
+              hovered={categoryHover}
+              onHover={setCategoryHover}
+              onSelect={(node) =>
+                setCategoryKey(node.key === categoryKey ? null : node.key)
+              }
+              onOpen={openCategoryNode}
+            />
+          }
+        >
+          <CategoryReportChart
+            fontScale={preferences.fontScale ?? 1}
+            report={categoryReport}
+            colors={selected.value.colors}
+            currency={currency}
+            locale={preferences.formatLocale}
+            dark={dark}
+            zoom={zoom.level}
+            selected={categoryChosen}
+            hovered={categoryHover}
+            onHover={setCategoryHover}
+            onSelect={(node) =>
+              setCategoryKey(node.key === categoryKey ? null : node.key)
+            }
+            onOpen={openCategoryNode}
+            onClear={() => {
+              setCategoryKey(null);
+              setCategoryHover(null);
+            }}
+            onScrollContainer={zoom.attach}
+          />
+        </ReportLayout>
+      ) : balances && prepared.value ? (
         <ReportLayout
           width={legend?.width ?? 400}
           height={legend?.height ?? 200}
@@ -501,6 +636,45 @@ export function ReportsView({
         !error && <DelayedSpinner inline message={t("reportsOpening")} />
       )}
       <StandardModalLayout
+        isOpen={reportPicker}
+        title={t("reportSelect")}
+        onClose={() => {
+          setReportPicker(false);
+          const value = pendingReport.current;
+          pendingReport.current = null;
+          if (value) navigate(`/budgets/${state.budgetId}/reports/${value}`);
+        }}
+      >
+        {preferenceFailure && (
+          <PreferenceFailure retry={preferenceFailure.retry} />
+        )}
+        <IonList>
+          {(["account-balance", "category"] as const).map((value) => (
+            <IonItem
+              key={value}
+              button
+              onClick={() => {
+                savePreference(
+                  (current) => ({ ...current, report: value }),
+                  () => {
+                    pendingReport.current = value;
+                    setReportPicker(false);
+                  },
+                );
+              }}
+            >
+              <IonLabel>
+                {t(
+                  value === "category"
+                    ? "reportCategory"
+                    : "reportAccountBalances",
+                )}
+              </IonLabel>
+            </IonItem>
+          ))}
+        </IonList>
+      </StandardModalLayout>
+      <StandardModalLayout
         isOpen={settings}
         title={t("reportSettings")}
         onClose={() => setSettings(false)}
@@ -525,6 +699,67 @@ export function ReportsView({
             onClick={() => zoom.change(zoom.level + 0.25)}
           />
         </div>
+        {categoryReport && (
+          <IonList>
+            {(
+              [
+                ["accounts", "reportShowAccounts"],
+                ["categories", "reportShowCategories"],
+                ["subcategories", "reportShowSubcategories"],
+                ["items", "reportShowFlows"],
+              ] as const
+            ).map(([key, label]) => (
+              <IonItem key={key}>
+                <IonCheckbox
+                  checked={categoryReport.levels[key]}
+                  onIonChange={(event) => {
+                    const value = event.detail.checked;
+                    savePreference((current) => ({
+                      ...current,
+                      category: {
+                        ...current.category,
+                        displayLevels: {
+                          ...current.category?.displayLevels,
+                          [key]: value,
+                        },
+                      },
+                    }));
+                  }}
+                >
+                  {t(label)}
+                </IonCheckbox>
+              </IonItem>
+            ))}
+            {(
+              [
+                ["showIndividualEvents", "reportShowEvents"],
+                ["includeEventName", "reportIncludeEventName"],
+              ] as const
+            ).map(([key, label]) => (
+              <IonItem key={key}>
+                <IonCheckbox
+                  checked={categoryReport[key]}
+                  onIonChange={(event) => {
+                    const value = event.detail.checked;
+                    savePreference((current) => ({
+                      ...current,
+                      category: { ...current.category, [key]: value },
+                    }));
+                  }}
+                >
+                  {t(label)}
+                </IonCheckbox>
+              </IonItem>
+            ))}
+            <IonButton
+              onClick={() =>
+                savePreference((current) => ({ ...current, category: {} }))
+              }
+            >
+              {t("reportResetCategory")}
+            </IonButton>
+          </IonList>
+        )}
         <h3>{t("reportVisibleAccounts")}</h3>
         <IonList>
           {prepared.value?.accounts.map((row) => (
@@ -542,11 +777,17 @@ export function ReportsView({
                   const visible = event.detail.checked;
                   savePreference((current) => ({
                     ...current,
-                    accountBalance: {
-                      ...current.accountBalance,
+                    [reportId === "category" ? "category" : "accountBalance"]: {
+                      ...current[
+                        reportId === "category" ? "category" : "accountBalance"
+                      ],
                       hiddenAccounts: [
                         ...(
-                          current.accountBalance?.hiddenAccounts ?? []
+                          current[
+                            reportId === "category"
+                              ? "category"
+                              : "accountBalance"
+                          ]?.hiddenAccounts ?? []
                         ).filter(
                           (value) =>
                             value.budgetId !== row.budgetId ||
@@ -609,49 +850,7 @@ export function ReportsView({
           )}
         </StandardModalLayout>
       )}
-      {account && (
-        <AccountFormDialog
-          store={accountStore}
-          account={account}
-          currency={currency}
-          onClose={() => {
-            setAccount(null);
-            setEditorClosed((value) => value + 1);
-          }}
-        />
-      )}
-      {flow && (
-        <FlowFormDialog
-          controller={controller}
-          store={flowStore}
-          accountStore={accountStore}
-          categoryStore={categoryStore}
-          flow={flow}
-          currency={currency}
-          dark={dark}
-          onClose={() => {
-            setFlow(null);
-            setEditorClosed((value) => value + 1);
-          }}
-        />
-      )}
-      {editing && (
-        <OccurrenceFormDialog
-          store={store}
-          baseline={editing.transactions.occurrence}
-          original={editing.original}
-          transactionBaseline={editing.transactions}
-          period={editing.period}
-          currency={currency}
-          onClose={() => {
-            setEditing(null);
-            setEditorClosed((value) => value + 1);
-          }}
-          onParent={() =>
-            setParentFlowId(editing.transactions.occurrence.flowId)
-          }
-        />
-      )}
+      {editors.dialogs}
     </div>
   );
 }

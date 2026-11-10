@@ -2,6 +2,31 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  reportSelect: "Select Report",
+  reportCategory: "Category Breakdown",
+  reportShowAccounts: "Show Accounts",
+  reportShowCategories: "Show Categories",
+  reportShowSubcategories: "Show Subcategories",
+  reportShowFlows: "Show Flows",
+  reportShowEvents: "Show Individual Events",
+  reportIncludeEventName: "Include Event Names",
+  reportResetCategory: "Reset Category Settings",
+  reportOpenSelection: "Open Selected Item",
+  reportDeleteSelection: "Delete Selected Item",
+  reportExpandGroup: "Expand {{name}}",
+  reportCollapseGroup: "Collapse {{name}}",
+  reportCollapsedAmount:
+    "{{amount}} belongs to groups hidden by these display levels.",
+  reportRecordedGroup: "Choose a recorded event to inspect its saved details.",
+  reportCategoryHidden: "Choose at least one display level in Report Settings.",
+  reportCategoryNoLevels:
+    "No expenses have one of the selected display levels. Choose more levels in Report Settings.",
+  reportCategoryZero:
+    "These events total zero. Their details are available in the report legend.",
+  reportCategoryEmpty: "No expenses in this period for the visible accounts.",
+  reportCategoryKeyboardHelp:
+    "Tab to a segment and press Enter or Space to select it. Use Open Selected Item to inspect or edit. Press Escape to clear selection. Double-click or double-tap a segment to open it.",
+
   reportSettings: "Report Settings",
   reportVisibleAccounts: "Visible Accounts",
   reportOpenAccount: "Open Account: {{name}}",
@@ -1176,6 +1201,34 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  reportSelect: "Seleccionar informe",
+  reportCategory: "Desglose por categoría",
+  reportShowAccounts: "Mostrar cuentas",
+  reportShowCategories: "Mostrar categorías",
+  reportShowSubcategories: "Mostrar subcategorías",
+  reportShowFlows: "Mostrar flujos",
+  reportShowEvents: "Mostrar eventos individuales",
+  reportIncludeEventName: "Incluir nombres de eventos",
+  reportResetCategory: "Restablecer ajustes de categorías",
+  reportOpenSelection: "Abrir elemento seleccionado",
+  reportDeleteSelection: "Eliminar elemento seleccionado",
+  reportExpandGroup: "Expandir {{name}}",
+  reportCollapseGroup: "Contraer {{name}}",
+  reportCollapsedAmount:
+    "{{amount}} corresponde a grupos ocultos por estos niveles de visualización.",
+  reportRecordedGroup:
+    "Elige un evento registrado para consultar sus detalles guardados.",
+  reportCategoryHidden:
+    "Elige al menos un nivel de visualización en los ajustes del informe.",
+  reportCategoryNoLevels:
+    "Ningún gasto tiene uno de los niveles seleccionados. Elige más niveles en los ajustes del informe.",
+  reportCategoryZero:
+    "Estos eventos suman cero. Sus detalles están disponibles en la leyenda del informe.",
+  reportCategoryEmpty:
+    "No hay gastos en este período para las cuentas visibles.",
+  reportCategoryKeyboardHelp:
+    "Usa Tab para ir a un segmento y pulsa Intro o Espacio para seleccionarlo. Usa Abrir elemento seleccionado para consultar o editar. Pulsa Escape para quitar la selección. Haz doble clic o toca dos veces un segmento para abrirlo.",
+
   reportSettings: "Ajustes del informe",
   reportVisibleAccounts: "Cuentas visibles",
   reportOpenAccount: "Abrir cuenta: {{name}}",

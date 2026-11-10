@@ -1,5 +1,21 @@
 # Engineering inventory
 
+## Mounted category reports in 06.4
+
+Inventory is **1,643 handwritten files**, with **256 pure TypeScript files** at
+per-file four-metric 100% across **2,673 unit cases**. A lean shared report route
+contract aligns browser lifetime, static serving and offline navigation. UI pure
+helpers own partition geometry, colors, date labels and legend ordering; effect
+components own observers, input, modal staging and existing committed editors.
+No new financial, transport or persistence owner is added.
+
+**d3-hierarchy 3.1.3 (ISC)** and **@types/d3-hierarchy 3.1.7 (MIT)** are retained for
+the mounted typed sunburst. The lock adds only these two packages; the reviewed
+license inventory has **1,317 declarations**. Exact-version registry/OSV reviews
+have no findings, while D613's eight existing tooling advisories remain open.
+See [category UI evidence](../plans/migration/evidence/06.4-report-category-ui.md)
+for bundle delta, measured reference presentation, executed gates and pause state.
+
 ## Category report display levels in 06.4
 
 Inventory is **1,631 handwritten files**; **254 pure TypeScript files** meet

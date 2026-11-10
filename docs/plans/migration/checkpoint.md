@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## Category report verified; paused at developer request (2026-11-09)
+
+**Stop here.** The developer requested a pause at the next clean stopping point.
+The category-report checkpoint completes that work. Do not start another report
+until the developer resumes implementation. Preserve this instruction across
+sessions; continuous website/PWA implementation remains the priority on resumption.
+
+Checkpoint based on **1177fdd** on **feature/schedule-timing**. Frontend/shared/hosted
+migrations are **0.0.127 / 0152 / 0153**. Phase 06.4 remains In progress. The
+[category UI evidence](evidence/06.4-report-category-ui.md) records **2,673 units/
+243 files**, **256 pure files at per-file four-metric 100%**, **seventeen static/
+build tasks** with **58 components**, **36 Chromium/WebKit report/offline cases**
+and **twenty Chromium mutation/recovery smoke cases**. Twelve synthetic reference
+pairs match chart geometry, colors and center text; original sources are unchanged.
+Inventory is **1,643 handwritten files**. Logs and source/artifact/coverage bindings
+remain under `.local/report-category-ui/`. Failed runs remain preserved.
+
+D1476 through D1484 are resolved in their recorded scopes, including the archived-
+member handoff through refresh and authority loss. D1471's broader clock review,
+D1475's fixture timezone option, D1485's existing balance date-picker handoff
+candidate and D613's existing advisories remain open.
+Do not run private source-reference browser replays beside build graphs: module
+rebuilds trigger development-server reloads. Do not rerun completed one-shot
+finalizers. Next unused defect is **D1486**.
+
+**Exact next action on resumption:** inspect the retained unresolved-expenses
+chart and its settings/actions read-only, then implement it through the existing
+Reports lifetime, shared forecast/navigation, modal/layout/zoom owners and committed
+editors. Continue cashflow bars/Sankey and age-encrypted spreadsheet/PDF delivery.
+Preserve A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10.
+GCP and deferred desktop validation are not blockers for website/PWA completion.
+No remote action, publication or production deployment is authorized.
+
 ## Category display verified; mount retained category chart (2026-11-09)
 
 Based on **318516d** on **feature/schedule-timing**. The

@@ -1,25 +1,19 @@
 # Open defects
 
-## D1476: Category report level toggles depend on earlier flattened positions
+## D1485: Balance date-picker handoff can discard an event during refresh
 
-A synthetic probe executes the actual read-only category hierarchy transformation
-for all sixteen account/category/subcategory/flow visibility combinations. Six
-transformed trees retain a hidden kind or remove a requested kind; five combinations
-remain visible under the reference's separate all-levels-hidden empty state. For
-example, accounts on with categories/subcategories off leaves an account then a
-subcategory, although only account and flow/event levels should remain. Hiding
-accounts and categories while retaining subcategories leaves a category instead.
-Preserve `.local/report-category/reference-level-probe.json`; the reference is
-unchanged. The replacement must select levels by semantic kind, retain complete
-integer totals and distinguish aggregate flow leaves from actionable events.
-Shared hierarchy and mounted settings regressions remain pending.
-
-Shared display scope: all 32 level/event combinations now select by semantic kind
-and conserve disjoint integer weights. Hidden terminal groups remain aggregates,
-with contributions retained at visible ancestors or the root; no fabricated event
-identity is introduced. Full pure/static/smoke gates pass. Keep this entry open
-until retained category settings and selection actions have mounted regression
-evidence. See [category display evidence](../plans/migration/evidence/06.4-report-category-display.md).
+Read-only review of the existing Account Balances date picker finds the same
+handoff shape that caused D1484 in the new archived-member picker. Its
+`ReportsView` dismissal callback clears `pendingInspect` before calling
+`openOccurrence`; that opener returns while the shared occurrence store is
+blocked, including during refresh. This path already exists at `1177fdd` and is
+preserved by the editor extraction. A refresh beginning during dismissal can
+therefore discard the chosen event. The ordinary both-engine balance cases pass,
+but they do not deliberately hold a refresh at this boundary. This is a code-review
+candidate; a targeted browser reproduction and correction remain unverified.
+Preserve it separately for developer-directed follow-up rather than broadening
+the category-report pause checkpoint. No financial write or authority bypass is
+claimed. Next unused defect is D1486.
 
 ## D1475: Persistent PWA fixture does not forward the declared time zone
 

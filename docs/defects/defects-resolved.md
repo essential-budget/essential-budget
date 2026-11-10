@@ -1,5 +1,143 @@
 # Resolved defects
 
+## D1484: Archived-member dismissal loses the chosen event during refresh
+
+Both engines in the full category regression close a recorded group's modal
+without opening its chosen frozen event. The trace contains reconciliation reads
+during dismissal and no History transaction read afterward. `openHistory` returns
+while the shared store is refreshing, after the dismissal callback has already
+cleared the only pending identity. Preserve `.local/report-category-ui/browser-sixth/`.
+Retain the intent until dismissal and refresh finish, then recheck current scope
+and authority before opening. A held-read regression must prove the handoff;
+revocation must cancel it. This is a product lifecycle defect, separate from
+D1482's earlier keyboard fixture assumptions.
+
+Resolution (2026-11-09): The chosen member remains queued after dismissal and through blocked shared state. Current snapshot, authority and revision checks govern the eventual open; lost authority cancels it. Focused and full both-engine cases pass with held SQL replies, exactly one frozen detail and no scoped modal after revocation. Several collections share the held endpoint, so the test does not claim every run blocks the Reports owner. Earlier attempts incorrectly required all modals to remain closed during unrelated reads; failed interception and modal overrides remain preserved. No skipped case or relaxed product authority check is introduced. See
+[category UI evidence](../plans/migration/evidence/06.4-report-category-ui.md).
+
+## D1483: Build-triggered reloads invalidate the private touch replay
+
+Two native touch replay attempts run beside a build-owning verification graph and
+lose their page-local callback counter. The development server log records page
+reloads for rebuilt platform modules and subsequent chart replacements at those
+times. Preserve `.local/report-category-ui/touch-final.txt`, `touch-interior.txt`
+and `visual-server-third.txt`. Keep source-reference browser replays isolated from
+builds as well as from other build graphs. An isolated same-code replay passes;
+final bounded geometry and gesture verification remain required.
+
+Resolution (2026-11-09): The final isolated twelve-pair geometry/presentation replay and both-engine native emulated chart/legend touch replays pass without overlapping builds. Development reloads are excluded by execution ownership, without product or deadline changes. See
+[category UI evidence](../plans/migration/evidence/06.4-report-category-ui.md).
+
+## D1482: New report action fixtures assume selection and reconciliation timing
+
+The first expanded category action graph passes five cases but fails to select an
+archived flow immediately after closing deletion and broadcasting a refresh, and
+it toggles an already selected occurrence off after authority changes. Preserve
+`.local/report-category-ui/browser-fourth/`. Keep real keyboard input, select only
+when needed, and establish the current mounted target before asserting selected
+state. Using the locator's keyboard action focuses and presses the actual current target
+in one operation; inspecting its existing pressed state avoids deselection. The
+focused Chromium repeat passes both cases. The same repeat reaches mobile theme
+selection through a desktop-only header control; select the theme while that
+control is visible, then verify the narrow layout. Both-engine evidence remains
+pending.
+
+Resolution (2026-11-09): Selection uses the current locator keyboard action and existing pressed state. Orphan data is seeded before connection, avoiding live-to-recorded key reconciliation. Theme selection occurs with its header control visible; SVG assertions use fill-opacity. Both-engine cases pass. See
+[category UI evidence](../plans/migration/evidence/06.4-report-category-ui.md).
+
+## D1481: Resolution prompt fixture uses an event without a date range
+
+The first expanded category resolution case expects the no-payment range prompt
+for Groceries, whose synthetic flow has `spans_period=false`. That event correctly
+resolves directly. Preserve `.local/report-category-ui/browser-fourth/`; seed the
+range condition explicitly for this scenario and retain the existing direct
+resolution contract. The corrected range fixture reaches payment Save and resolution, then its final
+readback incorrectly expects zero instead of the deleted event's retained planned
+amount. Keep the planned -1,000 minor units and unchanged post-payment account
+balance in the assertion; deletion does not erase frozen History. Both-engine
+payment and History readback remain pending.
+
+Resolution (2026-11-09): The fixture explicitly seeds a date-range flow and checks the retained -1,000 minor-unit deleted History amount. Payment, resolution and account readback pass in both engines. See
+[category UI evidence](../plans/migration/evidence/06.4-report-category-ui.md).
+
+## D1480: Touch compatibility double-click opens a category legend twice
+
+Native Chromium touch input invokes the new legend's open callback twice for one
+double tap: the explicit touch handler and its compatibility double-click both
+open the same selection. WebKit invokes it once. Preserve
+`.local/report-category-ui/touch-first.txt` and `touch-diagnostic.txt`. Suppress the
+compatibility double-click after touch while retaining mouse and keyboard input,
+and verify chart and legend gesture ownership in both engines.
+
+Resolution (2026-11-09): Chart and legend suppress the compatibility double-click after touch. Isolated native emulated double taps invoke one callback per target in both engines, with component and mouse/keyboard checks retained. See
+[category UI evidence](../plans/migration/evidence/06.4-report-category-ui.md).
+
+## D1479: Report selection creates duplicate active Ionic pages
+
+Both engines reproduce two accessible Select Report buttons after switching
+from category to balances. The optional report route parameter creates separate
+cached Ionic pages while both financial lifetimes identify the same budget as
+active. Preserve `.local/report-category-ui/browser-second/`. Reports must share
+one prefix route, parse the selected report from the current location and retain
+the existing scoped financial owner. Selector, generic-entry, deep-link and tab
+navigation regressions remain pending.
+
+Resolution (2026-11-09): One Ionic prefix route owns the current report. Selector, generic entry, explicit links and financial-tab round trips pass with one active report in both engines. See
+[category UI evidence](../plans/migration/evidence/06.4-report-category-ui.md).
+
+## D1478: Sunburst pointer test targets the path bounding box instead of its fill
+
+The first routed category case reaches frozen History correctly, then times out
+at the Groceries double-click. Its trace shows Playwright choosing the center of
+the event path bounding box, which lies in the inner Food ring. A curved annular
+path does not fill its bounding box. Preserve `.local/report-category-ui/browser-route/`.
+The pointer fixture must locate an actual visible point inside the intended path
+and use real mouse input, without forced clicks or event dispatch. Both-engine
+pointer and committed-edit verification remain pending.
+
+Resolution (2026-11-09): The fixture selects a visible point inside the actual annular path and uses real mouse input. Bilingual committed-edit cases pass in both engines. See
+[category UI evidence](../plans/migration/evidence/06.4-report-category-ui.md).
+
+## D1477: Report deep links do not activate the complete page lifetime
+
+The first mounted category run reaches a blank page at a category deep link.
+The application router accepts the new suffix, while the browser fixture serves
+only the generic Reports path. Source review also finds that FinancialPage marks
+only the exact generic path active and the service worker has no Reports shell
+allowlist. These boundaries must share the implemented route contract. Preserve
+`.local/report-category-ui/browser-first/`; four Chromium cases fail at entry
+before the run is interrupted. The owned interrupted test database is identified
+by its disposable name and run label and removed. No category interaction is
+claimed from this run. Route, offline-shell and both-engine regressions remain
+pending.
+
+Resolution (2026-11-09): The strict shared route contract now drives active Reports lifetime, static serving and offline shell selection. Generic and both implemented report deep links pass offline in both engines. See
+[category UI evidence](../plans/migration/evidence/06.4-report-category-ui.md).
+
+## D1476: Category report level toggles depend on earlier flattened positions
+
+A synthetic probe executes the actual read-only category hierarchy transformation
+for all sixteen account/category/subcategory/flow visibility combinations. Six
+transformed trees retain a hidden kind or remove a requested kind; five combinations
+remain visible under the reference's separate all-levels-hidden empty state. For
+example, accounts on with categories/subcategories off leaves an account then a
+subcategory, although only account and flow/event levels should remain. Hiding
+accounts and categories while retaining subcategories leaves a category instead.
+Preserve `.local/report-category/reference-level-probe.json`; the reference is
+unchanged. The replacement must select levels by semantic kind, retain complete
+integer totals and distinguish aggregate flow leaves from actionable events.
+Shared hierarchy and mounted settings regressions remain pending.
+
+Shared display scope: all 32 level/event combinations now select by semantic kind
+and conserve disjoint integer weights. Hidden terminal groups remain aggregates,
+with contributions retained at visible ancestors or the root; no fabricated event
+identity is introduced. Full pure/static/smoke gates pass. Keep this entry open
+until retained category settings and selection actions have mounted regression
+evidence. See [category display evidence](../plans/migration/evidence/06.4-report-category-display.md).
+
+Resolution (2026-11-09): Mounted settings now prove all 32 semantic level/event combinations in both engines, preserving total weights and frozen identities. See
+[category UI evidence](../plans/migration/evidence/06.4-report-category-ui.md).
+
 ## D1474: Enlarged report labels are clipped by fixed drawing and navigation widths
 
 The synthetic layout comparison at a 393px viewport and 150% font scale shows

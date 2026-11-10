@@ -14,6 +14,7 @@ import {
   errorTranslationKey,
   platformError,
   readPlannerRoute,
+  readReportRoute,
   type BrowserSession,
 } from "@essential-budget/platform";
 import {
@@ -481,15 +482,25 @@ export function FinancialPage({
   const { budgetId } = useParams<{ budgetId: string }>();
   const location = useLocation();
   const plannerRoute = readPlannerRoute(location.pathname);
+  const reportRoute = readReportRoute(location.pathname);
   const active =
     kind === "planner"
       ? plannerRoute?.budgetId === budgetId
-      : location.pathname === `/budgets/${budgetId}/${kind}`;
+      : kind === "reports"
+        ? reportRoute?.budgetId === budgetId
+        : location.pathname === `/budgets/${budgetId}/${kind}`;
   if (
     kind === "planner" &&
     (location.pathname === `/budgets/${budgetId}/planner` ||
       location.pathname.startsWith(`/budgets/${budgetId}/planner/`)) &&
     !plannerRoute
+  )
+    return <Redirect to="/budgets" />;
+  if (
+    kind === "reports" &&
+    (location.pathname === `/budgets/${budgetId}/reports` ||
+      location.pathname.startsWith(`/budgets/${budgetId}/reports/`)) &&
+    !reportRoute
   )
     return <Redirect to="/budgets" />;
   return (

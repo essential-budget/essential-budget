@@ -1,5 +1,19 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.4 mounted category report](evidence/06.4-report-category-ui.md)
+adds the retained sunburst, responsive legend, saved selector/settings, frozen
+History inspection and shared committed editing. All **2,673 units/243 files**,
+**256 pure files at per-file four-metric 100%**, **seventeen static/build tasks**,
+including **58 components**, **36 Chromium/WebKit report/offline cases** and
+**twenty Chromium mutation/recovery smoke cases** pass. Twelve measured synthetic
+chart pairs retain reference geometry, colors and center text. Inventory is
+**1,643 handwritten files**; frontend/shared/hosted migrations are
+**0.0.127 / 0152 / 0153**. D1476 through D1484 are corrected within their recorded
+scopes; D1471, D1475, D1485 and D613 remain open. Phase 06.4 remains In progress; no whole
+acceptance row advances. **Paused at developer request after this checkpoint.**
+On resumption, continue unresolved/cashflow charts, encrypted downloads and the
+remaining manual/bulk obligations, preserving banking dependencies.
+
 The [06.4 category display levels](evidence/06.4-report-category-display.md)
 select hierarchy levels by meaning while preserving total amounts, frozen History
 and actionable identities. All **32 level/event combinations** pass. Full evidence

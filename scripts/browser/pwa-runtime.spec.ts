@@ -57,7 +57,7 @@ async function waiting(page: Page, context: BrowserContext) {
     Boolean((await navigator.serviceWorker.getRegistration())?.waiting),
   );
 }
-test("opens Planner and History links offline using only the static shell", async ({
+test("opens Planner, History and Reports links offline using only the static shell", async ({
   page,
   context,
 }) => {
@@ -66,6 +66,9 @@ test("opens Planner and History links offline using only the static shell", asyn
   for (const suffix of [
     "/planner/grid",
     "/history?search=rent",
+    "/reports",
+    "/reports/account-balance",
+    "/reports/category?period=monthly",
     "/planner/calendar?itemId=00000000-0000-4000-8000-000000000051&dueDate=2026-11-09",
   ]) {
     const response = await page.goto(

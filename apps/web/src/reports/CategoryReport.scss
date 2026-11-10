@@ -1,0 +1,236 @@
+.report-layout-category .report-layout-legend-content {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.report-category-legend {
+  ul {
+    list-style: none;
+    padding: 12px 14px 12px 12px;
+    margin: 0;
+  }
+
+  ul ul {
+    padding: 0;
+    margin-left: var(--category-icon-size);
+  }
+}
+
+.report-layout-category.report-layout-mobile .report-layout-legend-content {
+  padding: 4px 8px 0;
+}
+
+.report-layout-mobile .report-category-legend > ul {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.report-category-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 16px 8px;
+  font-size: 1rem;
+  font-weight: 600;
+
+  strong {
+    font-weight: inherit;
+  }
+}
+
+.report-category-row-content {
+  display: flex;
+  align-items: center;
+  padding: 6px 4px;
+}
+
+.report-category-expand {
+  width: var(--category-icon-size);
+  height: var(--category-icon-size);
+  margin-right: var(--category-icon-gap);
+  flex-shrink: 0;
+  padding: 0;
+  color: var(--ion-color-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.report-category-expand,
+.report-category-select {
+  background: transparent;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.report-category-select {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  text-align: start;
+  color: var(--ion-text-color);
+}
+
+.report-category-swatch {
+  width: var(--category-swatch-size);
+  height: var(--category-swatch-size);
+  border-radius: 3px;
+  margin-right: var(--category-icon-gap);
+  flex-shrink: 0;
+}
+
+.report-category-text {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: 4px 8px;
+  margin-left: -4px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.report-category-name {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-right: 8px;
+}
+
+.report-category-legend
+  > ul
+  > .report-category-row
+  > .report-category-row-content
+  .report-category-name {
+  font-weight: 600;
+}
+
+.report-category-value {
+  color: var(--ion-color-medium);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  max-width: 60%;
+}
+
+.report-category-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.report-category-row-active .report-category-text {
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+}
+
+.report-category-row-active .report-category-value {
+  color: var(--ion-color-primary-contrast);
+}
+
+.report-category-history {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 4px,
+    rgb(0 0 0 / 15%) 4px 6px
+  );
+}
+
+.ion-palette-dark .report-category-history {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 4px,
+    rgb(255 255 255 / 40%) 4px 6px
+  );
+}
+
+.report-category-chart {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.report-category-scroll {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+
+.report-category-canvas {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.report-category-chart svg {
+  flex-shrink: 0;
+  font-family: sans-serif;
+}
+
+.report-category-segment {
+  pointer-events: none;
+}
+
+.report-category-hit {
+  cursor: pointer;
+  touch-action: manipulation;
+  outline: none;
+}
+
+.report-category-hit:focus-visible {
+  outline: none;
+  stroke: var(--ion-text-color);
+  stroke-width: 2;
+}
+
+.report-category-center {
+  pointer-events: none;
+  text-anchor: middle;
+}
+
+.report-category-center-name {
+  fill: var(--ion-text-color);
+  font-weight: 600;
+}
+
+.report-category-center-detail {
+  fill: var(--ion-color-medium);
+}
+
+.report-category-center-date {
+  font-weight: 500;
+}
+
+.report-category-center-status {
+  color: #10b981;
+  fill: #10b981;
+  font-weight: 600;
+}
+
+.report-category-empty {
+  position: absolute;
+  inset: 0;
+  padding: 1rem;
+  background: var(--ion-background-color);
+}
+
+.report-category-help {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.report-category-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}

@@ -16,8 +16,10 @@ export function ReportLayout({
   width = 400,
   height = 200,
   onSaveSize,
+  className = "",
 }: {
   legend: ReactNode;
+  className?: string;
   children: ReactNode;
   width?: number;
   height?: number;
@@ -101,7 +103,7 @@ export function ReportLayout({
   return (
     <div
       ref={root}
-      className={`report-layout${mobile ? " report-layout-mobile" : ""}`}
+      className={`report-layout${mobile ? " report-layout-mobile" : ""} ${className}`}
     >
       <aside
         className="report-layout-legend"

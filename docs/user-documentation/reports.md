@@ -1,6 +1,10 @@
 # Reports
 
-Open a budget and choose **Reports** to see **Account Balances**. The chart projects
+Open a budget and choose **Reports**. **Select Report** switches between **Account
+Balances** and **Category Breakdown**. Your choice is saved for your account and
+connected instance in this browser. A direct report link opens that report.
+
+The **Account Balances** chart projects
 your current account balances through open events. Recorded payments already
 included in those balances are not applied twice. Each account has a line, and
 the dashed line shows the total of the visible accounts.
@@ -42,9 +46,40 @@ and offers **Try again**, including inside the open settings dialog.
 Choose **Refresh Reports** to refresh the shared budget data. Losing access removes
 the budget's reports and open editors from the screen.
 
+**Category Breakdown** groups expenses by account, category, subcategory, flow and
+individual event. Each ring shows one visible level. The center shows the selected
+item's amount and share of the total. Resolved events have stripes and retain their
+recorded names, dates and amounts even when a current account or flow changes.
+Previous periods let you inspect those recorded expenses.
+
+In **Report Settings**, choose which hierarchy levels and individual events to
+show. Hiding a level changes the grouping while preserving the total; hiding an
+account excludes its expenses from the total. Event names can accompany dates.
+If you hide every hierarchy level, enable a level to display the chart again.
+Groups with larger amounts appear first in the details panel. Desktop groups start
+expanded; mobile groups start collapsed. Selecting an event reveals its group.
+
+Click or tap a segment or details row to select it. Double-click or double-tap to
+open it, or choose **Open Selected Item**. Tab to a segment and press Enter or Space
+to select it; Escape clears the chart selection. Current accounts, categories,
+flows and events use their shared editors. An archived group whose original item
+no longer exists opens its recorded members for inspection.
+
+With editing access, use the report toolbar to create a flow, add a transaction,
+resolve an open event or delete the selected current item. Deletion uses the
+item's existing confirmation and dependency choices. A date-range event without
+payments offers a transaction before resolution; adding it still requires Save.
+Resolved events open frozen History and cannot be deleted with the report's
+selection action. View access permits inspection only.
+
 ## Informes
 
-Abre un presupuesto y elige **Informes** para ver **Saldos de cuentas**. El gráfico
+Abre un presupuesto y elige **Informes**. **Seleccionar informe** permite cambiar
+entre **Saldos de cuentas** y **Desglose por categoría**. La elección se guarda en
+este navegador para tu cuenta e instancia conectada. Un enlace directo abre el
+informe indicado.
+
+El gráfico **Saldos de cuentas**
 proyecta los saldos actuales a través de los eventos abiertos. Los pagos ya
 incluidos en esos saldos no se aplican de nuevo. Cada cuenta tiene una línea y la
 línea discontinua muestra el total de las cuentas visibles.
@@ -88,3 +123,33 @@ también dentro del diálogo de ajustes abierto.
 
 Usa **Actualizar informes** para actualizar los datos compartidos del presupuesto.
 Si pierdes el acceso, desaparecen sus informes y editores abiertos.
+
+**Desglose por categoría** agrupa los gastos por cuenta, categoría, subcategoría,
+flujo y evento individual. Cada anillo representa un nivel visible. El centro
+muestra el importe y el porcentaje del total del elemento seleccionado. Los
+eventos resueltos tienen rayas y conservan sus nombres, fechas e importes
+registrados aunque cambien la cuenta o el flujo actuales. Puedes consultar esos
+gastos en períodos anteriores.
+
+En **Ajustes del informe**, elige los niveles y eventos individuales que deseas
+mostrar. Ocultar un nivel cambia la agrupación y conserva el total; ocultar una
+cuenta excluye sus gastos del total. Puedes mostrar los nombres de eventos junto
+a las fechas. Si ocultas todos los niveles, activa alguno para ver el gráfico.
+Los grupos con importes mayores aparecen primero en el panel de detalles. En
+pantallas grandes empiezan expandidos; en móviles, contraídos. Seleccionar un
+evento muestra su grupo.
+
+Haz clic o toca un segmento o una fila para seleccionarlo. Haz doble clic o toca
+dos veces para abrirlo, o usa **Abrir elemento seleccionado**. Usa Tabulador para
+enfocar un segmento y Entrar o Espacio para seleccionarlo; Escape borra la
+selección del gráfico. Las cuentas, categorías, flujos y eventos actuales usan
+sus editores compartidos. Un grupo archivado cuyo elemento original ya no existe
+muestra sus registros para consultarlos.
+
+Con acceso de edición, la barra del informe permite crear un flujo, añadir una
+transacción, resolver un evento abierto o eliminar el elemento actual
+seleccionado. La eliminación usa sus confirmaciones y opciones de dependencias
+existentes. Un evento con intervalo de fechas y sin pagos ofrece añadir una
+transacción antes de resolverlo; todavía debes guardarla. Los eventos resueltos
+abren el Historial conservado y no se pueden eliminar mediante la acción de
+selección del informe. El acceso de lectura solo permite consultar.

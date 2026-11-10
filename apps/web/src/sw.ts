@@ -7,6 +7,7 @@ import {
 } from "workbox-precaching";
 import { imageValidatorUrl } from "@essential-budget/platform/browser/image-validator-url";
 import { bufferStaticAssetResponse } from "@essential-budget/platform/static-asset-cache";
+import { reportNavigationPattern } from "@essential-budget/platform/report-route";
 import { plannerNavigationPattern } from "@essential-budget/platform/planner-navigation";
 import { NavigationRoute, registerRoute } from "workbox-routing";
 import {
@@ -39,6 +40,7 @@ registerRoute(
     allowlist: [
       /^\/(?:groups|budgets|preferences|user\/settings)?(?:\?.*)?$/,
       plannerNavigationPattern,
+      reportNavigationPattern,
       /^\/budgets\/[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\/history(?:\?[^#]*)?$/,
     ],
   }),

@@ -1,4 +1,5 @@
 import { createPwaGateway, type PwaGateway } from "./pwa-gateway-fixture.js";
+import { reportNavigationPattern } from "../../packages/core/src/report-route.js";
 import { plannerNavigationPattern } from "../../packages/core/src/planner-navigation.js";
 import { once } from "node:events";
 import { existsSync } from "node:fs";
@@ -61,7 +62,9 @@ export const test = base.extend<{ syntheticGateway: boolean }>({
       const name =
         /^\/(?:groups|budgets(?:\/[0-9a-f-]{36}\/(?:accounts|categories|flows|planner|history|reports|open))?|preferences|user\/settings)?$/.test(
           path,
-        ) || plannerNavigationPattern.test(path)
+        ) ||
+        plannerNavigationPattern.test(path) ||
+        reportNavigationPattern.test(path)
           ? "/index.html"
           : path;
       let bytes = files.get(name);

@@ -1,3 +1,4 @@
+export { readReportRoute, reportNavigationPattern } from "./report-route.js";
 export {
   projectCategoryReport,
   type CategoryReportDisplay,

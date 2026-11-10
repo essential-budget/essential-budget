@@ -359,6 +359,10 @@
     "./planner-navigation": {
       "types": "./dist/planner-navigation.d.ts",
       "default": "./dist/planner-navigation.js"
+    },
+    "./report-route": {
+      "types": "./dist/report-route.d.ts",
+      "default": "./dist/report-route.js"
     }
   },
   "scripts": {

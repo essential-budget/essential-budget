@@ -91,11 +91,7 @@ export function App({
               component={HistoryPage}
             />
             <Route exact path="/budgets" component={BudgetsPage} />
-            <Route
-              path="/budgets/:budgetId/reports"
-              component={ReportsPage}
-              exact
-            />
+            <Route path="/budgets/:budgetId/reports" component={ReportsPage} />
             <Route path="/budgets/:budgetId/planner" component={PlannerPage} />
             <Route exact path="/preferences" component={PreferencesPage} />
             <Route exact path="/user/settings" component={PreferencesPage} />

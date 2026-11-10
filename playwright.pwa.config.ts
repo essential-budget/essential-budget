@@ -17,6 +17,7 @@ export default defineConfig({
     "resolution.spec.ts",
     "history.spec.ts",
     "reports.spec.ts",
+    "reports-category.spec.ts",
     "flow-order.spec.ts",
     "flow-deletion.spec.ts",
     "schedule-deletion.spec.ts",

@@ -6522,5 +6522,53 @@
   "packages/core/tests/report-category-display.unit.test.ts": {
     "kind": "test",
     "reason": "All level/event combinations, collapsed contributions, frozen History inspection and distinct category empty states."
+  },
+  "apps/web/src/reports/category-chart.ts": {
+    "kind": "pure",
+    "reason": "Retained sunburst geometry, disjoint weights, recorded colors and semantic node lookup."
+  },
+  "apps/web/src/reports/CategoryReportChart.tsx": {
+    "kind": "component",
+    "reason": "Measured category sunburst with accessible selection, frozen History stripes and lifecycle cleanup."
+  },
+  "apps/web/src/reports/CategoryReportLegend.tsx": {
+    "kind": "component",
+    "reason": "Expandable category details and shared chart selection with keyboard and touch input."
+  },
+  "apps/web/src/reports/CategoryReportLabel.tsx": {
+    "kind": "component",
+    "reason": "Localized category group and event date/status labels."
+  },
+  "apps/web/tests/report-category-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic current, child and frozen History category report data."
+  },
+  "apps/web/tests/report-category.unit.test.ts": {
+    "kind": "test",
+    "reason": "All level/event partition combinations, exact disjoint weights, recorded colors and stable identity lookup."
+  },
+  "apps/web/src/reports/useReportEditors.tsx": {
+    "kind": "effect",
+    "reason": "Shared report editor lifetimes, authority rechecks, original snapshots and committed action dialogs."
+  },
+  "apps/web/tests/report-category.component.test.tsx": {
+    "kind": "test",
+    "reason": "Mounted category sizing, reveal, updates, selection, History labels and listener/font cleanup."
+  },
+  "scripts/browser/reports-category.spec.ts": {
+    "kind": "test",
+    "reason": "Actual SQL category report settings, archived labels, shared edits, navigation and scoped preferences in both browser engines."
+  },
+  "packages/core/src/report-route.ts": {
+    "kind": "pure",
+    "reason": "Strict implemented report route parsing and offline-shell allowlist."
+  },
+  "packages/platform/src/report-route.ts": {
+    "kind": "wiring",
+    "reason": "Public portable report route boundary for page lifetimes and service worker."
+  },
+  "packages/core/tests/report-route.unit.test.ts": {
+    "kind": "test",
+    "reason": "Report route, UUID, query and non-application path boundaries."
   }
 }

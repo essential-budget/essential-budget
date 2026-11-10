@@ -80,8 +80,9 @@ export async function createOnboardingFixture(
   let loseBefore: z.infer<typeof names> | undefined;
   let lostRepliesRemaining = 0;
   let hold: z.infer<typeof names> | undefined;
+  let holdAll = false;
   let release: () => void = () => {};
-  let waiting = false;
+  let waiting = 0;
   let waitingFor: Promise<void> | undefined;
   const session = authSession(
     browserConnection.projectReference,
@@ -100,14 +101,18 @@ export async function createOnboardingFixture(
     loseBeforeNext: (name: z.infer<typeof names>) => {
       loseBefore = name;
     },
-    holdNext: (name: z.infer<typeof names>) => {
+    holdNext: (name: z.infer<typeof names>, all = false) => {
       hold = name;
+      holdAll = all;
       waitingFor = new Promise<void>((resolve) => {
         release = resolve;
       });
     },
-    release: () => release(),
-    waiting: () => waiting,
+    release: () => {
+      hold = undefined;
+      release();
+    },
+    waiting: () => waiting > 0,
     async connect(page: Page, appOrigin: string, path = "/budgets") {
       const realtime = await routeSyntheticRealtime(page.context());
       await page.addInitScript(
@@ -164,10 +169,13 @@ export async function createOnboardingFixture(
             END $capture$;SELECT current_setting('synthetic.onboarding')::jsonb;COMMIT;`),
           );
           if (name === hold) {
-            hold = undefined;
-            waiting = true;
-            await waitingFor;
-            waiting = false;
+            if (!holdAll) hold = undefined;
+            waiting += 1;
+            try {
+              await waitingFor;
+            } finally {
+              waiting -= 1;
+            }
           }
           if (value.ok && name === lose) {
             lostRepliesRemaining -= 1;
