@@ -1,4 +1,9 @@
 export {
+  projectCategoryReport,
+  type CategoryReportDisplay,
+  type CategoryReportDisplayNode,
+} from "@essential-budget/core";
+export {
   prepareCategoryReport,
   type CategoryReport,
   type CategoryReportNode,

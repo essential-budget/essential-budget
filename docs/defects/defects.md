@@ -14,6 +14,13 @@ unchanged. The replacement must select levels by semantic kind, retain complete
 integer totals and distinguish aggregate flow leaves from actionable events.
 Shared hierarchy and mounted settings regressions remain pending.
 
+Shared display scope: all 32 level/event combinations now select by semantic kind
+and conserve disjoint integer weights. Hidden terminal groups remain aggregates,
+with contributions retained at visible ancestors or the root; no fabricated event
+identity is introduced. Full pure/static/smoke gates pass. Keep this entry open
+until retained category settings and selection actions have mounted regression
+evidence. See [category display evidence](../plans/migration/evidence/06.4-report-category-display.md).
+
 ## D1475: Persistent PWA fixture does not forward the declared time zone
 
 Read-only review of `scripts/browser/pwa-app-fixture.ts` finds that its custom

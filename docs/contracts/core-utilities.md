@@ -1,5 +1,14 @@
 # Core utility contracts
 
+## Category report display projection
+
+`projectCategoryReport` selects semantic hierarchy levels and individual events
+from a prepared report. Disjoint `ownAmount` weights retain hidden terminal
+contributions at the nearest visible ancestor or report root. Total amounts,
+member rows and original action/History identities remain intact. Separate empty
+reasons retain honest UI states. Account membership is selected before projection.
+See [category display verification](../plans/migration/evidence/06.4-report-category-display.md).
+
 ## Category report hierarchy
 
 `prepareCategoryReport` groups the existing coherent forecast's inclusive expense

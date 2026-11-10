@@ -6514,5 +6514,13 @@
   "packages/core/tests/report-category.unit.test.ts": {
     "kind": "test",
     "reason": "Category report hierarchy, recorded identity, scoped visibility, aggregate bounds and deterministic ordering regressions."
+  },
+  "packages/core/src/report-category-display.ts": {
+    "kind": "pure",
+    "reason": "Projects independent category hierarchy levels while retaining every aggregate minor unit and original inspection identities."
+  },
+  "packages/core/tests/report-category-display.unit.test.ts": {
+    "kind": "test",
+    "reason": "All level/event combinations, collapsed contributions, frozen History inspection and distinct category empty states."
   }
 }

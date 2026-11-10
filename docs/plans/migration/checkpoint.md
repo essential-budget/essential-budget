@@ -1,5 +1,33 @@
 # Migration session checkpoint
 
+## Category display verified; mount retained category chart (2026-11-09)
+
+Based on **318516d** on **feature/schedule-timing**. The
+[category display evidence](evidence/06.4-report-category-display.md) records
+**2,635 units/241 files**, **254 pure files at per-file four-metric 100%**,
+**seventeen static/build tasks**, including **53 components**, and **twenty Chromium
+smoke cases**. Inventory is **1,631 handwritten files**. Frontend/shared/hosted
+migrations remain **0.0.126 / 0152 / 0153**. Phase 06.4 remains In progress.
+Private bindings and logs remain under `.local/report-category-display/`.
+D1476's shared projection passes all 32 combinations; its mounted regression is
+pending. Next unused defect D1477.
+
+**Exact next action:** mount the retained category report through Reports using
+`prepareCategoryReport` and `projectCategoryReport`. Draw disjoint `ownAmount`
+weights, preserving collapsed contributions, original total and real event/group
+identities. Reuse report period/layout/zoom/modal owners and current/frozen
+inspection. Preserve selector, responsive geometry, legend, hover/selection,
+center status, history stripes and all applicable creation/edit/resolution/delete
+actions through existing shared dialogs. Add hierarchy only when actually consumed,
+then review licenses, audit and bundle delta. Advance the frontend for the UI change.
+Verify both-engine behavior and matching synthetic reference geometry.
+
+Continue unresolved expenses, cashflow bars/Sankey and age-encrypted spreadsheet/
+PDF delivery. Preserve A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent
+B09/B10. Continue website/PWA before desktop; GCP and deferred desktop validation
+remain non-blockers. No remote action is authorized. Do not rerun completed
+one-shot finalizers.
+
 ## Category hierarchy verified; continue semantic levels and mounted chart (2026-11-09)
 
 Based on **2ba251d** on **feature/schedule-timing**. The

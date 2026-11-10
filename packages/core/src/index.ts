@@ -1,4 +1,9 @@
 export {
+  projectCategoryReport,
+  type CategoryReportDisplay,
+  type CategoryReportDisplayNode,
+} from "./report-category-display.js";
+export {
   prepareCategoryReport,
   type CategoryReport,
   type CategoryReportNode,

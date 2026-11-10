@@ -60,6 +60,19 @@ const sankeySchema = z
         });
     }
   });
+export const categoryChartPreferencesSchema = z.strictObject({
+  hiddenAccounts,
+  showIndividualEvents: toggle,
+  includeEventName: toggle,
+  displayLevels: z
+    .strictObject({
+      accounts: toggle,
+      categories: toggle,
+      subcategories: toggle,
+      items: toggle,
+    })
+    .optional(),
+});
 const configuredChartPreferencesSchema = z.strictObject({
   version: z.literal(1),
   report: reportIdSchema.optional(),
@@ -85,21 +98,7 @@ const configuredChartPreferencesSchema = z.strictObject({
       normalizeBarHeights: toggle,
     })
     .optional(),
-  category: z
-    .strictObject({
-      hiddenAccounts,
-      showIndividualEvents: toggle,
-      includeEventName: toggle,
-      displayLevels: z
-        .strictObject({
-          accounts: toggle,
-          categories: toggle,
-          subcategories: toggle,
-          items: toggle,
-        })
-        .optional(),
-    })
-    .optional(),
+  category: categoryChartPreferencesSchema.optional(),
   sankey: sankeySchema.optional(),
   receiptSpending: z
     .strictObject({ groupBy: z.enum(["departments", "stores"]).optional() })

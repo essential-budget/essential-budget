@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [06.4 category display levels](evidence/06.4-report-category-display.md)
+select hierarchy levels by meaning while preserving total amounts, frozen History
+and actionable identities. All **32 level/event combinations** pass. Full evidence
+is **2,635 units/241 files**, **254 pure files at per-file four-metric 100%**,
+**seventeen static/build tasks**, including **53 components**, and **twenty Chromium
+smoke cases**. Inventory is **1,631 handwritten files**. Frontend/shared/hosted
+migrations remain **0.0.126 / 0152 / 0153**. D1476's shared transformation is
+corrected; mounted category chart/settings/selection actions remain next, so the
+defect stays open. Continue remaining charts, encrypted downloads and manual/bulk
+obligations. Phase 06.4 remains In progress; no whole acceptance row advances.
+
 The [06.4 category report hierarchy](evidence/06.4-report-category.md) groups
 coherent expense rows into immutable account/category/subcategory/flow/event
 nodes, preserving frozen labels, explicit live references and safe integer totals.

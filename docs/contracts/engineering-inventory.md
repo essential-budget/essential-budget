@@ -1,5 +1,15 @@
 # Engineering inventory
 
+## Category report display levels in 06.4
+
+Inventory is **1,631 handwritten files**; **254 pure TypeScript files** meet
+per-file four-metric 100% across **2,635 units**. A pure semantic projection and
+38 cases retain independent hierarchy levels, disjoint integer weights, frozen
+inspection, honest empty states and the existing preference schema. No drawing
+library, financial owner or persistence boundary is added. D1476's mounted
+regressions remain pending. See
+[category display evidence](../plans/migration/evidence/06.4-report-category-display.md).
+
 ## Category report hierarchy in 06.4
 
 One pure module and its test bring inventory to **1,629 handwritten files**.
