@@ -379,6 +379,14 @@
     "./stored-zip": {
       "types": "./dist/stored-zip.d.ts",
       "default": "./dist/stored-zip.js"
+    },
+    "./report-table": {
+      "types": "./dist/report-table.d.ts",
+      "default": "./dist/report-table.js"
+    },
+    "./report-workbook": {
+      "types": "./dist/report-workbook.d.ts",
+      "default": "./dist/report-workbook.js"
     }
   },
   "scripts": {

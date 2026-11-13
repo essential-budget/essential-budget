@@ -6822,5 +6822,29 @@
   "packages/platform/probes/report-delivery-fixture.ts": {
     "kind": "fixture",
     "reason": "Real protected report downloads and fresh-Worker recovery from the saved file only"
+  },
+  "packages/core/src/report-workbook.ts": {
+    "kind": "pure",
+    "reason": "Portable worksheet limits, exact typed cells, SpreadsheetML text preservation and retained column/section presentation."
+  },
+  "packages/core/tests/report-workbook.unit.test.ts": {
+    "kind": "test",
+    "reason": "Workbook value precision, localized section metadata, SpreadsheetML text preservation and format bounds."
+  },
+  "packages/platform/src/report-workbook.ts": {
+    "kind": "effect",
+    "reason": "Disposable-Worker workbook library ownership, cancellation and cleared bounded plaintext loans for protected report packaging."
+  },
+  "packages/platform/tests/report-workbook-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic worksheet records shared by actual workbook and browser encryption verification."
+  },
+  "packages/platform/tests/report-workbook.integration.test.ts": {
+    "kind": "test",
+    "reason": "Actual workbook value/XML verification, bounded plaintext ownership, cancellation and late-buffer cleanup."
+  },
+  "packages/platform/probes/report-workbook-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Actual browser workbook generation, protected native staging and saved-file recovery using synthetic records."
   }
 }

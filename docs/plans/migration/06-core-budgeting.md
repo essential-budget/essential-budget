@@ -1,5 +1,17 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.4 protected workbook writer](evidence/06.4-report-workbook.md) retains
+Planner/History spreadsheet values, sections and styling with explicit text
+preservation, exact large money and bounded plaintext loans for encryption.
+All **2,911 units**, **281 pure files at per-file four-metric 100%**, **1,384
+platform integrations**, **78 components**, **38 final Chromium/WebKit delivery
+cases** and **twenty smoke cases** pass. Independent XML verification checks
+4,099 records. The initial broad browser run reproduces D1194 before focused
+and full replays pass; that uncertainty remains open. D1531 retains a separate
+published-bundle concern. Mounted controls and bounded CSV encoding remain next.
+Frontend/migrations stay **0.0.131 / 0152 / 0153**. Phase 06.4 remains In progress;
+D1519/D1520 retain mounted obligations and no whole acceptance row advances.
+
 The [06.4 single-use report delivery](evidence/06.4-report-delivery.md) adds an
 explicit report profile with a fixed generic ZIP name while preserving existing
 backup offers. Both browser engines save and independently recover small and

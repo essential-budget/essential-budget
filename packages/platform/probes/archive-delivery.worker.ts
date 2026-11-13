@@ -1,3 +1,4 @@
+import { createWorkbookDeliveryFixture } from "./report-workbook-fixture.js";
 import { z } from "zod";
 import {
   createReportDeliveryFixture,
@@ -74,6 +75,8 @@ const requestSchema = z.strictObject({
     "reclaim",
     "report-export",
     "report-recover",
+    "workbook-export",
+    "workbook-recover",
   ]),
   runId: uuidSchema,
   large: z.boolean(),
@@ -109,9 +112,16 @@ async function absent(runId: string) {
 }
 async function run(value: unknown) {
   const request = requestSchema.parse(value);
-  if (request.operation === "report-recover") {
+  if (
+    request.operation === "report-recover" ||
+    request.operation === "workbook-recover"
+  ) {
     check(request.file !== undefined, "saved report file required");
-    return recoverReportDeliveryFixture(request.file, request.large);
+    return recoverReportDeliveryFixture(
+      request.file,
+      request.large,
+      request.operation === "workbook-recover",
+    );
   }
   if (request.operation === "reclaim") {
     let state: string = "pending";
@@ -267,6 +277,13 @@ async function run(value: unknown) {
     }
   }
   async function prepare() {
+    if (request.operation === "workbook-export")
+      return createWorkbookDeliveryFixture(
+        environment,
+        job(request.runId),
+        request.large,
+        lifetime.signal,
+      );
     if (request.operation === "report-export")
       return createReportDeliveryFixture(
         environment,
@@ -298,7 +315,8 @@ async function run(value: unknown) {
     const offer = {
       id: request.runId,
       bytes: owned.byteLength,
-      ...(request.operation === "report-export"
+      ...(request.operation === "report-export" ||
+      request.operation === "workbook-export"
         ? { kind: "report" as const }
         : {}),
     };

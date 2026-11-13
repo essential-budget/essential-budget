@@ -58,14 +58,16 @@ No universal spreadsheet-safety claim is made. See
 
 The bytes preserve exact decimal money; a spreadsheet's automatic numeric import
 may have a smaller precision limit. Consumers requiring every digit must import
-those columns as text. The forthcoming XLSX writer must preserve such values
-without numeric rounding and must use string cells for user text, never formulas.
+those columns as text. The prepared [XLSX writer](report-workbook.md) preserves
+these values without numeric rounding and uses string cells for user text.
+Mounted export consumers remain pending.
 
 ## Delivery boundary
 
 These pure functions perform no storage, download or network work. Platform code
 must encode records, encrypt content and metadata with the approved age boundary,
 include the passphrase-protected identity and verify the complete output before
-delivery. The existing four-MiB encryption-part bound is a processing unit, not a
-report size quota. A report must remain clearly distinct from a complete recovery
-set. This contract adds no plaintext download option.
+delivery. Report encryption consumes plaintext chunks of at most 65,536 bytes;
+this processing bound is not a report size quota. A report must remain clearly
+distinct from a complete recovery set. This contract adds no plaintext download
+option.

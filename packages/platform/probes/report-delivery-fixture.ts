@@ -1,3 +1,4 @@
+import { verifyWorkbookDeliveryFixture } from "./report-workbook-fixture.js";
 import { Decrypter, identityToRecipient } from "age-encryption";
 import { Uint8ArrayReader, Uint8ArrayWriter, ZipReader } from "@zip.js/zip.js";
 import { decodeReportManifest } from "@essential-budget/core/report-archive";
@@ -41,7 +42,11 @@ export async function createReportDeliveryFixture(
 
 /** Fresh fixture Worker only: deliberately bounded saved synthetic files. The
  * original identity and original archive owner are unavailable to recovery. */
-export async function recoverReportDeliveryFixture(file: File, large: boolean) {
+export async function recoverReportDeliveryFixture(
+  file: File,
+  large: boolean,
+  workbook = false,
+) {
   check(
     file.size > 0 && file.size < 32 * 1024 * 1024,
     "bounded saved report fixture",
@@ -79,10 +84,12 @@ export async function recoverReportDeliveryFixture(file: File, large: boolean) {
     );
     const size = large ? 16777217 : 65537;
     check(
-      manifest.document.kind === "csv" &&
+      manifest.document.kind === (workbook ? "xlsx" : "csv") &&
         manifest.document.title === "Synthetic saved report" &&
-        plaintext.length === size &&
-        plaintext.every((byte, index) => byte === index % 251),
+        plaintext.length === manifest.document.plaintextBytes &&
+        (workbook ||
+          (plaintext.length === size &&
+            plaintext.every((byte, index) => byte === index % 251))),
       "complete saved report",
     );
     for (const [bytes, expected] of [
@@ -97,6 +104,13 @@ export async function recoverReportDeliveryFixture(file: File, large: boolean) {
         byte.toString(16).padStart(2, "0"),
       ).join("");
       check(actual === expected, "independent saved digest");
+    }
+    if (workbook) {
+      try {
+        return await verifyWorkbookDeliveryFixture(plaintext, large);
+      } finally {
+        plaintext.fill(0);
+      }
     }
     plaintext.fill(0);
     return {

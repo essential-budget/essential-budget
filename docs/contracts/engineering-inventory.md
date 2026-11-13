@@ -1,5 +1,25 @@
 # Engineering inventory
 
+## Protected workbook writer in 06.4
+
+Inventory is **1,712 handwritten files**, with **281 pure TypeScript files** at
+per-file four-metric 100% across **2,911 units**. One new pure module prepares
+workbook text, precision, format bounds and layout. One platform effect owns the
+in-memory library, cancellation and cleared sequential plaintext loans. Four
+new test/fixture files remain non-production. Retained ExcelJS **4.4.0** gains
+reviewed UUID **11.1.1** and unzipper **0.12.5** resolutions; the declared license
+inventory covers **1,393 versions** and the eight baseline audit findings remain
+unchanged. The published browser bundle has a separate open concern under D1531.
+
+All **1,384 platform integrations**, **78 components**, **38 final native browser
+cases** and **twenty smoke cases** pass. Independent ZIP/XML parsing verifies
+4,099 records. D1530/D1532/D1533/D1534/D1536 close; D1535 is consolidated into
+existing D1194. The initial native cleanup failure remains documented despite
+passing replays. No mounted UI or database migration changes; all 63 production
+build artifacts remain identical. See the [contract](report-workbook.md) and
+[executed evidence](../plans/migration/evidence/06.4-report-workbook.md).
+Continue bounded CSV encoding and mounted Planner/History protected exports.
+
 ## Single-use report delivery in 06.4
 
 Inventory is **1,706 handwritten files**, with **280 pure TypeScript files** at

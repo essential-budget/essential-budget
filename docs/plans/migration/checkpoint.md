@@ -1,5 +1,63 @@
 # Migration session checkpoint
 
+## Protected workbook generation verified; continue mounted export composition (2026-11-13)
+
+Continuous website/PWA implementation remains active. Based on **12335e1** on
+**feature/schedule-timing**; frontend/shared/hosted migrations remain
+**0.0.131 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [workbook evidence](evidence/06.4-report-workbook.md) records **2,911 units/
+254 files**, **281 pure files at per-file four-metric 100%**, **1,384 platform
+integrations**, **78 components**, **38 final Chromium/WebKit delivery cases**
+and **twenty mutation/recovery smoke cases**. Inventory is **1,712 handwritten
+files**. Independent ZIP/XML parsing verifies all **4,099 records** in a
+106,025-byte workbook; that temporary plaintext file is removed. Receipts and
+bindings remain under `.local/report-xlsx/`. D1530/D1532/D1533/D1534/D1536 close.
+D1535 is a duplicate of existing D1194; its initial native cleanup failure remains
+open despite focused and full passing replays. D1531 retains the published-browser
+UUID concern. D1519/D1520 still require mounted export consumption.
+
+**Exact next action:** add the bounded UTF-8 CSV document source over
+`reportCsvRecords`, then compose the report Worker and session-scoped export
+owner and mount retained Planner/History XLSX/CSV controls. `openReportWorkbookDocument`
+already captures validated input, creates the complete in-memory workbook and
+returns bounded sequential plaintext loans plus disposal. Feed either format
+into `openBrowserReportArchive`, then the single-use `kind: "report"` delivery
+path. No plaintext staging or download bypass is authorized. Always dispose the
+document/archive owners and terminate the Worker, including on late settlement.
+
+Export the existing core CSV/Planner/History helpers only when their consumers
+need them. The shared `useHistorySearch` already receives complete revision-pinned
+results via `readHistorySearch`; capture that full result and its current scope,
+not the grid's rendered rows. Planner uses the captured calculated view and
+resolved visible columns. Keep feature read permissions and the user/session
+lifetime valid through preparation and delivery. Do not substitute owner-only
+backup eligibility. Inspect the existing recovery-key contracts to select the
+correct enrolled protection material without weakening resource authorization.
+
+Retain the original UI through `StandardModalLayout`, typed English/Spanish
+labels, actual production-Worker browser tests, frontend version advancement,
+explicit format-limit failures and protected-identity decryption instructions.
+The workbook source preserves zero, numeric precision and typed strings; larger
+amounts are exact text. It validates worksheet/text limits without truncation.
+Its generic localized worksheet name avoids arbitrary private-name syntax.
+PDF consumers retain their assigned feature scope.
+
+ExcelJS 4.4.0 is pinned, with reviewed UUID 11.1.1 and unzipper 0.12.5 resolutions.
+All 1,393 declared licenses and frozen installation pass; full audits retain the
+same eight baseline findings (D613). The published browser bundle retains older
+UUID APIs outside the report path; D1531 remains open. No production UI imports
+the writer yet: all 63 build artifacts match the preceding slice. Verify actual
+production Worker bundle impact when mounting it.
+
+Continue A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10
+after report exports. Next unused defect is **D1537**. GCP and deferred desktop
+checks are not blockers. Build-owning graphs, generated-output readers and
+coverage run sequentially. Never rerun prior one-shot finalizers or older binding
+scripts at a new HEAD. Use an adequate subprocess read buffer for large evidence
+files. Commit verified slices with the neutral project identity and continue;
+no remote, push, publication or production deployment is authorized.
+
 ## Protected report delivery verified; continue XLSX writing (2026-11-13)
 
 Continuous website/PWA implementation remains active. Based on **0b1099f** on

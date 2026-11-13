@@ -1,5 +1,82 @@
 # Resolved defects
 
+## D1536: Workbook validation regexes fail the shared lint contract
+
+The first workbook static graph flags three unnecessary left-bracket escapes
+and control characters in the text-validation regex. Ten of seventeen tasks
+complete before the failure in 11.208s; unfinished checks remain pending.
+Preserve `.local/report-xlsx/static-first.log`. Remove redundant escapes and
+express the C0 policy through explicit character checks, retaining tab/LF/CR
+support and rejection of every other C0 value. Do not disable the shared rules
+or drop invalid-text validation.
+
+Resolution (2026-11-13): Redundant escapes are removed. Explicit bounded character checks reject every unsupported C0 value while preserving tab/LF/CR, with a complete control-character regression. All 26 workbook units, per-file four-metric 100% coverage and the full static graph pass; no lint rule is disabled.
+
+## D1534: Workbook draft and library fixture do not satisfy strict declarations
+
+The first workbook type graph rejects a possibly absent owned output buffer.
+Subsequent graphs reject the fixture's default-module typing, inferred unknown
+promise result and attempt to access a declared `xlsx` field through `super`.
+Preserve `.local/report-xlsx/types-first.log`, `types-second.log` and
+`types-third.log`. Establish the live owned-buffer invariant explicitly, type
+the deferred result and configure the fixture's real instance in its constructor
+without incompatible getter overrides or unchecked casts. Runtime integration
+passes alone do not close these declaration failures.
+
+Resolution (2026-11-13): The owned-buffer accessor checks its live value explicitly. The library fixture configures a real workbook instance in its constructor and types its deferred ArrayBuffer result. Four build/type tasks and the seventeen-task static graph pass without unchecked casts or suppressed declarations. All 1,384 platform integrations pass.
+
+## D1533: Legacy workbook transitive dependency has no declared license
+
+The first workbook dependency license refresh fails because `buffers` 0.1.1,
+introduced through `unzipper` 0.10.14, has no declared package or registry license
+and no bundled license statement. Preserve
+`.local/report-xlsx/licenses-refresh.log`. Do not invent a license or weaken the
+inventory. Review a compatible maintained unzipper resolution that removes the
+undeclared dependency, and verify the exact resulting license inventory and
+runtime compatibility before retaining it.
+
+Resolution (2026-11-13): The exact unzipper 0.12.5 resolution removes buffers and its undeclared license from the workspace graph. The 1,393-entry license refresh passes. The browser source map contains neither package. Actual document writing/reading and both browser engines pass; no unused streaming-reader capability is claimed.
+
+## D1532: Retained workbook serialization changes literal escapes and control text
+
+An unchanged ExcelJS 4.4.0 write/read probe turns the literal string `_x0041_`
+into `A`, converts a carriage return to a line feed, and drops DEL and NUL from
+synthetic cell text. Unicode text otherwise round-trips. Preserve
+`.local/report-xlsx/raw-text-probe.json`. The authorized report writer must escape
+literal SpreadsheetML markers and carriage returns, preserve typed user strings,
+and explicitly reject unsupported characters instead of silently dropping them.
+Validate actual workbook XML and independent recovery in addition to pure helpers.
+
+Resolution (2026-11-13): The preparation escapes literal SpreadsheetML markers and carriage returns, rejects unsupported controls before writing and retains explicit string cell types. Actual Node workbooks, four new native browser download/recovery journeys and independent ZIP/XML parsing preserve the complete synthetic values. No silent stripping or external spreadsheet execution is claimed.
+
+## D1530: Workbook fixtures assume an unsupported currency and the wrong date style
+
+The first workbook-preparation unit run has 22 passes and three failures in
+882ms. Two expectations assume short numeric dates, while the shared report
+formatter uses its established medium style. Another case supplies CLF, which
+the current supported-currency contract rejects. Preserve
+`.local/report-xlsx/units-first.log`. Keep the shared date/currency contracts;
+correct fixture expectations and retain explicit unsupported-currency rejection.
+
+Resolution (2026-11-13): The fixtures now use the shared medium date labels and supported USD/JPY/JOD/BHD currencies, retaining explicit CLF rejection. All 26 final workbook units pass, including the corrected date width; full pure coverage passes 2,911 cases.
+
+## D1535: WebKit large saved-backup recovery cannot confirm native cleanup
+
+The first workbook browser graph passes 37 cases and fails the unchanged WebKit
+`selected-file recovery Worker large` case after 28.5s. Recovery reports
+`Export fixture: owned cleanup complete`; fixture teardown then receives
+`NoModificationAllowedError`. Preserve `.local/report-xlsx/browser.log` and
+`browser-results/`. Both engines pass all four new protected-workbook journeys.
+The failed recovery Worker and its cleanup implementation are unchanged; no
+unique cause is established. Replay the case unchanged, retain exact cleanup
+assertions and investigate separately if reproduced.
+
+Disposition (2026-11-13): duplicate of the existing open D1194 finding. The
+same large WebKit case, pending native cleanup and teardown error were already
+recorded there. Its unchanged focused replay passes both engines, which does not
+establish a fix. Preserve this original finding and continue tracking the
+uncertainty under D1194.
+
 ## D1529: Service capture regression releases a lookup before the fixture starts it
 
 The first full platform run for report delivery has 1,376 passes and one failure.

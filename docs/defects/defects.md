@@ -1,5 +1,23 @@
 # Open defects
 
+## D1531: Retained workbook dependency allows a UUID version with a known advisory
+
+Verification update (2026-11-13): UUID 11.1.1 is pinned in the workspace,
+with no exact-version advisory returned and no change to the eight baseline
+project audit findings. Both engines pass actual workbook generation/recovery.
+The published browser source map still contains older UUID methods separately
+from that lock resolution. No report path invokes the affected APIs; keep this
+bundled-code concern open rather than claiming that the override patches it.
+
+The isolated ExcelJS 4.4.0 dependency review finds UUID 8.x under its allowed
+range, with GHSA-w5hq-g745-h8pq. The advisory affects caller-provided output
+buffers in v3/v5/v6; source inspection finds only a v4 call in conditional-format
+serialization, outside the planned report writer. Preserve the original and
+patched isolated audits under `.local/report-xlsx/`. Test the compatible patched
+11.1.1 resolution, verify the complete project audit and frozen lock, and assess
+the prebundled browser code separately. A lock override does not rewrite that
+published browser bundle or establish that every bundled API is patched.
+
 ## D1528: Browser delivery acknowledgment rereads a mutable caller offer
 
 Source review during report delivery finds that
@@ -390,6 +408,19 @@ subsequent gate stage runs in that invocation. All owned disposable databases
 are absent afterward; the private remote still has no `main` branch.
 
 ## D1194: WebKit archive cleanup intermittently retains an owned file lock
+
+Final workbook-slice replay (2026-11-13): the complete unchanged native delivery
+suite passes all 38 cases in 2.4m, with four uncached tasks in 2m34.185s. Preserve
+`.local/report-xlsx/browser-final.log` and `browser-final-results/`. This adds a
+passing broad replay but does not establish why the earlier lock remained held.
+
+Follow-up (2026-11-13): the workbook browser graph reproduces this same large
+saved-backup cleanup failure: 37 passes/one failure in 2.8m, with a 2m55.207s
+four-task graph. All new workbook cases pass. The unchanged focused replay passes
+both engines in 16.7s (Chromium 6.3s, WebKit 9.5s), with four uncached tasks in
+26.237s. Preserve `.local/report-xlsx/browser.log`, `browser-results/`,
+`browser-followup.log` and `browser-followup-results/`. No unique cause or cleanup
+fix is established. D1535 is consolidated here as a duplicate finding.
 
 Found 2026-11-06 during the ordinary push on `20f4762` in
 `.local/remote-push/push-verified.log`. The WebKit large selected-file recovery

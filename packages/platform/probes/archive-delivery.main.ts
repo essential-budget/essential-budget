@@ -192,6 +192,18 @@ const probe = {
   },
   start: (runId: string, large = false, slow = false) =>
     run({ operation: "export", runId, large, slow }),
+  startWorkbook: (runId: string, large = false) =>
+    run({ operation: "workbook-export", runId, large }),
+  recoverWorkbook: (large = false) => {
+    const file = document.getElementById("saved")?.files?.item(0);
+    if (!file) throw new Error("Missing saved workbook fixture file");
+    return run({
+      operation: "workbook-recover",
+      runId: crypto.randomUUID(),
+      large,
+      file,
+    });
+  },
   startReport: (runId: string, large = false) =>
     run({ operation: "report-export", runId, large }),
   recoverReport: (large = false) => {

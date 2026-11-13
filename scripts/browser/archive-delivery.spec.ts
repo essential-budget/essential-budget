@@ -29,6 +29,12 @@ interface Probe {
     large: boolean,
   ): Promise<{ id: string; bytes: number; url: string }>;
   recoverReport(large: boolean): Promise<unknown>;
+  startWorkbook(
+    id: string,
+    large: boolean,
+  ): Promise<{ id: string; bytes: number; url: string }>;
+  recoverWorkbook(large: boolean): Promise<unknown>;
+
   recoverWorker(mode: string): Promise<unknown>;
 }
 declare const navigator: {
@@ -206,6 +212,53 @@ async function save(page: Page, filename = "essential-budget-backup.zip") {
   expect(download.suggestedFilename()).toBe(filename);
   return download;
 }
+for (const large of [false, true])
+  test(`saves and recovers a protected ${large ? "large" : "small"} workbook`, async ({
+    page,
+  }) => {
+    const offer = await page.evaluate(
+      ({ id, large }) =>
+        (
+          globalThis as unknown as { archiveDeliveryProbe: Probe }
+        ).archiveDeliveryProbe.startWorkbook(id, large),
+      { id: randomUUID(), large },
+    );
+    const download = await save(page, "essential-budget-report.zip");
+    const path = await download.path();
+    if (!path) throw Error("Missing saved workbook archive");
+    expect(await download.failure()).toBeNull();
+    expect((await stat(path)).size).toBe(offer.bytes);
+    const checked = spawnSync(
+      "python3",
+      [
+        "-c",
+        "import sys,zipfile\nwith zipfile.ZipFile(sys.argv[1]) as z:\n assert z.namelist() == ['key.age','manifest.age','document.age']\n assert z.testzip() is None",
+        path,
+      ],
+      { encoding: "utf8" },
+    );
+    expect(checked.status).toBe(0);
+    expect(await done(page)).toEqual({ state: "delivered", cleanup: true });
+    await page.locator("#saved").setInputFiles(path);
+    expect(
+      await page.evaluate(
+        (large) =>
+          (
+            globalThis as unknown as { archiveDeliveryProbe: Probe }
+          ).archiveDeliveryProbe.recoverWorkbook(large),
+        large,
+      ),
+    ).toEqual({
+      state: "workbook-recovered",
+      records: large ? 4099 : 3,
+      exact: true,
+      protectedIdentity: true,
+    });
+    await download.delete();
+    expect(
+      await page.evaluate(async (url) => (await fetch(url)).status, offer.url),
+    ).toBe(404);
+  });
 for (const large of [false, true])
   test(`saves and recovers a protected ${large ? "large" : "small"} report with its fixed filename`, async ({
     page,
