@@ -1,5 +1,17 @@
 # Acceptance and evidence matrix
 
+The [06.4 streaming report encryption](evidence/06.4-report-encryption.md)
+dependency adds bounded plaintext ownership, standard age output and cancellation.
+All **2,849 units/252 files**, **277 pure files at per-file four-metric 100%**,
+**1,354 platform integrations**, **seventeen static/build tasks**, **78 components**
+and **four Chromium/WebKit Worker cases** pass. An independent age command recovers
+all **16,777,217 synthetic bytes** exactly. Inventory is **1,694 handwritten files**;
+versions remain **0.0.130 / 0152 / 0153**. D1522 closes the draft's premature
+plaintext clearing. Protected report archive packaging and mounted Planner/History
+XLSX/CSV exports remain next; D1519/D1520 retain those delivery obligations.
+Phase 06.4 remains In progress, with no whole acceptance row advanced.
+Continuous website/PWA implementation remains active.
+
 The [06.4 reporting table preparation](evidence/06.4-report-table.md) adds typed
 Planner/History export values and protected CSV serialization. All **2,833 units/
 251 files**, **276 pure files at per-file four-metric 100%**, **seventeen static/

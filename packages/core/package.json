@@ -363,6 +363,10 @@
     "./report-route": {
       "types": "./dist/report-route.d.ts",
       "default": "./dist/report-route.js"
+    },
+    "./age-stream": {
+      "types": "./dist/age-stream.d.ts",
+      "default": "./dist/age-stream.js"
     }
   },
   "scripts": {

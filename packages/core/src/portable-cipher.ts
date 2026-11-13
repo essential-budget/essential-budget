@@ -2,6 +2,12 @@ import { DomainError } from "./primitives.js";
 import { portablePartMaxBytes } from "./portable-manifest.js";
 import { recoveryRecipientSchema } from "./recovery-keys.js";
 import { z } from "zod";
+import {
+  ageStreamChunkBytes,
+  ageX25519HeaderBytes,
+  ageX25519CiphertextSize,
+  requireAgeX25519Header,
+} from "./age-stream.js";
 
 export const portableEncryptionInputSchema = z.strictObject({
   recipient: recoveryRecipientSchema,
@@ -19,10 +25,10 @@ export type PortableEncryptionInput = z.infer<
 >;
 
 // The own-format version emits exactly one canonical X25519 recipient stanza.
-const headerBytes = 168;
+const headerBytes = ageX25519HeaderBytes;
 const nonceBytes = 16;
 const tagBytes = 16;
-const chunkBytes = 65536;
+const chunkBytes = ageStreamChunkBytes;
 
 export function portableCiphertextSize(plaintextBytes: number): number {
   if (
@@ -31,12 +37,7 @@ export function portableCiphertextSize(plaintextBytes: number): number {
     plaintextBytes > portablePartMaxBytes
   )
     throw new DomainError("invalid_input");
-  return (
-    headerBytes +
-    nonceBytes +
-    plaintextBytes +
-    tagBytes * Math.ceil(plaintextBytes / chunkBytes)
-  );
+  return ageX25519CiphertextSize(plaintextBytes);
 }
 
 /** Bounded own-format preflight. Authentication and digest checks remain required. */
@@ -49,13 +50,7 @@ export function inspectPortableCiphertext(bytes: Uint8Array): {
     bytes.byteLength > portableCiphertextSize(portablePartMaxBytes)
   )
     throw new DomainError("invalid_input");
-  const header = new TextDecoder().decode(bytes.subarray(0, headerBytes));
-  if (
-    !/^age-encryption\.org\/v1\n-> X25519 [A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]\n[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]\n--- [A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]\n$/.test(
-      header,
-    )
-  )
-    throw new DomainError("invalid_input");
+  requireAgeX25519Header(bytes.subarray(0, headerBytes));
   const payloadBytes = bytes.byteLength - headerBytes - nonceBytes;
   const plaintextBytes =
     payloadBytes - tagBytes * Math.ceil(payloadBytes / (chunkBytes + tagBytes));

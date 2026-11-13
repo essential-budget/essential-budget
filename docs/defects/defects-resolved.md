@@ -1,5 +1,32 @@
 # Resolved defects
 
+## D1522: Draft streaming encryption erases queued plaintext before consumption
+
+The first report-encryption integration run passes 27 cases and fails two exact
+round trips at 4,194,305 and 16,777,217 plaintext bytes. Both encrypted files
+successfully authenticate but decrypt to hashes different from their synthetic
+sources. The draft clears each owned buffer after a bridge writer acknowledges
+the write, although that acknowledgment only enqueues the reference and does not
+prove the downstream encryption transform has consumed it. No mounted feature or
+user document uses this draft. Preserve
+`.local/report-encryption/integration-first.log`.
+
+Retain bounded plaintext loans until complete corresponding ciphertext frames
+have been produced, and clear the final partial loan after completion or abort.
+Recheck large round trips, external age interoperability, bounded read-ahead,
+cancellation and failure cleanup before closing this finding. Do not weaken the
+exact-byte assertion or keep the complete plaintext document in memory.
+
+Resolution (2026-11-13): plaintext loans now remain live until the library emits
+complete corresponding ciphertext frames. The final partial loan is cleared only
+after completion or abort; acknowledged ciphertext loans are also cleared.
+All 33 focused encryption cases pass, including 4,194,305- and 16,777,217-byte
+exact round trips, cancellation, stalled I/O, late setup, malformed output and
+bounded read-ahead. Four Chromium/WebKit cases verify the actual disposable Worker
+path. An independent age command decrypts all 16,777,217 synthetic bytes to their
+original SHA-256. No full-document plaintext retention or relaxed assertion is
+introduced. Full platform integration passes 1,354 cases.
+
 ## D1521: Draft malformed-cell cases pass arrays as separate test arguments
 
 The first report-table test draft passes each candidate cell array directly to

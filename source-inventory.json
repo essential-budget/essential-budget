@@ -6754,5 +6754,25 @@
   "packages/core/tests/report-table.unit.test.ts": {
     "kind": "test",
     "reason": "Synthetic reporting contract, value preservation and CSV security regressions"
+  },
+  "packages/core/src/age-stream.ts": {
+    "kind": "pure",
+    "reason": "Shared canonical age framing and bounded plaintext chunk capture"
+  },
+  "packages/platform/src/report-encryption.ts": {
+    "kind": "effect",
+    "reason": "Dedicated Worker streaming encryption, provisional sink orchestration, progress deadline and cancellation ownership"
+  },
+  "packages/core/tests/age-stream.unit.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic streaming age framing, ownership, cancellation and authenticated round-trip checks"
+  },
+  "packages/platform/tests/report-encryption.integration.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic streaming age framing, ownership, cancellation and authenticated round-trip checks"
+  },
+  "packages/platform/probes/report-encryption-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic dedicated Worker checks of streaming report encryption, authenticated bytes and cancellation, excluded from application composition"
   }
 }

@@ -1,5 +1,20 @@
 # Engineering inventory
 
+## Streaming report encryption in 06.4
+
+Inventory is **1,694 handwritten files**, with **277 pure TypeScript files** at
+per-file four-metric 100% across **2,849 unit cases**. Shared pure age framing owns
+safe stream counts, canonical header checks and bounded plaintext capture. The
+existing portable-backup cipher keeps its original part restriction. A platform
+effect owns streaming encryption, provisional bounded writes, cancellation,
+idle-progress deadlines and buffer lifetimes. The new browser fixture runs only
+in disposable test Workers. All **1,354 platform integrations**, **78 components**
+and **four Chromium/WebKit Worker cases** pass. Independent command-line decryption
+recovers all 16,777,217 bytes exactly. See the
+[contract](report-encryption.md) and
+[executed evidence](../plans/migration/evidence/06.4-report-encryption.md).
+No mounted report, archive profile or dependency installation is claimed.
+
 ## Reporting table preparation in 06.4
 
 Inventory is **1,689 handwritten files**, with **276 pure TypeScript files** at

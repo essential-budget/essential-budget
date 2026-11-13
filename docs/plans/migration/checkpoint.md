@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## Streaming report encryption verified; continue report packaging (2026-11-13)
+
+Continuous website/PWA implementation remains active. Based on **28f0f64** on
+**feature/schedule-timing**; frontend/shared/hosted migrations remain
+**0.0.130 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [streaming encryption evidence](evidence/06.4-report-encryption.md) records
+**2,849 units/252 files**, **277 pure files at per-file four-metric 100%**,
+**1,354 platform integrations**, **seventeen static/build tasks**, **78 components**,
+**four Chromium/WebKit Worker cases** and independent exact age decryption of
+**16,777,217 bytes**. Inventory is **1,694 handwritten files**. Receipts and
+bindings remain in `.local/report-encryption/`. D1522 closes premature plaintext
+clearing after enqueue acknowledgment. D1519/D1520 still require mounted exports;
+D1518 remains the separate unchanged update-dismissal investigation.
+
+**Exact next action:** prepare the protected report archive profile. Reuse the
+new `encryptReportDocument`, existing archive-job ownership, bounded encrypted
+staging, full readback verification and single-use delivery. Include the existing
+passphrase-protected identity and encrypted metadata binding the complete
+standard age document. Existing portable ZIP entry writers/validators and receipt
+schemas cap individual backup entries; keep those invariants while adding an
+explicit report path for a larger document. No plaintext staging or download
+bypass is authorized, and a report is not a complete recovery set.
+
+Then implement the retained XLSX writer and mounted Planner/History XLSX/CSV
+exports. Verify dependency maintenance, licensing, transitive audit and actual
+browser behavior before installing it. The retained spreadsheet browser writer
+uses a complete workbook in memory; do not claim streaming workbook generation.
+Preserve typed user text and exact large monetary values. Capture the complete
+History search, not only loaded rows. Document decryption with the protected
+identity. PDF consumers retain their assigned feature scope.
+
+Continue A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10
+after report delivery. Next unused defect is **D1523**. GCP and deferred desktop
+checks are not blockers. Build-owning graphs, generated-output readers and coverage
+run sequentially. Do not rerun prior one-shot finalizers or the private test-insertion
+script. Commit verified slices with the neutral project identity and continue
+immediately; no remote, push, publication or production deployment is authorized.
+
 ## Reporting table preparation verified; continue encrypted delivery (2026-11-13)
 
 Continuous website/PWA implementation remains active. Based on **9191976** on
