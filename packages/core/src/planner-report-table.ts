@@ -24,7 +24,10 @@ export function plannerReportTable(input: {
   currency: string;
   formatLocale: string;
   preferences: unknown;
-  view: Pick<PlannerView, "accounts" | "rows">;
+  view: {
+    readonly accounts: readonly PlannerView["accounts"][number][];
+    readonly rows: readonly PlannerView["rows"][number][];
+  };
   labels: {
     columns: Record<Field, string>;
     directions: Record<"income" | "expense" | "transfer", string>;

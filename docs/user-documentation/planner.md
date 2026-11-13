@@ -1,5 +1,9 @@
 # Planner
 
+Choose **Export Report** to save the filtered forecast and visible columns in a
+protected workbook or CSV. Follow [Export Planner and History](report-exports.md)
+for passphrase, download and opening instructions.
+
 On **Budgets**, select a budget and choose **Open Budget**, or open its name with
 a double click. A budget without accounts opens **Accounts**. After accounts,
 missing categories open **Categories**; missing flows open **Flows**. Once those
@@ -90,6 +94,11 @@ Account columns follow the restored accounts; columns for deleted accounts stay
 inactive.
 
 ## Planificador
+
+Elige **Exportar informe** para guardar la previsión filtrada y las columnas
+visibles en un libro o CSV protegido. Consulta
+[Exportar Planificador e Historial](report-exports.md#exportar-planificador-e-historial)
+para crear, descargar y abrir el archivo con su frase de acceso.
 
 En **Presupuestos**, selecciona uno y elige **Abrir presupuesto**, o abre su nombre
 con un doble clic. Si no tiene cuentas, se abre **Cuentas**. Después, si faltan

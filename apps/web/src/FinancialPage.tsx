@@ -381,6 +381,7 @@ function ActiveFinancial({
           ) : kind === "history" ? (
             <HistoryView
               controller={controller}
+              createReport={ready.reportExportSetup}
               key={budgetId + ":" + entry.entry!.scopeRevision}
               store={occurrenceOwner.collection!}
               convergence={occurrenceOwner.convergence}
@@ -391,6 +392,7 @@ function ActiveFinancial({
           ) : (
             <PlannerView
               controller={controller}
+              createReport={ready.reportExportSetup}
               key={budgetId + ":" + entry.entry!.scopeRevision}
               store={occurrenceOwner.collection!}
               accountStore={accountOwner.collection!}

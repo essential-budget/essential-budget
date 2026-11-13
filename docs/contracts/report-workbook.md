@@ -44,7 +44,9 @@ Worksheet limits are 16,384 columns and 1,048,576 physical rows, including the
 heading and both rows per Planner section. A cell has at most 32,767 UTF-16 code
 units and 253 line feeds. The combined section rich-text cell is checked before
 escaping. Worksheet labels have at most 31 characters and reject unsupported
-syntax. These are format compatibility bounds, not product quotas. Unsupported
+syntax and the reserved `History` name, regardless of case. The mounted History
+export uses its dedicated localized report label. These are format compatibility
+bounds, not product quotas. Unsupported
 input fails the complete workbook; no partial worksheet is delivered. Microsoft
 publishes the [worksheet and numeric limits](https://support.microsoft.com/en-us/excel/excel-specifications-and-limits).
 

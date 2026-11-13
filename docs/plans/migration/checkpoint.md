@@ -1,5 +1,49 @@
 # Migration session checkpoint
 
+## Mounted report exports verified; continue manual/bulk scope (2026-11-13)
+
+Implementation is based on **5771bec** on **feature/schedule-timing**. Continuous
+website/PWA work remains active in Phase 06.4. Frontend is **0.0.133**; migrations
+remain **0152 / 0153**. Preserve the version advancement.
+
+The [export evidence](evidence/06.4-report-export-ui.md) records **2,922 units/
+256 files**, **283 pure files at per-file four-metric 100%**, **1,448 platform
+integrations**, **82 components**, **26 mounted export journeys**, **52 native
+delivery cases**, **sixteen existing feature regressions** and **twenty mutation/
+recovery smoke cases**. All seventeen static/build tasks pass. Inventory is
+**1,736 handwritten files**. Zero owned containers or browser profiles remain
+across both temporary roots. D1519/D1520 and D1546 through D1551 close with original
+findings and failed receipts retained. Next unused defect is **D1552**.
+
+Planner and History now capture all matching readable data and visible columns
+only when Create is selected. History includes all indexed pages and frozen
+labels; Planner retains the full forecast section totals. Actual scope/revision
+checks, private exact retries, secret clearing, cancel/close and access-loss
+cleanup remain enforced. Both formats and languages recover exact money, zero,
+Unicode, carriage returns and localized dates from actual saved ZIPs. Both engines
+recover all 1,104 matches beyond the rendered History viewport. The report guide
+explains age decryption, passphrase recovery, format limits and full-backup scope.
+
+**Exact next action:** verify or record this local export slice against the
+source/document/artifact bindings under `.local/report-ui/`, then proceed directly
+to A119/T0106 hard History deletion. Inspect the retained endpoint/tests read-only
+and reconcile archived-payment, frozen-reference, permission and balance invariants
+before implementing its shared schema, atomic SQL command, correlated receipt,
+mutation ownership and retained UI. Existing History inspection/undo remains the
+reusable foundation. Do not assume hard deletion is equivalent to undo.
+
+Then continue A094/A095 standalone reference replacement and the exact T0088/T0111
+bulk mappings, preserving D1437's rejection of tests that accept an absent
+endpoint. B09/B10 keep their banking-dependent Resolve requirements. Do not add
+commercial retention or drop remaining reporting/PDF obligations assigned to
+later feature slices. No whole acceptance row advances from export completion.
+
+Keep build graphs, generated-output readers and coverage sequential. Do not rerun
+old one-shot binding scripts at a new HEAD. Record verified local slices and
+continue immediately. D1194's intermittent cleanup cause and D1528/D1531 remain
+open in their separate scopes. GCP and desktop remain deferred, not blockers.
+No remote, push, publication or production deployment is authorized.
+
 ## Report ownership verified; continue mounted controls (2026-11-13)
 
 Implementation is based on **ec3a062** on **feature/schedule-timing**. Continuous

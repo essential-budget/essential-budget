@@ -6926,5 +6926,21 @@
   "apps/web/tests/dependency-documentation.unit.test.ts": {
     "kind": "test",
     "reason": "Reviewed source hashes, exact output bytes, unchanged notices, unreviewed links and stale counts are verified independently."
+  },
+  "apps/web/src/ReportExportDialog.tsx": {
+    "kind": "component",
+    "reason": "Scoped Ionic report enrollment, format selection, explicit captured data, recovery sheet and native download lifecycle; component and mounted browser checks."
+  },
+  "apps/web/tests/report-export.component.test.tsx": {
+    "kind": "test",
+    "reason": "Report dialog captures the latest input on creation, clears caller/form secrets, disposes replaced owners and sheets, prevents stale download navigation and retains retry/cleanup feedback."
+  },
+  "scripts/browser/report-export.spec.ts": {
+    "kind": "test",
+    "reason": "Mounted bilingual Planner/History exports exercise real disposable database reads, viewer scope, saved files, independent parsing, full History pagination and invalidation."
+  },
+  "packages/platform/probes/report-document-recovery-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic saved reports are independently decrypted from ZIP plus passphrase and checked against all manifest hashes; full buffers are excluded from production."
   }
 }

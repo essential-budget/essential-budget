@@ -30,40 +30,6 @@ by a mutation regression in this slice. No unauthorized disclosure is establishe
 This is an unchanged client-boundary candidate, not a reproduced browser failure;
 investigate and capture the acknowledgment input under a separate authorized fix.
 
-## D1520: Retained Planner CSV replaces zero amounts with empty cells
-
-Read-only preparation for encrypted reporting extracts the unchanged Planner CSV
-assembly method and supplies a synthetic projected amount of zero. Its logical-OR
-fallback serializes an empty cell rather than zero; the result is `Amount` followed
-by a newline with no value. Preserve `.local/report-export/reference-csv.json`
-and its source digest. The next export slice must retain zero financial values
-and distinguish missing cells without changing signed amounts or column order.
-No mounted export correction is claimed here.
-
-Preparation update (2026-11-13): the new typed reporting table and CSV serializer
-preserve zero and safe-integer extreme amounts in exact currency decimals. Unit
-and independent CSV parsing checks pass. Keep this finding open until the
-encrypted Planner export consumes the verified preparation in its mounted flow.
-
-## D1519: Retained CSV escaping admits formula-leading text and bare carriage returns
-
-The same unchanged CSV escaping probe returns synthetic `=1+1` and `+1+1` text
-unchanged, quotes `@SUM(1,2)` only for its comma, and leaves a carriage-return field
-unquoted. Spreadsheet consumers can interpret formula-leading user text, while
-bare carriage returns can split CSV records. The original method, synthetic output
-and source digest are bound in `.local/report-export/reference-csv.json`.
-The encrypted export slice must preserve text as text, quote record separators
-and test malicious-looking text separately from legitimate signed numeric cells.
-Encryption alone does not make decrypted spreadsheet content safe. This finding
-is deferred to the next authorized reporting-export scope.
-
-Preparation update (2026-11-13): the new serializer quotes every text field,
-doubles quotes, protects formula-leading text and preserves legitimate signed
-numeric cells. Independent parsing recovers all 1,025 synthetic records. The
-contract documents CSV prefix changes and external spreadsheet reinterpretation
-limits. Keep this finding open until protected delivery and mounted exports are
-verified; no external spreadsheet execution or resave guarantee is claimed.
-
 ## D1518: WebKit Spanish update prompt remains after postponement in a broad run
 
 During the mounted Sankey report/offline run, the unchanged Spanish PWA update

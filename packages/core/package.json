@@ -395,6 +395,14 @@
     "./report-export-worker": {
       "types": "./dist/report-export-worker.d.ts",
       "default": "./dist/report-export-worker.js"
+    },
+    "./planner-report-table": {
+      "types": "./dist/planner-report-table.d.ts",
+      "default": "./dist/planner-report-table.js"
+    },
+    "./history-report-table": {
+      "types": "./dist/history-report-table.d.ts",
+      "default": "./dist/history-report-table.js"
     }
   },
   "scripts": {

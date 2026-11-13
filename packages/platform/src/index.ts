@@ -765,3 +765,6 @@ export {
   type SankeyGraphNode,
   type SankeyGraphLink,
 } from "@essential-budget/core";
+
+export { plannerReportTable } from "@essential-budget/core/planner-report-table";
+export { historyReportTable } from "@essential-budget/core/history-report-table";

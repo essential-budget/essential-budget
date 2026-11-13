@@ -2,6 +2,54 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  reportExportTitle: "Export Report",
+  reportExportFormat: "File format",
+  reportExportWorkbook: "Excel workbook (.xlsx)",
+  reportExportCsv: "CSV (.csv)",
+  reportExportScope:
+    "This encrypted report contains all matching rows and visible columns. It is not a complete backup and cannot restore a budget or its images.",
+  reportExportCaptureHelp:
+    "The report captures your current filters, column order, language, and regional format when you select Create. Planner includes the entire filtered forecast with its complete section totals; History includes every matching record.",
+  reportExportWait:
+    "Wait for the current data to finish loading, or close this dialog and refresh before creating a report.",
+  reportExportPassphrase: "Report passphrase",
+  reportExportConfirm: "Confirm report passphrase",
+  reportExportSheetTitle: "Report recovery sheet",
+  reportExportSheetHelp:
+    "Keep this exact passphrase somewhere you can access without this device. Opening the report requires its ZIP and this passphrase. Keep this sheet separately from the ZIP and protect it from other people.",
+  reportExportCreate: "Create encrypted report",
+  reportExportPreparing: "Preparing and verifying your encrypted report…",
+  reportExportSending: "Sending the download to your browser…",
+  reportExportCancelling: "Canceling and cleaning up…",
+  reportExportReady:
+    "Your encrypted report is verified and ready. Select Save within one minute, or retry to prepare a new download.",
+  reportExportSave: "Save encrypted report",
+  reportExportRetry:
+    "The download did not finish. Try again uses the same captured report and passphrase while your access and the data remain current.",
+  reportExportComplete:
+    "The download was sent to your browser. Check that the ZIP finished saving. Opening it requires this ZIP and its report passphrase.",
+  reportExportCleanup:
+    "Temporary archive cleanup is not confirmed. It will be checked when temporary storage is recovered.",
+  reportExportStorageHelp:
+    "Keep the passphrase separately from the ZIP. A copy stored only on this device does not protect against losing it.",
+  reportExportCsvHelp:
+    "CSV uses UTF-8, commas, and a decimal point for money. Import identifiers and exact amounts as text. A protective apostrophe is added to text that could be interpreted as a spreadsheet formula; keep that prefix for untrusted values.",
+  reportExportWorkbookHelp:
+    "Excel retains headings and section styles. Amounts beyond spreadsheet numeric precision stay exact as text. Large workbooks use browser memory; choose CSV if memory or Excel cell and worksheet limits prevent preparation.",
+  reportExportOpen: "How to open the encrypted report",
+  reportExportOpenHelp:
+    "Extract the ZIP into a private folder. Using age, run these commands in that folder and enter the report passphrase when prompted. Read manifest.json to confirm the document format and select the matching filename extension.",
+  reportExportManifestCommand:
+    "age --decrypt --identity key.age --output manifest.json manifest.age",
+  reportExportDocumentCommand:
+    "age --decrypt --identity key.age --output report.{{extension}} document.age",
+  reportExportOpenWarning:
+    "The recovered document and manifest are unencrypted. Store them privately and remove copies you no longer need. The original installation is not required.",
+  reportExportYes: "Yes",
+  reportExportNo: "No",
+  reportExportDifference: "Difference",
+  reportExportHistoryWorksheet: "History Report",
+
   reportSankey: "Cash Flow Diagram",
   reportSankeySettings: "Chart Settings - Cash Flow Diagram",
   reportSankeyNoLevels:
@@ -1265,6 +1313,54 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  reportExportTitle: "Exportar informe",
+  reportExportFormat: "Formato de archivo",
+  reportExportWorkbook: "Libro de Excel (.xlsx)",
+  reportExportCsv: "CSV (.csv)",
+  reportExportScope:
+    "Este informe cifrado contiene todas las filas coincidentes y las columnas visibles. No es una copia de seguridad completa y no puede restaurar un presupuesto ni sus imágenes.",
+  reportExportCaptureHelp:
+    "El informe captura tus filtros, orden de columnas, idioma y formato regional actuales al seleccionar Crear. El Planificador incluye toda la proyección filtrada con los totales completos de sus secciones; Historial incluye todos los registros coincidentes.",
+  reportExportWait:
+    "Espera a que terminen de cargarse los datos actuales o cierra este diálogo y actualiza antes de crear un informe.",
+  reportExportPassphrase: "Frase de acceso al informe",
+  reportExportConfirm: "Confirma la frase del informe",
+  reportExportSheetTitle: "Hoja de recuperación del informe",
+  reportExportSheetHelp:
+    "Guarda esta frase exacta en un lugar al que puedas acceder sin este dispositivo. Para abrir el informe necesitas su ZIP y esta frase. Guarda la hoja por separado del ZIP y protégela de otras personas.",
+  reportExportCreate: "Crear informe cifrado",
+  reportExportPreparing: "Preparando y verificando tu informe cifrado…",
+  reportExportSending: "Enviando la descarga a tu navegador…",
+  reportExportCancelling: "Cancelando y limpiando…",
+  reportExportReady:
+    "Tu informe cifrado está verificado y listo. Selecciona Guardar en un minuto o reintenta para preparar una descarga nueva.",
+  reportExportSave: "Guardar informe cifrado",
+  reportExportRetry:
+    "La descarga no terminó. Reintentar usa el mismo informe capturado y la misma frase mientras tu acceso y los datos sigan vigentes.",
+  reportExportComplete:
+    "La descarga se envió a tu navegador. Comprueba que el ZIP terminó de guardarse. Para abrirlo necesitas este ZIP y su frase de acceso.",
+  reportExportCleanup:
+    "No se ha confirmado la limpieza del archivo temporal. Se comprobará al recuperar el almacenamiento temporal.",
+  reportExportStorageHelp:
+    "Guarda la frase por separado del ZIP. Una copia guardada solo en este dispositivo no te protege si lo pierdes.",
+  reportExportCsvHelp:
+    "CSV usa UTF-8, comas y un punto decimal para los importes. Importa los identificadores y los importes exactos como texto. Se añade un apóstrofo protector al texto que podría interpretarse como una fórmula de hoja de cálculo; conserva ese prefijo en los valores no confiables.",
+  reportExportWorkbookHelp:
+    "Excel conserva los encabezados y los estilos de sección. Los importes que superan la precisión numérica de la hoja se mantienen exactos como texto. Los libros grandes usan memoria del navegador; elige CSV si la memoria o los límites de celdas y hojas de Excel impiden prepararlos.",
+  reportExportOpen: "Cómo abrir el informe cifrado",
+  reportExportOpenHelp:
+    "Extrae el ZIP en una carpeta privada. Con age, ejecuta estos comandos en esa carpeta e introduce la frase del informe cuando se solicite. Lee manifest.json para confirmar el formato del documento y elegir la extensión de archivo correspondiente.",
+  reportExportManifestCommand:
+    "age --decrypt --identity key.age --output manifest.json manifest.age",
+  reportExportDocumentCommand:
+    "age --decrypt --identity key.age --output report.{{extension}} document.age",
+  reportExportOpenWarning:
+    "El documento y el manifiesto recuperados no están cifrados. Guárdalos en privado y elimina las copias que ya no necesites. No se requiere la instalación original.",
+  reportExportYes: "Sí",
+  reportExportNo: "No",
+  reportExportDifference: "Diferencia",
+  reportExportHistoryWorksheet: "Informe del historial",
+
   reportSankey: "Diagrama del flujo de caja",
   reportSankeySettings: "Ajustes del gráfico - Diagrama del flujo de caja",
   reportSankeyNoLevels:

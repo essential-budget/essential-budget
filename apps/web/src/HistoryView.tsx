@@ -21,6 +21,7 @@ import {
   filterOutline,
   optionsOutline,
   refreshOutline,
+  downloadOutline,
 } from "ionicons/icons";
 import { useTranslation } from "react-i18next";
 import {
@@ -29,6 +30,9 @@ import {
   historyGridRows,
   historyGridStatuses,
   historyViewBaseline,
+  historyReportTable,
+  type ReportExportInput,
+  type ReportExportSetup,
   platformError,
   errorTranslationKey,
   type BrowserSession,
@@ -44,6 +48,7 @@ import { StandardModalLayout } from "./StandardModalLayout.js";
 import { OverflowToolbar } from "./components/OverflowToolbar.js";
 import { EmptyListMessage } from "./components/EmptyListMessage.js";
 import { DelayedSpinner } from "./components/DelayedSpinner.js";
+import { ReportExportDialog } from "./ReportExportDialog.js";
 import "./HistoryView.scss";
 const HistoryGrid = lazy(() => import("./grid/HistoryGrid.js"));
 function LiveStatus({ convergence }: { convergence: CollectionConvergence }) {
@@ -65,6 +70,7 @@ export function HistoryView({
   convergence,
   currency,
   query,
+  createReport,
   onFilteredCount,
 }: {
   controller: BrowserSession;
@@ -72,6 +78,7 @@ export function HistoryView({
   convergence: CollectionConvergence | null;
   currency: string;
   query: string;
+  createReport?: (() => ReportExportSetup) | undefined;
   onFilteredCount(count: number): void;
 }) {
   const { t } = useTranslation();
@@ -86,6 +93,7 @@ export function HistoryView({
   const statuses = useMemo(() => historyGridStatuses(layout), [layout]);
   const [attempt, setAttempt] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
+  const [exporting, setExporting] = useState(false);
   const [settings, setSettings] = useState<"grid" | "status" | null>(null);
   const [preferenceFailure, setPreferenceFailure] = useState<
     (() => boolean) | null
@@ -140,6 +148,58 @@ export function HistoryView({
     state.refreshing ||
     state.recoveryError ||
     state.pending.length > 0;
+  const reportBlocked =
+    blocked ||
+    state.permission === null ||
+    !search.value ||
+    search.value.scopeRevision !== state.scopeRevision;
+  function captureReport(kind: "csv" | "xlsx"): ReportExportInput {
+    const current = store.getSnapshot();
+    if (current.permission === null) throw platformError("denied");
+    if (reportBlocked || current !== state || !search.value)
+      throw platformError("retry_later");
+    const table = historyReportTable({
+      title: t("history"),
+      currency,
+      formatLocale: preferences.formatLocale,
+      timeZone: session.timeZone,
+      layout,
+      rows: search.value.items,
+      labels: {
+        columns: {
+          status: t("historyAction"),
+          name: t("gridFlow"),
+          category: t("gridCategory"),
+          account: t("gridAccount"),
+          amount: t("historyAmount"),
+          due: t("plannerDue"),
+          paid: t("historyPaid"),
+          actionDate: t("historyActionDate"),
+        },
+        statuses: {
+          resolved: t("historyResolved"),
+          deleted: t("historyDeleted"),
+        },
+      },
+    });
+    const captured = {
+      budgetId: current.budgetId,
+      scopeRevision: current.scopeRevision,
+      table,
+    };
+    return kind === "csv"
+      ? { ...captured, kind }
+      : {
+          ...captured,
+          kind,
+          labels: {
+            worksheet: t("reportExportHistoryWorksheet"),
+            income: t("categoryIncomeGroup"),
+            expense: t("categoryExpenseGroup"),
+            difference: t("reportExportDifference"),
+          },
+        };
+  }
   const closeDialog = useCallback(() => {
     epoch.current += 1;
     setDialog(null);
@@ -248,6 +308,13 @@ export function HistoryView({
           },
         ]}
         rightItems={[
+          {
+            id: "export",
+            ionIcon: downloadOutline,
+            label: t("reportExportTitle"),
+            disabled: !createReport || reportBlocked,
+            onClick: () => setExporting(true),
+          },
           {
             id: "filter",
             label: t("historyFilter"),
@@ -393,6 +460,14 @@ export function HistoryView({
             ))}
           </IonList>
         </StandardModalLayout>
+      )}
+      {exporting && createReport && (
+        <ReportExportDialog
+          create={createReport}
+          capture={captureReport}
+          canCapture={!reportBlocked}
+          onClose={() => setExporting(false)}
+        />
       )}
       {dialog && (
         <HistoryDetailDialog

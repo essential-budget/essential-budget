@@ -13,7 +13,8 @@ export const reportWorkbookLabelsSchema = z.strictObject({
     .string()
     .min(1)
     .max(31)
-    .regex(/^[^[\]:*?/\\'](?:[^[\]:*?/\\]*[^[\]:*?/\\'])?$/u),
+    .regex(/^[^[\]:*?/\\'](?:[^[\]:*?/\\]*[^[\]:*?/\\'])?$/u)
+    .refine((name) => name.toLowerCase() !== "history"),
   income: z.string().min(1),
   expense: z.string().min(1),
   difference: z.string().min(1),

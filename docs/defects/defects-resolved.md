@@ -1,5 +1,118 @@
 # Resolved defects
 
+## D1551: Draft export evidence reused an existing report evidence filename
+
+The new mounted-export evidence draft initially used `06.4-report-ui.md`, which
+already records the account-balance report implementation. Immediate review catches
+the collision before staging. Preserve the original historical document exactly
+and place export evidence at `06.4-report-export-ui.md`; verify the old document
+byte-for-byte against HEAD and include both destinations in link checks. No prior
+evidence or historical result may be replaced by the new slice.
+
+Resolution (2026-11-13): The historical account-balance evidence is restored byte-for-byte from HEAD. Export evidence uses the distinct 06.4-report-export-ui.md destination. Existing links retain the unchanged historical destination; export links use the distinct new evidence file. See [mounted export evidence](../plans/migration/evidence/06.4-report-export-ui.md).
+
+## D1550: First WebKit report journey never confirms independent recovery
+
+The third mounted matrix passes all thirteen Chromium cases, then the first
+WebKit case reaches its 45-second deadline while waiting to click a disabled
+Create button. The trace shows the independent-recovery checkbox still unchecked
+after its click; report preparation never starts. Twelve cases do not run.
+Preserve `.local/report-ui/browser-third.log` and its trace. Inspect the actual
+popover/form lifecycle, explicitly verify confirmation and enabled creation, and
+retain all existing passphrase and export gates. No workbook or archive failure
+is established by this timeout.
+
+Resolution (2026-11-13): The fixture waits for actual format-popover removal before filling the form, then verifies checked recovery confirmation and enabled creation. The focused WebKit run and all 26 final mounted cases pass with the original deadlines. No production permission or enrollment gate is relaxed. See [mounted export evidence](../plans/migration/evidence/06.4-report-export-ui.md).
+
+## D1549: Large History export fixture checks a small-grid readiness condition
+
+The second mounted matrix passes all eight Chromium format/language/source cases,
+then its 1,107-record History fixture fails the five-second initial grid check;
+seventeen cases do not run. The trace records seventeen occurrence reads and
+twelve indexed History reads, each successful, before the lazy grid loads. The
+helper also requires one named row to be rendered, which does not establish
+complete virtualized results. Preserve `.local/report-ui/browser-second.log` and
+its trace. For this large fixture, check the exact 1,108 grid row count within a
+documented ten-second initial-read bound. Keep the 45-second case deadline,
+twenty-second export-ready bound, 1,104 exported matches and full value assertions.
+
+Resolution (2026-11-13): The large fixture checks the exact 1,108-row initial grid with the documented ten-second bound. Both engines recover all 1,104 matching records, verify exact values, and confirm that the rendered viewport contains fewer records. Export-ready and whole-case deadlines remain unchanged. See [mounted export evidence](../plans/migration/evidence/06.4-report-export-ui.md).
+
+## D1548: English History export uses a reserved worksheet name
+
+The first mounted export matrix passes three cases, then the English History
+workbook reaches a retry state instead of offering a download. Sixteen cases do
+not run; the graph fails after 1m15.961s. The retained workbook library explicitly
+rejects the exact sheet name `History`, which the draft UI supplies from its page
+title. Preserve `.local/report-ui/browser-first.log` and its native trace. Use a
+dedicated localized valid worksheet label, reject the reserved name at the shared
+label boundary, and verify both languages through actual saved-file recovery.
+Do not extend the ready deadline or substitute CSV for the workbook case.
+
+Resolution (2026-11-13): History uses dedicated English and Spanish worksheet labels. Shared validation rejects the reserved name regardless of case; all 27 focused workbook units, full pure coverage and actual History XLSX recovery in both languages and engines pass. See [mounted export evidence](../plans/migration/evidence/06.4-report-export-ui.md).
+
+## D1547: Draft report recovery sheet describes a complete backup set
+
+Review finds that the new report dialog reused budget recovery-sheet help, which
+incorrectly says a complete backup set is needed to open a standalone encrypted
+report. Its scope text also calls all matching rows selected rows, which could be
+confused with the highlighted grid selection. Use report-specific bilingual sheet
+help naming the ZIP and passphrase, describe all matching rows and the entire
+filtered Planner forecast, and assert the sheet's report-specific help in the
+dialog test. Existing backup copy is unchanged.
+
+Resolution (2026-11-13): The report sheet now names its ZIP and exact passphrase, and the scope describes every matching row and the complete filtered Planner forecast. Component assertions verify report-specific sheet help; both catalogs, mounted journeys and user instructions retain the distinction from full backup recovery. See [mounted export evidence](../plans/migration/evidence/06.4-report-export-ui.md).
+
+## D1546: Planner report input unnecessarily requires mutable projected rows
+
+The first mounted-export build/type graph completes five of six tasks in 15.69s.
+The web declaration check rejects the filtered Planner view because its rows are
+readonly but `plannerReportTable` accepts a mutable `PlannerView` pick. The helper
+only reads those arrays. Preserve `.local/report-ui/types-first.log`. Express
+readonly accounts and rows in the input contract; do not cast away immutability
+or copy data merely to bypass the declaration. Recheck declarations and the
+existing captured-table behavior with full pure coverage.
+
+Resolution (2026-11-13): The shared input contract accepts readonly projected accounts and rows without casts or redundant copies. Declaration/static gates and all 283 pure files at per-file four-metric 100% pass; mounted filtered Planner exports recover exact values in both engines. See [mounted export evidence](../plans/migration/evidence/06.4-report-export-ui.md).
+
+## D1520: Retained Planner CSV replaces zero amounts with empty cells
+
+Read-only preparation for encrypted reporting extracts the unchanged Planner CSV
+assembly method and supplies a synthetic projected amount of zero. Its logical-OR
+fallback serializes an empty cell rather than zero; the result is `Amount` followed
+by a newline with no value. Preserve `.local/report-export/reference-csv.json`
+and its source digest. The next export slice must retain zero financial values
+and distinguish missing cells without changing signed amounts or column order.
+No mounted export correction is claimed here.
+
+Preparation update (2026-11-13): the new typed reporting table and CSV serializer
+preserve zero and safe-integer extreme amounts in exact currency decimals. Unit
+and independent CSV parsing checks pass. Keep this finding open until the
+encrypted Planner export consumes the verified preparation in its mounted flow.
+
+Resolution (2026-11-13): Mounted encrypted Planner CSV and XLSX exports retain zero as 0.00 and numeric zero respectively. Both languages and engines recover exact zero and maximum-safe amounts from actual saved ZIPs. Complete pure coverage and native delivery regressions pass. See [mounted export evidence](../plans/migration/evidence/06.4-report-export-ui.md).
+
+## D1519: Retained CSV escaping admits formula-leading text and bare carriage returns
+
+The same unchanged CSV escaping probe returns synthetic `=1+1` and `+1+1` text
+unchanged, quotes `@SUM(1,2)` only for its comma, and leaves a carriage-return field
+unquoted. Spreadsheet consumers can interpret formula-leading user text, while
+bare carriage returns can split CSV records. The original method, synthetic output
+and source digest are bound in `.local/report-export/reference-csv.json`.
+The encrypted export slice must preserve text as text, quote record separators
+and test malicious-looking text separately from legitimate signed numeric cells.
+Encryption alone does not make decrypted spreadsheet content safe. This finding
+is deferred to the next authorized reporting-export scope.
+
+Preparation update (2026-11-13): the new serializer quotes every text field,
+doubles quotes, protects formula-leading text and preserves legitimate signed
+numeric cells. Independent parsing recovers all 1,025 synthetic records. The
+contract documents CSV prefix changes and external spreadsheet reinterpretation
+limits. Keep this finding open until protected delivery and mounted exports are
+verified; no external spreadsheet execution or resave guarantee is claimed.
+
+Resolution (2026-11-13): Mounted encrypted CSV recovery preserves formula-looking quoted Unicode text and a bare carriage return as one field, with its protective apostrophe. Both languages and engines pass independent CSV parsing; workbook text creates no formulas. Numeric values retain their exact representation. No external spreadsheet execution or resave guarantee is claimed. See [mounted export evidence](../plans/migration/evidence/06.4-report-export-ui.md).
+
 ## D1545: Native report fixture teardown does not await graceful cancellation
 
 Review finds that the new production fixture's terminate action only aborts its

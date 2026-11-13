@@ -29,7 +29,35 @@ click checks scope again before allowing navigation. The UI must clear enrollmen
 fields promptly and preserve the distinction between a report and a complete
 recovery set.
 
-## Worker and delivery lifecycle
+## Mounted captures and enrollment
+
+The mounted Planner and History controls use StandardModalLayout and the shared
+archive download target. A stable session factory owns each dialog; changing the
+factory disposes the previous owner and clears its form. Opening the dialog does
+not capture report data. Create captures current filters, column order, language
+and format only after rechecking the actual collection snapshot against the
+rendered data. Loading, recovery failures, pending mutations and stale reads
+disable creation.
+
+Planner supplies its complete calculated filtered rows and accounts, retaining
+the full forecast section totals. History supplies every item of its pinned
+indexed search, including matches outside the rendered grid. Selection and
+viewport do not limit either capture. Column labels follow the corresponding
+grid. History's workbook uses a dedicated localized sheet label because the
+English page title is reserved by the retained workbook writer.
+
+The form clears passphrase, confirmation, visibility and independent-recovery
+confirmation as creation begins. It closes an open recovery sheet, then clears
+temporary caller enrollment strings as soon as the synchronous setup capture
+returns. A failed or invalidated attempt requires new input unless the private
+owner explicitly offers an exact retry. Cancel, dialog closure and scope loss
+release the preparation. The ready link rechecks eligibility before navigation.
+
+Typed English and Spanish copy and [user instructions](../user-documentation/report-exports.md)
+explain passphrase recovery, opening with age, CSV text import and formula
+prefixes, workbook memory and precision limits, and the report's limited scope.
+
+## Worker execution
 
 The strict command includes a hosted archive job, captured table, format,
 protected key material and creation time. Cancellation and notices correlate to
@@ -78,6 +106,9 @@ browser checks run the actual Vite-built Worker and production delivery owner,
 save files, independently check ZIP inventory and CRC, decrypt in a fresh Worker,
 verify exact recovered values and require confirmed staging cleanup.
 
-The native fixture supplies a synthetic feature capture. It does not establish
-database authorization or mounted Planner/History behavior. Those controls and
-their bilingual journeys remain the next consumer work.
+The archive fixture supplies a synthetic feature capture. Separate mounted PWA
+journeys use disposable PostgreSQL behind synthetic Auth/Realtime peers. They
+exercise viewer access, complete Planner/History captures, localization, saved
+files, cancellation and invalidation. Recovered files use independent standard
+CSV and ZIP/XML parsers. These local checks do not establish real hosted-service
+or packaged desktop validation.

@@ -7,6 +7,7 @@ import {
 import type { ReportTable } from "../src/report-table.js";
 import { decimalToMinorUnits, getDecimalPlaces } from "../src/money.js";
 import { freeze } from "./fixtures.js";
+import { commonEn, commonEs } from "../src/catalogs.js";
 const labels = {
   worksheet: "Planner",
   income: "Income",
@@ -264,6 +265,9 @@ describe("portable workbook preparation", () => {
       "_x0041_",
       "line\rbreak",
       "a\u0000b",
+      "History",
+      "history",
+      "HISTORY",
     ])
       expect(() =>
         prepareReportWorkbook(table(), { ...labels, worksheet }),
@@ -277,6 +281,14 @@ describe("portable workbook preparation", () => {
     expect(
       prepareReportWorkbook(table(), { ...labels, worksheet: "A'B" }).worksheet,
     ).toBe("A'B");
+  });
+  it("accepts each mounted History worksheet label without using its reserved page title", () => {
+    for (const text of [commonEn, commonEs]) {
+      const worksheet = text.reportExportHistoryWorksheet;
+      expect(
+        prepareReportWorkbook(table(), { ...labels, worksheet }).worksheet,
+      ).toBe(worksheet);
+    }
   });
   it("validates headers, section labels and combined rich text before writing", () => {
     const input = table();

@@ -1,5 +1,9 @@
 # History
 
+Choose **Export Report** to save all matching records and visible columns in a
+protected workbook or CSV. Follow [Export Planner and History](report-exports.md)
+for passphrase, download and opening instructions.
+
 Open a budget and choose **History**. The list shows resolved and deleted events,
 with the recorded flow, account and category names, amount, due date, paid date
 when present, and action date. Later edits to a flow do not rewrite those recorded
@@ -43,6 +47,11 @@ read has a separate retry or **Refresh History** action. Losing access removes t
 budget's financial data from the screen.
 
 ## Historial
+
+Elige **Exportar informe** para guardar todos los registros coincidentes y las
+columnas visibles en un libro o CSV protegido. Consulta
+[Exportar Planificador e Historial](report-exports.md#exportar-planificador-e-historial)
+para crear, descargar y abrir el archivo con su frase de acceso.
 
 Abre un presupuesto y elige **Historial**. La lista muestra eventos resueltos y
 eliminados con los nombres registrados del flujo, la cuenta y la categoría,

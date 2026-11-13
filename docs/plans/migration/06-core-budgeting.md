@@ -1,5 +1,17 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.4 mounted report exports](evidence/06.4-report-export-ui.md) now provide
+protected Planner/History CSV and XLSX downloads for readable viewers, editors
+and owners. Complete filtered captures, visible columns, bilingual exact values,
+cancellation and scope loss pass **26 Chromium/WebKit journeys**. All **2,922
+units**, **283 pure files at per-file four-metric 100%**, **1,448 platform cases**,
+**82 components**, **52 native delivery cases**, **sixteen existing feature
+regressions** and **twenty mutation/recovery smoke cases** pass. D1519/D1520 and
+D1546 through D1551 close in their recorded scopes; D1194, D1528 and D1531 remain
+open. Frontend/migrations are **0.0.133 / 0152 / 0153**. Continue A119/T0106,
+A094/A095, T0088/T0111 and their remaining manual/bulk dependencies. Phase 06.4
+stays In progress; no whole acceptance row advances. Website/PWA remains active.
+
 The [06.4 production report owner](evidence/06.4-report-consumer.md) composes
 read-bound ephemeral enrollment, a disposable Vite Worker and verified single-use
 downloads. All **2,921 units**, **283 pure files at per-file four-metric 100%**,

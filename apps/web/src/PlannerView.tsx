@@ -23,6 +23,7 @@ import {
   checkmarkOutline,
   trashOutline,
   moveOutline,
+  downloadOutline,
 } from "ionicons/icons";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
@@ -42,6 +43,9 @@ import {
   occurrenceTransactionPrefill,
   platformError,
   plannerGridMoveTarget,
+  plannerReportTable,
+  type ReportExportInput,
+  type ReportExportSetup,
   type TransactionFormDraft,
   type TransactionFormBaseline,
   type BudgetOccurrences,
@@ -78,6 +82,8 @@ import { OccurrenceFormDialog } from "./OccurrenceFormDialog.js";
 import type { PlannerCalendarHandle } from "./planner/PlannerCalendar.js";
 import { usePlannerMoves } from "./planner/usePlannerMoves.js";
 import { PlannerMoveDialog } from "./planner/PlannerMoveDialog.js";
+import { ReportExportDialog } from "./ReportExportDialog.js";
+import { plannerHeaderLabel } from "./domain-labels.js";
 import "./planner/PlannerPage.scss";
 const PlannerGrid = lazy(() => import("./grid/PlannerGrid.js"));
 const PlannerCalendar = lazy(() => import("./planner/PlannerCalendar.js"));
@@ -105,6 +111,7 @@ export function PlannerView({
   currency,
   query,
   convergence,
+  createReport,
   onFilteredCount,
 }: {
   controller: BrowserSession;
@@ -115,6 +122,7 @@ export function PlannerView({
   currency: string;
   query: string;
   convergence: CollectionConvergence | null;
+  createReport?: (() => ReportExportSetup) | undefined;
   onFilteredCount(count: number): void;
 }) {
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot);
@@ -176,6 +184,7 @@ export function PlannerView({
     }
   }
   const [selected, setSelected] = useState<string | null>(null);
+  const [exporting, setExporting] = useState(false);
   const [focus, setFocus] = useState<PlannerFocusRequest | null>(null);
   const navigationMemory = useRef<PlannerNavigationMemory>({
     search: null,
@@ -324,6 +333,64 @@ export function PlannerView({
     state.scopeRevision < state.latestRevision;
   const resolutionBlocked =
     occurrenceBlocked || state.refreshing || state.error !== null;
+  const reportBlocked =
+    resolutionBlocked ||
+    state.permission === null ||
+    !projection.view ||
+    projection.error !== null;
+  function captureReport(kind: "csv" | "xlsx"): ReportExportInput {
+    const current = store.getSnapshot();
+    if (current.permission === null) throw platformError("denied");
+    if (reportBlocked || current !== state || !projection.view)
+      throw platformError("retry_later");
+    const table = plannerReportTable({
+      budgetId: current.budgetId,
+      title: t("planner"),
+      currency,
+      formatLocale: preferences.formatLocale,
+      preferences: saved,
+      view: { accounts: projection.view.accounts, rows },
+      labels: {
+        columns: {
+          type: t("categoryTypeField"),
+          category: t("gridCategory"),
+          name: t("flowName"),
+          account: t("gridAccount"),
+          amount: t("scheduleAmount"),
+          due: t("plannerDue"),
+          status: t("plannerPaid"),
+          automatic: t("flowAutoPay"),
+        },
+        directions: {
+          income: t("categoryIncome"),
+          expense: t("categoryExpense"),
+          transfer: t("categoryTransfer"),
+        },
+        yes: t("reportExportYes"),
+        no: t("reportExportNo"),
+        paid: t("plannerPaid"),
+        group: (grouping, start) =>
+          plannerHeaderLabel(grouping, start, t, preferences.formatLocale),
+      },
+    });
+    const captured = {
+      budgetId: current.budgetId,
+      scopeRevision: current.scopeRevision,
+      table,
+    };
+    return kind === "csv"
+      ? { ...captured, kind }
+      : {
+          ...captured,
+          kind,
+          labels: {
+            worksheet: t("planner"),
+            income: t("categoryIncomeGroup"),
+            expense: t("categoryExpenseGroup"),
+            difference: t("reportExportDifference"),
+          },
+        };
+  }
   const occurrenceWritable =
     state.permission === "owner" || state.permission === "edit";
   const openOccurrence = (id: string) => {
@@ -472,6 +539,13 @@ export function PlannerView({
         leftItems={left}
         rightItems={[
           {
+            id: "export",
+            ionIcon: downloadOutline,
+            label: t("reportExportTitle"),
+            disabled: !createReport || reportBlocked,
+            onClick: () => setExporting(true),
+          },
+          {
             id: "move",
             ionIcon: moveOutline,
             label: t("plannerMoveAction"),
@@ -516,6 +590,14 @@ export function PlannerView({
           },
         ]}
       />
+      {exporting && createReport && (
+        <ReportExportDialog
+          create={createReport}
+          capture={captureReport}
+          canCapture={!reportBlocked}
+          onClose={() => setExporting(false)}
+        />
+      )}
       {mode === "calendar" && (
         <button
           type="button"
