@@ -1,5 +1,16 @@
 # Migration execution guide
 
+The [06.4 bulk category replacement preparation](evidence/06.4-flow-category-replacement-intent.md)
+pins complete original parents and same-direction categories, rejects unrelated
+saved changes and gives empty successes a durable positive revision. All **3,021
+units**, **286 pure files at per-file four-metric 100%**, **1,472 platform
+integrations**, **89 components**, **seventeen static/build tasks** and **twenty
+mutation/recovery smoke cases** pass. D1576 closes the draft receipt mismatch with
+its original failing control retained. Versions remain **0.0.134 / 0156 / 0155**.
+Continue A095's atomic SQL and ownership, then A094 and exact T0088/T0111 mappings
+with D1437. Phase 06.4 remains In progress; no whole acceptance row advances.
+Continuous website/PWA implementation remains active.
+
 The [06.4 explicit History deletion UI](evidence/06.4-history-deletion-ui.md)
 now confirms removal in English and Spanish from History and report inspection,
 preserving balances, payments, closed occurrences and original uncertain retries.

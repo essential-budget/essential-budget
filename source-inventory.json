@@ -7018,5 +7018,13 @@
   "scripts/browser/history-deletion.spec.ts": {
     "kind": "test",
     "reason": "Real SQL-backed explicit History deletion, exact recovery, conflict review, authority and preserved payment browser journeys."
+  },
+  "packages/core/src/flow-category-replacement.ts": {
+    "kind": "pure",
+    "reason": "Strict bulk category replacement commands, original review context and exact committed batch correlation."
+  },
+  "packages/core/tests/flow-category-replacement.unit.test.ts": {
+    "kind": "test",
+    "reason": "Behavioral coverage of same-direction replacements, empty results, frozen originals and hostile receipt boundaries."
   }
 }

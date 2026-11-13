@@ -1,5 +1,48 @@
 # Migration session checkpoint
 
+## Bulk category preparation verified; continue atomic replacement (2026-11-13)
+
+Implementation is based on **70a0ff4** on **feature/schedule-timing**. Continuous
+website/PWA implementation remains active in Phase 06.4. Frontend/shared/hosted
+versions remain **0.0.134 / 0156 / 0155**. Mounted History deletion is committed at
+**70a0ff4**.
+
+The [category preparation evidence](evidence/06.4-flow-category-replacement-intent.md)
+records **3,021 units/260 files**, **286 pure files at per-file four-metric 100%**,
+**1,472 platform integrations/128 files**, **89 components**, **seventeen
+static/build tasks** and **twenty mutation/recovery smoke cases**. Inventory is
+**1,757 handwritten files**. D1576 closes the empty-receipt draft mismatch, retaining
+the original negative control. Next unused defect is **D1577**. Exact source,
+coverage and reference bindings are under `.local/flow-category-replacement/`.
+
+**Exact next action:** record this verified shared dependency locally, then add
+A095's atomic `flow.replaceCategory` RPC. Use the existing budget lock, current
+writer authority before exact replay, strict normalized input, reviewed scope
+revision and one complete same-budget affected flow selection. Validate the
+replacement's direction/type inside the write. Preserve schedules, accounts,
+payments, explicit occurrence overrides and frozen History. Increment each affected
+parent once. Even a valid empty batch must commit one positive scope revision,
+delivery entry and durable receipt; do not weaken the existing receipt ledger.
+Retain same-category requests and a missing unused source. Independently assert
+zero financial changes, exact count, whole rollback, permission/revocation,
+replay after later data changes, overflow and races in actual disposable SQL.
+Then add adapter dispatch and original request ownership.
+
+Continue A094 afterward. Account-reference changes need coherent live-payment
+accounting so subsequent reversal cannot target the wrong account; inspect the
+existing account-delete replacement and occurrence context before choosing its
+implementation. Base and transfer references both remain required. Exact
+T0088/T0111 source hashes match the inventory; map each existing dependency and
+retain D1437 until actual bulk success replaces tolerant absent-endpoint checks.
+Banking-dependent B09/B10 remain assigned to Phase 09.4.
+
+Proceed directly through remaining manual/bulk requirements and the next numbered
+website/PWA dependency. GCP and deferred desktop validation are nonblocking.
+Keep runtime/test edits, build/test graphs and generated-output readers sequential.
+Preserve evidence, check disk headroom and retire this slice's one-shot scripts
+after its bound commit. Local checkpoints are continuation points. Remote actions,
+public hosting and production remain developer-controlled.
+
 ## Mounted History deletion verified; continue bulk references (2026-11-13)
 
 Implementation is based on **6df19f8** on **feature/schedule-timing**. Continuous

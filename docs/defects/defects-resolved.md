@@ -1,5 +1,29 @@
 # Resolved defects
 
+## D1576: Draft empty replacement receipts cannot enter the existing ledger
+
+The initial A095 preparation retains the scope revision for an empty successful
+batch, including revision zero and the exhausted maximum. Database review finds
+that `mutation_receipts.committed_revision` requires a positive integer and the
+shared change-recording function requires an actual delivery entry. A first empty
+replacement therefore cannot store the promised durable receipt under the
+existing contract. Preserve the initial preparation checks and add an independent
+zero-to-one empty-receipt control. Every successful command must commit one scope
+revision; an empty batch still returns an exact count of zero and changes no
+financial rows. Verification of the corrected preparation remains pending.
+
+Resolution (2026-11-13): The independent empty-first-write control reproduces
+this mismatch before correction: one failure and 33 intentionally unselected
+cases in 764ms. Preserve `empty-receipt-negative.log` under
+`.local/flow-category-replacement/`. Command preparation now requires a safe next
+revision; both empty and nonempty receipts require exactly that positive
+revision. The result count stays zero for an empty batch. All **3,021 units**,
+**286 pure files at per-file four-metric 100%**, **seventeen static/build tasks**,
+**1,472 platform integrations** and **twenty mutation/recovery smoke cases** pass.
+This closes the shared-contract mismatch; actual transactional empty receipt and
+delivery evidence remains required in the following SQL slice. See
+[preparation evidence](../plans/migration/evidence/06.4-flow-category-replacement-intent.md).
+
 ## D1575: Final binding reads an in-progress formatting receipt
 
 The first private source/artifact binding runs while the repository formatter is
