@@ -1,4 +1,5 @@
 import { createWorkbookDeliveryFixture } from "./report-workbook-fixture.js";
+import { createCsvDeliveryFixture } from "./report-csv-fixture.js";
 import { z } from "zod";
 import {
   createReportDeliveryFixture,
@@ -77,6 +78,8 @@ const requestSchema = z.strictObject({
     "report-recover",
     "workbook-export",
     "workbook-recover",
+    "csv-export",
+    "csv-recover",
   ]),
   runId: uuidSchema,
   large: z.boolean(),
@@ -114,13 +117,18 @@ async function run(value: unknown) {
   const request = requestSchema.parse(value);
   if (
     request.operation === "report-recover" ||
-    request.operation === "workbook-recover"
+    request.operation === "workbook-recover" ||
+    request.operation === "csv-recover"
   ) {
     check(request.file !== undefined, "saved report file required");
     return recoverReportDeliveryFixture(
       request.file,
       request.large,
-      request.operation === "workbook-recover",
+      request.operation === "workbook-recover"
+        ? "xlsx"
+        : request.operation === "csv-recover"
+          ? "csv"
+          : "binary",
     );
   }
   if (request.operation === "reclaim") {
@@ -277,6 +285,13 @@ async function run(value: unknown) {
     }
   }
   async function prepare() {
+    if (request.operation === "csv-export")
+      return createCsvDeliveryFixture(
+        environment,
+        job(request.runId),
+        request.large,
+        lifetime.signal,
+      );
     if (request.operation === "workbook-export")
       return createWorkbookDeliveryFixture(
         environment,
@@ -316,7 +331,8 @@ async function run(value: unknown) {
       id: request.runId,
       bytes: owned.byteLength,
       ...(request.operation === "report-export" ||
-      request.operation === "workbook-export"
+      request.operation === "workbook-export" ||
+      request.operation === "csv-export"
         ? { kind: "report" as const }
         : {}),
     };

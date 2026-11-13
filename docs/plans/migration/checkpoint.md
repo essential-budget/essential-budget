@@ -1,5 +1,55 @@
 # Migration session checkpoint
 
+## Bounded CSV source verified; continue mounted export composition (2026-11-13)
+
+Continuous website/PWA implementation remains active. Based on **4477bc4** on
+**feature/schedule-timing**; frontend/shared/hosted migrations remain
+**0.0.131 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [CSV evidence](evidence/06.4-report-csv.md) records **2,912 units/254 files**,
+**281 pure files at per-file four-metric 100%**, **1,402 platform integrations**,
+**78 components**, **42 final Chromium/WebKit delivery cases** and **twenty
+mutation/recovery smoke cases**. Inventory is **1,715 handwritten files**.
+Both engines recover every saved value, including 4,100 records, a wide Unicode
+field, exact money and Spanish dates. The first native run repeats D1194
+(41 passes/one failure); focused and full unchanged replays pass after clearing
+the inactive regenerable build cache. The original failure and low-disk observation
+remain evidence, not a claim of a cleanup fix. Independent standard-library CSV
+parsing verifies all 4,100 records and 1,623,013 bytes; the temporary plaintext
+file is removed. Receipts and bindings remain under `.local/report-csv/`.
+
+**Exact next action:** compose the production report Worker and session owner and
+mount retained Planner/History XLSX/CSV controls. Both document sources now feed
+`openBrowserReportArchive` and the single-use `kind: "report"` delivery path.
+CSV encoding loans at most 65,536 bytes without splitting Unicode scalars;
+workbook serialization remains explicitly in memory. Always dispose sources and
+archives and terminate their Workers, including late settlement and cancellation.
+
+Budget recovery-key reads are owner-only. Use ephemeral report-key enrollment
+modeled on the existing personal export setup, retaining authorized readers and
+the unchanged backup-key policy. Bind the actual active occurrence collection
+and its session/budget scope; invalidate stale permissions, prepared results and
+delivery on scope changes. Do not trust caller-supplied permission flags. Capture
+complete History `search.value.items`, not virtualized rows; Planner uses its
+captured calculated view and resolved visible columns.
+
+The app Worker must be composed through Vite and tested in both engines. Preserve
+real progress and bounded idle handling, correlated ports, guaranteed cleanup,
+StandardModalLayout, typed EN/ES catalogs, frontend cache-busting and explicit
+protected-identity decryption instructions. Explain CSV formula prefixes and exact
+text import, workbook memory/format limits, and report-versus-recovery-set scope.
+D1519/D1520 retain mounted obligations; D1531 retains the workbook bundled-code
+concern. PDF consumers retain their assigned feature scope. Additional reviewed
+composition notes are under `.local/report-csv/next-consumer-notes.txt`.
+
+Continue A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10
+after report exports. Next unused defect remains **D1537**. GCP and deferred
+desktop checks are not blockers. Build-owning graphs, generated-output readers
+and coverage run sequentially. Do not rerun prior one-shot finalizers or old
+binding scripts at a new HEAD; use adequate subprocess buffers for large files.
+Commit verified slices with the neutral project identity and continue immediately;
+no remote, push, publication or production deployment is authorized.
+
 ## Protected workbook generation verified; continue mounted export composition (2026-11-13)
 
 Continuous website/PWA implementation remains active. Based on **12335e1** on

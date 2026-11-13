@@ -46,6 +46,10 @@ and safe-integer extremes. Shared date formatting uses the captured locale.
 These choices follow the record and field conventions in
 [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180).
 
+Unpaired UTF-16 surrogates in column labels or text values fail explicitly.
+Valid Unicode pairs are preserved; UTF-8 encoding must not silently replace
+malformed text with replacement characters.
+
 Text starting with a formula marker, including full-width variants and markers
 after whitespace or control characters, receives a leading apostrophe. Text
 starting with tab, CR or LF receives the same treatment. This also protects
@@ -61,6 +65,24 @@ may have a smaller precision limit. Consumers requiring every digit must import
 those columns as text. The prepared [XLSX writer](report-workbook.md) preserves
 these values without numeric rounding and uses string cells for user text.
 Mounted export consumers remain pending.
+
+## Owned UTF-8 source
+
+`packages/platform/src/report-csv.ts` owns a disposable Worker document source.
+Opening it advances the shared record generator immediately, validating and
+detaching the complete table before returning. Each sequential read encodes at
+most 65,536 bytes without a byte order mark. A record may exceed that size;
+encoding resumes at its character offset and never splits a Unicode scalar
+across loans. The source does not allocate one byte buffer for the whole report.
+The captured table and individual CSV record strings still occupy memory.
+
+The source yields to the event loop between chunks so cancellation messages can
+run. It clears the prior loan before the next read and all owned bytes on
+disposal, session cancellation or failure. Overlapping reads invalidate the
+source. Consumers must copy or consume a loan before requesting another, dispose
+on every outcome and terminate the Worker to release immutable strings. A later
+invalid record invalidates the provisional encrypted output; no incomplete file
+may be delivered. Encoding and allocation failures expose only sanitized errors.
 
 ## Delivery boundary
 

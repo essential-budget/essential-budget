@@ -1,5 +1,23 @@
 # Engineering inventory
 
+## Bounded CSV source in 06.4
+
+Inventory is **1,715 handwritten files**, with **281 pure TypeScript files** at
+per-file four-metric 100% across **2,912 units**. The existing CSV serializer
+rejects malformed Unicode; one new platform effect owns sequential UTF-8 loans,
+cancellation and cleanup. Two new test/fixture files remain non-production.
+There are no new dependencies or migrations; the license inventory remains
+**1,393 versions**. All **1,402 platform integrations**, **78 components** and
+**42 final native delivery cases** pass. The initial WebKit cleanup failure
+repeats D1194 and remains documented despite passing unchanged replays. See the
+[contract](report-table.md) and
+[executed evidence](../plans/migration/evidence/06.4-report-csv.md).
+Continue the production report Worker and mounted Planner/History exports.
+
+Twenty mutation/recovery smoke cases also pass. Independent standard-library
+CSV parsing verifies every one of 4,100 records in 1,623,013 bytes. All 63
+production artifacts remain byte-identical; frontend version stays 0.0.131.
+
 ## Protected workbook writer in 06.4
 
 Inventory is **1,712 handwritten files**, with **281 pure TypeScript files** at

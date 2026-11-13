@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [06.4 bounded CSV source](evidence/06.4-report-csv.md) captures complete
+report values and streams UTF-8 loans into the existing protected archive path.
+Unicode scalars, exact money, quoting and missing-versus-zero values survive
+actual saved-file recovery in both engines. All **2,912 units**, **281 pure files
+at per-file four-metric 100%**, **1,402 platform integrations**, **78 components**
+and **42 final native delivery cases** pass. The first native run repeats D1194
+before unchanged focused and full replays pass; the uncertainty remains open.
+Mounted Planner/History controls and production Worker composition remain next.
+Versions remain **0.0.131 / 0152 / 0153**; Phase 06.4 stays In progress and no
+whole acceptance row advances.
+
 The [06.4 protected workbook writer](evidence/06.4-report-workbook.md) retains
 Planner/History spreadsheet values, sections and styling with explicit text
 preservation, exact large money and bounded plaintext loans for encryption.

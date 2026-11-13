@@ -194,6 +194,18 @@ const probe = {
     run({ operation: "export", runId, large, slow }),
   startWorkbook: (runId: string, large = false) =>
     run({ operation: "workbook-export", runId, large }),
+  startCsv: (runId: string, large = false) =>
+    run({ operation: "csv-export", runId, large }),
+  recoverCsv: (large = false) => {
+    const file = document.getElementById("saved")?.files?.item(0);
+    if (!file) throw new Error("Missing saved CSV fixture file");
+    return run({
+      operation: "csv-recover",
+      runId: crypto.randomUUID(),
+      large,
+      file,
+    });
+  },
   recoverWorkbook: (large = false) => {
     const file = document.getElementById("saved")?.files?.item(0);
     if (!file) throw new Error("Missing saved workbook fixture file");

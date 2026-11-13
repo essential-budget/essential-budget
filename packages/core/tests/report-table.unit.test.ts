@@ -198,6 +198,27 @@ describe("portable reporting table contract", () => {
 });
 
 describe("report CSV records", () => {
+  it("preserves Unicode pairs and rejects unpaired surrogates in labels and values", () => {
+    for (const value of ["\ud800", "\udfff", "x\ud800z", "\udc00\ud800"]) {
+      const input = table();
+      input.columns[0]!.label = value;
+      expect(() => [...reportCsvRecords(input)]).toThrow("invalid_input");
+      input.columns[0]!.label = "Name";
+      input.rows = [
+        {
+          kind: "record",
+          id: "x",
+          cells: [{ kind: "text", value }, null, null],
+        },
+      ];
+      expect(() => [...reportCsvRecords(input)]).toThrow("invalid_input");
+    }
+    const input = table();
+    input.columns[0]!.label = "Café 👛 漢字";
+    expect([...reportCsvRecords(input)][0]).toBe(
+      '"Café 👛 漢字","Amount","Date"\r\n',
+    );
+  });
   it("keeps zero, signed decimals, dates and missing cells; skips spreadsheet group rows", () => {
     expect([...reportCsvRecords(freeze(table()))]).toEqual([
       '"Flow","Amount","Date"\r\n',

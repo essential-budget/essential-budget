@@ -387,6 +387,10 @@
     "./report-workbook": {
       "types": "./dist/report-workbook.d.ts",
       "default": "./dist/report-workbook.js"
+    },
+    "./report-csv": {
+      "types": "./dist/report-csv.d.ts",
+      "default": "./dist/report-csv.js"
     }
   },
   "scripts": {

@@ -1,4 +1,5 @@
 import { verifyWorkbookDeliveryFixture } from "./report-workbook-fixture.js";
+import { verifyCsvDeliveryFixture } from "./report-csv-fixture.js";
 import { Decrypter, identityToRecipient } from "age-encryption";
 import { Uint8ArrayReader, Uint8ArrayWriter, ZipReader } from "@zip.js/zip.js";
 import { decodeReportManifest } from "@essential-budget/core/report-archive";
@@ -45,7 +46,7 @@ export async function createReportDeliveryFixture(
 export async function recoverReportDeliveryFixture(
   file: File,
   large: boolean,
-  workbook = false,
+  format: "binary" | "xlsx" | "csv" = "binary",
 ) {
   check(
     file.size > 0 && file.size < 32 * 1024 * 1024,
@@ -84,10 +85,10 @@ export async function recoverReportDeliveryFixture(
     );
     const size = large ? 16777217 : 65537;
     check(
-      manifest.document.kind === (workbook ? "xlsx" : "csv") &&
+      manifest.document.kind === (format === "xlsx" ? "xlsx" : "csv") &&
         manifest.document.title === "Synthetic saved report" &&
         plaintext.length === manifest.document.plaintextBytes &&
-        (workbook ||
+        (format !== "binary" ||
           (plaintext.length === size &&
             plaintext.every((byte, index) => byte === index % 251))),
       "complete saved report",
@@ -105,9 +106,11 @@ export async function recoverReportDeliveryFixture(
       ).join("");
       check(actual === expected, "independent saved digest");
     }
-    if (workbook) {
+    if (format !== "binary") {
       try {
-        return await verifyWorkbookDeliveryFixture(plaintext, large);
+        return format === "xlsx"
+          ? await verifyWorkbookDeliveryFixture(plaintext, large)
+          : verifyCsvDeliveryFixture(plaintext, large);
       } finally {
         plaintext.fill(0);
       }

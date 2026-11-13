@@ -6846,5 +6846,17 @@
   "packages/platform/probes/report-workbook-fixture.ts": {
     "kind": "fixture",
     "reason": "Actual browser workbook generation, protected native staging and saved-file recovery using synthetic records."
+  },
+  "packages/platform/src/report-csv.ts": {
+    "kind": "effect",
+    "reason": "Disposable document owner advances captured CSV records, yields for cancellation and loans bounded UTF-8 buffers to the encrypted sink; portable formatting and validation remain in core."
+  },
+  "packages/platform/tests/report-csv.integration.test.ts": {
+    "kind": "test",
+    "reason": "Actual UTF-8 document ownership, cancellation, age encryption and exact recovered report bytes."
+  },
+  "packages/platform/probes/report-csv-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Native browser protected CSV download and fresh-Worker recovery checks every synthetic record, Unicode, quoting, zero and exact large money."
   }
 }

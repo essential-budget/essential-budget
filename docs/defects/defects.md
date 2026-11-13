@@ -409,6 +409,21 @@ are absent afterward; the private remote still has no `main` branch.
 
 ## D1194: WebKit archive cleanup intermittently retains an owned file lock
 
+CSV follow-up (2026-11-13): the first native delivery graph again fails the
+unchanged large selected-file recovery cleanup in WebKit after 25.8s, followed
+by teardown `NoModificationAllowedError`. The suite records 41 passes/one failure
+in 2.9m; three of four uncached tasks complete in 3m5.77s. All four new CSV cases
+pass. Preserve `.local/report-csv/browser-first.log` and `browser-results/`.
+Available disk space is about 718 MiB. After every build/test graph stops, the
+ignored regenerable `.turbo/cache` is removed, restoring about 1.8 GiB without
+removing source or retained evidence. This is a possible environmental contributor,
+not an established cause. The unchanged focused replay passes both engines in
+16.7s (Chromium 6.3s, WebKit 9.4s), with four uncached tasks in 26.403s.
+The full replay passes all 42 cases in 2.6m, with four uncached tasks in 2m46.78s;
+its large WebKit case passes in 9.7s. Preserve `browser-focused.log`,
+`browser-focused-results/`, `browser.log` and `browser-final-results/` alongside
+the original failure. The defect remains open; passing replays do not prove a fix.
+
 Final workbook-slice replay (2026-11-13): the complete unchanged native delivery
 suite passes all 38 cases in 2.4m, with four uncached tasks in 2m34.185s. Preserve
 `.local/report-xlsx/browser-final.log` and `browser-final-results/`. This adds a
