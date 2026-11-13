@@ -1,5 +1,147 @@
 # Resolved defects
 
+## D1508: Spanish cashflow fixture omits the currency suffix in an exact value assertion
+
+After correcting D1503's History-label assertion, the Spanish cashflow case
+reaches its second independent schedule editor. The exact amount assertion
+expects `10,00`, while the USD editor correctly contains `10,00 US$`, including
+the nonbreaking space and currency suffix. The preceding committed edit,
+resolution and History checks pass. Correct the fixture to the full localized
+currency value and rerun both language cases in both engines; do not change
+product formatting or relax the exact amount check.
+
+Resolution (2026-11-13): The fixture now expects the exact Spanish USD value, including its nonbreaking space and currency suffix. All four English/Spanish cases pass in Chromium and WebKit; no product formatting, timeout or exact amount assertion is weakened. See
+[mounted cashflow evidence](../plans/migration/evidence/06.4-report-cashflow-ui.md).
+
+## D1506: Report resolution lifetime can close a newer action
+
+The broad cashflow browser run passes 59 of 62 cases; its WebKit payment case
+times out waiting for deletion confirmation after resolving another occurrence.
+The trace shows the next action opening around the preceding committed refresh.
+Source review finds that the report owner replaces resolution props without
+remounting a child that pins its target on first mount, and accepts old dismissal
+callbacks unconditionally. Two mounted regressions reproduce the owner defects:
+removing the previous target closes the newer action, and a captured older
+dismissal removes the newer dialog. The actual resolution hook and occurrence
+collection remain in those tests. The browser failure is consistent with this
+lifetime defect; its exact callback ordering is not proven by the trace.
+Correction requires separate action lifetimes and guarded dismissal/handoff,
+followed by shared-editor and both-engine committed report verification.
+
+Resolution (2026-11-13): Each accepted report resolution receives a new keyed lifetime. Close and payment-handoff callbacks check that lifetime before clearing or replacing it, and unmount invalidates it. Both coherent mounted negative controls pass after failing before the correction. Both engines pass cashflow payment/resolution/deletion, category Add handoff, archived-group handoff and unresolved committed-action regressions. The original WebKit trace remains evidence of the observed timeout, not proof of its exact callback ordering. The analogous Planner candidate remains D1507. See
+[mounted cashflow evidence](../plans/migration/evidence/06.4-report-cashflow-ui.md).
+
+## D1503: Cashflow History assertion relies on an English label substring
+
+The broad mounted report run opens the correct History dialog after the Spanish
+committed edit and resolution, but expects the status label Resuelto in its text.
+The dialog correctly labels the field Fecha de resolución. The English fixture
+accidentally passes because Resolved is contained in Resolved Date. Assert the
+actual translated History title and field label, keeping the committed amount
+and distinct-schedule checks. The failed Spanish trace and screenshot remain in
+`.local/report-cashflow-ui/browser-final-results/`. Correction and rerun are
+pending until the unchanged broad run finishes.
+
+Resolution (2026-11-13): The assertion checks the translated History title and Resolved Date label explicitly. All four English/Spanish Chromium/WebKit cases pass. The later currency-value expectation is tracked separately as D1508. See
+[mounted cashflow evidence](../plans/migration/evidence/06.4-report-cashflow-ui.md).
+
+## D1502: Draft cashflow highlighting dims unrelated trend and aggregate totals
+
+Direct inspection of matched tooltip renders shows the draft dims the independent
+net trend when an event is hovered. Read-only review of retained interactions
+keeps that trend fully visible for event/group hover. It also highlights both
+the selected event and a separately hovered event; the draft prioritizes selection
+and dims the hovered target. Aggregate blocks carry no event identity and should
+keep their full opacity. Correct these drawing-only states and verify mounted
+selection/hover and aggregate regressions. Earlier screenshots remain under
+`.local/report-cashflow-ui/tooltip-final/`; final verification is pending.
+
+Resolution (2026-11-13): Detailed selection and a separately hovered event remain highlighted together; aggregate blocks and the independent net trend stay fully visible. A mounted negative control and matched reference/current opacity replay pass, followed by the complete cashflow browser cases across the recorded runs. See
+[mounted cashflow evidence](../plans/migration/evidence/06.4-report-cashflow-ui.md).
+
+## D1501: Retained cashflow event tooltip shows its aggregate bin start date
+
+A matched synthetic monthly replay places Pay on January 4, 2026 in the bin
+starting January 1. The retained tooltip displays January 1 while the event and
+legend show January 4. Read-only inspection confirms the hover callback passes
+the bin date instead of the event payment date. The replacement already uses
+the original row payment date. Preserve that correction and verify its mounted
+regression; do not copy the wrong date to make visual comparison pass. Original
+source digests and the failed tooltip comparison remain under
+`.local/report-cashflow-ui/`. Final verification remains pending.
+
+Resolution (2026-11-13): Event details format the original event pay-on date; January 4 remains January 4 even when its aggregate bin starts January 1. Matched tooltip probes and the mounted browser event-date assertion pass. Aggregate details continue to show their own period. See
+[mounted cashflow evidence](../plans/migration/evidence/06.4-report-cashflow-ui.md).
+
+## D1500: Draft cashflow colors and axis details differ from retained rendering
+
+The first 48 matched synthetic reference/current pairs show that the draft uses
+global Ionic success/danger colors instead of the retained cashflow defaults.
+Date ticks are missing and their text is displaced by the draft offsets. Review
+also finds tooltip text inherited from the smaller axis font and different
+spacing/shadow. Tooltip responsive mode also uses plot width instead of the
+layout viewport, misclassifying narrower desktop plots. Preserve the retained chart colors, date ticks and typography;
+measured tooltip placement remains an intentional accessibility adaptation.
+The original `.local/report-cashflow-ui/visual-first/` renders and measurements
+remain preserved. Final corrected comparisons are pending.
+
+Resolution (2026-11-13): Forty-eight matched synthetic chart pairs preserve retained palette, axis/date ticks, labels, typography and trend paths. Twelve tooltip pairs preserve amounts, counts, typography, padding and shadow. Mobile mode follows the viewport/device state; measured tooltip containment is an explicit adaptation. Maximum bar-geometry difference is below 0.000014 pixel. See
+[mounted cashflow evidence](../plans/migration/evidence/06.4-report-cashflow-ui.md).
+
+## D1499: Cashflow browser interaction dispatch precedes editor readiness
+
+The initial cashflow mutation tests observe committed History and immediately
+double-click the new History segment. A diagnostic Chromium trace records the
+first pointer-down while Open Selected Item remains disabled during the shared
+refresh. The shared editor correctly refuses blocked admission. Gate the browser
+action on the visible readiness control while preserving committed SQL and
+History assertions. Final verification remains pending. Original and diagnostic
+receipts remain under `.local/report-cashflow-ui/`. The account-editor failure
+after deletion also needs retesting; its original cause is not established.
+
+Resolution (2026-11-13): The fixture waits for the shared editor admission control to become enabled before dispatching the History double-click. Both languages on both engines pass that interaction and the subsequent independent schedule edit. This closes the demonstrated premature-dispatch scope; the original account-editor timeout is retained without assigning its cause from a later pass. See
+[mounted cashflow evidence](../plans/migration/evidence/06.4-report-cashflow-ui.md).
+
+## D1498: Cashflow keyboard details disappear during focus scrolling
+
+The first mounted cashflow browser run fails in Chromium and WebKit when
+keyboard focus moves to an offscreen yearly aggregate. Native focus scrolls
+the chart into view, and the chart scroll handler clears the aggregate tooltip.
+The focused aggregate then has no visible details. Preserve keyboard details
+through scrolling and update their measured placement; pointer scrolling may
+still dismiss pointer details. Regressions and final verification remain pending.
+Failure receipts are under `.local/report-cashflow-ui/browser-first-results/`.
+
+Resolution (2026-11-13): Keyboard focus survives chart scrolling and recomputes tooltip placement from the current scroll position. Pointer departure no longer clears keyboard-owned details. Mounted and both-engine mobile/keyboard cases pass. See
+[mounted cashflow evidence](../plans/migration/evidence/06.4-report-cashflow-ui.md).
+
+## D1497: Cashflow mobile transition hides the selected legend event
+
+The first mounted cashflow browser run selects an event on desktop and changes
+the viewport to mobile in Chromium and WebKit. The responsive collapse effect
+closes its ancestors, while the selection-expansion effect does not react to
+the mobile transition. The selected event disappears from the legend. Include
+the responsive transition in selection expansion and verify the same selection
+remains visible. Final verification remains pending; original receipts are under
+`.local/report-cashflow-ui/browser-first-results/`.
+
+Resolution (2026-11-13): The selected-ancestry effect responds to viewport mode as well as selection. Mounted checks cover both viewport transitions and enlarged text; both browser engines pass mobile legend, keyboard, zoom and tab-return cases. See
+[mounted cashflow evidence](../plans/migration/evidence/06.4-report-cashflow-ui.md).
+
+## D1494: Retained cashflow stacks key events by flow and position without schedule identity
+
+A read-only extracted `buildEventStack` probe supplies two distinct events from
+different schedules of the same flow at position one. Both receive the same
+`flow_1` join key, although their event identities and amounts differ. Repeated
+positions across schedules are valid, so the drawing join can reuse or merge the
+wrong segment. The callback output and unchanged source digest are preserved in
+`.local/report-cashflow/reference-probe.json`. Cashflow preparation preserves the
+existing schedule-and-position occurrence keys; mounted stacks must use those
+keys and verify separate selection/editing before this finding can close.
+
+Resolution (2026-11-13): Both engines and both languages retain independent schedule-position keys, edit and resolve the first schedule, inspect its frozen History, and reopen the second with its unchanged amount. Mounted components preserve segment identity. The complete new cashflow cases now have passing evidence across the recorded runs. See
+[mounted cashflow evidence](../plans/migration/evidence/06.4-report-cashflow-ui.md).
+
 ## D1495: Concurrent local verification graphs replace shared build outputs
 
 Cashflow drawing verification launches separate static, browser and smoke graphs
@@ -19,6 +161,14 @@ its combined-run D944 timeout remains open. This closes the current verification
 orchestration scope without claiming support for concurrent output replacement
 or changing the build system. Both original collision logs remain retained. See
 [cashflow drawing evidence](../plans/migration/evidence/06.4-report-cashflow-drawing.md).
+
+Follow-up (2026-11-13): During mounted cashflow work, an isolated component
+reader starts while a browser graph replaces shared outputs and cannot resolve
+the core package. This also requires sequencing readers of generated outputs
+with their builders. The later isolated component run and seventeen-task graph
+pass, including all 69 component cases. The original
+`.local/report-cashflow-ui/component-second.log` is retained. No build-system
+concurrency guarantee is added.
 
 ## D1492: Draft unresolved paid marker incorrectly requires an optional paid date
 

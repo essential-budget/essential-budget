@@ -1,9 +1,8 @@
 import { scaleBand, scaleLinear } from "d3-scale";
-import {
-  NumberUtils,
-  type UnresolvedReportBill,
-} from "@essential-budget/platform";
+import type { UnresolvedReportBill } from "@essential-budget/platform";
 import { chartOutlierCap } from "./chart-scaling.js";
+export { reportAmountLabel as unresolvedAmountLabel } from "./chart-amount.js";
+export { jaggedBarPath as unresolvedJaggedPath } from "./chart-shapes.js";
 
 export const unresolvedColors = Object.freeze({
   overdue: "#ef4444",
@@ -30,37 +29,6 @@ export function unresolvedBarWeights(
 export function unresolvedBarLabel(label: string, mobile: boolean) {
   const limit = mobile ? 12 : 15;
   return label.length <= limit ? label : `${label.slice(0, limit)}...`;
-}
-export function unresolvedAmountLabel(
-  amount: number,
-  currency: string,
-  locale: string,
-  axis = false,
-) {
-  const major = NumberUtils.currencyToMajorUnits(amount, currency);
-  return BigInt(major.split(".")[0]!) >= 1000n
-    ? new Intl.NumberFormat(locale, {
-        style: "currency",
-        currency,
-        notation: "compact",
-        maximumFractionDigits: 1,
-      }).format(Number(major))
-    : axis
-      ? new Intl.NumberFormat(locale, {
-          style: "currency",
-          currency,
-          minimumFractionDigits: 0,
-          maximumFractionDigits: 0,
-        }).format(Number(major))
-      : NumberUtils.formatCurrency(amount, currency, locale);
-}
-export function unresolvedJaggedPath(width: number, height: number) {
-  const count = Math.max(3, Math.floor(width / 12));
-  const tooth = width / count;
-  let path = `M 0 ${height} L 0 6`;
-  for (let index = 0; index < count; index++)
-    path += ` L ${index * tooth + tooth / 2} 0 L ${(index + 1) * tooth} 6`;
-  return `${path} L ${width} ${height} Z`;
 }
 /** Retained band geometry uses stable occurrence keys, including colliding labels. */
 export function unresolvedGeometry(input: {

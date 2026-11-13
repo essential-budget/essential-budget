@@ -14,6 +14,7 @@ it("admits generic and implemented report pages with strict budget and path boun
     "account-balance",
     "category",
     "unresolved-expenses",
+    "cashflow-bars",
   ]) {
     expect(readReportRoute(`${path}/${reportId}`)).toEqual({
       budgetId: budget,

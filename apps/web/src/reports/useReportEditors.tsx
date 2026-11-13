@@ -22,7 +22,7 @@ import {
   type CategoryCollection,
   type FlowCollection,
   type CategoryEntity,
-  type CategoryReportDisplayNode,
+  type CategoryReportNode,
   type TransactionFormDraft,
   type AccountEntity,
   type FlowEntity,
@@ -89,17 +89,19 @@ export function useReportEditors({
   } | null>(null);
   const historyEpoch = useRef(0);
   const [group, setGroup] = useState<{
-    node: CategoryReportDisplayNode;
+    node: CategoryReportNode;
     open: boolean;
   } | null>(null);
   const pendingGroupEvent = useRef<string | null>(null);
   const [queuedGroupEvent, setQueuedGroupEvent] = useState<string | null>(null);
   const [resolution, setResolution] = useState<{
+    epoch: number;
     original: BudgetOccurrences;
     context: ReturnType<typeof occurrenceResolutionContext>;
     period: PlannerOccurrenceRow["badgePeriod"];
     action: "resolve" | "skip";
   } | null>(null);
+  const resolutionEpoch = useRef(0);
   const [parentFlowId, setParentFlowId] = useState<string | null>(null);
   const [editing, setEditing] = useState<{
     original: BudgetOccurrences;
@@ -340,10 +342,7 @@ export function useReportEditors({
     store,
     openReportEvent,
   ]);
-  const openCategoryNode = (
-    node: CategoryReportDisplayNode,
-    remove = false,
-  ) => {
+  const openCategoryNode = (node: CategoryReportNode, remove = false) => {
     if (blocked || (remove && !writable)) return;
     if (node.kind === "event") {
       if (remove) openResolution(node.events[0]!, "skip");
@@ -437,6 +436,7 @@ export function useReportEditors({
             ) + 1
           : 0;
         setResolution({
+          epoch: ++resolutionEpoch.current,
           original,
           context,
           action,
@@ -468,10 +468,12 @@ export function useReportEditors({
   useEffect(
     () => () => {
       historyEpoch.current += 1;
+      resolutionEpoch.current += 1;
     },
     [],
   );
   return {
+    openReportEvent,
     openOccurrence,
     openAccount,
     openCategoryNode,
@@ -580,17 +582,21 @@ export function useReportEditors({
         )}
         {resolution && (
           <OccurrenceResolutionAction
+            key={resolution.epoch}
             store={store}
             original={resolution.original}
             context={resolution.context}
             action={resolution.action}
             currency={currency}
             onClose={() => {
+              if (resolutionEpoch.current !== resolution.epoch) return;
+              resolutionEpoch.current += 1;
               setResolution(null);
               closeEditor();
             }}
             onAddTransaction={() => {
               const pinned = resolution;
+              if (resolutionEpoch.current !== pinned.epoch) return;
               void request(
                 async () => {
                   const current = store.getSnapshot();
@@ -618,6 +624,7 @@ export function useReportEditors({
                     period: pinned.period,
                     prefill,
                   });
+                  resolutionEpoch.current += 1;
                   setResolution(null);
                 },
                 { context: t("addTransaction") },

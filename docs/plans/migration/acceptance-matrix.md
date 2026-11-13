@@ -1,5 +1,18 @@
 # Acceptance and evidence matrix
 
+The [06.4 mounted cashflow bars](evidence/06.4-report-cashflow-ui.md) add paired
+stacks, responsive details, net trend, scoped settings and shared committed
+actions while retaining exact amounts and frozen History. All **2,731 units/247
+files**, **266 pure files at per-file four-metric 100%**, **seventeen static/build
+tasks**, **71 components**, **62 distinct report/offline browser cases across the
+recorded runs** and **twenty mutation/recovery smoke cases** have passing evidence.
+Forty-eight matched chart pairs, twelve tooltip pairs and both-engine native
+emulated touch checks pass. Inventory is **1,670 handwritten files**; versions are
+**0.0.129 / 0152 / 0153**. D1494, D1497 through D1503, D1506 and D1508 close in their
+recorded scopes. Continue Sankey, including D1493/D1504/D1505, then encrypted
+exports and remaining manual/bulk work. Phase 06.4 remains In progress; no whole
+acceptance row advances. Continuous website/PWA implementation remains active.
+
 The [06.4 cashflow drawing preparation](evidence/06.4-report-cashflow-drawing.md)
 preserves original event identities, exact amounts, aggregate-only blocks and
 separate bar/net scaling. All **2,723 units/247 files**, **262 pure files at

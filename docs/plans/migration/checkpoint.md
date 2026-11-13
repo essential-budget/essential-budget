@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## Cashflow bars verified; continue Sankey (2026-11-13)
+
+Continuous implementation remains active. Based on **e26ee4a** on
+**feature/schedule-timing**; frontend/shared/hosted migrations are
+**0.0.129 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [mounted cashflow evidence](evidence/06.4-report-cashflow-ui.md) records
+**2,731 units/247 files**, **266 pure files at per-file four-metric 100%**,
+**seventeen static/build tasks**, **71 components**, **62 distinct applicable
+report/offline browser cases with passing evidence across recorded runs**, and
+**twenty mutation/recovery smoke cases**. The broad run passes 59/62; the action
+follow-up passes 18/20; corrected language cases pass 4/4. These are not one final
+broad run. Forty-eight matched chart pairs, twelve tooltip pairs, targeted
+highlight comparison and both-engine native emulated touch checks pass. Inventory
+is **1,670 handwritten files**. Receipts and source/coverage bindings remain under
+`.local/report-cashflow-ui/`. D1494, D1497 through D1503, D1506 and D1508 close in
+their documented scopes. D1493/D1504/D1505 remain Sankey obligations; D1496 and
+D1507 remain separately scoped existing label/Planner candidates. D944, D1471,
+D1475, D1485 and D613 remain open. Next unused defect is **D1509**.
+
+**Exact next action:** implement immutable Sankey graph preparation over the
+shared visible cashflow membership, with explicit account/category/subcategory/
+flow/event identities and original frozen rows. Preserve independent income and
+expense amounts when hiding levels; never derive financial labels from layout
+weights or assign all branches to a first neighbor (D1504). Quarterly/yearly
+schedule detail suppression must retain its aggregate income connection (D1505).
+Reuse the existing strict Sankey preference schema and shared report authority.
+The read-only builder probe and unchanged source digest are already retained in
+`.local/report-sankey/reference-probe.json`. Then implement retained drawing,
+settings, responsive legend, committed actions and mounted visible headline
+agreement (D1493), with matched synthetic and both-engine browser evidence.
+
+Continue age-encrypted spreadsheet/PDF delivery and A119/T0106, A094/A095,
+T0088/T0111, D1437 and banking-dependent B09/B10. Website/PWA stays ahead of
+desktop; GCP and deferred desktop checks are not blockers. No remote action or
+publication is authorized. Do not rerun completed one-shot finalizers. Run
+build-owning graphs and generated-output readers sequentially; full coverage
+and source-reference browser replays remain separate from build closeout.
+
 ## Cashflow stacks verified; continue mounted charts (2026-11-12)
 
 Continuous implementation remains active. Based on **a43077a** on

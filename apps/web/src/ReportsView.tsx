@@ -30,6 +30,7 @@ import {
   DateUtils,
   prepareReportForecast,
   prepareUnresolvedReport,
+  prepareCashflowReport,
   reportBalanceNavigation,
   reportNavigation,
   readReportRoute,
@@ -54,6 +55,9 @@ import { Toolbar } from "./components/Toolbar.js";
 import { IconButton } from "./components/IconButton.js";
 import { DelayedSpinner } from "./components/DelayedSpinner.js";
 import { StandardModalLayout } from "./StandardModalLayout.js";
+import { CashflowReportChart } from "./reports/CashflowReportChart.js";
+import { CashflowReportLegend } from "./reports/CashflowReportLegend.js";
+import { findCashflowNode } from "./reports/cashflow-chart.js";
 import { UnresolvedReportChart } from "./reports/UnresolvedReportChart.js";
 import { UnresolvedReportLegend } from "./reports/UnresolvedReportLegend.js";
 import { CategoryReportChart } from "./reports/CategoryReportChart.js";
@@ -75,6 +79,7 @@ import { useReportZoom } from "./reports/useReportZoom.js";
 
 type ChartChoices = Extract<SavedChartPreferences, { version: 1 }>;
 const reportLabels = {
+  "cashflow-bars": "reportCashflowBars",
   "account-balance": "reportAccountBalances",
   category: "reportCategory",
   "unresolved-expenses": "reportUnresolvedExpenses",
@@ -82,6 +87,8 @@ const reportLabels = {
 const noUnresolvedChoices: NonNullable<ChartChoices["unresolvedExpenses"]> =
   Object.freeze({});
 const noHidden = Object.freeze([]);
+const noCashflowChoices: NonNullable<ChartChoices["cashFlowBars"]> =
+  Object.freeze({});
 const noCategoryChoices: NonNullable<ChartChoices["category"]> = Object.freeze(
   {},
 );
@@ -159,9 +166,12 @@ export function ReportsView({
   const reportId =
     routeReport === "category" ||
     routeReport === "account-balance" ||
-    routeReport === "unresolved-expenses"
+    routeReport === "unresolved-expenses" ||
+    routeReport === "cashflow-bars"
       ? routeReport
-      : storedReport === "category" || storedReport === "unresolved-expenses"
+      : storedReport === "category" ||
+          storedReport === "unresolved-expenses" ||
+          storedReport === "cashflow-bars"
         ? storedReport
         : "account-balance";
   useEffect(() => {
@@ -178,12 +188,18 @@ export function ReportsView({
     "unresolvedExpenses" in saved
       ? (saved.unresolvedExpenses ?? noUnresolvedChoices)
       : noUnresolvedChoices;
+  const cashflowChoices =
+    "cashFlowBars" in saved
+      ? (saved.cashFlowBars ?? noCashflowChoices)
+      : noCashflowChoices;
   const settingKey =
-    reportId === "category"
-      ? "category"
-      : reportId === "unresolved-expenses"
-        ? "unresolvedExpenses"
-        : "accountBalance";
+    reportId === "cashflow-bars"
+      ? "cashFlowBars"
+      : reportId === "category"
+        ? "category"
+        : reportId === "unresolved-expenses"
+          ? "unresolvedExpenses"
+          : "accountBalance";
   const hidden =
     "version" in saved
       ? (saved[settingKey]?.hiddenAccounts ?? noHidden)
@@ -209,6 +225,8 @@ export function ReportsView({
   const [settings, setSettings] = useState(false);
   const [reportPicker, setReportPicker] = useState(false);
   const pendingReport = useRef<keyof typeof reportLabels | null>(null);
+  const [cashflowKey, setCashflowKey] = useState<string | null>(null);
+  const [cashflowHover, setCashflowHover] = useState<string | null>(null);
   const [unresolvedKey, setUnresolvedKey] = useState<string | null>(null);
   const [unresolvedHover, setUnresolvedHover] = useState<string | null>(null);
   const [categoryKey, setCategoryKey] = useState<string | null>(null);
@@ -279,8 +297,29 @@ export function ReportsView({
         });
         return {
           value: {
+            cashflow: null,
             navigation: unresolved.navigation,
             unresolved,
+            category: null,
+            colors: null,
+            balances: null,
+          },
+          error: null,
+        };
+      }
+      if (reportId === "cashflow-bars") {
+        const cashflow = prepareCashflowReport(prepared.value, {
+          period,
+          today,
+          offset,
+          hiddenAccounts: hidden,
+          locale: preferences.formatLocale,
+        });
+        return {
+          value: {
+            navigation: cashflow.navigation,
+            cashflow,
+            unresolved: null,
             category: null,
             colors: null,
             balances: null,
@@ -316,6 +355,7 @@ export function ReportsView({
         return {
           value: {
             navigation,
+            cashflow: null,
             category: projectCategoryReport(source, display),
             colors: categoryChartColors(source, dark),
             balances: null,
@@ -337,6 +377,7 @@ export function ReportsView({
         value: {
           navigation,
           balances,
+          cashflow: null,
           category: null,
           colors: null,
           unresolved: null,
@@ -377,6 +418,13 @@ export function ReportsView({
   const error = prepared.error ?? selected.error ?? state.error;
   const balances = selected.value?.balances;
   const categoryReport = selected.value?.category;
+  const cashflow = selected.value?.cashflow;
+  const cashflowChosen = cashflow
+    ? findCashflowNode(cashflow.nodes, cashflowKey)
+    : null;
+  const cashflowPointed = cashflow
+    ? findCashflowNode(cashflow.nodes, cashflowHover)
+    : null;
   const unresolved = selected.value?.unresolved;
   const unresolvedChosen =
     unresolved?.bills.find((bill) => bill.key === unresolvedKey) ?? null;
@@ -384,6 +432,8 @@ export function ReportsView({
     ? findCategoryNode(categoryReport.nodes, categoryKey)
     : null;
   useEffect(() => {
+    setCashflowKey(null);
+    setCashflowHover(null);
     setCategoryKey(null);
     setCategoryHover(null);
     setUnresolvedKey(null);
@@ -395,6 +445,10 @@ export function ReportsView({
   useEffect(() => {
     if (categoryKey && !categoryChosen) setCategoryKey(null);
   }, [categoryKey, categoryChosen]);
+  useEffect(() => {
+    if (cashflowKey && !cashflowChosen) setCashflowKey(null);
+  }, [cashflowKey, cashflowChosen]);
+  const chosenGroup = categoryChosen ?? cashflowChosen;
   const navigation = selected.value?.navigation;
   const blocked =
     state.closed ||
@@ -408,8 +462,8 @@ export function ReportsView({
   const chosenEvent =
     reportId === "unresolved-expenses"
       ? (unresolvedChosen?.row ?? null)
-      : categoryChosen?.kind === "event"
-        ? categoryChosen.events[0]!
+      : chosenGroup?.kind === "event"
+        ? chosenGroup.events[0]!
         : null;
   const editors = useReportEditors({
     controller,
@@ -486,7 +540,9 @@ export function ReportsView({
             }}
           />
         )}
-        {(reportId === "category" || reportId === "unresolved-expenses") && (
+        {(reportId === "category" ||
+          reportId === "unresolved-expenses" ||
+          reportId === "cashflow-bars") && (
           <div className="report-category-actions">
             <IconButton
               ionIcon={addOutline}
@@ -522,12 +578,10 @@ export function ReportsView({
             <IconButton
               ionIcon={pencilOutline}
               ariaLabel={t("reportOpenSelection")}
-              disabled={
-                Boolean(blocked) || !(categoryChosen || unresolvedChosen)
-              }
+              disabled={Boolean(blocked) || !(chosenGroup || unresolvedChosen)}
               onClick={() => {
                 if (unresolvedChosen) openOccurrence(unresolvedChosen.key);
-                else if (categoryChosen) openCategoryNode(categoryChosen);
+                else if (chosenGroup) openCategoryNode(chosenGroup);
               }}
             />
             <IconButton
@@ -538,15 +592,15 @@ export function ReportsView({
                 !writable ||
                 (reportId === "unresolved-expenses"
                   ? !unresolvedChosen
-                  : !categoryChosen ||
-                    (categoryChosen.kind === "event"
+                  : !chosenGroup ||
+                    (chosenGroup.kind === "event"
                       ? chosenEvent?.kind !== "occurrence"
-                      : !categoryChosen.liveId))
+                      : !chosenGroup.liveId))
               }
               onClick={() => {
                 if (unresolvedChosen)
                   openResolution(unresolvedChosen.row, "skip");
-                else if (categoryChosen) openCategoryNode(categoryChosen, true);
+                else if (chosenGroup) openCategoryNode(chosenGroup, true);
               }}
             />
           </div>
@@ -611,7 +665,47 @@ export function ReportsView({
           </IonButton>
         </div>
       )}
-      {unresolved ? (
+      {cashflow ? (
+        <ReportLayout
+          className="report-layout-category"
+          width={legend?.width ?? 400}
+          height={legend?.height ?? 200}
+          onSaveSize={(value) =>
+            savePreference((current) => ({ ...current, legend: value }))
+          }
+          legend={
+            <CashflowReportLegend
+              report={cashflow}
+              currency={currency}
+              locale={preferences.formatLocale}
+              fontScale={preferences.fontScale ?? 1}
+              dark={dark}
+              selected={cashflowChosen}
+              hovered={cashflowPointed}
+              onSelect={(node) => setCashflowKey(node?.key ?? null)}
+              onHover={setCashflowHover}
+              onOpen={openCategoryNode}
+            />
+          }
+        >
+          <CashflowReportChart
+            report={cashflow}
+            normalize={cashflowChoices.normalizeBarHeights ?? true}
+            showTrend={cashflowChoices.showTrendLine ?? true}
+            currency={currency}
+            locale={preferences.formatLocale}
+            dark={dark}
+            fontScale={preferences.fontScale ?? 1}
+            zoom={zoom.level}
+            selected={cashflowChosen}
+            hovered={cashflowPointed}
+            onSelect={setCashflowKey}
+            onHover={setCashflowHover}
+            onOpen={editors.openReportEvent}
+            onScrollContainer={zoom.attach}
+          />
+        </ReportLayout>
+      ) : unresolved ? (
         <ReportLayout
           className="report-layout-category"
           width={legend?.width ?? 400}
@@ -753,7 +847,12 @@ export function ReportsView({
         )}
         <IonList>
           {(
-            ["account-balance", "category", "unresolved-expenses"] as const
+            [
+              "account-balance",
+              "category",
+              "unresolved-expenses",
+              "cashflow-bars",
+            ] as const
           ).map((value) => (
             <IonItem
               key={value}
@@ -775,7 +874,7 @@ export function ReportsView({
       </StandardModalLayout>
       <StandardModalLayout
         isOpen={settings}
-        title={t("reportSettings")}
+        title={t(cashflow ? "reportCashflowSettings" : "reportSettings")}
         onClose={() => setSettings(false)}
       >
         {preferenceFailure && (
@@ -857,6 +956,45 @@ export function ReportsView({
             >
               {t("reportResetCategory")}
             </IonButton>
+          </IonList>
+        )}
+        {cashflow && (
+          <IonList>
+            <IonItem>
+              <IonCheckbox
+                checked={cashflowChoices.showTrendLine ?? true}
+                onIonChange={(event) => {
+                  const value = event.detail.checked;
+                  savePreference((current) => ({
+                    ...current,
+                    cashFlowBars: {
+                      ...current.cashFlowBars,
+                      showTrendLine: value,
+                    },
+                  }));
+                }}
+              >
+                {t("reportTrendLine")}
+              </IonCheckbox>
+            </IonItem>
+            <IonItem>
+              <IonCheckbox
+                checked={cashflowChoices.normalizeBarHeights ?? true}
+                onIonChange={(event) => {
+                  const value = event.detail.checked;
+                  savePreference((current) => ({
+                    ...current,
+                    cashFlowBars: {
+                      ...current.cashFlowBars,
+                      normalizeBarHeights: value,
+                    },
+                  }));
+                }}
+              >
+                {t("reportNormalizeHeights")}
+              </IonCheckbox>
+            </IonItem>
+            <p>{t("reportNormalizeExplanation")}</p>
           </IonList>
         )}
         {unresolved && (

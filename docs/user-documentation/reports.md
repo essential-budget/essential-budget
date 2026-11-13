@@ -1,7 +1,7 @@
 # Reports
 
 Open a budget and choose **Reports**. **Select Report** switches between **Account
-Balances**, **Category Breakdown** and **Unresolved Expenses**. Your choice is saved for your account and
+Balances**, **Category Breakdown**, **Unresolved Expenses** and **Cash Flow Bar Chart**. Your choice is saved for your account and
 connected instance in this browser. A direct report link opens that report.
 
 The **Account Balances** chart projects
@@ -96,10 +96,38 @@ The toolbar uses the same transaction, resolution and deletion actions as Planne
 Resolving an expense removes it from this report after the save is confirmed.
 An expense marked Paid remains here until you resolve it.
 
+**Cash Flow Bar Chart** pairs income and expense bars for each period and shows
+net flow as a separate line. Transfers and deleted events are excluded. Resolved
+History remains striped and keeps its recorded names, dates and amounts. The
+headline and details use only visible accounts; period navigation still follows
+the complete budget.
+
+Details group events by account, category and flow. Account and category amounts
+are signed; individual flow and event amounts are positive. Categories list income
+before expenses. Events with the same flow name and position in different schedules
+remain separate and open their own editors.
+
+**Normalize Bar Heights** and **Show Trend Line** are initially on. Normalization
+compresses large bars and the signed trend separately; jagged tops mark capped
+bars. Labels, details and tooltips always show actual amounts. Turn normalization
+off for an amount axis. Account visibility and both settings are saved for this
+report. Zoom and the resizable details panel work as in the other reports.
+
+Hover over a segment or focus it to read the event's date, exact amount and share
+of its bar. Click or tap to select it. Use **Open Selected Item**, double-click or
+double-tap to inspect or edit it. The arrow keys, Home, End, Enter, Space and
+Escape follow the bar-chart controls above. The toolbar reuses the existing
+transaction, resolution and deletion actions; resolved events open History.
+
+Quarterly and yearly bars represent totals, not individual events. Their details
+show the period, amount and event count. Double-click, double-tap, Enter or Space
+opens an explanation. Switch to a shorter period to select an individual event.
+
 ## Informes
 
 Abre un presupuesto y elige **Informes**. **Seleccionar informe** permite cambiar
-entre **Saldos de cuentas**, **Desglose por categoría** y **Gastos sin resolver**. La elección se guarda en
+entre **Saldos de cuentas**, **Desglose por categoría**, **Gastos sin resolver** y
+**Gráfico de barras del flujo de caja**. La elección se guarda en
 este navegador para tu cuenta e instancia conectada. Un enlace directo abre el
 informe indicado.
 
@@ -204,3 +232,35 @@ selecciona una y Escape borra la selección. La barra de herramientas usa las
 mismas acciones de transacción, resolución y eliminación que Planificador.
 Resolver un gasto lo retira del informe cuando se confirma el guardado.
 Un gasto marcado como Pagado permanece aquí hasta que lo resuelvas.
+
+**Gráfico de barras del flujo de caja** muestra barras de ingresos y gastos por
+período, con una línea independiente para el flujo neto. Excluye transferencias
+y eventos eliminados. Los eventos resueltos mantienen las rayas y sus nombres,
+fechas e importes registrados. El total y los detalles incluyen solo las cuentas
+visibles; la navegación sigue usando el presupuesto completo.
+
+Los detalles agrupan eventos por cuenta, categoría y flujo. Los importes de
+cuentas y categorías llevan signo; los de flujos y eventos son positivos.
+Las categorías de ingresos aparecen antes de las de gastos. Los eventos de
+programaciones distintas conservan su identidad y editor aunque compartan nombre
+de flujo y posición.
+
+**Normalizar altura de las barras** y **Mostrar línea de tendencia** están activados
+al principio. La normalización comprime por separado las barras grandes y la
+línea del flujo neto. Los extremos dentados señalan barras limitadas. Las etiquetas,
+los detalles y la información emergente siempre muestran los importes reales.
+Desactiva la normalización para ver el eje de importes. Las cuentas visibles y
+ambos ajustes se guardan para este informe. El zoom y el tamaño del panel de
+detalles funcionan como en los demás informes.
+
+Coloca el puntero sobre un segmento o enfócalo para ver la fecha del evento, su
+importe exacto y su porcentaje de la barra. Haz clic o toca para seleccionarlo.
+Usa **Abrir elemento seleccionado**, doble clic o doble toque para consultarlo o
+editarlo. Las flechas, Inicio, Fin, Entrar, Espacio y Escape siguen los controles
+de barras descritos arriba. La barra de herramientas utiliza las mismas acciones
+de transacciones, resolución y eliminación; los eventos resueltos abren Historial.
+
+En los períodos trimestrales y anuales, cada barra representa un total. Los
+detalles muestran el período, el importe y la cantidad de eventos. El doble clic,
+doble toque, Entrar o Espacio abre una explicación. Cambia a un período más corto
+para seleccionar un evento individual.

@@ -1,5 +1,38 @@
 # Open defects
 
+## D1507: Planner resolution owner has the same unkeyed lifetime pattern
+
+Read-only review while investigating D1506 finds that `PlannerView` also mounts
+`OccurrenceResolutionAction` without an action key and unconditionally clears
+resolution state in its close callback. The child pins its target at mount.
+This is a source-supported candidate for the same replacement or late-dismissal
+hazard; no focused Planner reproduction is claimed. Preserve it for separately
+directed investigation rather than expanding the mounted cashflow correction.
+
+## D1505: Retained Sankey individual-income mode disconnects quarterly income
+
+An extracted read-only graph-builder probe enables individual income events for
+a monthly schedule with interval three. The retained eligibility filter omits
+that event node and also omits the flow-to-account link. The income flow remains
+isolated while its amount disappears from the account connectivity. Event-detail
+filters must preserve aggregate amounts and connections. The original builder
+and synthetic receipt are bound in `.local/report-sankey/reference-probe.json`.
+This finding is scoped to graph preparation; mounted verification and correction
+belong to the next Sankey slice.
+
+## D1504: Retained Sankey hidden-account-level rewiring misstates branching totals
+
+An extracted read-only graph-builder probe has income flows of 1,000 and 2,000
+minor units and expense categories of 400 and 600. Hiding the account level uses
+only the first reachable predecessor/successor while deduplicating links. The
+first expense category receives links totaling 3,000 instead of 400, and the first
+income flow acquires outgoing links totaling 1,600 instead of 1,000. A display
+choice therefore changes displayed node weights and branching relationships.
+The original builder digest, baseline and hidden-level graph are retained in
+`.local/report-sankey/reference-probe.json`. Correct projection must preserve
+source memberships and exact displayed amounts; layout weights cannot become
+a second financial calculation. Correction and mounted checks belong to Sankey.
+
 ## D1496: Category report labels infer paid status from the optional paid date
 
 Read-only review of `apps/web/src/reports/CategoryReportLabel.tsx` finds that an
@@ -10,17 +43,6 @@ label can therefore omit its paid marker. This is a code-review candidate; no
 focused category-browser reproduction is claimed. Preserve the finding for
 separately directed correction instead of expanding cashflow drawing work.
 New cashflow labels must use the committed status contract.
-
-## D1494: Retained cashflow stacks key events by flow and position without schedule identity
-
-A read-only extracted `buildEventStack` probe supplies two distinct events from
-different schedules of the same flow at position one. Both receive the same
-`flow_1` join key, although their event identities and amounts differ. Repeated
-positions across schedules are valid, so the drawing join can reuse or merge the
-wrong segment. The callback output and unchanged source digest are preserved in
-`.local/report-cashflow/reference-probe.json`. Cashflow preparation preserves the
-existing schedule-and-position occurrence keys; mounted stacks must use those
-keys and verify separate selection/editing before this finding can close.
 
 ## D1493: Retained Sankey headline includes hidden-account amounts
 
@@ -36,7 +58,7 @@ full reference-browser run. The output and unchanged source digest remain in
 Shared cashflow preparation now applies visibility before the existing integer
 aggregation and preserves matching event membership. Its direct hidden-income
 case passes; mounted Sankey headline/legend/diagram agreement remains required.
-Next unused defect is D1497.
+Next unused defect is D1509.
 
 ## D1485: Balance date-picker handoff can discard an event during refresh
 

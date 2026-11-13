@@ -2,6 +2,29 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  reportCashflowSettings: "Chart Settings - Cash Flow Bar Chart",
+  reportPositiveAmount: "+{{amount}}",
+  reportSeriesPeriod: "{{label}}, {{period}}",
+  reportAmountAndCount: "{{amount}}, {{events}}",
+  reportCashflowBars: "Cash Flow Bar Chart",
+  reportNetFlow: "Net Flow",
+  reportCashflowIncome: "Income",
+  reportCashflowExpense: "Expenses",
+  reportTrendLine: "Show Trend Line",
+  reportWeek: "Week {{count}}",
+  reportEventCount_one: "{{count}} event",
+  reportEventCount_other: "{{count}} events",
+  reportCashflowEmpty:
+    "No cash flow data for this period and the visible accounts.",
+  reportAggregateView: "Aggregated View",
+  reportAggregateExplanation:
+    "This view shows totals for each period. Each bar includes all events of that type within the period.",
+  reportAggregateDensity:
+    "With many events per period, showing each one individually would make the chart difficult to read.",
+  reportAggregateEdit:
+    "To view and edit individual events, switch to a shorter period such as weekly, pay period, or monthly.",
+  reportCashflowKeyboardHelp:
+    "Tab to a segment. Use Left and Right Arrow, Home or End to move between segments. Press Enter or Space to select an event and use Open Selected Item to inspect or edit. Press Escape to clear selection. Double-click or double-tap to open. Aggregate bars open an explanation of the view.",
   reportUnresolvedExpenses: "Unresolved Expenses",
   reportTotalUnpaid: "Total Unpaid",
   reportShowDateRangeExpenses: "Show Date Range Expenses",
@@ -1226,6 +1249,29 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  reportCashflowSettings: "Ajustes del gráfico - Barras del flujo de caja",
+  reportPositiveAmount: "+{{amount}}",
+  reportSeriesPeriod: "{{label}}, {{period}}",
+  reportAmountAndCount: "{{amount}}, {{events}}",
+  reportCashflowBars: "Gráfico de barras del flujo de caja",
+  reportNetFlow: "Flujo neto",
+  reportCashflowIncome: "Ingresos",
+  reportCashflowExpense: "Gastos",
+  reportTrendLine: "Mostrar línea de tendencia",
+  reportWeek: "Semana {{count}}",
+  reportEventCount_one: "{{count}} evento",
+  reportEventCount_other: "{{count}} eventos",
+  reportCashflowEmpty:
+    "No hay datos de flujo de caja para este período y las cuentas visibles.",
+  reportAggregateView: "Vista agregada",
+  reportAggregateExplanation:
+    "Esta vista muestra los totales de cada período. Cada barra incluye todos los eventos de ese tipo dentro del período.",
+  reportAggregateDensity:
+    "Con muchos eventos por período, mostrar cada uno individualmente dificultaría la lectura del gráfico.",
+  reportAggregateEdit:
+    "Para ver y editar eventos individuales, cambie a un período más corto, como semanal, período de pago o mensual.",
+  reportCashflowKeyboardHelp:
+    "Use Tab para ir a un segmento. Use las flechas izquierda y derecha, Inicio o Fin para desplazarse entre segmentos. Pulse Intro o Espacio para seleccionar un evento y use Abrir elemento seleccionado para verlo o editarlo. Pulse Escape para borrar la selección. Haga doble clic o toque dos veces para abrir. Las barras agregadas abren una explicación de la vista.",
   reportUnresolvedExpenses: "Gastos sin resolver",
   reportTotalUnpaid: "Total pendiente",
   reportShowDateRangeExpenses: "Mostrar gastos de intervalo de fechas",

@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { chartPeriodSchema } from "./chart-preferences.js";
+import { formatLocaleSchema } from "./localization.js";
+import { groupReportRows } from "./report-groups.js";
 import { dateOnlySchema } from "./primitives.js";
 import { reportPeriodData, type ReportEvent } from "./report-data.js";
 import type { ReportForecast } from "./report-forecast.js";
@@ -11,6 +13,7 @@ const optionsSchema = z.strictObject({
   period: chartPeriodSchema,
   today: dateOnlySchema,
   offset: z.number().int(),
+  locale: formatLocaleSchema.default("en-US"),
   hiddenAccounts: savedViewAccountReferencesSchema.default([]),
 });
 
@@ -74,7 +77,14 @@ export function prepareCashflowReport(
       ),
     };
   };
+  const members = membership(data.events);
   return Object.freeze({
+    nodes: groupReportRows(
+      forecast,
+      members.events,
+      options.locale,
+      "cashflow",
+    ),
     navigation: Object.freeze({
       ...navigation,
       range: Object.freeze(navigation.range),
@@ -90,7 +100,7 @@ export function prepareCashflowReport(
     income: data.income,
     expense: data.expense,
     net: data.net,
-    ...membership(data.events),
+    ...members,
     bins: Object.freeze(
       data.bins.map((bin) =>
         Object.freeze({

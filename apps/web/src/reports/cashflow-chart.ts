@@ -1,6 +1,26 @@
 import type { CashflowReport, ReportViewRow } from "@essential-budget/platform";
 import { chartOutlierCap, chartSegmentWeights } from "./chart-scaling.js";
 
+export const cashflowColors = Object.freeze({
+  income: "#22c55e",
+  expense: "#ef4444",
+});
+
+/** Accept either a legend path or a chart event's stable occurrence key. */
+export function findCashflowNode(
+  nodes: CashflowReport["nodes"],
+  key: string | null,
+): CashflowReport["nodes"][number] | null {
+  if (key === null) return null;
+  for (const node of nodes) {
+    if (node.key === key || (node.kind === "event" && node.id === key))
+      return node;
+    const child = findCashflowNode(node.children, key);
+    if (child) return child;
+  }
+  return null;
+}
+
 type Direction = "income" | "expense";
 type SegmentBase = Readonly<{
   key: string;

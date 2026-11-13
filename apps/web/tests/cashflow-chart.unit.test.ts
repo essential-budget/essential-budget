@@ -1,10 +1,126 @@
 import { expect, it } from "vitest";
-import { cashflowStacks } from "../src/reports/cashflow-chart.js";
+import {
+  cashflowStacks,
+  findCashflowNode,
+} from "../src/reports/cashflow-chart.js";
+import {
+  cashflowGeometry,
+  cashflowPeriodLabel,
+  cashflowTooltipLeft,
+} from "../src/reports/cashflow-geometry.js";
+import { reportAmountLabel } from "../src/reports/chart-amount.js";
+import { roundedTopBarPath } from "../src/reports/chart-shapes.js";
 import {
   chartOutlierCap,
   chartSegmentWeights,
 } from "../src/reports/chart-scaling.js";
 import { cashflowFixture } from "./report-cashflow-fixture.js";
+
+it("finds frozen legend paths and original event keys without interpreting repeated names", () => {
+  const report = cashflowFixture([]);
+  const account = report.nodes[0]!;
+  const event = account.children[0]!.children[0]!.children[0]!;
+  expect(findCashflowNode(report.nodes, account.key)).toBe(account);
+  expect(findCashflowNode(report.nodes, event.key)).toBe(event);
+  expect(findCashflowNode(report.nodes, event.id)).toBe(event);
+  expect(findCashflowNode(report.nodes, "absent")).toBeNull();
+  expect(findCashflowNode(report.nodes, null)).toBeNull();
+});
+
+it("places positive paired bars and signed trends at retained coordinates with safe axis labels", () => {
+  const report = cashflowFixture([
+    { income: [100], expense: [200] },
+    { income: [100], expense: [] },
+  ]);
+  const drawing = cashflowGeometry({
+    report,
+    normalize: false,
+    width: 800,
+    height: 500,
+    axisWidth: 70,
+  });
+  expect(drawing.width).toBe(730);
+  expect(drawing.innerWidth).toBe(710);
+  expect(drawing.innerHeight).toBe(380);
+  expect(drawing.baseline).toBe(237.5);
+  expect(drawing.xAxisY).toBe(380);
+  expect(drawing.groups[0]!.income.y).toBe(142.5);
+  expect(drawing.groups[0]!.expense.y).toBe(47.5);
+  expect(drawing.groups[0]!.netY).toBe(332.5);
+  expect(drawing.groups[0]!.income.height).toBe(94);
+  expect(drawing.groups[0]!.income.segments[0]!.height).toBe(94);
+  expect(
+    drawing.groups[0]!.expense.x -
+      drawing.groups[0]!.income.x -
+      drawing.groups[0]!.income.width,
+  ).toBeCloseTo(4);
+  expect(drawing.groups[1]!.center).toBeGreaterThan(drawing.groups[0]!.center);
+  expect(drawing.trend).toMatch(/^M/);
+  expect(drawing.ticks.length).toBe(drawing.tickPositions.length);
+  expect(drawing.gridPositions.length).toBeGreaterThan(drawing.ticks.length);
+});
+
+it("retains capped clips and narrow scroll widths while bounding zero and maximum-safe geometry", () => {
+  const report = cashflowFixture([
+    { income: [100, 100, 1000000], expense: [0] },
+    { income: [], expense: [] },
+  ]);
+  const drawing = cashflowGeometry({
+    report,
+    normalize: true,
+    width: 300,
+    height: 500,
+    axisWidth: 16,
+  });
+  expect(drawing.width).toBe(360);
+  expect(drawing.innerWidth).toBe(350);
+  expect(drawing.groups[0]!.income.capped).toBe(true);
+  expect(drawing.groups[0]!.income.clip).not.toContain("Q");
+  expect(drawing.groups[0]!.income.segments[1]!.height).toBeGreaterThan(0);
+  expect(drawing.groups[1]!.income.height).toBe(0);
+  const empty = cashflowGeometry({
+    report: cashflowFixture([]),
+    normalize: false,
+    width: 0,
+    height: 0,
+    axisWidth: 70,
+  });
+  expect(empty.innerWidth).toBe(0);
+  expect(empty.innerHeight).toBe(0);
+  expect(empty.groups).toEqual([]);
+  expect(empty.trend).toBeNull();
+  const max = cashflowGeometry({
+    report: cashflowFixture([
+      { income: [], expense: [Number.MAX_SAFE_INTEGER] },
+    ]),
+    normalize: false,
+    width: 800,
+    height: 500,
+    axisWidth: 70,
+  });
+  expect(
+    max.ticks.every((tick) => Number.isSafeInteger(Math.round(tick))),
+  ).toBe(true);
+  expect(Number.isFinite(max.groups[0]!.netY)).toBe(true);
+  expect(roundedTopBarPath(4, 2)).toBe(
+    "M 0 2 L 0 1 Q 0 0 1 0 L 3 0 Q 4 0 4 1 L 4 2 Z",
+  );
+});
+
+it("formats retained period labels and signed compact amounts in the chosen locale", () => {
+  const bin = cashflowFixture([{ income: [], expense: [] }]).bins[0]!;
+  expect(cashflowPeriodLabel(bin, "daily", "en-US")).toBe("Thursday, Jan 1");
+  expect(cashflowPeriodLabel(bin, "weekly", "en-US")).toBe("Thu, Jan 1");
+  expect(cashflowPeriodLabel(bin, "yearly", "en-US")).toBe("Jan");
+  expect(cashflowPeriodLabel(bin, "monthly", "es-ES")).toBe("1 ene");
+  expect(reportAmountLabel(-123456, "USD", "en-US")).toBe("-$1.2K");
+  expect(reportAmountLabel(-100, "USD", "en-US", true)).toBe("-$1");
+  expect(reportAmountLabel(-100, "USD", "en-US")).toBe("-$1.00");
+  expect(cashflowTooltipLeft(50, 200, 800, false)).toBe(8);
+  expect(cashflowTooltipLeft(750, 200, 800, false)).toBe(592);
+  expect(cashflowTooltipLeft(400, 200, 800, false)).toBe(300);
+  expect(cashflowTooltipLeft(50, 200, 800, true)).toBe(300);
+});
 
 it("caps positive drawing weights at four times the median only with enough positive observations", () => {
   expect(chartOutlierCap([])).toBe(Infinity);

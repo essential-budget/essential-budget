@@ -6638,5 +6638,45 @@
   "apps/web/tests/cashflow-chart.unit.test.ts": {
     "kind": "test",
     "reason": "Cashflow stack identity, aggregate blocks, weights, independent caps, zeros and safe amounts."
+  },
+  "packages/core/src/report-groups.ts": {
+    "kind": "pure",
+    "reason": "Shared frozen report grouping preserves recorded identities with category and cashflow ordering and amount conventions."
+  },
+  "apps/web/src/reports/chart-amount.ts": {
+    "kind": "pure",
+    "reason": "Shared localized exact and compact monetary chart labels with signed axis support."
+  },
+  "apps/web/src/reports/chart-shapes.ts": {
+    "kind": "pure",
+    "reason": "Shared jagged and rounded top bar clipping paths with bounded corner radii."
+  },
+  "apps/web/src/reports/cashflow-geometry.ts": {
+    "kind": "pure",
+    "reason": "Stable paired-bar and signed trend geometry with shared period date labels."
+  },
+  "apps/web/src/reports/CashflowReportChart.tsx": {
+    "kind": "component",
+    "reason": "Mounted paired bars, signed trend, measured axes, tooltip, aggregate details and keyboard/touch lifetime."
+  },
+  "apps/web/src/reports/CashflowReportLegend.tsx": {
+    "kind": "component",
+    "reason": "Frozen cashflow account/category/flow/event legend with responsive expansion and shared actions."
+  },
+  "apps/web/tests/report-cashflow.component.test.tsx": {
+    "kind": "test",
+    "reason": "Mounted cashflow aggregate/event actions, status, frozen History, focus, axis/trend preferences and observer lifetime."
+  },
+  "scripts/browser/reports-cashflow.spec.ts": {
+    "kind": "test",
+    "reason": "Both-engine cashflow report journeys prove distinct schedules, aggregate semantics, committed actions, saved visibility and scoped authority."
+  },
+  "apps/web/src/reports/useReportMobile.ts": {
+    "kind": "effect",
+    "reason": "Shared cashflow device/viewport mode and resize-listener lifetime for tooltip and legend layout."
+  },
+  "apps/web/tests/report-editors.component.test.tsx": {
+    "kind": "test",
+    "reason": "Mounted report action lifetime regressions with real resolution state and collection reads; modal boundary controls dismissal ordering."
   }
 }

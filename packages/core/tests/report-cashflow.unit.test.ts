@@ -403,10 +403,146 @@ describe("coherent cashflow report", () => {
     ).toBeNull();
   });
 
+  it("groups signed account/category totals while sorting income first and named flows independently of amount", () => {
+    const data = mixed();
+    data.history = [];
+    data.flows[0]!.name = "Zulu expense";
+    data.flows[0]!.schedules[0]!.resolvedPositions = [];
+    data.flows[1]!.accountId = id(3);
+    data.categories[0]!.name = "Alpha expense";
+    data.categories[1]!.name = "Zulu income";
+    data.categories.push(
+      { ...data.categories[1]!, id: id(50), name: "Álgebra income" },
+      {
+        ...data.categories[0]!,
+        id: id(51),
+        name: "Child expense",
+        parentId: id(4),
+      },
+    );
+    const copy = (
+      number: number,
+      categoryId: string,
+      name: string,
+      amount: number,
+    ) => ({
+      ...data.flows[0]!,
+      id: id(number),
+      categoryId,
+      name,
+      schedules: data.flows[0]!.schedules.map((schedule) => ({
+        ...schedule,
+        id: id(number + 1),
+        flowId: id(number),
+        amount,
+      })),
+    });
+    data.flows.push(
+      copy(40, id(4), "Alpha expense", 400),
+      copy(42, id(4), "Alpha expense", 50),
+      copy(44, id(50), "Other income", 100),
+      copy(46, id(51), "Child flow", 25),
+    );
+    const forecast = prepared(data);
+    const result = prepareCashflowReport(forecast, {
+      ...options,
+      locale: "es-ES",
+    });
+    expect(result.nodes).toHaveLength(1);
+    const account = result.nodes[0]!;
+    expect(account.amount).toBe(1050);
+    expect(
+      account.children.map((node) => [node.name, node.kind, node.amount]),
+    ).toEqual([
+      ["Álgebra income", "category", 200],
+      ["Zulu income", "category", 2000],
+      ["Alpha expense", "category", -1100],
+      ["Child expense", "category", -50],
+    ]);
+    const expense = account.children[2]!;
+    expect(expense.children.map((node) => [node.name, node.amount])).toEqual([
+      ["Alpha expense", 800],
+      ["Alpha expense", 100],
+      ["Zulu expense", 200],
+    ]);
+    expect(new Set(expense.children.map((node) => node.key)).size).toBe(3);
+    expect(
+      expense.children[0]!.children.map((node) => node.events[0]!.payOnDate),
+    ).toEqual(["2026-01-01", "2026-01-15"]);
+    expect(account.events.every((row) => result.events.includes(row))).toBe(
+      true,
+    );
+    expect(Object.isFrozen(account.children)).toBe(true);
+    expect(Object.isFrozen(expense.children[0]!.events)).toBe(true);
+    expect(account.amount).toBe(result.net);
+  });
+
+  it("keeps recorded category directions distinct after the live category changes type", () => {
+    const data = snapshot();
+    data.flows[0]!.schedules[0]!.resolvedPositions = [1];
+    const archivedRow = history();
+    data.history = [
+      {
+        ...archivedRow,
+        amount: 75,
+        payOnDate: "2026-01-01",
+        accountSnapshot: {
+          ...archivedRow.accountSnapshot,
+          name: data.accounts[0]!.name,
+        },
+        categorySnapshot: {
+          ...archivedRow.categorySnapshot,
+          name: data.categories[0]!.name,
+          type: "income",
+        },
+      },
+    ];
+    const result = prepareCashflowReport(prepared(data), options);
+    expect(result.net).toBe(-25);
+    const account = result.nodes[0]!;
+    expect(account.amount).toBe(-25);
+    expect(
+      account.children.map((node) => [node.id, node.name, node.amount]),
+    ).toEqual([
+      [id(4), data.categories[0]!.name, 75],
+      [id(4), data.categories[0]!.name, -100],
+    ]);
+    expect(account.children[0]!.key).not.toBe(account.children[1]!.key);
+    expect(account.children[0]!.events[0]!.kind).toBe("history");
+    expect(account.children[0]!.children[0]!.children[0]!.liveId).toBeNull();
+  });
+
+  it("uses exact signed totals for balanced maximum-size income and expense groups without a combined magnitude overflow", () => {
+    const data = snapshot();
+    data.flows = [];
+    data.accounts = [];
+    data.categories = [];
+    const expense = archived(100, -Number.MAX_SAFE_INTEGER);
+    data.history = [
+      expense,
+      {
+        ...archived(102, Number.MAX_SAFE_INTEGER),
+        categorySnapshot: { ...expense.categorySnapshot, type: "income" },
+      },
+    ];
+    const result = prepareCashflowReport(prepared(data), options);
+    expect(result.net).toBe(0);
+    expect(result.income).toBe(Number.MAX_SAFE_INTEGER);
+    expect(result.expense).toBe(Number.MAX_SAFE_INTEGER);
+    expect(result.nodes).toHaveLength(1);
+    expect(result.nodes[0]!.amount).toBe(0);
+    expect(result.nodes[0]!.liveId).toBeNull();
+    expect(result.nodes[0]!.children.map((node) => node.amount)).toEqual([
+      Number.MAX_SAFE_INTEGER,
+      -Number.MAX_SAFE_INTEGER,
+    ]);
+  });
+
   it.each([
     { ...options, period: "annual" },
     { ...options, today: "2026-02-30" },
     { ...options, offset: 0.5 },
+    { ...options, locale: "not_a_locale" },
     { ...options, hiddenAccounts: [id(3)] },
     { ...options, hiddenAccounts: [{ ...hidden(id(3)), budgetId: "invalid" }] },
     { ...options, unknown: true },

@@ -1,5 +1,20 @@
 # Engineering inventory
 
+## Mounted cashflow bars in 06.4
+
+Inventory is **1,670 handwritten files**, with **266 pure TypeScript files** at
+per-file four-metric 100% across **2,731 unit cases**. Shared pure owners provide
+frozen report grouping, exact/compact amount labels and bar shapes; cashflow owns
+its retained drawing geometry. Mounted components own measurement, cleanup,
+keyboard/touch actions and responsive details. Report resolution actions now
+have distinct lifetimes with guarded dismissal and payment handoff. Existing
+platform mutation, report preferences and layout contracts remain authoritative.
+No dependency, lockfile or SQL migration changes. All **71 components**, **62
+distinct report/offline browser cases across the recorded runs** and **twenty
+smoke cases** have passing evidence. See
+[mounted cashflow evidence](../plans/migration/evidence/06.4-report-cashflow-ui.md)
+for the failed controls, corrected runs and matched visual evidence.
+
 ## Cashflow drawing preparation in 06.4
 
 Inventory is **1,660 handwritten files**, with **262 pure TypeScript files** at

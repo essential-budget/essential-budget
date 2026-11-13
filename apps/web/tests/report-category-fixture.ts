@@ -6,7 +6,7 @@ import {
 
 const id = (n: number) =>
   `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
-export function categoryForecast(dark = false, mixedHistory = false) {
+export function categoryData(mixedHistory = false) {
   const metadata = {
     budgetId: id(20),
     version: 1,
@@ -125,6 +125,10 @@ export function categoryForecast(dark = false, mixedHistory = false) {
       },
     ],
   });
+  return data;
+}
+export function categoryForecast(dark = false, mixedHistory = false) {
+  const data = categoryData(mixedHistory);
   const forecast = prepareReportForecast(
     { data, committed: [], pending: [] },
     { until: "2026-01-31", locale: "en-US", dark },
