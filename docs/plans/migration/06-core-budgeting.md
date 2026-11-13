@@ -1,5 +1,17 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.4 explicit History deletion UI](evidence/06.4-history-deletion-ui.md)
+now confirms removal in English and Spanish from History and report inspection,
+preserving balances, payments, closed occurrences and original uncertain retries.
+All **2,987 units**, **285 pure files at per-file four-metric 100%**,
+**1,472 platform integrations**, **89 components**, **seventeen static/build
+tasks**, **58 History/Undo browser regressions** and **twenty mutation/recovery
+smoke cases** pass. **32 distinct deletion browser cases** have passing evidence
+across the recorded runs. D1567 through D1575 close with original findings and
+failures retained. Versions are **0.0.134 / 0156 / 0155**. Continue A094/A095,
+exact T0088/T0111 mappings and D1437. Phase 06.4 remains In progress and no whole
+acceptance row advances. Continuous website/PWA implementation remains active.
+
 The [06.4 durable History deletion owner](evidence/06.4-history-deletion-owner.md)
 now dispatches strict commands, retains exact original retry context and reloads
 complete state after a committed tombstone. Presentation keeps the ordinal closed

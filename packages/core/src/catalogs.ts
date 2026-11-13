@@ -234,6 +234,21 @@ export const commonEn = {
   historyMissingFlow:
     "The original flow is no longer available. Its recorded event details are preserved.",
   historyRecordedPayments: "These are the payments recorded with this event.",
+  historyRemove: "Delete History Record",
+  historyRemoveTitle: "Delete History for {{name}}",
+  historyRemovePermanent:
+    "This permanently removes this record from History and reports.",
+  historyRemoveClosed:
+    "The occurrence stays closed and will not return to the Planner.",
+  historyRemoveBalances:
+    "Account balances stay the same. Recorded payments are kept.",
+  historyRemoveProtected:
+    "A recorded payment is managed by another source. This History record cannot be deleted here.",
+  historyRemoveChanged:
+    "The budget changed after you opened this record. Review the current event and payments before deleting it.",
+  historyRemoveReview: "Review History for Deletion",
+  historyRemoveUnconfirmed:
+    "Deletion of {{name}} is not confirmed. Retry the original request to check its outcome.",
   historyUndo: "Undo Action",
   historyUndoResolution: "Undo Resolution of {{name}}",
   historyUndoDeletion: "Undo Deletion of {{name}}",
@@ -1552,6 +1567,21 @@ export const commonEs = {
   historyMissingFlow:
     "El flujo original ya no está disponible. Se conservan los detalles del evento registrado.",
   historyRecordedPayments: "Estos son los pagos registrados con este evento.",
+  historyRemove: "Eliminar registro del historial",
+  historyRemoveTitle: "Eliminar historial de {{name}}",
+  historyRemovePermanent:
+    "Esto elimina permanentemente este registro del historial y los informes.",
+  historyRemoveClosed:
+    "La ocurrencia permanece cerrada y no volverá al planificador.",
+  historyRemoveBalances:
+    "Los saldos de las cuentas no cambian. Los pagos registrados se conservan.",
+  historyRemoveProtected:
+    "Un pago registrado está gestionado por otra fuente. Este registro del historial no se puede eliminar aquí.",
+  historyRemoveChanged:
+    "El presupuesto cambió después de abrir este registro. Revisa el evento actual y sus pagos antes de eliminarlo.",
+  historyRemoveReview: "Revisar historial para eliminar",
+  historyRemoveUnconfirmed:
+    "La eliminación de {{name}} no está confirmada. Reintenta la solicitud original para comprobar el resultado.",
   historyUndo: "Deshacer acción",
   historyUndoResolution: "Deshacer la resolución de {{name}}",
   historyUndoDeletion: "Deshacer la eliminación de {{name}}",

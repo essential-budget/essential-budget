@@ -7002,5 +7002,21 @@
   "packages/platform/tests/history-deletion-owner-fixture.ts": {
     "kind": "fixture",
     "reason": "Synthetic original History, preserved payments and canonical post-deletion state for shared ownership and adapter controls"
+  },
+  "apps/web/src/useHistoryMutation.ts": {
+    "kind": "effect",
+    "reason": "Scoped History confirmation, original-intent request lifecycle and presentation through shared deletion boundaries"
+  },
+  "apps/web/src/HistoryDeleteDialog.tsx": {
+    "kind": "component",
+    "reason": "Scoped History confirmation, original-intent request lifecycle and presentation through shared deletion boundaries"
+  },
+  "apps/web/tests/history-mutation.component.test.tsx": {
+    "kind": "test",
+    "reason": "Scoped explicit History deletion request, conflict review, uncertain retry and stale UI callback controls"
+  },
+  "scripts/browser/history-deletion.spec.ts": {
+    "kind": "test",
+    "reason": "Real SQL-backed explicit History deletion, exact recovery, conflict review, authority and preserved payment browser journeys."
   }
 }

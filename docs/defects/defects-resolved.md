@@ -1,5 +1,137 @@
 # Resolved defects
 
+## D1575: Final binding reads an in-progress formatting receipt
+
+The first private source/artifact binding runs while the repository formatter is
+still active. Its required completed-formatting assertion rejects the partial
+log; no staged files or commit are created. Preserve
+`.local/history-delete-ui/binding-first.log`. Generated-output readers must wait
+for the owning command's completion rather than treating a yielded session as done.
+
+Resolution (2026-11-13): The formatter completes unchanged with all files passing.
+The audit is then rerun sequentially and passes **26 changed files**, **285 pure
+files**, **64 artifacts** and **1,659 relative links**. Preserve
+`binding-second.log`. The final documentation update receives its own completed
+formatting and binding receipts before staging. No runtime or test assertion
+changes are used to correct this orchestration error. See
+[mounted deletion evidence](../plans/migration/evidence/06.4-history-deletion-ui.md).
+
+## D1574: WebKit selection recovery times out while closing the parent inspection
+
+The second deletion browser run confirms the uncertain response, cancels its
+confirmation, then times out at the existing forty-five-second deadline while
+clicking the parent History detail close button. The trace first reports root
+pointer interception, then the button detaches. Other WebKit deletion/reload
+controls pass. Preserve the selection trace and screenshots under
+`.local/history-delete-ui/browser-second-results/` and the complete log. Replay
+the unchanged case before attributing this to runtime or fixture lifecycle; do
+not increase the deadline, force the click or infer a resolved cause from a pass.
+
+The unchanged focused replay reproduces the same failure (**three passes/one
+failure**, **1.3m**, **1m28.898s** graph). Network and lifecycle review identifies
+`fn_changes_read` immediately before the parent disappears, followed by complete
+account/category/flow opening and a new History search. The committed deletion
+publishes a budget invalidation; `budgetEntryNeedsReload` intentionally replaces
+the active financial owner and retires its dialogs. The fixture incorrectly
+assumes that original inspection remains mounted. Explicit dialog/selection
+controls now hold that cursor response, while a separate reconciliation control
+requires automatic retirement, a newer search revision and exact original retry.
+Verification of this correction remains pending.
+
+Resolution (2026-11-13): Trace and source identify expected scope retirement after the committed budget invalidation. Explicit original-owner controls hold the cursor; a separate automatic-reconciliation case verifies retired dialogs, a newer search revision and exact original retry. All ten focused recovery/report cases pass in both engines, with unchanged deadlines and financial assertions. No production lifecycle correction is made. See
+[mounted deletion evidence](../plans/migration/evidence/06.4-history-deletion-ui.md).
+
+## D1573: Report deletion journey leaves the fixture outside its selected period
+
+The new report-entry control expects the January 1 archived event while the default
+rolling report starts January 8. Chromium correctly shows an empty report and the
+control fails before opening History. Select the existing monthly period before
+asserting the event, matching the retained category-report fixture. Preserve
+`.local/history-delete-ui/browser-second.log` and its report failure trace.
+No production chart correction or completed report-deletion result is claimed.
+
+Resolution (2026-11-13): The test explicitly selects the existing monthly period. Actual report inspection, explicit deletion, chart removal and unchanged financial rows pass in both engines. See
+[mounted deletion evidence](../plans/migration/evidence/06.4-history-deletion-ui.md).
+
+## D1572: Deletion journey expects a grid after the final event is removed
+
+The first Chromium run passes eight cases and fails four bilingual/status variants
+after their explicit deletion and independent SQL financial assertions pass. Those
+four expect a Planner grid, but the correctly empty Planner renders its existing
+No Flow Events state. Assert that translated empty state and retain the absence of
+the removed flow, unchanged balances, preserved payment and closed-ordinal checks.
+The run takes **2.1m**, with **three of four graph tasks** successful in
+**2m14.307s**. Preserve `.local/history-delete-ui/browser-first.log` and its
+failure results. No production correction or passing full run is claimed yet.
+
+Resolution (2026-11-13): The journey asserts the existing translated empty Planner and absence of the removed event. All eight language/status/engine cases pass in the second run, preserving independent account/payment/closed-marker assertions. See
+[mounted deletion evidence](../plans/migration/evidence/06.4-history-deletion-ui.md).
+
+## D1571: New component queries use a browser-only exact option
+
+All **89 component cases** pass in **7.79s**, but the combined graph fails web
+type checking because two new Testing Library role queries pass Playwright's
+`exact` option. Testing Library already matches the supplied string name exactly.
+Remove only the unsupported option and rerun the type gate; preserve both stale
+History dismissal assertions. The graph completes six of seven tasks in
+**17.635s**. Retain `.local/history-delete-ui/components-first.log`.
+
+Resolution (2026-11-13): Only the unsupported role-query option is removed. The full web type gate and all 89 component cases pass; both original dismissal assertions remain. See
+[mounted deletion evidence](../plans/migration/evidence/06.4-history-deletion-ui.md).
+
+## D1570: History dismissal control recreates its toast dependency every render
+
+The first focused component run passes two existing controls and times out the
+new History inspection control at its unchanged five-second deadline (**7.14s**
+suite, **13.638s** graph). Its existing toast mock returns a fresh callback on
+every render, changing the request callback and restarting the detail read effect.
+Use one stable fixture callback and rerun the original dismissal assertion. Keep
+`.local/history-delete-ui/dismissal-negative.log`; this timeout is not evidence
+that the stale-dismissal assertion reproduced D1567.
+
+Resolution (2026-11-13): The fixture uses one stable toast callback. The original stale-dismissal assertion then reproduces D1567, and the corrected full 89-case component suite passes without changing deadlines. See
+[mounted deletion evidence](../plans/migration/evidence/06.4-history-deletion-ui.md).
+
+## D1569: Draft deletion stylesheet is classified as handwritten source
+
+Source-inventory review finds an entry for the new SCSS file using an unsupported
+`style` classification. Stylesheets belong to the existing Stylelint/build gates
+and are absent from the handwritten-source inventory. Remove this draft entry;
+retain classification for the new hook/component and all pure coverage. No
+passing source gate is claimed for the invalid draft.
+
+Resolution (2026-11-13): The unsupported SCSS inventory entry is removed. Stylelint/build still own the stylesheet; the source gate verifies all 1,755 handwritten files. See
+[mounted deletion evidence](../plans/migration/evidence/06.4-history-deletion-ui.md).
+
+## D1568: Report History inspection still passes the retired action prop
+
+The first mounted-deletion build/type graph completes five tasks and fails web
+type checking in **15.563s**. The report editor still passes `initialUndo` after
+the shared detail dialog moved to an explicit view/undo/delete action. Update that
+caller to `initialAction="view"` and verify report inspection alongside direct
+History navigation. Preserve `.local/history-delete-ui/types-first.log`.
+
+Resolution (2026-11-13): The report caller uses initialAction="view". The seventeen-task static/build gate and actual report deletion in both engines pass. See
+[mounted deletion evidence](../plans/migration/evidence/06.4-history-deletion-ui.md).
+
+## D1567: History detail dismissal does not identify its owning target
+
+While composing explicit deletion, review finds that HistoryView passes one
+unconditional close callback to every detail lifetime. An older dismissal can
+therefore clear a replacement dialog without checking its epoch. Bind dismissal
+to the selected target lifetime while mounting the new confirmation and verify
+selection/review replacement in actual browser journeys. This is a source-review
+candidate; a reproduced old-browser failure has not been claimed.
+
+The stable-mock component control reproduces this in report History inspection:
+after replacement, invoking the previous modal's callback removes the new dialog.
+Two existing controls pass and this assertion fails (**1.89s**, **2.151s** graph).
+Retain `.local/history-delete-ui/dismissal-negative-stable.log`. Both detail
+entry points now check their captured epoch; corrected verification is pending.
+
+Resolution (2026-11-13): Both History and report dismissal callbacks now check the captured target epoch. The stable component regression and all 89 component cases pass; actual report inspection/deletion also passes in both engines. See
+[mounted deletion evidence](../plans/migration/evidence/06.4-history-deletion-ui.md).
+
 ## D1566: Deletion reload can reuse an invalidated earlier read
 
 Review of the new owner finds that its post-receipt `refresh()` may return an

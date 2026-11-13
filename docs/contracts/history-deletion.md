@@ -1,9 +1,9 @@
 # Explicit History deletion
 
 Status: shared preparation, closed-position storage/recovery, the public atomic
-command, hosted adapter dispatch and durable ownership are implemented. Mounted
-confirmation remains pending. This contract does not establish a working deletion
-control or complete A119/T0106 acceptance.
+command, hosted adapter dispatch, durable ownership and bilingual confirmation
+are implemented and verified for the website/PWA path. This contract does not by
+itself establish complete A119/T0106 acceptance.
 
 ## Retained behavior
 
@@ -132,13 +132,33 @@ replacement starts; `settled()` includes that replacement. Failed reloads remain
 read errors with bounded refresh retry, never an uncertain committed deletion.
 Current access loss clears visible state and stale replies cannot restore it.
 
-## Remaining delivery
+## Mounted confirmation
+
+History's toolbar and event inspection open the same explicit StandardModalLayout
+confirmation. Report inspection reuses it. It displays the original recorded name,
+date, amount and actual payment count, with complete English and Spanish
+explanations of permanent History/report removal, unchanged balances, preserved
+payments and the closed occurrence. There is no reversal choice. Known protected
+payments or exhausted versions explain why confirmation is disabled; a surviving
+live parent and Undo eligibility are not prerequisites.
+
+The shared History request hook preserves both Undo and deletion's original
+intent. An uncertain deletion retains its exact request and original label across
+selection, reload and retry. A definitive conflict reads a fresh complete archive
+and requires an explicit reviewed retry with a new request ID. A failed review
+offers bounded read retry. Choosing the current version returns to inspection.
+Current edit authority gates dispatch; scope retirement suppresses late UI
+callbacks. Both History and report entry points fence dismissal by their owning
+target epoch, so an older dialog cannot close a replacement.
+
+## Verification and remaining delivery
 
 Database verification is recorded in
 [atomic deletion evidence](../plans/migration/evidence/06.4-history-deletion-sql.md).
 [Durable client evidence](../plans/migration/evidence/06.4-history-deletion-owner.md)
 records exact retry ownership, access-loss cleanup, complete reload and the hosted
-request boundary. The mounted bilingual confirmation and its actual browser
-journeys remain required; native delivery remains on the deferred desktop track.
-A119/T0106 stay open through those gates. These dependencies alone do not establish
-completed feature acceptance.
+request boundary. [Mounted confirmation evidence](../plans/migration/evidence/06.4-history-deletion-ui.md)
+records bilingual controls, independent financial readback and exact recovery in
+both browser engines. Native delivery remains on the deferred desktop track.
+A119/T0106 retain their broader acceptance obligations. These dependencies alone
+do not establish completed feature acceptance.

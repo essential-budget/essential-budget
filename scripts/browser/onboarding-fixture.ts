@@ -36,6 +36,7 @@ const names = z.enum([
   "fn_resolution_mutate",
   "fn_history_search_read",
   "fn_history_transactions_read",
+  "fn_history_delete",
   "fn_account_mutate",
   "fn_category_mutate",
   "fn_budget_mutate",

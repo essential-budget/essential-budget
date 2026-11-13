@@ -15,16 +15,23 @@ import {
 import { useReportEditors } from "../src/reports/useReportEditors.js";
 import { categoryData } from "./report-category-fixture.js";
 
-const callbacks = vi.hoisted(() => ({ closes: [] as (() => void)[] }));
+const callbacks = vi.hoisted(() => ({
+  closes: [] as (() => void)[],
+  t: (key: string) => key,
+  present: vi.fn(async () => {}),
+}));
 vi.mock("react-i18next", () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
+  useTranslation: () => ({ t: callbacks.t }),
 }));
 vi.mock("@ionic/react", async (importOriginal) => ({
   ...(await importOriginal<typeof Ionic>()),
-  useIonToast: () => [vi.fn(async () => {})],
+  useIonToast: () => [callbacks.present],
 }));
 vi.mock("../src/LocaleProvider.js", () => ({
-  useLocaleSession: () => ({ preferences: { formatLocale: "en-US" } }),
+  useLocaleSession: () => ({
+    preferences: { formatLocale: "en-US" },
+    session: { timeZone: "UTC" },
+  }),
 }));
 vi.mock("../src/StandardModalLayout.js", () => ({
   StandardModalLayout: ({
@@ -141,6 +148,15 @@ async function fixture() {
         <button onClick={() => editors.openResolution(second, "skip")}>
           Second
         </button>
+        <button
+          onClick={() =>
+            editors.openReportEvent(
+              forecast.rows.find((row) => row.kind === "history")!.key,
+            )
+          }
+        >
+          History
+        </button>
         {editors.dialogs}
       </>
     );
@@ -190,6 +206,30 @@ it("ignores an older overlay dismissal after a newer report action opens", async
   });
   expect(
     value.view.getByRole("dialog", { name: "deleteOccurrence" }),
+  ).toBeInTheDocument();
+  await act(async () => {
+    callbacks.closes.at(-1)!();
+  });
+  expect(value.view.queryByRole("dialog")).not.toBeInTheDocument();
+});
+
+it("ignores an older History dismissal after replacement report inspection opens", async () => {
+  const value = await fixture();
+  await act(async () => {
+    fireEvent.click(value.view.getByRole("button", { name: "History" }));
+  });
+  expect(
+    value.view.getByRole("dialog", { name: "historyTitle" }),
+  ).toBeInTheDocument();
+  const oldClose = callbacks.closes.at(-1)!;
+  await act(async () => {
+    fireEvent.click(value.view.getByRole("button", { name: "History" }));
+  });
+  await act(async () => {
+    oldClose();
+  });
+  expect(
+    value.view.getByRole("dialog", { name: "historyTitle" }),
   ).toBeInTheDocument();
   await act(async () => {
     callbacks.closes.at(-1)!();

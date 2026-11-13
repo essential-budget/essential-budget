@@ -18,6 +18,7 @@ import {
 import {
   eyeOutline,
   arrowUndoOutline,
+  trashOutline,
   filterOutline,
   optionsOutline,
   refreshOutline,
@@ -101,7 +102,7 @@ export function HistoryView({
   const [dialog, setDialog] = useState<{
     original: BudgetOccurrences;
     id: string;
-    undo: boolean;
+    action: "view" | "undo" | "delete";
     epoch: number;
   } | null>(null);
   const epoch = useRef(0);
@@ -200,7 +201,8 @@ export function HistoryView({
           },
         };
   }
-  const closeDialog = useCallback(() => {
+  const closeDialog = useCallback((target: number) => {
+    if (epoch.current !== target) return;
     epoch.current += 1;
     setDialog(null);
   }, []);
@@ -210,8 +212,8 @@ export function HistoryView({
     },
     [],
   );
-  const open = (id: string, undo: boolean) => {
-    if (!readable || (undo && (!writable || blocked))) return;
+  const open = (id: string, action: "view" | "undo" | "delete") => {
+    if (!readable || (action !== "view" && (!writable || blocked))) return;
     void request(
       async () => {
         const current = store.getSnapshot();
@@ -225,9 +227,17 @@ export function HistoryView({
           throw platformError("retry_later");
         const original = budgetOccurrencesSchema.parse(current.data);
         historyViewBaseline(original, id);
-        setDialog({ original, id, undo, epoch: ++epoch.current });
+        setDialog({ original, id, action, epoch: ++epoch.current });
       },
-      { context: t(undo ? "historyUndo" : "historyView") },
+      {
+        context: t(
+          action === "undo"
+            ? "historyUndo"
+            : action === "delete"
+              ? "historyRemove"
+              : "historyView",
+        ),
+      },
     );
   };
   const refresh = useCallback(() => {
@@ -256,7 +266,7 @@ export function HistoryView({
         setDialog({
           original,
           id: target.id,
-          undo: false,
+          action: "view",
           epoch: ++epoch.current,
         });
         setAttempt((value) => value + 1);
@@ -294,7 +304,7 @@ export function HistoryView({
             ionIcon: eyeOutline,
             disabled: !chosen || !readable,
             onClick: () => {
-              if (chosen) open(chosen.id, false);
+              if (chosen) open(chosen.id, "view");
             },
           },
           {
@@ -303,7 +313,16 @@ export function HistoryView({
             ionIcon: arrowUndoOutline,
             disabled: !chosen || !writable || blocked,
             onClick: () => {
-              if (chosen) open(chosen.id, true);
+              if (chosen) open(chosen.id, "undo");
+            },
+          },
+          {
+            id: "delete",
+            label: t("historyRemove"),
+            ionIcon: trashOutline,
+            disabled: !chosen || !writable || blocked,
+            onClick: () => {
+              if (chosen) open(chosen.id, "delete");
             },
           },
         ]}
@@ -347,21 +366,30 @@ export function HistoryView({
       )}
       {state.pending
         .filter((value) => value.status === "uncertain")
-        .map((value) => (
-          <div role="status" className="budget-notice" key={value.requestId}>
-            <p>{t("occurrenceUnconfirmed")}</p>
-            <IonButton
-              disabled={state.recoveryError}
-              onClick={() => {
-                void request(() => store.retry(value.requestId), {
-                  context: t("retry"),
-                });
-              }}
-            >
-              {t("retry")}
-            </IonButton>
-          </div>
-        ))}
+        .map((value) => {
+          const original = store.getPendingIntent(value.requestId);
+          return (
+            <div role="status" className="budget-notice" key={value.requestId}>
+              <p>
+                {original?.command === "history.delete"
+                  ? t("historyRemoveUnconfirmed", {
+                      name: original.baseline.history.name,
+                    })
+                  : t("occurrenceUnconfirmed")}
+              </p>
+              <IonButton
+                disabled={state.recoveryError || !writable || state.closed}
+                onClick={() => {
+                  void request(() => store.retry(value.requestId), {
+                    context: t("retry"),
+                  });
+                }}
+              >
+                {t("retry")}
+              </IonButton>
+            </div>
+          );
+        })}
       {settings !== "status" && preferenceNotice}
       {error !== null && (
         <div role="alert" className="budget-notice">
@@ -413,7 +441,7 @@ export function HistoryView({
                 currency={currency}
                 selected={selected}
                 onSelect={setSelected}
-                onOpen={(id) => open(id, false)}
+                onOpen={(id) => open(id, "view")}
                 disabled={!readable}
                 settingsOpen={settings === "grid"}
                 onSettingsClose={() => setSettings(null)}
@@ -476,10 +504,10 @@ export function HistoryView({
           store={store}
           original={dialog.original}
           historyId={dialog.id}
-          initialUndo={dialog.undo}
+          initialAction={dialog.action}
           currency={currency}
           dark={dark}
-          onClose={closeDialog}
+          onClose={() => closeDialog(dialog.epoch)}
           onRefresh={refreshDialog}
         />
       )}

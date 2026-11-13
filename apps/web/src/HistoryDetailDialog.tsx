@@ -22,6 +22,8 @@ import {
   budgetOccurrencesSchema,
   historyViewBaseline,
   historyUndoContext,
+  historyDeletionContext,
+  type HistoryDeletionContext,
   historyPaymentPresentation,
   defaultHistoryCategoryColor,
   createDefaultCategoryColor,
@@ -34,7 +36,7 @@ import {
   type BudgetOccurrenceCollection,
   type HistoryUndoContext,
 } from "@essential-budget/platform";
-import { arrowUndoOutline } from "ionicons/icons";
+import { arrowUndoOutline, trashOutline } from "ionicons/icons";
 import { Icon } from "./components/Icon.js";
 import { StandardModalLayout } from "./StandardModalLayout.js";
 import { useApiRequest } from "./useApiRequest.js";
@@ -43,6 +45,7 @@ import { FieldLabel } from "./components/FieldLabel.js";
 import { BudgetIcon } from "./components/BudgetIcon.js";
 import { DelayedSpinner } from "./components/DelayedSpinner.js";
 import { HistoryUndoDialog, HistoryUndoBlocker } from "./HistoryUndoDialog.js";
+import { HistoryDeleteDialog } from "./HistoryDeleteDialog.js";
 import { ScheduleSummary } from "./ScheduleSummary.js";
 import "./OccurrenceTransactions.scss";
 
@@ -80,7 +83,7 @@ export function HistoryDetailDialog({
   historyId,
   currency,
   dark,
-  initialUndo,
+  initialAction,
   onClose,
   onRefresh,
 }: {
@@ -90,7 +93,7 @@ export function HistoryDetailDialog({
   historyId: string;
   currency: string;
   dark: boolean;
-  initialUndo: boolean;
+  initialAction: "view" | "undo" | "delete";
   onClose(): void;
   onRefresh(): void;
 }) {
@@ -101,8 +104,10 @@ export function HistoryDetailDialog({
   const [baseline] = useState(() => historyViewBaseline(original, historyId));
   const [tab, setTab] = useState<"event" | "flow">("event");
   const [undoOpen, setUndoOpen] = useState(false);
+  const [deletionOpen, setDeletionOpen] = useState(false);
   const [loaded, setLoaded] = useState<{
     context: HistoryUndoContext;
+    deletion: HistoryDeletionContext;
     presentation: ReturnType<typeof historyPaymentPresentation>;
   } | null>(null);
   const [error, setError] = useState<unknown>(null);
@@ -138,6 +143,7 @@ export function HistoryDetailDialog({
         );
         return {
           context: historyUndoContext(original, historyId, archive),
+          deletion: historyDeletionContext(original, historyId, archive),
           presentation: historyPaymentPresentation(baseline, archive),
         };
       },
@@ -150,7 +156,8 @@ export function HistoryDetailDialog({
       if (owner.signal.aborted) return;
       if (result.ok) {
         setLoaded(result.data);
-        if (initialUndo) setUndoOpen(true);
+        if (initialAction === "undo") setUndoOpen(true);
+        if (initialAction === "delete") setDeletionOpen(true);
       } else setError(result.error);
     });
     return () => owner.abort();
@@ -159,13 +166,13 @@ export function HistoryDetailDialog({
     original,
     historyId,
     baseline,
-    initialUndo,
+    initialAction,
     request,
     t,
     attempt,
     loaded,
   ]);
-  const readCurrent = useCallback(
+  const readCurrentArchive = useCallback(
     async (signal: AbortSignal) => {
       await store.refresh();
       if (signal.aborted) throw platformError("cancelled");
@@ -191,11 +198,26 @@ export function HistoryDetailDialog({
         next.request,
         { signal },
       );
-      return historyUndoContext(data, historyId, archive);
+      return { data, archive };
     },
     [store, controller, historyId],
   );
+  const readCurrent = useCallback(
+    async (signal: AbortSignal) => {
+      const { data, archive } = await readCurrentArchive(signal);
+      return historyUndoContext(data, historyId, archive);
+    },
+    [readCurrentArchive, historyId],
+  );
+  const readCurrentDeletion = useCallback(
+    async (signal: AbortSignal) => {
+      const { data, archive } = await readCurrentArchive(signal);
+      return historyDeletionContext(data, historyId, archive);
+    },
+    [readCurrentArchive, historyId],
+  );
   const closeUndo = useCallback(() => setUndoOpen(false), []);
+  const closeDeletion = useCallback(() => setDeletionOpen(false), []);
   const locale = preferences.formatLocale;
   const money = (amount: number) =>
     NumberUtils.formatCurrency(amount, currency, locale);
@@ -223,22 +245,22 @@ export function HistoryDetailDialog({
   const currentCategory = currentCategories.find(
     (row) => row.id === category?.id,
   );
-  const undoDisabled =
+  const actionDisabled =
     !writable ||
     state.refreshing ||
     state.error !== null ||
     state.recoveryError ||
     state.pending.length > 0 ||
     state.scopeRevision < state.latestRevision ||
-    !loaded ||
-    loaded.context.blocker !== null;
+    !loaded;
+  const undoDisabled = actionDisabled || loaded?.context.blocker !== null;
   return (
     <>
       <StandardModalLayout
         isOpen
         title={t("historyTitle")}
         onClose={onClose}
-        busy={undoOpen}
+        busy={undoOpen || deletionOpen}
         className="history-detail-dialog"
       >
         <div className="history-detail">
@@ -510,6 +532,16 @@ export function HistoryDetailDialog({
                           : "historyUndoResolutionAction",
                       )}
                     </IonButton>
+                    <IonButton
+                      expand="block"
+                      fill="clear"
+                      color="danger"
+                      disabled={actionDisabled}
+                      onClick={() => setDeletionOpen(true)}
+                    >
+                      <Icon ionIcon={trashOutline} slot="start" />
+                      {t("historyRemove")}
+                    </IonButton>
                   </>
                 )}
               </div>
@@ -616,6 +648,17 @@ export function HistoryDetailDialog({
           )}
         </div>
       </StandardModalLayout>
+      {deletionOpen && loaded && (
+        <HistoryDeleteDialog
+          store={store}
+          context={loaded.deletion}
+          currency={currency}
+          readCurrent={readCurrentDeletion}
+          onClose={closeDeletion}
+          onCommitted={onClose}
+          onUseCurrent={onRefresh}
+        />
+      )}
       {undoOpen && loaded && (
         <HistoryUndoDialog
           store={store}

@@ -16,6 +16,7 @@ export default defineConfig({
     "occurrences.spec.ts",
     "resolution.spec.ts",
     "history.spec.ts",
+    "history-deletion.spec.ts",
     "reports.spec.ts",
     "reports-category.spec.ts",
     "reports-unresolved.spec.ts",

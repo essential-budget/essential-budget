@@ -121,6 +121,10 @@ export {
   type HistorySearchQuery,
 } from "@essential-budget/core";
 export {
+  historyDeletionContext,
+  historyDeletionIntent,
+  historyDeletionBlocker,
+  type HistoryDeletionContext,
   historyUndoContext,
   historyUndoIntent,
   type HistoryUndoContext,

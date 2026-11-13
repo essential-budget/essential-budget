@@ -527,8 +527,9 @@ export function useReportEditors({
             historyId={history.id}
             currency={currency}
             dark={dark}
-            initialUndo={false}
+            initialAction="view"
             onClose={() => {
+              if (historyEpoch.current !== history.epoch) return;
               historyEpoch.current += 1;
               setHistory(null);
             }}

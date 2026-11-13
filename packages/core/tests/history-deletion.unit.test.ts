@@ -9,6 +9,7 @@ import {
 } from "../src/history-deletion.js";
 import {
   historyDeletionContext,
+  historyDeletionBlocker,
   historyDeletionIntent,
 } from "../src/history-deletion-context.js";
 import type { HistoryTransactions } from "../src/history-transactions.js";
@@ -361,5 +362,61 @@ describe("committed History deletion correlation", () => {
         },
       ),
     ).toBe(true);
+  });
+});
+
+describe("known deletion eligibility", () => {
+  it.each([false, true])(
+    "permits manual original data with payments=%s even after live parents disappear",
+    (paid) => {
+      const f = fixture(paid);
+      expect(historyDeletionBlocker(f.context())).toBeNull();
+      f.data.flows = [];
+      f.data.accounts = [];
+      f.data.categories = [];
+      expect(historyDeletionBlocker(f.context())).toBeNull();
+    },
+  );
+  it.each(["history", "revision", "payment"])(
+    "explains exhausted %s without allowing an overflowing successor",
+    (kind) => {
+      const context = fixture().context();
+      const candidate = {
+        ...context,
+        baseline: {
+          ...context.baseline,
+          history: {
+            ...context.baseline.history,
+            version: kind === "history" ? Number.MAX_SAFE_INTEGER : 1,
+          },
+          request: {
+            ...context.baseline.request,
+            expectedScopeRevision:
+              kind === "revision" ? Number.MAX_SAFE_INTEGER : 7,
+          },
+        },
+        transactions: context.transactions.map((row) => ({
+          ...row,
+          version: kind === "payment" ? Number.MAX_SAFE_INTEGER : 1,
+        })),
+      };
+      expect(historyDeletionBlocker(candidate)).toBe("version-limit");
+    },
+  );
+  it.each([
+    { source: "bank-reconciled" as const },
+    { source: "receipt" as const },
+    { sourceIdentity: id(99) },
+    { receiptId: id(99) },
+    { balanceState: "deferred" as const },
+    { balanceState: "inert" as const },
+  ])("explains protected original payment %j", (patch) => {
+    const context = fixture().context();
+    expect(
+      historyDeletionBlocker({
+        ...context,
+        transactions: context.transactions.map((row) => ({ ...row, ...patch })),
+      }),
+    ).toBe("protected-payment");
   });
 });

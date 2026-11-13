@@ -1,5 +1,54 @@
 # Migration session checkpoint
 
+## Mounted History deletion verified; continue bulk references (2026-11-13)
+
+Implementation is based on **6df19f8** on **feature/schedule-timing**. Continuous
+website/PWA implementation remains active in Phase 06.4. Frontend/shared/hosted
+versions are **0.0.134 / 0156 / 0155**. The prior durable owner is committed at
+**6df19f8**; public atomic deletion and closed-position recovery remain unchanged.
+
+The [mounted deletion evidence](evidence/06.4-history-deletion-ui.md) records
+**2,987 units/259 files**, **285 pure files at per-file four-metric 100%**,
+**1,472 platform integrations/128 files**, **89 components**, **seventeen
+static/build tasks**, **32 distinct deletion browser cases across recorded runs**,
+**58 existing History/Undo regressions** and **twenty mutation/recovery smoke
+cases**. Inventory is **1,755 handwritten files**. D1567 through D1575 close with
+original findings and failed runs preserved. Next unused defect is **D1576**.
+Receipts, screenshots and exact source bindings are under `.local/history-delete-ui/`.
+
+**Exact next action:** record this verified mounted slice locally, then complete
+A094/A095's standalone bulk account/category reference replacement through the
+shared command, authoritative SQL and adapter contracts. Read the existing
+account/category deletion and flow-update helpers before adding logic. Preserve
+actual payments and frozen History, reject invalid destinations in the same write
+transaction, preserve current authorization/replay and model a valid empty move
+explicitly. Account replacement includes primary and transfer references; category
+replacement preserves direction/type. Do not infer retained acceptance from an
+inherited test name or from a success-or-not-found assertion.
+
+Read-only mapping confirms the exact T0088/T0111 inventory hashes. T0088 includes
+bulk resolution, banking-dependent confirmation, sequential individual flow
+updates/deletions and reordering. T0111 includes account/category queries,
+reference replacement, grouped occurrence changes/moves and budget cascade.
+Map already verified dependencies precisely; retain D1437's absent-endpoint
+finding and require exact supported results, independent financial readback,
+permission and rollback controls. Banking-dependent B09/B10 remain with their
+assigned phase. Continue the next numbered website/PWA dependency afterward.
+
+The mounted deletion uses StandardModalLayout, the shared History request hook,
+original complete archive context and explicit fresh conflict review. Both detail
+entry points fence old dismissals by target epoch. Deletion's complete budget
+invalidation intentionally retires the old owner. Browser recovery controls cover
+both user actions before that retirement and original retry after automatic
+replacement; do not make an obsolete parent-dialog click a required invariant.
+
+A119/T0106 retain broader acceptance obligations; no whole acceptance row advances.
+GCP and deferred desktop validation remain nonblocking. Keep build/test graphs
+and generated-output readers sequential, preserve evidence and check disk
+headroom. Do not rerun this slice's one-shot scripts after its bound commit.
+Local checkpoints are continuation points; remote actions, public hosting and
+production remain developer-controlled.
+
 ## Durable History deletion verified; mount confirmation next (2026-11-13)
 
 Implementation is based on **6ff9082** on **feature/schedule-timing**. Continuous

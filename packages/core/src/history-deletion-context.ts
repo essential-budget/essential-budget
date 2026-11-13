@@ -29,3 +29,26 @@ export function historyDeletionIntent(
     },
   });
 }
+
+/** Explain known refusal without requiring live parents or granting mutation authority. */
+export function historyDeletionBlocker(context: HistoryDeletionContext) {
+  if (
+    [
+      context.baseline.history.version,
+      context.baseline.request.expectedScopeRevision,
+      ...context.transactions.map((row) => row.version),
+    ].includes(Number.MAX_SAFE_INTEGER)
+  )
+    return "version-limit" as const;
+  if (
+    context.transactions.some(
+      (row) =>
+        row.source !== "manual" ||
+        row.sourceIdentity !== null ||
+        row.receiptId !== null ||
+        row.balanceState !== "applied",
+    )
+  )
+    return "protected-payment" as const;
+  return null;
+}

@@ -46,6 +46,23 @@ payments before choosing **Retry My Changes** or **Use Server Version**. A faile
 read has a separate retry or **Refresh History** action. Losing access removes the
 budget's financial data from the screen.
 
+To permanently remove a recorded item, select it and choose **Delete History
+Record**. The same action is available inside event details, including details
+opened from a report. Review the name, date, amount and recorded payment count,
+then confirm. **Cancel** leaves the record unchanged.
+
+Deleting the record removes it from History and reports. The occurrence stays
+closed and does not return to Planner. Account balances stay the same, and actual
+payments are kept. This action has no balance-reversal option. It can remain
+available after the original flow or schedule has been removed; a payment managed
+by another source can prevent it.
+
+An unconfirmed deletion notice names the original record. **Try again** checks
+that same request, even after selecting another row or reopening the app. After a
+conflict, review the current record before **Retry My Changes**. **Use Server
+Version** returns to inspection without deleting it. If deletion is confirmed but
+reloading fails, use the separate read retry to refresh History.
+
 ## Historial
 
 Elige **Exportar informe** para guardar todos los registros coincidentes y las
@@ -96,3 +113,22 @@ revisa el evento, el flujo y los pagos actuales antes de reintentar tus cambios 
 usar la versión del servidor. Un error de lectura ofrece su propio reintento o
 **Actualizar el historial**. Al perder acceso, los datos financieros del presupuesto
 desaparecen de la pantalla.
+
+Para quitar un registro permanentemente, selecciónalo y elige **Eliminar registro
+del historial**. La misma acción está disponible en los detalles del evento,
+incluso cuando los abres desde un informe. Revisa el nombre, la fecha, el importe
+y la cantidad de pagos registrados antes de confirmar. **Cancelar** conserva el
+registro sin cambios.
+
+La eliminación quita el registro del Historial y de los informes. La ocurrencia
+permanece cerrada y no vuelve al planificador. Los saldos de las cuentas no cambian
+y los pagos reales se conservan. Esta acción no ofrece revertir el saldo. Puede
+seguir disponible después de eliminar el flujo o la programación original; un
+pago administrado por otro origen puede impedirla.
+
+Si no se confirma la eliminación, el aviso identifica el registro original.
+**Reintentar** comprueba la misma solicitud, incluso después de seleccionar otra
+fila o volver a abrir la aplicación. Tras un conflicto, revisa el registro actual
+antes de **Reintentar mis cambios**. **Usar la versión del servidor** vuelve a la
+consulta sin eliminarlo. Si se confirma la eliminación pero falla la recarga,
+usa el reintento de lectura para actualizar el Historial.
