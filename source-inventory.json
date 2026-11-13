@@ -6858,5 +6858,73 @@
   "packages/platform/probes/report-csv-fixture.ts": {
     "kind": "fixture",
     "reason": "Native browser protected CSV download and fresh-Worker recovery checks every synthetic record, Unicode, quoting, zero and exact large money."
+  },
+  "packages/core/src/report-export-worker.ts": {
+    "kind": "pure",
+    "reason": "Strict captured report, command, progress and delivery correlation contracts; permissions remain with the actual scoped parent owner."
+  },
+  "packages/core/tests/report-export-worker.unit.test.ts": {
+    "kind": "test",
+    "reason": "Report Worker boundary, immutable capture, secret-field rejection and ready-offer correlation regressions."
+  },
+  "packages/platform/src/report-export-worker.ts": {
+    "kind": "effect",
+    "reason": "Disposable report document/archive Worker owns cancellation, real progress, encrypted staging/readback and one-use delivery; wire contracts remain pure."
+  },
+  "packages/platform/src/browser/report-export.worker.ts": {
+    "kind": "effect",
+    "reason": "Native disposable report Worker entry validates its sole start message, owns control ports and reports sanitized failures before closing."
+  },
+  "packages/platform/src/report-read-scope.ts": {
+    "kind": "effect",
+    "reason": "Observes the actual active collection, budget and session lifetime to invalidate report preparation and delivery; pure eligibility remains in core."
+  },
+  "packages/platform/src/browser-report-export-worker.ts": {
+    "kind": "effect",
+    "reason": "Parent owns actual read/session scope, strict Worker notice correlation, bounded progress/registration waits, port cleanup and guaranteed termination."
+  },
+  "packages/platform/tests/report-read-scope.integration.test.ts": {
+    "kind": "test",
+    "reason": "Actual committed collection and session observations verify viewer eligibility, scope invalidation, no silent rebase and subscription cleanup."
+  },
+  "packages/platform/tests/browser-report-export-worker.integration.test.ts": {
+    "kind": "test",
+    "reason": "Parent report capture, permissions, correlated notices, actual control ports, bounded deadlines, late settlement and guaranteed termination."
+  },
+  "packages/platform/tests/report-export-worker.integration.test.ts": {
+    "kind": "test",
+    "reason": "Real document preparation and native MessagePort delivery with isolated archive effects verify Worker progress, cancellation, cleared loans and cleanup failures."
+  },
+  "packages/platform/src/report-export-setup.ts": {
+    "kind": "effect",
+    "reason": "Ephemeral export screen owner captures read scope before key preparation and owns private key/report retries, observer state, cancellation and download initiation."
+  },
+  "packages/platform/tests/report-export-setup.integration.test.ts": {
+    "kind": "test",
+    "reason": "Report setup captures permissions before cryptography, retains exact retries without secrets in observable state, and invalidates stale preparation/delivery and late results."
+  },
+  "apps/web/src/report-export-worker.ts": {
+    "kind": "effect",
+    "reason": "Vite report Worker adapter owns native message listeners, transferred control ports and termination."
+  },
+  "apps/web/src/report-export.worker.ts": {
+    "kind": "wiring",
+    "reason": "Production Vite entry imports the platform-owned disposable report Worker."
+  },
+  "packages/platform/probes/report-export-browser-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic read capture runs the production parent and Vite-built report Worker with native saved-file recovery; database authorization belongs to mounted checks."
+  },
+  "apps/web/dependency-documentation.ts": {
+    "kind": "effect",
+    "reason": "Vite plugin reads the pinned documentation-link review and applies the pure source transformation before application and Worker bundling."
+  },
+  "apps/web/build/dependency-documentation.ts": {
+    "kind": "pure",
+    "reason": "Exact dependency source/output hashes and reviewed URL counts constrain documentation-only build replacements; per-file unit coverage includes rejection boundaries."
+  },
+  "apps/web/tests/dependency-documentation.unit.test.ts": {
+    "kind": "test",
+    "reason": "Reviewed source hashes, exact output bytes, unchanged notices, unreviewed links and stale counts are verified independently."
   }
 }

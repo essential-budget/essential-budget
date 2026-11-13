@@ -55,8 +55,10 @@ export async function openReportWorkbookDocument(input: {
   table: unknown;
   labels: unknown;
   signal: AbortSignal;
+  progress?(): void;
 }) {
   const signal = input.signal;
+  const progress = input.progress?.bind(input);
   let bytes: Uint8Array<ArrayBuffer> | undefined;
   let loan: Uint8Array<ArrayBuffer> | undefined;
   let closed = false;
@@ -121,11 +123,13 @@ export async function openReportWorkbookDocument(input: {
       }
       // Yield at a bounded amount of synchronous library work so cancellation
       // messages can be processed; the owning window can also terminate us.
-      if (++count % 256 === 0)
+      if (++count % 256 === 0) {
+        progress?.();
         await interruptible(
           new Promise<void>((resolve) => setTimeout(resolve, 0)),
           signal,
         );
+      }
     }
     bytes = await interruptible(
       workbook.xlsx.writeBuffer().then((result: unknown) => {

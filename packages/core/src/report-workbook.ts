@@ -8,7 +8,7 @@ import {
 } from "./money.js";
 import { reportTableSchema, type ReportTable } from "./report-table.js";
 
-const labelsSchema = z.strictObject({
+export const reportWorkbookLabelsSchema = z.strictObject({
   worksheet: z
     .string()
     .min(1)
@@ -91,7 +91,7 @@ function columnWidth(
 /** Detached, typed workbook values; the platform alone owns the workbook library. */
 export function prepareReportWorkbook(input: unknown, labelInput: unknown) {
   const table = reportTableSchema.parse(input),
-    labels = labelsSchema.parse(labelInput);
+    labels = reportWorkbookLabelsSchema.parse(labelInput);
   const size =
     1 +
     table.rows.reduce(

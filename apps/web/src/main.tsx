@@ -1,4 +1,5 @@
 import { createBudgetExportWorker } from "./budget-export-worker.js";
+import { createReportExportWorker } from "./report-export-worker.js";
 import { createBrowserArchiveMaintenance } from "@essential-budget/platform/browser-archive-maintenance";
 import { createArchiveMaintenanceWorker } from "./archive-maintenance-worker.js";
 import { createPersonalExportWorker } from "./personal-export-worker.js";
@@ -73,6 +74,7 @@ const browser =
         createRecoveryWorker,
         createPersonalExportWorker,
         createBudgetExportWorker,
+        createReportExportWorker,
         createPortableRecoveryWorker,
         ...("serviceWorker" in navigator
           ? {

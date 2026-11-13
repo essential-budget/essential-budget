@@ -1,5 +1,116 @@
 # Resolved defects
 
+## D1545: Native report fixture teardown does not await graceful cancellation
+
+Review finds that the new production fixture's terminate action only aborts its
+controller, while test teardown immediately removes the origin's staging folder.
+The parent can still be cleaning that folder during its existing graceful bound.
+This is a new fixture race candidate, not an explanation of older D1194 failures.
+Await the retained completion promise before native teardown; preserve abrupt
+termination of the older fixture worker. Add real production cancellation and
+repeat-export checks in both engines. No deadline or cleanup assertion changes
+are authorized.
+
+Resolution (2026-11-13): Native teardown now awaits the retained completion before deleting staging. Both engines pass two successive production cancellations and reclamations; all 52 native delivery cases pass. Older abrupt-termination coverage remains intact and D1194 stays open. See [report-owner evidence](../plans/migration/evidence/06.4-report-consumer.md).
+
+## D1544: Documentation build helper crosses its workspace boundary
+
+The documentation-adjusted static run stops at the source gate after one of six
+preflight tasks in 1.433s. The app build plugin imports a private root-script
+helper across workspaces. Review also finds that its new root configuration is
+not an explicit task input. Preserve
+`.local/report-consumer/static-documentation.log`. Keep the pure helper and its
+tests inside the web workspace, add the exact review configuration to global
+build inputs, and verify source boundaries, hash invalidation and rebuilt outputs.
+Do not add a cross-workspace exception or rely on stale cached artifacts.
+
+Resolution (2026-11-13): The pure helper and its tests live inside the web workspace. The exact root review configuration is a global task input; a dry-run control verifies changed and restored build hashes. All source boundaries and fifteen final static/build tasks pass without exceptions. See [report-owner evidence](../plans/migration/evidence/06.4-report-consumer.md).
+
+## D1543: Documentation-link review accepts a traversal prefix and normalizes source newlines
+
+The first focused build-transformation run has two passes/two failures in 152ms.
+The module-path pattern admits `../` and the review-generation helper normalizes
+line endings before hashing, so the exact installed-source check correctly fails.
+Preserve `.local/report-consumer/documentation-units-first.log`. Require a
+non-dot first character in each module segment and hash the unchanged UTF-8 bytes.
+Keep the source/output checks and negative cases intact; corrected checks remain
+pending.
+
+Resolution (2026-11-13): Module segments require a non-dot initial character, and the review hashes exact original UTF-8 bytes without newline conversion. All four focused controls and full per-file four-metric 100% coverage pass, including installed dependencies, stale counts, changed source and unexpected output. See [report-owner evidence](../plans/migration/evidence/06.4-report-consumer.md).
+
+## D1542: Production report bundling exposes upstream account URLs
+
+The corrected report-consumer static graph passes sixteen of seventeen tasks,
+including all 78 components, in 28.432s. Artifact hygiene rejects seven lines in
+the new report Worker containing ten upstream links from the workbook and decimal
+dependencies. No developer identifier or secret is identified. Preserve
+`.local/report-consumer/static.log` and its private exact-URL review. Keep the
+privacy rule unchanged and preserve copyright and license text. Review a narrowly
+bound build transformation that replaces only those upstream documentation,
+license and diagnostic links with account-independent package links, rejects
+changed dependency bytes and verifies unchanged executable behavior. Rebuilt
+artifacts and native report recovery remain pending.
+
+Resolution (2026-11-13): The build replaces only exact reviewed upstream documentation URLs with independent package links. Full source/output hashes and occurrence counts fail closed; independent byte comparison retains all other source and notice text. The unchanged artifact privacy gate passes all 64 artifacts, and production XLSX/CSV downloads recover exact values in both engines. Dependency versions and runtime algorithms are unchanged. See [report-owner evidence](../plans/migration/evidence/06.4-report-consumer.md).
+
+## D1541: Report protocol imports a type-only schema as a runtime value
+
+The first complete report-consumer static graph completes ten of seventeen tasks
+in 10.236s before the core lint gate rejects `budgetPermissionSchema` as a value
+import. Its only use is inside an inferred type. Preserve
+`.local/report-consumer/static-first.log`. Use an explicit type import and rerun
+the static graph and coverage binding; do not weaken consistent-type-imports.
+
+Resolution (2026-11-13): The schema uses an explicit type import. Fresh complete coverage and static/lint gates pass with the original rule unchanged. See [report-owner evidence](../plans/migration/evidence/06.4-report-consumer.md).
+
+## D1540: Report parent fixtures use ambiguous mock declarations and an unchecked port
+
+The complete new-test declaration graph completes three of four tasks in 11.457s
+before rejecting the parent fixture. Bare `ReturnType<typeof vi.fn>` admits
+constructor mocks, so disposal/listener mocks are not known to be callable;
+the fixture also assigns a possibly absent transferred port to an exact optional
+property. Preserve `.local/report-consumer/types-tests.log`. Type the callbacks
+as explicit void functions and require the transferred port before assigning it.
+Do not relax exact optional properties or use unchecked casts. The corrected
+declaration and lifecycle checks remain pending.
+
+Resolution (2026-11-13): Fixtures use explicit callable mock types and guard transferred ports before assignment. Declaration checks, all 46 focused lifecycle cases and the complete 1,448-case platform suite pass without relaxed types. See [report-owner evidence](../plans/migration/evidence/06.4-report-consumer.md).
+
+## D1539: Report Worker delivery fixture adds an offset to completion messages
+
+The first Worker lifecycle run has 32 passes/two failures in 1.21s. Both CSV and
+workbook success fixtures send `offset` on their final `complete` message, which
+the existing strict delivery protocol correctly rejects. Preserve
+`.local/report-consumer/worker-first.log`. Emit the established completion shape
+and parse received messages through the existing reply schema; do not relax the
+production delivery protocol. Lifecycle reruns and actual app-Worker verification
+remain pending.
+
+Resolution (2026-11-13): The fixture emits the established strict completion shape and parses replies through the existing schema. All 34 Worker/parent/scope cases and 52 actual native delivery cases pass without protocol changes. See [report-owner evidence](../plans/migration/evidence/06.4-report-consumer.md).
+
+## D1538: Report read-scope declarations infer an unnameable signal type
+
+The first parent/read-scope build graph fails declaration generation with TS4058
+for the inferred return from `captureReportReadScope`. One of four tasks completes
+in 7.274s; the remaining graph is not passing evidence. The inferred signal comes
+from ambient runtime declarations and cannot be named in the emitted public
+declaration. Preserve `.local/report-consumer/types-parent.log`. Annotate the
+return with the existing portable AbortSignal contract, without unchecked casts,
+and rerun declarations plus the appropriate runtime ownership checks.
+
+Resolution (2026-11-13): The read-scope owner declares its portable AbortSignal return contract explicitly. Public declaration generation, actual collection invalidation tests and full platform/runtime gates pass. See [report-owner evidence](../plans/migration/evidence/06.4-report-consumer.md).
+
+## D1537: Report Worker fixture omits the shared error parameters object
+
+The first report-consumer focused run has 29 passes/one failure in 915ms.
+Its failed-notice fixture manually constructs a cancellation error without the
+required empty `parameters` object, so the strict shared error schema rejects it.
+Preserve `.local/report-consumer/units-first.log`. Build the fixture with the
+existing `platformError` constructor and retain the strict production schema.
+The focused rerun and complete pure coverage remain pending.
+
+Resolution (2026-11-13): The fixture uses the shared platformError constructor. The corrected focused run and complete 2,921-unit run pass; all 283 pure files meet per-file 100% statements, branches, functions and lines. See [report-owner evidence](../plans/migration/evidence/06.4-report-consumer.md).
+
 ## D1536: Workbook validation regexes fail the shared lint contract
 
 The first workbook static graph flags three unnecessary left-bracket escapes

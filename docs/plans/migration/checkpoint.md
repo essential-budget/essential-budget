@@ -1,5 +1,52 @@
 # Migration session checkpoint
 
+## Report ownership verified; continue mounted controls (2026-11-13)
+
+Implementation is based on **ec3a062** on **feature/schedule-timing**. Continuous
+website/PWA implementation remains active in Phase 06.4. Frontend is now
+**0.0.132**, with shared/hosted migrations **0152 / 0153** unchanged. Preserve the
+cache-busting version advancement.
+
+The [report-owner evidence](evidence/06.4-report-consumer.md) records **2,921 units/
+256 files**, **283 pure files at per-file four-metric 100%**, **1,448 platform
+integrations**, **78 components**, **52 native delivery cases** and **twenty
+mutation/recovery smoke cases**. Inventory is **1,732 handwritten files**. All
+fifteen final lint/type/source/build/artifact tasks pass. Zero owned containers
+or browser/dependency profiles remain. D1537 through D1545 close in their verified
+scopes; original failed receipts are preserved. Next unused defect ID is **D1546**.
+Bindings and logs are under `.local/report-consumer/`.
+
+The production Vite Worker and session owner now compose strict notice correlation,
+actual collection read eligibility, ephemeral enrollment, exact private retries,
+real-progress deadlines and verified single-use delivery. Both engines recover
+small/large CSV and XLSX values through that actual Worker and pass repeated
+cancellation and cleanup. These synthetic captures do not establish mounted UI
+or database-authorization behavior. The build retains all dependency notice text
+while replacing exact reviewed account links with independent package links;
+source/output hashes and counts fail closed. No privacy rule is relaxed. The
+review configuration is a tested task input. D1194 remains open.
+
+**Exact next action:** mount shared Planner/History export controls through
+StandardModalLayout after recording this verified dependency in a local commit. Use complete History `search.value.items` and Planner's
+calculated filtered rows and resolved visible columns. Bind current read scope
+through preparation, retries and delivery; never silently rebase or widen
+owner-only budget recovery-key policy. Keep prepared report/key state private,
+clear form secrets promptly and clear temporary caller enrollment strings once
+setup captures them.
+
+Add complete EN/ES copy, actual mounted browser journeys, decryption instructions,
+CSV formula-prefix/exact-text import guidance, workbook memory/format limits and
+the report-versus-complete-recovery-set distinction. No mounted control or whole
+acceptance row is complete yet. D1519/D1520 retain their mounted obligations.
+Detailed implementation notes are in `.local/report-consumer/next-ui-notes.txt`.
+Continue A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10
+after report exports.
+
+Do not rerun prior one-shot bindings at a new HEAD. Keep build graphs,
+generated-output readers and coverage sequential. Continue directly after
+verified commits; GCP and deferred desktop work are not blockers. No remote,
+push, publication or production deployment is authorized.
+
 ## Bounded CSV source verified; continue mounted export composition (2026-11-13)
 
 Continuous website/PWA implementation remains active. Based on **4477bc4** on

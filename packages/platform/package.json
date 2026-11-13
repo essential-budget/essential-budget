@@ -179,6 +179,14 @@
     "./report-route": {
       "types": "./dist/report-route.d.ts",
       "default": "./dist/report-route.js"
+    },
+    "./browser-report-export-worker": {
+      "types": "./dist/browser-report-export-worker.d.ts",
+      "default": "./dist/browser-report-export-worker.js"
+    },
+    "./browser/report-export.worker": {
+      "types": "./dist/browser/report-export.worker.d.ts",
+      "default": "./dist/browser/report-export.worker.js"
     }
   },
   "scripts": {

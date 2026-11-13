@@ -14,6 +14,11 @@ import {
   type BrowserContext,
 } from "@playwright/test";
 interface Probe {
+  startProductionReport(
+    id: string,
+    kind: "csv" | "xlsx",
+    large: boolean,
+  ): Promise<{ id: string; bytes: number; url: string }>;
   start(
     id: string,
     large: boolean,
@@ -21,7 +26,7 @@ interface Probe {
   ): Promise<{ id: string; bytes: number; url: string }>;
   done(): Promise<unknown>;
   cancel(): void;
-  terminate(): void;
+  terminate(): Promise<void>;
   reclaim(id: string): Promise<unknown>;
   recover(large: boolean): Promise<unknown>;
   startReport(
@@ -78,7 +83,7 @@ const test = base.extend({
       if (
         request.method !== "GET" ||
         !path ||
-        !/^\/(?:empty|image-validator\.wasm|assets\/magick-[\w-]+\.wasm|(?:portable|production)-recovery\.worker\.js|archive-delivery\.(?:main|worker|sw)\.js)?$/.test(
+        !/^\/(?:empty|sw\.js|production-report-export\.worker\.js|image-validator\.wasm|assets\/magick-[\w-]+\.wasm|(?:portable|production)-recovery\.worker\.js|archive-delivery\.(?:main|worker|sw)\.js)?$/.test(
           path,
         )
       ) {
@@ -175,7 +180,7 @@ test.beforeEach(async ({ page, context }) => {
 test.afterEach(async ({ page, context }) => {
   expect(external.get(context)).toEqual([]);
   await page.evaluate(async () => {
-    (
+    await (
       globalThis as unknown as { archiveDeliveryProbe: Probe }
     ).archiveDeliveryProbe.terminate();
     for (const registration of await navigator.serviceWorker.getRegistrations())
@@ -217,65 +222,110 @@ async function save(page: Page, filename = "essential-budget-backup.zip") {
   expect(download.suggestedFilename()).toBe(filename);
   return download;
 }
-for (const format of ["workbook", "CSV"] as const)
-  for (const large of [false, true])
-    test(`saves and recovers a protected ${large ? "large" : "small"} ${format}`, async ({
-      page,
-    }) => {
-      const offer = await page.evaluate(
-        ({ id, large, format }) => {
-          const probe = (
+test("production Worker cancellation settles before storage reclamation and permits another export", async ({
+  page,
+}) => {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const id = randomUUID();
+    await page.evaluate(
+      (id) =>
+        (
+          globalThis as unknown as { archiveDeliveryProbe: Probe }
+        ).archiveDeliveryProbe.startProductionReport(id, "csv", false),
+      id,
+    );
+    expect(
+      await page.evaluate(async () => {
+        const probe = (globalThis as unknown as { archiveDeliveryProbe: Probe })
+          .archiveDeliveryProbe;
+        probe.cancel();
+        try {
+          await probe.done();
+          return null;
+        } catch (error) {
+          return typeof error === "object" && error !== null && "code" in error
+            ? error.code
+            : null;
+        }
+      }),
+    ).toBe("cancelled");
+    expect(
+      await page.evaluate(
+        (id) =>
+          (
             globalThis as unknown as { archiveDeliveryProbe: Probe }
-          ).archiveDeliveryProbe;
-          return format === "workbook"
-            ? probe.startWorkbook(id, large)
-            : probe.startCsv(id, large);
-        },
-        { id: randomUUID(), large, format },
-      );
-      const download = await save(page, "essential-budget-report.zip");
-      const path = await download.path();
-      if (!path) throw Error("Missing saved document archive");
-      expect(await download.failure()).toBeNull();
-      expect((await stat(path)).size).toBe(offer.bytes);
-      const checked = spawnSync(
-        "python3",
-        [
-          "-c",
-          "import sys,zipfile\nwith zipfile.ZipFile(sys.argv[1]) as z:\n assert z.namelist() == ['key.age','manifest.age','document.age']\n assert z.testzip() is None",
-          path,
-        ],
-        { encoding: "utf8" },
-      );
-      expect(checked.status).toBe(0);
-      expect(await done(page)).toEqual({ state: "delivered", cleanup: true });
-      await page.locator("#saved").setInputFiles(path);
-      expect(
-        await page.evaluate(
-          ({ large, format }) => {
+          ).archiveDeliveryProbe.reclaim(id),
+        id,
+      ),
+    ).toEqual({ state: "complete", cleanup: true });
+  }
+});
+for (const production of [false, true])
+  for (const format of ["workbook", "CSV"] as const)
+    for (const large of [false, true])
+      test(`${production ? "production Worker " : ""}saves and recovers a protected ${large ? "large" : "small"} ${format}`, async ({
+        page,
+      }) => {
+        const offer = await page.evaluate(
+          ({ id, large, format, production }) => {
             const probe = (
               globalThis as unknown as { archiveDeliveryProbe: Probe }
             ).archiveDeliveryProbe;
-            return format === "workbook"
-              ? probe.recoverWorkbook(large)
-              : probe.recoverCsv(large);
+            return production
+              ? probe.startProductionReport(
+                  id,
+                  format === "workbook" ? "xlsx" : "csv",
+                  large,
+                )
+              : format === "workbook"
+                ? probe.startWorkbook(id, large)
+                : probe.startCsv(id, large);
           },
-          { large, format },
-        ),
-      ).toEqual({
-        state: format === "workbook" ? "workbook-recovered" : "csv-recovered",
-        records: large ? (format === "workbook" ? 4099 : 4100) : 3,
-        exact: true,
-        protectedIdentity: true,
+          { id: randomUUID(), large, format, production },
+        );
+        const download = await save(page, "essential-budget-report.zip");
+        const path = await download.path();
+        if (!path) throw Error("Missing saved document archive");
+        expect(await download.failure()).toBeNull();
+        expect((await stat(path)).size).toBe(offer.bytes);
+        const checked = spawnSync(
+          "python3",
+          [
+            "-c",
+            "import sys,zipfile\nwith zipfile.ZipFile(sys.argv[1]) as z:\n assert z.namelist() == ['key.age','manifest.age','document.age']\n assert z.testzip() is None",
+            path,
+          ],
+          { encoding: "utf8" },
+        );
+        expect(checked.status).toBe(0);
+        expect(await done(page)).toEqual({ state: "delivered", cleanup: true });
+        await page.locator("#saved").setInputFiles(path);
+        expect(
+          await page.evaluate(
+            ({ large, format }) => {
+              const probe = (
+                globalThis as unknown as { archiveDeliveryProbe: Probe }
+              ).archiveDeliveryProbe;
+              return format === "workbook"
+                ? probe.recoverWorkbook(large)
+                : probe.recoverCsv(large);
+            },
+            { large, format },
+          ),
+        ).toEqual({
+          state: format === "workbook" ? "workbook-recovered" : "csv-recovered",
+          records: large ? (format === "workbook" ? 4099 : 4100) : 3,
+          exact: true,
+          protectedIdentity: true,
+        });
+        await download.delete();
+        expect(
+          await page.evaluate(
+            async (url) => (await fetch(url)).status,
+            offer.url,
+          ),
+        ).toBe(404);
       });
-      await download.delete();
-      expect(
-        await page.evaluate(
-          async (url) => (await fetch(url)).status,
-          offer.url,
-        ),
-      ).toBe(404);
-    });
 for (const large of [false, true])
   test(`saves and recovers a protected ${large ? "large" : "small"} report with its fixed filename`, async ({
     page,

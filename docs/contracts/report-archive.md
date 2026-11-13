@@ -144,5 +144,6 @@ Separate [platform evidence](../plans/migration/evidence/06.4-report-package.md)
 records actual native storage, failure cleanup, independent protected-identity
 decryption and full document hashes. The
 [delivery evidence](../plans/migration/evidence/06.4-report-delivery.md) records
-actual saved files and fresh-Worker recovery. Mounted Planner/History controls
-remain pending consumers.
+actual saved files and fresh-Worker recovery. The [browser report owner](report-export-owner.md)
+composes the production Worker, current read scope and private ephemeral key
+enrollment. Mounted Planner/History controls remain pending consumers.

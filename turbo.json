@@ -11,6 +11,7 @@
     "scripts/**",
     "vitest.unit.config.ts",
     "hygiene-policy.json",
+    "config/dependency-documentation.json",
     "third-party-licenses.json",
     "supabase/**",
     "vitest.database.config.ts"

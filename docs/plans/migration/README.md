@@ -1,5 +1,16 @@
 # Migration execution guide
 
+The [06.4 production report owner](evidence/06.4-report-consumer.md) composes
+read-bound ephemeral enrollment, a disposable Vite Worker and verified single-use
+downloads. All **2,921 units**, **283 pure files at per-file four-metric 100%**,
+**1,448 platform integrations**, **78 components**, **52 native delivery cases**
+and **twenty mutation/recovery smoke cases** pass. Exact dependency documentation
+replacement preserves notices and the unchanged privacy gate. D1537 through D1545
+close in their recorded scopes; D1194 and D1531 remain open. Frontend/migrations
+are **0.0.132 / 0152 / 0153**. Mount Planner/History controls and verify complete
+localized captures next. Phase 06.4 stays In progress; no whole acceptance row
+advances. Continuous website/PWA implementation remains active.
+
 The [06.4 protected report packaging](evidence/06.4-report-package.md) adds
 bounded encrypted staging, complete hashes, strict ZIP assembly and full native
 readback. All **2,884 units/253 files**, **280 pure files at per-file four-metric

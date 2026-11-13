@@ -1,5 +1,14 @@
 import { createReadBatches } from "./read-batches.js";
 import {
+  createBrowserReportExportWorker,
+  type ReportExportWorkerPort,
+} from "./browser-report-export-worker.js";
+import { captureReportReadScope } from "./report-read-scope.js";
+import {
+  createReportExportSetup,
+  type ReportExportSetup,
+} from "./report-export-setup.js";
+import {
   createBudgetOccurrenceSession,
   type BudgetOccurrenceSession,
 } from "./budget-occurrence-session.js";
@@ -127,6 +136,7 @@ export function createBrowserSession(
     createRecoveryWorker?: () => RecoveryWorkerPort;
     createPersonalExportWorker?: () => PersonalExportWorkerPort;
     createBudgetExportWorker?: () => BudgetExportWorkerPort;
+    createReportExportWorker?: () => ReportExportWorkerPort;
     createPortableRecoveryWorker?: () => PortableRecoveryWorkerPort;
     archiveDelivery?: ReturnType<typeof createBrowserArchiveDelivery>;
     realtime?: {
@@ -153,6 +163,9 @@ export function createBrowserSession(
     ReturnType<typeof createHostedPersonalImageDownload> | undefined;
   let budgetArchive:
     ReturnType<typeof createBrowserBudgetExportWorker> | undefined;
+  let reportArchive:
+    ReturnType<typeof createBrowserReportExportWorker> | undefined;
+  let reportExportSetup: (() => ReportExportSetup) | undefined;
   let budgetBackupSetup: ((budgetId: string) => BudgetBackupScreen) | undefined;
   let personalArchive:
     ReturnType<typeof createBrowserPersonalExportWorker> | undefined;
@@ -215,6 +228,8 @@ export function createBrowserSession(
     personalExport = undefined;
     personalArchive = undefined;
     budgetArchive = undefined;
+    reportArchive = undefined;
+    reportExportSetup = undefined;
     budgetBackupSetup = undefined;
     recoveryCrypto = undefined;
     recoverySetup = undefined;
@@ -342,6 +357,23 @@ export function createBrowserSession(
           metadata: data.backupExports,
           download: createHostedBackupDownload(imageInput),
           createWorker: effects.createBudgetExportWorker,
+          createChannel: () => new MessageChannel(),
+          createId: () => crypto.randomUUID(),
+          now: effects.now ?? Date.now,
+        });
+      if (effects.createReportExportWorker)
+        reportArchive = createBrowserReportExportWorker({
+          connection: context,
+          scope,
+          captureRead(captured, request) {
+            if (!budgetOccurrences) throw platformError("cancelled");
+            return captureReportReadScope({
+              source: budgetOccurrences,
+              expected: request,
+              lifetime: scope.captureSession(captured).signal,
+            });
+          },
+          createWorker: effects.createReportExportWorker,
           createChannel: () => new MessageChannel(),
           createId: () => crypto.randomUUID(),
           now: effects.now ?? Date.now,
@@ -809,6 +841,41 @@ export function createBrowserSession(
               : {}),
           });
         }
+        if (
+          snapshot.status === "ready" &&
+          budgetOccurrences &&
+          reportArchive &&
+          recoveryCrypto &&
+          effects.archiveDelivery &&
+          !reportExportSetup
+        ) {
+          const captured = snapshot.context,
+            source = budgetOccurrences,
+            archive = reportArchive,
+            crypto = recoveryCrypto,
+            delivery = effects.archiveDelivery;
+          const lifetime = scope.captureSession(captured).signal;
+          reportExportSetup = () => {
+            scope.captureSession(captured);
+            return createReportExportSetup({
+              context: captured,
+              lifetime,
+              archive,
+              crypto,
+              delivery,
+              createId: () => globalThis.crypto.randomUUID(),
+              captureRead(request) {
+                if (budgetOccurrences !== source)
+                  throw platformError("cancelled");
+                return captureReportReadScope({
+                  source,
+                  expected: request,
+                  lifetime,
+                });
+              },
+            });
+          };
+        }
         publish({ ...snapshot, connection, identity: selectedIdentity });
       };
       unsubscribeBootstrap = currentBootstrap.subscribe(update);
@@ -934,6 +1001,7 @@ export function createBrowserSession(
         recoverySetup,
         personalExportSetup,
         budgetBackupSetup,
+        reportExportSetup,
         restoreSetup,
         convergence,
         context: state.context,

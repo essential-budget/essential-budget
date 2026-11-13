@@ -576,6 +576,8 @@ export type { PersonalImageDownloadsCapability } from "./capability-contracts.js
 
 export { createBrowserArchiveDelivery } from "./browser-archive-delivery.js";
 export type { PersonalExportSetup } from "./personal-export-setup.js";
+export type { ReportExportSetup } from "./report-export-setup.js";
+export type { ReportExportInput } from "@essential-budget/core/report-export-worker";
 
 export { createRestoreStageSession } from "./restore-stage-session.js";
 export type { HeldRestoreStage } from "./restore-stage-session.js";

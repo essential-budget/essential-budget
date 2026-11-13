@@ -30,12 +30,22 @@ const files = new Map(
   }),
 );
 files.set("/image-validator.wasm", loadImageValidatorResource());
+files.set("/sw.js", files.get("/archive-delivery.sw.js"));
 const assets = new URL("../apps/web/dist/assets/", import.meta.url);
 const built = readdirSync(assets);
 const productionWorkers = built.filter((name) =>
   /^portable-recovery\.worker-[\w-]+\.js$/.test(name),
 );
 const decoders = built.filter((name) => /^magick-[\w-]+\.wasm$/.test(name));
+const reportWorkers = built.filter((name) =>
+  /^report-export\.worker-[\w-]+\.js$/.test(name),
+);
+if (reportWorkers.length !== 1)
+  throw new Error("Build the production report runtime before native checks");
+files.set(
+  "/production-report-export.worker.js",
+  readFileSync(new URL(reportWorkers[0], assets)),
+);
 if (productionWorkers.length !== 1 || decoders.length !== 1)
   throw new Error("Build the production recovery runtime before native checks");
 files.set(

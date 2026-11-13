@@ -391,6 +391,10 @@
     "./report-csv": {
       "types": "./dist/report-csv.d.ts",
       "default": "./dist/report-csv.js"
+    },
+    "./report-export-worker": {
+      "types": "./dist/report-export-worker.d.ts",
+      "default": "./dist/report-export-worker.js"
     }
   },
   "scripts": {

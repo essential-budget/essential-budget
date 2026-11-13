@@ -23,6 +23,7 @@ export async function openBrowserReportArchive(
     createdAt: unknown;
     document: unknown;
     read(signal: AbortSignal): Promise<unknown>;
+    progress?(): void;
   },
   lifetime: AbortSignal,
 ) {
@@ -38,6 +39,7 @@ export async function openBrowserReportArchive(
     throw platformError("invalid_input");
   }
   const read = input.read.bind(input);
+  const progress = input.progress?.bind(input);
   const job = await openBrowserArchiveJob(environment, jobInput, lifetime);
   try {
     const staging = await job.openWriter("parts.bin");
@@ -47,6 +49,7 @@ export async function openBrowserReportArchive(
       read,
       async emit(bytes, signal) {
         await staging.append(bytes, signal);
+        progress?.();
       },
     });
     if ((await staging.seal(job.signal)) !== encrypted.ciphertextBytes)
@@ -64,6 +67,7 @@ export async function openBrowserReportArchive(
         signal: job.signal,
         async emit(bytes, signal) {
           await archive.append(bytes, signal);
+          progress?.();
         },
       });
     } finally {
@@ -74,7 +78,14 @@ export async function openBrowserReportArchive(
       throw platformError("recovery_failed");
     const complete = await job.openSource("archive.zip");
     await verifyReportArchive({
-      source: complete,
+      source: {
+        byteLength: complete.byteLength,
+        async read(range, signal) {
+          const bytes = await complete.read(range, signal);
+          progress?.();
+          return bytes;
+        },
+      },
       receipt,
       signal: job.signal,
     });

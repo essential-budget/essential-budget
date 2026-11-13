@@ -14,19 +14,7 @@ export async function createCsvDeliveryFixture(
   signal: AbortSignal,
 ) {
   const key = await prepareExportFixtureKey();
-  const table = workbookFixtureTable(large ? 4096 : 0);
-  if (large) {
-    table.formatLocale = "es-ES";
-    table.rows.push({
-      kind: "record",
-      id: "wide",
-      cells: [
-        { kind: "text", value: 'Café 👛, "quoted"\r\n'.repeat(60000) },
-        null,
-        null,
-      ],
-    });
-  }
+  const table = csvDeliveryFixtureTable(large);
   const document = openReportCsvDocument({ table, signal });
   try {
     return await openBrowserReportArchive(
@@ -43,6 +31,23 @@ export async function createCsvDeliveryFixture(
   } finally {
     document.dispose();
   }
+}
+
+export function csvDeliveryFixtureTable(large: boolean) {
+  const table = workbookFixtureTable(large ? 4096 : 0);
+  if (large) {
+    table.formatLocale = "es-ES";
+    table.rows.push({
+      kind: "record",
+      id: "wide",
+      cells: [
+        { kind: "text", value: 'Café 👛, "quoted"\r\n'.repeat(60000) },
+        null,
+        null,
+      ],
+    });
+  }
+  return table;
 }
 
 export function verifyCsvDeliveryFixture(bytes: Uint8Array, large: boolean) {
