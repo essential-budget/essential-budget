@@ -70,6 +70,7 @@ describe("hosted data destination, identity and failure policies", () => {
       ["occurrence-save.mutate", "fn_occurrence_save"],
       ["occurrence-move.mutate", "fn_occurrence_move"],
       ["resolution.mutate", "fn_resolution_mutate"],
+      ["history-deletion.mutate", "fn_history_delete"],
       ["job.read", "fn_job_read"],
       ["job.mutate", "fn_job_cancel"],
       ["search.mutate", "fn_search_reindex"],

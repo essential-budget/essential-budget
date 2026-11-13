@@ -69,19 +69,25 @@ export function matchesOccurrenceIntent(
   );
 }
 
-type MoveScope = { budgetId: string; moves: readonly { flowId: string }[] };
-/** A grouped move also pins the complete budget revision. */
+type BudgetWriteScope = { budgetId: string; expectedScopeRevision: number };
+/** Every complete-revision command serializes all writes in its budget. */
 export function occurrenceMutationResource(
-  intent: Pick<OccurrenceMutationIntent, "flowId"> | MoveScope,
+  intent: Pick<OccurrenceMutationIntent, "flowId"> | BudgetWriteScope,
 ): string {
-  return "moves" in intent ? `budget:${intent.budgetId}` : intent.flowId;
+  return "expectedScopeRevision" in intent
+    ? `budget:${intent.budgetId}`
+    : intent.flowId;
 }
 export function occurrenceMutationsOverlap(
-  first: Pick<OccurrenceMutationIntent, "budgetId" | "flowId"> | MoveScope,
-  second: Pick<OccurrenceMutationIntent, "budgetId" | "flowId"> | MoveScope,
+  first:
+    Pick<OccurrenceMutationIntent, "budgetId" | "flowId"> | BudgetWriteScope,
+  second:
+    Pick<OccurrenceMutationIntent, "budgetId" | "flowId"> | BudgetWriteScope,
 ): boolean {
   return (
     first.budgetId === second.budgetId &&
-    ("moves" in first || "moves" in second || first.flowId === second.flowId)
+    ("expectedScopeRevision" in first ||
+      "expectedScopeRevision" in second ||
+      first.flowId === second.flowId)
   );
 }

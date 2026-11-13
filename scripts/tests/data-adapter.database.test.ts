@@ -1,4 +1,18 @@
 import {
+  historyDeletionContext,
+  historyDeletionIntent,
+} from "../../packages/core/src/history-deletion-context.js";
+import {
+  historyDeletionIntentCommand,
+  historyDeletionResultSchema,
+} from "../../packages/core/src/history-deletion.js";
+import {
+  seed as deletionSeed,
+  history as deletionHistory,
+  transaction as deletionTransaction,
+  schedule as deletionSchedule,
+} from "./history-deletion-fixture.js";
+import {
   occurrenceMoveIntent,
   matchesOccurrenceMoveIntent,
   occurrenceMoveIntentCommand,
@@ -123,6 +137,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "occurrence-save.mutate": "fn_occurrence_save",
           "occurrence-move.mutate": "fn_occurrence_move",
           "resolution.mutate": "fn_resolution_mutate",
+          "history-deletion.mutate": "fn_history_delete",
           "job.read": "fn_job_read",
           "job.mutate": "fn_job_cancel",
           "search.mutate": "fn_search_reindex",
@@ -1859,6 +1874,140 @@ it("runs every shared data method against actual committed SQL and independent f
     moveLifetime.abort();
     moveOwner.dispose();
     recoveredMove?.dispose();
+  }
+  // The shared owner reaches actual deletion SQL and recovers a lost committed reply.
+  const deletionBudget = id(10500);
+  await database.sql(`BEGIN;
+    INSERT INTO public.budgets(id,name,currency) VALUES('${deletionBudget}','Synthetic explicit History deletion','USD');
+    INSERT INTO public.budget_access(budget_id,user_id,role) VALUES('${deletionBudget}','${id(1)}','owner');
+    INSERT INTO public.scope_revisions(kind,id) VALUES('budget','${deletionBudget}');
+    ${deletionSeed().replaceAll(budget, deletionBudget)} COMMIT;`);
+  const deletionRead = await adapter.readBudgetOccurrences(session, {
+    budgetId: deletionBudget,
+  });
+  const archive = await adapter.readHistoryTransactions(session, {
+    budgetId: deletionBudget,
+    historyId: deletionHistory,
+    expectedVersion: 1,
+    expectedScopeRevision: deletionRead.scopeRevision,
+  });
+  const removal = historyDeletionIntent(
+    id(10501),
+    historyDeletionContext(deletionRead, deletionHistory, archive),
+  );
+  const deletionStorage = memoryStorage();
+  const deletionJournal = createBrowserOccurrenceJournal(
+    deletionStorage,
+    { instance: session.instanceId, user: session.userId },
+    deletionBudget,
+  );
+  const deletionLifetime = new AbortController();
+  const deletionOwner = createBudgetOccurrenceCollection({
+    context: session,
+    lifetime: deletionLifetime.signal,
+    journal: deletionJournal,
+    initial: {
+      budgetId: deletionBudget,
+      permission: "owner",
+      scopeRevision: deletionRead.scopeRevision,
+    },
+    data: {
+      ...adapter,
+      async mutateHistoryDeletion(context, command, options) {
+        await adapter.mutateHistoryDeletion(context, command, options);
+        throw platformError("transport_outcome_unknown");
+      },
+    },
+  });
+  let recoveredDeletion:
+    ReturnType<typeof createBudgetOccurrenceCollection> | undefined;
+  try {
+    await deletionOwner.refresh();
+    await expect(deletionOwner.mutate(removal)).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    expect(deletionJournal.read()).toEqual([removal]);
+    expect(deletionOwner.getSnapshot().data).toEqual(deletionRead);
+    deletionOwner.dispose();
+    recoveredDeletion = createBudgetOccurrenceCollection({
+      context: session,
+      lifetime: deletionLifetime.signal,
+      journal: deletionJournal,
+      initial: {
+        budgetId: deletionBudget,
+        permission: "owner",
+        scopeRevision: deletionRead.scopeRevision,
+      },
+      data: adapter,
+    });
+    // Replay before a new read exercises the receipt-driven complete reload.
+    const tombstone = historyDeletionResultSchema.parse(
+      await recoveredDeletion.retry(removal.requestId),
+    );
+    await recoveredDeletion.settled();
+    expect(tombstone).toEqual({
+      requestId: removal.requestId,
+      scopeRevision: deletionRead.scopeRevision + 1,
+      entities: [],
+      deleted: [
+        {
+          kind: "history",
+          id: deletionHistory,
+          budgetId: deletionBudget,
+          version: 2,
+        },
+      ],
+    });
+    const after = recoveredDeletion.getSnapshot().data!;
+    expect(after.history).toEqual([]);
+    expect(after.openTransactions).toEqual([]);
+    expect(after.accounts).toEqual(deletionRead.accounts);
+    expect(after.flows[0]!.schedules[0]).toMatchObject({
+      id: deletionSchedule,
+      resolvedPositions: [1],
+      removedHistoryPositions: [1],
+      version: 2,
+    });
+    expect(recoveredDeletion.getSnapshot()).toMatchObject({
+      scopeRevision: deletionRead.scopeRevision + 1,
+      latestRevision: deletionRead.scopeRevision + 1,
+      pending: [],
+      error: null,
+    });
+    expect(deletionJournal.read()).toEqual([]);
+    await expect(
+      adapter.mutateHistoryDeletion(
+        session,
+        historyDeletionIntentCommand(removal),
+      ),
+    ).resolves.toEqual(tombstone);
+    expect(
+      JSON.parse(
+        await database.sql(`SELECT jsonb_build_object(
+      'payment',(SELECT jsonb_build_object('id',id,'amount',amount,'date',date,'description',description,'source',source,'balanceState',balance_state,'flowId',flow_id,'historyId',history_id,'liveScheduleId',live_schedule_id,'scheduleId',schedule_id,'position',position,'version',version) FROM public.transactions WHERE id='${deletionTransaction}'),
+      'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE request_id='${removal.requestId}'))`),
+      ),
+    ).toEqual({
+      payment: {
+        id: deletionTransaction,
+        amount: 123,
+        date: "2026-01-01",
+        description: "Synthetic preserved payment",
+        source: "manual",
+        balanceState: "applied",
+        flowId: null,
+        historyId: null,
+        liveScheduleId: null,
+        scheduleId: deletionSchedule,
+        position: 1,
+        version: 2,
+      },
+      receipts: 1,
+    });
+  } finally {
+    deletionLifetime.abort();
+    deletionOwner.dispose();
+    recoveredDeletion?.dispose();
   }
   scope.clear();
 });

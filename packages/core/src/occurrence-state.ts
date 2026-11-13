@@ -138,7 +138,12 @@ export function applyOccurrenceReceipt(
     occurrenceWriteResultSchema,
     input,
   );
-  if (receipt.entities.some(({ entity }) => entity.budgetId !== state.budgetId))
+  if (
+    receipt.entities.some(({ entity }) => entity.budgetId !== state.budgetId) ||
+    receipt.deleted.some(
+      (row) => "budgetId" in row && row.budgetId !== state.budgetId,
+    )
+  )
     throw new DomainError("invalid_input");
   if (state.permission === null || receipt.scopeRevision <= state.readRevision)
     return state;
@@ -187,6 +192,16 @@ export function optimisticOccurrenceRows(
         entry.command,
       );
       if (command.budgetId !== state.budgetId) continue;
+      if (command.command === "history.delete") {
+        if (
+          state.scopeRevision === command.expectedScopeRevision &&
+          JSON.stringify(
+            data.history.find((row) => row.id === command.historyId),
+          ) === JSON.stringify(command.baseline.history)
+        )
+          visible.push(Object.freeze({ command, status: entry.status }));
+        continue;
+      }
       if (command.command === "occurrence.move") {
         if (
           state.scopeRevision === command.expectedScopeRevision &&

@@ -1,5 +1,48 @@
 # Resolved defects
 
+## D1566: Deletion reload can reuse an invalidated earlier read
+
+Review of the new owner finds that its post-receipt `refresh()` may return an
+already-running read. The shared owner correctly discards that read after a write
+changes its generation, but the deletion wrapper does not yet start a replacement.
+A retry while a prior read is held can therefore leave the committed revision
+without a complete reload. Add a deterministic held-read control, then wait for
+prior work to settle before requesting the required fresh read. Preserve exact
+write retries and never convert a failed reload into an uncertain committed write.
+
+Reproduction: the complete platform run passes **1,471** cases and fails exactly
+this new held-read control across **128 files**, **44.69s**, graph **44.964s**.
+Only two reads occur where the third fresh read is required. Preserve
+`.local/history-delete-owner/integration-first.log`.
+
+Resolution (2026-11-13): The owner drains an earlier invalidated read before requesting its replacement and includes that work in settled(). All 1,472 platform cases, actual SQL recovery and required smoke pass. Reload failures remain distinct from the committed write outcome. See
+[durable deletion evidence](../plans/migration/evidence/06.4-history-deletion-owner.md).
+
+## D1565: Deletion presentation coverage omits an unrelated surviving schedule
+
+The corrected owner unit run passes all **2,975 cases**, but the required per-file
+branch gate reports **98.21%** for `occurrence-presentation.ts`. Its new closure
+loop lacks a control for a surviving schedule at another identity. Add that
+behavioral case, preserving the unrelated open occurrence and canonical flow rows.
+Retain `.local/history-delete-owner/coverage-final.log` as a failed coverage gate;
+no threshold or source classification changes are authorized by this finding.
+
+Resolution (2026-11-13): The unrelated-schedule control verifies that only the removed ordinal stays closed. All 285 pure files now pass every per-file coverage metric at 100%; no coverage scope or threshold changed. See
+[durable deletion evidence](../plans/migration/evidence/06.4-history-deletion-owner.md).
+
+## D1564: New deletion pending-state controls use a viewer fixture
+
+The first shared-owner coverage run passes **2,972** cases and fails **two**
+across **259 files**, in **34.60s**, graph **41.149s**. Both new pending-visibility
+assertions use the existing default viewer snapshot, whose permission correctly
+suppresses writer previews. Give those controls an explicit edit permission and
+retain a separate viewer-refusal case. Preserve
+`.local/history-delete-owner/coverage-first.log`; production authorization must
+remain unchanged. Corrected coverage remains pending.
+
+Resolution (2026-11-13): Writer-preview controls now declare edit permission, and an independent viewer control verifies suppression. All 2,976 cases pass without changing authorization behavior. See
+[durable deletion evidence](../plans/migration/evidence/06.4-history-deletion-owner.md).
+
 ## D1563 — Draft timing replacement uses a superseded helper definition
 
 The broader deletion regression run exposes three failures in the existing

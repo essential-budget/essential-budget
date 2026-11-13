@@ -1,5 +1,16 @@
 # Migration execution guide
 
+The [06.4 durable History deletion owner](evidence/06.4-history-deletion-owner.md)
+now dispatches strict commands, retains exact original retry context and reloads
+complete state after a committed tombstone. Presentation keeps the ordinal closed
+without inventing canonical financial rows. All **2,976 units**, **285 pure files
+at per-file four-metric 100%**, **1,472 platform integrations**, **232 actual
+SQL cases/seven files**, **82 components**, **seventeen static/build tasks** and
+**twenty mutation/recovery smoke cases** pass. D1564 through D1566 close with
+original failures retained. Versions remain **0.0.133 / 0156 / 0155**. Mount the
+bilingual confirmation next. A119/T0106 and Phase 06.4 remain In progress;
+no whole acceptance row advances. Website/PWA implementation continues.
+
 The [06.4 atomic History deletion dependency](evidence/06.4-history-deletion-sql.md)
 implements current-authority checks, exact replay, unchanged balances and preserved
 actual payments/closed ordinals. Later amount/timing edits and schedule/flow removal

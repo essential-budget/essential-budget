@@ -24,6 +24,12 @@ import {
   matchesOccurrenceMoveIntent,
 } from "./occurrence-move-intent.js";
 import { occurrenceMoveResultSchema } from "./occurrence-move.js";
+import {
+  historyDeletionIntentSchema,
+  historyDeletionResultSchema,
+  historyDeletionIntentCommand,
+  matchesHistoryDeletionReceipt,
+} from "./history-deletion.js";
 
 /** One scoped financial owner accepts supported command families without changing old journals. */
 export const occurrenceWriteIntentSchema = z.union([
@@ -32,6 +38,7 @@ export const occurrenceWriteIntentSchema = z.union([
   transactionMutationIntentSchema,
   occurrenceSaveIntentSchema,
   occurrenceMoveIntentSchema,
+  historyDeletionIntentSchema,
 ]);
 export const occurrenceWriteResultSchema = z.union([
   occurrenceMutationResultSchema,
@@ -39,6 +46,7 @@ export const occurrenceWriteResultSchema = z.union([
   transactionMutationResultSchema,
   occurrenceSaveResultSchema,
   occurrenceMoveResultSchema,
+  historyDeletionResultSchema,
 ]);
 export type OccurrenceWriteIntent = z.infer<typeof occurrenceWriteIntentSchema>;
 export type OccurrenceWriteResult = z.infer<typeof occurrenceWriteResultSchema>;
@@ -46,6 +54,11 @@ export type OccurrenceWriteResult = z.infer<typeof occurrenceWriteResultSchema>;
 export function matchesOccurrenceWrite(intentInput: unknown, result: unknown) {
   const intent = occurrenceWriteIntentSchema.safeParse(intentInput);
   if (!intent.success) return false;
+  if (intent.data.command === "history.delete")
+    return matchesHistoryDeletionReceipt(
+      historyDeletionIntentCommand(intent.data),
+      result,
+    );
   if (intent.data.command === "occurrence.move")
     return matchesOccurrenceMoveIntent(intent.data, result);
   if (intent.data.command === "occurrence.save")

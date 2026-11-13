@@ -2,6 +2,7 @@ import {
   occurrenceCollectionStatus,
   retainOccurrenceView,
   type OccurrenceView,
+  type OccurrenceWriteResult,
   type SessionContext,
 } from "@essential-budget/core";
 import { platformError } from "@essential-budget/core/errors";
@@ -23,6 +24,7 @@ export function createBudgetOccurrenceCollection(input: {
         | "mutateTransaction"
         | "mutateOccurrenceSave"
         | "mutateOccurrenceMove"
+        | "mutateHistoryDeletion"
       >
     >;
   journal?: OccurrenceMutationJournal;
@@ -32,6 +34,11 @@ export function createBudgetOccurrenceCollection(input: {
     data: {
       readBudgetOccurrences: (context, request, options) =>
         input.data.readBudgetOccurrences(context, request, options),
+      mutateHistoryDeletion: (context, command, options) => {
+        if (!input.data.mutateHistoryDeletion)
+          return Promise.reject(platformError("capability_unavailable"));
+        return input.data.mutateHistoryDeletion(context, command, options);
+      },
       mutateOccurrenceMove: (context, command, options) => {
         if (!input.data.mutateOccurrenceMove)
           return Promise.reject(platformError("capability_unavailable"));
@@ -86,9 +93,49 @@ export function createBudgetOccurrenceCollection(input: {
   const stop = owner.subscribe(() => {
     state = snapshot();
   });
+  let deletionReload: Promise<void> | undefined;
+  function reloadDeletion(receipt: OccurrenceWriteResult) {
+    if (
+      receipt.deleted.some(
+        (row) => row.kind === "history" && "budgetId" in row,
+      ) &&
+      !state.closed &&
+      state.scopeRevision < receipt.scopeRevision
+    ) {
+      // An earlier read may already have been invalidated by this committed write.
+      // Drain it before starting the required replacement and include that work in settled().
+      const reload = (state.refreshing ? owner.settled() : Promise.resolve())
+        .then(() => {
+          if (
+            !state.closed &&
+            state.permission !== null &&
+            state.scopeRevision < receipt.scopeRevision
+          )
+            return owner.refresh();
+        })
+        .catch(() => {})
+        .finally(() => {
+          if (deletionReload === reload) deletionReload = undefined;
+        });
+      deletionReload = reload;
+    }
+    return receipt;
+  }
   return {
     ...owner,
+    mutate(raw: unknown) {
+      return owner.mutate(raw).then(reloadDeletion);
+    },
+    retry(requestId: string) {
+      return owner.retry(requestId).then(reloadDeletion);
+    },
     getSnapshot: () => state,
+    settled() {
+      return Promise.allSettled([
+        owner.settled(),
+        ...(deletionReload ? [deletionReload] : []),
+      ]).then(() => {});
+    },
     refresh() {
       if (!state.closed && state.permission === null)
         return Promise.reject(state.error ?? platformError("denied"));

@@ -55,6 +55,7 @@ function prepareOccurrencePresentation(
     data.openTransactions.map((row) => [row.id, row]),
   );
   const deleted = new Map<string, number>();
+  const removedHistory = new Set<string>();
   for (const receipt of visible.committed) {
     for (const row of receipt.entities) {
       if (row.kind === "account") replaceNewer(accounts, row.entity);
@@ -79,7 +80,9 @@ function prepareOccurrencePresentation(
         row.version >
         Math.max(rows.get(row.id)?.version ?? 0, deleted.get(key) ?? 0)
       ) {
-        rows.delete(row.id);
+        if (row.kind === "history" && "budgetId" in row)
+          removedHistory.add(row.id);
+        else rows.delete(row.id);
         deleted.set(key, row.version);
       }
     }
@@ -100,6 +103,24 @@ function prepareOccurrencePresentation(
     },
     window,
   );
+  // A tombstone confirms removal but supplies no canonical parent/payment rows.
+  // Keep the recorded ordinal closed only in calculation inputs until full reload.
+  const removed = calculation.history.filter((row) =>
+    removedHistory.has(row.id),
+  );
+  calculation.history = calculation.history.filter(
+    (row) => !removedHistory.has(row.id),
+  );
+  for (const flow of calculation.current.flows)
+    for (const schedule of flow.schedules)
+      for (const row of removed)
+        if (row.scheduleId === schedule.id) {
+          const positions =
+            row.status === "resolved"
+              ? schedule.resolvedPositions
+              : schedule.deletedPositions;
+          if (!positions.includes(row.position)) positions.push(row.position);
+        }
   const drafts = new Map(
     calculation.current.changes.map((row) => [key(row), row]),
   );

@@ -134,6 +134,9 @@ import {
   occurrenceMoveCommandSchema,
   occurrenceMoveResultSchema,
   matchesOccurrenceMoveReceipt,
+  historyDeletionCommandSchema,
+  historyDeletionResultSchema,
+  matchesHistoryDeletionReceipt,
   occurrenceSaveCommandSchema,
   occurrenceSaveResultSchema,
   matchesOccurrenceSaveReceipt,
@@ -379,6 +382,11 @@ export function createDataAdapter(input: {
       if (
         operation === "flow.mutate" &&
         !matchesFlowReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "history-deletion.mutate" &&
+        !matchesHistoryDeletionReceipt(request, result.data)
       )
         throw platformError("transport_outcome_unknown");
       if (
@@ -1046,6 +1054,11 @@ export function createDataAdapter(input: {
       "transaction.mutate",
       transactionCommandSchema,
       transactionMutationResultSchema,
+    ),
+    mutateHistoryDeletion: mutation(
+      "history-deletion.mutate",
+      historyDeletionCommandSchema,
+      historyDeletionResultSchema,
     ),
     mutateOccurrenceMove: mutation(
       "occurrence-move.mutate",

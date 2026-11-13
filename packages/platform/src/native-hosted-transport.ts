@@ -53,7 +53,8 @@ export function createNativeHostedDataTransport(
     async execute(call) {
       if (
         call.operation === "occurrence-save.mutate" ||
-        call.operation === "occurrence-move.mutate"
+        call.operation === "occurrence-move.mutate" ||
+        call.operation === "history-deletion.mutate"
       )
         throw platformError("capability_unavailable");
       return transport.execute(call);

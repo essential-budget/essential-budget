@@ -6986,5 +6986,21 @@
   "scripts/tests/history-deletion-races.database.test.ts": {
     "kind": "test",
     "reason": "Synchronized real PostgreSQL deletion replay, competing writers and budget/instance revocation under two isolation levels."
+  },
+  "packages/core/tests/history-deletion-write.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/platform/tests/history-deletion-owner.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/platform/tests/history-deletion-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/platform/tests/history-deletion-owner-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic original History, preserved payments and canonical post-deletion state for shared ownership and adapter controls"
   }
 }

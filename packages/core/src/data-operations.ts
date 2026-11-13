@@ -31,6 +31,7 @@ export const dataOperationSchema = z.enum([
   "occurrence-save.mutate",
   "occurrence-move.mutate",
   "resolution.mutate",
+  "history-deletion.mutate",
   "job.read",
   "job.mutate",
   "search.mutate",

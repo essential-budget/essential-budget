@@ -1,9 +1,9 @@
 # Explicit History deletion
 
-Status: shared preparation, closed-position storage/recovery and the public atomic
-deletion command are implemented. Adapter dispatch, durable mutation ownership
-and mounted confirmation remain pending. This contract does
-not establish a working deletion control or complete A119/T0106 acceptance.
+Status: shared preparation, closed-position storage/recovery, the public atomic
+command, hosted adapter dispatch and durable ownership are implemented. Mounted
+confirmation remains pending. This contract does not establish a working deletion
+control or complete A119/T0106 acceptance.
 
 ## Retained behavior
 
@@ -44,9 +44,9 @@ History version and budget revision. This matches the intended one-transaction
 scope invalidation. Receipt correlation establishes identity and sequencing.
 The executed database tests independently verify financial and authorization effects.
 
-Read preparation does not grant mutation permission. The mounted owner must use
-the current session capability and committed database response, retain the exact
-uncertain command for retry and reload the full budget after invalidation.
+Read preparation does not grant mutation permission. The shared owner uses current
+session capability and the committed database response. It retains the exact
+uncertain command for retry and reloads the full budget after confirmation.
 
 ## Closed positions after removal
 
@@ -107,18 +107,38 @@ at receipt insertion rolls back all earlier effects. The required consumer must
 reload complete state and must not infer balance changes from the tombstone.
 
 Later reviewed timing and planned-amount changes share a private predicate for
-fully detached applied manual payments at explicit removed-History markers. Unknown legacy orphan refusal
-remains unchanged. The marker stays closed through both kinds of change, including a combined save;
-explicit later
-schedule/flow removal clears its obsolete guard without re-archiving the preserved
+fully detached applied manual payments at explicit removed-History markers.
+Unknown legacy orphan refusal remains unchanged. The marker stays closed through
+both kinds of change, including a combined save; explicit later schedule/flow
+removal clears its obsolete guard without re-archiving the preserved
 payments. Content-version-3 capture and native recovery preserve the result without
 replaying financial effects.
+
+## Durable client ownership
+
+The shared adapter exposes `mutateHistoryDeletion` through
+`history-deletion.mutate`; hosted dispatch calls `fn_history_delete` with only the
+strict public command. Both deferred native transports refuse before credentials
+or IPC. The existing occurrence journal stores original History and complete
+payments, keeping exact uncertain retries after refresh, disposal and recovery.
+Complete-revision deletion and grouped moves serialize every same-budget write.
+Definitive conflicts retire the old request and require a newly reviewed intent.
+
+Pending presentation preserves the recorded History. A committed tombstone removes
+it from History/report calculation while retaining the original closed ordinal.
+Canonical flows, payments, account balances and timestamps remain untouched until
+a complete read. A stale read already running at commit is drained before the
+replacement starts; `settled()` includes that replacement. Failed reloads remain
+read errors with bounded refresh retry, never an uncertain committed deletion.
+Current access loss clears visible state and stale replies cannot restore it.
 
 ## Remaining delivery
 
 Database verification is recorded in
 [atomic deletion evidence](../plans/migration/evidence/06.4-history-deletion-sql.md).
-Both adapter dispatch paths, exact durable retry ownership, access-loss cleanup,
-complete read invalidation and the mounted bilingual confirmation remain required.
-A119/T0106 stay open through those gates. The SQL command alone does not establish
+[Durable client evidence](../plans/migration/evidence/06.4-history-deletion-owner.md)
+records exact retry ownership, access-loss cleanup, complete reload and the hosted
+request boundary. The mounted bilingual confirmation and its actual browser
+journeys remain required; native delivery remains on the deferred desktop track.
+A119/T0106 stay open through those gates. These dependencies alone do not establish
 completed feature acceptance.

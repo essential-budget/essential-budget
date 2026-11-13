@@ -1,5 +1,51 @@
 # Migration session checkpoint
 
+## Durable History deletion verified; mount confirmation next (2026-11-13)
+
+Implementation is based on **6ff9082** on **feature/schedule-timing**. Continuous
+website/PWA implementation remains active in Phase 06.4. Frontend/shared/hosted
+versions remain **0.0.133 / 0156 / 0155**. The SQL dependency is committed at
+**6ff9082**; the prior closed-position recovery dependency is **ade2314**.
+
+The [durable deletion evidence](evidence/06.4-history-deletion-owner.md) records
+**2,976 units/259 files**, **285 pure files at per-file four-metric 100%**,
+**1,472 platform integrations/128 files**, **232 actual SQL cases/seven files**,
+**82 components**, **seventeen static/build tasks** and **twenty mutation/recovery
+smoke cases**. Inventory is **1,751 handwritten files**. D1564 through D1566 close
+with original findings and failures preserved. Next unused defect is **D1567**.
+Receipts and exact source bindings are under `.local/history-delete-owner/`.
+
+**Exact next action:** record this verified shared owner locally, then mount the
+bilingual explicit-deletion confirmation through `HistoryDetailDialog.tsx` and
+`HistoryView.tsx`. Use StandardModalLayout and the existing request/conflict flow.
+Export the prepared deletion context through the platform boundary as needed.
+A deletion does not require surviving live parents or Undo eligibility. Keep its
+original complete archive and expected revision through uncertain retries; require
+explicit fresh review after a definitive conflict. Explain removal from History
+and reports, unchanged balances, preserved actual payments and a closed occurrence.
+Key dialog lifetime and callbacks to the exact target and scope. Advance the
+frontend version for the mounted change and verify actual SQL/browser journeys.
+
+The shared operation is `history-deletion.mutate`, exposed as
+`mutateHistoryDeletion`, and hosted HTTP maps it to `fn_history_delete`. Both
+native paths explicitly remain unavailable before credentials/IPC. Original
+private recovery context stays out of the RPC. Deletion and grouped moves serialize
+all same-budget pending writes. The exact tombstone preserves canonical rows until
+complete reload; only calculation inputs keep the removed ordinal closed.
+
+The budget owner reloads after committed deletion and exact replay. It drains an
+older invalidated read first; `settled()` includes that replacement. Read failure
+must never reclassify an already committed write as uncertain. Preserve this race
+control, scope invalidation and independent actual-SQL payment/balance readback.
+No mounted deletion, real hosted-service or completed A119/T0106 claim is made yet.
+
+Continue A094/A095, exact T0088/T0111 mappings and D1437 afterward, retaining
+banking-dependent B09/B10. Then continue the next numbered website/PWA dependency.
+GCP and deferred desktop validation remain nonblocking. Keep build/test graphs and
+generated-output readers sequential, preserve evidence and check disk headroom.
+Do not rerun retired one-shot scripts after their bound commit. Local checkpoints
+are continuation points; remote, public hosting and production remain controlled.
+
 ## Atomic History deletion verified; continue client ownership (2026-11-13)
 
 Implementation is based on **ade2314** on **feature/schedule-timing**. Continuous
