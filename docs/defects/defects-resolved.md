@@ -1,5 +1,22 @@
 # Resolved defects
 
+## D1521: Draft malformed-cell cases pass arrays as separate test arguments
+
+The first report-table test draft passes each candidate cell array directly to
+parameterized tests. The test runner expands those arrays into positional
+arguments, so the callback validates the first cell instead of the intended
+complete row. Some rejections can therefore pass for the wrong reason. The first
+type check rejects the callback signature; preserve
+`.local/report-table/types-first.log`.
+
+Resolution (2026-11-13): each candidate is wrapped in a named `cells` object.
+Nine malformed-row cases now exercise the complete intended arrays, including
+short/long rows, wrong cell kinds, unsafe numbers, invalid dates and unexpected
+formula fields. Final standalone coverage passes all 2,833 cases, including 53
+report-table cases, with per-file four-metric 100%. No assertion is removed or
+loosened. Separate initial date-format fixture assumptions are corrected to the
+existing shared formatter and ISO search input; they did not change product dates.
+
 ## D1517: Sankey extreme-width fixture assumes an unsupported slider End shortcut
 
 The broad Chromium run reaches the additional one-column scenario, then expects

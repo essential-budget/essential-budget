@@ -1,5 +1,46 @@
 # Migration session checkpoint
 
+## Reporting table preparation verified; continue encrypted delivery (2026-11-13)
+
+Continuous website/PWA implementation remains active. Based on **9191976** on
+**feature/schedule-timing**; frontend/shared/hosted migrations remain
+**0.0.130 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [report table evidence](evidence/06.4-report-table.md) records **2,833 units/
+251 files**, **276 pure files at per-file four-metric 100%**, **seventeen static/
+build tasks**, **78 components**, **twenty mutation/recovery smoke cases** and
+**1,025 independently parsed CSV records**. Inventory is **1,689 handwritten
+files**. Receipts and bindings are in `.local/report-table/`. D1521 closes the
+malformed-cell parameterization; D1519/D1520 remain open for mounted delivery.
+D1518's unchanged Spanish WebKit update-dismissal failure remains separate.
+No new whole-report browser journey or external spreadsheet execution is claimed.
+
+**Exact next action:** implement the platform encrypted-report boundary, retaining
+standard age interoperability and the passphrase-protected identity. The installed
+age library supports ReadableStream encryption/decryption; inspect its actual
+cancellation and chunk ownership before using that path. Existing portable ZIP
+entry writers and validators enforce bounded individual entries. Preserve those
+backup invariants while preparing a separate streaming report delivery profile;
+do not turn the four-MiB processing bound into a report quota. Reuse archive job
+ownership, Worker cancellation, encrypted staging, verified readback and single-use
+file delivery. Keep report metadata encrypted and distinguish reports from complete
+recovery sets. There is no plaintext export bypass.
+
+Then implement the XLSX writer and mount Planner/History XLSX/CSV exports over
+these prepared values. Verify the retained spreadsheet dependency's current
+maintenance, licensing, transitive audit and browser limitations before installing
+it. Initial official-source inspection finds a browser document writer but no
+browser streaming workbook writer; no dependency was added. Preserve large-money
+precision and typed user text. History must export the complete captured search,
+not only loaded rows. PDF consumers retain their assigned feature scope.
+
+Continue A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10
+after reporting delivery. Next unused defect is **D1522**. GCP and deferred desktop
+checks are not blockers. Build-owning graphs, generated-output readers and coverage
+run sequentially. Do not rerun earlier one-shot finalizers. Commit verified slices
+with the neutral project identity and continue immediately; no remote, push,
+publication or production deployment is authorized.
+
 ## Mounted Sankey verified; continue encrypted reporting (2026-11-13)
 
 Continuous website/PWA implementation remains active. Based on **249d02e** on

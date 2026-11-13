@@ -6734,5 +6734,25 @@
   "scripts/browser/reports-sankey.spec.ts": {
     "kind": "test",
     "reason": "Sankey report routing, shared committed edits, hidden branches, frozen archived identity, settings, mobile and authority browser regressions."
+  },
+  "packages/core/src/report-table.ts": {
+    "kind": "pure",
+    "reason": "Portable typed reporting values, validation and serialization without I/O"
+  },
+  "packages/core/src/report-csv.ts": {
+    "kind": "pure",
+    "reason": "Portable typed reporting values, validation and serialization without I/O"
+  },
+  "packages/core/src/planner-report-table.ts": {
+    "kind": "pure",
+    "reason": "Portable typed reporting values, validation and serialization without I/O"
+  },
+  "packages/core/src/history-report-table.ts": {
+    "kind": "pure",
+    "reason": "Portable typed reporting values, validation and serialization without I/O"
+  },
+  "packages/core/tests/report-table.unit.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic reporting contract, value preservation and CSV security regressions"
   }
 }

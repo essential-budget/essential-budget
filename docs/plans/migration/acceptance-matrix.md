@@ -1,5 +1,17 @@
 # Acceptance and evidence matrix
 
+The [06.4 reporting table preparation](evidence/06.4-report-table.md) adds typed
+Planner/History export values and protected CSV serialization. All **2,833 units/
+251 files**, **276 pure files at per-file four-metric 100%**, **seventeen static/
+build tasks**, **78 components** and **twenty mutation/recovery smoke cases** pass.
+An independent parser recovers **1,025 synthetic CSV records** with exact text
+and currency values. Inventory is **1,689 handwritten files**; versions remain
+**0.0.130 / 0152 / 0153**. D1521 closes the malformed-cell test fixture. D1519/D1520
+retain mounted-delivery obligations despite passing preparation regressions.
+Continue platform encryption/delivery and Planner/History XLSX/CSV controls;
+PDF consumers retain their assigned feature scope. Phase 06.4 remains In progress,
+with no whole acceptance row advanced. Website/PWA implementation continues.
+
 The [06.4 mounted cashflow diagram](evidence/06.4-report-sankey-ui.md) adds scoped
 Sankey settings, responsive details, retained drawing and shared committed actions.
 All **2,780 units/250 files**, **272 pure files at per-file four-metric 100%**,

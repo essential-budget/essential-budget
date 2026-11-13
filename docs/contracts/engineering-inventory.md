@@ -1,5 +1,18 @@
 # Engineering inventory
 
+## Reporting table preparation in 06.4
+
+Inventory is **1,689 handwritten files**, with **276 pure TypeScript files** at
+per-file four-metric 100% across **2,833 unit cases**. Four pure modules own the
+strict table contract, Planner and History preparation, and CSV record encoding.
+They reuse shared money, dates, recorded snapshots, layout identities and complete
+Planner calculations. The [report table contract](report-table.md) documents
+missing versus zero cells, section totals, CSV prefixes and precision limits.
+No library, SQL migration, mounted control or file-delivery path is added. All
+78 components and twenty mutation/recovery smoke cases pass. See
+[executed evidence](../plans/migration/evidence/06.4-report-table.md) for failures,
+independent parsing, exact coverage and the encrypted-delivery continuation.
+
 ## Mounted cashflow diagram in 06.4
 
 Inventory is **1,684 handwritten files**, with **272 pure TypeScript files** at
