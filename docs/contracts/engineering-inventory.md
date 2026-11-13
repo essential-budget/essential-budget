@@ -1,5 +1,20 @@
 # Engineering inventory
 
+## Single-use report delivery in 06.4
+
+Inventory is **1,706 handwritten files**, with **280 pure TypeScript files** at
+per-file four-metric 100% across **2,885 units**. The shared delivery protocol
+admits only fixed backup/report profiles; the existing service captures the
+profile before asynchronous client lookup. One new bounded synthetic fixture
+covers saved report recovery and remains non-production. All **1,377 platform
+integrations**, **78 components**, **34 Chromium/WebKit download cases** and
+**twenty mutation/recovery smoke cases** pass. Frontend advances to **0.0.131**;
+no dependency or database migration changes. D1529 closes a fixture correction,
+and D1528 remains a separate mutable-input candidate. See the
+[contract](report-archive.md) and
+[executed evidence](../plans/migration/evidence/06.4-report-delivery.md).
+Continue retained XLSX generation and mounted Planner/History exports.
+
 ## Protected report packaging in 06.4
 
 Inventory is **1,705 handwritten files**, with **280 pure TypeScript files** at

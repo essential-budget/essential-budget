@@ -24,6 +24,11 @@ interface Probe {
   terminate(): void;
   reclaim(id: string): Promise<unknown>;
   recover(large: boolean): Promise<unknown>;
+  startReport(
+    id: string,
+    large: boolean,
+  ): Promise<{ id: string; bytes: number; url: string }>;
+  recoverReport(large: boolean): Promise<unknown>;
   recoverWorker(mode: string): Promise<unknown>;
 }
 declare const navigator: {
@@ -193,14 +198,62 @@ function done(page: Page) {
     ).archiveDeliveryProbe.done(),
   );
 }
-async function save(page: Page) {
+async function save(page: Page, filename = "essential-budget-backup.zip") {
   const [download] = await Promise.all([
     page.waitForEvent("download"),
     page.locator("#download").click(),
   ]);
-  expect(download.suggestedFilename()).toBe("essential-budget-backup.zip");
+  expect(download.suggestedFilename()).toBe(filename);
   return download;
 }
+for (const large of [false, true])
+  test(`saves and recovers a protected ${large ? "large" : "small"} report with its fixed filename`, async ({
+    page,
+  }) => {
+    const offer = await page.evaluate(
+      ({ id, large }) =>
+        (
+          globalThis as unknown as { archiveDeliveryProbe: Probe }
+        ).archiveDeliveryProbe.startReport(id, large),
+      { id: randomUUID(), large },
+    );
+    const download = await save(page, "essential-budget-report.zip");
+    const path = await download.path();
+    if (!path) throw new Error("No actual saved report");
+    expect(await download.failure()).toBeNull();
+    expect((await stat(path)).size).toBe(offer.bytes);
+    const checked = spawnSync(
+      "python3",
+      [
+        "-c",
+        "import sys,zipfile\nwith zipfile.ZipFile(sys.argv[1]) as archive:\n assert archive.namelist() == ['key.age','manifest.age','document.age']\n assert archive.testzip() is None\n print('verified')",
+        path,
+      ],
+      { encoding: "utf8" },
+    );
+    expect(checked.status).toBe(0);
+    expect(checked.stdout.trim()).toBe("verified");
+    expect(await done(page)).toEqual({ state: "delivered", cleanup: true });
+    await page.locator("#saved").setInputFiles(path);
+    expect(
+      await page.evaluate(
+        (large) =>
+          (
+            globalThis as unknown as { archiveDeliveryProbe: Probe }
+          ).archiveDeliveryProbe.recoverReport(large),
+        large,
+      ),
+    ).toEqual({
+      state: "report-recovered",
+      plaintextBytes: large ? 16777217 : 65537,
+      exact: true,
+      protectedIdentity: true,
+    });
+    await download.delete();
+    expect(
+      await page.evaluate(async (url) => (await fetch(url)).status, offer.url),
+    ).toBe(404);
+  });
 for (const large of [false, true])
   test(`saves and independently recovers ${large ? "261" : "8"} encrypted entries`, async ({
     page,

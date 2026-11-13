@@ -6818,5 +6818,9 @@
   "packages/platform/probes/report-archive-fixture.ts": {
     "kind": "fixture",
     "reason": "Actual disposable-Worker OPFS report recovery, cancellation, storage failures and owner cleanup"
+  },
+  "packages/platform/probes/report-delivery-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Real protected report downloads and fresh-Worker recovery from the saved file only"
   }
 }

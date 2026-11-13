@@ -1,5 +1,48 @@
 # Migration session checkpoint
 
+## Protected report delivery verified; continue XLSX writing (2026-11-13)
+
+Continuous website/PWA implementation remains active. Based on **0b1099f** on
+**feature/schedule-timing**; frontend/shared/hosted migrations are
+**0.0.131 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [delivery evidence](evidence/06.4-report-delivery.md) records **2,885 units/
+253 files**, **280 pure files at per-file four-metric 100%**, **1,377 platform
+integrations**, **78 components**, **34 Chromium/WebKit download cases** and
+**twenty mutation/recovery smoke cases**. Inventory is **1,706 handwritten files**.
+Both engines save the fixed report filename and recover all 65,537 or 16,777,217
+plaintext bytes using only the saved protected identity and passphrase in a fresh
+Worker. Independent ZIP CRCs, full hashes, staging cleanup and consumed URLs pass.
+Receipts and bindings remain under `.local/report-delivery/`. D1529 closes a
+fixture synchronization error; D1528 logs an unchanged acknowledgment-input
+candidate. D1519/D1520 retain mounted obligations and D1518 remains separate.
+
+**Exact next action:** implement the retained XLSX writer, then mount
+Planner/History XLSX/CSV exports using the prepared report tables and verified
+archive/delivery owners. Review maintenance, licensing, transitive security,
+browser behavior and bundle impact before installing the spreadsheet dependency.
+Preliminary registry/isolated-install review is under `.local/report-xlsx/`:
+ExcelJS 4.4.0 remains the stable MIT release; its browser writer retains a complete
+workbook in memory. The isolated dependency audit finds one UUID advisory; assess
+the actual used API and compatible resolution before adopting the dependency.
+No spreadsheet dependency has been added to the project yet.
+
+Preserve typed user strings, exact large money and complete captured History
+searches. Do not silently truncate unsupported workbook values. Every download
+uses protected report packaging; there is no plaintext bypass. The feature must
+capture its existing read permissions and retain the session lifetime through
+delivery, always disposing the archive owner and terminating its Worker. The
+allowlisted `kind: "report"` selects the fixed filename; omitted kinds continue
+to mean backup. PDF consumers retain their assigned feature scope.
+
+Continue A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10
+after report exports. Next unused defect is **D1530**. GCP and deferred desktop
+checks are not blockers. Build-owning graphs, generated-output readers and
+coverage run sequentially. Do not rerun earlier one-shot finalizers or the
+current delivery binding after this slice is committed. Commit verified slices
+with the neutral project identity and continue immediately; no remote, push,
+publication or production deployment is authorized.
+
 ## Protected report packaging verified; continue single-use delivery (2026-11-13)
 
 Continuous website/PWA implementation remains active. Based on **7ce9baa** on

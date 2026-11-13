@@ -1,5 +1,17 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.4 single-use report delivery](evidence/06.4-report-delivery.md) adds an
+explicit report profile with a fixed generic ZIP name while preserving existing
+backup offers. Both browser engines save and independently recover small and
+16 MiB protected reports; all **34 native download cases**, **2,885 units**,
+**1,377 platform integrations**, **78 components** and **twenty smoke cases**
+pass. All **280 pure files** reach per-file four-metric 100%. Frontend advances
+to **0.0.131**, with migrations **0152 / 0153** unchanged. D1529 closes a fixture
+synchronization error; D1528 records a separate unchanged mutable-input candidate.
+Continue XLSX writing and mounted Planner/History XLSX/CSV controls. D1519/D1520
+retain mounted obligations, and Phase 06.4 stays In progress without advancing
+a whole acceptance row.
+
 The [06.4 protected report packaging](evidence/06.4-report-package.md) adds
 bounded encrypted staging, complete hashes, strict ZIP assembly and full native
 readback. All **2,884 units/253 files**, **280 pure files at per-file four-metric

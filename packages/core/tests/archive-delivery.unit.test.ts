@@ -8,6 +8,7 @@ import {
   matchesArchiveDeliveryClient,
   archiveDeliveryChunkBytes,
   archiveDeliveryFilename,
+  archiveDeliveryAttachmentName,
   archiveDeliveryOfferSchema,
   archiveDeliveryRequestSchema,
   archiveDeliveryReplySchema,
@@ -22,6 +23,47 @@ const id = "00000000-0000-4000-8000-000000000001",
   other = "00000000-0000-4000-8000-000000000002";
 const offer = { id, bytes: 65539 };
 describe("bounded one-use archive delivery protocol", () => {
+  it("allows only fixed protected ZIP profiles while preserving legacy backup offers", () => {
+    expect(archiveDeliveryAttachmentName(offer)).toBe(
+      "essential-budget-backup.zip",
+    );
+    expect(archiveDeliveryAttachmentName({ ...offer, kind: "backup" })).toBe(
+      "essential-budget-backup.zip",
+    );
+    const report = { ...offer, kind: "report" };
+    expect(archiveDeliveryAttachmentName(report)).toBe(
+      "essential-budget-report.zip",
+    );
+    expect(archiveDeliveryOfferSchema.parse(report)).toEqual(report);
+    expect(
+      archiveDeliveryRegistrationSchema.parse({
+        ...report,
+        operation: "archive-download",
+      }),
+    ).toEqual({ ...report, operation: "archive-download" });
+    for (const patch of [
+      { kind: "csv" },
+      { kind: "../private.zip" },
+      { kind: null },
+      { filename: "private.csv" },
+      { mediaType: "text/html" },
+      { kind: "report", filename: "private.zip\r\nContent-Type: text/html" },
+    ])
+      expect(() =>
+        archiveDeliveryAttachmentName({ ...offer, ...patch }),
+      ).toThrow();
+    expect(nextArchiveDeliveryRange(report, 65536)).toEqual({
+      offset: 65536,
+      length: 3,
+    });
+    expect(
+      requireArchiveDeliveryRequest(
+        { id, operation: "complete" },
+        report,
+        65539,
+      ).operation,
+    ).toBe("complete");
+  });
   it("plans only safe contiguous bounded reads and exact completion", () => {
     expect(archiveDeliveryChunkBytes).toBe(65536);
     expect(archiveDeliveryFilename).toBe("essential-budget-backup.zip");

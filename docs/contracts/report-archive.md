@@ -3,7 +3,8 @@
 The report profile is separate from a complete recovery set. Its metadata and
 strict ZIP structure live in `packages/core/src/report-archive.ts` and
 `packages/core/src/report-zip.ts`. Platform effects now stage encrypted documents,
-package them and verify full readback. Mounted delivery remains pending.
+package them and verify full readback. The single-use download protocol supports
+the report profile; mounted Planner/History controls remain pending.
 The [streaming document encryption](report-encryption.md)
 and [report table](report-table.md) contracts describe the preceding boundaries.
 
@@ -102,6 +103,26 @@ caller must always dispose the owner and terminate its Worker, including when
 native cleanup cannot yet be confirmed. Session invalidation makes a retained
 source unreadable.
 
+## Single-use delivery
+
+The strict archive offer admits an optional `kind` of `backup` or `report`.
+Omitted kinds preserve existing backup offers. The service captures this profile
+before asynchronous client validation, selecting only the fixed backup or report
+ZIP filename. Caller-selected filenames, MIME types and unsupported kinds are
+rejected. All responses use `application/zip`, an exact content length,
+`no-store` and `nosniff`.
+
+Report offers use the existing same-origin, live-window registration and opaque
+single-use capability. Cross-window requests, ranges and unsupported methods
+remain forbidden. Sequential reads remain bounded to 65,536 bytes; consuming,
+expired and completed capabilities cannot start another download. Cancellation,
+session invalidation and Worker replacement retain existing cleanup behavior.
+The verified archive owner stays live through delivery and is then disposed.
+
+This protocol does not grant permission to export a feature's financial rows.
+The mounted consumer must capture authorized data and keep its user/session
+lifetime valid throughout preparation and delivery.
+
 ## Independent recovery
 
 The separate age command can use the encrypted `key.age` as an identity file and
@@ -121,5 +142,7 @@ synthetic ZIP is a framing fixture, not an encrypted report or a recovery set.
 Its CRC validation does not claim completed report delivery or decryption.
 Separate [platform evidence](../plans/migration/evidence/06.4-report-package.md)
 records actual native storage, failure cleanup, independent protected-identity
-decryption and full document hashes. The single-use download profile and mounted
-Planner/History controls remain separate pending consumers.
+decryption and full document hashes. The
+[delivery evidence](../plans/migration/evidence/06.4-report-delivery.md) records
+actual saved files and fresh-Worker recovery. Mounted Planner/History controls
+remain pending consumers.

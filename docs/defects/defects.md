@@ -1,5 +1,17 @@
 # Open defects
 
+## D1528: Browser delivery acknowledgment rereads a mutable caller offer
+
+Source review during report delivery finds that
+`packages/platform/src/browser-archive-delivery.ts` captures its registration
+message before waiting for the current Worker, but validates the later reply
+against the original `value` argument. Mutating that object's identifier or
+making it malformed while registration is pending can invalidate an otherwise
+valid acknowledgment. The service-side profile capture is separate and covered
+by a mutation regression in this slice. No unauthorized disclosure is established.
+This is an unchanged client-boundary candidate, not a reproduced browser failure;
+investigate and capture the acknowledgment input under a separate authorized fix.
+
 ## D1520: Retained Planner CSV replaces zero amounts with empty cells
 
 Read-only preparation for encrypted reporting extracts the unchanged Planner CSV

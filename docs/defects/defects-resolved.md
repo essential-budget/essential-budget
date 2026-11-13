@@ -1,5 +1,21 @@
 # Resolved defects
 
+## D1529: Service capture regression releases a lookup before the fixture starts it
+
+The first full platform run for report delivery has 1,376 passes and one failure.
+The new mutable-registration regression calls its deferred resolver before the
+service's asynchronous client lookup has initialized that resolver, producing
+`TypeError: release is not a function`. Preserve
+`.local/report-delivery/integration.log`. This is a fixture synchronization error;
+the test has not yet exercised its intended pending-lookup boundary. Wait for an
+explicit lookup-start signal before mutating and resolving the input.
+
+Resolution (2026-11-13): the fixture awaits an explicit lookup-start promise
+before changing the registration and releasing the deferred client. All thirty
+focused delivery cases and 1,377 full platform cases pass. The assertion still
+requires the original report filename and complete byte sequence; no production
+behavior, timing threshold or expected value is weakened.
+
 ## D1527: Draft report cleanup can replace an earlier packaging failure
 
 The first full report-packaging static graph flags a throw inside the encrypted

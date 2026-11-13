@@ -192,6 +192,18 @@ const probe = {
   },
   start: (runId: string, large = false, slow = false) =>
     run({ operation: "export", runId, large, slow }),
+  startReport: (runId: string, large = false) =>
+    run({ operation: "report-export", runId, large }),
+  recoverReport: (large = false) => {
+    const file = document.getElementById("saved")?.files?.item(0);
+    if (!file) throw new Error("Missing saved report fixture file");
+    return run({
+      operation: "report-recover",
+      runId: crypto.randomUUID(),
+      large,
+      file,
+    });
+  },
   done: () => completed,
   cancel: () => worker?.postMessage("cancel"),
   terminate: () => stop?.(),

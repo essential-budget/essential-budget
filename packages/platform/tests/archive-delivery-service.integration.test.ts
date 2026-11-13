@@ -22,8 +22,17 @@ function setup(
   const configuration = { scope, client: lookup, signal: owner.signal };
   const service = createArchiveDeliveryService(configuration);
   const cleanups: (() => void)[] = [];
-  function offer(n = 1, actor: unknown = client(n), input?: unknown) {
-    const value = { id: id(n), bytes: 65539 },
+  function offer(
+    n = 1,
+    actor: unknown = client(n),
+    input?: unknown,
+    kind?: "backup" | "report",
+  ) {
+    const value = {
+        id: id(n),
+        bytes: 65539,
+        ...(kind === undefined ? {} : { kind }),
+      },
       data = new Uint8Array(value.bytes).fill(n);
     const producer = new MessageChannel(),
       ack = new MessageChannel(),
@@ -122,55 +131,102 @@ describe("one-use service-worker archive delivery", () => {
     }
   });
 
-  it("binds a live window, returns noncacheable exact bytes and consumes the capability once", async () => {
-    const h = setup();
+  it.each([undefined, "backup", "report"] as const)(
+    "binds a live window and consumes a %s offer with exact noncacheable bytes once",
+    async (kind) => {
+      const h = setup();
+      try {
+        const offer = h.offer(1, client(), undefined, kind);
+        expect(await offer.acknowledged).toEqual({
+          id: offer.value.id,
+          state: "registered",
+          url: offer.url,
+        });
+        expect(
+          h.service.respond(new Request(offer.url), "other-client")?.response
+            .status,
+        ).toBe(403);
+        expect(
+          h.service.respond(
+            new Request(offer.url, { method: "POST" }),
+            "client-1",
+          )?.response.status,
+        ).toBe(405);
+        expect(
+          h.service.respond(
+            new Request(offer.url, { headers: { range: "bytes=1-" } }),
+            "client-1",
+          )?.response.status,
+        ).toBe(416);
+        const response = h.service.respond(new Request(offer.url), "client-1")!;
+        expect(response.response.status).toBe(200);
+        expect(response.response.headers.get("content-type")).toBe(
+          "application/zip",
+        );
+        expect(response.response.headers.get("content-disposition")).toBe(
+          kind === "report"
+            ? 'attachment; filename="essential-budget-report.zip"'
+            : 'attachment; filename="essential-budget-backup.zip"',
+        );
+        expect(response.response.headers.get("content-length")).toBe(
+          String(offer.data.length),
+        );
+        expect(response.response.headers.get("cache-control")).toBe("no-store");
+        expect(
+          h.service.respond(new Request(offer.url), "client-1")?.response
+            .status,
+        ).toBe(410);
+        expect(new Uint8Array(await response.response.arrayBuffer())).toEqual(
+          offer.data,
+        );
+        await response.finished;
+        await offer.registration;
+        expect(await offer.source).toBe("delivered");
+        expect(
+          h.service.respond(new Request(offer.url), "client-1")?.response
+            .status,
+        ).toBe(404);
+      } finally {
+        h.close();
+      }
+    },
+  );
+  it("captures the report profile before waiting for the live window lookup", async () => {
+    let release!: (value: unknown) => void;
+    let lookupStarted!: () => void;
+    const started = new Promise<void>((resolve) => {
+      lookupStarted = resolve;
+    });
+    const h = setup(
+      () =>
+        new Promise((resolve) => {
+          release = resolve;
+          lookupStarted();
+        }),
+    );
+    const registration = {
+      id: id(1),
+      bytes: 65539,
+      kind: "report",
+      operation: "archive-download",
+    };
     try {
-      const offer = h.offer();
-      expect(await offer.acknowledged).toEqual({
-        id: offer.value.id,
-        state: "registered",
-        url: offer.url,
-      });
-      expect(
-        h.service.respond(new Request(offer.url), "other-client")?.response
-          .status,
-      ).toBe(403);
-      expect(
-        h.service.respond(
-          new Request(offer.url, { method: "POST" }),
-          "client-1",
-        )?.response.status,
-      ).toBe(405);
-      expect(
-        h.service.respond(
-          new Request(offer.url, { headers: { range: "bytes=1-" } }),
-          "client-1",
-        )?.response.status,
-      ).toBe(416);
+      const offer = h.offer(1, client(), registration, "report");
+      await started;
+      registration.kind = "backup";
+      registration.bytes = 1;
+      release(client());
+      expect(await offer.acknowledged).toMatchObject({ state: "registered" });
       const response = h.service.respond(new Request(offer.url), "client-1")!;
-      expect(response.response.status).toBe(200);
-      expect(response.response.headers.get("content-type")).toBe(
-        "application/zip",
-      );
       expect(response.response.headers.get("content-disposition")).toBe(
-        'attachment; filename="essential-budget-backup.zip"',
+        'attachment; filename="essential-budget-report.zip"',
       );
-      expect(response.response.headers.get("content-length")).toBe(
-        String(offer.data.length),
-      );
-      expect(response.response.headers.get("cache-control")).toBe("no-store");
-      expect(
-        h.service.respond(new Request(offer.url), "client-1")?.response.status,
-      ).toBe(410);
       expect(new Uint8Array(await response.response.arrayBuffer())).toEqual(
         offer.data,
       );
       await response.finished;
       await offer.registration;
       expect(await offer.source).toBe("delivered");
-      expect(
-        h.service.respond(new Request(offer.url), "client-1")?.response.status,
-      ).toBe(404);
     } finally {
       h.close();
     }
@@ -355,30 +411,36 @@ describe("one-use service-worker archive delivery", () => {
       h.close();
     }
   });
-  it("forwards response cancellation and service lifetime cancellation to the source", async () => {
-    for (const direct of [true, false]) {
-      const h = setup();
-      try {
-        const offer = h.offer();
-        await offer.acknowledged;
-        const response = h.service.respond(new Request(offer.url), "client-1")!;
-        const reader = response.response.body!.getReader();
-        await reader.read();
-        if (direct) await reader.cancel();
-        else {
-          h.owner.abort();
-          await expect(reader.read()).rejects.toMatchObject({
-            code: "cancelled",
-          });
+  it.each(["backup", "report"] as const)(
+    "forwards response and lifetime cancellation for %s",
+    async (kind) => {
+      for (const direct of [true, false]) {
+        const h = setup();
+        try {
+          const offer = h.offer(1, client(), undefined, kind);
+          await offer.acknowledged;
+          const response = h.service.respond(
+            new Request(offer.url),
+            "client-1",
+          )!;
+          const reader = response.response.body!.getReader();
+          await reader.read();
+          if (direct) await reader.cancel();
+          else {
+            h.owner.abort();
+            await expect(reader.read()).rejects.toMatchObject({
+              code: "cancelled",
+            });
+          }
+          await response.finished;
+          await offer.registration;
+          expect(await offer.source).toBe("cancelled");
+        } finally {
+          h.close();
         }
-        await response.finished;
-        await offer.registration;
-        expect(await offer.source).toBe("cancelled");
-      } finally {
-        h.close();
       }
-    }
-  });
+    },
+  );
   it("captures the original scope, lookup function and lifetime before callers mutate their configuration", async () => {
     const h = setup();
     try {
