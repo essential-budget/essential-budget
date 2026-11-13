@@ -1,5 +1,51 @@
 # Migration session checkpoint
 
+## History deletion contract verified; continue atomic storage (2026-11-13)
+
+Implementation is based on **fd65760** on **feature/schedule-timing**. Continuous
+website/PWA implementation remains active in Phase 06.4. Frontend/shared/hosted
+migrations remain **0.0.133 / 0152 / 0153**.
+
+The [deletion preparation evidence](evidence/06.4-history-deletion-intent.md)
+records **2,950 units/257 files**, **285 pure files at per-file four-metric 100%**,
+**1,448 platform integrations**, **82 components**, **seventeen static/build tasks**
+and **twenty mutation/recovery smoke cases**. Inventory is **1,739 handwritten
+files**. D1552 closes with the original failed static receipt preserved. Next unused
+defect is **D1553**. Evidence and bindings are under
+`.local/history-deletion-contract/`. The inactive regenerable build cache was
+cleared after its graph completed; retained evidence remains intact. Check local
+disk headroom before large subsequent graphs.
+
+**Exact next action:** record this verified shared dependency locally, then
+implement atomic A119/T0106 History deletion. The command is `history.delete`,
+pinned to original History version and budget revision; its strict response is one
+History tombstone, no replacement entities, and exactly the next revision. The
+original archive remains private durable context and never enters the RPC.
+Existing History inspection supplies complete actual payment records. The new
+shared preparation permits detached history and rejects protected payments.
+
+Current `schedule_positions.history_id` is non-null with a restrictive membership
+foreign key; the complete budget read requires matching History for every closed
+marker. Transactions and receipts also restrict deletion. Introduce an explicit
+representation for a closed occurrence after its History is removed, preserving
+strong checks for other closed markers and compatibility with complete backup
+formats. Merely removing links or deleting the marker would reopen occurrences.
+Eligible actual payments must keep identities and financial effects while becoming
+ineligible for open reads or future reference cleanup/re-archival. Hidden receipt,
+posting and import links must fail atomically. Preserve current grants, identity
+and budget lock order, after-wait authority checks, exact retries and full budget
+invalidation. Do not treat receipt correlation as proof of financial effects.
+
+Then finish adapter dispatch, durable mutation ownership and mounted bilingual
+confirmation with actual SQL and browser evidence. A119/T0106 remain open. Continue
+A094/A095, exact T0088/T0111 mappings and D1437 afterward, retaining banking-dependent
+B09/B10. No whole acceptance row advances here.
+
+Build graphs, generated-output readers and coverage remain sequential; do not rerun
+old one-shot bindings at a new HEAD. Continue immediately after verified commits.
+GCP and desktop stay deferred, not blockers. No remote, publication or production
+deployment is authorized.
+
 ## Mounted report exports verified; continue manual/bulk scope (2026-11-13)
 
 Implementation is based on **5771bec** on **feature/schedule-timing**. Continuous

@@ -1,5 +1,21 @@
 # Resolved defects
 
+## D1552 — History deletion command extraction retains an unused local binding
+
+The first History deletion contract static graph passes one of six started tasks
+before the core lint gate rejects the unused `_baseline` destructuring binding
+in `history-deletion.ts`. All 28 focused behavioral cases already pass. The RPC
+boundary still excludes the original archive, but its implementation must satisfy
+the unchanged unused-variable rule. Preserve
+`.local/history-deletion-contract/static-first.log` (4.674s). Replace the unused
+binding with explicit command-field selection, then rerun the complete static
+and coverage gates before resolving this finding.
+
+Resolution: explicit selection returns only the six validated command fields.
+The unchanged lint rule passes in the seventeen-task static graph; all 2,950
+unit cases pass and both new modules meet per-file four-metric 100% coverage.
+The original failure remains retained. No command or test boundary was weakened.
+
 ## D1551: Draft export evidence reused an existing report evidence filename
 
 The new mounted-export evidence draft initially used `06.4-report-ui.md`, which

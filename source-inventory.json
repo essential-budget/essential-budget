@@ -6942,5 +6942,17 @@
   "packages/platform/probes/report-document-recovery-fixture.ts": {
     "kind": "fixture",
     "reason": "Synthetic saved reports are independently decrypted from ZIP plus passphrase and checked against all manifest hashes; full buffers are excluded from production."
+  },
+  "packages/core/src/history-deletion.ts": {
+    "kind": "pure",
+    "reason": "Strict explicit History deletion schemas, original archive preparation and committed receipt correlation."
+  },
+  "packages/core/src/history-deletion-context.ts": {
+    "kind": "pure",
+    "reason": "Strict explicit History deletion schemas, original archive preparation and committed receipt correlation."
+  },
+  "packages/core/tests/history-deletion.unit.test.ts": {
+    "kind": "test",
+    "reason": "History deletion preparation, immutable original context, strict identity and protected-payment boundary tests."
   }
 }

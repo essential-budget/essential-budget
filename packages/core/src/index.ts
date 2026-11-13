@@ -41,6 +41,8 @@ export * from "./history-presentation.js";
 export * from "./history-search-pages.js";
 export * from "./history-search-query.js";
 export * from "./history-undo.js";
+export * from "./history-deletion.js";
+export * from "./history-deletion-context.js";
 export * from "./history-view.js";
 export * from "./occurrence-resolution.js";
 export * from "./category-order.js";

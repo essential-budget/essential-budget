@@ -1,5 +1,16 @@
 # Migration execution guide
 
+The [06.4 explicit History deletion preparation](evidence/06.4-history-deletion-intent.md)
+pins the original complete archive and reviewed revision, rejects protected or
+mismatched payments and correlates the exact committed tombstone. All **2,950 units**,
+**285 pure files at per-file four-metric 100%**, **1,448 platform integrations**,
+**82 components**, **seventeen static/build tasks** and **twenty mutation/recovery
+smoke cases** pass. D1552 closes the corrected unused binding. Versions remain
+**0.0.133 / 0152 / 0153**. Continue atomic deletion with preserved closed positions,
+backup/restore, mutation ownership and bilingual confirmation. A119/T0106 and
+Phase 06.4 remain In progress; no whole acceptance row advances. Website/PWA
+implementation continues.
+
 The [06.4 mounted report exports](evidence/06.4-report-export-ui.md) now provide
 protected Planner/History CSV and XLSX downloads for readable viewers, editors
 and owners. Complete filtered captures, visible columns, bilingual exact values,
