@@ -1,5 +1,53 @@
 # Migration session checkpoint
 
+## Atomic History deletion verified; continue client ownership (2026-11-13)
+
+Implementation is based on **ade2314** on **feature/schedule-timing**. Continuous
+website/PWA implementation remains active in Phase 06.4. Frontend/shared/hosted
+versions are **0.0.133 / 0156 / 0155**.
+
+The [atomic deletion evidence](evidence/06.4-history-deletion-sql.md) records
+**702 actual database cases/seventeen files**, **2,963 units/258 files**, **285 pure
+files at per-file four-metric 100%**, **1,448 platform integrations**, **82
+components**, **seventeen static/build tasks** and **twenty mutation/recovery smoke
+cases**. Inventory is **1,747 handwritten files**. D1557 through D1563 close with
+original failures retained. Next unused defect is **D1564**. Evidence and bindings
+are under `.local/history-delete/`; the initial broad database failure is retained
+alongside the corrected complete run.
+
+**Exact next action:** record this verified SQL dependency locally, then compose
+`history.delete` through the shared data adapter and durable mutation owner.
+`public.fn_history_delete(jsonb)` already validates the strict six-field command,
+checks current authority before replay and after waits, pins History/scope versions,
+refuses protected dependencies and returns exactly one versioned History tombstone.
+The same transaction preserves account state, detaches actual manual payments,
+retains closed ordinals and publishes one complete budget invalidation.
+
+A shared private predicate now supports later planned-amount/timing edits without
+admitting unknown legacy orphans. Both helper bodies are verified against their
+latest committed `0143` definitions; do not copy superseded migration definitions.
+Actual deletion, Undo/payment/revocation races, later removal and captured native
+recovery all pass. Raw local/hosted catalogs and exhaustive routine ownership/grants
+are reconciled, including eight previously omitted Phase 06.4 entries.
+
+Inspect existing `occurrence-write.ts`, `occurrence-state.ts`,
+`occurrence-collection.ts`, `budget-occurrence-collection.ts` and
+`occurrence-journal.ts` before extending ownership. Keep original private archive
+context out of the RPC, preserve exact uncertain retries and require explicit fresh
+review after conflicts. A tombstone-only receipt must trigger complete reload;
+do not manufacture canonical flow/payment timestamps. Then compose the bilingual
+StandardModalLayout confirmation through existing History inspection/Undo
+foundations. Key the dialog lifetime to the exact target and scope. Advance the
+frontend version when the UI ships. No mounted deletion or complete A119/T0106
+acceptance is claimed yet.
+
+Continue A094/A095, exact T0088/T0111 mappings and D1437 afterward, retaining
+banking-dependent B09/B10. Website/PWA remains ahead of desktop; GCP and deferred
+desktop checks are not blockers. Keep build/test graphs and generated-output
+readers sequential, preserve all evidence and check local disk headroom. Retire
+one-shot bindings after committing and continue directly to the next dependency.
+No remote, public hosting or production deployment is authorized.
+
 ## Closed History positions verified; continue public deletion (2026-11-13)
 
 Implementation is based on **9d2320a** on **feature/schedule-timing**. Continuous

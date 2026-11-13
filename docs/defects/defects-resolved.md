@@ -1,5 +1,115 @@
 # Resolved defects
 
+## D1563 — Draft timing replacement uses a superseded helper definition
+
+The broader deletion regression run exposes three failures in the existing
+47-case schedule amount suite: mixed timing/amount refresh, old-value archival
+and extended Undo behavior. The draft replacement was based on migration `0142`,
+but `0143` already changed the same helper to validate the reviewed timing exactly
+and support separately reviewed amount and timing changes together. Preserve
+`.local/history-delete/database-broad.log`. Rebase the replacement on the latest
+committed definition, preserve its existing checks and behavior, and add only the
+explicit removed-payment admission. The completed broad graph has 587 passes
+and three failures in 330.37s (5m30.654s graph); it is not a passing broad result.
+The old mixed-save assertions must pass
+unchanged before this dependency is verified.
+
+Resolution (2026-11-13): Both replacements use the latest committed 0143 definitions. Source review proves that their only body changes admit the shared explicit removed-payment predicate. All three original mixed-save/Undo failures and the full 702-case database gate pass; the failing broad receipt is preserved. See
+[atomic deletion evidence](../plans/migration/evidence/06.4-history-deletion-sql.md).
+
+## D1562 — Planned amount review also refuses preserved removed-History payments
+
+Review of migration `0143` finds the same legacy-orphan predicate in the amount
+review helper. Its existing refusal cannot distinguish fully detached manual
+payments at explicit removed-History markers. The new lifecycle controls must
+exercise amount-only and combined amount/timing edits after deletion before
+changing this helper. Preserve the unknown-orphan refusal and all financial and
+closure checks; share the precise removed-payment predicate between both helpers.
+
+The two new amount-only/combined controls both reproduce `EB_DEPENDENCY_CONFLICT`
+with 41 unrelated cases intentionally unselected. Preserve
+`.local/history-delete/amount-lifecycle-negative.log`.
+
+Resolution (2026-11-13): A single private stored-state predicate is shared by timing and amount review. Amount-only and combined post-deletion edits preserve closed ordinals, actual payment values and account state; unknown orphan refusal remains. The final database gate passes all controls. See
+[atomic deletion evidence](../plans/migration/evidence/06.4-history-deletion-sql.md).
+
+## D1561 — Deletion fixture exports two values used only inside its module
+
+The first deletion static graph passes eleven of seventeen tasks before the
+unchanged unused-export gate rejects `category` and `tables` in the shared deletion
+fixture. Preserve `.local/history-delete/static-first.log` (18.27s). Keep these
+fixture details private to their module and rerun the complete gate; no runtime
+behavior, test expectation or unused-code rule needs to change.
+
+Resolution (2026-11-13): The category and table list are private fixture constants. The unchanged unused-export rule passes in the complete seventeen-task final static graph; no assertions or rules are relaxed. See
+[atomic deletion evidence](../plans/migration/evidence/06.4-history-deletion-sql.md).
+
+## D1560 — Resource inventory omits eight previously implemented Phase 06.4 routines
+
+Catalog review finds eight routines present in the access matrix but absent from
+`supabase/resource-inventory.json`: the History search validator/read, archived
+transaction read, occurrence save validator/apply/public command and occurrence
+move validator/public command. The omission already exists at `ade2314`. The
+baseline gate requires exhaustive routine ownership and grants; a dedicated run
+will establish its actual failures before reconciliation. These are existing
+Phase 06.4 dependencies of the current deletion command's catalog verification.
+No runtime behavior or authorization change is proposed by this inventory repair.
+
+The first baseline run passes four cases and fails four in 6.90s: exhaustive
+routine ownership and grants show the eight omissions; two raw catalog checks
+also identify the new deletion signatures before their planned type regeneration.
+Preserve `.local/history-delete/catalog-first.log`. Reconcile existing routine
+ownership, generate both actual catalogs and repeat the unchanged baseline gate.
+
+Resolution (2026-11-13): All eight prior Phase 06.4 routines have their existing grants and actual test owners recorded. Both actual catalogs are regenerated, including the new deletion and private predicate signatures. Exhaustive ownership, grants and raw-type checks pass in the final database gate. See
+[atomic deletion evidence](../plans/migration/evidence/06.4-history-deletion-sql.md).
+
+## D1559 — Later timing review treats explicitly removed History payments as unknown legacy orphans
+
+The lifecycle control reproduces a dependency refusal after successful explicit
+History deletion when preserved actual payments exist. The same timing change
+without payments succeeds. The existing timing guard correctly refuses unknown
+legacy detached payments, but does not recognize the new explicit removed-position
+marker and fully detached manual payments. Preserve
+`.local/history-delete/database-lifecycle-negative.log`. Admit only that precise
+new representation, keep the original closed marker through the timing change,
+and retain legacy orphan refusal, payment identity, balance and archive assertions.
+
+Resolution (2026-11-13): Later timing review recognizes only the explicit removed marker and fully detached applied manual payment representation. Unknown legacy orphan refusal remains; all timing lifecycle and regression cases pass. See
+[atomic deletion evidence](../plans/migration/evidence/06.4-history-deletion-sql.md).
+
+## D1558 — Deletion clears a closure link while immediate constraints still see History
+
+After correcting the request variable, the second deletion graph passes 18 cases
+and fails fifteen in 11.59s with `EB_REMOVED_HISTORY_POSITION`. The fixture checks
+its initial graph with immediate constraints, exposing an intermediate null marker
+before the associated History row is removed. Preserve
+`.local/history-delete/database-second.log`. Replace the exact owned marker inside
+the same guarded transaction: remove its old FK, remove History, then recreate the
+same closed ordinal with no History link. No open state may commit, and the same
+immediate-constraint, rollback and balance assertions must pass unchanged.
+
+Resolution (2026-11-13): The exact owned marker is removed and re-created around History removal within the same guarded transaction. Immediate constraints, unchanged balances and late-receipt rollback pass without committing an open state. See
+[atomic deletion evidence](../plans/migration/evidence/06.4-history-deletion-sql.md).
+
+## D1557 — Initial History deletion database cases fail before semantic verification
+
+The first public deletion graph passes five cases and fails 28 of 33 in 12.12s.
+The disposable database boundary deliberately hides raw SQL diagnostics, so the
+initial receipt establishes failure but not a unique cause. Preserve
+`.local/history-delete/database-first.log`. Add bounded synthetic SQLSTATE/message
+diagnostics, identify the implementation and fixture causes, and retain balance,
+closure, authorization, exact replay and rollback expectations unchanged. This
+public command is not verified or mounted.
+
+Diagnostic follow-up: the same 28 cases fail with SQLSTATE 42P01 because the draft
+qualifies a local request variable with the function name, which is not its block
+label. Rename the local to the established unambiguous mutation-request form and
+repeat the semantic tests. Preserve `database-diagnostic.log`.
+
+Resolution (2026-11-13): The local request variable is renamed unambiguously. Strict input, canonical replay and all authorized deletion cases pass in the final 702-case database gate; the initial and diagnostic failures remain retained. See
+[atomic deletion evidence](../plans/migration/evidence/06.4-history-deletion-sql.md).
+
 ## D1556 — New closure migrations are missing from source classification
 
 The first closure static graph stops after 227ms with no completed tasks because

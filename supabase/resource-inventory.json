@@ -1921,6 +1921,61 @@
       "name": "eb_private.fn_guard_removed_history_position",
       "test": "scripts/tests/history-closure.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "public.fn_history_delete",
+      "test": "scripts/tests/history-deletion.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_history_delete_input",
+      "test": "scripts/tests/history-deletion.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_apply_occurrence_save",
+      "test": "scripts/tests/occurrence-save.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_occurrence_save_input",
+      "test": "scripts/tests/occurrence-save.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_occurrence_save",
+      "test": "scripts/tests/occurrence-save.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_occurrence_move_input",
+      "test": "scripts/tests/occurrence-move.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_occurrence_move",
+      "test": "scripts/tests/occurrence-move.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_history_search_input",
+      "test": "scripts/tests/history-search.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_history_search_read",
+      "test": "scripts/tests/history-search.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_history_transactions_read",
+      "test": "scripts/tests/history-transactions.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_removed_history_payment",
+      "test": "scripts/tests/history-deletion.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

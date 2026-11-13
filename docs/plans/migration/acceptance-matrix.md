@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [06.4 atomic History deletion dependency](evidence/06.4-history-deletion-sql.md)
+implements current-authority checks, exact replay, unchanged balances and preserved
+actual payments/closed ordinals. Later amount/timing edits and schedule/flow removal
+retain those effects. All **702 database cases/seventeen files**, **2,963 units**,
+**285 pure files at per-file four-metric 100%**, **1,448 platform integrations**,
+**82 components**, **seventeen static/build tasks** and **twenty mutation/recovery
+smoke cases** pass. D1557 through D1563 close with original failures retained.
+Versions are **0.0.133 / 0156 / 0155**. Continue adapter dispatch, durable exact
+retry ownership and bilingual mounted confirmation. A119/T0106 and Phase 06.4
+remain In progress; no whole acceptance row advances. Website/PWA remains active.
+
 The [06.4 removed-History closure dependency](evidence/06.4-history-closure.md)
 preserves closed ordinals without fabricating History, rejects concurrent live
 History at removed positions and recovers the state through content version 3.

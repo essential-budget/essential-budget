@@ -4,6 +4,15 @@ Status: G1 inventory established in slice 01.2 on 2026-10-16. The [phase 02.1 st
 
 ## Financial collection reads
 
+Shared migration `0156` adds the private strict History deletion validator and
+authenticated atomic command. Existing actor/budget guards, exhaustive resource
+ownership, hosted grants and both raw catalogs cover the new signatures. Its timing
+and amount helpers share a private predicate for explicit removed-History manual
+payments without relaxing legacy orphan refusal. Eight earlier Phase 06.4 routine ownership entries are reconciled
+with their existing grants and actual tests. See the
+[deletion contract](history-deletion.md); adapter ownership and mounted delivery
+remain pending.
+
 Shared migration `0154` makes `schedule_positions.history_id` nullable for explicit
 History removal and adds one private serialized deferred invariant. Linked markers
 retain their composite foreign key. Complete flow reads expose a nonempty
@@ -11,7 +20,7 @@ retain their composite foreign key. Complete flow reads expose a nonempty
 requires the corresponding History to be absent. Hosted migration `0155` advances
 new budget captures to content version 3 while preserving older immutable captures
 and strict version-1/version-2 row codecs. Both generated catalogs, resource/access
-inventories and portable dispositions include the change. Public deletion dispatch
+inventories and portable dispositions include the change. Client deletion dispatch
 remains pending; see the [deletion contract](history-deletion.md).
 
 Shared migration `0123` adds three budget-authorized account/category/flow read

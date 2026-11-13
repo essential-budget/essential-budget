@@ -1,8 +1,8 @@
 # Explicit History deletion
 
-Status: shared preparation and the closed-position storage/recovery dependency
-are implemented. The public atomic deletion command, adapter dispatch, durable
-mutation ownership and mounted confirmation remain pending. This contract does
+Status: shared preparation, closed-position storage/recovery and the public atomic
+deletion command are implemented. Adapter dispatch, durable mutation ownership
+and mounted confirmation remain pending. This contract does
 not establish a working deletion control or complete A119/T0106 acceptance.
 
 ## Retained behavior
@@ -41,8 +41,8 @@ revision must leave room for one safe integer successor.
 budget identity and no replacement entities. `matchesHistoryDeletionReceipt`
 requires the exact request, budget and History identities and exactly the next
 History version and budget revision. This matches the intended one-transaction
-scope invalidation. Receipt correlation establishes identity and sequencing; the
-pending SQL tests must independently establish financial and authorization effects.
+scope invalidation. Receipt correlation establishes identity and sequencing.
+The executed database tests independently verify financial and authorization effects.
 
 Read preparation does not grant mutation permission. The mounted owner must use
 the current session capability and committed database response, retain the exact
@@ -73,28 +73,52 @@ schema. Migration `0155` advances only new captures; unfinished old catalogs and
 their captured payloads keep their original version. See
 [portable recovery formats](portable-backups.md#budget-grouping-and-content-versions).
 
-## Required atomic command
+## Atomic command
 
-Transactions and receipts retain restrictive History references. The pending
-command must use the new closure representation without simply deleting the marker
-or leaving payments eligible for live occurrence work.
+Shared migration `0156` exposes `public.fn_history_delete(jsonb)` only to the
+applicable authenticated runtime role. Its private validator accepts exactly the
+six shared command fields and canonicalizes integral version numbers. The existing
+identity guard and current mutation actor prerequisite run first. Budget edit or
+owner authority is checked before and after acquiring the budget guard, including
+before returning a stored receipt. An existing request ID can return only its
+original canonical command's receipt.
 
-The command must acquire the established identity/budget guards, recheck current
-edit authority after waiting, compare the reviewed scope and History versions,
-inspect actual stored payments and hidden receipt/import links, and perform all
-writes and receipt publication in one transaction. Exact retries return the original
-receipt only after current authorization; changed requests cannot reuse its ID.
+The History row and reviewed budget revision must still match. The command locks
+stored associated transactions and inspects manual/applied state, exact occurrence
+membership, receipt links/postings, source identities and reverse bank matches.
+Open payments at the selected closed key cannot be silently detached. Unsupported
+protected dependencies refuse the whole transaction. Fully detached unrelated
+payments remain unchanged.
 
-Applied manual payment identities, amounts, dates, descriptions and financial
-effects must survive deletion. They must not become open payments, acquire current
-replacement references, or be archived again by unrelated definition cleanup.
-No account balance or balance version changes. The new closure, detached payments,
-remaining occurrence customization and original stable ordinal must agree, including
-after live parent removal or schedule timing changes. Protected dependencies fail
-atomically until their dedicated transition is supported.
+Eligible actual payments retain their IDs, amounts, dates, descriptions, source
+and financial effects. Their flow, live schedule and History owners become null;
+the original schedule/ordinal remain and their versions advance once. Account
+rows and balances are not written. If the original schedule still exists, the
+command retains the same resolved/deleted closed ordinal, including after a prior
+timing reset detached its live History link. The exact old marker is replaced
+within the same guarded transaction so immediate constraints also remain valid;
+no open state commits. A missing original schedule needs no obsolete marker.
+The affected schedule and flow versions advance safely.
 
-Required evidence includes exact database state before/after, malformed and hostile
-requests, all permission classes, stale/revoked/replayed commands, concurrent
-deletion/Undo/payment changes, safe integer limits, rollback, both adapters,
-complete backup recovery and mounted bilingual confirmation. These checks are
-pending; the shared unit tests do not replace them.
+The committed result contains only the exact History tombstone. One scope revision
+publishes affected flow/transaction versions, the History deletion and a complete
+budget invalidation. The receipt is inserted in that transaction. A failure even
+at receipt insertion rolls back all earlier effects. The required consumer must
+reload complete state and must not infer balance changes from the tombstone.
+
+Later reviewed timing and planned-amount changes share a private predicate for
+fully detached applied manual payments at explicit removed-History markers. Unknown legacy orphan refusal
+remains unchanged. The marker stays closed through both kinds of change, including a combined save;
+explicit later
+schedule/flow removal clears its obsolete guard without re-archiving the preserved
+payments. Content-version-3 capture and native recovery preserve the result without
+replaying financial effects.
+
+## Remaining delivery
+
+Database verification is recorded in
+[atomic deletion evidence](../plans/migration/evidence/06.4-history-deletion-sql.md).
+Both adapter dispatch paths, exact durable retry ownership, access-loss cleanup,
+complete read invalidation and the mounted bilingual confirmation remain required.
+A119/T0106 stay open through those gates. The SQL command alone does not establish
+completed feature acceptance.

@@ -163,8 +163,13 @@ marker reference. Its closed state remains, and a serialized deferred constraint
 forbids any History at that budget/schedule/position, including concurrent writes
 under repeatable-read isolation. Complete reads declare these removed positions
 explicitly; ordinary missing History still fails validation. Native backup recovery
-applies the same invariant under content version 3. The public removal command
-remains pending in the [deletion contract](history-deletion.md).
+applies the same invariant under content version 3. Migration `0156` implements
+atomic authorized removal with preserved account state, detached actual manual
+payments, safe version successors and exact idempotent receipts. Later timing and
+amount edits, plus schedule/flow removal, preserve these payments without
+fabricating another archive.
+Adapter ownership and mounted delivery remain pending in the
+[deletion contract](history-deletion.md).
 Transactions, receipt history associations and occurrence changes must identify
 the matching history occurrence, rather than merely share its budget. Live flow
 and schedule references must agree when present. History identity, budget and

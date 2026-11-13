@@ -287,6 +287,12 @@ export type Database = {
         };
         Returns: boolean | null;
       };
+      fn_history_delete_input: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_history_json: {
         Args: {
           target_budget_id: string | null;
@@ -538,6 +544,13 @@ export type Database = {
           request_id: string | null;
         };
         Returns: string | null;
+      };
+      fn_removed_history_payment: {
+        Args: {
+          target_budget: string | null;
+          target_transaction: string | null;
+        };
+        Returns: boolean | null;
       };
       fn_require_mutation_actor: {
         Args: Record<string, never>;
@@ -1752,6 +1765,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_flows_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_history_delete: {
         Args: {
           request: DatabaseJson | null;
         };

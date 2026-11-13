@@ -6970,5 +6970,21 @@
   "supabase/migrations/0155_removed_history_recovery.sql": {
     "kind": "effect",
     "reason": "Hosted snapshot format advancement, fixed catalog validation and backward-compatible restore manifest admission."
+  },
+  "supabase/migrations/0156_history_deletion.sql": {
+    "kind": "effect",
+    "reason": "Atomic authorized History deletion, preserved closed ordinals and actual payments, exact receipts, scoped invalidation and shared admission for later timing/amount reviews."
+  },
+  "scripts/tests/history-deletion.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual deletion authorization, preserved balances and payments, closure, exact retry, protected dependencies and rollback."
+  },
+  "scripts/tests/history-deletion-fixture.ts": {
+    "kind": "test",
+    "reason": "Synthetic archived History, actual payments and exact table snapshots for deletion controls."
+  },
+  "scripts/tests/history-deletion-races.database.test.ts": {
+    "kind": "test",
+    "reason": "Synchronized real PostgreSQL deletion replay, competing writers and budget/instance revocation under two isolation levels."
   }
 }

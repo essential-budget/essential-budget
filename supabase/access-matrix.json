@@ -2866,6 +2866,29 @@
       "name": "eb_private.fn_guard_removed_history_position",
       "presentIn": ["local", "hosted"],
       "execute": []
+    },
+    {
+      "name": "public.fn_history_delete",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "eb_private.fn_history_delete_input",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_removed_history_payment",
+      "presentIn": ["local", "hosted"],
+      "execute": []
     }
   ]
 }
