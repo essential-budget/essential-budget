@@ -1,4 +1,16 @@
 import {
+  flowCategoryReplacementIntent,
+  flowCategoryReplacementIntentCommand,
+  flowCategoryReplacementResultSchema,
+  matchesFlowCategoryReplacementIntent,
+} from "../../packages/core/src/flow-category-replacement.js";
+import {
+  seed as replacementSeed,
+  sourceCategory as replacementSource,
+  destination as replacementDestination,
+  financialSnapshot as replacementFinancialSnapshot,
+} from "./flow-category-replacement-fixture.js";
+import {
   historyDeletionContext,
   historyDeletionIntent,
 } from "../../packages/core/src/history-deletion-context.js";
@@ -132,6 +144,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "account.mutate": "fn_account_mutate",
           "category.mutate": "fn_category_mutate",
           "flow.mutate": "fn_flow_mutate",
+          "flow-category-replacement.mutate": "fn_flow_category_replace",
           "transaction.mutate": "fn_transaction_mutate",
           "occurrence.mutate": "fn_occurrence_mutate",
           "occurrence-save.mutate": "fn_occurrence_save",
@@ -2008,6 +2021,151 @@ it("runs every shared data method against actual committed SQL and independent f
     deletionLifetime.abort();
     deletionOwner.dispose();
     recoveredDeletion?.dispose();
+  }
+  // Exercise bulk reference ownership with actual commits, including a valid empty batch.
+  const replacementId = (value: string) => id(Number(value.slice(-12)) + 20000);
+  const replacementBudget = replacementId(budget);
+  const isolatedReplacementSeed = replacementSeed.replace(
+    /00000000-0000-4000-8000-\d{12}/g,
+    replacementId,
+  );
+  await database.sql(`BEGIN;
+    INSERT INTO public.budgets(id,name,currency) VALUES('${replacementBudget}','Synthetic bulk replacement','USD');
+    INSERT INTO public.budget_access(budget_id,user_id,role) VALUES('${replacementBudget}','${id(1)}','owner');
+    INSERT INTO public.scope_revisions(kind,id) VALUES('budget','${replacementBudget}');
+    ${isolatedReplacementSeed} COMMIT;`);
+  for (const empty of [false, true]) {
+    const before = await adapter.readBudgetOccurrences(session, {
+      budgetId: replacementBudget,
+    });
+    const financialBefore: unknown = JSON.parse(
+      await database.sql(`SELECT ${replacementFinancialSnapshot}`),
+    );
+    const intent = flowCategoryReplacementIntent(
+      {
+        command: "flow.replaceCategory",
+        requestId: id(empty ? 20771 : 20770),
+        budgetId: replacementBudget,
+        expectedScopeRevision: before.scopeRevision,
+        oldCategoryId: replacementId(replacementSource),
+        newCategoryId: replacementId(replacementDestination),
+      },
+      before,
+    );
+    expect(intent.baseline.flows).toHaveLength(empty ? 0 : 2);
+    const journal = createBrowserOccurrenceJournal(
+      memoryStorage(),
+      { instance: session.instanceId, user: session.userId },
+      replacementBudget,
+    );
+    const lifetime = new AbortController();
+    const initial = {
+      budgetId: replacementBudget,
+      permission: "owner",
+      scopeRevision: before.scopeRevision,
+    };
+    const owner = createBudgetOccurrenceCollection({
+      context: session,
+      lifetime: lifetime.signal,
+      journal,
+      initial,
+      data: {
+        ...adapter,
+        async mutateFlowCategoryReplacement(context, command, options) {
+          expect(command).toEqual(flowCategoryReplacementIntentCommand(intent));
+          expect(command).not.toHaveProperty("baseline");
+          await adapter.mutateFlowCategoryReplacement(
+            context,
+            command,
+            options,
+          );
+          throw platformError("transport_outcome_unknown");
+        },
+      },
+    });
+    let recovered:
+      ReturnType<typeof createBudgetOccurrenceCollection> | undefined;
+    try {
+      await owner.refresh();
+      await expect(owner.mutate(intent)).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+      });
+      expect(journal.read()).toEqual([intent]);
+      expect(owner.getSnapshot().data).toEqual(before);
+      owner.dispose();
+      recovered = createBudgetOccurrenceCollection({
+        context: session,
+        lifetime: lifetime.signal,
+        journal,
+        initial,
+        data: adapter,
+      });
+      // Retry before reading: the durable original must match the exact stored receipt.
+      const committed = flowCategoryReplacementResultSchema.parse(
+        await recovered.retry(intent.requestId),
+      );
+      expect(matchesFlowCategoryReplacementIntent(intent, committed)).toBe(
+        true,
+      );
+      expect(committed.updatedCount).toBe(empty ? 0 : 2);
+      expect(committed.scopeRevision).toBe(before.scopeRevision + 1);
+      await recovered.settled();
+      const after = recovered.getSnapshot().data!;
+      expect(after.scopeRevision).toBe(committed.scopeRevision);
+      expect(after.flows).toEqual(
+        before.flows.map(
+          (flow) =>
+            committed.entities.find((row) => row.entity.id === flow.id)
+              ?.entity ?? flow,
+        ),
+      );
+      expect(after.accounts).toEqual(before.accounts);
+      expect(after.categories).toEqual(before.categories);
+      expect(after.changes).toEqual(before.changes);
+      expect(after.history).toEqual(before.history);
+      expect(after.openTransactions).toEqual(before.openTransactions);
+      expect(recovered.getSnapshot()).toMatchObject({
+        scopeRevision: committed.scopeRevision,
+        latestRevision: committed.scopeRevision,
+        pending: [],
+        error: null,
+      });
+      expect(recovered.getSnapshot().presentation?.committed).toEqual([]);
+      expect(journal.read()).toEqual([]);
+      await expect(
+        adapter.mutateFlowCategoryReplacement(
+          session,
+          flowCategoryReplacementIntentCommand(intent),
+        ),
+      ).resolves.toEqual(committed);
+      expect(
+        JSON.parse(
+          await database.sql(
+            `SELECT count(*) FROM public.mutation_receipts WHERE request_id='${intent.requestId}'`,
+          ),
+        ),
+      ).toBe(1);
+      expect(
+        JSON.parse(
+          await database.sql(`SELECT ${replacementFinancialSnapshot}`),
+        ),
+      ).toEqual(financialBefore);
+      await expect(
+        adapter.mutateFlowCategoryReplacement(session, {
+          ...flowCategoryReplacementIntentCommand(intent),
+          requestId: id(empty ? 20773 : 20772),
+        }),
+      ).rejects.toMatchObject({ code: "version_conflict" });
+      expect(
+        JSON.parse(
+          await database.sql(`SELECT ${replacementFinancialSnapshot}`),
+        ),
+      ).toEqual(financialBefore);
+    } finally {
+      lifetime.abort();
+      owner.dispose();
+      recovered?.dispose();
+    }
   }
   scope.clear();
 });

@@ -50,8 +50,8 @@ independently verify unchanged tables that do not appear in the receipt, and
 exercise later payment reversal for each money direction.
 
 A refreshed read can confirm that the original review still matches; it cannot
-silently replace an uncertain request's saved original. Future ownership must
-retain exact replay and require explicit fresh review after a definitive conflict.
+silently replace an uncertain request's saved original. The complete-budget owner
+retains exact replay and requires explicit fresh review after a definitive conflict.
 
 ## Transactional ownership
 
@@ -77,13 +77,36 @@ financial calculation. Public execution is limited to the appropriate hosted or
 local application role, helpers remain private, and local recovery prerequisites
 still apply. No table DML grant or archive field is added.
 
+## Adapter and durable ownership
+
+The shared `mutateFlowCategoryReplacement` adapter method dispatches the strict
+command through `flow-category-replacement.mutate`. Hosted HTTP uses
+`fn_flow_category_replace` with current scoped credentials and bounded request
+cleanup. Adapter checks validate the basic receipt; the occurrence owner validates
+the full original parent set and unchanged content. Saved originals never enter
+RPC input. Deferred native paths fail before credentials or IPC.
+
+The existing scoped occurrence journal retains exact intent across uncertain
+outcomes, disposal and newer reads. Pending same-budget writes through the owner
+serialize against replacement. Malformed or unrelated dispatched replies preserve
+uncertainty; definitive conflicts retire the original and require a fresh review.
+Access loss clears visible financial state and disposed scopes ignore late replies.
+
+Canonical rows remain the last complete read. Presentation applies only actual
+committed parent entities. Every committed batch, including zero parents, requests
+a complete reload; an earlier invalidated read drains first. A failed reload does
+not reclassify the committed mutation, and bounded refresh retry remains available.
+`settled()` includes reload work. Old replay cannot overwrite a newer complete read.
+
 ## Evidence boundary and continuation
 
 The [shared preparation evidence](../plans/migration/evidence/06.4-flow-category-replacement-intent.md)
 covers the command, durable original and result-correlation functions. The
 [transactional evidence](../plans/migration/evidence/06.4-flow-category-replacement-sql.md)
-covers atomic SQL and its verification boundaries. Adapter dispatch and original
-request ownership remain subsequent work; no new product control is claimed.
-The standalone A094 account replacement has additional live-payment accounting
-requirements and remains separate. Exact T0088/T0111 mappings and D1437 still need
-their remaining transactional evidence before whole acceptance can advance.
+covers atomic SQL. The
+[ownership evidence](../plans/migration/evidence/06.4-flow-category-replacement-owner.md)
+covers adapter boundaries, durable recovery and actual SQL round trips. No new
+mounted product control is claimed. The standalone A094 account replacement has
+additional live-payment accounting requirements and remains separate. Exact
+T0088/T0111 mappings and D1437 still need their remaining transactional evidence
+before whole acceptance can advance.

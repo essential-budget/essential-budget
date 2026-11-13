@@ -52,6 +52,7 @@ const rpcNames = {
   "account.mutate": "fn_account_mutate",
   "category.mutate": "fn_category_mutate",
   "flow.mutate": "fn_flow_mutate",
+  "flow-category-replacement.mutate": "fn_flow_category_replace",
   "transaction.mutate": "fn_transaction_mutate",
   "occurrence.mutate": "fn_occurrence_mutate",
   "occurrence-save.mutate": "fn_occurrence_save",

@@ -1,5 +1,47 @@
 # Migration session checkpoint
 
+## Category replacement ownership verified; continue account references (2026-11-13)
+
+Implementation is based on **2126110** on **feature/schedule-timing**. Continuous
+website/PWA work remains active in Phase 06.4. Frontend/shared/hosted versions stay
+**0.0.134 / 0157 / 0155**. Atomic category replacement is committed at **2126110**;
+its original-intent preparation is **cf68396**.
+
+The [ownership evidence](evidence/06.4-flow-category-replacement-owner.md) records
+**3,027 units/261 files**, **286 pure files at per-file four-metric 100%**,
+**1,504 platform integrations/130 files**, **54 actual SQL cases/three files**,
+**89 components**, **seventeen static/build tasks** and **twenty smoke cases**.
+Inventory is **1,765 handwritten files**. D1581 closes with its original fixture
+failure preserved. Next unused defect is **D1582**. Exact source, coverage,
+artifact, command and local commit receipts are under `.local/flow-category-owner/`.
+
+**Exact next action:** record this verified ownership dependency locally, then
+implement A094 account-reference replacement. Reinspect the approved reference
+repository/route and exact T0111 cases, and search current account-delete/payment
+context helpers before adding a contract. The operation replaces both base primary
+and transfer account references, rejects the same or unavailable destination and
+preserves valid empty success. Explicit overrides and frozen History retain their
+meaning. Source-account survival makes live applied payment accounting different
+from account deletion: later reversal must return the contribution to the correct
+accounts. Reuse authoritative SQL balance/context helpers and verify exact expense,
+income and transfer balances, overrides, archived rows, rollback, permissions,
+replay and races. Do not duplicate financial rules in the client.
+
+A095 now has strict adapter dispatch, complete original correlation, durable exact
+retry and complete reload for every commit, including empty results. Canonical
+rows remain complete reads; presentation uses actual receipt parents. Read failure
+never converts a committed mutation into uncertainty. Native transports remain
+explicitly deferred before credentials/IPC. Actual SQL and controlled HTTP evidence
+remain distinct from real hosted-service and packaged native acceptance.
+
+Continue exact T0088/T0111 mappings, D1437 and remaining manual/bulk requirements,
+then 06.5 and subsequent website/PWA dependencies. Banking-dependent B09/B10 remain
+in 09.4. GCP and deferred desktop checks remain nonblocking. Preserve sequential
+runtime/test edits, graphs and generated-output readers; check disk headroom and
+retire this dependency's one-shot scripts after its bound commit. Checkpoints are
+continuation points. Remote actions, public hosting and production remain
+developer-controlled.
+
 ## Atomic category replacement verified; continue dispatch and ownership (2026-11-13)
 
 Implementation is based on **cf68396** on **feature/schedule-timing**. Continuous

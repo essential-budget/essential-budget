@@ -26,6 +26,7 @@ export const dataOperationSchema = z.enum([
   "account.mutate",
   "category.mutate",
   "flow.mutate",
+  "flow-category-replacement.mutate",
   "transaction.mutate",
   "occurrence.mutate",
   "occurrence-save.mutate",

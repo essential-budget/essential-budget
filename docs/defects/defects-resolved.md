@@ -1,5 +1,22 @@
 # Resolved defects
 
+## D1581: Replacement fixture overwrites a date without narrowing its schedule kind
+
+The first category-owner static graph reports **14 successful of 17 tasks** in
+**21.939s**, with no cached tasks. Platform test typing rejects the synthetic
+second flow because its schedule remains a union of timing kinds while
+`oneTimeDate` is overwritten with a string. All **89 component cases/16 files**
+finish successfully in **11.36s**, but the complete static gate fails. Preserve
+`.local/flow-category-owner/static-first.log`. Narrow the fixture's existing
+one-time schedule before changing its date; retain production schemas and repeat
+the affected checks.
+
+Resolution (2026-11-13): The fixture narrows the existing one-time schedule before
+changing its date. All seventeen corrected static/build tasks pass, followed by
+3,027 units, 1,504 integrations, 54 database cases and twenty smoke cases. No
+production schema, assertion or deadline is weakened. See
+[replacement ownership evidence](../plans/migration/evidence/06.4-flow-category-replacement-owner.md).
+
 ## D1580: Synthetic replacement fixture exports an internal schedule identifier
 
 The second static graph reaches ten successful tasks before unused-export

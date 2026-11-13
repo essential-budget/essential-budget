@@ -1,5 +1,15 @@
 # Acceptance and evidence matrix
 
+The [06.4 durable category replacement owner](evidence/06.4-flow-category-replacement-owner.md)
+now dispatches strict commands, preserves exact original retries and reloads
+complete state after nonempty or empty commits. All **3,027 units**, **286 pure
+files at per-file four-metric 100%**, **1,504 platform integrations**, **54 actual
+SQL cases/three files**, **89 components**, **seventeen static/build tasks** and
+**twenty mutation/recovery smoke cases** pass. D1581 closes with its original
+fixture failure retained. Versions remain **0.0.134 / 0157 / 0155**. Continue A094
+account references, then exact T0088/T0111 mappings and D1437. Phase 06.4 remains
+In progress; no whole acceptance row advances. Website/PWA implementation continues.
+
 The [06.4 atomic category replacement](evidence/06.4-flow-category-replacement-sql.md)
 replaces complete base-flow references with current authority, exact replay,
 positive empty receipts and unchanged payments, balances, overrides and History.

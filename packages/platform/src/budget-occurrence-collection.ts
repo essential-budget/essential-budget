@@ -25,6 +25,7 @@ export function createBudgetOccurrenceCollection(input: {
         | "mutateOccurrenceSave"
         | "mutateOccurrenceMove"
         | "mutateHistoryDeletion"
+        | "mutateFlowCategoryReplacement"
       >
     >;
   journal?: OccurrenceMutationJournal;
@@ -34,6 +35,15 @@ export function createBudgetOccurrenceCollection(input: {
     data: {
       readBudgetOccurrences: (context, request, options) =>
         input.data.readBudgetOccurrences(context, request, options),
+      mutateFlowCategoryReplacement: (context, command, options) => {
+        if (!input.data.mutateFlowCategoryReplacement)
+          return Promise.reject(platformError("capability_unavailable"));
+        return input.data.mutateFlowCategoryReplacement(
+          context,
+          command,
+          options,
+        );
+      },
       mutateHistoryDeletion: (context, command, options) => {
         if (!input.data.mutateHistoryDeletion)
           return Promise.reject(platformError("capability_unavailable"));
@@ -93,12 +103,13 @@ export function createBudgetOccurrenceCollection(input: {
   const stop = owner.subscribe(() => {
     state = snapshot();
   });
-  let deletionReload: Promise<void> | undefined;
-  function reloadDeletion(receipt: OccurrenceWriteResult) {
+  let completeReload: Promise<void> | undefined;
+  function reloadCompleteState(receipt: OccurrenceWriteResult) {
     if (
-      receipt.deleted.some(
-        (row) => row.kind === "history" && "budgetId" in row,
-      ) &&
+      ("updatedCount" in receipt ||
+        receipt.deleted.some(
+          (row) => row.kind === "history" && "budgetId" in row,
+        )) &&
       !state.closed &&
       state.scopeRevision < receipt.scopeRevision
     ) {
@@ -115,25 +126,25 @@ export function createBudgetOccurrenceCollection(input: {
         })
         .catch(() => {})
         .finally(() => {
-          if (deletionReload === reload) deletionReload = undefined;
+          if (completeReload === reload) completeReload = undefined;
         });
-      deletionReload = reload;
+      completeReload = reload;
     }
     return receipt;
   }
   return {
     ...owner,
     mutate(raw: unknown) {
-      return owner.mutate(raw).then(reloadDeletion);
+      return owner.mutate(raw).then(reloadCompleteState);
     },
     retry(requestId: string) {
-      return owner.retry(requestId).then(reloadDeletion);
+      return owner.retry(requestId).then(reloadCompleteState);
     },
     getSnapshot: () => state,
     settled() {
       return Promise.allSettled([
         owner.settled(),
-        ...(deletionReload ? [deletionReload] : []),
+        ...(completeReload ? [completeReload] : []),
       ]).then(() => {});
     },
     refresh() {

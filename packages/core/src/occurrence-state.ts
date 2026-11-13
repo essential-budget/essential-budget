@@ -13,6 +13,7 @@ import {
 import { DomainError } from "./primitives.js";
 import type { PlatformError } from "./errors.js";
 import { matchesOccurrenceMoveOriginal } from "./occurrence-move-intent.js";
+import { matchesFlowCategoryReplacementOriginal } from "./flow-category-replacement.js";
 
 export interface OccurrenceRecords {
   readonly budgetId: string;
@@ -192,6 +193,14 @@ export function optimisticOccurrenceRows(
         entry.command,
       );
       if (command.budgetId !== state.budgetId) continue;
+      if (command.command === "flow.replaceCategory") {
+        if (
+          state.scopeRevision === command.expectedScopeRevision &&
+          matchesFlowCategoryReplacementOriginal(command, data)
+        )
+          visible.push(Object.freeze({ command, status: entry.status }));
+        continue;
+      }
       if (command.command === "history.delete") {
         if (
           state.scopeRevision === command.expectedScopeRevision &&

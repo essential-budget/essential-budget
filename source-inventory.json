@@ -7042,5 +7042,21 @@
   "supabase/migrations/0157_flow_category_replacement.sql": {
     "kind": "effect",
     "reason": "Atomic authorized base-category replacement, exact replay, positive empty receipts, complete financial preservation and bounded-result rollback."
+  },
+  "packages/core/tests/flow-category-replacement-write.unit.test.ts": {
+    "kind": "test",
+    "reason": "Pure complete-budget replacement receipt, revision and pending-presentation contracts."
+  },
+  "packages/platform/tests/flow-category-owner-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic original flows, frozen History and open payments for replacement ownership tests."
+  },
+  "packages/platform/tests/flow-category-owner.integration.test.ts": {
+    "kind": "test",
+    "reason": "Durable original ownership, complete reload, exact retry and failure-boundary integration checks."
+  },
+  "packages/platform/tests/flow-category-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Strict category replacement dispatch, receipt correlation and native capability boundaries."
   }
 }

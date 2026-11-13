@@ -1,5 +1,10 @@
 import { z } from "zod";
 import {
+  flowCategoryReplacementIntentSchema,
+  flowCategoryReplacementResultSchema,
+  matchesFlowCategoryReplacementIntent,
+} from "./flow-category-replacement.js";
+import {
   occurrenceMutationIntentSchema,
   matchesOccurrenceIntent,
 } from "./occurrence-intent.js";
@@ -39,6 +44,7 @@ export const occurrenceWriteIntentSchema = z.union([
   occurrenceSaveIntentSchema,
   occurrenceMoveIntentSchema,
   historyDeletionIntentSchema,
+  flowCategoryReplacementIntentSchema,
 ]);
 export const occurrenceWriteResultSchema = z.union([
   occurrenceMutationResultSchema,
@@ -47,6 +53,7 @@ export const occurrenceWriteResultSchema = z.union([
   occurrenceSaveResultSchema,
   occurrenceMoveResultSchema,
   historyDeletionResultSchema,
+  flowCategoryReplacementResultSchema,
 ]);
 export type OccurrenceWriteIntent = z.infer<typeof occurrenceWriteIntentSchema>;
 export type OccurrenceWriteResult = z.infer<typeof occurrenceWriteResultSchema>;
@@ -54,6 +61,8 @@ export type OccurrenceWriteResult = z.infer<typeof occurrenceWriteResultSchema>;
 export function matchesOccurrenceWrite(intentInput: unknown, result: unknown) {
   const intent = occurrenceWriteIntentSchema.safeParse(intentInput);
   if (!intent.success) return false;
+  if (intent.data.command === "flow.replaceCategory")
+    return matchesFlowCategoryReplacementIntent(intent.data, result);
   if (intent.data.command === "history.delete")
     return matchesHistoryDeletionReceipt(
       historyDeletionIntentCommand(intent.data),

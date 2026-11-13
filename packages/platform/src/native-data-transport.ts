@@ -32,6 +32,7 @@ export function createNativeDataTransport(effects: {
           "occurrence-save.mutate",
           "occurrence-move.mutate",
           "history-deletion.mutate",
+          "flow-category-replacement.mutate",
           "category.list",
           "flow.list",
           "job.read",

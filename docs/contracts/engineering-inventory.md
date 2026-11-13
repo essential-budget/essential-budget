@@ -1,5 +1,18 @@
 # Engineering inventory
 
+## Durable bulk category replacement in 06.4
+
+Inventory is **1,765 handwritten files**. Four new test/fixture files are
+non-production; the existing **286 pure TypeScript files** retain per-file
+four-metric 100% across **3,027 unit cases**. Existing adapter, journal and complete
+budget owners provide dispatch, exact uncertain recovery and committed reload.
+All **1,504 platform integrations**, **54 database cases**, **89 components** and
+**twenty smoke cases** pass. No dependency, migration, backup format or mounted UI
+change is added. Frontend/shared/hosted versions remain **0.0.134 / 0157 / 0155**.
+See [contract](flow-category-replacement.md) and
+[executed evidence](../plans/migration/evidence/06.4-flow-category-replacement-owner.md).
+Continue A094 account references and remaining bulk/manual acceptance mappings.
+
 ## Bounded CSV source in 06.4
 
 Inventory is **1,715 handwritten files**, with **281 pure TypeScript files** at
