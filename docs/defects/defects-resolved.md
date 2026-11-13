@@ -1,5 +1,193 @@
 # Resolved defects
 
+## D1517: Sankey extreme-width fixture assumes an unsupported slider End shortcut
+
+The broad Chromium run reaches the additional one-column scenario, then expects
+End to move Ionic's node-width slider from ten to one hundred percent. The control
+retains ten; its supported arrow-key interaction must be used. Preserve the failed
+trace under `.local/report-sankey-ui/browser-final-results/`. Change the fixture
+to advance and verify each five-percent step, preserving the final 200-pixel node
+width, finite one-column layout, hidden-level states and reset assertions.
+No product keyboard behavior or timeout change is proposed.
+
+Follow-up: Supported ArrowRight steps reach one hundred percent, and both engines
+verify the 200-pixel account-only view with finite geometry. The next assertion
+incorrectly expects the no-matching-level message when every level is hidden.
+The fixture now distinguishes all levels hidden, selected levels matching no
+members, and no visible-account events, retaining separate exact messages and
+reset checks. Production empty-state classification remains unchanged.
+
+Resolution (2026-11-13): The fixture uses and verifies each supported ArrowRight step, then checks exact width, finite one-column geometry, three distinct empty-state messages and reset. Both engines pass the complete scenario. Product controls, empty-state classification and deadlines remain unchanged. See
+[mounted Sankey evidence](../plans/migration/evidence/06.4-report-sankey-ui.md).
+
+## D1516: Draft Sankey selection also dims the History stripe overlay
+
+The first mounted reference/current replay compares seventy-two views across two
+engines. Geometry, colors, labels and link styling match, but twenty selected
+views dim a History stripe through its parent group opacity. The retained
+renderer dims only the node fill and keeps the stripe overlay fully visible.
+Preserve `.local/report-sankey-ui/visual-first.json` and the initial screenshots.
+Move opacity to the fill and verify selection with History in both engines.
+
+Resolution (2026-11-13): Opacity now belongs to node fills; History overlays retain their opacity. The component regression and all seventy-two matched reference/current views pass, including twenty selected views that previously differed. Geometry, labels, gradients and colors retain exact comparisons. See
+[mounted Sankey evidence](../plans/migration/evidence/06.4-report-sankey-ui.md).
+
+## D1515: Retained Sankey reset leaves inner labels unchanged
+
+An unchanged extracted settings callback invokes twelve reset setters but never
+calls the inner-label setter. With inner labels disabled, Reset therefore leaves
+that setting disabled although its default is enabled. The synthetic setter
+receipt and unchanged source digest are retained in
+`.local/report-sankey-ui/reference-reset.json`. This is callback evidence, not a
+full reference application journey. The mounted replacement must reset the whole
+scoped Sankey preference object and verify that inner labels return.
+
+Resolution (2026-11-13): Reset removes the complete scoped Sankey preference object. Both engines verify that disabled inner labels return, visible accounts recover and individual event detail returns. The unchanged reference reset receipt remains bound. See
+[mounted Sankey evidence](../plans/migration/evidence/06.4-report-sankey-ui.md).
+
+## D1514: Draft Sankey dimension controls can save an invalid decimal gap
+
+Review of width and spacing controls finds that binary addition can narrow the
+required three-em gap: a width of 3.2500000000000004 plus three rounds to 6.25.
+The strict decimal preference boundary rejects that pair. Increasing node width
+must also raise spacing atomically when necessary. Preserve the fractional
+boundary regression and every five-percent slider step in
+`apps/web/tests/sankey-presentation.unit.test.ts`; do not weaken the preference
+schema to admit an invalid pair. The draft uses outward rounding and retains
+unrelated preferences; final coverage remains required.
+
+Resolution (2026-11-13): Changing width also raises spacing, and the minimum rounds outward before strict preference validation. All 126 slider steps and the fractional boundary pass the full pure gate. Both engines step width to one hundred percent and verify the resulting finite 200-pixel account-only view. See
+[mounted Sankey evidence](../plans/migration/evidence/06.4-report-sankey-ui.md).
+
+## D1513: Draft Sankey route and browser registration omit the new report
+
+The initial mounted browser command discovers no cases because its new spec is
+absent from the explicit test allowlist. After registration, all eighteen cases
+fail at setup because the shared report-route predicate omits `cashflow-sankey`.
+The deep link returns 404 rather than the application shell. Preserve
+`.local/report-sankey-ui/browser-first.log` and `browser-second.log`. Add the
+implemented route to the shared online/offline boundary, its unit contract and
+the offline deep-link suite. Full mounted and offline verification remain required.
+
+Resolution (2026-11-13): The explicit browser registration and shared report-route boundary include cashflow-sankey. Its strict route unit contract, twenty distinct mounted cases across the recorded runs, and both-engine static offline deep links pass. Unrelated PWA update dismissal remains D1518. See
+[mounted Sankey evidence](../plans/migration/evidence/06.4-report-sankey-ui.md).
+
+## D1512: Retained Sankey subcategory legend totals depend on visible descendants
+
+An unchanged extracted legend callback receives one synthetic subcategory
+expense of 600 minor units. Its account and parent category show -600 throughout,
+but the subcategory totals its displayed child rows: it shows 600 while flows or
+events are visible and zero when both are hidden. Financial totals must remain
+independent of presentation levels. Preserve the four-case receipt and original
+source digest in `.local/report-sankey-drawing/reference-legend.json`; no mounted
+reference-app journey is claimed.
+
+The new prepared hierarchy already retains a signed -600 subcategory amount from
+original rows, and level projection preserves that value. Mounted verification
+must prove consistent account/category/subcategory presentation while toggling
+flow and individual-event detail before closure.
+
+Resolution (2026-11-13): Subcategory totals derive from original signed memberships. Both engines preserve the -$8 subcategory amount when flows and individual events are hidden, along with promoted event labels and preference reset. See
+[mounted Sankey evidence](../plans/migration/evidence/06.4-report-sankey-ui.md).
+
+## D1510: Retained Sankey merges distinct archived flows by their recorded name
+
+An extracted unchanged builder receives two synthetic History-tagged events with
+different flow identities, the same recorded name and amounts of 400 and 600.
+Its item map joins by name and produces one 1,000-unit flow node. Historical names
+may coincide even when current flow names are unique; a display label cannot
+establish resource identity. The isolated output and original source digest are
+retained in `.local/report-sankey/reference-history.json`. This is graph-builder
+evidence, not a full reference-app journey. Preserve separate frozen flow keys
+and memberships, then verify mounted selection and inspection before closure.
+
+Preparation follow-up (2026-11-13): A coherent snapshot with no live catalog and
+two same-name archived flows produces separate 400/600-unit nodes, original
+memberships and independent event keys. The direct regression passes. Mounted
+selection and frozen inspection remain pending, so this entry stays open.
+
+Resolution (2026-11-13): Both engines retain separate 300/450-unit nodes for two archived flows with the same recorded name and independently inspect their $3/$4.50 History events. Original identities govern joins and selection. See
+[mounted Sankey evidence](../plans/migration/evidence/06.4-report-sankey-ui.md).
+
+## D1509: Retained Sankey drops History whose category no longer exists
+
+An extracted unchanged builder receives a synthetic History-tagged expense with
+its recorded category but an empty current category catalog. The live lookup
+returns no category, so the builder keeps only an account node and produces no
+expense nodes or links for the 400-unit event. Recorded labels and classification
+must remain usable independently of live resource existence. The isolated output
+and original source digest are retained in
+`.local/report-sankey/reference-history.json`; no full reference-browser result is
+claimed. Frozen graph preparation and mounted History inspection remain required.
+
+Preparation follow-up (2026-11-13): Direct checks retain orphan income and expense
+History, recorded category names, null live authority and exact contributions.
+Schedule eligibility uses the recorded schedule snapshot. Mounted inspection
+remains required before closure.
+
+Resolution (2026-11-13): Frozen memberships retain a deleted category and its recorded name. Both engines inspect original immutable History after its live flows and category are removed, with no replacement live authority. See
+[mounted Sankey evidence](../plans/migration/evidence/06.4-report-sankey-ui.md).
+
+## D1505: Retained Sankey individual-income mode disconnects quarterly income
+
+An extracted read-only graph-builder probe enables individual income events for
+a monthly schedule with interval three. The retained eligibility filter omits
+that event node and also omits the flow-to-account link. The income flow remains
+isolated while its amount disappears from the account connectivity. Event-detail
+filters must preserve aggregate amounts and connections. The original builder
+and synthetic receipt are bound in `.local/report-sankey/reference-probe.json`.
+This finding is scoped to graph preparation; mounted verification and correction
+belong to the next Sankey slice.
+
+Preparation follow-up (2026-11-13): The new projection suppresses the individual
+node but retains the original row on the flow-to-account connection. Both
+monthly intervals three and twelve have passing direct checks. Mounted drawing
+and settings evidence remain pending, so this entry stays open.
+
+Resolution (2026-11-13): Quarterly and yearly schedules retain their flow-to-account connections and exact 1,500/2,500-unit amounts while omitting individual event nodes. Both engines verify aggregate quarterly/yearly views and group-only editing authority. See
+[mounted Sankey evidence](../plans/migration/evidence/06.4-report-sankey-ui.md).
+
+## D1504: Retained Sankey hidden-account-level rewiring misstates branching totals
+
+An extracted read-only graph-builder probe has income flows of 1,000 and 2,000
+minor units and expense categories of 400 and 600. Hiding the account level uses
+only the first reachable predecessor/successor while deduplicating links. The
+first expense category receives links totaling 3,000 instead of 400, and the first
+income flow acquires outgoing links totaling 1,600 instead of 1,000. A display
+choice therefore changes displayed node weights and branching relationships.
+The original builder digest, baseline and hidden-level graph are retained in
+`.local/report-sankey/reference-probe.json`. Correct projection must preserve
+source memberships and exact displayed amounts; layout weights cannot become
+a second financial calculation. Correction and mounted checks belong to Sankey.
+
+Preparation follow-up (2026-11-13): Hidden Accounts become non-editable junctions,
+retaining separate incoming values of 1,000/2,000 and outgoing values of 400/600.
+All 128 level choices and four event-detail choices preserve exact membership
+amounts and acyclic paths. Actual hidden-bar/label rendering and mounted settings
+remain pending; the pure projection does not close this finding.
+
+Resolution (2026-11-13): Original event paths and hidden junctions preserve every independent contribution. The 512 pure visibility/detail combinations pass, and both engines verify hidden account-level branches with their independent income and expense amounts and finite paths. See
+[mounted Sankey evidence](../plans/migration/evidence/06.4-report-sankey-ui.md).
+
+## D1493: Retained Sankey headline includes hidden-account amounts
+
+Read-only review finds that the retained Sankey's summary callback receives all
+merged events and ignores account visibility, while its legend and renderer
+exclude hidden accounts. An extracted callback with synthetic period-provider
+output returns a net of eight major units after hiding the account containing
+ten units of income; the remaining visible account contains two units of expense
+and has a net of minus two. This is an isolated callback reproduction, not a
+full reference-browser run. The output and unchanged source digest remain in
+`.local/report-cashflow/reference-probe.json`.
+
+Shared cashflow preparation now applies visibility before the existing integer
+aggregation and preserves matching event membership. Its direct hidden-income
+case passes; mounted Sankey headline/legend/diagram agreement remains required.
+Next unused defect is D1511.
+
+Resolution (2026-11-13): Visible account membership now governs the headline, legend and graph. Both engines verify the headline changing from $93 to $43 when Savings is hidden, retaining the visible branch amounts and full-budget period navigation. See
+[mounted Sankey evidence](../plans/migration/evidence/06.4-report-sankey-ui.md).
+
 ## D1508: Spanish cashflow fixture omits the currency suffix in an exact value assertion
 
 After correcting D1503's History-label assertion, the Spanish cashflow case

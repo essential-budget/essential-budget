@@ -18,7 +18,9 @@ import "./CategoryReport.scss";
 
 type Node = CashflowReport["nodes"][number];
 type Props = {
-  report: CashflowReport;
+  report: Pick<CashflowReport, "nodes" | "net">;
+  variant?: "bars" | "sankey";
+  eventNames?: Readonly<{ income: boolean; expense: boolean }>;
   currency: string;
   locale: string;
   fontScale: number;
@@ -147,7 +149,14 @@ function Row({
             <span className="report-category-name" title={node.name}>
               <span className="report-category-label">
                 {event
-                  ? categoryEventDate(event.payOnDate, props.locale)
+                  ? props.eventNames?.[
+                      event.direction === "income" ? "income" : "expense"
+                    ]
+                    ? t("reportLabelValue", {
+                        label: event.name,
+                        value: categoryEventDate(event.payOnDate, props.locale),
+                      })
+                    : categoryEventDate(event.payOnDate, props.locale)
                   : node.name}
                 {event &&
                   (event.status === "resolved" ||
@@ -208,7 +217,7 @@ export function CashflowReportLegend(props: Props) {
   } as CSSProperties;
   return (
     <div
-      className="report-category-legend report-cashflow-legend"
+      className={`report-category-legend ${props.variant === "sankey" ? "report-sankey-legend" : "report-cashflow-legend"}`}
       style={style}
     >
       <div
@@ -237,7 +246,16 @@ export function CashflowReportLegend(props: Props) {
             {...props}
             node={node}
             mobile={mobile}
-            color={defaultAccountColor(index % 4, props.dark)}
+            color={
+              node.kind === "account"
+                ? defaultAccountColor(
+                    index % 4,
+                    props.variant === "sankey" || props.dark,
+                  )
+                : node.events[0]!.direction === "income"
+                  ? cashflowColors.income
+                  : cashflowColors.expense
+            }
             key={node.key}
           />
         ))}

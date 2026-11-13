@@ -31,6 +31,7 @@ import {
   prepareReportForecast,
   prepareUnresolvedReport,
   prepareCashflowReport,
+  prepareSankeyReport,
   reportBalanceNavigation,
   reportNavigation,
   readReportRoute,
@@ -55,6 +56,8 @@ import { Toolbar } from "./components/Toolbar.js";
 import { IconButton } from "./components/IconButton.js";
 import { DelayedSpinner } from "./components/DelayedSpinner.js";
 import { StandardModalLayout } from "./StandardModalLayout.js";
+import { SankeyReportChart } from "./reports/SankeyReportChart.js";
+import { SankeyReportSettings } from "./reports/SankeyReportSettings.js";
 import { CashflowReportChart } from "./reports/CashflowReportChart.js";
 import { CashflowReportLegend } from "./reports/CashflowReportLegend.js";
 import { findCashflowNode } from "./reports/cashflow-chart.js";
@@ -79,6 +82,7 @@ import { useReportZoom } from "./reports/useReportZoom.js";
 
 type ChartChoices = Extract<SavedChartPreferences, { version: 1 }>;
 const reportLabels = {
+  "cashflow-sankey": "reportSankey",
   "cashflow-bars": "reportCashflowBars",
   "account-balance": "reportAccountBalances",
   category: "reportCategory",
@@ -87,6 +91,7 @@ const reportLabels = {
 const noUnresolvedChoices: NonNullable<ChartChoices["unresolvedExpenses"]> =
   Object.freeze({});
 const noHidden = Object.freeze([]);
+const noSankeyChoices: NonNullable<ChartChoices["sankey"]> = Object.freeze({});
 const noCashflowChoices: NonNullable<ChartChoices["cashFlowBars"]> =
   Object.freeze({});
 const noCategoryChoices: NonNullable<ChartChoices["category"]> = Object.freeze(
@@ -167,11 +172,13 @@ export function ReportsView({
     routeReport === "category" ||
     routeReport === "account-balance" ||
     routeReport === "unresolved-expenses" ||
-    routeReport === "cashflow-bars"
+    routeReport === "cashflow-bars" ||
+    routeReport === "cashflow-sankey"
       ? routeReport
       : storedReport === "category" ||
           storedReport === "unresolved-expenses" ||
-          storedReport === "cashflow-bars"
+          storedReport === "cashflow-bars" ||
+          storedReport === "cashflow-sankey"
         ? storedReport
         : "account-balance";
   useEffect(() => {
@@ -192,14 +199,18 @@ export function ReportsView({
     "cashFlowBars" in saved
       ? (saved.cashFlowBars ?? noCashflowChoices)
       : noCashflowChoices;
+  const sankeyChoices =
+    "sankey" in saved ? (saved.sankey ?? noSankeyChoices) : noSankeyChoices;
   const settingKey =
-    reportId === "cashflow-bars"
-      ? "cashFlowBars"
-      : reportId === "category"
-        ? "category"
-        : reportId === "unresolved-expenses"
-          ? "unresolvedExpenses"
-          : "accountBalance";
+    reportId === "cashflow-sankey"
+      ? "sankey"
+      : reportId === "cashflow-bars"
+        ? "cashFlowBars"
+        : reportId === "category"
+          ? "category"
+          : reportId === "unresolved-expenses"
+            ? "unresolvedExpenses"
+            : "accountBalance";
   const hidden =
     "version" in saved
       ? (saved[settingKey]?.hiddenAccounts ?? noHidden)
@@ -225,6 +236,8 @@ export function ReportsView({
   const [settings, setSettings] = useState(false);
   const [reportPicker, setReportPicker] = useState(false);
   const pendingReport = useRef<keyof typeof reportLabels | null>(null);
+  const [sankeyKey, setSankeyKey] = useState<string | null>(null);
+  const [sankeyHover, setSankeyHover] = useState<string | null>(null);
   const [cashflowKey, setCashflowKey] = useState<string | null>(null);
   const [cashflowHover, setCashflowHover] = useState<string | null>(null);
   const [unresolvedKey, setUnresolvedKey] = useState<string | null>(null);
@@ -298,6 +311,7 @@ export function ReportsView({
         return {
           value: {
             cashflow: null,
+            sankey: null,
             navigation: unresolved.navigation,
             unresolved,
             category: null,
@@ -319,6 +333,28 @@ export function ReportsView({
           value: {
             navigation: cashflow.navigation,
             cashflow,
+            sankey: null,
+            unresolved: null,
+            category: null,
+            colors: null,
+            balances: null,
+          },
+          error: null,
+        };
+      }
+      if (reportId === "cashflow-sankey") {
+        const sankey = prepareSankeyReport(prepared.value, {
+          period,
+          today,
+          offset,
+          locale: preferences.formatLocale,
+          preferences: sankeyChoices,
+        });
+        return {
+          value: {
+            navigation: sankey.navigation,
+            sankey,
+            cashflow: null,
             unresolved: null,
             category: null,
             colors: null,
@@ -356,6 +392,7 @@ export function ReportsView({
           value: {
             navigation,
             cashflow: null,
+            sankey: null,
             category: projectCategoryReport(source, display),
             colors: categoryChartColors(source, dark),
             balances: null,
@@ -378,6 +415,7 @@ export function ReportsView({
           navigation,
           balances,
           cashflow: null,
+          sankey: null,
           category: null,
           colors: null,
           unresolved: null,
@@ -392,6 +430,7 @@ export function ReportsView({
     reportId,
     categoryChoices,
     unresolvedChoices,
+    sankeyChoices,
     dark,
     period,
     today,
@@ -419,6 +458,13 @@ export function ReportsView({
   const balances = selected.value?.balances;
   const categoryReport = selected.value?.category;
   const cashflow = selected.value?.cashflow;
+  const sankey = selected.value?.sankey;
+  const sankeyChosen = sankey
+    ? findCashflowNode(sankey.legend, sankeyKey)
+    : null;
+  const sankeyPointed = sankey
+    ? findCashflowNode(sankey.legend, sankeyHover)
+    : null;
   const cashflowChosen = cashflow
     ? findCashflowNode(cashflow.nodes, cashflowKey)
     : null;
@@ -432,6 +478,8 @@ export function ReportsView({
     ? findCategoryNode(categoryReport.nodes, categoryKey)
     : null;
   useEffect(() => {
+    setSankeyKey(null);
+    setSankeyHover(null);
     setCashflowKey(null);
     setCashflowHover(null);
     setCategoryKey(null);
@@ -448,7 +496,10 @@ export function ReportsView({
   useEffect(() => {
     if (cashflowKey && !cashflowChosen) setCashflowKey(null);
   }, [cashflowKey, cashflowChosen]);
-  const chosenGroup = categoryChosen ?? cashflowChosen;
+  useEffect(() => {
+    if (sankeyKey && !sankeyChosen) setSankeyKey(null);
+  }, [sankeyKey, sankeyChosen]);
+  const chosenGroup = categoryChosen ?? cashflowChosen ?? sankeyChosen;
   const navigation = selected.value?.navigation;
   const blocked =
     state.closed ||
@@ -542,7 +593,8 @@ export function ReportsView({
         )}
         {(reportId === "category" ||
           reportId === "unresolved-expenses" ||
-          reportId === "cashflow-bars") && (
+          reportId === "cashflow-bars" ||
+          reportId === "cashflow-sankey") && (
           <div className="report-category-actions">
             <IconButton
               ionIcon={addOutline}
@@ -665,7 +717,51 @@ export function ReportsView({
           </IonButton>
         </div>
       )}
-      {cashflow ? (
+      {sankey ? (
+        <ReportLayout
+          className="report-layout-category"
+          width={legend?.width ?? 400}
+          height={legend?.height ?? 200}
+          onSaveSize={(value) =>
+            savePreference((current) => ({ ...current, legend: value }))
+          }
+          legend={
+            <CashflowReportLegend
+              report={{ nodes: sankey.legend, net: sankey.net }}
+              variant="sankey"
+              eventNames={{
+                income: !sankey.levels.incomeItems,
+                expense: !sankey.levels.expenseItems,
+              }}
+              currency={currency}
+              locale={preferences.formatLocale}
+              fontScale={preferences.fontScale ?? 1}
+              dark={dark}
+              selected={sankeyChosen}
+              hovered={sankeyPointed}
+              onSelect={(node) => setSankeyKey(node?.key ?? null)}
+              onHover={setSankeyHover}
+              onOpen={openCategoryNode}
+            />
+          }
+        >
+          <SankeyReportChart
+            report={sankey}
+            preferences={sankeyChoices}
+            currency={currency}
+            locale={preferences.formatLocale}
+            dark={dark}
+            fontScale={preferences.fontScale ?? 1}
+            zoom={zoom.level}
+            selected={sankeyChosen}
+            hovered={sankeyPointed}
+            onSelect={setSankeyKey}
+            onHover={setSankeyHover}
+            onOpen={openCategoryNode}
+            onScrollContainer={zoom.attach}
+          />
+        </ReportLayout>
+      ) : cashflow ? (
         <ReportLayout
           className="report-layout-category"
           width={legend?.width ?? 400}
@@ -852,6 +948,7 @@ export function ReportsView({
               "category",
               "unresolved-expenses",
               "cashflow-bars",
+              "cashflow-sankey",
             ] as const
           ).map((value) => (
             <IonItem
@@ -874,7 +971,13 @@ export function ReportsView({
       </StandardModalLayout>
       <StandardModalLayout
         isOpen={settings}
-        title={t(cashflow ? "reportCashflowSettings" : "reportSettings")}
+        title={t(
+          sankey
+            ? "reportSankeySettings"
+            : cashflow
+              ? "reportCashflowSettings"
+              : "reportSettings",
+        )}
         onClose={() => setSettings(false)}
       >
         {preferenceFailure && (
@@ -897,6 +1000,19 @@ export function ReportsView({
             onClick={() => zoom.change(zoom.level + 0.25)}
           />
         </div>
+        {sankey && (
+          <SankeyReportSettings
+            preferences={sankeyChoices}
+            report={sankey}
+            locale={preferences.formatLocale}
+            onChange={(change) =>
+              savePreference((current) => ({
+                ...current,
+                sankey: change(current.sankey ?? {}),
+              }))
+            }
+          />
+        )}
         {categoryReport && (
           <IonList>
             {(

@@ -1,5 +1,53 @@
 # Migration session checkpoint
 
+## Mounted Sankey verified; continue encrypted reporting (2026-11-13)
+
+Continuous website/PWA implementation remains active. Based on **249d02e** on
+**feature/schedule-timing**; frontend/shared/hosted migrations are
+**0.0.130 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [mounted Sankey evidence](evidence/06.4-report-sankey-ui.md) records **2,780
+units/250 files**, **272 pure files at per-file four-metric 100%**, **seventeen
+static/build tasks**, **78 components**, **twenty distinct Sankey cases across the
+recorded browser runs**, **fourteen cashflow regressions** and **twenty mutation/
+recovery smoke cases**. Seventy-two reference/current views pass 12,600 comparisons
+with zero measured geometry difference. Native emulated double taps open exactly
+once in both engines. Final hygiene passes eight tasks. Inventory is **1,684
+handwritten files**. Receipts and bindings remain in `.local/report-sankey-ui/`.
+
+D1493/D1504/D1505/D1509/D1510/D1512 and D1513 through D1517 close in their recorded
+scopes. The broad report/PWA run has 42 passes, three failures and one expected
+WebKit installation skip. The two new Sankey fixture failures are corrected and
+both engines pass their complete scenario. The unchanged Spanish WebKit update
+prompt fails again in focused replay (D1518); this existing update-dismissal
+investigation remains separate. No all-passing broad PWA run is claimed.
+D1511/D944 retain timing uncertainty; D1496/D1507 remain separate candidates.
+
+**Exact next action:** continue encrypted reporting with a pure portable document
+contract and value preparation, then platform encryption/delivery and mounted
+Planner/History exports. Read-only source inspection establishes retained XLSX
+and CSV consumers in Planner/History; PDF consumers retain their assigned feature
+scope. Reuse the existing age encryption and passphrase-protected identity,
+platform file-delivery/Worker lifetimes and immutable financial snapshots. A report
+is not a recovery set, and export must offer no plaintext download bypass.
+Review the existing four-MiB processing-part bound and streaming archive helpers
+before deciding the document envelope. Verify dependency maintenance, licensing
+and official APIs before adding the retained spreadsheet/PDF libraries.
+
+D1519 records unchanged CSV escaping that admits formula-leading user text and
+bare carriage returns. D1520 records zero Planner amounts becoming empty CSV
+cells. Their unchanged extracted method receipt and source digest are in
+`.local/report-export/reference-csv.json`. Preserve text, exact money, dates,
+visible column order and explicit missing cells. Next unused defect is **D1521**.
+
+Continue A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10
+after reporting delivery. GCP and deferred desktop checks are not blockers.
+Do not rerun completed one-shot finalizers. Build-owning graphs and generated-
+output readers run sequentially; standalone coverage and source-reference Vite
+replays remain separate from build closeout. No remote, push, publication or
+production deployment is authorized. Commit verified slices with the neutral
+project identity and continue directly after the checkpoint.
+
 ## Sankey drawing verified; continue mounted report (2026-11-13)
 
 Continuous implementation remains active. Based on **9189a0d** on

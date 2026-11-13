@@ -1,19 +1,42 @@
 # Open defects
 
-## D1512: Retained Sankey subcategory legend totals depend on visible descendants
+## D1520: Retained Planner CSV replaces zero amounts with empty cells
 
-An unchanged extracted legend callback receives one synthetic subcategory
-expense of 600 minor units. Its account and parent category show -600 throughout,
-but the subcategory totals its displayed child rows: it shows 600 while flows or
-events are visible and zero when both are hidden. Financial totals must remain
-independent of presentation levels. Preserve the four-case receipt and original
-source digest in `.local/report-sankey-drawing/reference-legend.json`; no mounted
-reference-app journey is claimed.
+Read-only preparation for encrypted reporting extracts the unchanged Planner CSV
+assembly method and supplies a synthetic projected amount of zero. Its logical-OR
+fallback serializes an empty cell rather than zero; the result is `Amount` followed
+by a newline with no value. Preserve `.local/report-export/reference-csv.json`
+and its source digest. The next export slice must retain zero financial values
+and distinguish missing cells without changing signed amounts or column order.
+No mounted export correction is claimed here.
 
-The new prepared hierarchy already retains a signed -600 subcategory amount from
-original rows, and level projection preserves that value. Mounted verification
-must prove consistent account/category/subcategory presentation while toggling
-flow and individual-event detail before closure.
+## D1519: Retained CSV escaping admits formula-leading text and bare carriage returns
+
+The same unchanged CSV escaping probe returns synthetic `=1+1` and `+1+1` text
+unchanged, quotes `@SUM(1,2)` only for its comma, and leaves a carriage-return field
+unquoted. Spreadsheet consumers can interpret formula-leading user text, while
+bare carriage returns can split CSV records. The original method, synthetic output
+and source digest are bound in `.local/report-export/reference-csv.json`.
+The encrypted export slice must preserve text as text, quote record separators
+and test malicious-looking text separately from legitimate signed numeric cells.
+Encryption alone does not make decrypted spreadsheet content safe. This finding
+is deferred to the next authorized reporting-export scope.
+
+## D1518: WebKit Spanish update prompt remains after postponement in a broad run
+
+During the mounted Sankey report/offline run, the unchanged Spanish PWA update
+case finds the translated reload prompt, clicks Más tarde, then still finds one
+reload button after its existing five-second assertion deadline. Preserve
+`.local/report-sankey-ui/browser-final-results/` and `browser-final.log`.
+Chromium's same case and WebKit's preceding native update cases pass. The report
+slice does not change update-dismissal ownership. No unique cause is established;
+retain an unchanged focused replay and investigate separately if reproducible.
+Do not alter update behavior or a timeout to make the report gate pass.
+
+Follow-up (2026-11-13): The unchanged focused replay again passes Chromium and
+fails WebKit at the same post-dismissal count. Preserve `browser-followup.log`
+and its result directory. This is now reproduced in broad and focused runs;
+update-dismissal ownership remains a separate open investigation.
 
 ## D1511: Standalone coverage encounters worker startup and unrelated case timeouts
 
@@ -35,38 +58,6 @@ assertion or deadline changes. Preserve `coverage-second.log` and
 verification but does not resolve the original timing uncertainty; retain this
 finding separately from D944.
 
-## D1510: Retained Sankey merges distinct archived flows by their recorded name
-
-An extracted unchanged builder receives two synthetic History-tagged events with
-different flow identities, the same recorded name and amounts of 400 and 600.
-Its item map joins by name and produces one 1,000-unit flow node. Historical names
-may coincide even when current flow names are unique; a display label cannot
-establish resource identity. The isolated output and original source digest are
-retained in `.local/report-sankey/reference-history.json`. This is graph-builder
-evidence, not a full reference-app journey. Preserve separate frozen flow keys
-and memberships, then verify mounted selection and inspection before closure.
-
-Preparation follow-up (2026-11-13): A coherent snapshot with no live catalog and
-two same-name archived flows produces separate 400/600-unit nodes, original
-memberships and independent event keys. The direct regression passes. Mounted
-selection and frozen inspection remain pending, so this entry stays open.
-
-## D1509: Retained Sankey drops History whose category no longer exists
-
-An extracted unchanged builder receives a synthetic History-tagged expense with
-its recorded category but an empty current category catalog. The live lookup
-returns no category, so the builder keeps only an account node and produces no
-expense nodes or links for the 400-unit event. Recorded labels and classification
-must remain usable independently of live resource existence. The isolated output
-and original source digest are retained in
-`.local/report-sankey/reference-history.json`; no full reference-browser result is
-claimed. Frozen graph preparation and mounted History inspection remain required.
-
-Preparation follow-up (2026-11-13): Direct checks retain orphan income and expense
-History, recorded category names, null live authority and exact contributions.
-Schedule eligibility uses the recorded schedule snapshot. Mounted inspection
-remains required before closure.
-
 ## D1507: Planner resolution owner has the same unkeyed lifetime pattern
 
 Read-only review while investigating D1506 finds that `PlannerView` also mounts
@@ -75,41 +66,6 @@ resolution state in its close callback. The child pins its target at mount.
 This is a source-supported candidate for the same replacement or late-dismissal
 hazard; no focused Planner reproduction is claimed. Preserve it for separately
 directed investigation rather than expanding the mounted cashflow correction.
-
-## D1505: Retained Sankey individual-income mode disconnects quarterly income
-
-An extracted read-only graph-builder probe enables individual income events for
-a monthly schedule with interval three. The retained eligibility filter omits
-that event node and also omits the flow-to-account link. The income flow remains
-isolated while its amount disappears from the account connectivity. Event-detail
-filters must preserve aggregate amounts and connections. The original builder
-and synthetic receipt are bound in `.local/report-sankey/reference-probe.json`.
-This finding is scoped to graph preparation; mounted verification and correction
-belong to the next Sankey slice.
-
-Preparation follow-up (2026-11-13): The new projection suppresses the individual
-node but retains the original row on the flow-to-account connection. Both
-monthly intervals three and twelve have passing direct checks. Mounted drawing
-and settings evidence remain pending, so this entry stays open.
-
-## D1504: Retained Sankey hidden-account-level rewiring misstates branching totals
-
-An extracted read-only graph-builder probe has income flows of 1,000 and 2,000
-minor units and expense categories of 400 and 600. Hiding the account level uses
-only the first reachable predecessor/successor while deduplicating links. The
-first expense category receives links totaling 3,000 instead of 400, and the first
-income flow acquires outgoing links totaling 1,600 instead of 1,000. A display
-choice therefore changes displayed node weights and branching relationships.
-The original builder digest, baseline and hidden-level graph are retained in
-`.local/report-sankey/reference-probe.json`. Correct projection must preserve
-source memberships and exact displayed amounts; layout weights cannot become
-a second financial calculation. Correction and mounted checks belong to Sankey.
-
-Preparation follow-up (2026-11-13): Hidden Accounts become non-editable junctions,
-retaining separate incoming values of 1,000/2,000 and outgoing values of 400/600.
-All 128 level choices and four event-detail choices preserve exact membership
-amounts and acyclic paths. Actual hidden-bar/label rendering and mounted settings
-remain pending; the pure projection does not close this finding.
 
 ## D1496: Category report labels infer paid status from the optional paid date
 
@@ -121,22 +77,6 @@ label can therefore omit its paid marker. This is a code-review candidate; no
 focused category-browser reproduction is claimed. Preserve the finding for
 separately directed correction instead of expanding cashflow drawing work.
 New cashflow labels must use the committed status contract.
-
-## D1493: Retained Sankey headline includes hidden-account amounts
-
-Read-only review finds that the retained Sankey's summary callback receives all
-merged events and ignores account visibility, while its legend and renderer
-exclude hidden accounts. An extracted callback with synthetic period-provider
-output returns a net of eight major units after hiding the account containing
-ten units of income; the remaining visible account contains two units of expense
-and has a net of minus two. This is an isolated callback reproduction, not a
-full reference-browser run. The output and unchanged source digest remain in
-`.local/report-cashflow/reference-probe.json`.
-
-Shared cashflow preparation now applies visibility before the existing integer
-aggregation and preserves matching event membership. Its direct hidden-income
-case passes; mounted Sankey headline/legend/diagram agreement remains required.
-Next unused defect is D1511.
 
 ## D1485: Balance date-picker handoff can discard an event during refresh
 

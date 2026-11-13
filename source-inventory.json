@@ -6706,5 +6706,33 @@
   "apps/web/tests/sankey-chart.unit.test.ts": {
     "kind": "test",
     "reason": "Sankey palette, settings, exact percentage formatting, immutable D3 coordinates, routing and degenerate graph boundaries."
+  },
+  "apps/web/src/reports/SankeyReportChart.tsx": {
+    "kind": "component",
+    "reason": "Mounted Sankey geometry measurement, observer and font lifecycle, SVG presentation and scoped user interactions; pure layout and selection remain separate."
+  },
+  "apps/web/src/reports/SankeyReportSettings.tsx": {
+    "kind": "component",
+    "reason": "Translated Sankey settings controls with committed scoped preference callbacks; pure slider math remains separate."
+  },
+  "apps/web/src/reports/sankey-selection.ts": {
+    "kind": "pure",
+    "reason": "Typed downstream Sankey highlighting and original History node presentation."
+  },
+  "apps/web/src/reports/sankey-settings.ts": {
+    "kind": "pure",
+    "reason": "Sankey slider presentation and atomic bounded dimension changes with a valid saved column gap."
+  },
+  "apps/web/tests/sankey-presentation.unit.test.ts": {
+    "kind": "test",
+    "reason": "Sankey downstream boundaries, History stripes and strict saved dimension step regressions."
+  },
+  "apps/web/tests/report-sankey.component.test.tsx": {
+    "kind": "test",
+    "reason": "Mounted Sankey measurement and cleanup, original identity actions, hidden junctions, selection, touch and responsive legend behavior."
+  },
+  "scripts/browser/reports-sankey.spec.ts": {
+    "kind": "test",
+    "reason": "Sankey report routing, shared committed edits, hidden branches, frozen archived identity, settings, mobile and authority browser regressions."
   }
 }

@@ -1,5 +1,21 @@
 # Engineering inventory
 
+## Mounted cashflow diagram in 06.4
+
+Inventory is **1,684 handwritten files**, with **272 pure TypeScript files** at
+per-file four-metric 100% across **2,780 unit cases**. Pure Sankey selection and
+dimension controls own downstream membership and strict saved spacing. Mounted
+components own measurement, interaction, settings and cleanup; the cashflow legend
+shares original identities, responsive ancestry and committed status markers.
+The shared route contract admits the new implemented page online and offline.
+No dependency, SQL migration or financial mutation owner is added. All 78 components,
+twenty distinct Sankey cases across the recorded browser runs and fourteen cashflow
+regressions and twenty mutation/recovery smoke cases pass. Seventy-two
+reference/current views match 12,600 comparisons.
+D1518 preserves a separately reproduced existing WebKit update-dismissal failure;
+the broad PWA run is not fully passing. See [mounted Sankey evidence](../plans/migration/evidence/06.4-report-sankey-ui.md)
+for exact runs, failures, bindings and encrypted-export continuation.
+
 ## Sankey drawing preparation in 06.4
 
 Inventory is **1,677 handwritten files**, with **270 pure TypeScript files** at

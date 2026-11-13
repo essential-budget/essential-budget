@@ -20,6 +20,7 @@ export default defineConfig({
     "reports-category.spec.ts",
     "reports-unresolved.spec.ts",
     "reports-cashflow.spec.ts",
+    "reports-sankey.spec.ts",
     "flow-order.spec.ts",
     "flow-deletion.spec.ts",
     "schedule-deletion.spec.ts",

@@ -1,5 +1,21 @@
 # Acceptance and evidence matrix
 
+The [06.4 mounted cashflow diagram](evidence/06.4-report-sankey-ui.md) adds scoped
+Sankey settings, responsive details, retained drawing and shared committed actions.
+All **2,780 units/250 files**, **272 pure files at per-file four-metric 100%**,
+**seventeen static/build tasks**, **78 components**, **twenty distinct Sankey cases
+across the recorded browser runs**, **fourteen cashflow regressions** and
+**twenty mutation/recovery smoke cases** pass.
+Seventy-two matched views pass 12,600 comparisons with zero geometry difference;
+native emulated double taps pass in both engines. Inventory is **1,684 handwritten
+files**; versions are **0.0.130 / 0152 / 0153**. D1493/D1504/D1505/D1509/D1510/D1512
+and D1513 through D1517 close in their verified scopes. The broader PWA run retains
+D1518's separately reproduced WebKit update-dismissal failure and its expected
+installation skip; it is not an all-passing broad run. D1519/D1520 record retained
+CSV findings for the following encrypted-export slice. Continue protected report
+delivery and remaining manual/bulk work. Phase 06.4 remains In progress; no whole
+acceptance row advances. Continuous website/PWA implementation remains active.
+
 The [06.4 Sankey drawing preparation](evidence/06.4-report-sankey-drawing.md)
 adds immutable drawing copies, retained sizing/colors and exact localized labels.
 All **2,767 units/249 files**, **270 pure files at per-file four-metric 100%**,

@@ -612,3 +612,72 @@ describe("immutable Sankey membership and projection", () => {
     },
   );
 });
+
+it.each([false, true])(
+  "keeps subcategories before direct flows when levels promote descendants: reverse=%s",
+  (reverse) => {
+    const data = dataFixture();
+    data.categories.find((category) => category.id === id(5))!.name =
+      "Z subcategory";
+    data.flows.find((flow) => flow.id === id(42))!.name = "A direct flow";
+    data.flows.find((flow) => flow.id === id(43))!.name = "Z child flow";
+    if (reverse)
+      data.flows.find((flow) => flow.id === id(43))!.schedules[0]!.oneTimeDate =
+        "2026-01-01";
+    const result = prepareSankeyReport(forecast(data), {
+      ...options,
+      preferences: { displayLevels: allLevels },
+    });
+    const expense = descendants(result.legend).find(
+      (group) => group.id === id(4),
+    )!;
+    expect(expense.children.map((group) => group.kind)).toEqual([
+      "subcategory",
+      "flow",
+    ]);
+    const hidden = prepareSankeyReport(forecast(data), {
+      ...options,
+      preferences: {
+        displayLevels: { ...allLevels, expenseSubcategories: false },
+      },
+    });
+    const promoted = descendants(hidden.legend).find(
+      (group) => group.id === id(4),
+    )!;
+    expect(promoted.children.map((group) => group.id)).toEqual([
+      id(43),
+      id(42),
+    ]);
+    expect(promoted.amount).toBe(-1000);
+  },
+);
+
+it("sorts multiple subcategories by name before direct flows", () => {
+  const data = dataFixture();
+  const child = data.categories.find((category) => category.id === id(5))!;
+  child.name = "Z child";
+  data.categories.push({ ...child, id: id(8), name: "A child" });
+  const flow = data.flows.find((value) => value.id === id(43))!;
+  data.flows.push({
+    ...flow,
+    id: id(44),
+    name: "Other child flow",
+    categoryId: id(8),
+    schedules: [
+      { ...flow.schedules[0]!, id: id(64), flowId: id(44), amount: 200 },
+    ],
+  });
+  const result = prepareSankeyReport(forecast(data), {
+    ...options,
+    preferences: { displayLevels: allLevels },
+  });
+  const expense = descendants(result.legend).find(
+    (group) => group.id === id(4),
+  )!;
+  expect(expense.children.map((group) => group.name)).toEqual([
+    "A child",
+    "Z child",
+    "Synthetic flow 3",
+  ]);
+  expect(expense.amount).toBe(-1200);
+});

@@ -114,6 +114,8 @@ function freezeNodes(
         a.key.localeCompare(b.key, "en")
       );
     if (mode !== "category") {
+      if (mode === "sankey" && a.kind !== b.kind)
+        return a.kind === "subcategory" ? -1 : 1;
       if (
         (a.kind === "category" || a.kind === "subcategory") &&
         (b.kind === "category" || b.kind === "subcategory")

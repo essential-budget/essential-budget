@@ -1,7 +1,7 @@
 # Reports
 
 Open a budget and choose **Reports**. **Select Report** switches between **Account
-Balances**, **Category Breakdown**, **Unresolved Expenses** and **Cash Flow Bar Chart**. Your choice is saved for your account and
+Balances**, **Category Breakdown**, **Unresolved Expenses**, **Cash Flow Bar Chart** and **Cash Flow Diagram**. Your choice is saved for your account and
 connected instance in this browser. A direct report link opens that report.
 
 The **Account Balances** chart projects
@@ -123,11 +123,39 @@ Quarterly and yearly bars represent totals, not individual events. Their details
 show the period, amount and event count. Double-click, double-tap, Enter or Space
 opens an explanation. Switch to a shorter period to select an individual event.
 
+**Cash Flow Diagram** connects income, accounts and expenses. Link widths and node
+heights show amounts. Resolved events have stripes and keep their recorded details,
+even after the original flow or category is removed. Separate flows with the same
+recorded name remain separate. Transfers and deleted events are excluded.
+
+In **Report Settings**, choose which income and expense levels to display. Hiding
+a level preserves the totals and every remaining branch. Hiding an account removes
+its amounts from the diagram, details and headline; navigation still follows the
+complete budget. Subcategory totals remain unchanged when you hide their flows or
+events. Details list subcategories before direct flows.
+
+Choose whether to show inner labels, amounts, percentages and event names. Percentages
+compare each node with the total at its diagram depth. Adjust node spacing, node width
+and column spacing; zoom and scroll to see the complete diagram. **Reset Diagram
+Settings** restores these choices and visible accounts. These settings are saved
+separately from the other reports.
+
+Select a node, link or details row to highlight its downstream path. Income highlighting
+stops before its account. A link selects its visible starting item. Double-click,
+double-tap or use **Open Selected Item** to inspect or edit. Tab, the arrow keys, Home
+and End move through diagram controls; Enter or Space selects and Escape clears.
+The toolbar uses the same transaction, resolution and deletion actions.
+Resolved events open read-only History.
+
+Quarterly and yearly views show groups only. Quarterly and yearly schedules also
+omit individual event nodes in shorter views while retaining their flow totals.
+Use a shorter period and an eligible event for individual financial actions.
+
 ## Informes
 
 Abre un presupuesto y elige **Informes**. **Seleccionar informe** permite cambiar
-entre **Saldos de cuentas**, **Desglose por categoría**, **Gastos sin resolver** y
-**Gráfico de barras del flujo de caja**. La elección se guarda en
+entre **Saldos de cuentas**, **Desglose por categoría**, **Gastos sin resolver**,
+**Gráfico de barras del flujo de caja** y **Diagrama del flujo de caja**. La elección se guarda en
 este navegador para tu cuenta e instancia conectada. Un enlace directo abre el
 informe indicado.
 
@@ -264,3 +292,35 @@ En los períodos trimestrales y anuales, cada barra representa un total. Los
 detalles muestran el período, el importe y la cantidad de eventos. El doble clic,
 doble toque, Entrar o Espacio abre una explicación. Cambia a un período más corto
 para seleccionar un evento individual.
+
+**Diagrama del flujo de caja** conecta ingresos, cuentas y gastos. La anchura de los
+enlaces y la altura de los nodos representan importes. Los eventos resueltos tienen
+rayas y conservan sus detalles registrados, incluso si se elimina el flujo o la
+categoría original. Los flujos distintos con el mismo nombre registrado permanecen
+separados. Se excluyen las transferencias y los eventos eliminados.
+
+En **Ajustes del informe**, elige los niveles de ingresos y gastos que quieres mostrar.
+Ocultar un nivel conserva los totales y todas las ramas restantes. Ocultar una cuenta
+excluye sus importes del diagrama, los detalles y el total; la navegación sigue el
+presupuesto completo. Los totales de las subcategorías no cambian al ocultar sus flujos
+o eventos. Los detalles muestran las subcategorías antes de los flujos directos.
+
+Elige si quieres ver etiquetas internas, importes, porcentajes y nombres de eventos.
+Los porcentajes comparan cada nodo con el total de su profundidad en el diagrama.
+Ajusta la separación entre nodos, su anchura y la separación entre columnas; amplía
+y desplaza el diagrama para verlo completo. **Restablecer ajustes del diagrama**
+restaura estas opciones y las cuentas visibles. Estos ajustes se guardan por separado
+de los demás informes.
+
+Selecciona un nodo, enlace o fila de detalles para resaltar su recorrido posterior.
+El resaltado de ingresos se detiene antes de la cuenta. Un enlace selecciona su
+origen visible. Haz doble clic, toca dos veces o usa **Abrir elemento seleccionado**
+para consultar o editar. Tabulador, las flechas, Inicio y Fin recorren los controles;
+Intro o Espacio selecciona y Escape borra la selección. La barra usa las mismas
+acciones de transacción, resolución y eliminación. Los eventos resueltos
+abren el Historial de solo lectura.
+
+Las vistas trimestrales y anuales muestran solo grupos. Los calendarios trimestrales
+y anuales también omiten nodos de eventos individuales en vistas más cortas, pero
+conservan los totales de sus flujos. Elige un período más corto y un evento apto para
+realizar acciones financieras individuales.

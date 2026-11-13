@@ -2,6 +2,22 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  reportSankey: "Cash Flow Diagram",
+  reportSankeySettings: "Chart Settings - Cash Flow Diagram",
+  reportSankeyNoLevels:
+    "No events have one of the selected display levels. Choose more levels in Report Settings.",
+  reportSankeyKeyboardHelp:
+    "Tab to a node or flow link. Use the Arrow keys, Home or End to move between nodes. Press Enter or Space to select, then use Open Selected Item to inspect or edit. Press Escape to clear selection. Double-click or double-tap to open.",
+  reportInnerLabels: "Show Inner Labels",
+  reportAmounts: "Show Amounts",
+  reportPercentages: "Show Percentages",
+  reportPercentDecimals: "Decimal Places: {{count}}",
+  reportNodeSpacing: "Node Spacing: {{percent}}",
+  reportNodeWidth: "Node Width: {{percent}}",
+  reportColumnSpacing: "Column Spacing: {{percent}}",
+  reportSankeyDetailHelp:
+    "Individual events are hidden in quarterly and yearly views. Quarterly and yearly schedules remain grouped under their flow.",
+  reportResetSankey: "Reset Diagram Settings",
   reportCashflowSettings: "Chart Settings - Cash Flow Bar Chart",
   reportPositiveAmount: "+{{amount}}",
   reportSeriesPeriod: "{{label}}, {{period}}",
@@ -1249,6 +1265,22 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  reportSankey: "Diagrama del flujo de caja",
+  reportSankeySettings: "Ajustes del gráfico - Diagrama del flujo de caja",
+  reportSankeyNoLevels:
+    "Ningún evento tiene uno de los niveles seleccionados. Elige más niveles en los ajustes del informe.",
+  reportSankeyKeyboardHelp:
+    "Usa Tab para enfocar un nodo o enlace. Usa las flechas, Inicio o Fin para moverte entre nodos. Pulsa Intro o Espacio para seleccionar y luego Abrir elemento seleccionado para consultar o editar. Pulsa Escape para borrar la selección. Haz doble clic o toca dos veces para abrir.",
+  reportInnerLabels: "Mostrar etiquetas internas",
+  reportAmounts: "Mostrar importes",
+  reportPercentages: "Mostrar porcentajes",
+  reportPercentDecimals: "Decimales: {{count}}",
+  reportNodeSpacing: "Separación entre nodos: {{percent}}",
+  reportNodeWidth: "Ancho de los nodos: {{percent}}",
+  reportColumnSpacing: "Separación entre columnas: {{percent}}",
+  reportSankeyDetailHelp:
+    "Los eventos individuales se ocultan en las vistas trimestral y anual. Las programaciones trimestrales y anuales permanecen agrupadas bajo su flujo.",
+  reportResetSankey: "Restablecer ajustes del diagrama",
   reportCashflowSettings: "Ajustes del gráfico - Barras del flujo de caja",
   reportPositiveAmount: "+{{amount}}",
   reportSeriesPeriod: "{{label}}, {{period}}",
