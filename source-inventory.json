@@ -6570,5 +6570,13 @@
   "packages/core/tests/report-route.unit.test.ts": {
     "kind": "test",
     "reason": "Report route, UUID, query and non-application path boundaries."
+  },
+  "packages/core/src/report-unresolved.ts": {
+    "kind": "pure",
+    "reason": "Immutable unresolved report membership, navigation and account grouping."
+  },
+  "packages/core/tests/report-unresolved.unit.test.ts": {
+    "kind": "test",
+    "reason": "Unresolved report filtering, identity, period and immutability contracts."
   }
 }

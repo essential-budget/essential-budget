@@ -1,5 +1,35 @@
 # Migration session checkpoint
 
+## Resumed: unresolved report data verified; mount the chart (2026-11-12)
+
+The developer resumed continuous implementation. The earlier pause is superseded.
+Continue website/PWA work through the next dependency without stopping at this
+checkpoint. Based on **e531191** on **feature/schedule-timing**; frontend/shared/
+hosted migrations remain **0.0.127 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [unresolved report evidence](evidence/06.4-report-unresolved.md) records
+**2,685 units/244 files**, **257 pure files at per-file four-metric 100%**,
+**seventeen static/build tasks**, including **58 components**, and **twenty Chromium
+mutation/recovery smoke cases**. Inventory is **1,645 handwritten files**. Original
+failed fixtures and verification logs remain under `.local/report-unresolved/`.
+D1486 reproduces a retained chart's overlapping bars from colliding display names.
+The new data keeps distinct identities; mounted correction remains required.
+Next unused defect is **D1487**.
+
+**Exact next action:** mount unresolved expenses through the existing Reports
+lifetime using `prepareUnresolvedReport`. Port retained bars, account legend,
+normalized-height and date-range settings, hover/selection, paid status and shared
+committed editor actions. Use stable occurrence keys for drawing domains and joins.
+Preserve ReportLayout, ReportPeriodNavigator, StandardModalLayout and zoom ownership.
+Advance the frontend for mounted UI; verify bilingual behavior, both engines,
+responsive geometry, lifecycle, authority/recovery and a matching synthetic reference.
+Do not run source-reference browser replays beside build graphs.
+
+Continue cashflow bars/Sankey and age-encrypted spreadsheet/PDF delivery, retaining
+A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10. GCP and
+deferred desktop validation are not blockers. No remote action, publication or
+production deployment is authorized. Do not rerun completed one-shot finalizers.
+
 ## Category report verified; paused at developer request (2026-11-09)
 
 **Stop here.** The developer requested a pause at the next clean stopping point.

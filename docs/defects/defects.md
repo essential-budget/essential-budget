@@ -1,5 +1,22 @@
 # Open defects
 
+## D1486: Unresolved expense bars can overlap when duplicate display names collide
+
+A read-only extracted callback probe of the retained unresolved-expenses chart
+uses three distinct synthetic event identities named `Rent`, `Rent` and `Rent (2)`.
+Its duplicate-name decoration produces `Rent`, `Rent (2)` and `Rent (2)` again.
+The subsequent name-keyed band domain contains only two entries and places both
+last events at the same horizontal coordinate. One expense can conceal another;
+unique source identities alone do not prevent this drawing collision.
+The probe and unchanged source digest are preserved under
+`.local/report-unresolved/reference-label-probe.json`.
+
+The replacement data preparation preserves every original key and explicitly
+tests colliding display labels. Mounted drawing must key its band domain and
+joins by the occurrence key, using display names only as labels. That mounted
+regression is still pending, so this finding remains open. Next unused defect
+is D1487.
+
 ## D1485: Balance date-picker handoff can discard an event during refresh
 
 Read-only review of the existing Account Balances date picker finds the same

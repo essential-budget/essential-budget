@@ -1,5 +1,14 @@
 # Engineering inventory
 
+## Unresolved report preparation in 06.4
+
+Inventory is **1,645 handwritten files** with **257 pure TypeScript files** at
+per-file four-metric 100% across **2,685 unit cases**. One pure module composes
+existing forecast rows, urgency and navigation with shared account-reference
+validation; it adds immutable display grouping without a second financial owner.
+No dependency, migration or mounted UI changes. See the
+[unresolved report evidence](../plans/migration/evidence/06.4-report-unresolved.md).
+
 ## Mounted category reports in 06.4
 
 Inventory is **1,643 handwritten files**, with **256 pure TypeScript files** at

@@ -1,3 +1,8 @@
+export {
+  prepareUnresolvedReport,
+  type UnresolvedReport,
+  type UnresolvedReportBill,
+} from "./report-unresolved.js";
 export { readReportRoute, reportNavigationPattern } from "./report-route.js";
 export {
   projectCategoryReport,

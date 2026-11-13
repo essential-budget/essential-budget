@@ -1,3 +1,8 @@
+export {
+  prepareUnresolvedReport,
+  type UnresolvedReport,
+  type UnresolvedReportBill,
+} from "@essential-budget/core";
 export { readReportRoute, reportNavigationPattern } from "./report-route.js";
 export {
   projectCategoryReport,

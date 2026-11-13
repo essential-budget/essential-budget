@@ -1,5 +1,17 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.4 unresolved report preparation](evidence/06.4-report-unresolved.md)
+reuses shared forecasts, urgency and navigation for immutable open-expense rows,
+scoped visibility and exact account totals. All **2,685 units/244 files**,
+**257 pure files at per-file four-metric 100%**, **seventeen static/build tasks**
+(including **58 components**) and **twenty Chromium mutation/recovery smoke cases**
+pass. Three static tasks use existing cache entries. Inventory is **1,645 handwritten
+files**; frontend/shared/hosted migrations remain **0.0.127 / 0152 / 0153**.
+D1486 records a reproduced reference bar-label collision; mounted correction is
+next. **Implementation resumed at developer request on 2026-11-12.** Continue
+unresolved/cashflow charts, encrypted downloads and remaining manual/bulk obligations.
+Phase 06.4 remains In progress; no whole acceptance row advances.
+
 The [06.4 mounted category report](evidence/06.4-report-category-ui.md)
 adds the retained sunburst, responsive legend, saved selector/settings, frozen
 History inspection and shared committed editing. All **2,673 units/243 files**,
