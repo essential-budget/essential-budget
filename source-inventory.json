@@ -6622,5 +6622,21 @@
   "packages/core/tests/report-cashflow.unit.test.ts": {
     "kind": "test",
     "reason": "Cashflow membership, archived identity, exact totals, binning, scoped filters, calendar boundaries and malformed options."
+  },
+  "apps/web/src/reports/chart-scaling.ts": {
+    "kind": "pure",
+    "reason": "Shared visual median caps and segment weights preserve original integer money."
+  },
+  "apps/web/src/reports/cashflow-chart.ts": {
+    "kind": "pure",
+    "reason": "Cashflow stacks preserve original event identities, aggregate semantics and independent bar/net normalization."
+  },
+  "apps/web/tests/report-cashflow-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Explicit synthetic validated cashflow memberships for drawing tests."
+  },
+  "apps/web/tests/cashflow-chart.unit.test.ts": {
+    "kind": "test",
+    "reason": "Cashflow stack identity, aggregate blocks, weights, independent caps, zeros and safe amounts."
   }
 }

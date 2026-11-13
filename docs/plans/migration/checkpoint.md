@@ -1,5 +1,42 @@
 # Migration session checkpoint
 
+## Cashflow stacks verified; continue mounted charts (2026-11-12)
+
+Continuous implementation remains active. Based on **a43077a** on
+**feature/schedule-timing**; frontend/shared/hosted migrations remain
+**0.0.128 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [cashflow drawing evidence](evidence/06.4-report-cashflow-drawing.md) records
+**2,723 units/247 files**, **262 pure files at per-file four-metric 100%**,
+**seventeen static/build tasks**, **63 components**, **twelve unresolved
+Chromium/WebKit cases** and **twenty mutation/recovery smoke cases**. Seven static
+tasks use cache; coverage has two cached build dependencies. Forty-two extracted
+reference scenarios match 25,740 numerical comparisons. Inventory is **1,660
+handwritten files**. Bindings and all failure logs remain under
+`.local/report-cashflow-drawing/`. D1495 closes this slice's concurrent-build
+orchestration issue. D944 remains open after its unchanged chunk test times out
+in a combined graph and passes standalone. D1496 records an existing category
+paid-marker candidate. D1493/D1494 require mounted correction. Next unused defect
+is **D1497**. D1471, D1475, D1485 and D613 retain separate scopes.
+
+**Exact next action:** mount retained cashflow bars over `prepareCashflowReport`
+and `cashflowStacks`. Share the existing frozen report grouping/identity owner
+for account/category/flow/event legend nodes, preserving cashflow's signed group
+totals and alphabetical/type ordering. Retain aggregate-only details, separate
+net trend, measured axes, rounded/jagged clips, exact labels, responsive tooltip,
+keyboard/touch actions, settings and frozen History. Reuse Reports lifetime,
+layout, zoom, StandardModalLayout and committed editors. Then mount Sankey with
+consistent visible totals. Cashflow paid markers use committed status, without
+silently fixing the unrelated category label. Record matched synthetic visuals
+and both-engine committed interaction evidence before claiming mounted behavior.
+
+Continue encrypted spreadsheet/PDF delivery and A119/T0106, A094/A095,
+T0088/T0111, D1437 and banking-dependent B09/B10. Website/PWA stays ahead of
+desktop; GCP and deferred desktop checks are not blockers. No remote action or
+publication is authorized. Do not rerun completed one-shot finalizers. Run
+build-owning graphs sequentially; keep full coverage separate from static/build
+and component closeout, and source-reference browser replays separate from builds.
+
 ## Cashflow data verified; continue retained drawing and charts (2026-11-12)
 
 Continuous implementation remains active. Based on **13a8466** on

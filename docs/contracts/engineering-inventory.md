@@ -1,5 +1,16 @@
 # Engineering inventory
 
+## Cashflow drawing preparation in 06.4
+
+Inventory is **1,660 handwritten files**, with **262 pure TypeScript files** at
+per-file four-metric 100% across **2,723 unit cases**. New pure owners provide
+cashflow stacks and shared visual caps/weights; unresolved bars consume the same
+cap owner without a visual change. Aggregate blocks carry no constituent event.
+All 63 components, twelve unresolved browser regressions and twenty smoke cases
+pass. The extracted reference comparison covers 42 scenarios. No new dependency,
+financial calculation, migration or mounted cashflow UI is introduced. See
+[cashflow drawing evidence](../plans/migration/evidence/06.4-report-cashflow-drawing.md).
+
 ## Cashflow report preparation in 06.4
 
 Inventory is **1,656 handwritten files**, with **260 pure TypeScript files** at

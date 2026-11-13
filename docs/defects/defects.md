@@ -1,5 +1,16 @@
 # Open defects
 
+## D1496: Category report labels infer paid status from the optional paid date
+
+Read-only review of `apps/web/src/reports/CategoryReportLabel.tsx` finds that an
+open occurrence receives its paid marker only when `paidDate` is non-null. The
+committed status contract permits a `pending` (Paid) occurrence without that date,
+as the unresolved report's D1492 regression demonstrates. This existing category
+label can therefore omit its paid marker. This is a code-review candidate; no
+focused category-browser reproduction is claimed. Preserve the finding for
+separately directed correction instead of expanding cashflow drawing work.
+New cashflow labels must use the committed status contract.
+
 ## D1494: Retained cashflow stacks key events by flow and position without schedule identity
 
 A read-only extracted `buildEventStack` probe supplies two distinct events from
@@ -25,7 +36,7 @@ full reference-browser run. The output and unchanged source digest remain in
 Shared cashflow preparation now applies visibility before the existing integer
 aggregation and preserves matching event membership. Its direct hidden-income
 case passes; mounted Sankey headline/legend/diagram agreement remains required.
-Next unused defect is D1495.
+Next unused defect is D1497.
 
 ## D1485: Balance date-picker handoff can discard an event during refresh
 
@@ -531,6 +542,15 @@ Neither the test deadline, assertions nor production chunk code changes. Retain
 `.local/pending-desktop/static-build-unit.log` and `coverage-isolated.log` in the
 consolidated checkout. This recurrence does not establish a unique timing cause;
 D944 remains open.
+
+Cashflow drawing closeout on 2026-11-12 reproduces the unchanged case's
+five-second timeout in a combined graph: all seventeen static/build tasks pass,
+but units report **2,722 passes and one failure**. The standalone unchanged
+coverage gate passes **2,723 cases/247 files** in **19.41s** (**19.871s** graph,
+two cached dependencies). All **262 pure files** retain per-file four-metric
+100%. Preserve `.local/report-cashflow-drawing/checks-second.log` and
+`coverage-final.log`. The unique timing cause remains unestablished. Keep coverage
+separate from static/build/component closeout; no timeout or assertion changes.
 
 ## D687: retirement SQL validation encounters long timeouts and leaves a disposable container
 

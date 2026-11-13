@@ -1,5 +1,19 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.4 cashflow drawing preparation](evidence/06.4-report-cashflow-drawing.md)
+preserves original event identities, exact amounts, aggregate-only blocks and
+separate bar/net scaling. All **2,723 units/247 files**, **262 pure files at
+per-file four-metric 100%**, **seventeen static/build tasks** including **63
+components**, **twelve unresolved Chromium/WebKit regressions** and **twenty
+Chromium mutation/recovery smoke cases** have passing evidence. Forty-two
+extracted reference scenarios match across 25,740 numerical comparisons.
+Inventory is **1,660 handwritten files**; versions remain **0.0.128 / 0152 / 0153**.
+D1495 records corrected verification orchestration; D944's repeated combined-run
+timeout and D1496's category paid-marker candidate remain open. D1493/D1494 still
+require mounted cashflow correction. Continue cashflow bars/Sankey, encrypted
+exports and remaining manual/bulk work. Phase 06.4 remains In progress; no whole
+acceptance row advances. Continuous website/PWA implementation remains active.
+
 The [06.4 cashflow report preparation](evidence/06.4-report-cashflow.md)
 reuses shared period totals and navigation while preserving original frozen rows,
 scoped visibility and distinct schedule identities. All **2,714 units/246 files**,

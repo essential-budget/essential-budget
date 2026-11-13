@@ -1,5 +1,25 @@
 # Resolved defects
 
+## D1495: Concurrent local verification graphs replace shared build outputs
+
+Cashflow drawing verification launches separate static, browser and smoke graphs
+concurrently. They rebuild the same core, platform and web output directories.
+The static build cannot import the core output during replacement, and the smoke
+build loses the intermediate service-worker file before its rename. Preserve
+`.local/report-cashflow-drawing/static-final.log` and `smoke-final.log`. This is
+verification orchestration interference; neither failure establishes a product
+runtime defect. Complete these build-owning graphs sequentially and retain their
+original failures. An isolated passing graph must not be described as a fix for
+concurrent build support. No build-system redesign is included in this slice.
+
+Resolution (2026-11-12): Build-owning graphs complete sequentially. All seventeen
+static/build tasks pass, twelve browser cases pass, and the isolated twenty-case
+smoke graph passes without missing outputs. Full coverage passes separately;
+its combined-run D944 timeout remains open. This closes the current verification
+orchestration scope without claiming support for concurrent output replacement
+or changing the build system. Both original collision logs remain retained. See
+[cashflow drawing evidence](../plans/migration/evidence/06.4-report-cashflow-drawing.md).
+
 ## D1492: Draft unresolved paid marker incorrectly requires an optional paid date
 
 Read-only comparison confirms the retained marker follows the event's paid

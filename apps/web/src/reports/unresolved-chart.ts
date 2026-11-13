@@ -3,6 +3,7 @@ import {
   NumberUtils,
   type UnresolvedReportBill,
 } from "@essential-budget/platform";
+import { chartOutlierCap } from "./chart-scaling.js";
 
 export const unresolvedColors = Object.freeze({
   overdue: "#ef4444",
@@ -19,17 +20,7 @@ export function unresolvedBarWeights(
   const weights = bills.map((bill) =>
     normalize ? Math.sqrt(bill.amount) : bill.amount,
   );
-  const positive = weights
-    .filter((value) => value > 0)
-    .toSorted((a, b) => a - b);
-  const middle = Math.floor(positive.length / 2);
-  const cap =
-    normalize && positive.length >= 3
-      ? 4 *
-        (positive.length % 2 === 0
-          ? (positive[middle - 1]! + positive[middle]!) / 2
-          : positive[middle]!)
-      : Infinity;
+  const cap = normalize ? chartOutlierCap(weights) : Infinity;
   return bills.map((bill, index) => ({
     bill,
     value: Math.min(weights[index]!, cap),
