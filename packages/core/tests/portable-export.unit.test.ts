@@ -81,7 +81,7 @@ function completed() {
 }
 describe("bounded reverse portable export accounting", () => {
   it("carries the captured content version through export without relabeling bytes", () => {
-    for (const contentVersion of [1, 2]) {
+    for (const contentVersion of [1, 2, 3]) {
       const captured = { ...manifest, contentVersion };
       expect(
         createPortableExportManifest(captured, completed(), manifest.firstPage)

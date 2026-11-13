@@ -96,12 +96,12 @@ const entry = {
 
 describe("portable encrypted recovery-set contract", () => {
   it("retains supported content versions and refuses unknown versions", () => {
-    for (const contentVersion of [1, 2])
+    for (const contentVersion of [1, 2, 3])
       expect(
         portableManifestSchema.parse({ ...rawManifest, contentVersion })
           .contentVersion,
       ).toBe(contentVersion);
-    for (const contentVersion of [0, 3, null, "2", 1.5])
+    for (const contentVersion of [0, 4, null, "2", 1.5])
       expect(
         portableManifestSchema.safeParse({ ...rawManifest, contentVersion })
           .success,
@@ -118,7 +118,7 @@ describe("portable encrypted recovery-set contract", () => {
     ).toMatchObject({ currencyLocked: false });
     for (const patch of [
       { format: "legacy-backup" },
-      { contentVersion: 3 },
+      { contentVersion: 4 },
       { currencyLocked: undefined },
       { contents: { ...budgetCounts, budget: 0 } },
       { contents: { ...budgetCounts, "budget-guard": 0 } },

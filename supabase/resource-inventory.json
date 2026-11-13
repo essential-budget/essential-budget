@@ -1916,6 +1916,11 @@
       "name": "eb_private.fn_budget_occurrence_ids",
       "test": "scripts/tests/budget-occurrences.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_guard_removed_history_position",
+      "test": "scripts/tests/history-closure.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

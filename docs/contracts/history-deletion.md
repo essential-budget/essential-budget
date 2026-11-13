@@ -1,9 +1,9 @@
 # Explicit History deletion
 
-Status: shared command, original-context preparation and receipt schemas are
-implemented. Atomic SQL, adapter dispatch, durable mutation ownership and mounted
-confirmation remain pending. This contract does not establish a working deletion
-control or complete A119/T0106 acceptance.
+Status: shared preparation and the closed-position storage/recovery dependency
+are implemented. The public atomic deletion command, adapter dispatch, durable
+mutation ownership and mounted confirmation remain pending. This contract does
+not establish a working deletion control or complete A119/T0106 acceptance.
 
 ## Retained behavior
 
@@ -48,15 +48,36 @@ Read preparation does not grant mutation permission. The mounted owner must use
 the current session capability and committed database response, retain the exact
 uncertain command for retry and reload the full budget after invalidation.
 
-## Required atomic implementation
+## Closed positions after removal
 
-The current `schedule_positions.history_id` is non-null and restricts History
-deletion. Transactions and receipts also have restrictive History references.
-Removing those references alone would break the complete-read marker contract
-or allow an occurrence to reappear. The next dependency must explicitly represent
-a closed position whose History has been removed, preserve that closure through
-projection, schedule changes and complete backup/restore, and maintain the existing
-strong checks for every position whose History still exists.
+Migration `0154` permits a null `schedule_positions.history_id` to represent a
+closed ordinal whose History was explicitly removed. The resolved/deleted state
+remains unchanged. The existing composite foreign key still checks every linked
+record's exact budget, schedule, position and state. Deferred constraints reject
+coexistence of a removed marker and any History at that ordinal, in either insertion
+order. The shared operational budget write guard prevents stale repeatable-read
+transactions from both committing. Budget-cascade cleanup remains valid.
+
+Persisted schedule entities include `removedHistoryPositions` only when nonempty.
+Its unique ordinals must be a subset of the schedule's resolved/deleted positions.
+Complete reads require History to be absent for precisely those declared removals
+and retain the existing exact History checks elsewhere. The array is copied and
+frozen with the flow. Calculation continues to exclude every closed position
+through the original status arrays; no synthetic History or second payment is
+created. Removing the live schedule also removes its obsolete position guards.
+
+Content version 3 preserves this nullable marker through complete capture, identity
+mapping and native materialization. Older versions still require a nonnull History
+reference. Both hosted and portable metadata readers use one supported-version
+schema. Migration `0155` advances only new captures; unfinished old catalogs and
+their captured payloads keep their original version. See
+[portable recovery formats](portable-backups.md#budget-grouping-and-content-versions).
+
+## Required atomic command
+
+Transactions and receipts retain restrictive History references. The pending
+command must use the new closure representation without simply deleting the marker
+or leaving payments eligible for live occurrence work.
 
 The command must acquire the established identity/budget guards, recheck current
 edit authority after waiting, compare the reviewed scope and History versions,

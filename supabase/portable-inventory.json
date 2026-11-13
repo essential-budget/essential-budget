@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "contentVersion": 2,
+  "contentVersion": 3,
   "tables": [
     {
       "schema": "eb_private",
@@ -1546,7 +1546,7 @@
         "schedule_id": "uuid",
         "position": "int8",
         "state": "text",
-        "history_id": "uuid"
+        "history_id": "uuid?"
       },
       "entity": "schedule-position",
       "key": ["schedule_id", "position"],

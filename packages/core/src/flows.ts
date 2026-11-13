@@ -36,6 +36,7 @@ const child = {
   amount: nonnegativeMinorUnitsSchema,
   resolvedPositions: z.array(positionSchema),
   deletedPositions: z.array(positionSchema),
+  removedHistoryPositions: z.array(positionSchema).min(1).optional(),
 };
 const emptyDays = z.array(z.never()).length(0);
 const scheduleBaseSchema = z.discriminatedUnion("kind", [
@@ -88,9 +89,19 @@ function projectSchedule(value: z.infer<typeof scheduleBaseSchema>): Schedule {
     deletedPositions: value.deletedPositions,
   };
 }
-export const scheduleEntitySchema = scheduleBaseSchema.refine(
-  (value) => scheduleSchema.safeParse(projectSchedule(value)).success,
-);
+export const scheduleEntitySchema = scheduleBaseSchema
+  .refine((value) => scheduleSchema.safeParse(projectSchedule(value)).success)
+  .refine((value) => {
+    const removed = value.removedHistoryPositions ?? [];
+    const closed = new Set([
+      ...value.resolvedPositions,
+      ...value.deletedPositions,
+    ]);
+    return (
+      new Set(removed).size === removed.length &&
+      removed.every((position) => closed.has(position))
+    );
+  });
 export type ScheduleEntity = z.infer<typeof scheduleEntitySchema>;
 export function scheduleEntityToProjection(value: ScheduleEntity): Schedule {
   return projectSchedule(scheduleEntitySchema.parse(value));

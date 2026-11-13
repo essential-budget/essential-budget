@@ -2861,6 +2861,11 @@
       "name": "eb_private.fn_occurrence_move_input",
       "presentIn": ["local", "hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_guard_removed_history_position",
+      "presentIn": ["local", "hosted"],
+      "execute": []
     }
   ]
 }

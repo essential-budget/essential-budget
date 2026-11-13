@@ -79,16 +79,21 @@ export const budgetOccurrencesSchema = snapshotSchema
       ),
     );
     for (const schedule of schedules.values()) {
+      const removed = new Set(schedule.removedHistoryPositions ?? []);
       for (const position of schedule.resolvedPositions)
         if (
-          history.get(key({ scheduleId: schedule.id, position }))?.status !==
-          "resolved"
+          removed.has(position)
+            ? history.has(key({ scheduleId: schedule.id, position }))
+            : history.get(key({ scheduleId: schedule.id, position }))
+                ?.status !== "resolved"
         )
           return false;
       for (const position of schedule.deletedPositions)
         if (
-          history.get(key({ scheduleId: schedule.id, position }))?.status !==
-          "deleted"
+          removed.has(position)
+            ? history.has(key({ scheduleId: schedule.id, position }))
+            : history.get(key({ scheduleId: schedule.id, position }))
+                ?.status !== "deleted"
         )
           return false;
     }

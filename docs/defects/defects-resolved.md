@@ -1,5 +1,64 @@
 # Resolved defects
 
+## D1556 — New closure migrations are missing from source classification
+
+The first closure static graph stops after 227ms with no completed tasks because
+source enforcement finds `0154_removed_history_positions.sql` and
+`0155_removed_history_recovery.sql` unclassified. Migration manifest hashes and
+actual SQL tests were already present, but those do not replace the separate
+handwritten-source inventory. Preserve `.local/history-closure/static-first.log`.
+Classify both database migrations with their actual effectful responsibilities and
+rerun the unchanged complete static gate. No source may be excluded from inventory.
+
+Resolution (2026-11-13): Both effectful migration sources are classified with their actual responsibilities. The unchanged seventeen-task static graph passes with all 1,743 handwritten sources inventoried. See
+[closure evidence](../plans/migration/evidence/06.4-history-closure.md).
+
+## D1555 — Initial content-version expansion omits hosted catalog and inventory boundaries
+
+Review after the selected closure database checks finds that the draft portable
+manifest accepts content version 3 while the hosted catalog schema still accepts
+only versions 1 and 2. The portable storage inventory also still labels the new
+nullable marker codec as version 2. Actual new hosted captures would therefore be
+rejected by their client metadata reader and the inventory would misstate its
+format. Share the supported-version schema between both manifest readers, bind
+current inventory validation to version 3, preserve strict older codecs and extend
+catalog/export/staging assertions through the complete metadata path. This was
+found before the broad static and coverage gates; those gates remain pending.
+
+Resolution (2026-11-13): Both manifest readers share the supported-version schema, current inventory is bound to version 3 and older row codecs remain strict. Complete coverage, actual capture/catalog/export, staged recovery and final version-3 grouping controls pass. See
+[closure evidence](../plans/migration/evidence/06.4-history-closure.md).
+
+## D1554 — Deferred removed-History checks permit a repeatable-read write skew
+
+The first synchronized concurrency control passes READ COMMITTED but fails
+REPEATABLE READ: both a new History row and a removed-position marker commit for
+the same ordinal. Each deferred predicate sees its own transaction snapshot, so
+checking for coexistence without a write guard is insufficient. One case passes,
+one fails and 21 unrelated cases are intentionally unselected (5.06s). Preserve
+`.local/history-closure/concurrency-first.log` and the pre-guard migration binding.
+Serialize through the established budget guard so stale repeatable-read writers
+cannot commit both representations, while preserving ordinary closure membership,
+complete recovery and budget-cascade cleanup. Rerun both isolation controls and
+the full selected database suite before resolving this finding.
+
+Resolution (2026-11-13): The deferred invariant now writes the existing budget guard. Synchronized READ COMMITTED and REPEATABLE READ controls admit exactly one contender; budget cascade and native recovery controls pass. The pre-guard source and original failure remain retained. See
+[closure evidence](../plans/migration/evidence/06.4-history-closure.md).
+
+## D1553 — History closure upgrade test queries an unfinished snapshot
+
+The first closure database graph passes 38 cases and fails one assertion after
+27.52s. The draft reports `2|` rather than `2|2`: it changes the snapshot version
+in a current database and asks for export metadata before completing its data and
+catalogs. This also does not exercise the migration claimed by the test title.
+Preserve `.local/history-closure/database-first.log`. Replace the shortcut with an
+actual disposable version-2 capture, apply the reviewed new migration bodies,
+verify unchanged captured bytes and finish the pending catalogs before asserting
+the retained export version. Existing deadlines and production readiness gates
+must remain intact.
+
+Resolution (2026-11-13): The actual version-2 upgrade control preserves captured bytes, completes data/catalog work and exports version 2 after the new default becomes 3. The broad database run and final controls pass without changing production readiness gates. See
+[closure evidence](../plans/migration/evidence/06.4-history-closure.md).
+
 ## D1552 — History deletion command extraction retains an unused local binding
 
 The first History deletion contract static graph passes one of six started tasks

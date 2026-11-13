@@ -26,24 +26,34 @@ authentication alone never establishes a verified domain restore.
 
 ## Budget grouping and content versions
 
-Budget captures made after migrations `0119`/`0120` use content version 2 and retain
+Budget captures introduced by migrations `0119`/`0120` use content version 2 and retain
 `sharing_mode` as `personal` or `shared`. This is a budget setting, not a grant;
 restoring a shared budget still gives access only to the authenticated restoring
 owner. Membership changes do not erase the persisted Shared state. Personal asset
 exports retain content version 1 because their row contract is unchanged.
 
-Each hosted snapshot records its own immutable content version. Existing snapshots
-remain version 1, including unfinished catalogs, and export carries that version
-through to the portable root. Readers accept only supported versions 1 and 2.
+New budget captures after `0154`/`0155` use content version 3. This adds an explicit
+nullable `schedule-position.history_id` for a closed occurrence whose History was
+removed. Its state and stable ordinal remain; existing History references keep
+their exact membership checks. Removed markers cannot coexist with History at
+the same ordinal. Complete native recovery enforces that invariant and preserves
+detached actual payment amounts without applying balances again.
+
+Each hosted snapshot records its own immutable content version. Existing version-1
+and version-2 snapshots, including unfinished catalogs, retain their version and
+captured bytes. Export carries that version through to the portable root. Both
+hosted and portable readers share the supported-version schema for 1, 2 and 3.
 The outer encrypted archive/page formats are unchanged.
 
-Version 1 requires the original budget fields; version 2 requires the additional
-sharing field. Staging selects the strict field profile from the authenticated
+Version 1 requires the original budget fields; versions 2 and 3 require the additional
+sharing field. Versions 1 and 2 require a nonnull History reference for every
+schedule-position row; only version 3 permits the explicit removed marker.
+Staging selects the strict field profile from the authenticated
 manifest, rejects missing/extra/duplicate fields and keeps source payloads and
 byte receipts unchanged. Native source constraint checks use that same profile.
 A version-1 destination projection receives Personal state, since no sharing state
 was saved in that format. Already projected version-1 sessions receive the same
-explicit compatibility conversion during the schema change. Current version-2
+explicit compatibility conversion during the schema change. Version-2 and version-3
 projections preserve the saved setting. No version reconstructs live access grants.
 
 See [grouping storage evidence](../plans/migration/evidence/06.2-budget-sharing-storage.md).

@@ -1,5 +1,45 @@
 # Migration session checkpoint
 
+## Closed History positions verified; continue public deletion (2026-11-13)
+
+Implementation is based on **9d2320a** on **feature/schedule-timing**. Continuous
+website/PWA implementation remains active in Phase 06.4. Frontend/shared/hosted
+versions are **0.0.133 / 0154 / 0155**.
+
+The [storage and recovery evidence](evidence/06.4-history-closure.md) records
+**2,963 units/258 files**, **285 pure files at per-file four-metric 100%**,
+**427 broad database cases**, **36 final database controls**, **1,448 platform
+integrations**, **82 components**, **seventeen static/build tasks** and **twenty
+mutation/recovery smoke cases**. Inventory is **1,743 handwritten files**.
+D1553 through D1556 close with original failures retained. Next unused defect is
+**D1557**. Receipts and bindings are under `.local/history-closure/`.
+
+**Exact next action:** record this verified dependency locally, then implement
+public atomic `history.delete` for A119/T0106. Its original version/revision
+contract and strict one-History-tombstone receipt are already implemented.
+The new nullable marker keeps the ordinal closed; `removedHistoryPositions`
+permits complete reads without weakening ordinary History membership. Deferred
+no-coexistence checks use the existing budget write guard. Actual native recovery
+preserves these markers and detached payments; malformed coexistence rolls back.
+New budget captures use version 3; older immutable bytes and codecs remain valid.
+
+The public command must authorize before receipt replay and after budget lock
+waits, validate hidden receipt/posting/import links and actual manual payments,
+and preserve balances. Detach eligible payments' flow/live-schedule/History links
+while preserving identities, original occurrence keys and financial effects.
+Retain or create the null History marker for any surviving original schedule,
+including after timing reset. Advance affected versions safely, emit one budget
+invalidation and preserve exact request replay. Then add adapter dispatch,
+durable original-intent ownership and the mounted bilingual confirmation.
+No public deletion or mounted acceptance is claimed by this storage dependency.
+
+Continue A094/A095, exact T0088/T0111 mappings and D1437 afterward, retaining
+banking-dependent B09/B10. A119/T0106 and Phase 06.4 remain In progress. GCP and
+desktop remain deferred, not blockers. Build graphs, generated-output readers and
+coverage remain sequential. Check disk headroom and preserve retained evidence.
+Do not rerun old one-shot bindings at a new HEAD. Continue immediately after
+verified commits; no remote, public hosting or production deployment is authorized.
+
 ## History deletion contract verified; continue atomic storage (2026-11-13)
 
 Implementation is based on **fd65760** on **feature/schedule-timing**. Continuous

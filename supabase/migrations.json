@@ -919,6 +919,18 @@
       "scope": "hosted",
       "file": "supabase/migrations/0153_chart_device_preferences.sql",
       "sha256": "07142a2e237b6b3de1c53e7a9d7a97c5e9445c85cf3e080646ff569cc305dedd"
+    },
+    {
+      "id": "0154_removed_history_positions",
+      "scope": "shared",
+      "file": "supabase/migrations/0154_removed_history_positions.sql",
+      "sha256": "c91e2bd65fee40c519cda1f00349050e5caa70f4380e504a5c5bf27729bfb34d"
+    },
+    {
+      "id": "0155_removed_history_recovery",
+      "scope": "hosted",
+      "file": "supabase/migrations/0155_removed_history_recovery.sql",
+      "sha256": "0b94d149575c9082186cba49a2854b14663db7cc3b71b44c17dc775823fd9d69"
     }
   ]
 }

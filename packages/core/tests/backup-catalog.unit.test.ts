@@ -71,10 +71,11 @@ const manifest = {
 describe("bounded hosted catalogs with pinned live images", () => {
   it("keeps captured root metadata exhaustive, scoped and independent of later key changes", () => {
     const value = hostedCatalogManifestSchema.parse(manifest);
-    expect(
-      hostedCatalogManifestSchema.parse({ ...manifest, contentVersion: 2 })
-        .contentVersion,
-    ).toBe(2);
+    for (const contentVersion of [1, 2, 3])
+      expect(
+        hostedCatalogManifestSchema.parse({ ...manifest, contentVersion })
+          .contentVersion,
+      ).toBe(contentVersion);
     expect(value).toEqual(manifest);
     expect(
       hostedCatalogManifestSchema.parse({
@@ -85,7 +86,7 @@ describe("bounded hosted catalogs with pinned live images", () => {
     ).toBe(false);
     for (const patch of [
       { format: "essential-budget-portable-v1" },
-      { contentVersion: 3 },
+      { contentVersion: 4 },
       { scope: "personal-assets" },
       { contents: { ...counts, account: undefined } },
       { contents: { ...counts, session: 1 } },

@@ -51,6 +51,7 @@ describe("authorized isolated portable row staging", () => {
     for (const root of [
       manifest(),
       { ...manifest(), contentVersion: 2 },
+      { ...manifest(), contentVersion: 3 },
       manifest({ "file-object": 1 }),
       manifest({}, true),
     ]) {
@@ -70,7 +71,7 @@ describe("authorized isolated portable row staging", () => {
       { ...root, createdAt: "2026-02-30T03:04:05.000Z" },
       { ...root, createdAt: "2026-01-02T03:04:05.000+00:00" },
       { ...root, sourceId: "foreign" },
-      { ...root, contentVersion: 3 },
+      { ...root, contentVersion: 4 },
       { ...root, imageCount: 1 },
       { ...root, key: { ...root.key, encryptedIdentity: "secret" } },
       { ...root, key: { ...root.key, recipient: "foreign" } },

@@ -4,6 +4,16 @@ Status: G1 inventory established in slice 01.2 on 2026-10-16. The [phase 02.1 st
 
 ## Financial collection reads
 
+Shared migration `0154` makes `schedule_positions.history_id` nullable for explicit
+History removal and adds one private serialized deferred invariant. Linked markers
+retain their composite foreign key. Complete flow reads expose a nonempty
+`removedHistoryPositions` list only where needed, and complete-read validation
+requires the corresponding History to be absent. Hosted migration `0155` advances
+new budget captures to content version 3 while preserving older immutable captures
+and strict version-1/version-2 row codecs. Both generated catalogs, resource/access
+inventories and portable dispositions include the change. Public deletion dispatch
+remains pending; see the [deletion contract](history-deletion.md).
+
 Shared migration `0123` adds three budget-authorized account/category/flow read
 routines and one private context validator. Authority, revision, entities and flow
 schedule children share the calling statement snapshot. Exact resource/access

@@ -2538,7 +2538,7 @@ export type Database = {
         schedule_id: string;
         position: string;
         state: string;
-        history_id: string;
+        history_id: string | null;
       };
       schedules: {
         id: string;

@@ -9,6 +9,7 @@ import { imageMetadataSchema } from "./images.js";
 import { recoveryKeyMaterialSchema } from "./recovery-keys.js";
 import {
   budgetPortableKinds,
+  portableContentVersionSchema,
   portableDataPartSchema,
   portablePageLinkSchema,
   portablePageMaxEntries,
@@ -66,7 +67,7 @@ export type HostedCatalogPage = z.infer<typeof hostedCatalogPageSchema>;
 export const hostedCatalogManifestSchema = z
   .strictObject({
     format: z.literal("essential-budget-hosted-v1"),
-    contentVersion: z.union([z.literal(1), z.literal(2)]),
+    contentVersion: portableContentVersionSchema,
     scope: z.literal("budget"),
     generationId: uuidSchema,
     sourceId: uuidSchema,

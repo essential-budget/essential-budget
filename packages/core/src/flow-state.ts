@@ -58,6 +58,8 @@ export function freezeFlowEntity(input: unknown): Readonly<FlowEntity> {
     Object.freeze(schedule.monthDays);
     Object.freeze(schedule.resolvedPositions);
     Object.freeze(schedule.deletedPositions);
+    if (schedule.removedHistoryPositions !== undefined)
+      Object.freeze(schedule.removedHistoryPositions);
     Object.freeze(schedule);
   }
   Object.freeze(entity.schedules);
