@@ -40,7 +40,11 @@ cipher helper delegates its common framing to this module while retaining its
 original nonempty/four-MiB work-unit restriction.
 
 The report wrapper checks canonical framing, expected final ciphertext length and
-source completion. Its result contains plaintext and ciphertext byte counts.
+source completion. Its result contains plaintext and ciphertext byte counts and
+complete SHA-256 digests. Incremental hashing uses the explicitly pinned
+`@noble/hashes` 2.4.0 already present in the encryption dependency graph. Each hash
+consumes the actual bounded bytes before their loan is cleared. Partial hash
+state is destroyed on every exit; no per-chunk hash substitutes for a full digest.
 These structural checks are not authentication of a recovered file. The installed
 age implementation supplies encryption and its authenticated stream format,
 specified by [age](https://c2sp.org/age). The encrypted output is interoperable with
@@ -50,8 +54,8 @@ All output remains provisional until the platform's archive writer has packaged
 the passphrase-protected identity and encrypted metadata, completed the output,
 verified its readback and bound it to the user's live session. Every failure must
 discard provisional output. The encryption primitive alone does not establish
-those delivery guarantees. The forthcoming report archive profile must keep
-existing backup entry limits intact while supporting a larger encrypted document.
+those delivery guarantees. The [report archive implementation](report-archive.md)
+keeps existing backup entry limits intact while supporting a larger encrypted document.
 A report is not a complete recovery set, and exports have no plaintext bypass.
 
 See [executed evidence](../plans/migration/evidence/06.4-report-encryption.md) for

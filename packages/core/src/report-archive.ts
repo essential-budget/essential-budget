@@ -16,10 +16,12 @@ export const reportArchiveNames = [
 ] as const;
 const documentKind = z.enum(["csv", "xlsx", "pdf"]);
 const digest = z.string().regex(/^[a-f0-9]{64}$/);
-const document = z
-  .strictObject({
-    kind: documentKind,
-    title: z.string().min(1),
+export const reportDocumentMetadataSchema = z.strictObject({
+  kind: documentKind,
+  title: z.string().min(1).max(reportManifestMaxBytes),
+});
+const document = reportDocumentMetadataSchema
+  .extend({
     plaintextBytes: countSchema.positive(),
     plaintextSha256: digest,
     ciphertextBytes: countSchema.positive(),
@@ -111,4 +113,32 @@ export const reportArchiveEntrySchema = z
           ? entry.uncompressedBytes <=
             ageX25519CiphertextSize(reportManifestMaxBytes)
           : entry.uncompressedBytes >= ageX25519CiphertextSize(1)),
+  );
+
+const hashedBytes = z.strictObject({
+  bytes: countSchema.positive(),
+  sha256: digest,
+});
+/** Ephemeral readback facts, kept by the exclusive archive owner until delivery. */
+export const reportArchiveReceiptSchema = z
+  .strictObject({
+    bytes: countSchema.positive(),
+    sha256: digest,
+    key: hashedBytes.extend({
+      bytes: countSchema.positive().max(recoveryIdentityMaxBytes),
+    }),
+    manifest: hashedBytes.extend({
+      bytes: countSchema
+        .positive()
+        .max(ageX25519CiphertextSize(reportManifestMaxBytes)),
+    }),
+    document: hashedBytes.extend({
+      bytes: countSchema.min(ageX25519CiphertextSize(1)),
+    }),
+  })
+  .refine(
+    (receipt) =>
+      // Three fixed headers/descriptors (253), central records (229), end (98).
+      receipt.bytes ===
+      receipt.key.bytes + receipt.manifest.bytes + receipt.document.bytes + 580,
   );

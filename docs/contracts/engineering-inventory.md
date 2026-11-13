@@ -1,5 +1,25 @@
 # Engineering inventory
 
+## Protected report packaging in 06.4
+
+Inventory is **1,705 handwritten files**, with **280 pure TypeScript files** at
+per-file four-metric 100% across **2,884 unit cases**. Four new platform effects
+own bounded I/O, ZIP assembly, strict readback and the native report job. A new
+integration suite and actual-storage fixture are non-production. Core report
+metadata adds early title bounds and an exact ephemeral readback receipt.
+Streaming encryption adds complete plaintext/ciphertext hashes and hash-state
+cleanup. Explicit `@noble/hashes` 2.4.0 reuses the existing locked version with
+no new package versions; the 1,325-entry license inventory and eight existing
+audit findings are unchanged.
+
+All **1,371 platform integrations**, **78 components** and **24 Chromium/WebKit
+cases** pass. Independent ZIP/age recovery uses the copied protected identity
+and passphrase, with exact full-document hashes. D1524 through D1527 close.
+See the [contract](report-archive.md) and
+[executed evidence](../plans/migration/evidence/06.4-report-package.md).
+The report download profile and mounted exports remain pending. No database
+migration or shipped UI change is added.
+
 ## Protected report archive profile in 06.4
 
 Inventory is **1,699 handwritten files**, with **280 pure TypeScript files** at

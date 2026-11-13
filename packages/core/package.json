@@ -367,6 +367,18 @@
     "./age-stream": {
       "types": "./dist/age-stream.d.ts",
       "default": "./dist/age-stream.js"
+    },
+    "./report-archive": {
+      "types": "./dist/report-archive.d.ts",
+      "default": "./dist/report-archive.js"
+    },
+    "./report-zip": {
+      "types": "./dist/report-zip.d.ts",
+      "default": "./dist/report-zip.js"
+    },
+    "./stored-zip": {
+      "types": "./dist/stored-zip.d.ts",
+      "default": "./dist/stored-zip.js"
     }
   },
   "scripts": {

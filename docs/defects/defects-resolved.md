@@ -1,5 +1,80 @@
 # Resolved defects
 
+## D1527: Draft report cleanup can replace an earlier packaging failure
+
+The first full report-packaging static graph flags a throw inside the encrypted
+source cleanup `finally` block. If source closure is unconfirmed after packaging
+already failed, the draft can replace the original failure with `retry_later`.
+Preserve `.local/report-package/static-first.log`. Record the closure result in
+`finally`, then reject unconfirmed closure only on the successful path. Preserve
+the earlier failure otherwise and keep uncertain native resources owned until
+Worker termination and fresh reclamation. Verify both uncertain-close outcomes
+against actual native storage before closure.
+
+Resolution (2026-11-13): closure confirmation is recorded in `finally` and
+checked afterward only on the successful path. Both engines exercise an actual
+native close whose acknowledgment remains pending, with and without preceding
+ciphertext corruption. The expected `retry_later` or original `recovery_invalid`
+is preserved; no archive is returned. The job lock remains busy until Worker
+termination, after which fresh reclamation removes its files and metadata.
+All 24 final browser cases and seventeen static/build tasks pass.
+
+## D1526: Draft report metadata bounds its bytes only after encoding the title
+
+Source review finds that the report title schema requires a nonempty string but
+does not bound its length before `encodeReportManifest` allocates UTF-8 JSON.
+The existing 65,536-byte manifest check rejects oversized output afterward, so
+no oversized manifest is accepted; however, an unnecessarily large caller-owned
+title can force an unnecessarily large intermediate allocation. No out-of-memory
+execution or affected mounted feature is claimed. Bound the input title by the
+existing metadata processing limit before encoding, retain the exact final UTF-8
+byte check, and verify that over-bound titles never invoke the encoder.
+
+Resolution (2026-11-13): the shared document metadata schema rejects a title
+longer than the existing 65,536-unit processing bound before JSON/UTF-8 encoding.
+The exact 65,536-byte final manifest check remains unchanged. The regression
+first fails because encoding occurs, then passes without any encoder call.
+All 2,884 unit cases pass with all 280 pure files at per-file four-metric 100%.
+
+## D1525: Draft report owner replaces native storage failures with cancellation
+
+The first report-packaging browser run passes sixteen cases and fails four quota
+cases: encrypted staging and final ZIP writes in both Chromium and WebKit.
+Each fails the expected storage-error assertion; preserve
+`.local/report-package/browser-first.log` and its result directory. Native archive
+jobs invalidate their signal with a validated concrete failure reason. The new
+report owner treats every aborted job signal as user cancellation, discarding
+that reason. Reuse the existing export owner's validated reason handling while
+preserving genuine user cancellation, disposal and Worker termination. Do not
+weaken the exact storage-error assertion or modify the native quota simulation.
+
+Resolution (2026-11-13): a diagnostic replay confirms `cancelled` in all four
+quota cases. The report owner now recovers only a validated internal native
+failure reason, using the existing export-owner pattern; explicit user lifetime
+cancellation retains precedence. Both engines pass staging and ZIP quota cases,
+actual cleanup, cancellation and tampering. Final browser closeout passes all
+24 cases, including the unchanged personal-export storage-error regressions.
+
+## D1524: Draft hash-cleanup fixture attempts to replace a frozen factory
+
+The first combined report-packaging integration run passes 42 cases and fails
+one cleanup fixture before it invokes production code. The test attempts to
+spy on the hashing library's non-configurable `create` property. Preserve
+`.local/report-package/integration-first.log`. Observe the actual hash instances
+through the existing prototype method instead, retaining assertions that both
+partial plaintext and ciphertext states are destroyed and zeroed after failure.
+Do not change the library, weaken its frozen API or remove the cleanup check.
+
+Follow-up (2026-11-13): the fixture observes actual update contexts without
+replacing the factory. The focused run passes all 43 cases, including separate
+zeroed hash-state checks. Full slice verification remains pending.
+
+Resolution (2026-11-13): the fixture observes actual prototype update contexts
+without replacing the frozen factory. Distinct partial plaintext and ciphertext
+states are destroyed and their internal buffers cleared after failure. All
+43 focused cases and the full 1,371-case platform suite pass. The library API,
+cleanup assertions and production error handling remain intact.
+
 ## D1523: Draft noncanonical report fixture duplicates an object property
 
 The first report-archive static graph rejects the noncanonical JSON fixture

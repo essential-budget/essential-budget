@@ -6794,5 +6794,29 @@
   "packages/core/tests/report-zip-fixture.ts": {
     "kind": "fixture",
     "reason": "Recorded synthetic stored ZIP64 headers and descriptors independently checked with unzip"
+  },
+  "packages/platform/src/report-archive-io.ts": {
+    "reason": "Bounded report archive I/O, ZIP streaming, content hashing and cancellation ownership.",
+    "kind": "effect"
+  },
+  "packages/platform/src/report-archive-write.ts": {
+    "reason": "Bounded report archive I/O, ZIP streaming, content hashing and cancellation ownership.",
+    "kind": "effect"
+  },
+  "packages/platform/src/report-archive-read.ts": {
+    "reason": "Bounded report archive I/O, ZIP streaming, content hashing and cancellation ownership.",
+    "kind": "effect"
+  },
+  "packages/platform/tests/report-archive.integration.test.ts": {
+    "kind": "test",
+    "reason": "Real ZIP and age round trips, full digests, CRC tampering, bounded I/O, cancellation and deadlines"
+  },
+  "packages/platform/src/browser-report-archive.ts": {
+    "kind": "effect",
+    "reason": "Owns encrypted report staging, packaging, complete readback and lifetime-scoped native resources"
+  },
+  "packages/platform/probes/report-archive-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Actual disposable-Worker OPFS report recovery, cancellation, storage failures and owner cleanup"
   }
 }

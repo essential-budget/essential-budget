@@ -192,11 +192,12 @@
   "dependencies": {
     "@essential-budget/core": "workspace:*",
     "@imagemagick/magick-wasm": "0.0.44",
+    "@noble/hashes": "2.4.0",
     "@supabase/auth-js": "2.118.0",
     "@supabase/realtime-js": "2.118.0",
-    "zod": "4.6.7",
+    "@zip.js/zip.js": "2.23.0",
     "age-encryption": "0.3.1",
-    "@zip.js/zip.js": "2.23.0"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "vitest": "5.0.4"

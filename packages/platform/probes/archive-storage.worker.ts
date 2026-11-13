@@ -1,5 +1,6 @@
 import { executePersonalExportProbe } from "./personal-export-browser-fixture.js";
 import { executeReportEncryptionProbe } from "./report-encryption-fixture.js";
+import { executeReportArchiveProbe } from "./report-archive-fixture.js";
 import { executePortableExportProbe } from "./portable-export-browser-fixture.js";
 import { executePartSpoolProbe } from "./part-spool-fixture.js";
 import { executeArchiveSelectionProbe } from "./archive-selection-fixture.js";
@@ -64,6 +65,13 @@ declare const self: {
 const requestSchema = z.strictObject({
   runId: uuidSchema,
   operation: z.enum([
+    "report-archive-roundtrip",
+    "report-archive-cancel",
+    "report-archive-stage-quota",
+    "report-archive-zip-quota",
+    "report-archive-readback-tamper",
+    "report-archive-late-close",
+    "report-archive-late-close-tamper",
     "report-stream-roundtrip",
     "report-stream-cancel",
     "personal-export-owner",
@@ -206,6 +214,10 @@ async function execute(value: unknown) {
   if (request.operation.startsWith("report-stream-")) {
     phase = request.operation;
     return executeReportEncryptionProbe(request.operation);
+  }
+  if (request.operation.startsWith("report-archive-")) {
+    phase = request.operation;
+    return executeReportArchiveProbe(request.operation, request.runId);
   }
   if (request.operation.startsWith("catalog-")) {
     phase = request.operation;

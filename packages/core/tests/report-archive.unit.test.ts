@@ -1,10 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   decodeReportManifest,
   encodeReportManifest,
   reportArchiveEntrySchema,
   reportArchiveFilename,
   reportArchiveNames,
+  reportArchiveReceiptSchema,
   reportDocumentType,
   reportManifestMaxBytes,
   reportManifestSchema,
@@ -58,6 +59,17 @@ function entry(name = "document.age", size = 4195529) {
 }
 
 describe("protected report metadata", () => {
+  it("rejects an over-bound title before allocating encoded metadata", () => {
+    const input = manifest();
+    input.document.title = "x".repeat(reportManifestMaxBytes + 1);
+    const encode = vi.spyOn(TextEncoder.prototype, "encode");
+    try {
+      expect(() => encodeReportManifest(input)).toThrow();
+      expect(encode).not.toHaveBeenCalled();
+    } finally {
+      encode.mockRestore();
+    }
+  });
   it("round-trips canonical Unicode metadata while deriving only fixed output names", () => {
     const input = manifest();
     input.document.title = 'Café, "January" 🧾';
@@ -225,6 +237,29 @@ describe("separate report entry policy", () => {
 });
 
 describe("strict report ZIP64 framing", () => {
+  it("binds full readback facts to exact fixed framing and separate entry limits", () => {
+    const input = {
+      bytes: 16782893,
+      sha256: "a".repeat(64),
+      key: { bytes: 300, sha256: "b".repeat(64) },
+      manifest: { bytes: 500, sha256: "c".repeat(64) },
+      document: { bytes: 16781513, sha256: "d".repeat(64) },
+    };
+    expect(reportArchiveReceiptSchema.parse(input)).toEqual(input);
+    for (const patch of [
+      { bytes: input.bytes - 1 },
+      { bytes: Number.MAX_SAFE_INTEGER + 1 },
+      { sha256: "A".repeat(64) },
+      { key: { ...input.key, bytes: 4097 } },
+      { manifest: { ...input.manifest, bytes: 65737 } },
+      { document: { ...input.document, bytes: 200 } },
+      { document: { ...input.document, bytes: Number.MAX_SAFE_INTEGER } },
+      { name: "private.csv" },
+    ])
+      expect(
+        reportArchiveReceiptSchema.safeParse({ ...input, ...patch }).success,
+      ).toBe(false);
+  });
   it("reads the independent writer fixture and its exact three-entry layout", () => {
     const directory = inspectReportZipEnd(
       bytes(fixture.end),

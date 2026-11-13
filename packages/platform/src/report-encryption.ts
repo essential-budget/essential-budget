@@ -1,4 +1,6 @@
 import { Encrypter } from "age-encryption";
+import { sha256 } from "@noble/hashes/sha2.js";
+import { bytesToHex } from "@noble/hashes/utils.js";
 import {
   ageStreamChunkBytes,
   ageX25519HeaderBytes,
@@ -55,6 +57,8 @@ export async function encryptReportDocument(input: {
   let headerBytes = 0;
   let sourceEnded = false;
   const loans = new Map<number, Uint8Array<ArrayBuffer>>();
+  const plaintextHash = sha256.create(),
+    ciphertextHash = sha256.create();
   try {
     progress();
     const encrypt = new Encrypter();
@@ -91,6 +95,7 @@ export async function encryptReportDocument(input: {
         try {
           plaintextBytes = countSchema.parse(plaintextBytes + bytes.byteLength);
           loans.set(plaintextBytes, bytes);
+          plaintextHash.update(bytes);
           progress();
           await interruptible(writer.write(bytes), owner.signal);
           progress();
@@ -118,6 +123,7 @@ export async function encryptReportDocument(input: {
           throw platformError("recovery_failed");
         progress();
         ciphertextBytes = countSchema.parse(ciphertextBytes + bytes.byteLength);
+        ciphertextHash.update(bytes);
         // A bridge write only enqueues its reference. Retain plaintext until the
         // library has produced a complete corresponding encrypted frame.
         const consumed = ageStreamConsumedPlaintext(ciphertextBytes);
@@ -160,7 +166,12 @@ export async function encryptReportDocument(input: {
       ciphertextBytes !== ageX25519CiphertextSize(plaintextBytes)
     )
       throw platformError("recovery_failed");
-    return { plaintextBytes, ciphertextBytes };
+    return {
+      plaintextBytes,
+      ciphertextBytes,
+      plaintextSha256: bytesToHex(plaintextHash.digest()),
+      ciphertextSha256: bytesToHex(ciphertextHash.digest()),
+    };
   } catch (error) {
     if (input.signal.aborted) throw platformError("cancelled");
     if (expired) throw platformError("recovery_failed");
@@ -173,6 +184,8 @@ export async function encryptReportDocument(input: {
     owner.abort();
     for (const loan of loans.values()) loan.fill(0);
     loans.clear();
+    plaintextHash.destroy();
+    ciphertextHash.destroy();
     clearTimeout(timer);
     input.signal.removeEventListener("abort", cancel);
     void writer.abort().catch(() => {});

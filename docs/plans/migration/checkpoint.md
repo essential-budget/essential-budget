@@ -1,5 +1,61 @@
 # Migration session checkpoint
 
+## Protected report packaging verified; continue single-use delivery (2026-11-13)
+
+Continuous website/PWA implementation remains active. Based on **7ce9baa** on
+**feature/schedule-timing**; frontend/shared/hosted migrations remain
+**0.0.130 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [packaging evidence](evidence/06.4-report-package.md) records **2,884 units/
+253 files**, **280 pure files at per-file four-metric 100%**, **1,371 platform
+integrations**, **seventeen static/build tasks**, **78 components**, **24
+Chromium/WebKit cases** and **twenty mutation/recovery smoke cases**. Inventory
+is **1,705 handwritten files**. Independent ZIP/age recovery uses only the copied
+protected identity and passphrase to recover the complete 16,777,217-byte document
+and manifest. All temporary interoperability files are removed. Receipts and
+bindings remain under `.local/report-package/`. D1524 through D1527 close in their
+verified scopes; D1519/D1520 retain mounted obligations and D1518 remains separate.
+
+**Exact next action:** add an explicit report profile to the existing single-use
+archive delivery protocol. `archiveDeliveryOfferSchema` currently accepts only
+`id` and `bytes`, and the service always selects `essential-budget-backup.zip`.
+Admit only an explicit allowlisted kind that selects the fixed report filename;
+preserve the backup default for existing offers and reject arbitrary names or
+MIME types. Verify core parsing, service headers, producer/client scoping,
+registration, sequential bounded reads, expiration, cancellation and actual
+browser downloads. Preserve PWA cache-busting when shipped runtime behavior changes.
+
+The new `openBrowserReportArchive` owns encrypted `parts.bin` staging, strict
+ZIP assembly and complete readback in one existing archive job. It returns a
+retained, verified source plus receipt and disposal, but no download or user
+permission grant. Callers must keep the session lifetime live through delivery,
+always dispose and terminate the Worker, and use the feature's captured read
+permission instead of owner-only backup eligibility. Native failures preserve
+validated job reasons; uncertain closes retain locks until Worker termination
+and fresh reclamation. Public core exports now expose report metadata/ZIP and
+shared stored framing. Platform report effects remain internal until their
+feature consumer requires public exports or Worker dispatch.
+
+Streaming encryption returns complete plaintext/ciphertext hashes. Explicit
+`@noble/hashes` 2.4.0 reuses the existing locked version; frozen installation and
+the unchanged 1,325-version license inventory pass. Before/after audits retain
+eight existing findings. Do not replace full digests with per-chunk hashes or
+buffer whole documents. No plaintext staging or download bypass is authorized.
+
+After delivery, implement the retained XLSX writer and mounted Planner/History
+XLSX/CSV exports, with dependency maintenance/license/audit checks and actual
+browser validation. Its browser workbook writer is memory-based. Preserve typed
+user text, exact large money and complete captured History searches. Document
+standard age decryption with the protected identity; PDF consumers retain their
+assigned feature scope. Continue A119/T0106, A094/A095, T0088/T0111, D1437 and
+banking-dependent B09/B10 after report delivery.
+
+Next unused defect is **D1528**. GCP and deferred desktop checks are not blockers.
+Build-owning graphs, generated-output readers and coverage run sequentially. Do
+not rerun earlier one-shot finalizers. Commit verified slices with the neutral
+project identity and continue immediately; no remote, push, publication or
+production deployment is authorized.
+
 ## Report archive profile verified; continue platform packaging (2026-11-13)
 
 Continuous website/PWA implementation remains active. Based on **0261ad8** on

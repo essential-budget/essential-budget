@@ -50,6 +50,19 @@ export async function executeReportEncryptionProbe(operation: string) {
       const plaintext = await decrypt.decrypt(encrypted);
       check(plaintext.byteLength === size);
       check(plaintext.every((byte, index) => byte === index % 251));
+      for (const [bytes, expected] of [
+        [plaintext, receipt.plaintextSha256],
+        [encrypted, receipt.ciphertextSha256],
+      ] as const) {
+        const digest = await crypto.subtle.digest(
+          "SHA-256",
+          new Uint8Array(bytes),
+        );
+        const actual = Array.from(new Uint8Array(digest), (byte) =>
+          byte.toString(16).padStart(2, "0"),
+        ).join("");
+        check(actual === expected);
+      }
       plaintext.fill(0);
       encrypted[encrypted.length - 1] = encrypted[encrypted.length - 1]! ^ 1;
       let rejected = false;

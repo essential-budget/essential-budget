@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { _SHA256 } from "@noble/hashes/sha2.js";
 import { beforeAll, afterEach, describe, expect, it, vi } from "vitest";
 import {
   Decrypter,
@@ -64,6 +65,36 @@ async function encrypt(size: number, sourceChunk = 65536) {
 }
 
 describe("provisional streaming report encryption", () => {
+  it("destroys partial plaintext and ciphertext hash state after failure", async () => {
+    const updates = vi.spyOn(_SHA256.prototype, "update");
+    let ciphertextState: unknown;
+    let reads = 0;
+    await expect(
+      encryptReportDocument({
+        recipient,
+        signal: new AbortController().signal,
+        async read() {
+          if (reads++ > 0) throw new Error("Synthetic source failure");
+          return new Uint8Array(37).fill(9);
+        },
+        async emit() {
+          ciphertextState = updates.mock.contexts.at(-1);
+        },
+      }),
+    ).rejects.toMatchObject({ code: "recovery_failed" });
+    const plaintextIndex = updates.mock.calls.findIndex(
+      ([bytes]) => bytes.byteLength === 37,
+    );
+    expect(plaintextIndex).toBeGreaterThanOrEqual(0);
+    const plaintextState = updates.mock.contexts[plaintextIndex];
+    expect(ciphertextState).toBeDefined();
+    expect(plaintextState).not.toBe(ciphertextState);
+    for (const value of [plaintextState, ciphertextState])
+      expect(value).toMatchObject({
+        destroyed: true,
+        buffer: new Uint8Array(64),
+      });
+  });
   it("permits ongoing bounded progress beyond a single idle deadline", async () => {
     vi.useFakeTimers();
     const entered = [gate(), gate(), gate()];
@@ -181,6 +212,8 @@ describe("provisional streaming report encryption", () => {
       const result = await encrypt(size);
       expect(result.receipt.plaintextBytes).toBe(size);
       expect(result.receipt.ciphertextBytes).toBe(result.bytes.byteLength);
+      expect(result.receipt.plaintextSha256).toBe(result.digest);
+      expect(result.receipt.ciphertextSha256).toBe(hash(result.bytes));
       expect(Math.max(...result.sizes)).toBeLessThanOrEqual(65536);
       expect(hash(await decrypt(result.bytes))).toBe(result.digest);
     },
@@ -188,7 +221,12 @@ describe("provisional streaming report encryption", () => {
   it("accepts partial input chunks and uses independent encryption randomness", async () => {
     const first = await encrypt(70001, 137),
       second = await encrypt(70001, 137);
-    expect(first.receipt).toEqual(second.receipt);
+    expect(first.receipt.plaintextBytes).toBe(second.receipt.plaintextBytes);
+    expect(first.receipt.ciphertextBytes).toBe(second.receipt.ciphertextBytes);
+    expect(first.receipt.plaintextSha256).toBe(second.receipt.plaintextSha256);
+    expect(first.receipt.ciphertextSha256).not.toBe(
+      second.receipt.ciphertextSha256,
+    );
     expect(hash(first.bytes)).not.toBe(hash(second.bytes));
     expect(hash(await decrypt(first.bytes))).toBe(
       hash(await decrypt(second.bytes)),

@@ -1,5 +1,17 @@
 # Acceptance and evidence matrix
 
+The [06.4 protected report packaging](evidence/06.4-report-package.md) adds
+bounded encrypted staging, complete hashes, strict ZIP assembly and full native
+readback. All **2,884 units/253 files**, **280 pure files at per-file four-metric
+100%**, **1,371 platform integrations**, **seventeen static/build tasks**,
+**78 components** and **24 Chromium/WebKit cases** pass. Independent recovery
+uses only the copied protected identity and passphrase to recover the full
+16,777,217-byte document and metadata. Inventory is **1,705 handwritten files**;
+versions remain **0.0.130 / 0152 / 0153**. D1524 through D1527 close in their
+verified scopes. Continue the single-use report download profile and mounted
+Planner/History XLSX/CSV exports. Phase 06.4 remains In progress; no whole
+acceptance row advances. Continuous website/PWA implementation stays active.
+
 The [06.4 protected report archive profile](evidence/06.4-report-archive.md)
 adds strict encrypted metadata and three-entry ZIP64 framing. Backup entry limits
 remain unchanged. All **2,882 units/253 files**, **280 pure files at per-file
