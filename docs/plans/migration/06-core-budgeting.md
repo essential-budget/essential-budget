@@ -1,5 +1,18 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.4 Sankey drawing preparation](evidence/06.4-report-sankey-drawing.md)
+adds immutable drawing copies, retained sizing/colors and exact localized labels.
+All **2,767 units/249 files**, **270 pure files at per-file four-metric 100%**,
+**seventeen static/build tasks**, **71 components** and **twelve Chromium/WebKit
+category/cashflow regressions** and **twenty mutation/recovery smoke cases** pass.
+Sixteen extracted reference scenarios match
+all 1,048 numerical comparisons and node colors. Inventory is **1,677 handwritten
+files**; versions remain **0.0.129 / 0152 / 0153**. D1511 preserves coverage timing
+uncertainty; D1512 records a retained subcategory total changing with visibility.
+Sankey findings retain mounted obligations. Continue mounted UI, encrypted
+exports and remaining manual/bulk work. Phase 06.4 remains In progress; no whole
+acceptance row advances. Continuous website/PWA implementation remains active.
+
 The [06.4 Sankey graph preparation](evidence/06.4-report-sankey.md) preserves
 exact visible amounts, original frozen rows and independent branches across all
 **512 level/detail combinations**. All **2,752 units/248 files**, **267 pure files

@@ -1,5 +1,50 @@
 # Migration session checkpoint
 
+## Sankey drawing verified; continue mounted report (2026-11-13)
+
+Continuous implementation remains active. Based on **9189a0d** on
+**feature/schedule-timing**; frontend/shared/hosted migrations remain
+**0.0.129 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [Sankey drawing evidence](evidence/06.4-report-sankey-drawing.md) records
+**2,767 units/249 files**, **270 pure files at per-file four-metric 100%**,
+**seventeen static/build tasks**, **71 components**, **twelve Chromium/WebKit
+category/cashflow browser regressions** and **twenty mutation/recovery smoke
+cases**. Sixteen unchanged-source scenarios match all 1,048 numerical comparisons
+and final colors. Inventory is **1,677 handwritten files**. Receipts and bindings
+remain under `.local/report-sankey-drawing/`. D1511 preserves unrelated timing
+failures from the first standalone coverage run; bounded four-worker runs pass
+without changing deadlines. D1512 records retained subcategory legend totals
+changing with descendant visibility. D1493/D1504/D1505/D1509/D1510/D1512 retain
+mounted Sankey obligations. D1496/D1507 remain separately scoped candidates.
+Next unused defect is **D1513**.
+
+**Exact next action:** mount Sankey over `prepareSankeyReport`, `sankeyGeometry`
+and `sankeyChartColors`, with a frontend version bump. Preserve measured labels,
+gradients, History stripes, exact node labels and localized percentages. Reuse
+`ReportLayout`, `useReportMobile`, shared committed report editors and the scoped
+Sankey preference schema. Add responsive tree legend, downstream highlighting,
+keyboard actions, touch double tap, selection clearing and observer/font cleanup.
+Income highlighting stops at the account boundary; junctions have no entity
+interaction. Verify settings, hidden branches, aggregate-only detail, zero and
+one-column views, frozen orphan History and distinct same-name archived flows.
+Record matched screenshots and both-engine behavior before closing findings.
+
+The runtime now pins `d3-sankey` 0.12.3 and types 0.12.5. Its exact lock/license
+inventory covers 1,325 versions. Existing scale/time consumers retain their prior
+array dependencies. Before/after audits retain the same eight existing findings;
+D613 remains open. The full hierarchy preserves palette ordering independently
+of hidden levels. The unchanged source legend orders subcategories before direct
+flows; preserve that order when mounting. Its subcategory values must remain tied
+to original rows when flows/events disappear (D1512).
+
+Continue encrypted spreadsheet/PDF delivery and A119/T0106, A094/A095,
+T0088/T0111, D1437 and banking-dependent B09/B10. Website/PWA stays ahead of
+desktop; GCP and deferred desktop checks are not blockers. No remote action or
+publication is authorized. Do not rerun completed one-shot finalizers. Build-
+owning graphs and generated-output readers run sequentially; full coverage and
+source-reference browser replays remain separate from build closeout.
+
 ## Sankey graph verified; continue retained drawing (2026-11-13)
 
 Continuous implementation remains active. Based on **ee50594** on

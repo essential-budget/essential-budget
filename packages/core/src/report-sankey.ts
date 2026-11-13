@@ -209,6 +209,7 @@ export function prepareSankeyReport(
     expense: report.expense,
     net: report.net,
     events: report.events,
+    groups,
     nodes: Object.freeze([...nodes.values()]),
     links: Object.freeze(
       [...links.values()].map((link) =>

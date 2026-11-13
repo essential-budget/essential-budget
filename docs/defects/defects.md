@@ -1,5 +1,40 @@
 # Open defects
 
+## D1512: Retained Sankey subcategory legend totals depend on visible descendants
+
+An unchanged extracted legend callback receives one synthetic subcategory
+expense of 600 minor units. Its account and parent category show -600 throughout,
+but the subcategory totals its displayed child rows: it shows 600 while flows or
+events are visible and zero when both are hidden. Financial totals must remain
+independent of presentation levels. Preserve the four-case receipt and original
+source digest in `.local/report-sankey-drawing/reference-legend.json`; no mounted
+reference-app journey is claimed.
+
+The new prepared hierarchy already retains a signed -600 subcategory amount from
+original rows, and level projection preserves that value. Mounted verification
+must prove consistent account/category/subcategory presentation while toggling
+flow and individual-event detail before closure.
+
+## D1511: Standalone coverage encounters worker startup and unrelated case timeouts
+
+Found 2026-11-13 during Sankey drawing verification. The first standalone full
+coverage run reports **2,676 passes and three failed cases across 246 reported
+files**, plus **three worker startup errors**, in **309.89s**. One failure is a
+separate new drawing-width assertion corrected within the slice. The unchanged
+currency round-trip and occurrence-editor command rejection exceed their existing
+deadlines; workers for unresolved chart, History undo and transaction intent do
+not start. Preserve `.local/report-sankey-drawing/coverage-first.log`. This run
+already separates coverage from builds and components; no unique timing cause is
+established.
+
+A rerun with four workers passes all 2,765 cases/249 files, and the final run with
+two additional drawing regressions passes all **2,767 cases/249 files**. All **270
+pure files** reach per-file four-metric 100%. No unrelated production code, test
+assertion or deadline changes. Preserve `coverage-second.log` and
+`coverage-final.log` in the same receipt directory. Bounded concurrency permits
+verification but does not resolve the original timing uncertainty; retain this
+finding separately from D944.
+
 ## D1510: Retained Sankey merges distinct archived flows by their recorded name
 
 An extracted unchanged builder receives two synthetic History-tagged events with
@@ -648,6 +683,12 @@ lint and PWA build dependencies. No finding names the promoted crypto package.
 Preserve `.local/recovery-keys-dependency-audit.log`; do not claim a clean current
 audit. These unrelated dependency findings need a separately reviewed update and
 consumer/build regression before release; no broad version change is made here.
+
+Sankey dependency follow-up (2026-11-13): Before/after installation audits are
+identical: eight findings in the same five existing packages, with no Sankey
+finding. Both audits exit 1. Preserve `.local/report-sankey-drawing/audit-before.json`
+and `audit-after.json`. The exact license inventory now covers 1,325 package
+versions; D613 remains open and no clean-audit claim is made.
 
 ## D600: browser provisioning cannot call the Management API directly from the static app origin
 

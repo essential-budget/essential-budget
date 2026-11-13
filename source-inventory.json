@@ -6686,5 +6686,25 @@
   "packages/core/tests/report-sankey.unit.test.ts": {
     "kind": "test",
     "reason": "Sankey graph identities, 512 visibility/detail combinations, branch conservation, frozen History, period and safe integer boundaries."
+  },
+  "apps/web/src/reports/chart-color.ts": {
+    "kind": "pure",
+    "reason": "Shared pure RGB shading for retained chart palettes."
+  },
+  "apps/web/src/reports/sankey-chart.ts": {
+    "kind": "pure",
+    "reason": "Pure Sankey palette, drawing settings, exact percentage labels and stable layout ordering."
+  },
+  "apps/web/src/reports/sankey-geometry.ts": {
+    "kind": "pure",
+    "reason": "Pure copied-state Sankey layout with immutable financial references and explicit hidden-account junction placement."
+  },
+  "apps/web/tests/report-sankey-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Coherent synthetic forecast and preferences for Sankey drawing and lifecycle checks."
+  },
+  "apps/web/tests/sankey-chart.unit.test.ts": {
+    "kind": "test",
+    "reason": "Sankey palette, settings, exact percentage formatting, immutable D3 coordinates, routing and degenerate graph boundaries."
   }
 }

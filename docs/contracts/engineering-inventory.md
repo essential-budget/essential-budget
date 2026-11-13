@@ -1,5 +1,18 @@
 # Engineering inventory
 
+## Sankey drawing preparation in 06.4
+
+Inventory is **1,677 handwritten files**, with **270 pure TypeScript files** at
+per-file four-metric 100% across **2,767 unit cases**. Two pure Sankey drawing
+owners and shared RGB shading preserve immutable financial references, retained
+layout/colors and exact localized labels. D3 receives copied floating drawing
+state. Hidden account junctions carry no labels or editable authority. The
+runtime pins `d3-sankey` 0.12.3 and its types pin 0.12.5; the license inventory
+covers 1,325 exact versions. Before/after audits retain the same eight existing
+advisories (D613). All 71 components, twelve category/cashflow browser cases and
+twenty mutation/recovery smoke cases pass. See [Sankey drawing evidence](../plans/migration/evidence/06.4-report-sankey-drawing.md)
+for reference comparisons, failure history and pending mounted UI.
+
 ## Sankey graph preparation in 06.4
 
 Inventory is **1,672 handwritten files**, with **267 pure TypeScript files** at
