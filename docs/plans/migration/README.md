@@ -1,5 +1,18 @@
 # Migration execution guide
 
+The [06.4 mounted unresolved report](evidence/06.4-report-unresolved-ui.md)
+adds retained bars, account details, scoped settings, exact amounts and shared
+committed editors. All **2,695 units/245 files**, **259 pure files at per-file
+four-metric 100%**, **seventeen uncached static/build tasks**, including **63
+components**, **48 Chromium/WebKit report/offline cases across the recorded runs**
+and **twenty Chromium mutation/recovery smoke cases** have passing evidence.
+Twenty-four matched synthetic pairs and both-engine native touch checks pass.
+Inventory is **1,654 handwritten files**; frontend/shared/hosted migrations are
+**0.0.128 / 0152 / 0153**. D1486 through D1492 are resolved in their recorded scopes.
+Continue directly with cashflow bars/Sankey, encrypted downloads and remaining
+manual/bulk obligations. Phase 06.4 remains In progress; no whole acceptance row
+advances. Continuous website/PWA implementation remains active.
+
 The [06.4 unresolved report preparation](evidence/06.4-report-unresolved.md)
 reuses shared forecasts, urgency and navigation for immutable open-expense rows,
 scoped visibility and exact account totals. All **2,685 units/244 files**,

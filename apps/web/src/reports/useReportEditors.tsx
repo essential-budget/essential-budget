@@ -30,6 +30,7 @@ import {
   type TransactionFormBaseline,
   type PlannerOccurrenceRow,
   type ReportForecast,
+  type ReportViewRow,
 } from "@essential-budget/platform";
 import { useLocaleSession } from "../LocaleProvider.js";
 import { useApiRequest } from "../useApiRequest.js";
@@ -345,7 +346,7 @@ export function useReportEditors({
   ) => {
     if (blocked || (remove && !writable)) return;
     if (node.kind === "event") {
-      if (remove) openResolution(node, "skip");
+      if (remove) openResolution(node.events[0]!, "skip");
       else openReportEvent(node.events[0]!.key);
       return;
     }
@@ -401,10 +402,9 @@ export function useReportEditors({
     }
   };
   const openResolution = (
-    node: CategoryReportDisplayNode,
+    row: ReportViewRow | null,
     action: "resolve" | "skip",
   ) => {
-    const row = node.kind === "event" ? node.events[0]! : null;
     if (!row || row.kind !== "occurrence" || blocked || !writable) return;
     void request(
       async () => {

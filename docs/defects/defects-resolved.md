@@ -1,5 +1,106 @@
 # Resolved defects
 
+## D1492: Draft unresolved paid marker incorrectly requires an optional paid date
+
+Read-only comparison confirms the retained marker follows the event's paid
+status. The draft instead checks whether `paidDate` is non-null, although the
+shared occurrence contract permits paid (`pending`) status without a paid date.
+A mounted component negative control reproduces the missing marker and tooltip
+status. The chart and legend must use committed occurrence status; merely adding
+a payment must not silently change that status. Final component/browser evidence
+remains pending.
+
+The added browser transaction case also initially assumes adding a payment marks
+the event paid. Both engines correctly retain scheduled status after that Save.
+The corrected case verifies no marker, explicitly chooses Paid in the shared
+editor, then checks the committed pending status with no paid date and the marker.
+
+Resolution (2026-11-12): The failing paid-marker component control passes after chart, tooltip and legend use committed pending status. Both final browser engines verify that adding one payment leaves the marker absent, explicitly choosing Paid commits pending status with a null paid date and shows the marker, and resolution/deletion preserve their committed History outcomes. The legend also exposes paid status in its accessible button name. See
+[mounted unresolved report evidence](../plans/migration/evidence/06.4-report-unresolved-ui.md).
+
+## D1491: Retained unresolved amount axis clips enlarged labels
+
+The matched synthetic reference at mobile width, enlarged text and actual-value
+scaling clips the left side of its currency labels because its axis stays fifty
+pixels wide. The mounted replacement measures the labels and preserves padding
+before calculating the remaining plot width. This deliberately changes horizontal
+geometry only when the retained fixed width is insufficient. Final matched
+screens and measured containment remain pending.
+
+Resolution (2026-11-12): Measured axis widths are 59 or 79 pixels for the tested ordinary/enlarged text, compared with the retained fifty pixels. All twenty-four pairs pass containment checks: 36 clipped reference label instances and none in the replacement. Plot width adapts to the measured axis; reference sources remain unchanged. See
+[mounted unresolved report evidence](../plans/migration/evidence/06.4-report-unresolved-ui.md).
+
+## D1490: Draft unresolved axes differ from retained tick density and label positions
+
+The first twenty-four synthetic reference/current chart pairs preserve bar
+weights and colors, but review finds the draft uses the default ten-tick request
+for axis labels instead of five, displays unnecessary decimal places there, and
+rotates category labels around a different origin. Grid density is independently
+retained. The draft now restores the five-tick request, whole-unit small axis
+labels and original translated rotation; exact amounts remain in bar labels,
+tooltips and totals. The final comparison and coverage rerun remain pending.
+
+Resolution (2026-11-12): Twenty-four final matched pairs preserve amount/axis text, colors and vertical bar geometry; normalized band geometry differs by less than 0.001 pixel. Direct screenshot review confirms restored tick density and translated label rotation. Full pure coverage and static checks pass. See
+[mounted unresolved report evidence](../plans/migration/evidence/06.4-report-unresolved-ui.md).
+
+## D1489: Unresolved browser resolution expects a date-range warning for a single-date event
+
+After correcting the seed, the first mounted English case commits its amount
+edit and resolves the selected single-date event, then times out waiting for
+`Resolve Anyway`. That warning belongs to date-range events without payments;
+the shared resolution owner correctly resolves this single-date event directly.
+The test now checks the committed History row and removal from the chart.
+Date-range warning coverage remains in the category-report regression suite.
+The corrected run remains pending.
+
+Resolution (2026-11-12): Both languages on both engines now check direct resolution, a committed History row and removal from unresolved membership. Date-range warnings and staged Add remain verified in the unchanged category regression. The four original timeouts remain preserved. See
+[mounted unresolved report evidence](../plans/migration/evidence/06.4-report-unresolved-ui.md).
+
+## D1488: Unresolved browser seed violates the unique flow-name contract
+
+All ten first-run unresolved browser cases stopped before the chart mounted.
+A focused diagnostic confirms `idx_flows_budget_name` rejects the two synthetic
+flows both named `Rent`. Duplicate occurrence labels are valid, but duplicate
+flow names are not. The fixture now uses distinct flow names and an occurrence
+name override to exercise the intended display-label collision. Database
+constraints remain unchanged. Corrected browser evidence is still pending.
+
+Resolution (2026-11-12): The fixture uses distinct valid flow names plus an occurrence-name override. All twelve final Chromium/WebKit cases reach and verify the chart through disposable PostgreSQL. The unique constraint remains enforced. See
+[mounted unresolved report evidence](../plans/migration/evidence/06.4-report-unresolved-ui.md).
+
+## D1487: Draft unresolved actual-value axis can exceed the safe money formatter bound
+
+Review of the new chart finds that a valid near-limit integer amount can produce
+an axis tick above the maximum safe integer when D3 pads and rounds its domain.
+Passing that drawing-only tick to the strict money formatter throws even though
+the original amount is valid. The draft now keeps only safely rounded axis ticks;
+the data and bar geometry remain intact. A direct maximum-safe-integer unit case
+checks finite bar height and valid ticks. Complete coverage and mounted regression
+remain required before closing this finding.
+
+Resolution (2026-11-12): The maximum-safe-integer pure case and mounted actual-axis/tooltip case pass. Only unsafe padded drawing ticks are filtered; the original amount and exact tooltip remain intact. All 259 pure files pass per-file four-metric 100%. See
+[mounted unresolved report evidence](../plans/migration/evidence/06.4-report-unresolved-ui.md).
+
+## D1486: Unresolved expense bars can overlap when duplicate display names collide
+
+A read-only extracted callback probe of the retained unresolved-expenses chart
+uses three distinct synthetic event identities named `Rent`, `Rent` and `Rent (2)`.
+Its duplicate-name decoration produces `Rent`, `Rent (2)` and `Rent (2)` again.
+The subsequent name-keyed band domain contains only two entries and places both
+last events at the same horizontal coordinate. One expense can conceal another;
+unique source identities alone do not prevent this drawing collision.
+The probe and unchanged source digest are preserved under
+`.local/report-unresolved/reference-label-probe.json`.
+
+The replacement data preparation preserves every original key and explicitly
+tests colliding display labels. Mounted drawing must key its band domain and
+joins by the occurrence key, using display names only as labels. That mounted
+regression is still pending, so this finding remains open. Next unused defect
+is D1487.
+
+Resolution (2026-11-12): Stable occurrence keys now own band positions and React joins. Both browser engines retain five distinct bars, including the three colliding decorated names, and edit/resolve the selected original identity. Pure immutability and duplicate-label cases remain passing. See
+[mounted unresolved report evidence](../plans/migration/evidence/06.4-report-unresolved-ui.md).
+
 ## D1484: Archived-member dismissal loses the chosen event during refresh
 
 Both engines in the full category regression close a recorded group's modal

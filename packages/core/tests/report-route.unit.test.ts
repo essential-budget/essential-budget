@@ -10,7 +10,11 @@ it("admits generic and implemented report pages with strict budget and path boun
     budgetId: budget,
     reportId: undefined,
   });
-  for (const reportId of ["account-balance", "category"]) {
+  for (const reportId of [
+    "account-balance",
+    "category",
+    "unresolved-expenses",
+  ]) {
     expect(readReportRoute(`${path}/${reportId}`)).toEqual({
       budgetId: budget,
       reportId,

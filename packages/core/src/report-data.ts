@@ -193,7 +193,7 @@ export function upcomingReportExpenses(input: unknown, optionsInput: unknown) {
     )
     .map((event) => {
       const daysUntil = getDaysDifference(event.payOnDate, today);
-      const urgency =
+      const urgency: "overdue" | "critical" | "warning" | "normal" =
         daysUntil < 0
           ? "overdue"
           : daysUntil <= 3

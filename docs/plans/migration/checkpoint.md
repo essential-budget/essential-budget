@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## Unresolved report verified; continue cashflow (2026-11-12)
+
+Continuous implementation remains active. Continue immediately from this verified
+slice. Based on **77d3083** on **feature/schedule-timing**; frontend/shared/hosted
+migrations are **0.0.128 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [mounted unresolved evidence](evidence/06.4-report-unresolved-ui.md) records
+**2,695 units/245 files**, **259 pure files at per-file four-metric 100%**,
+**seventeen uncached static/build tasks** including **63 components**, **48 distinct
+Chromium/WebKit report/offline cases across the recorded runs**, and **twenty
+Chromium mutation/recovery smoke cases**. Twenty-four matched synthetic chart
+pairs and both-engine native double-touch checks pass. Inventory is **1,654
+handwritten files**. Failed runs and source/coverage/reference/artifact bindings
+remain under `.local/report-unresolved-ui/`. D1486 through D1492 are resolved;
+D1471, D1475, D1485 and D613 retain their separate scopes. Next unused defect is
+**D1493**.
+
+**Exact next action:** complete read-only inspection of the retained cashflow bars
+and Sankey data/settings/actions, then prepare coherent cashflow rows and bins
+through the existing shared forecast, `reportPeriodData`, navigation and frozen
+presentation contracts. Preserve income/expense/net integer totals, full-budget
+pay anchors, scoped account visibility and archived identities. Distinguish
+quarterly/yearly aggregate bars from actionable individual events. Mount retained
+charts through the existing Reports lifetime, layout/zoom/modal owners and shared
+committed editors, preserving normalization, trend, hierarchy and translated
+controls. Verify each dependency before continuing the next slice.
+
+Continue age-encrypted spreadsheet/PDF delivery and remaining manual/bulk work:
+A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10. Website/PWA
+remains ahead of desktop; GCP and deferred desktop checks are not blockers. No
+remote action, publication or production deployment is authorized. Do not rerun
+completed one-shot finalizers or overlap source-reference replays with builds.
+
 ## Resumed: unresolved report data verified; mount the chart (2026-11-12)
 
 The developer resumed continuous implementation. The earlier pause is superseded.

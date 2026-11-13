@@ -1,0 +1,108 @@
+.report-unresolved-chart {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+
+  svg {
+    display: block;
+    font-family: var(--eb-theme-font-data, var(--ion-font-family));
+  }
+
+  text {
+    fill: var(--ion-text-color);
+  }
+}
+
+.report-unresolved-axis {
+  flex-shrink: 0;
+  background: var(--ion-background-color);
+}
+
+.report-unresolved-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.report-unresolved-grid line {
+  stroke: var(--ion-color-light);
+  stroke-dasharray: 3 3;
+  stroke-width: 1;
+}
+
+.report-unresolved-amount {
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.report-unresolved-hit {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.report-unresolved-hit:focus-visible {
+  outline: 2px solid var(--ion-color-primary);
+  outline-offset: 2px;
+}
+
+.report-unresolved-paid {
+  pointer-events: none;
+  color: white;
+}
+
+.report-unresolved-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  background: var(--ion-background-color);
+
+  div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--ion-color-success);
+  }
+
+  strong {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 8px 0 0;
+    font-size: 0.875rem;
+  }
+}
+
+.report-unresolved-help {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.report-tooltip {
+  position: absolute;
+  padding: 12px;
+  border: 1px solid var(--ion-color-light);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+  pointer-events: none;
+  z-index: 10;
+  background: var(--ion-background-color);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+
+  p {
+    margin: 4px 0;
+  }
+}

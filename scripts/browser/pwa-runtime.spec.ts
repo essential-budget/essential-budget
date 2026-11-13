@@ -69,6 +69,7 @@ test("opens Planner, History and Reports links offline using only the static she
     "/reports",
     "/reports/account-balance",
     "/reports/category?period=monthly",
+    "/reports/unresolved-expenses",
     "/planner/calendar?itemId=00000000-0000-4000-8000-000000000051&dueDate=2026-11-09",
   ]) {
     const response = await page.goto(

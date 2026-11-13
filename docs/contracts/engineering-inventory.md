@@ -1,5 +1,18 @@
 # Engineering inventory
 
+## Mounted unresolved reports in 06.4
+
+Inventory is **1,654 handwritten files**, with **259 pure TypeScript files** at
+per-file four-metric 100% across **2,695 units**. Two pure drawing modules own
+normalized geometry/labels and measured tooltip placement; mounted components
+own observers, pointer/keyboard input and account details. Existing report data,
+settings, layout, zoom and committed editors remain authoritative. No dependency,
+lockfile, financial persistence or SQL migration changes. All **63 components**,
+**48 distinct applicable browser cases across recorded runs**, twenty smoke cases,
+twenty-four matched chart pairs and both-engine native touch checks pass. See
+[mounted unresolved evidence](../plans/migration/evidence/06.4-report-unresolved-ui.md)
+for failure history, source bindings and measured-axis adaptations.
+
 ## Unresolved report preparation in 06.4
 
 Inventory is **1,645 handwritten files** with **257 pure TypeScript files** at

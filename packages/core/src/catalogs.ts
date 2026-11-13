@@ -2,6 +2,31 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  reportUnresolvedExpenses: "Unresolved Expenses",
+  reportTotalUnpaid: "Total Unpaid",
+  reportShowDateRangeExpenses: "Show Date Range Expenses",
+  reportNormalizeHeights: "Normalize Bar Heights",
+  reportNormalizeExplanation:
+    "Compresses large values so smaller ones stay visible. Bars with jagged tops exceed their displayed height. Labels show the actual amounts.",
+  reportBillLabel: "{{name}}: {{date}}, {{amount}}",
+  reportBillAmount: "Amount: {{amount}}",
+  reportBillDue: "Due: {{date}}",
+  reportDaysOverdue_one: "{{count}} day overdue",
+  reportDaysOverdue_other: "{{count}} days overdue",
+  reportDueToday: "Due today",
+  reportDaysUntil_one: "Due in {{count}} day",
+  reportDaysUntil_other: "Due in {{count}} days",
+  reportDueSoon: "Due Soon!",
+  reportDueThisWeek: "This Week",
+  reportCaughtUp: "You're all caught up!",
+  reportNoUpcomingExpenses:
+    "No upcoming expenses for this period and the visible accounts.",
+  reportNoScheduledExpenses:
+    "No expenses scheduled for this period and the visible accounts.",
+  reportTryAnotherPeriod: "Try another period or change the report settings.",
+  reportUnresolvedKeyboardHelp:
+    "Tab to an expense. Use Left and Right Arrow, Home or End to move between expenses. Press Enter or Space to select it, then use Open Selected Item to inspect or edit. Press Escape to clear selection. Double-click or double-tap to open.",
+
   reportSelect: "Select Report",
   reportCategory: "Category Breakdown",
   reportShowAccounts: "Show Accounts",
@@ -1201,6 +1226,32 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  reportUnresolvedExpenses: "Gastos sin resolver",
+  reportTotalUnpaid: "Total pendiente",
+  reportShowDateRangeExpenses: "Mostrar gastos de intervalo de fechas",
+  reportNormalizeHeights: "Normalizar altura de las barras",
+  reportNormalizeExplanation:
+    "Comprime los valores grandes para que los pequeños sigan visibles. Las barras con bordes dentados superan la altura mostrada. Las etiquetas muestran los importes reales.",
+  reportBillLabel: "{{name}}: {{date}}, {{amount}}",
+  reportBillAmount: "Importe: {{amount}}",
+  reportBillDue: "Vence: {{date}}",
+  reportDaysOverdue_one: "{{count}} día de atraso",
+  reportDaysOverdue_other: "{{count}} días de atraso",
+  reportDueToday: "Vence hoy",
+  reportDaysUntil_one: "Vence en {{count}} día",
+  reportDaysUntil_other: "Vence en {{count}} días",
+  reportDueSoon: "¡Vence pronto!",
+  reportDueThisWeek: "Esta semana",
+  reportCaughtUp: "¡Todo al día!",
+  reportNoUpcomingExpenses:
+    "No hay gastos próximos para este período y las cuentas visibles.",
+  reportNoScheduledExpenses:
+    "No hay gastos programados para este período y las cuentas visibles.",
+  reportTryAnotherPeriod:
+    "Prueba otro período o cambia los ajustes del informe.",
+  reportUnresolvedKeyboardHelp:
+    "Usa Tab para ir a un gasto. Usa las flechas izquierda y derecha, Inicio o Fin para cambiar de gasto. Pulsa Intro o Espacio para seleccionarlo y Abrir elemento seleccionado para verlo o editarlo. Pulsa Escape para borrar la selección. Haz doble clic o toca dos veces para abrirlo.",
+
   reportSelect: "Seleccionar informe",
   reportCategory: "Desglose por categoría",
   reportShowAccounts: "Mostrar cuentas",

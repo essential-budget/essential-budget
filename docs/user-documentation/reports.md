@@ -1,7 +1,7 @@
 # Reports
 
 Open a budget and choose **Reports**. **Select Report** switches between **Account
-Balances** and **Category Breakdown**. Your choice is saved for your account and
+Balances**, **Category Breakdown** and **Unresolved Expenses**. Your choice is saved for your account and
 connected instance in this browser. A direct report link opens that report.
 
 The **Account Balances** chart projects
@@ -72,10 +72,34 @@ payments offers a transaction before resolution; adding it still requires Save.
 Resolved events open frozen History and cannot be deleted with the report's
 selection action. View access permits inspection only.
 
+**Unresolved Expenses** shows open expenses in due-date order. The current period
+also includes overdue expenses. Recorded History is excluded. Next Period follows
+the expenses included by your account and date-range settings; Previous Period
+stops at the current period. Pay periods still follow the budget's income dates.
+
+Red bars are overdue, yellow bars are due within three days, blue bars are due
+within seven days, and green bars are due later. Hover over a bar or focus it to
+read the full name, due date and exact amount. The details panel groups expenses
+by account and shows their totals. Expenses with the same displayed name keep
+separate bars and editors.
+
+**Normalize Bar Heights** is on initially. It compresses large values so smaller
+expenses remain visible; a jagged top marks a capped bar. Labels and totals keep
+the actual amounts. Turn normalization off for an amount axis. **Show Date Range
+Expenses** is initially off. Both settings and visible accounts are saved for
+this report.
+
+Click or tap a bar or details row to select it. Double-click or double-tap to open
+its editor, or use **Open Selected Item**. Left and Right Arrow, Home and End move
+between focused bars; Enter or Space selects one and Escape clears the selection.
+The toolbar uses the same transaction, resolution and deletion actions as Planner.
+Resolving an expense removes it from this report after the save is confirmed.
+An expense marked Paid remains here until you resolve it.
+
 ## Informes
 
 Abre un presupuesto y elige **Informes**. **Seleccionar informe** permite cambiar
-entre **Saldos de cuentas** y **Desglose por categoría**. La elección se guarda en
+entre **Saldos de cuentas**, **Desglose por categoría** y **Gastos sin resolver**. La elección se guarda en
 este navegador para tu cuenta e instancia conectada. Un enlace directo abre el
 informe indicado.
 
@@ -153,3 +177,30 @@ existentes. Un evento con intervalo de fechas y sin pagos ofrece añadir una
 transacción antes de resolverlo; todavía debes guardarla. Los eventos resueltos
 abren el Historial conservado y no se pueden eliminar mediante la acción de
 selección del informe. El acceso de lectura solo permite consultar.
+
+**Gastos sin resolver** muestra los gastos abiertos por fecha de vencimiento. El
+período actual también incluye los vencidos. No incluye eventos del Historial.
+El período siguiente sigue los gastos incluidos por los ajustes de cuentas e
+intervalos de fechas; no puedes retroceder más allá del período actual. Los
+períodos de pago siguen usando las fechas de ingresos del presupuesto.
+
+Las barras rojas están vencidas, las amarillas vencen dentro de tres días, las
+azules dentro de siete días y las verdes más adelante. Pasa el cursor sobre una
+barra o enfócala para ver el nombre completo, la fecha y el importe exacto. El
+panel agrupa los gastos por cuenta y muestra sus totales. Los gastos con el mismo
+nombre conservan barras y editores separados.
+
+**Normalizar altura de las barras** empieza activado. Comprime los valores grandes
+para mantener visibles los gastos pequeños; un borde dentado señala una barra
+limitada. Las etiquetas y los totales conservan los importes reales. Desactiva la
+normalización para ver un eje de importes. **Mostrar gastos de intervalo de
+fechas** empieza desactivado. Ambos ajustes y las cuentas visibles se guardan
+para este informe.
+
+Haz clic o toca una barra o fila para seleccionarla. Haz doble clic o toca dos
+veces para abrir su editor, o usa **Abrir elemento seleccionado**. Las flechas
+izquierda y derecha, Inicio y Fin cambian entre barras enfocadas; Entrar o Espacio
+selecciona una y Escape borra la selección. La barra de herramientas usa las
+mismas acciones de transacción, resolución y eliminación que Planificador.
+Resolver un gasto lo retira del informe cuando se confirma el guardado.
+Un gasto marcado como Pagado permanece aquí hasta que lo resuelvas.
