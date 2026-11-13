@@ -1,4 +1,8 @@
 export {
+  prepareCashflowReport,
+  type CashflowReport,
+} from "@essential-budget/core";
+export {
   prepareUnresolvedReport,
   type UnresolvedReport,
   type UnresolvedReportBill,

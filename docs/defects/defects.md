@@ -1,5 +1,32 @@
 # Open defects
 
+## D1494: Retained cashflow stacks key events by flow and position without schedule identity
+
+A read-only extracted `buildEventStack` probe supplies two distinct events from
+different schedules of the same flow at position one. Both receive the same
+`flow_1` join key, although their event identities and amounts differ. Repeated
+positions across schedules are valid, so the drawing join can reuse or merge the
+wrong segment. The callback output and unchanged source digest are preserved in
+`.local/report-cashflow/reference-probe.json`. Cashflow preparation preserves the
+existing schedule-and-position occurrence keys; mounted stacks must use those
+keys and verify separate selection/editing before this finding can close.
+
+## D1493: Retained Sankey headline includes hidden-account amounts
+
+Read-only review finds that the retained Sankey's summary callback receives all
+merged events and ignores account visibility, while its legend and renderer
+exclude hidden accounts. An extracted callback with synthetic period-provider
+output returns a net of eight major units after hiding the account containing
+ten units of income; the remaining visible account contains two units of expense
+and has a net of minus two. This is an isolated callback reproduction, not a
+full reference-browser run. The output and unchanged source digest remain in
+`.local/report-cashflow/reference-probe.json`.
+
+Shared cashflow preparation now applies visibility before the existing integer
+aggregation and preserves matching event membership. Its direct hidden-income
+case passes; mounted Sankey headline/legend/diagram agreement remains required.
+Next unused defect is D1495.
+
 ## D1485: Balance date-picker handoff can discard an event during refresh
 
 Read-only review of the existing Account Balances date picker finds the same

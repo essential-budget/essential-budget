@@ -6614,5 +6614,13 @@
   "scripts/browser/reports-unresolved.spec.ts": {
     "kind": "test",
     "reason": "Both-engine unresolved report journeys with committed SQL and scoped preferences."
+  },
+  "packages/core/src/report-cashflow.ts": {
+    "kind": "pure",
+    "reason": "Cashflow period composition preserves original financial rows, scoped visibility and existing integer aggregate/navigation owners."
+  },
+  "packages/core/tests/report-cashflow.unit.test.ts": {
+    "kind": "test",
+    "reason": "Cashflow membership, archived identity, exact totals, binning, scoped filters, calendar boundaries and malformed options."
   }
 }

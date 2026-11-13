@@ -1,5 +1,17 @@
 # Migration execution guide
 
+The [06.4 cashflow report preparation](evidence/06.4-report-cashflow.md)
+reuses shared period totals and navigation while preserving original frozen rows,
+scoped visibility and distinct schedule identities. All **2,714 units/246 files**,
+**260 pure files at per-file four-metric 100%**, **seventeen static/build tasks**
+including **63 components**, and **twenty Chromium mutation/recovery smoke cases**
+pass. Two static tasks use cache. Inventory is **1,656 handwritten files**;
+frontend/shared/hosted migrations remain **0.0.128 / 0152 / 0153**. D1493/D1494
+record reproduced retained headline-filtering and stack-key defects; their mounted
+corrections remain pending. Continue cashflow drawing/bars/Sankey, encrypted
+downloads and remaining manual/bulk obligations. Phase 06.4 remains In progress;
+no whole acceptance row advances. Continuous website/PWA work remains active.
+
 The [06.4 mounted unresolved report](evidence/06.4-report-unresolved-ui.md)
 adds retained bars, account details, scoped settings, exact amounts and shared
 committed editors. All **2,695 units/245 files**, **259 pure files at per-file

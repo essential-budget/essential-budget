@@ -1,5 +1,15 @@
 # Engineering inventory
 
+## Cashflow report preparation in 06.4
+
+Inventory is **1,656 handwritten files**, with **260 pure TypeScript files** at
+per-file four-metric 100% across **2,714 unit cases**. One pure composition owner
+uses existing period totals/navigation and retains original immutable financial
+rows, scoped account visibility and date-based bins. It adds no alternate money
+calculation, dependency, SQL migration or mounted UI. See
+[cashflow preparation evidence](../plans/migration/evidence/06.4-report-cashflow.md)
+for regression coverage, reference findings and the next drawing dependency.
+
 ## Mounted unresolved reports in 06.4
 
 Inventory is **1,654 handwritten files**, with **259 pure TypeScript files** at

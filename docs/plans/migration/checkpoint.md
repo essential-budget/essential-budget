@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## Cashflow data verified; continue retained drawing and charts (2026-11-12)
+
+Continuous implementation remains active. Based on **13a8466** on
+**feature/schedule-timing**; frontend/shared/hosted migrations remain
+**0.0.128 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [cashflow data evidence](evidence/06.4-report-cashflow.md) records **2,714
+units/246 files**, **260 pure files at per-file four-metric 100%**, **seventeen
+static/build tasks**, including **63 components**, and **twenty Chromium
+mutation/recovery smoke cases**. Two static tasks use cache. Inventory is
+**1,656 handwritten files**. Bindings and original formatting failure remain
+under `.local/report-cashflow/`. D1493 reproduces the retained Sankey headline's
+hidden-account mismatch; D1494 reproduces schedule-key collisions in retained
+stacks. Both need mounted correction. Next unused defect is **D1495**. Existing
+D1471, D1475, D1485 and D613 retain separate scopes.
+
+**Exact next action:** implement the retained cashflow drawing adapter over
+`prepareCashflowReport`. Share the existing normalization/cap utility where
+appropriate. Preserve separate caps for bars versus signed period-net trend,
+per-event capped weights, immutable original amounts and schedule-position keys.
+Use a discriminated aggregate segment with period totals/counts and no single
+editable event for quarterly/yearly blocks. Then mount retained bars and Sankey
+through the existing Reports lifetime, layout, zoom, StandardModalLayout and
+committed editors. Preserve frozen History, responsive details, trend/settings,
+keyboard/touch behavior, translations and matched synthetic reference checks.
+The data dependency does not claim mounted cashflow or visual evidence.
+
+Continue age-encrypted spreadsheet/PDF delivery and remaining manual/bulk work:
+A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10. Website/PWA
+remains ahead of desktop; GCP and deferred desktop checks are not blockers. No
+remote action, publication or production deployment is authorized. Do not rerun
+completed one-shot finalizers or overlap source-reference replays with builds.
+
 ## Unresolved report verified; continue cashflow (2026-11-12)
 
 Continuous implementation remains active. Continue immediately from this verified
