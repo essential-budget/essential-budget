@@ -1,5 +1,16 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.4 atomic category replacement](evidence/06.4-flow-category-replacement-sql.md)
+replaces complete base-flow references with current authority, exact replay,
+positive empty receipts and unchanged payments, balances, overrides and History.
+All **332 distinct SQL cases/twelve files**, **3,021 units**, **286 pure files at
+per-file four-metric 100%**, **1,472 platform integrations**, **89 components**,
+**seventeen static/build tasks** and **twenty mutation/recovery smoke cases** pass.
+D1577 through D1580 close with original failures preserved. Versions are
+**0.0.134 / 0157 / 0155**. Continue A095 dispatch and original request ownership,
+then A094 and exact T0088/T0111 mappings with D1437. Phase 06.4 remains In progress;
+no whole acceptance row advances. Continuous website/PWA implementation remains active.
+
 The [06.4 bulk category replacement preparation](evidence/06.4-flow-category-replacement-intent.md)
 pins complete original parents and same-direction categories, rejects unrelated
 saved changes and gives empty successes a durable positive revision. All **3,021

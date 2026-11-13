@@ -1976,6 +1976,16 @@
       "name": "eb_private.fn_removed_history_payment",
       "test": "scripts/tests/history-deletion.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "public.fn_flow_category_replace",
+      "test": "scripts/tests/flow-category-replacement.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_flow_category_replacement_input",
+      "test": "scripts/tests/flow-category-replacement.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

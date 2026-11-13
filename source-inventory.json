@@ -7026,5 +7026,21 @@
   "packages/core/tests/flow-category-replacement.unit.test.ts": {
     "kind": "test",
     "reason": "Behavioral coverage of same-direction replacements, empty results, frozen originals and hostile receipt boundaries."
+  },
+  "scripts/tests/flow-category-replacement-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic complete base-reference, payment, occurrence override and History fixtures for actual SQL controls."
+  },
+  "scripts/tests/flow-category-replacement.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual transactional category replacement, authority, exact replay, financial invariance and rollback controls."
+  },
+  "scripts/tests/flow-category-replacement-races.database.test.ts": {
+    "kind": "test",
+    "reason": "Synchronized actual database replacement, exact replay, permission, destination and complete-selection races at both transaction isolation levels."
+  },
+  "supabase/migrations/0157_flow_category_replacement.sql": {
+    "kind": "effect",
+    "reason": "Atomic authorized base-category replacement, exact replay, positive empty receipts, complete financial preservation and bounded-result rollback."
   }
 }

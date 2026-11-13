@@ -2889,6 +2889,24 @@
       "name": "eb_private.fn_removed_history_payment",
       "presentIn": ["local", "hosted"],
       "execute": []
+    },
+    {
+      "name": "public.fn_flow_category_replace",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
+      "name": "eb_private.fn_flow_category_replacement_input",
+      "presentIn": ["local", "hosted"],
+      "execute": []
     }
   ]
 }

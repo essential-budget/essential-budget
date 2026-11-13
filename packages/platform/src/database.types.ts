@@ -227,6 +227,12 @@ export type Database = {
         };
         Returns: boolean | null;
       };
+      fn_flow_category_replacement_input: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_flow_command_input: {
         Args: {
           request: DatabaseJson | null;
@@ -1741,6 +1747,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_changes_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_flow_category_replace: {
         Args: {
           request: DatabaseJson | null;
         };

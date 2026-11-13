@@ -1,5 +1,54 @@
 # Migration session checkpoint
 
+## Atomic category replacement verified; continue dispatch and ownership (2026-11-13)
+
+Implementation is based on **cf68396** on **feature/schedule-timing**. Continuous
+website/PWA implementation remains active in Phase 06.4. Frontend/shared/hosted
+versions are **0.0.134 / 0157 / 0155**. The shared original-intent dependency is
+committed at **cf68396**; mounted History deletion is **70a0ff4**.
+
+The [transactional evidence](evidence/06.4-flow-category-replacement-sql.md)
+records **53 new SQL cases/two files** plus **279 existing SQL regressions/ten
+files**, **3,021 units/260 files**, **286 pure files at per-file four-metric 100%**,
+**1,472 platform integrations/128 files**, **89 components**, **seventeen
+static/build tasks** and **twenty mutation/recovery smoke cases**. Inventory is
+**1,761 handwritten files**. D1577 through D1580 close with all original failures
+retained. Next unused defect is **D1581**. Exact source, artifact and coverage
+bindings and command receipts are under `.local/flow-category-sql/`.
+
+**Exact next action:** record the verified SQL dependency locally, then add A095
+adapter dispatch and original request ownership for `flow.replaceCategory` through
+`fn_flow_category_replace`. Search the existing data operation registry, adapter
+receipt guards, transport policies, scoped journals and complete budget owner
+before extending them. Use the existing strict command, intent and receipt
+correlation; private originals must stay out of RPC input. Serialize affected
+same-budget writes, retain exact uncertain requests and require explicit fresh
+review after definitive conflict. A committed invalidation must reload complete
+state, including the valid empty result, without reclassifying a committed write
+as uncertain if its following read fails. Respect native paths' explicit capability
+limits before credentials or IPC. Verify both supported adapter contracts and
+actual SQL round trips. Preserve existing retained callers and presentation.
+
+The SQL already validates current writer authority before exact replay and checks
+the full reviewed revision under the budget lock. All matching base parents
+advance once, with one positive scope revision, delivery entry and durable receipt.
+Empty batches return zero without changing financial rows. Same-category requests
+and missing unused sources remain supported. Explicit occurrence overrides,
+accounts/payments, schedules/closed markers and frozen History remain unchanged.
+Late failures and oversized complete receipts roll back all rows. Both isolation
+levels cover competing requests, replay, revocation, destination rename and new
+flows; later expense, income and transfer payment reversals have exact balance
+assertions.
+
+Continue A094 with coherent live-payment account context, then exact T0088/T0111
+mappings, D1437 and remaining manual/bulk requirements. Banking-dependent B09/B10
+remain in Phase 09.4. Proceed directly to the next numbered website/PWA dependency;
+GCP and deferred desktop validation remain nonblocking. Keep runtime/test edits,
+graphs and generated-output readers sequential, preserve evidence, check disk
+headroom and retire this slice's one-shot scripts after its bound commit. Local
+checkpoints are continuation points; remote actions, public hosting and production
+remain developer-controlled.
+
 ## Bulk category preparation verified; continue atomic replacement (2026-11-13)
 
 Implementation is based on **70a0ff4** on **feature/schedule-timing**. Continuous

@@ -11,9 +11,9 @@ their identities and values.
 `flow.replaceCategory` contains only `requestId`, `budgetId`,
 `expectedScopeRevision`, `oldCategoryId` and `newCategoryId`. The destination is
 required. Actor identity, counts, financial values and original rows are never
-accepted as command authority. The eventual transactional implementation must
-validate current writer authority, the complete reviewed revision and destination
-eligibility inside the write transaction.
+accepted as command authority. Shared migration `0157` exposes
+`fn_flow_category_replace` and validates current writer authority, the complete
+reviewed revision and destination eligibility inside the write transaction.
 
 The shared preparation consumes the complete budget-occurrence read and captures
 the original source category, destination category and every matching base flow.
@@ -33,7 +33,7 @@ advances once.
 
 ## Committed result
 
-The prospective result contains `requestId`, `scopeRevision`, `updatedCount`,
+The committed result contains `requestId`, `scopeRevision`, `updatedCount`,
 flow `entities` and an empty `deleted` array. Count, unique parent identities and
 one-budget membership must agree. Every successful batch advances the revision
 exactly once, including an empty result, so the operation can enter the existing
@@ -45,19 +45,45 @@ Original-intent correlation requires the exact complete parent set. Apart from
 the replacement category, parent version and update timestamp, every returned
 field must match its captured original. This includes creation metadata,
 accounts, flags and complete schedules. Partial batches, extra parents, changed
-schedules or unrelated financial changes are rejected. Server-side tests must
-also independently verify unchanged tables that do not appear in the receipt.
+schedules or unrelated financial changes are rejected. Actual SQL tests also
+independently verify unchanged tables that do not appear in the receipt, and
+exercise later payment reversal for each money direction.
 
 A refreshed read can confirm that the original review still matches; it cannot
 silently replace an uncertain request's saved original. Future ownership must
 retain exact replay and require explicit fresh review after a definitive conflict.
 
+## Transactional ownership
+
+The RPC acquires the existing identity and budget locks and rechecks current
+writer access before exact replay. Normalized input binds the request fingerprint;
+the same request returns its original stored result even after references or the
+destination change. Changed payloads under the same identifier are refused. An
+originally empty replay never moves subsequently created or reassigned flows.
+
+The complete matching parent set is selected and checked under the budget lock.
+Every matching parent advances once, followed by one budget invalidation, one
+scope revision, one delivery entry and one receipt. An empty selection records
+the invalidation and receipt without changing a financial row. Destination
+validation is limited to the authorized budget, so an unrelated source category
+does not disclose its type. Both transaction isolation levels are covered by
+concurrent replay, competing commands, revocation, destination rename and new-flow
+controls.
+
+The result must fit the existing 8 MiB RPC transport envelope. An oversized
+complete receipt, exhausted version, late delivery failure or any other error
+rolls back the whole operation. There is no partial batch or client-derived
+financial calculation. Public execution is limited to the appropriate hosted or
+local application role, helpers remain private, and local recovery prerequisites
+still apply. No table DML grant or archive field is added.
+
 ## Evidence boundary and continuation
 
 The [shared preparation evidence](../plans/migration/evidence/06.4-flow-category-replacement-intent.md)
-covers the command, durable original and result-correlation functions. The public
-RPC, exact replay, authorization, rollback, adapter dispatch and mounted ownership
-remain subsequent work. No new database permission or product control is claimed.
+covers the command, durable original and result-correlation functions. The
+[transactional evidence](../plans/migration/evidence/06.4-flow-category-replacement-sql.md)
+covers atomic SQL and its verification boundaries. Adapter dispatch and original
+request ownership remain subsequent work; no new product control is claimed.
 The standalone A094 account replacement has additional live-payment accounting
 requirements and remains separate. Exact T0088/T0111 mappings and D1437 still need
 their remaining transactional evidence before whole acceptance can advance.

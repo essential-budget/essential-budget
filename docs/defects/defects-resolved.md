@@ -1,5 +1,76 @@
 # Resolved defects
 
+## D1580: Synthetic replacement fixture exports an internal schedule identifier
+
+The second static graph reaches ten successful tasks before unused-export
+checking rejects `otherSchedule`, which is referenced only inside its fixture.
+The graph stops with sixteen started tasks in **17.508s**; component verification
+is interrupted and is not passing evidence. Preserve
+`.local/flow-category-sql/static-final.log`. Keep the identifier private to the
+fixture without changing its SQL or any assertion, then rerun the completed
+static/build graph. Verification is pending.
+
+Resolution (2026-11-13): The unused schedule identifier is private to the fixture. Its SQL values and
+all assertions remain unchanged. All seventeen static/build tasks, including 89
+components, complete successfully. The 53 actual replacement SQL cases are rerun
+against this final fixture source and pass. See
+[transactional replacement evidence](../plans/migration/evidence/06.4-flow-category-replacement-sql.md).
+
+## D1579: New replacement migration is missing from the source inventory
+
+The first static graph stops at the source-classification gate: migration `0157`
+is present in the checksum manifest and permission catalogs but absent from
+`source-inventory.json`. Preserve `.local/flow-category-sql/static-first.log`
+(**zero successful tasks/six started**, **222ms**). Classify the migration's
+transactional database effects under their actual SQL verification scope; retain
+the existing pure TypeScript coverage obligation and rerun the static graph.
+Verification is pending.
+
+Resolution (2026-11-13): Migration `0157` is classified as a database effect with actual SQL
+verification. Inventory is 1,761 handwritten files. All seventeen final static/
+build tasks pass; all 286 pure TypeScript files retain per-file 100% statements,
+branches, functions and lines. The source gate remains unchanged. See
+[transactional replacement evidence](../plans/migration/evidence/06.4-flow-category-replacement-sql.md).
+
+## D1578: Concurrency readback parses an unquoted SQL scalar as JSON
+
+The first combined replacement run passes 50 cases and fails both destination
+rename races at their final name readback. The reusable reader applies
+`JSON.parse` to a PostgreSQL text scalar without JSON encoding. Earlier race,
+receipt, revision and financial assertions complete; the scalar produces an
+unexpected-token error. Preserve `.local/flow-category-sql/database-races.log`
+(**46.27s**, **46.537s** graph). Encode every read expression with `to_jsonb`,
+retain the exact name assertion and rerun both isolation levels. Verification is
+pending.
+
+Resolution (2026-11-13): The shared race reader wraps every expression in `to_jsonb`, so both scalar
+names and structured state cross the same JSON boundary. All twelve races pass
+at both isolation levels with the original exact name and financial assertions.
+The current-source run passes all 53 replacement cases. No deadline or allowed
+outcome was weakened, and the migration runtime is unchanged. See
+[transactional replacement evidence](../plans/migration/evidence/06.4-flow-category-replacement-sql.md).
+
+## D1577: Large-batch SQL fixture prints its complete captured snapshot
+
+The first category-replacement SQL run passes 37 cases and fails the oversized
+receipt control. Its rollback helper uses `SELECT set_config` to retain the full
+synthetic snapshot, which also prints that multi-megabyte value through the
+disposable runner's 1 MiB output limit. The diagnostic executes the same statements
+without forwarding intermediate results and finds no SQL error. Preserve
+`.local/flow-category-sql/database-first.log` (**14.84s**, **15.106s** graph).
+Capture the comparison value with `PERFORM`, retain the output bound and the
+2,500-row input, and explicitly assert that the projected receipt exceeds the
+8 MiB transport envelope. The financial rollback assertion must remain exact.
+Verification is pending.
+
+Resolution (2026-11-13): Silent `PERFORM` capture keeps the complete comparison snapshot inside SQL.
+The 2,500-row fixture explicitly proves that its projected receipt exceeds 8 MiB
+and still asserts exact whole-state rollback. The disposable runner retains its
+1 MiB output bound. The corrected direct run passes 38 cases; the complete
+current-source run passes all 53 replacement cases, including payment reversals
+and races. No migration runtime change was needed. See
+[transactional replacement evidence](../plans/migration/evidence/06.4-flow-category-replacement-sql.md).
+
 ## D1576: Draft empty replacement receipts cannot enter the existing ledger
 
 The initial A095 preparation retains the scope revision for an empty successful
