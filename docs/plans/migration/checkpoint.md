@@ -1,5 +1,45 @@
 # Migration session checkpoint
 
+## Sankey graph verified; continue retained drawing (2026-11-13)
+
+Continuous implementation remains active. Based on **ee50594** on
+**feature/schedule-timing**; frontend/shared/hosted migrations remain
+**0.0.129 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [Sankey graph evidence](evidence/06.4-report-sankey.md) records **2,752 units/
+248 files**, **267 pure files at per-file four-metric 100%**, **seventeen static/
+build tasks**, **71 components**, **twelve Chromium/WebKit category/cashflow
+regressions**, and **twenty mutation/recovery smoke cases**. Targeted core lint
+and types pass after the final supplemental History regression. All 512 level/
+detail combinations preserve exact graph memberships. Inventory is **1,672
+handwritten files**. Receipts and bindings remain under `.local/report-sankey/`.
+D1493/D1504/D1505/D1509/D1510 retain mounted Sankey verification. D1496/D1507 remain
+separate existing label/Planner candidates; D944, D1471, D1475, D1485 and D613
+remain open. Next unused defect is **D1511**.
+
+**Exact next action:** implement retained Sankey drawing over
+`prepareSankeyReport`, then mount its settings, responsive legend and shared
+committed actions. Registry metadata already records `d3-sankey` **0.12.3** and
+`@types/d3-sankey` **0.12.5** with integrity/license metadata; neither is installed
+yet. Inspect the official API and refresh the exact lock/license inventory when
+adding the drawing dependency. Retain natural left alignment, 32 iterations,
+measured labels, semantic-column width, font-scaled padding, gradients, History
+stripes and exact labels/percentages. Keep source financial amounts separate
+from mutable floating layout nodes. Hidden-account junctions must have no bars,
+labels or entity actions while retaining every income/expense branch. Handle
+empty, zero and single-column graphs deliberately. Preserve original frozen
+identities and aggregate-only detail. Record matched synthetic drawing and
+both-engine mounted evidence before claiming visual or UI parity.
+
+The unchanged reference builder/history probes are already bound. New frozen
+History cases retain missing categories and same-name flows without live joins.
+Continue encrypted spreadsheet/PDF delivery and A119/T0106, A094/A095,
+T0088/T0111, D1437 and banking-dependent B09/B10. Website/PWA stays ahead of
+desktop; GCP and deferred desktop checks are not blockers. No remote action or
+publication is authorized. Do not rerun completed one-shot finalizers. Build-
+owning graphs and generated-output readers run sequentially; full coverage and
+source-reference browser replays remain separate from build closeout.
+
 ## Cashflow bars verified; continue Sankey (2026-11-13)
 
 Continuous implementation remains active. Based on **e26ee4a** on

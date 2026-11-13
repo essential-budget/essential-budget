@@ -9,7 +9,7 @@ import { reportNavigation } from "./report-navigation.js";
 import type { ReportViewRow } from "./report-view.js";
 import { savedViewAccountReferencesSchema } from "./view-account-reference.js";
 
-const optionsSchema = z.strictObject({
+export const cashflowReportOptionsSchema = z.strictObject({
   period: chartPeriodSchema,
   today: dateOnlySchema,
   offset: z.number().int(),
@@ -22,7 +22,7 @@ export function prepareCashflowReport(
   forecast: ReportForecast,
   optionsInput: unknown,
 ) {
-  const options = optionsSchema.parse(optionsInput);
+  const options = cashflowReportOptionsSchema.parse(optionsInput);
   const liveAccounts = new Set(forecast.accounts.map((account) => account.id));
   const hidden = new Set(
     options.hiddenAccounts

@@ -3,6 +3,7 @@ import type { ReportForecast } from "./report-forecast.js";
 import type { ReportViewRow } from "./report-view.js";
 
 type Label = Pick<ReportViewRow["account"], "id" | "name" | "iconName">;
+type Mode = "category" | "cashflow" | "sankey";
 type Part = Label & {
   kind: "account" | "category" | "subcategory" | "flow" | "event";
   liveId: string | null;
@@ -25,7 +26,7 @@ function parts(
   row: ReportViewRow,
   flows: ReadonlyMap<string, ReportForecast["flows"][number]>,
   categories: ReadonlyMap<string, ReportForecast["categories"][number]>,
-  mode: "category" | "cashflow",
+  mode: Mode,
 ): Part[] {
   const archived = row.kind === "history";
   const accountId = archived ? row.history.accountId : row.occurrence.accountId;
@@ -34,7 +35,7 @@ function parts(
     : row.occurrence.categoryId;
   const flowId = archived ? row.history.flowId : row.occurrence.flowId;
   const path: Part[] = [{ ...row.account, kind: "account", liveId: accountId }];
-  if (mode === "category" && row.category.parent) {
+  if (mode !== "cashflow" && row.category.parent) {
     path.push({
       ...row.category.parent,
       kind: "category",
@@ -51,7 +52,7 @@ function parts(
       name: row.category.name,
       iconName: row.category.iconName,
       kind:
-        mode === "category" && row.category.parent ? "subcategory" : "category",
+        mode !== "cashflow" && row.category.parent ? "subcategory" : "category",
       liveId: categoryId,
     },
     {
@@ -77,7 +78,7 @@ function parts(
 function freezeNodes(
   nodes: ReadonlyMap<string, MutableNode>,
   collator: Intl.Collator,
-  mode: "category" | "cashflow",
+  mode: Mode,
 ): readonly ReportGroupNode[] {
   const result = [...nodes.values()].map((node) =>
     Object.freeze({
@@ -89,8 +90,10 @@ function freezeNodes(
       key: node.key,
       amount: sumMinorUnits(
         node.events.map((row) =>
-          mode === "cashflow" &&
-          (node.kind === "account" || node.kind === "category") &&
+          mode !== "category" &&
+          (node.kind === "account" ||
+            node.kind === "category" ||
+            node.kind === "subcategory") &&
           row.direction === "expense"
             ? -Math.abs(row.amount)
             : Math.abs(row.amount),
@@ -110,8 +113,11 @@ function freezeNodes(
         a.events[0]!.payOnDate.localeCompare(b.events[0]!.payOnDate, "en") ||
         a.key.localeCompare(b.key, "en")
       );
-    if (mode === "cashflow") {
-      if (a.kind === "category" && b.kind === "category") {
+    if (mode !== "category") {
+      if (
+        (a.kind === "category" || a.kind === "subcategory") &&
+        (b.kind === "category" || b.kind === "subcategory")
+      ) {
         const order =
           Number(a.events[0]!.direction !== "income") -
           Number(b.events[0]!.direction !== "income");
@@ -137,7 +143,7 @@ export function groupReportRows(
   forecast: ReportForecast,
   events: readonly ReportViewRow[],
   locale: string,
-  mode: "category" | "cashflow",
+  mode: Mode,
 ) {
   const flows = new Map(forecast.flows.map((flow) => [flow.id, flow]));
   const categories = new Map(
@@ -155,7 +161,8 @@ export function groupReportRows(
         part.name,
         part.iconName,
         part.liveId,
-        ...(mode === "cashflow" && part.kind === "category"
+        ...(mode !== "category" &&
+        (part.kind === "category" || part.kind === "subcategory")
           ? [row.direction]
           : []),
       ]);

@@ -290,3 +290,9 @@ export * from "./occurrence-move-intent.js";
 export * from "./planner-move-preparation.js";
 export * from "./report-occurrences.js";
 export * from "./report-periods.js";
+export {
+  prepareSankeyReport,
+  type SankeyReport,
+  type SankeyGraphNode,
+  type SankeyGraphLink,
+} from "./report-sankey.js";

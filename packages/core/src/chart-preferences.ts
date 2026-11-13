@@ -13,7 +13,7 @@ export const chartPeriodSchema = z.enum([
 ]);
 const hiddenAccounts = savedViewAccountReferencesSchema.optional();
 const toggle = z.boolean().optional();
-const sankeySchema = z
+export const sankeyChartPreferencesSchema = z
   .strictObject({
     hiddenAccounts,
     displayLevels: z
@@ -99,7 +99,7 @@ const configuredChartPreferencesSchema = z.strictObject({
     })
     .optional(),
   category: categoryChartPreferencesSchema.optional(),
-  sankey: sankeySchema.optional(),
+  sankey: sankeyChartPreferencesSchema.optional(),
   receiptSpending: z
     .strictObject({ groupBy: z.enum(["departments", "stores"]).optional() })
     .optional(),

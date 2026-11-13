@@ -6678,5 +6678,13 @@
   "apps/web/tests/report-editors.component.test.tsx": {
     "kind": "test",
     "reason": "Mounted report action lifetime regressions with real resolution state and collection reads; modal boundary controls dismissal ordering."
+  },
+  "packages/core/src/report-sankey.ts": {
+    "kind": "pure",
+    "reason": "Immutable Sankey display projection preserves exact financial memberships, explicit authority and account routing across hidden levels."
+  },
+  "packages/core/tests/report-sankey.unit.test.ts": {
+    "kind": "test",
+    "reason": "Sankey graph identities, 512 visibility/detail combinations, branch conservation, frozen History, period and safe integer boundaries."
   }
 }

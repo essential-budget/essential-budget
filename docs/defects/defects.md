@@ -1,5 +1,37 @@
 # Open defects
 
+## D1510: Retained Sankey merges distinct archived flows by their recorded name
+
+An extracted unchanged builder receives two synthetic History-tagged events with
+different flow identities, the same recorded name and amounts of 400 and 600.
+Its item map joins by name and produces one 1,000-unit flow node. Historical names
+may coincide even when current flow names are unique; a display label cannot
+establish resource identity. The isolated output and original source digest are
+retained in `.local/report-sankey/reference-history.json`. This is graph-builder
+evidence, not a full reference-app journey. Preserve separate frozen flow keys
+and memberships, then verify mounted selection and inspection before closure.
+
+Preparation follow-up (2026-11-13): A coherent snapshot with no live catalog and
+two same-name archived flows produces separate 400/600-unit nodes, original
+memberships and independent event keys. The direct regression passes. Mounted
+selection and frozen inspection remain pending, so this entry stays open.
+
+## D1509: Retained Sankey drops History whose category no longer exists
+
+An extracted unchanged builder receives a synthetic History-tagged expense with
+its recorded category but an empty current category catalog. The live lookup
+returns no category, so the builder keeps only an account node and produces no
+expense nodes or links for the 400-unit event. Recorded labels and classification
+must remain usable independently of live resource existence. The isolated output
+and original source digest are retained in
+`.local/report-sankey/reference-history.json`; no full reference-browser result is
+claimed. Frozen graph preparation and mounted History inspection remain required.
+
+Preparation follow-up (2026-11-13): Direct checks retain orphan income and expense
+History, recorded category names, null live authority and exact contributions.
+Schedule eligibility uses the recorded schedule snapshot. Mounted inspection
+remains required before closure.
+
 ## D1507: Planner resolution owner has the same unkeyed lifetime pattern
 
 Read-only review while investigating D1506 finds that `PlannerView` also mounts
@@ -20,6 +52,11 @@ and synthetic receipt are bound in `.local/report-sankey/reference-probe.json`.
 This finding is scoped to graph preparation; mounted verification and correction
 belong to the next Sankey slice.
 
+Preparation follow-up (2026-11-13): The new projection suppresses the individual
+node but retains the original row on the flow-to-account connection. Both
+monthly intervals three and twelve have passing direct checks. Mounted drawing
+and settings evidence remain pending, so this entry stays open.
+
 ## D1504: Retained Sankey hidden-account-level rewiring misstates branching totals
 
 An extracted read-only graph-builder probe has income flows of 1,000 and 2,000
@@ -32,6 +69,12 @@ The original builder digest, baseline and hidden-level graph are retained in
 `.local/report-sankey/reference-probe.json`. Correct projection must preserve
 source memberships and exact displayed amounts; layout weights cannot become
 a second financial calculation. Correction and mounted checks belong to Sankey.
+
+Preparation follow-up (2026-11-13): Hidden Accounts become non-editable junctions,
+retaining separate incoming values of 1,000/2,000 and outgoing values of 400/600.
+All 128 level choices and four event-detail choices preserve exact membership
+amounts and acyclic paths. Actual hidden-bar/label rendering and mounted settings
+remain pending; the pure projection does not close this finding.
 
 ## D1496: Category report labels infer paid status from the optional paid date
 
@@ -58,7 +101,7 @@ full reference-browser run. The output and unchanged source digest remain in
 Shared cashflow preparation now applies visibility before the existing integer
 aggregation and preserves matching event membership. Its direct hidden-income
 case passes; mounted Sankey headline/legend/diagram agreement remains required.
-Next unused defect is D1509.
+Next unused defect is D1511.
 
 ## D1485: Balance date-picker handoff can discard an event during refresh
 

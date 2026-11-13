@@ -1,5 +1,19 @@
 # Engineering inventory
 
+## Sankey graph preparation in 06.4
+
+Inventory is **1,672 handwritten files**, with **267 pure TypeScript files** at
+per-file four-metric 100% across **2,752 unit cases**. One pure graph owner reuses
+cashflow membership, existing strict preferences and shared frozen grouping.
+Invisible account junctions retain independent branch amounts and carry no
+editable entity. Original event paths govern links and the projected legend;
+layout coordinates cannot replace exact financial values. The dependency adds
+no mounted UI, transport, persistence, migration or package dependency. All **71
+components**, **twelve category/cashflow browser regressions** and **twenty smoke
+cases** pass. See [Sankey graph evidence](../plans/migration/evidence/06.4-report-sankey.md)
+for 512 visibility/detail combinations, frozen History identity, retained findings
+and the pending drawing dependency.
+
 ## Mounted cashflow bars in 06.4
 
 Inventory is **1,670 handwritten files**, with **266 pure TypeScript files** at

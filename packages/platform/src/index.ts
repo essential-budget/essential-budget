@@ -757,3 +757,9 @@ export {
   createBrowserOccurrenceJournal,
   type OccurrenceMutationJournal,
 } from "./occurrence-journal.js";
+export {
+  prepareSankeyReport,
+  type SankeyReport,
+  type SankeyGraphNode,
+  type SankeyGraphLink,
+} from "@essential-budget/core";
