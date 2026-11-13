@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [06.4 protected report archive profile](evidence/06.4-report-archive.md)
+adds strict encrypted metadata and three-entry ZIP64 framing. Backup entry limits
+remain unchanged. All **2,882 units/253 files**, **280 pure files at per-file
+four-metric 100%**, **1,354 platform integrations**, **seventeen static/build
+tasks** and **78 components** pass. Inventory is **1,699 handwritten files**;
+versions remain **0.0.130 / 0152 / 0153**. Independent ZIP verification checks the
+16,782,893-byte synthetic framing fixture. D1523 closes a test-fixture type error.
+Encrypted staging, full content readback and mounted XLSX/CSV delivery remain
+next; D1519/D1520 retain those mounted obligations. Phase 06.4 stays In progress,
+with no whole acceptance row advanced. Website/PWA implementation continues.
+
 The [06.4 streaming report encryption](evidence/06.4-report-encryption.md)
 dependency adds bounded plaintext ownership, standard age output and cancellation.
 All **2,849 units/252 files**, **277 pure files at per-file four-metric 100%**,

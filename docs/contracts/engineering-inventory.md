@@ -1,5 +1,17 @@
 # Engineering inventory
 
+## Protected report archive profile in 06.4
+
+Inventory is **1,699 handwritten files**, with **280 pure TypeScript files** at
+per-file four-metric 100% across **2,882 unit cases**. The shared stored-ZIP codec
+owns canonical binary records; existing backup wrappers retain their original
+names and size bounds. Separate pure report modules own canonical encrypted
+metadata and the strict three-entry layout. The new test and independent writer
+record fixture are non-production. See the [contract](report-archive.md) and
+[executed evidence](../plans/migration/evidence/06.4-report-archive.md).
+No dependency, mounted download or database migration is added. Platform staging,
+full content verification and protected report delivery remain next.
+
 ## Streaming report encryption in 06.4
 
 Inventory is **1,694 handwritten files**, with **277 pure TypeScript files** at

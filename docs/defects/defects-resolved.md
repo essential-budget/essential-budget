@@ -1,5 +1,22 @@
 # Resolved defects
 
+## D1523: Draft noncanonical report fixture duplicates an object property
+
+The first report-archive static graph rejects the noncanonical JSON fixture
+because its object literal declares `document` explicitly and again through a
+spread. The intended test checks reordered JSON properties; its duplicate-key
+construction violates the TypeScript gate. Preserve
+`.local/report-archive/static-first.log`, which stops after seven successful tasks
+and interrupts the component task. Construct the reordered object explicitly,
+retain the canonical-byte rejection and rerun the affected gates before closure.
+No production parser behavior or assertion needs to change.
+
+Resolution (2026-11-13): the test constructs the reordered object with explicit
+properties. All 47 focused cases and seventeen static/build tasks now pass,
+including type checking and 78 components. The canonical-byte rejection remains
+unchanged. The complete pure coverage run passes 2,882 cases with all 280 pure
+files at per-file four-metric 100%; no production parser or coverage rule changes.
+
 ## D1522: Draft streaming encryption erases queued plaintext before consumption
 
 The first report-encryption integration run passes 27 cases and fails two exact

@@ -6774,5 +6774,25 @@
   "packages/platform/probes/report-encryption-fixture.ts": {
     "kind": "fixture",
     "reason": "Synthetic dedicated Worker checks of streaming report encryption, authenticated bytes and cancellation, excluded from application composition"
+  },
+  "packages/core/src/stored-zip.ts": {
+    "kind": "pure",
+    "reason": "Shared strict stored ZIP64 framing independent of archive content policy"
+  },
+  "packages/core/src/report-archive.ts": {
+    "kind": "pure",
+    "reason": "Canonical encrypted report metadata and fixed report-container entry policies"
+  },
+  "packages/core/src/report-zip.ts": {
+    "kind": "pure",
+    "reason": "Report-specific ZIP entry order, contiguous layout and bounded metadata validation"
+  },
+  "packages/core/tests/report-archive.unit.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic canonical report metadata, distinct backup/report limits and strict ZIP64 framing checks"
+  },
+  "packages/core/tests/report-zip-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Recorded synthetic stored ZIP64 headers and descriptors independently checked with unzip"
   }
 }

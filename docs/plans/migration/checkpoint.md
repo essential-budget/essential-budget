@@ -1,5 +1,52 @@
 # Migration session checkpoint
 
+## Report archive profile verified; continue platform packaging (2026-11-13)
+
+Continuous website/PWA implementation remains active. Based on **0261ad8** on
+**feature/schedule-timing**; frontend/shared/hosted migrations remain
+**0.0.130 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [report archive evidence](evidence/06.4-report-archive.md) records **2,882
+units/253 files**, **280 pure files at per-file four-metric 100%**, **1,354 platform
+integrations**, **seventeen static/build tasks**, **78 components**, **eight
+Chromium/WebKit regression cases** and **twenty mutation/recovery smoke cases**.
+Inventory is **1,699 handwritten files**. Independent ZIP validation passes the
+16,782,893-byte synthetic framing fixture. Receipts and bindings remain under
+`.local/report-archive/`. D1523 closes the reordered-JSON fixture type error.
+D1519/D1520 retain mounted export obligations; D1518 remains separate.
+
+**Exact next action:** implement the platform report packager and readback path.
+The new strict core profile admits only `key.age`, `manifest.age`, `document.age`
+in that order, with canonical encrypted metadata and fixed ZIP names/timestamps.
+The shared raw ZIP codec does not relax existing backup wrappers. Add public core
+exports when the platform consumer needs them. Reuse the existing owned archive
+job; `parts.bin` can stage only encrypted document bytes before assembly. No
+plaintext staging, whole-document buffering or unverified delivery is authorized.
+
+Compute complete plaintext/ciphertext SHA-256 while streaming. The installed
+`@noble/hashes` 2.4.0 is already a transitive age dependency; preliminary registry,
+maintenance, license and exact-version advisory review is in
+`.local/report-package/dependency-review.json`. It has no runtime dependencies,
+MIT licensing and no returned exact-version advisory. The full baseline audit
+retains eight existing findings. No direct dependency has been added yet; if
+adopted, pin the existing version explicitly and compare the lock/license/audit
+results. Avoid implementing a custom hash or substituting per-chunk hashes.
+
+Use a seekable ZIP reader for large files; the library's ReadableStream reader
+buffers a complete archive. Require strict framing, matching full digests and
+bounded readback before the existing single-use delivery path gains an explicit
+report filename profile. Preserve cancellation, progress deadlines, encrypted
+staging ownership and still-live user authorization. Then implement retained XLSX
+writing and mounted Planner/History XLSX/CSV exports, including complete captured
+History searches. PDF consumers retain their assigned feature scope.
+
+Continue A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10
+after report delivery. Next unused defect is **D1524**. GCP and deferred desktop
+checks are not blockers. Build-owning graphs, generated-output readers and coverage
+run sequentially. Do not rerun earlier one-shot finalizers. Commit verified slices
+with the neutral project identity and continue immediately; no remote, push,
+publication or production deployment is authorized.
+
 ## Streaming report encryption verified; continue report packaging (2026-11-13)
 
 Continuous website/PWA implementation remains active. Based on **28f0f64** on
