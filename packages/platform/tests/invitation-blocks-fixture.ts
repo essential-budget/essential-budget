@@ -1,7 +1,9 @@
 import {
   invitationBlocksResultSchema,
-  invitationBlockCommandSchema,
-  invitationBlockReceiptSchema,
+  invitationBlockAddCommandSchema,
+  invitationBlockRemoveCommandSchema,
+  invitationBlockAddReceiptSchema,
+  invitationBlockRemoveReceiptSchema,
 } from "@essential-budget/core";
 import { memberId } from "./budget-members-fixture.js";
 export {
@@ -25,13 +27,13 @@ export function blockFixture(actorId = memberId(1)) {
     ],
   });
 }
-export const blockAdd = invitationBlockCommandSchema.parse({
+export const blockAdd = invitationBlockAddCommandSchema.parse({
   command: "invitation-block.add",
   requestId: memberId(1000),
   blockedUserId: memberId(2),
   reason: "manual",
 });
-export const blockAdded = invitationBlockReceiptSchema.parse({
+export const blockAdded = invitationBlockAddReceiptSchema.parse({
   ...blockAdd,
   actorId: memberId(1),
   blockId: memberId(800),
@@ -40,14 +42,14 @@ export const blockAdded = invitationBlockReceiptSchema.parse({
   created: true,
   createdAt: "2026-11-14T00:00:00.000Z",
 });
-export const blockRemove = invitationBlockCommandSchema.parse({
+export const blockRemove = invitationBlockRemoveCommandSchema.parse({
   command: "invitation-block.remove",
   requestId: memberId(1001),
   blockedUserId: memberId(2),
   blockId: memberId(800),
   expectedVersion: 1,
 });
-export const blockRemoved = invitationBlockReceiptSchema.parse({
+export const blockRemoved = invitationBlockRemoveReceiptSchema.parse({
   command: blockRemove.command,
   requestId: blockRemove.requestId,
   blockedUserId: blockRemove.blockedUserId,

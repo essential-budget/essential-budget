@@ -24036,3 +24036,20 @@ constraints. Disabled non-owner refusal remains in the 63-case SQL suite. The
 original failed source, diagnostic source and both failed logs remain retained.
 
 Resolution (2026-11-14): The exact diagnostic confirms SQLSTATE 23514 and EB_LAST_BUDGET_OWNER. The fixture now expires the actual Auth session and restores its synthetic deadline after the refusal, preserving all owner grants and identity guards. Both the actual shared adapter case and 63 blocking SQL cases pass. Original sources and failed logs remain under `.local/invitation-block-platform/`. See [executed evidence](../plans/migration/evidence/07.1-invitation-block-platform.md).
+
+## D1719 — Block recovery fixture loses its command discriminator in a typed mock
+
+The first scoped-block static graph passes twelve tasks but fails TypeScript
+checking: the recovery test changes an expected version on a fixture inferred as
+the add/remove union. The compiler correctly refuses an expected-version field
+on the possible add variant. Runtime checks already pass 58 focused cases, 49
+focused units and 64 SQL cases. Preserve the original fixture/test and failed log
+under `.local/invitation-block-state/`. Construct each shared fixture through its
+specific exported command/receipt schema so its discriminator remains precise;
+do not cast away the type error or change payloads and assertions.
+
+Resolution (2026-11-14): each shared add/remove command and receipt fixture now uses
+its specific exported schema. Payloads and existing test assertions are unchanged;
+the corrected seventeen-task graph and full platform suite pass. Original fixture,
+test and failed log remain under `.local/invitation-block-state/`. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-block-state.md).

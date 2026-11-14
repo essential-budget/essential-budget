@@ -296,7 +296,7 @@ live-budget deletion.
 Issuance, pending role changes, decline-and-block and later notification workers
 must use the private predicate inside their authorized transaction. Inviter-visible
 responses must not distinguish blocked recipients, including plain decline versus
-decline-and-block. Those integrations, scoped personal state and the
+decline-and-block. Those integrations, actual personal invalidation and the
 retained block-management UI remain required. This boundary alone does not complete
 A030-A032, T0083 or phase 07.1.
 
@@ -332,8 +332,45 @@ request for the old block is denied. Independent readback verifies only the curr
 actor's list, one recovered notice, unchanged accepted access, budget revision and
 invitation status. This is local SQL evidence, not a real hosted Auth deployment.
 
-The journal does not dispatch or reconcile commands by itself. A scoped personal
-state owner must still combine it with the shared mutation pipeline, fresh reads,
+The journal does not dispatch or reconcile commands by itself. The scoped personal
+state owner below combines it with the shared mutation pipeline, fresh reads,
 monotonic personal revision, unresolved uncertain retries and caller lifetime.
 Personal realtime/foreground invalidation and the translated management UI remain
 required. See [executed evidence](../plans/migration/evidence/07.1-invitation-block-platform.md).
+
+## Scoped private block state
+
+`createInvitationBlocksSession` captures validated instance/user context and an
+empty read request. It deduplicates bounded reads, freezes detached list snapshots,
+clears private rows on loading/refusal/retirement and accepts an empty authorized
+list. Requested and observed personal revision floors survive close/invalidation.
+Publication rechecks both lifetime and revision after observers run; a reentrant
+newer revision cannot acknowledge an older snapshot. Explicit retries are bounded.
+
+`createInvitationBlockMutationSession` composes that reader, the exact personal
+journal and existing mutation pipeline. A new command requires a current list;
+missing/loading/error state is retryable, while denied state remains denied.
+Self-targeting and malformed commands fail before persistence. Durable intent is
+saved before dispatch; the same saving command deduplicates and an unresolved
+command prevents a different request for that target. Independent targets may save
+concurrently and refresh after all saving work settles.
+
+Pure presentation hides only a saving remove's exact block ID, target and version.
+An unconfirmed add stays in the pending intent list without inventing a server row
+identity. Recovered or uncertain commands never suppress confirmed rows. Only exact
+receipts confirm historical intent. Post-commit reads wait for older reads to drain
+and enforce the highest requested, observed or committed personal revision. An old
+add cannot recreate a subsequently removed block, and an old remove cannot hide a
+new block. Returned reason/time for an already-blocked add retain server history.
+
+Uncertain retries remain unresolved after current authorization refusal. Known
+conflicts retain submitted versions; strict corruption and storage failures stay
+visible. A journal cleanup failure or read failure does not replace a known commit.
+Disposal aborts work, clears private memory/listeners and retains unresolved durable
+intent for a later authorized owner. The real SQL case verifies lost committed
+unblock, subsequent re-block and exact retry against independent current readback.
+
+These owners remain unmounted. The caller must retire the supplied lifetime on
+account/group changes and wire personal settings/realtime/foreground invalidation.
+Issuer, pending-role, response and delivery integration plus the translated retained
+UI remain required. See [executed evidence](../plans/migration/evidence/07.1-invitation-block-state.md).

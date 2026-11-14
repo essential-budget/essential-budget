@@ -921,3 +921,12 @@ export {
   createBrowserInvitationBlockJournal,
   type InvitationBlockJournal,
 } from "./invitation-block-journal.js";
+
+export {
+  createInvitationBlocksSession,
+  type InvitationBlocksSession,
+} from "./invitation-blocks-session.js";
+export {
+  createInvitationBlockMutationSession,
+  type InvitationBlockMutationSession,
+} from "./invitation-block-mutation-session.js";

@@ -1,5 +1,16 @@
 # Migration execution guide
 
+The [scoped private-block state dependency](evidence/07.1-invitation-block-state.md)
+now owns bounded personal reads and durable add/remove recovery. Fresh reads retain
+newer policy after historical receipts; exact optimism hides only matching removals.
+**2,020 platform cases**, **64 SQL cases**, **3,545 units**, **308 pure files at
+four-metric 100%**, **125 components**, **seventeen static/build tasks** and **twenty
+mutation smoke cases** pass. D1719 closes with the original typing failure retained.
+Versions remain **0.0.141 / 0179 / 0180**, backup content version 3 unchanged.
+**07.1 remains active** for issuance, pending roles/responses, delivery policy,
+Personal/Shared transitions and retained UI with actual lifetime/realtime composition.
+No whole acceptance row advances; GCP/deferred desktop remain nonblocking.
+
 The [private-block platform boundary](evidence/07.1-invitation-block-platform.md)
 now binds personal reads and exact mutations through the existing adapter, with
 minimal durable intent isolated by origin, instance and user. Historical retries

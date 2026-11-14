@@ -7678,5 +7678,29 @@
   "packages/platform/tests/invitation-block-journal.integration.test.ts": {
     "kind": "test",
     "reason": "Durable private block identity isolation, minimal intent, corruption and storage failure tests."
+  },
+  "packages/core/src/invitation-block-state.ts": {
+    "kind": "pure",
+    "reason": "Validated immutable optimistic removal of exact private block identities and versions; no invented add rows."
+  },
+  "packages/core/tests/invitation-block-state.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction exact private block removal presentation, immutability and malformed input tests."
+  },
+  "packages/platform/src/invitation-blocks-session.ts": {
+    "kind": "effect",
+    "reason": "Instance/user scoped private block reads with bounded admission, immutable snapshots and personal revision floors."
+  },
+  "packages/platform/src/invitation-block-mutation-session.ts": {
+    "kind": "effect",
+    "reason": "Durable private block mutation orchestration over the shared pipeline, journal and current personal read owner."
+  },
+  "packages/platform/tests/invitation-blocks-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction scoped personal policy read lifecycle, privacy, revision and reentrant invalidation tests."
+  },
+  "packages/platform/tests/invitation-block-mutation-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction private block recovery, exact retries, optimism, conflicts, concurrency, retirement and storage failure tests."
   }
 }

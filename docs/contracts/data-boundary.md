@@ -1,5 +1,18 @@
 # Database and platform data boundary
 
+## Scoped private invitation policy in 07.1
+
+Private block reads now capture actual instance/user lifetime and monotonic personal
+revision, deduplicate bounded requests and refuse reentrant stale publication. The
+mutation owner composes strict durable intent, shared mutation pipeline and fresh
+reads after earlier work drains. Historical receipts confirm intent while current
+reads establish the list. Conflicts and unresolved denied retries preserve original
+commands; cleanup/read failures do not replace known commits. Exact optimistic
+removals cannot hide later re-blocks, and pending adds invent no server row. Actual
+caller lifetime/realtime wiring and retained UI remain required. See the
+[contract](budget-invitations.md#scoped-private-block-state) and
+[evidence](../plans/migration/evidence/07.1-invitation-block-state.md).
+
 ## Private invitation policy transport in 07.1
 
 `invitation-blocks.read` and `invitation-block.mutate` use the existing DataAdapter

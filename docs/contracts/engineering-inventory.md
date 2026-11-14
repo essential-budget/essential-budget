@@ -1,5 +1,18 @@
 # Engineering inventory
 
+## Phase 07.1 scoped private-block state
+
+`invitation-blocks-session.ts` owns private reads and monotonic personal revision;
+`invitation-block-mutation-session.ts` composes durable commands, shared mutation
+pipeline and fresh authorized readback. Pure `invitation-block-state.ts` limits
+optimism to exact removal identities/versions. Six classified additions bring the
+inventory to **1,926 files**, with **308 pure files** at per-file four-metric 100%
+across **3,545 units**. **2,020 platform cases**, **64 SQL cases**, 125 components,
+seventeen static/build tasks and twenty mutation smoke cases pass. Shared test
+fixtures retain precise command discriminators through their specific schemas.
+SQL, dependencies, backup content and frontend versions remain unchanged. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-block-state.md).
+
 ## Phase 07.1 private-block platform boundary
 
 Existing operation, adapter and hosted routing modules now bind strict private

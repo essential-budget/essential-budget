@@ -1,3 +1,4 @@
+import { createInvitationBlockMutationSession } from "../../packages/platform/src/invitation-block-mutation-session.js";
 import { invitationBlockCommandSchema } from "../../packages/core/src/invitation-blocks.js";
 import { createBrowserInvitationBlockJournal } from "../../packages/platform/src/invitation-block-journal.js";
 import {
@@ -3271,6 +3272,78 @@ it("runs every shared data method against actual committed SQL and independent f
       budgetRevision: 0,
       invitation: [null, null, null, 1],
     });
+    const stateLifetime = new AbortController();
+    const stateJournal = createBrowserInvitationBlockJournal(
+      memoryStorage(),
+      "a".repeat(20),
+      session,
+    );
+    const blockOwner = createInvitationBlockMutationSession({
+      context: session,
+      lifetime: stateLifetime.signal,
+      data: adapter,
+      journal: stateJournal,
+    });
+    try {
+      await blockOwner.refresh();
+      expect(blockOwner.getSnapshot().rows).toMatchObject([
+        { id: reblocked.blockId, blockedUserId: id(4) },
+      ]);
+      const removeCurrent = invitationBlockCommandSchema.parse({
+        command: "invitation-block.remove",
+        requestId: id(20310),
+        blockedUserId: id(4),
+        blockId: reblocked.blockId,
+        expectedVersion: 1,
+      });
+      lostBlockReplies.add(removeCurrent.requestId);
+      await expect(blockOwner.mutate(removeCurrent)).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+      });
+      expect(blockOwner.getSnapshot()).toMatchObject({
+        status: "ready",
+        rows: [],
+        pending: [{ command: removeCurrent, status: "uncertain" }],
+      });
+      expect(stateJournal.read()).toEqual([removeCurrent]);
+      const removedRevision = blockOwner.getSnapshot().listing?.scopeRevision;
+      expect(removedRevision).toBeDefined();
+      const newest = await adapter.mutateInvitationBlock(session, {
+        ...add,
+        requestId: id(20311),
+      });
+      expect(newest.blockId).not.toBe(reblocked.blockId);
+      await blockOwner.refresh(newest.scopeRevision);
+      expect(blockOwner.getSnapshot().rows).toMatchObject([
+        { id: newest.blockId, version: 1 },
+      ]);
+      await expect(
+        blockOwner.retry(removeCurrent.requestId),
+      ).resolves.toMatchObject({
+        blockId: reblocked.blockId,
+        blockVersion: 2,
+        scopeRevision: removedRevision,
+        restoredNotices: 0,
+      });
+      expect(blockOwner.getSnapshot()).toMatchObject({
+        status: "ready",
+        listing: { scopeRevision: newest.scopeRevision },
+        rows: [{ id: newest.blockId, version: 1 }],
+        pending: [],
+        refreshRequired: false,
+      });
+      expect(stateJournal.read()).toEqual([]);
+      expect(
+        JSON.parse(
+          await database.sql(
+            `SELECT jsonb_build_array(role,version) FROM public.budget_access WHERE budget_id='${blockBudget}' AND user_id='${id(1)}';`,
+          ),
+        ),
+      ).toEqual(["edit", 1]);
+    } finally {
+      blockOwner.dispose();
+      stateLifetime.abort();
+    }
   }
   scope.clear();
 });

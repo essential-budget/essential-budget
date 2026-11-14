@@ -1,5 +1,48 @@
 # Migration session checkpoint
 
+## 07.1 scoped private-block state verified; invitation issuance next (2026-11-14)
+
+Based on **d7439e4e**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions remain **0.0.141 / 0179 / 0180**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-invitation-block-state.md) records 2,020 platform
+cases, 64 SQL cases, 3,545 units, 308 pure files at per-file four-metric 100%,
+125 components, seventeen static/build tasks and twenty mutation smoke cases.
+D1719 closes with the original typing failure retained. D1684, D1672, D1605/D1437
+and unrelated findings remain open. Next unused defect: **D1720**.
+
+**Exact next action:** resume the retained issuance/duplicate and pending-role audit,
+then implement those commands using the private blocking predicate. Distinguish
+named email invitations from copied expiring single-use joins. Recheck the source
+API/schema/UI for nullable named expiry and duplicate role/re-invitation behavior;
+do not invent a fixed expiry, implicit Auth provisioning, automatic email rebinding
+or expiry when an issuer loses ownership. Accepted grants stay separate from pending
+intent. Keep current owner authorization, identity serialization, expected versions,
+exact receipts, private suppression and notification effects in one transaction.
+A blocked recipient must remain indistinguishable to the inviter.
+
+Private reads and add/remove state now capture immutable instance/user lifetime,
+bounded admission and monotonic personal revision, including reentrant publication.
+The owner persists exact intent before dispatch through the existing pipeline and
+journal. Historical receipts never replace current policy: older reads drain before
+post-commit refresh. Denied uncertain retries remain unresolved, conflict versions
+survive, and storage/read failures cannot replace known commits. Optimism hides only
+an exact remove; pending adds do not invent rows. A real SQL owner scenario preserves
+a later re-block after lost unblock and original retry, with accepted access unchanged.
+
+The owners remain unmounted. Actual caller lifetime, personal invalidation and
+retained UI composition are required. Remaining work includes issuance, pending roles,
+acceptance/decline with private blocking, bulk partial responses, delivery workers,
+Personal/Shared transitions, copied joins, optional email and reset/recovery. Keep
+signup closed and budget/instance/management authority separate. Blocks remain live
+account/group identity policy under the stated recommendation; portable recovery
+preserves destination policy. Encrypted backups remain available after live-budget
+deletion under the separate explicit decision.
+
+Continue website/PWA without renewed approval; GCP/deferred desktop remain nonblocking.
+Private records use `.local/invitation-block-state/`. Serialize edits and graphs,
+observe exits, bind coverage immediately and retire completed one-shot controllers
+before starting the next dependency.
+
 ## 07.1 private-block platform verified; scoped personal state next (2026-11-14)
 
 Based on **399389f3**, branch **feature/schedule-timing**. **Active phase is 07.1**.
