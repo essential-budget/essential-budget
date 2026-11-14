@@ -705,6 +705,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_budget_disposal_blockers: {
+        Args: {
+          target_budget: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_budget_disposal_token: {
         Args: {
           target_budget: string | null;

@@ -348,7 +348,7 @@ describe("retained budget recovery identity, discovery and held access", () => {
         expectedVersion: 1,
       };
       const publicDispose = `${claims()}
-   SELECT set_config('synthetic.disposal_review',(public.fn_budget_deletion_read(${json({ budgetId: budget })})-ARRAY['budgetId','permission','version','ownerCount','affected','resources'])::text,true);
+   SELECT set_config('synthetic.disposal_review',(public.fn_budget_deletion_read(${json({ budgetId: budget })})-ARRAY['budgetId','permission','version','ownerCount','affected','resources','blockers','name'])::text,true);
    SELECT public.fn_budget_mutate(${json(deleteCommand)}||jsonb_build_object('review',current_setting('synthetic.disposal_review')::jsonb));RESET ROLE;`;
       const result = await value(`BEGIN;
    DELETE FROM public.budget_access WHERE budget_id='${budget}' AND user_id='${id(4)}';
@@ -383,7 +383,7 @@ describe("retained budget recovery identity, discovery and held access", () => {
    SELECT set_config('synthetic.pending',eb_private.fn_backup_snapshot_capture('${pendingJob}','${pendingToken}',1)::text,true);
    ${claims()}
    SELECT public.fn_budget_mutate(${json({ command: "budget.delete", requestId: id(793), budgetId: budget, expectedVersion: 1 })}||jsonb_build_object('review',
-    public.fn_budget_deletion_read(${json({ budgetId: budget })})-ARRAY['budgetId','permission','version','ownerCount','affected','resources']));RESET ROLE;
+    public.fn_budget_deletion_read(${json({ budgetId: budget })})-ARRAY['budgetId','permission','version','ownerCount','affected','resources','blockers','name']));RESET ROLE;
    DO $discard$ DECLARE response jsonb;target uuid:=(current_setting('synthetic.pending')::jsonb->>'generationId')::uuid;BEGIN
     FOR attempt IN 1..10 LOOP
      response:=public.fn_backup_discard(jsonb_build_object('generationId',target,'limitRows',256));

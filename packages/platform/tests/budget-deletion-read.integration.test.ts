@@ -11,10 +11,17 @@ const fixture = () =>
   budgetDeletionImpactSchema.parse({
     budgetId,
     permission: "owner",
+    name: "Synthetic budget",
     version: 1,
     scopeRevision: 0,
     ownerCount: 2,
     resourceToken: "b".repeat(64),
+    blockers: {
+      unclassifiedData: false,
+      unsupportedFiles: false,
+      unsettledDeliveries: false,
+      unsupportedWork: true,
+    },
     affected: {
       accounts: 0,
       categories: 0,

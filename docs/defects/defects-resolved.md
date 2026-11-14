@@ -1,5 +1,64 @@
 # Resolved defects
 
+## D1603: Mutation smoke fixture still expects the former deletion preflight
+
+The first UI-slice smoke run has one failing round-trip and nineteen passing cases
+(1m41.219s). The fixture rejects `fn_budget_deletion_read`, leaving the dialog in
+a read-error state; its later deletion control also still expects **Save**.
+Preserve `smoke-first.log`, `smoke-results/` and `mutations-before.ts` under
+`.local/budget-disposal-ui/`. Route the actual reviewed read to disposable SQL,
+use **Delete Budget**, and verify the submitted root version/review along with
+the original independent committed-row and no-duplicate assertions.
+
+Resolution (2026-11-13): The fixture now routes the actual reviewed read to SQL, selects Delete Budget and asserts expectedVersion 2, scopeRevision 2 and a valid resource fingerprint. All twenty mutation/recovery smoke cases pass; the original committed-row and exact retry checks remain intact. See [executed evidence](../plans/migration/evidence/06.4-budget-disposal-ui.md).
+
+## D1602: Expanded deletion review lacks the standard content inset
+
+The passing narrow-screen populated-review screenshot shows text and counts
+flush against both viewport edges. Preserve the original `populated-review.png`
+in `.local/budget-disposal-ui/browser-corrected-results/`. Apply the existing
+one-rem content inset to expanded deletion and retained discovery, retain the
+shared modal, and inspect the rerun screenshots. This is a visual finding, not
+a failing functional assertion.
+
+Resolution (2026-11-13): Final English narrow-screen and Spanish wide-screen screenshots show the existing one-rem inset and readable counts without changing the shared modal layout. All twenty final recovery/disposal browser cases pass. The original edge-aligned screenshot remains preserved. See [executed evidence](../plans/migration/evidence/06.4-budget-disposal-ui.md).
+
+## D1601: Populated browser fixture commits mutually linked rows separately
+
+The first disposal browser graph has ten setup failures and 32 passing existing
+form/toolbar cases across Chromium and WebKit (4m5.65s). Its populated fixture
+reuses financial/source links that require one transaction, but sends them as
+autocommitted statements. The isolated exact trace identifies SQLSTATE 23503,
+`fk_transactions_source_pair`, before any application deletion. Preserve
+`browser-first.log`, `browser-first-results/`, `disposal-browser-first.ts` and
+`seed-trace.ts/json/log` under `.local/budget-disposal-ui/`. Wrap fixture seeding
+in one transaction; retain the foreign key and all mounted assertions.
+
+Resolution (2026-11-13): The exact isolated trace identifies SQLSTATE 23503 and fk_transactions_source_pair. Seeding the linked fixture in one transaction preserves the foreign key. All ten corrected cases pass, followed by twelve final disposal/discovery cases across both engines. Production transaction rules are unchanged. See [executed evidence](../plans/migration/evidence/06.4-budget-disposal-ui.md).
+
+## D1600: Retained-budget toolbar draft omits its explicit enabled state
+
+The first disposal-UI static graph completes fifteen of seventeen tasks, then
+web typing rejects the new toolbar item because `ToolbarItem.disabled` is
+required. Preserve `.local/budget-disposal-ui/static-first.log` (26.403 seconds).
+Declare the recovery entry enabled independently of live selection and rerun
+the unchanged contract checks. No production behavior was verified by that
+failed graph.
+
+Resolution (2026-11-13): The retained toolbar entry now explicitly declares itself enabled independently of live selection. All seventeen static/build/component tasks pass uncached, and mounted recovery succeeds with no live budget. See [executed evidence](../plans/migration/evidence/06.4-budget-disposal-ui.md).
+
+## D1599: Budget recovery browser expectation predates content version 3
+
+Source review finds the mounted complete-budget recovery test still expects
+content version 2 after migration `0155_removed_history_recovery.sql` made new
+snapshots use version 3. The original test is preserved in
+`.local/budget-disposal-ui/budget-backup-before.ts`. Update the expected current
+format to 3 without weakening archive, exact amount, image, or fresh-context
+assertions, and verify both original and post-deletion recovery paths. This is
+a source-confirmed stale expectation; no failing execution is claimed.
+
+Resolution (2026-11-13): All eight complete recovery cases now verify current content version 3, exact minor units and image bytes in fresh browser profiles. Both original live-budget and new post-deletion paths pass in both languages and engines. The historical expectation remains preserved; production format is unchanged. See [executed evidence](../plans/migration/evidence/06.4-budget-disposal-ui.md).
+
 ## D1598: Selected-setting audience concern is excluded by the membership foreign key
 
 Review questioned whether a previously selected budget could remain in settings

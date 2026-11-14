@@ -22,11 +22,13 @@ Pinned images stay confirmed with durable cleanup intents. Cleanup revisits only
 explicitly queued images after their live parent is absent and every reference/pin
 has released. Unknown active work, uncertain external delivery, populated tables
 without a disposal policy and unsupported non-image files fail closed. This does
-not add a document/encrypted-key byte cleanup capability. The mounted review must
-explain persistent blockers; a refreshed identical review must not imply that an
-unsupported resource became safe. Recovery entry, complete archive/image recovery
-and applicable hosted-service evidence remain required. See
-[executed evidence](../plans/migration/evidence/06.4-budget-disposal-write.md).
+not add a document/encrypted-key byte cleanup capability. Shared migration 0165
+returns the current budget name and four strict blockers from the same policy used
+by disposal: unclassified data, unsupported files, unsettled delivery and unsupported
+work. The mounted confirmation shows exact affected counts and retained backups,
+requires explicit rereview after a stale review, and retries an uncertain original
+command without rereading a deleted parent. See
+[executed evidence](../plans/migration/evidence/06.4-budget-disposal-ui.md).
 
 ## Recovery authority after budget disposal
 
@@ -35,8 +37,8 @@ recorder requires the current authenticated sole owner, locks identity and paren
 and captures the budget label/currency/version in the disposal transaction. The
 record has no live-budget foreign key, no application/service DML or helper grants,
 and is excluded from portable financial content. It is not a restored permission.
-The reviewed populated-disposal command now calls it before parent removal; its
-mounted confirmation is still pending.
+The reviewed populated-disposal command calls it before parent removal; mounted
+confirmation now consumes the same reviewed transaction.
 
 Hosted migration 0161 accepts current live ownership or that recorded deleting
 owner only after the live parent is absent. Every access still requires an active
@@ -58,9 +60,15 @@ SQL read returns labels, currency, deletion time and published-generation counts
 ordered by deletion time then budget identifier descending. Bounded pages have
 strict correlated cursors. It returns no actor identifiers; invalid or discontinuous
 pages fail before publication and retired sessions cannot publish late results.
-The native capability remains deferred. This discovery API still needs its mounted
-recovery entry point. Catalog state and byte permission do not independently prove
-a recovered archive; see [executed evidence](../plans/migration/evidence/06.4-retained-budget-recovery.md).
+The native capability remains deferred. **Deleted budgets** on the Budgets page
+now provides scoped, paginated discovery, including when no live budget remains.
+Retained backup management reads generations/jobs concurrently, skips live-key and
+creation-journal reads, and refuses new creation/cancellation operations. Existing
+held archive download and verified save paths remain unchanged. The complete
+recovery tests restore exact balances and image bytes in a fresh browser after
+public deletion and source-database destruction. Their Auth/Storage/scheduler peers
+are synthetic; they do not establish a new real hosted deployment. See
+[executed evidence](../plans/migration/evidence/06.4-budget-disposal-ui.md).
 
 ## Report choices in explicit device capture and adoption
 

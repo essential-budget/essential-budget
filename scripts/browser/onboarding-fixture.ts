@@ -18,6 +18,8 @@ const names = z.enum([
   "fn_budget_navigation_read",
   "fn_budget_navigation_mutate",
   "fn_budget_ownership_read",
+  "fn_budget_deletion_read",
+  "fn_retained_budgets_read",
   "fn_changes_read",
   "fn_accounts_read",
   "fn_account_deletion_read",

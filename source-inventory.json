@@ -7198,5 +7198,21 @@
   "scripts/tests/budget-disposal.database.test.ts": {
     "kind": "test",
     "reason": "Actual transaction, rollback, replay, resource retention and disposal cleanup checks"
+  },
+  "supabase/migrations/0165_budget_disposal_blockers.sql": {
+    "kind": "effect",
+    "reason": "Shared disposal blocker policy for authorized review and atomic mutation"
+  },
+  "apps/web/src/RetainedBudgetsDialog.tsx": {
+    "kind": "component",
+    "reason": "Scoped retained-budget discovery and existing backup dialog lifecycle; separate mounted browser tests"
+  },
+  "scripts/tests/budget-disposal-blockers.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable SQL proves correlated disposal blockers and private execution denial"
+  },
+  "scripts/browser/budget-disposal.spec.ts": {
+    "kind": "test",
+    "reason": "Mounted bilingual populated deletion with real disposable SQL and isolated service peers"
   }
 }

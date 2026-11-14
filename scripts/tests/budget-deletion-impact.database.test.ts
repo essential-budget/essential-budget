@@ -54,11 +54,18 @@ describe("current owner budget deletion review", () => {
       expect(details).toEqual({
         budgetId: budget,
         permission: "owner",
+        name: "Synthetic original",
         version: 1,
         scopeRevision: 0,
         ownerCount: 2,
         affected,
         resources: resourceCounts,
+        blockers: {
+          unclassifiedData: false,
+          unsupportedFiles: false,
+          unsettledDeliveries: false,
+          unsupportedWork: true,
+        },
       });
     },
   );
@@ -92,11 +99,18 @@ describe("current owner budget deletion review", () => {
     expect(details).toEqual({
       budgetId: budget,
       permission: "owner",
+      name: "Synthetic original",
       version: 7,
       scopeRevision: 19,
       ownerCount: 2,
       affected,
       resources: resourceCounts,
+      blockers: {
+        unclassifiedData: false,
+        unsupportedFiles: false,
+        unsettledDeliveries: false,
+        unsupportedWork: true,
+      },
     });
   });
   it("counts pinned images once, excludes expired holds, and separates running from uncertain work", async () => {

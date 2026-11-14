@@ -21,6 +21,8 @@ interface ModalProps {
   dirty?: boolean;
   onSave?: (signal: AbortSignal) => Promise<void>;
   saveDisabled?: boolean;
+  saveLabel?: string;
+  saveIcon?: string;
   onBack?: () => void;
   onBeforeClose?: (signal: AbortSignal) => Promise<void>;
   busy?: boolean;
@@ -58,6 +60,8 @@ export function StandardModalLayout({
   dirty = false,
   onSave,
   saveDisabled = false,
+  saveLabel,
+  saveIcon = saveOutline,
   onBack,
   onBeforeClose,
   busy = false,
@@ -243,8 +247,8 @@ export function StandardModalLayout({
             )}
             {onSave && (
               <IconButton
-                ionIcon={saveOutline}
-                ariaLabel={pending ? t("saving") : t("save")}
+                ionIcon={saveIcon}
+                ariaLabel={pending ? t("saving") : (saveLabel ?? t("save"))}
                 disabled={busy || pending || confirming || saveDisabled}
                 onClick={() => {
                   void save();

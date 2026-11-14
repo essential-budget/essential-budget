@@ -1,5 +1,48 @@
 # Migration session checkpoint
 
+## Mounted disposal and retained recovery verified; continue grouped changes (2026-11-13)
+
+Based on **2631c6c0**, branch **feature/schedule-timing**. Phase 06.4 remains In
+progress. Versions **0.0.135 / 0165 / 0164**, backup content version 3 unchanged.
+The [mounted disposal/recovery slice](evidence/06.4-budget-disposal-ui.md) verifies
+3,172 units, 292 pure files/all four metrics 100%, 1,576 platform integrations,
+127 SQL cases/seven files, 52 distinct browser cases/four files, 89 components,
+seventeen static/build tasks and twenty mutation smoke cases across the recorded
+runs. D1599–D1603 are resolved with original findings and failures retained.
+D1437 and unrelated findings remain open; the next unused ID is **D1604**.
+
+**Exact next action:** inspect the approved reference's A078 grouped occurrence
+consumer and implement the necessary atomic amount/rank and explicit pay-on/paid-date
+behavior. Existing `occurrence.move` changes only pay-on date/rank; single-target
+updates do not establish grouped atomicity. Preserve original request ownership,
+reviewed versions, stable schedule/position identities, actual payments, balances,
+History and independent committed readback. Then implement A116 manual History
+creation from its retained contract, finish remaining 06.4 requirements and proceed
+to 06.5 and the continuous website/PWA track. Matching bulk Resolve remains in 09.4.
+
+Populated disposal now has mounted English/Spanish confirmation, current four-part
+blocker policy and original uncertain retry. Deleted budgets remain discoverable
+with pagination even when the live list is empty. Retained management skips live
+keys and creation journals. The final browser run proves full encrypted archive,
+exact balance and image-byte restoration after public deletion, destroying the
+source database and browser profile, and using only the recovery set/passphrase.
+Auth, Storage and scheduling remain isolated service peers around production
+handlers and disposable SQL. This is not a fresh real hosted deployment or native
+packaged proof. Keep those boundaries explicit; do not silently drop release gates.
+GCP and deferred desktop remain nonblocking. Remote/public/production actions stay
+developer-controlled. The local-only hosted-validation handoff was inspected; no
+credentials were retrieved and no hosted resource was changed in this slice.
+
+Maintain sequential runtime/test edits and graphs, await actual process exit,
+build exports before adapter SQL, bind pure-source coverage immediately and retire
+bound one-shot scripts after commit. Discover filenames before reading or selecting
+tests. The first SQL run executed five files/118 cases; its nonexistent baseline
+filter did not execute a sixth suite. The separate baseline/adapter run passed nine
+cases/two files, completing the stated 127. Browser totals combine 32 existing
+form/toolbar passes in the initial failed run and twenty final disposal/recovery
+passes; do not report a single passing 52-case invocation. The intermediate ten-case
+corrected run overlaps the final disposal cases. This checkpoint is a continuation.
+
 ## Public disposal verified; mount confirmation and retained recovery (2026-11-13)
 
 Based on **7eb84e1**, branch **feature/schedule-timing**. Phase 06.4 remains In

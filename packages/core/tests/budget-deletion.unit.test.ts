@@ -11,10 +11,17 @@ const request = { budgetId };
 const impact = {
   budgetId,
   permission: "owner",
+  name: "Synthetic budget",
   version: 1,
   scopeRevision: 0,
   ownerCount: 2,
   resourceToken: "b".repeat(64),
+  blockers: {
+    unclassifiedData: false,
+    unsupportedFiles: false,
+    unsettledDeliveries: false,
+    unsupportedWork: true,
+  },
   affected: {
     accounts: 0,
     categories: 0,
@@ -84,7 +91,7 @@ it("requires the requested budget and complete financial/resource groups", () =>
       budgetId: "00000000-0000-4000-8000-000000000021",
     }),
   ).toBe(false);
-  for (const group of ["affected", "resources"] as const) {
+  for (const group of ["affected", "resources", "blockers"] as const) {
     for (const key of Object.keys(impact[group])) {
       const incomplete: Record<string, unknown> = { ...impact[group] };
       delete incomplete[key];

@@ -29,10 +29,12 @@ export function BudgetBackupDialog({
   create,
   onClose,
   onRecovery,
+  retained = false,
 }: {
   budgetId: string;
   name: string;
-  create(budgetId: string): BudgetBackupScreen;
+  create(budgetId: string, retained?: boolean): BudgetBackupScreen;
+  retained?: boolean;
   onClose(): void;
   onRecovery?: () => void;
 }) {
@@ -42,7 +44,7 @@ export function BudgetBackupDialog({
   useEffect(() => {
     let current: BudgetBackupScreen | undefined;
     try {
-      current = create(budgetId);
+      current = create(budgetId, retained);
       setScreen(current);
       setFailure(null);
       void current.management.refresh().catch(() => {});
@@ -50,7 +52,7 @@ export function BudgetBackupDialog({
       setFailure(error);
     }
     return () => current?.dispose();
-  }, [create, budgetId]);
+  }, [create, budgetId, retained]);
   return screen ? (
     <BackupForm
       screen={screen}
@@ -125,7 +127,7 @@ function BackupForm({
             {t(errorTranslationKey(job.error), { ns: "errors" })}
           </p>
         )}
-        {job.finishedAt === null && (
+        {job.finishedAt === null && !state.retained && (
           <div className="budget-backup-actions">
             <IonButton
               fill="outline"
@@ -170,8 +172,14 @@ function BackupForm({
         <p>
           <strong>{t("recoveryBudget", { name })}</strong>
         </p>
-        <p>{t("budgetBackupHelp")}</p>
-        <p>{t("budgetBackupBackgroundHelp")}</p>
+        {state.retained ? (
+          <p role="status">{t("budgetBackupRetainedHelp")}</p>
+        ) : (
+          <>
+            <p>{t("budgetBackupHelp")}</p>
+            <p>{t("budgetBackupBackgroundHelp")}</p>
+          </>
+        )}
         {state.key === "missing" && (
           <div role="status">
             <p>{t("budgetBackupMissingKey")}</p>
@@ -183,14 +191,16 @@ function BackupForm({
           </div>
         )}
         <div className="budget-backup-actions">
-          <IonButton
-            disabled={
-              blocked || state.key !== "ready" || state.pending.length > 0
-            }
-            onClick={() => void run(() => screen.management.create())}
-          >
-            {t("budgetBackupCreate")}
-          </IonButton>
+          {!state.retained && (
+            <IonButton
+              disabled={
+                blocked || state.key !== "ready" || state.pending.length > 0
+              }
+              onClick={() => void run(() => screen.management.create())}
+            >
+              {t("budgetBackupCreate")}
+            </IonButton>
+          )}
           <IonButton
             fill="outline"
             disabled={blocked}
@@ -199,7 +209,7 @@ function BackupForm({
             {t("budgetBackupRefresh")}
           </IonButton>
         </div>
-        {state.pending.length > 0 && (
+        {!state.retained && state.pending.length > 0 && (
           <div role="status">
             <p>{t("budgetBackupPending", { count: state.pending.length })}</p>
             <IonButton

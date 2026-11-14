@@ -166,7 +166,8 @@ export function createBrowserSession(
   let reportArchive:
     ReturnType<typeof createBrowserReportExportWorker> | undefined;
   let reportExportSetup: (() => ReportExportSetup) | undefined;
-  let budgetBackupSetup: ((budgetId: string) => BudgetBackupScreen) | undefined;
+  let budgetBackupSetup:
+    ((budgetId: string, retained?: boolean) => BudgetBackupScreen) | undefined;
   let personalArchive:
     ReturnType<typeof createBrowserPersonalExportWorker> | undefined;
   let personalExport:
@@ -537,11 +538,12 @@ export function createBrowserSession(
               connection.projectReference,
               captured,
             );
-          budgetBackupSetup = (budgetId) => {
+          budgetBackupSetup = (budgetId, retained = false) => {
             scope.captureSession(captured);
             const management = createBudgetBackupSetup({
               context: captured,
               budgetId,
+              retained,
               lifetime,
               backups: activeData.backups,
               jobs: activeData.jobs,

@@ -1022,6 +1022,52 @@ export const commonEn = {
   welcomeWorking: "Confirming your changes…",
   welcomeBack: "Back",
 
+  budgetBackupRetainedHelp:
+    "This budget was deleted. Download an existing encrypted backup to recover the data saved at that time. Use the passphrase saved for that backup.",
+  budgetDeleteSchedules: "Schedules",
+  budgetDeleteOccurrenceChanges: "Changed occurrences",
+  budgetDeleteReceipts: "Receipts",
+  budgetDeleteShoppingLists: "Shopping lists",
+  budgetDeleteRecipes: "Recipes",
+  budgetDeleteBankConnections: "Budget bank connections",
+  budgetDeleteBankTransactions: "Imported bank transactions",
+  budgetDeleteBlockedData:
+    "This budget contains data that cannot be safely deleted yet.",
+  budgetDeleteBlockedFiles:
+    "This budget contains files that cannot be safely removed yet. Deletion is unavailable while those files remain.",
+  budgetDeleteBlockedDeliveries:
+    "A notification delivery is still pending or needs confirmation. Check again after it finishes.",
+  budgetDeleteBlockedWork:
+    "Background work must finish or have its outcome confirmed before this budget can be deleted.",
+  budgetDeleteReading: "Reviewing this budget…",
+  budgetDeleteAffected: "Records to delete",
+  budgetDeleteEmpty: "This budget has no financial records.",
+  budgetDeleteBackups_one:
+    "One completed encrypted backup will remain available.",
+  budgetDeleteBackups_other:
+    "{{count}} completed encrypted backups will remain available.",
+  budgetDeleteBackupHelp:
+    "Existing backups and their images remain available under Deleted budgets on the Budgets page. A backup contains only the data saved when it was created; deletion does not create a new backup.",
+  budgetDeleteNoBackup:
+    "There is no completed backup to recover this budget. Cancel and create a backup first if you want to keep a recovery copy.",
+  budgetDeleteJobs_one:
+    "One active background job will be settled before deletion.",
+  budgetDeleteJobs_other:
+    "{{count}} active background jobs will be settled before deletion.",
+  budgetDeleteJobSchedules_one: "One automatic job schedule will be disabled.",
+  budgetDeleteJobSchedules_other:
+    "{{count}} automatic job schedules will be disabled.",
+  budgetDeleteReviewAgain: "Review again",
+  budgetDeleteChanged:
+    "This budget changed after your review. Review the current records before confirming deletion.",
+  retainedBudgetsTitle: "Deleted budgets",
+  retainedBudgetsHelp:
+    "Open a deleted budget to download its retained encrypted backups. Recovery requires the passphrase for the chosen backup.",
+  retainedBudgetsEmpty:
+    "No deleted budgets with completed backups are available.",
+  retainedBudgetDeletedAt: "Deleted {{date}}",
+  retainedBudgetOpen: "Open backups for {{name}}",
+  retainedBudgetsOlder: "Show older deleted budgets",
   budgetBackupTitle: "Budget backups",
   budgetBackupHelp:
     "Create a backup of this budget, then download a verified encrypted ZIP. Keep your settings and personal assets in a separate export. Recovery uses the passphrase configured for this budget.",
@@ -2372,6 +2418,52 @@ export const commonEs = {
   welcomeWorking: "Confirmando tus cambios…",
   welcomeBack: "Atrás",
 
+  budgetBackupRetainedHelp:
+    "Este presupuesto se eliminó. Descarga una copia cifrada existente para recuperar los datos guardados en ese momento. Usa la frase de recuperación guardada para esa copia.",
+  budgetDeleteSchedules: "Programaciones",
+  budgetDeleteOccurrenceChanges: "Ocurrencias modificadas",
+  budgetDeleteReceipts: "Recibos",
+  budgetDeleteShoppingLists: "Listas de compras",
+  budgetDeleteRecipes: "Recetas",
+  budgetDeleteBankConnections: "Conexiones bancarias del presupuesto",
+  budgetDeleteBankTransactions: "Transacciones bancarias importadas",
+  budgetDeleteBlockedData:
+    "Este presupuesto contiene datos que todavía no se pueden eliminar de forma segura.",
+  budgetDeleteBlockedFiles:
+    "Este presupuesto contiene archivos que todavía no se pueden eliminar de forma segura. No se puede eliminar el presupuesto mientras existan esos archivos.",
+  budgetDeleteBlockedDeliveries:
+    "Una notificación está pendiente de entrega o necesita confirmación. Vuelve a comprobarlo cuando termine.",
+  budgetDeleteBlockedWork:
+    "El trabajo en segundo plano debe terminar o tener su resultado confirmado antes de eliminar este presupuesto.",
+  budgetDeleteReading: "Revisando este presupuesto…",
+  budgetDeleteAffected: "Registros que se eliminarán",
+  budgetDeleteEmpty: "Este presupuesto no contiene registros financieros.",
+  budgetDeleteBackups_one: "Una copia cifrada completada seguirá disponible.",
+  budgetDeleteBackups_other:
+    "{{count}} copias cifradas completadas seguirán disponibles.",
+  budgetDeleteBackupHelp:
+    "Las copias existentes y sus imágenes seguirán disponibles en Presupuestos eliminados, en la página Presupuestos. Cada copia contiene solo los datos guardados cuando se creó; eliminar el presupuesto no crea una copia nueva.",
+  budgetDeleteNoBackup:
+    "No hay ninguna copia completada para recuperar este presupuesto. Cancela y crea una copia primero si deseas conservar una copia de recuperación.",
+  budgetDeleteJobs_one:
+    "Se finalizará un trabajo activo en segundo plano antes de eliminar el presupuesto.",
+  budgetDeleteJobs_other:
+    "Se finalizarán {{count}} trabajos activos en segundo plano antes de eliminar el presupuesto.",
+  budgetDeleteJobSchedules_one:
+    "Se desactivará una programación de trabajo automático.",
+  budgetDeleteJobSchedules_other:
+    "Se desactivarán {{count}} programaciones de trabajo automático.",
+  budgetDeleteReviewAgain: "Revisar de nuevo",
+  budgetDeleteChanged:
+    "Este presupuesto cambió después de tu revisión. Revisa los registros actuales antes de confirmar la eliminación.",
+  retainedBudgetsTitle: "Presupuestos eliminados",
+  retainedBudgetsHelp:
+    "Abre un presupuesto eliminado para descargar sus copias cifradas conservadas. La recuperación requiere la frase de recuperación de la copia elegida.",
+  retainedBudgetsEmpty:
+    "No hay presupuestos eliminados con copias completadas disponibles.",
+  retainedBudgetDeletedAt: "Eliminado el {{date}}",
+  retainedBudgetOpen: "Abrir copias de {{name}}",
+  retainedBudgetsOlder: "Mostrar presupuestos eliminados anteriores",
   budgetBackupTitle: "Copias del presupuesto",
   budgetBackupHelp:
     "Crea una copia de este presupuesto y descarga un ZIP cifrado y verificado. Guarda tus ajustes y recursos personales en una exportación aparte. La recuperación utiliza la frase configurada para este presupuesto.",

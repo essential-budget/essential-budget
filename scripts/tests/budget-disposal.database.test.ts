@@ -16,7 +16,7 @@ const command = {
   expectedVersion: 1,
 };
 const read = `public.fn_budget_deletion_read(${json({ budgetId: budget })})`;
-const capture = `SELECT set_config('synthetic.review',(${read} - ARRAY['budgetId','permission','version','ownerCount','affected','resources'])::text,true);`;
+const capture = `SELECT set_config('synthetic.review',(${read} - ARRAY['budgetId','permission','version','ownerCount','affected','resources','blockers','name'])::text,true);`;
 const request = `${json(command)}||jsonb_build_object('review',current_setting('synthetic.review')::jsonb)`;
 const dispose = `SELECT set_config('synthetic.result',public.fn_budget_mutate(${request})::text,true);`;
 const supported = `${resourceSeed}UPDATE public.jobs SET state='failed',finished_at=CURRENT_TIMESTAMP WHERE id='${id(431)}';`;

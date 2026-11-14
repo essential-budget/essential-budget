@@ -985,6 +985,12 @@
       "file": "supabase/migrations/0164_hosted_budget_disposal_jobs.sql",
       "scope": "hosted",
       "sha256": "eb32a5410a9b7944c360b6f9cd575d7abedc21ec4980977d2c9831d653249f38"
+    },
+    {
+      "id": "0165_budget_disposal_blockers",
+      "scope": "shared",
+      "file": "supabase/migrations/0165_budget_disposal_blockers.sql",
+      "sha256": "9145bbb259cf2422b1fc7752d156f661cfcd882e63b30eebcccb48b0da8bb730"
     }
   ]
 }

@@ -58,6 +58,7 @@ async function rpc(
     | "fn_budgets_read"
     | "fn_budget_navigation_read"
     | "fn_budget_ownership_read"
+    | "fn_budget_deletion_read"
     | "fn_budget_mutate"
     | "fn_changes_read",
   request: unknown = {},
@@ -161,6 +162,7 @@ async function connect(page: Page, actor = 1) {
         "fn_budgets_read",
         "fn_budget_navigation_read",
         "fn_budget_ownership_read",
+        "fn_budget_deletion_read",
         "fn_budget_mutate",
         "fn_changes_read",
       ].includes(name) ||
@@ -186,6 +188,7 @@ async function connect(page: Page, actor = 1) {
         | "fn_budgets_read"
         | "fn_budget_navigation_read"
         | "fn_budget_ownership_read"
+        | "fn_budget_deletion_read"
         | "fn_budget_mutate"
         | "fn_changes_read",
       request,
@@ -277,7 +280,9 @@ test("@mutation-smoke create, rename and delete round trip through the browser a
     .click();
   const deletion = page.locator("ion-modal.show-modal");
   await expect(deletion).toContainText("This cannot be undone");
-  await deletion.getByRole("button", { name: "Save", exact: true }).click();
+  await deletion
+    .getByRole("button", { name: "Delete Budget", exact: true })
+    .click();
   await expect(deletion).not.toBeVisible();
   await expect(row(page, "Browser renamed")).toHaveCount(0);
   expect(
@@ -287,6 +292,14 @@ test("@mutation-smoke create, rename and delete round trip through the browser a
   ).toBe("0");
   await page.screenshot({ path: ".local/budgets-desktop.png", fullPage: true });
   expect(service.mutations).toHaveLength(3);
+  expect(service.mutations[2]).toMatchObject({
+    command: "budget.delete",
+    expectedVersion: 2,
+    review: {
+      scopeRevision: 2,
+      resourceToken: expect.stringMatching(/^[a-f0-9]{64}$/),
+    },
+  });
   expect(service.unexpected).toEqual([]);
 });
 test("@mutation-smoke a committed response lost before reload retries the original request without a duplicate create", async ({

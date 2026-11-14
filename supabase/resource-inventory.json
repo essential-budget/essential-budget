@@ -2048,6 +2048,11 @@
       "name": "eb_private.fn_dispose_budget_contents",
       "test": "scripts/tests/budget-disposal.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_budget_disposal_blockers",
+      "test": "scripts/tests/budget-disposal-blockers.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

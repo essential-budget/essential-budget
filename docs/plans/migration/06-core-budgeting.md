@@ -1,5 +1,18 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.4 mounted disposal and retained recovery](evidence/06.4-budget-disposal-ui.md)
+now reviews populated records, exposes current blockers, preserves original uncertain
+retries and offers deleted-budget backups without a live budget or recovery-key read.
+Complete encrypted archives restore exact balances and image bytes in fresh browsers.
+All **3,172 units**, **292 pure files at four-metric 100%**, **1,576 platform integrations**,
+**127 SQL cases/seven files**, **52 distinct browser cases/four files**, **89 components**,
+static/build and **twenty mutation smoke cases** pass across the documented runs.
+D1599–D1603 close with original findings and failures preserved. Versions are
+**0.0.135 / 0165 / 0164**, backup content version 3 unchanged. Phase 06.4 remains In
+progress; no whole acceptance row advances. Continue A078 grouped amount/date fields
+and A116 manual History, then 06.5 and the website/PWA track. Real hosted deployment
+and deferred desktop validation are not claimed by these local service-peer tests.
+
 The [06.4 reviewed disposal transaction](evidence/06.4-budget-disposal-write.md)
 now deletes populated budgets with current sole-owner, root/revision/resource checks,
 exact replay, ordered financial cleanup and rollback. Existing encrypted recovery,

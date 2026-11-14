@@ -2992,6 +2992,11 @@
       "name": "eb_private.fn_dispose_budget_contents",
       "presentIn": ["local", "hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_budget_disposal_blockers",
+      "presentIn": ["local", "hosted"],
+      "execute": []
     }
   ]
 }

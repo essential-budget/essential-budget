@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { storedEntityNameSchema } from "./entity-fields.js";
 import { countSchema, uuidSchema, versionSchema } from "./primitives.js";
 
 export const budgetDeletionRequestSchema = z.strictObject({
@@ -9,10 +10,17 @@ export const budgetDeletionRequestSchema = z.strictObject({
 export const budgetDeletionImpactSchema = z.strictObject({
   budgetId: uuidSchema,
   permission: z.literal("owner"),
+  name: storedEntityNameSchema,
   version: versionSchema,
   scopeRevision: countSchema,
   ownerCount: versionSchema,
   resourceToken: z.string().regex(/^[a-f0-9]{64}$/),
+  blockers: z.strictObject({
+    unclassifiedData: z.boolean(),
+    unsupportedFiles: z.boolean(),
+    unsettledDeliveries: z.boolean(),
+    unsupportedWork: z.boolean(),
+  }),
   affected: z.strictObject({
     accounts: countSchema,
     categories: countSchema,

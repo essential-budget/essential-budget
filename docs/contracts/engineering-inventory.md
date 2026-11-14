@@ -1,5 +1,16 @@
 # Engineering inventory
 
+## Mounted disposal and retained recovery in 06.4
+
+Inventory is **1,804 handwritten files**, including **292 pure files** with all
+four per-file coverage metrics at 100%. Shared migration 0165 supplies the same
+private blocker policy to the owner review and disposal transaction. Both generated
+catalogs and access/resource/source inventories match. Existing mutation ownership,
+backup download holds and archive/recovery workers serve the new bilingual screens.
+All 3,172 units, 1,576 platform integrations, 127 SQL cases, 52 distinct browser
+cases, 89 components and the mandatory mutation smoke gate pass across documented
+runs. See [executed evidence](../plans/migration/evidence/06.4-budget-disposal-ui.md).
+
 ## Reviewed populated-budget disposal in 06.4
 
 Inventory is **1,800 handwritten files**, including **292 pure files** with all

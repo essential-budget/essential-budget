@@ -52,11 +52,13 @@ import "./BudgetsPage.scss";
 import { WelcomeModal } from "./WelcomeModal.js";
 import { BudgetBackupDialog } from "./BudgetBackupDialog.js";
 import { BudgetFormDialog } from "./BudgetFormDialog.js";
+import { RetainedBudgetsDialog } from "./RetainedBudgetsDialog.js";
 
 const BudgetsGrid = lazy(() => import("./grid/BudgetsGrid.js"));
 
 type Dialog =
   | { mode: "create" }
+  | { mode: "retained" }
   | { mode: "delete"; row: BudgetViewRow }
   | { mode: "edit"; row: BudgetViewRow; budget: Readonly<BudgetEntity> }
   | { mode: "recovery"; row: BudgetViewRow }
@@ -97,7 +99,10 @@ function BudgetList({
   navigation: BudgetNavigationSession;
   convergence: CollectionConvergence | undefined;
   recoverySetup?: (budgetId: string) => RecoverySetup;
-  budgetBackupSetup?: (budgetId: string) => BudgetBackupScreen;
+  budgetBackupSetup?: (
+    budgetId: string,
+    retained?: boolean,
+  ) => BudgetBackupScreen;
 }) {
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot);
   const nav = useSyncExternalStore(
@@ -118,7 +123,8 @@ function BudgetList({
   useEffect(() => {
     if (lastRead.current === state.readGeneration) return;
     lastRead.current = state.readGeneration;
-    if (!dialog || dialog.mode === "create") return;
+    if (!dialog || dialog.mode === "create" || dialog.mode === "retained")
+      return;
     if (state.pending.some((entry) => entry.status === "saving")) return;
     const current = state.rows.find((value) => value.id === dialog.row.id);
     if (!current || current.permission !== "owner") setDialog(null);
@@ -145,6 +151,13 @@ function BudgetList({
             onClick: () => {
               if (row) setDialog({ mode: "backups", row });
             },
+          },
+          {
+            id: "retained",
+            ionIcon: downloadOutline,
+            label: t("retainedBudgetsTitle"),
+            disabled: false,
+            onClick: () => setDialog({ mode: "retained" }),
           },
         ]
       : []),
@@ -397,7 +410,15 @@ function BudgetList({
         />
       )}
       {dialog &&
-        (dialog.mode === "backups" ? (
+        (dialog.mode === "retained" ? (
+          budgetBackupSetup && (
+            <RetainedBudgetsDialog
+              controller={controller}
+              create={budgetBackupSetup}
+              onClose={() => setDialog(null)}
+            />
+          )
+        ) : dialog.mode === "backups" ? (
           budgetBackupSetup && (
             <BudgetBackupDialog
               key={dialog.row.id}
@@ -425,6 +446,7 @@ function BudgetList({
           )
         ) : dialog.mode === "delete" ? (
           <BudgetDeleteDialog
+            key={dialog.row.id}
             controller={controller}
             store={store}
             row={dialog.row}
