@@ -7462,5 +7462,21 @@
   "supabase/migrations/0172_budget_members_read.sql": {
     "kind": "effect",
     "reason": "Hosted stable authorized member read, current identity and visibility checks, and explicit function grants."
+  },
+  "packages/platform/src/budget-members-session.ts": {
+    "kind": "effect",
+    "reason": "Scoped member-read lifetime, admission, cancellation, immutable publication and private-data cleanup."
+  },
+  "packages/platform/tests/budget-members-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic accepted-member and adapter scope fixtures."
+  },
+  "packages/platform/tests/budget-members-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Member dispatch, strict response binding, native refusal, cancellation and hosted transport contracts."
+  },
+  "packages/platform/tests/budget-members-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Member owner isolation, retirement, bounded reads, stale-response rejection and cleanup."
   }
 }

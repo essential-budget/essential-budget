@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## 07.1 scoped member ownership verified; transactional lifecycle next (2026-11-14)
+
+Based on **c6326480**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions **0.0.141 / 0169 / 0172**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-members-owner.md) records 1,707 platform
+integrations, 80 SQL cases, 3,373 units, 300 pure files at unit-only per-file
+four-metric 100%, 125 components, seventeen static/build tasks and twenty mutation
+smoke cases. D1692-D1693 close with original failures retained. D1684, D1672,
+D1605/D1437 and unrelated findings remain open. Next unused defect: **D1694**.
+
+**Exact next action:** implement the missing accepted-member role/removal command
+contract and hosted SQL boundary. First inspect current identity locking, budget
+access guards, receipts, access audit and invalidation routines, including all
+later replacements. Preserve equal co-owner protection; only self-demotion/leave
+with another eligible owner; current authority before receipt replay; member
+expected-version conflicts; exact uncertain retry; and independent instance versus
+budget administration. Prove concurrent last-owner and revoked-access behavior
+under READ COMMITTED and REPEATABLE READ in owned disposable SQL.
+
+The new read owner is exported but not mounted. Its eventual caller must supply
+and retire the exact instance/user/budget lifetime and wire access invalidation.
+Pending invitations, acceptance/decline, copying expiring single-use links, optional
+email, reset/recovery and retained sharing UI remain required. Reference source
+hashes are under `.local/sharing-contract/`; inspect only supplied source, never its
+documentation/history. Local mode hides sharing. Retained encrypted backups remain
+available after live-budget deletion under the recorded product clarification.
+
+Continue website/PWA work without renewed authorization. GCP and deferred desktop
+remain nonblocking. Serialize runtime/test edits and graphs, observe exits, bind
+pure source immediately after coverage, preserve failures and retire completed
+one-shot scripts. Use cache-read-only graphs while disk space is limited. A passing
+dependency or local commit is a continuation point.
+
 ## 07.1 member-read dependency verified; connect scoped platform ownership (2026-11-14)
 
 Based on **d5502808**, branch **feature/schedule-timing**. **Active phase is 07.1**.

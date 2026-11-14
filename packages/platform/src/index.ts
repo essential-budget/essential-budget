@@ -844,3 +844,17 @@ export { createBalanceFeedbackSession } from "./balance-feedback-session.js";
 export type { BalanceChange } from "@essential-budget/core";
 
 export { dateStyleSchema, type DateStyle } from "@essential-budget/core";
+export {
+  budgetMemberSchema,
+  budgetMembersRequestSchema,
+  budgetMembersResultSchema,
+  budgetMembersSnapshot,
+  matchesBudgetMembersRequest,
+  type BudgetMember,
+  type BudgetMembersRequest,
+  type BudgetMembersResult,
+} from "@essential-budget/core";
+export {
+  createBudgetMembersSession,
+  type BudgetMembersSession,
+} from "./budget-members-session.js";

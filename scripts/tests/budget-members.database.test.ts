@@ -5,6 +5,10 @@ import {
   matchesBudgetMembersRequest,
 } from "../../packages/core/src/budget-members.js";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
+import { createAdapterScope } from "../../packages/platform/src/adapter-scope.js";
+import { createDataAdapter } from "../../packages/platform/src/data-adapter.js";
+import { createBudgetMembersSession } from "../../packages/platform/src/budget-members-session.js";
+import { databaseFailure } from "../../packages/platform/src/database-errors.js";
 import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
 import { budget, claims, fixture, id, json } from "./mutation-fixture.js";
@@ -55,6 +59,118 @@ describe("authorized accepted budget members", () => {
           AND SQLERRM='${message}' THEN RETURN;END IF;RAISE;END;
         RAISE EXCEPTION 'Expected member read rejection';END $assert$;ROLLBACK;`);
   }
+  it.each([
+    [
+      "hidden roster",
+      "denied",
+      `UPDATE public.budgets SET share_details_visible_to_all=false WHERE id='${budget}';`,
+    ],
+    [
+      "budget removal",
+      "denied",
+      `DELETE FROM public.budget_access WHERE budget_id='${budget}' AND user_id='${id(2)}';`,
+    ],
+    [
+      "instance removal",
+      "membership_required",
+      `DELETE FROM public.instance_members WHERE user_id='${id(2)}';`,
+    ],
+    [
+      "session removal",
+      "unauthenticated",
+      `DELETE FROM auth.sessions WHERE user_id='${id(2)}';`,
+    ],
+  ])(
+    "clears the scoped owner after actual SQL %s",
+    async (_kind, code, revokedSetup) => {
+      const scope = createAdapterScope(),
+        lifetime = new AbortController();
+      const connection = scope.select({
+        connectionId: id(900),
+        mode: "hosted",
+      });
+      let revoked = false;
+      const calls: string[] = [];
+      const visible = `UPDATE public.budgets SET share_details_visible_to_all=true WHERE id='${budget}';`;
+      const data = createDataAdapter({
+        connection,
+        scope,
+        transport: {
+          async execute(call) {
+            call.signal.throwIfAborted();
+            expect(["bootstrap", "budget-members.read"]).toContain(
+              call.operation,
+            );
+            calls.push(call.operation);
+            const query =
+              call.operation === "bootstrap"
+                ? "public.fn_session_bootstrap()"
+                : `public.fn_budget_members_read(${json(call.request)})`;
+            const output =
+              await database.sql(`BEGIN;${fixture}${seed}${visible}${revoked ? revokedSetup : ""}${claims(2)}
+          DO $capture$ DECLARE result jsonb; BEGIN
+            BEGIN result:=jsonb_build_object('data',${query});
+            EXCEPTION WHEN OTHERS THEN result:=jsonb_build_object('error',jsonb_build_object('code',SQLSTATE,'message',SQLERRM));END;
+            PERFORM set_config('synthetic.result',result::text,true);
+          END $capture$;
+          SELECT current_setting('synthetic.result');ROLLBACK;`);
+            const response: unknown = JSON.parse(
+              output.split("\n").at(-2) ?? "",
+            );
+            if (typeof response === "object" && response !== null) {
+              if ("error" in response)
+                throw databaseFailure(response.error, {
+                  authority: "user",
+                  operation: "read",
+                });
+              if ("data" in response) return response.data;
+            }
+            throw new Error("Malformed synthetic SQL response");
+          },
+        },
+      });
+      try {
+        const context = scope.bind(
+          connection,
+          await data.bootstrap(connection),
+        );
+        const owner = createBudgetMembersSession({
+          context,
+          lifetime: lifetime.signal,
+          data,
+          request,
+        });
+        const first = await owner.refresh();
+        expect(first).toEqual(await read(2, visible));
+        expect(owner.getSnapshot()).toEqual({
+          status: "ready",
+          roster: first,
+          error: null,
+        });
+        revoked = true;
+        await expect(owner.refresh()).rejects.toMatchObject({ code });
+        expect(owner.getSnapshot()).toMatchObject({
+          status: "denied",
+          roster: null,
+          error: { code },
+        });
+        expect(calls).toEqual([
+          "bootstrap",
+          "budget-members.read",
+          "budget-members.read",
+        ]);
+        lifetime.abort();
+        expect(owner.getSnapshot()).toEqual({
+          status: "closed",
+          roster: null,
+          error: null,
+        });
+      } finally {
+        lifetime.abort();
+        scope.clear();
+      }
+    },
+  );
   it.each([1, 4])(
     "owner %i reads the complete accepted roster",
     async (actor) => {

@@ -6,6 +6,7 @@ export const dataOperationSchema = z.enum([
   "bootstrap.refresh",
   "budget.list",
   "home-dashboard.read",
+  "budget-members.read",
   "account.list",
   "account-deletion.read",
   "category.list",

@@ -1,8 +1,9 @@
 # Accepted budget-member read
 
-Status: verified 07.1 core/hosted SQL dependency. The scoped platform read owner,
-retained sharing UI, invitations and member mutations remain subsequent slices.
-See [executed evidence](../plans/migration/evidence/07.1-members-read.md).
+Status: verified 07.1 core/hosted SQL and scoped platform read dependencies.
+Retained sharing UI, invitations and member mutations remain subsequent slices.
+See [SQL evidence](../plans/migration/evidence/07.1-members-read.md) and
+[platform evidence](../plans/migration/evidence/07.1-members-owner.md).
 
 `public.fn_budget_members_read({ budgetId })` returns one stable hosted snapshot.
 Current authenticated identity and instance membership precede request validation.
@@ -43,3 +44,28 @@ conflicts, exact uncertain replay and scope invalidation remain transactional
 requirements of the next dependencies. A read receipt grants no new authority.
 No-email invitations, copied single-use links, instance provisioning and resets
 must keep budget ownership, instance administration and management authority distinct.
+
+## Platform ownership
+
+`readBudgetMembers` accepts only the strict budget request and dispatches
+`budget-members.read` through the existing authenticated hosted transport. The
+adapter checks both current actor and requested budget after decoding, using its
+existing session leases, read admission, cancellation and bounded deadline.
+Invalid input is refused before dispatch. Malformed or foreign replies are
+retryable errors; denied/unauthenticated/membership-required remain distinct.
+Deferred local and native hosted paths refuse before credential or IPC effects.
+
+`createBudgetMembersSession` captures one validated session and budget, detaches
+and freezes the request, and deduplicates pending refreshes. Each refresh clears
+previous private rows before reading. Ready data is detached and frozen; loading,
+denied, retryable error, idle and closed states remain explicit. Closing,
+invalidation and disposal abort work and clear the roster immediately. Reopening
+waits for canceled work to settle, and late replies cannot replace a newer result.
+Existing shared read batches bound queued work; saturation requires explicit retry.
+
+The composition caller must supply the lifetime signal for that exact instance,
+user and budget and retire it on scope loss, including while the roster is idle.
+This owner does not independently observe browser navigation or subscribe to
+server changes. Future mounted composition must connect access invalidation,
+refresh and lifetime disposal. Neither this read nor a cached roster authorizes a
+mutation. The existing SQL read rechecks current authority on every request.

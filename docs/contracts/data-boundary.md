@@ -1,5 +1,19 @@
 # Database and platform data boundary
 
+## Scoped accepted-member ownership in 07.1
+
+The existing DataAdapter now dispatches `budget-members.read` to the authorized
+hosted read and binds replies to the current actor and chosen budget. A dedicated
+immutable owner captures the caller-supplied instance/user/budget lifetime,
+deduplicates refreshes, clears old rows before reads and refuses stale publication.
+Close, invalidation and disposal cancel work and remove private state; explicit
+retry uses the existing bounded admission and deadline. Deferred native paths
+refuse before credentials or IPC. The future mounted caller must retire the
+supplied lifetime on scope loss and wire current access invalidation. Real SQL
+checks prove hidden-details, budget/instance removal and retired sessions clear
+previous data. See the [contract](budget-members.md) and
+[executed evidence](../plans/migration/evidence/07.1-members-owner.md).
+
 ## Authorized accepted-member read in 07.1
 
 Hosted 0172 adds `fn_budget_members_read` with current session/instance/budget
@@ -7,7 +21,7 @@ checks and the retained owner-or-visible-details rule. Strict core schemas bind
 server-derived actor and budget, preserve nullable emails/inactive grants, validate
 safe versions and publish immutable snapshots. No invitation tokens, public
 profiles, unrelated users or financial data enter the result. Local catalog and
-live tables are unchanged. Scoped adapter/owner composition and mutations remain
+live tables are unchanged. Scoped adapter/owner composition is now verified above; member mutations remain
 next; see the [contract](budget-members.md) and
 [executed evidence](../plans/migration/evidence/07.1-members-read.md).
 

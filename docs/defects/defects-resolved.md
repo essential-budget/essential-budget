@@ -1,5 +1,39 @@
 # Resolved defects
 
+## D1692 — New member transport fixture declares unused request options
+
+The first scoped member-owner graph passes 36 focused integrations and 79 SQL
+cases, then stops after six successful static/build tasks: the new hosted fetch
+fixture declares `_init` without using it. The lint rule rejects the unused
+argument. Preserve `static.log`, `first-verification.json` and the original fixture
+under `.local/budget-members-owner/`. Assert the actual authenticated request
+headers using this argument; retain the exact RPC URL/body and transport policy
+checks. Do not suppress lint or weaken typed mock-call inspection.
+
+Resolved 2026-11-14: the same typed request options now verify the exact
+publishable-key, user bearer and JSON headers for both bootstrap and member RPC.
+No lint suppression or transport-policy assertion was removed. All 1,707 platform
+integrations and the final seventeen-task static/build graph pass; the original
+six-task stop and fixture remain preserved.
+
+## D1693 — SQL conformance fixture omits the new member operation
+
+After D1692's request-header assertion passes lint, the second broad graph stops
+with fourteen successful tasks because root type checking finds the exhaustive
+SQL conformance dispatch map lacks `budget-members.read`. The new operation is
+already in the production hosted mapping, and the focused SQL owner cases pass.
+Preserve `static-final.log`, `second-verification.json` and the original conformance
+fixture under `.local/budget-members-owner/`. Add the named read to the existing
+fixture and exercise the returned authorized roster against committed SQL; retain
+the exhaustive map and existing financial readback assertions.
+
+Resolved 2026-11-14: the existing exhaustive SQL fixture maps the new read
+and asserts all four authorized accepted identities, roles and active states.
+Its complete committed financial conformance scenario passes, alongside all 80
+selected SQL cases and the final seventeen-task static/build graph. The original
+fourteen-task type-check failure remains preserved; no union or type assertion
+was weakened.
+
 ## D1689 — Timezone routine is missing from the installed privilege inventories
 
 The first 07.1 member-read database graph passes all 24 new cases but has eleven

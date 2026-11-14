@@ -1,5 +1,17 @@
 # Engineering inventory
 
+## Phase 07.1 scoped member read
+
+`budget-members-session.ts` is an effect owner using existing adapter leases,
+read admission and interruption. The named operation and hosted RPC policy remain
+pure; their complete coverage is rerun with all **300 pure files** at unit-only
+per-file 100% statements/branches/functions/lines across **3,373 unit cases**.
+The inventory now contains **1,870 files**, adding one owner, one synthetic fixture
+and two integration suites. **1,707 platform integration cases**, **80 real SQL
+cases**, complete static/build checks and mutation smoke pass. No dependency,
+transport, schema, backup format or UI change. See
+[executed evidence](../plans/migration/evidence/07.1-members-owner.md).
+
 ## Phase 07.1 accepted-member read dependency
 
 `packages/core/src/budget-members.ts` owns strict inferred request/member/result
@@ -9,7 +21,7 @@ grants. The executable inventory contains **1,866 files** and **300 pure files**
 at unit-only per-file 100% statements/branches/functions/lines, verified by **3,373
 unit cases**. Real SQL checks cover the new boundary and complete catalogs/policies.
 No new dependency, table, backup format, UI or platform transport is introduced.
-Scoped platform ownership remains next. See
+Scoped platform ownership now has separate verified evidence above. See
 [executed evidence](../plans/migration/evidence/07.1-members-read.md).
 
 ## Phase 06.5 balance receipt dependency

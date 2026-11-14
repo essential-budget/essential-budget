@@ -161,6 +161,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "budget-navigation.mutate": "fn_budget_navigation_mutate",
           "budget.list": "fn_budgets_read",
           "home-dashboard.read": "fn_home_dashboard_read",
+          "budget-members.read": "fn_budget_members_read",
           "account.list": "fn_accounts_read",
           "account-deletion.read": "fn_account_deletion_read",
           "category-deletion.read": "fn_category_deletion_read",
@@ -249,6 +250,26 @@ it("runs every shared data method against actual committed SQL and independent f
   await expect(
     adapter.listRetainedBudgets(session, { limit: 5, cursor: null }),
   ).resolves.toEqual({ budgets: [], nextCursor: null });
+  const members = await adapter.readBudgetMembers(session, {
+    budgetId: budget,
+  });
+  expect(members).toMatchObject({
+    budgetId: budget,
+    actorId: session.userId,
+    shareDetailsVisibleToAll: false,
+  });
+  expect(
+    members.members.map(({ userId, role, active }) => ({
+      userId,
+      role,
+      active,
+    })),
+  ).toEqual([
+    { userId: id(1), role: "owner", active: true },
+    { userId: id(2), role: "edit", active: true },
+    { userId: id(4), role: "owner", active: true },
+    { userId: id(6), role: "view", active: true },
+  ]);
   const review = await adapter.readBudgetDeletionImpact(session, {
     budgetId: budget,
   });
