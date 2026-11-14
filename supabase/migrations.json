@@ -1063,6 +1063,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0177_budget_invitation_cancel.sql",
       "sha256": "b2a8e51a96d32fdc5786adc60227bf3d5c9da36ef224c6547d04c8569ac6a16f"
+    },
+    {
+      "id": "0178_budget_sharing_invitations",
+      "scope": "hosted",
+      "file": "supabase/migrations/0178_budget_sharing_invitations.sql",
+      "sha256": "b277cdee12c2a4885899506230e1bf16a45cf08462d5173e77cc5e8a16b43fb3"
     }
   ]
 }

@@ -1,5 +1,16 @@
 # Engineering inventory
 
+## Phase 07.1 budget pending sharing list
+
+`budget-sharing-invitations.ts` owns strict budget-scoped pending metadata,
+visibility, actor binding and immutable snapshots. Hosted 0178 adds the stable
+authorized list. Both exact privilege inventories and the hosted raw catalog gain
+that routine. The source inventory contains **1,900 files**, including **305 pure
+files** at per-file four-metric 100% across **3,488 units**. **171 SQL cases**,
+seventeen static/build tasks, 125 components and twenty mutation smoke cases pass.
+No portable column, backup format, dependency or mounted UI changes. See
+[executed evidence](../plans/migration/evidence/07.1-sharing-invitations.md).
+
 ## Phase 07.1 pending invitation cancellation
 
 `budget-invitation-cancel.ts` owns strict versioned commands and exact historical

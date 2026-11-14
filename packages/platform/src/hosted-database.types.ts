@@ -2999,6 +2999,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_budget_sharing_invitations_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_budgets_read: {
         Args: {
           request: DatabaseJson | null;

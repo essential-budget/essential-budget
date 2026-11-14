@@ -23887,3 +23887,19 @@ checks remain unchanged. All 195 selected SQL cases, seventeen static/build task
 3,451 units with 304 pure files at four-metric 100%, and twenty mutation smoke cases
 pass. The original matrix and 186-pass/nine-failure log remain retained. No resource,
 principal or assertion is removed from the exhaustive comparisons.
+
+## D1709 — Evidence binding loses the resolved-defect filename
+
+The pending sharing-list runtime, full coverage, smoke and final repository graphs
+pass, but the private final binder exits 1 with `ENOENT` while opening `utf8`. A
+controller adaptation removed the resolved-defect path from a `readFile` call as
+well as its intended changed-file whitelist entry. Preserve the original controller
+and sanitized exit metadata under `.local/sharing-invitations/`. Restore the explicit
+filename/encoding arguments and rerun the complete binding without changing runtime
+source, test assertions or recorded results. No commit has been made for this slice.
+
+D1709 resolution: the explicit resolved-defect filename and encoding arguments are
+restored. Syntax validation and the direct resolved-file read succeed. The complete
+binding and document gates are repeated before the local commit. Runtime/test
+sources, prior passing results and all assertions are unchanged; the original
+controller and sanitized failure metadata remain preserved.

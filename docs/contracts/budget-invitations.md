@@ -1,8 +1,9 @@
 # Recipient pending budget invitations
 
 Status: verified 07.1 recipient core, hosted SQL, transport and scoped personal
-read owner, plus pending cancellation core/SQL. Other commands, cancellation
-transport/durable state and mounted sharing UI remain pending. See [executed evidence](../plans/migration/evidence/07.1-invitations-read.md).
+read owner, plus pending cancellation and budget sharing-list core/SQL. Other
+commands, sharing-list/cancellation transport and durable state, and mounted UI
+remain pending. See [executed evidence](../plans/migration/evidence/07.1-invitations-read.md).
 
 `public.fn_pending_budget_invitations_read({})` derives the recipient from the
 current active Auth session and requires current instance membership. Input has no
@@ -49,10 +50,10 @@ requirements explicitly. Their implementation remains pending. Public-profile,
 moderation and commercial branches stay excluded. Plain decline and decline with
 blocking must remain indistinguishable to the inviter.
 
-The scoped platform read is verified below. Next implement transactional invitation
-issue/respond/cancel, exact durable
-retries, private blocking/notification effects, personal/shared transitions and retained
-UI. Copied expiring single-use joins, optional email, bulk responses, reset/recovery,
+The recipient platform read is verified below. Next connect the budget sharing
+list and cancellation to scoped durable client state, then implement issuance,
+responses, pending role changes, private blocking/notification effects, Personal/Shared
+transitions and retained UI. Copied expiring single-use joins, optional email, bulk responses, reset/recovery,
 closed signup and separate budget/instance/management authority remain required.
 
 ## Scoped platform ownership
@@ -123,3 +124,44 @@ execution remain denied. See [executed cancellation evidence](../plans/migration
 The command still needs platform transport, exact durable intent ownership and
 retained UI. Issuance, responses, private blocking and pending role changes remain
 subsequent; this is the pending-cancellation portion of A043 only.
+
+## Budget-scoped pending sharing list
+
+`public.fn_budget_sharing_invitations_read({ budgetId })` serves pending entries
+under the retained full-sharing-list policy. Current active Auth/session and
+instance membership are required, along with accepted access to that exact budget.
+Owners always pass visibility; view/edit members require the saved
+`shareDetailsVisibleToAll` setting. A pending invitation, matching email or instance
+administration does not supply budget access. This is separate from the current
+recipient's personal inbox.
+
+The strict envelope binds actor and budget to current permission, budget version,
+budget scope revision and visibility. Rows carry invitation ID, explicit nullable
+recipient ID, nullable display email, inviter ID/nullable email, role, creation and
+expiry instants, and safe invitation version. Display email uses the current bound
+account email with retained target fallback; it never assigns identity by email.
+Legacy unbound/unknown recipients and inactive targets remain pending. Deleting a
+recipient removes only its linked invitations under the existing foreign key.
+
+Rows exclude accepted, declined, revoked, instance-only and foreign-budget entries.
+Expired pending invitations remain visible for management; this read does not
+authorize acceptance. Pending owner invitations do not count as accepted ownership.
+Ordering is owner/edit/view, then creation instant and invitation ID. An empty list
+is valid and no commercial cap is introduced. Tokens, digests, private blocking
+status, public usernames and financial rows stay out. A decline with blocking is
+indistinguishable from plain decline in this list.
+
+The stable function uses the existing budget revision with zero fallback and writes
+nothing, including in a read-only transaction. Cancellation's same-version budget
+invalidation advances that revision and removes the canceled row from a fresh read.
+The recipient personal cursor remains a separate scope. Core validation rejects
+additional fields, duplicate invitation IDs, invalid identities/times/integers and
+nonowner responses with hidden details. Snapshots detach and freeze each row.
+
+Hosted 0178 adds only the hardened authenticated read; both exact privilege
+inventories and the hosted raw catalog include it. Prior migrations, local catalog,
+row structure, complete recovery column guard and backup content version are
+unchanged. See [executed list evidence](../plans/migration/evidence/07.1-sharing-invitations.md).
+Platform transport, actual caller lifetime/realtime ownership and retained UI are
+next. This supplies the pending read portion of A040 without completing its UI or
+other invitation commands.

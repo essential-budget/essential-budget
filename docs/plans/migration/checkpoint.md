@@ -1,5 +1,51 @@
 # Migration session checkpoint
 
+## 07.1 pending sharing list verified; scoped transport next (2026-11-14)
+
+Based on **c33cc3b8**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions are **0.0.141 / 0175 / 0178**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-sharing-invitations.md) records 171 SQL cases,
+3,488 units, 305 pure files at unit-only per-file four-metric 100%, 125 components,
+seventeen static/build tasks and twenty mutation smoke cases. D1709 records a corrected evidence-controller file read; runtime and test sources
+are unchanged. Its original controller and failed exit remain preserved. D1684,
+D1672, D1605/D1437 and unrelated findings remain open; D1708's inventory control
+also remains retained. Next unused ID: **D1710**.
+
+**Exact next action:** connect `fn_budget_sharing_invitations_read` and
+`fn_budget_invitation_cancel` through the existing DataAdapter/hosted RPC policy.
+Use strict core actor/budget response and exact command/receipt binding. Reject
+deferred local/native calls before admission, credentials or IPC. Own list refresh
+under the actual instance/user/budget lifetime, with monotonic budget revision,
+bounded deduplication, cancellation, clearing on denial and reentrant stale-result
+refusal. Do not compare the recipient inbox's personal revision to this budget
+revision. Add durable exact cancellation intent and reconcile committed receipts
+against a fresh authorized list before mounting the retained sharing UI.
+
+The list preserves A040: owners always see pending entries; accepted view/edit
+members require the saved full-visibility setting. Pending invitations themselves
+and instance administration grant no list access. The stable read returns current
+permission, visibility, budget version/revision and strict invitation metadata.
+Expired pending rows stay visible for management; accepted, declined, revoked,
+foreign-budget and instance invitations are excluded. Current recipient email has
+a retained target fallback, but recipient identity never follows email coincidence.
+Unbound/nullable legacy entries and inactive targets remain truthful. No token,
+private block flag, public username or financial row is exposed. Pending owner
+invitations never count as accepted co-owners.
+
+The cancellation SQL and its current-owner exact replay rules remain as recorded
+in the previous checkpoint. Issuance/duplicate handling, pending role changes,
+acceptance/decline with private blocking, bulk partial responses and notifications
+still need implementation. Preserve unregistered-email targets, unblock notification
+recovery, copied expiring single-use joins, optional email, Personal/Shared
+transitions and owner/member reset with separate budget/instance/management rights.
+Signup stays closed; the browser never receives a privileged Auth credential.
+
+Keep encrypted backups after live-budget deletion. Continue the authorized
+website/PWA track without renewed approval; GCP/deferred desktop are nonblocking.
+Private bindings, exact logs and review notes use `.local/sharing-invitations/`.
+Serialize edits and graphs, observe exits, bind coverage immediately with unique
+logs and retire completed one-shot controllers before starting the next dependency.
+
 ## 07.1 pending invitation cancellation verified; remaining lifecycle next (2026-11-14)
 
 Based on **43f46e19**, branch **feature/schedule-timing**. **Active phase is 07.1**.

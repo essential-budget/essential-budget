@@ -7582,5 +7582,21 @@
   "scripts/tests/budget-invitation-cancel.database.test.ts": {
     "kind": "test",
     "reason": "Actual SQL cancellation isolation, lifecycle, replay, rollback and synchronized concurrency verification."
+  },
+  "packages/core/src/budget-sharing-invitations.ts": {
+    "kind": "pure",
+    "reason": "Strict budget-scoped pending invitation metadata, visibility and authenticated reply matching."
+  },
+  "packages/core/tests/budget-sharing-invitations.unit.test.ts": {
+    "kind": "test",
+    "reason": "Pending sharing-list schemas, identity binding, visibility and immutable publication."
+  },
+  "scripts/tests/budget-sharing-invitations.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual SQL pending sharing-list role/visibility isolation, lifecycle, current identity and grants."
+  },
+  "supabase/migrations/0178_budget_sharing_invitations.sql": {
+    "kind": "effect",
+    "reason": "Hardened hosted pending sharing-list snapshot with current member visibility authorization."
   }
 }
