@@ -1,5 +1,18 @@
 # Database and platform data boundary
 
+## Pinned grouped occurrence originals
+
+`occurrenceBatchIntent` validates a complete current edit/owner read, rejects
+archived or closed targets and pins exact scope, parent and customization versions.
+Only affected originals enter its strict local baseline; command extraction removes
+that baseline before transport. The original matcher suppresses the entire draft
+when authority, scope or any affected original differs. Receipt matching requires
+stable existing IDs, original creation timestamps, one commit timestamp, unchanged
+parent definitions and preservation of every omitted override. Explicit null and
+inheritance remain distinct. Planner move intents share these checks without
+changing their public shape or same-day rules. SQL and durable batch dispatch are
+still pending. See [executed evidence](../plans/migration/evidence/06.4-occurrence-batch-intent.md).
+
 ## Grouped occurrence planning contract
 
 Core defines `occurrence.batchUpdate` with one budget, original scope revision,

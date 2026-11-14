@@ -1,5 +1,19 @@
 # Resolved defects
 
+## D1606: Shared original-intent extraction leaves value imports used only as types
+
+The first grouped-intent static graph fails core lint for the Zod imports in
+`occurrence-move-intent.ts` and `occurrence-batch-intent.ts`. Their schemas now
+come from shared modules, leaving only `z.infer` type uses. The graph completes
+one of six started tasks in 4.968s. Preserve `static-first.log` and the two original
+sources under `.local/occurrence-batch-intent/`. Convert those imports to type-only
+imports and rerun without changing lint rules or runtime behavior.
+
+Resolution (2026-11-14): Both imports now use `import type`. The corrected graph
+passes all seventeen tasks without changing runtime behavior or lint rules. All
+3,268 units pass with all 295 pure files at four-metric 100%. Original sources and
+the failed graph remain preserved. See [executed evidence](../plans/migration/evidence/06.4-occurrence-batch-intent.md).
+
 ## D1604: Grouped receipt tests omit the sparse-patch path
 
 The first grouped-occurrence coverage graph passes all 3,228 units, including

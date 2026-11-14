@@ -7226,5 +7226,17 @@
   "packages/core/tests/occurrence-batch.unit.test.ts": {
     "kind": "test",
     "reason": "Grouped planning override validation and hostile receipt boundary coverage"
+  },
+  "packages/core/src/occurrence-group-original.ts": {
+    "kind": "pure",
+    "reason": "Shared complete original membership, version, identity, timestamp and untouched override protection for grouped occurrence writes"
+  },
+  "packages/core/src/occurrence-batch-intent.ts": {
+    "kind": "pure",
+    "reason": "Pinned batch planning originals and exact command extraction and receipt preservation"
+  },
+  "packages/core/tests/occurrence-batch-intent.unit.test.ts": {
+    "kind": "test",
+    "reason": "Batch original membership, immutable snapshots, untouched overrides and hostile receipt checks"
   }
 }

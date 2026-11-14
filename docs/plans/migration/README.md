@@ -1,5 +1,14 @@
 # Migration execution guide
 
+The [grouped original intent](evidence/06.4-occurrence-batch-intent.md) now pins
+complete affected originals, preserves untouched fields and shares those protections
+with existing Planner moves. All **3,268 units**, **295 pure files at four-metric
+100%**, **1,576 platform integrations**, **50 Planner SQL cases**, **89 components**
+and **twenty mutation smoke cases** pass. D1606 closes; D1605/D1437 remain open.
+The batch SQL transaction and durable owner remain next, then A116 manual History
+and 06.5. Phase 06.4 stays In progress; no whole acceptance row advances. Versions
+remain **0.0.135 / 0165 / 0164**. Continuous website/PWA work continues.
+
 The [grouped occurrence contract](evidence/06.4-occurrence-batch-contract.md)
 now defines explicit amount, rank, pay-on and paid-date patches with strict target,
 version and receipt correlation. All **3,229 units**, **293 pure files at four-metric

@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## Grouped original intent verified; continue atomic SQL (2026-11-14)
+
+Based on **1a05ee18**, branch **feature/schedule-timing**. Phase 06.4 remains In
+progress, versions **0.0.135 / 0165 / 0164**, backup content version 3 unchanged.
+[Executed evidence](evidence/06.4-occurrence-batch-intent.md): 3,268 units, 295 pure
+files/all four metrics 100%, 1,576 platform integrations, 50 existing Planner SQL
+cases, 89 components, seventeen static/build tasks and twenty mutation smoke cases.
+D1606 closes; D1605/D1437 and unrelated defects remain open. Next unused ID **D1607**.
+
+**Exact next action:** add shared migration 0166 for `occurrence.batchUpdate`.
+Reuse the current grouped Planner transaction engine and single-occurrence patch
+validation; preserve existing `occurrence.move` validation and normalized original
+fingerprints so receipts written before the migration replay unchanged. Validate
+only amount/rank/pay-on/paid-date actions, require current authority under locks,
+pin complete scope and original target versions, update each parent once, preserve
+unspecified overrides and actual financial rows, and return one atomic receipt.
+Verify pre-migration replay, rollback, hostile input, independent committed readback,
+current permissions and concurrency under both isolation levels. Then register
+batch intents in the existing occurrence owner, journal, state and adapter; test
+lost replies/recreated-owner recovery. Do not mark A078 complete before those gates.
+Continue A116 manual History, finish 06.4, proceed through 06.5 and website/PWA work.
+
+`occurrence-group-original.ts` now owns common original membership and untouched
+row protection; Planner keeps its public shape and strict same-day policy. Batch
+intent validates full authorized reads and stores only affected originals. Baseline
+never enters the RPC. Current code adds no new SQL endpoint or mounted batch action.
+Keep deferred native/hosted evidence explicit; GCP/desktop remain nonblocking.
+
+Run runtime edits and verification graphs sequentially, await actual process exit,
+bind pure coverage immediately, discover exact filenames before reads and retire
+bound one-shot scripts after commit. A temporary process-scoped system-sleep guard
+avoids the observed host sleep interruptions without weakening test deadlines.
+
 ## Grouped occurrence contract verified; continue original intent and atomic write (2026-11-14)
 
 Based on **b08c5f08**, branch **feature/schedule-timing**. Phase 06.4 remains In

@@ -1,5 +1,14 @@
 # Engineering inventory
 
+## Shared grouped original preservation in 06.4
+
+Inventory contains **1,810 handwritten files**, including **295 pure files**, all
+with 100% statements, branches, functions and lines from units. The new internal
+`occurrence-group-original.ts` owns complete original membership and preserved-row
+comparison for both Planner moves and batch planning edits. Batch intent reuses
+that owner and existing override comparison; no library or UI dependency changes.
+See [executed evidence](../plans/migration/evidence/06.4-occurrence-batch-intent.md).
+
 ## Grouped occurrence contract in 06.4
 
 Inventory is **1,807 handwritten files**, including **293 pure files** with all
