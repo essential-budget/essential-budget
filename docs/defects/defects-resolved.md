@@ -24053,3 +24053,52 @@ its specific exported schema. Payloads and existing test assertions are unchange
 the corrected seventeen-task graph and full platform suite pass. Original fixture,
 test and failed log remain under `.local/invitation-block-state/`. See
 [executed evidence](../plans/migration/evidence/07.1-invitation-block-state.md).
+
+## D1720: Pending-role SQL notice assertion omitted the validated envelope
+
+Found 2026-11-14 while verifying the pending invitation role dependency. The real
+SQL suite passes 119 of 120 cases, including all ten new synchronized races, but the
+notice assertion compares `requireNotificationNotice` with bare parameters even
+though the validator returns `{ kind, parameters }`. The typed payload succeeds;
+the expected shape is incomplete. Preserve the original test and failed execution
+before correcting the expectation. No runtime or SQL change is indicated.
+
+Resolution (2026-11-14): The expected typed notice now includes the validator’s kind/parameters envelope. The original fields and their exact assertions remain. No SQL/runtime correction was needed. Original evidence remains under
+`.local/invitation-role/`. See [executed evidence](../plans/migration/evidence/07.1-invitation-role.md).
+
+## D1721: Private SQL controller renamed a regression filename during adaptation
+
+Found 2026-11-14 during review of the pending-role SQL run. A broad folder-name
+replacement in the private controller also changed the requested block-regression
+filename to a nonexistent role filename. The runner executed the two existing files
+(120 cases) and did not run the intended 63 block cases. Preserve the original
+controller/log, validate every requested test path, and rerun the complete intended
+set. No passing block regression is claimed for that first execution.
+
+Resolution (2026-11-14): The corrected controller validates all requested test paths and executes all seven named files, including the 63 private-block regression cases. The original two-file execution remains recorded as 119 passes and one failure. Original evidence remains under
+`.local/invitation-role/`. See [executed evidence](../plans/migration/evidence/07.1-invitation-role.md).
+
+## D1722: Session-refusal test cases lack a fixed tuple type
+
+Found 2026-11-14 in source review of the pending-role SQL tests. The session and
+membership refusal cases use an unconstrained nested string array; destructuring can
+infer an optional message under `noUncheckedIndexedAccess`, but the refusal helper
+requires a string. Retain the original source and give the fixed cases a readonly
+tuple type before the type gate. SQL statements and expected refusals must remain
+unchanged. This is a review candidate pending compiler verification.
+
+Resolution (2026-11-14): The fixed refusal cases now use a readonly tuple assertion. SQL statements and expected failures remain identical; the 67-case rerun and subsequent full type graph pass. This review finding was corrected before a compiler failure was claimed. Original evidence remains under
+`.local/invitation-role/`. See [executed evidence](../plans/migration/evidence/07.1-invitation-role.md).
+
+## D1723: Baseline catalog comparison ran before regeneration
+
+Found 2026-11-14 during the expanded pending-role SQL gate. All 67 role cases and
+265 of 266 combined cases pass, but the baseline hosted catalog comparison detects
+the new role function missing from the checked-in raw type declaration. The private
+controller ordered regeneration after a comparison that requires current generated
+types, so it stopped before regeneration. Retain the original controller/log and
+regenerate actual local/hosted catalogs before rerunning the seven-file gate. No SQL
+behavior defect is indicated; unchanged local and additive hosted output must be verified.
+
+Resolution (2026-11-14): The final controller regenerates actual local and hosted catalogs before the seven-file SQL gate. The new hosted function is the only generated addition; the local catalog is unchanged. All 266 cases then pass. Original evidence remains under
+`.local/invitation-role/`. See [executed evidence](../plans/migration/evidence/07.1-invitation-role.md).

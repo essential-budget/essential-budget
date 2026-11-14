@@ -1,5 +1,18 @@
 # Engineering inventory
 
+## Phase 07.1 pending invitation role intent
+
+Strict core role commands and receipts bind actor, request, budget, invitation,
+requested view/edit/owner role and the exact next version. Hosted migration 0181
+owns authorization, current pending state, audit, notice metadata, private delivery
+suppression, cursor invalidation and exact receipt in one identity-serialized transaction.
+The four classified additions bring the inventory to **1,930 files** with **309 pure
+files** at per-file four-metric 100% across **3,583 units**. **266 SQL cases/seven files**,
+2,020 platform cases, 125 components, seventeen static/build tasks and twenty mutation
+smoke cases pass. Actual local/hosted catalogs are regenerated; only the hosted function
+catalog changes. No table/portable format, dependency or frontend version changes.
+See [executed evidence](../plans/migration/evidence/07.1-invitation-role.md).
+
 ## Phase 07.1 scoped private-block state
 
 `invitation-blocks-session.ts` owns private reads and monotonic personal revision;

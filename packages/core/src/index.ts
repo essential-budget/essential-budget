@@ -332,3 +332,11 @@ export * from "./budget-invitation-cancel-state.js";
 export * from "./invitation-blocks.js";
 
 export { optimisticInvitationBlockRemovals } from "./invitation-block-state.js";
+
+export {
+  budgetInvitationRoleCommandSchema,
+  budgetInvitationRoleReceiptSchema,
+  matchesBudgetInvitationRoleReceipt,
+  type BudgetInvitationRoleCommand,
+  type BudgetInvitationRoleReceipt,
+} from "./budget-invitation-role.js";

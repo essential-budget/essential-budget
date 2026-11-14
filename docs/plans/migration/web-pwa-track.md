@@ -1,5 +1,15 @@
 # Website and PWA execution track
 
+The [pending invitation role dependency](evidence/07.1-invitation-role.md) now
+records exact versioned role intent with current owner authorization, private delivery
+suppression and accepted-grant separation. **266 SQL cases/seven files**, **2,020
+platform cases**, **3,583 units**, **309 pure files at four-metric 100%**, 125 components,
+seventeen static/build tasks and twenty mutation smoke cases pass. Review closes
+D1720-D1723 with original findings retained. Versions are **0.0.141 / 0179 / 0181**;
+backup content version 3 remains unchanged. **07.1 stays active**. Named issuance,
+responses, command transport/state/UI, actual invalidation and remaining lifecycle
+work still prevent whole acceptance-row completion. GCP/deferred desktop are nonblocking.
+
 Status: active by developer direction on 2026-10-31. Complete the website and PWA
 before returning to desktop. GCP is not required for this track. This changes
 execution order; it does not mark incomplete features or verification as passing.

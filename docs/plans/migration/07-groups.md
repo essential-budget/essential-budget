@@ -1,5 +1,15 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [pending invitation role dependency](evidence/07.1-invitation-role.md) now
+records exact versioned role intent with current owner authorization, private delivery
+suppression and accepted-grant separation. **266 SQL cases/seven files**, **2,020
+platform cases**, **3,583 units**, **309 pure files at four-metric 100%**, 125 components,
+seventeen static/build tasks and twenty mutation smoke cases pass. Review closes
+D1720-D1723 with original findings retained. Versions are **0.0.141 / 0179 / 0181**;
+backup content version 3 remains unchanged. **07.1 stays active**. Named issuance,
+responses, command transport/state/UI, actual invalidation and remaining lifecycle
+work still prevent whole acceptance-row completion. GCP/deferred desktop are nonblocking.
+
 The [scoped private-block state dependency](evidence/07.1-invitation-block-state.md)
 now owns bounded personal reads and durable add/remove recovery. Fresh reads retain
 newer policy after historical receipts; exact optimism hides only matching removals.

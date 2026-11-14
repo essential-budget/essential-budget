@@ -2130,6 +2130,11 @@
       "name": "public.fn_invitation_block_mutate",
       "test": "scripts/tests/invitation-blocks.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_budget_invitation_role_set",
+      "test": "scripts/tests/budget-invitation-role.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

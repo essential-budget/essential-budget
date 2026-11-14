@@ -1,5 +1,18 @@
 # Database and platform data boundary
 
+## Pending invitation role commands in 07.1
+
+`fn_budget_invitation_role_set` updates pending intent independently of accepted
+membership. Current active identity, instance membership and budget ownership are
+required even for exact historical replay. Expected invitation version prevents a
+concurrent owner or cancellation from being overwritten. Invitation, audit, matching
+notice metadata, private delivery suppression, hints and receipt commit atomically.
+No accepted access-change notification or new delivery is created. Strict core
+matching confirms only the requested role and exact next version; current reads
+remain authoritative after a historical receipt. Transport/state/UI composition is
+still pending. See [contract](budget-invitations.md#pending-invitation-role-intent)
+and [executed evidence](../plans/migration/evidence/07.1-invitation-role.md).
+
 ## Scoped private invitation policy in 07.1
 
 Private block reads now capture actual instance/user lifetime and monotonic personal

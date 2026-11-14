@@ -1,5 +1,46 @@
 # Migration session checkpoint
 
+## 07.1 pending role commands verified; named issuance next (2026-11-14)
+
+Based on **f23988ed**, branch **feature/schedule-timing**. Active phase remains
+**07.1 sharing and identity lifecycle**. Versions **0.0.141 / 0179 / 0181**, backup
+content version 3 unchanged. [Executed evidence](evidence/07.1-invitation-role.md)
+records 266 SQL cases/seven files, including 67 role cases, 2,020
+platform cases, 3,583 units, 309 pure files at four-metric 100%, 125 components,
+seventeen static/build tasks and twenty mutation smoke cases. D1720-D1723 close
+with original findings retained. D1684, D1672, D1605/D1437 remain open. Next unused
+ID is **D1724**. No whole acceptance row advances.
+
+**Exact next action:** implement named invitation issuance and duplicate/re-invitation
+semantics from the completed retained audit. Introduce an explicit named-invitation
+contract with nullable expiry separately from copied expiring single-use joins;
+update all dependent reads and unblock eligibility consistently. Preserve explicit
+recipient identity and accepted grants, refuse ambiguous email matches, never infer
+Auth provisioning, and keep blocked issuance indistinguishable to the inviter.
+Use expected versions for changing pending intent, current owner authorization,
+identity serialization, strict receipts and transactional notification effects.
+No fixed named TTL, automatic email rebinding or issuer-owner-loss expiry is inferred.
+
+Pending role core/SQL is now independently verified. The command updates pending
+view/edit/owner intent only, with exact next version and current owner checks on
+historical replay. It refreshes only matching unactioned invitation metadata, uses
+invite audit classification, suppresses blocked pending delivery and creates no new
+access-change notice or delivery. Accepted membership, grouping and financial state
+are unchanged. Role/cancel/owner-loss/block races and rollback boundaries are tested.
+Actual transport, durable state, invalidation and UI composition remain required.
+
+Keep continuous website/PWA priority: issuance, responses/private blocking, bulk
+partial results, delivery workers, Personal/Shared transitions and retained UI,
+then copied joins, optional email and reset/recovery with closed signup and separate
+budget/instance/management authority. GCP/deferred desktop remain nonblocking.
+Blocks remain live account/group identity policy under the stated recommendation;
+portable recovery preserves destination policy. Retain encrypted backups after
+live-budget deletion under the separate explicit decision.
+
+Private evidence uses `.local/invitation-role/`. Serialize edits/graphs, observe
+exits, immediately bind coverage, validate requested test paths, retain failed controls
+and retire completed one-shot controllers before the next dependency.
+
 ## 07.1 scoped private-block state verified; invitation issuance next (2026-11-14)
 
 Based on **d7439e4e**, branch **feature/schedule-timing**. **Active phase is 07.1**.

@@ -374,3 +374,55 @@ These owners remain unmounted. The caller must retire the supplied lifetime on
 account/group changes and wire personal settings/realtime/foreground invalidation.
 Issuer, pending-role, response and delivery integration plus the translated retained
 UI remain required. See [executed evidence](../plans/migration/evidence/07.1-invitation-block-state.md).
+
+## Pending invitation role intent
+
+`public.fn_budget_invitation_role_set` accepts `budget-invitation.role.set`, request
+ID, budget ID, invitation ID, expected invitation version and view/edit/owner role.
+The active authenticated actor and current instance membership are checked after
+identity serialization, then current budget ownership is required. Instance
+administration does not bypass ownership. These checks also precede receipt replay.
+Missing, foreign-budget, instance-only, accepted, declined and revoked invitations
+share the same denial. Expired pending entries can be edited without renewing expiry.
+An unbound email invitation stays unbound; no account or grant is created.
+
+Every valid fresh command advances the invitation version exactly once, including
+a submitted unchanged role. The retained UI may avoid submitting unchanged choices.
+An exact retry returns its historical receipt without another write. Reusing the
+request for changed input is refused; normalized integer versions identify the same
+intent. Another edit or cancellation cannot be overwritten with a stale version.
+Current owner loss, session loss, instance removal or budget deletion denies replay;
+target deletion does not erase a previously committed receipt for a still-authorized
+owner. Historical role receipts never replace current invitation reads.
+
+Accepted grants, co-owner/last-owner protections, financial records, grouping,
+selection and sort order remain unchanged. An `invite` audit records previous and
+next pending roles; it never represents an accepted membership change. Existing
+matching unactioned invitation notices receive current typed role/budget metadata
+while retaining original issuer attribution. Read/action/response state and unrelated
+or actioned notices stay unchanged. No `access-changed` notice, restored deleted
+notice or new delivery job is created; permanent dedup remains intact.
+
+Private recipient blocks against either the changing owner or original issuer skip
+matching pending deliveries. Sent, uncertain, failed and already skipped history
+remain untouched. Receipt shape and revision behavior never disclose blocking.
+Delivery workers still must load current notice content and recheck live authority
+before attempting delivery. Existing budget and recipient personal invalidation
+advance independently of the unchanged budget entity version. An unbound invitation
+uses the acting owner's personal scope. Any version/cursor overflow rolls back all
+state, audit, notice, delivery, hint and receipt changes.
+
+Core matching binds actor/request/budget/invitation/requested role and exactly one
+version increment, rejecting malformed, private or extra fields. Hosted 0181 adds
+only this hardened authenticated function. Direct invitation writes remain closed;
+local/service/anonymous execution is unavailable. No table, backup row or content
+version changes. See [executed evidence](../plans/migration/evidence/07.1-invitation-role.md).
+Transport, durable ownership, actual invalidation and retained UI remain required.
+
+The retained issuance audit confirms nullable/optional named-invitation expiry and
+email/role requests without a TTL. Copied expiring single-use joins are a separate
+locked flow. Repeated email issuance can update pending intent or reopen declined
+intent, but must never reset independent accepted grants. New issuance must handle
+duplicate email ambiguity without arbitrary identity selection or automatic email
+rebinding, and must not provision Auth or instance membership under budget-owner
+authority. The issuance contract/storage implementation is the next dependency.

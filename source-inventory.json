@@ -7702,5 +7702,21 @@
   "packages/platform/tests/invitation-block-mutation-session.integration.test.ts": {
     "kind": "test",
     "reason": "Nonproduction private block recovery, exact retries, optimism, conflicts, concurrency, retirement and storage failure tests."
+  },
+  "packages/core/src/budget-invitation-role.ts": {
+    "kind": "pure",
+    "reason": "Strict pending invitation pending role intent command, historical receipt and exact acknowledgement binding."
+  },
+  "packages/core/tests/budget-invitation-role.unit.test.ts": {
+    "kind": "test",
+    "reason": "Cancellation trust-boundary validation and exact identity/version receipt matching."
+  },
+  "scripts/tests/budget-invitation-role.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual SQL pending role intent isolation, lifecycle, replay, rollback and synchronized concurrency verification."
+  },
+  "supabase/migrations/0181_budget_invitation_role.sql": {
+    "kind": "effect",
+    "reason": "Current-owner pending invitation pending role intent with atomic audit, notification retirement and exact receipt replay."
   }
 }
