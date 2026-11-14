@@ -2,6 +2,7 @@ import {
   budgetMembersRequestSchema,
   budgetMembersSnapshot,
   matchesBudgetMembersRequest,
+  countSchema,
   sessionContextSchema,
   type BudgetMembersResult,
   type SessionContext,
@@ -47,6 +48,7 @@ export function createBudgetMembersSession(input: {
   });
   let reading: Reading | undefined;
   let closed = false;
+  let minimumRevision = 0;
   function publish(next: State) {
     state = Object.freeze(next);
     events.dispatchEvent(new Event("change"));
@@ -67,13 +69,18 @@ export function createBudgetMembersSession(input: {
     if (!matchesBudgetMembersRequest(request, result, context.userId))
       throw platformError("retry_later");
     const roster = budgetMembersSnapshot(result);
+    if (roster.scopeRevision < minimumRevision)
+      throw platformError("retry_later");
     publish({ status: "ready", roster, error: null });
     if (!current(operation)) throw platformError("cancelled");
     return roster;
   }
 
-  function refresh(): Promise<Readonly<BudgetMembersResult>> {
+  function refresh(revision = 0): Promise<Readonly<BudgetMembersResult>> {
     if (closed) return Promise.reject(platformError("cancelled"));
+    const parsed = countSchema.safeParse(revision);
+    if (!parsed.success) return Promise.reject(platformError("invalid_input"));
+    minimumRevision = Math.max(minimumRevision, parsed.data);
     if (reading && !reading.controller.signal.aborted) return reading.promise;
     const previous = reading;
     const promise: Promise<Readonly<BudgetMembersResult>> = Promise.resolve()

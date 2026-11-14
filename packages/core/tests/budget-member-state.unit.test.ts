@@ -1,0 +1,118 @@
+import { describe, expect, it } from "vitest";
+import {
+  budgetMemberSubject,
+  optimisticBudgetMembers,
+} from "../src/budget-member-state.js";
+import {
+  budgetMemberCommandSchema,
+  type BudgetMemberCommand,
+} from "../src/budget-member-mutations.js";
+import { budgetMembersResultSchema } from "../src/budget-members.js";
+import { id } from "./fixtures.js";
+
+const role = budgetMemberCommandSchema.parse({
+  command: "budget-member.role.set",
+  requestId: id(10),
+  budgetId: id(20),
+  userId: id(2),
+  expectedVersion: 1,
+  role: "edit",
+});
+const remove: BudgetMemberCommand = {
+  command: "budget-member.remove",
+  requestId: id(11),
+  budgetId: id(20),
+  userId: id(2),
+  expectedVersion: 1,
+};
+const leave: BudgetMemberCommand = {
+  command: "budget-member.leave",
+  requestId: id(12),
+  budgetId: id(20),
+};
+function roster() {
+  return budgetMembersResultSchema.parse({
+    budgetId: id(20),
+    actorId: id(1),
+    budgetVersion: 1,
+    scopeRevision: 2,
+    shareDetailsVisibleToAll: true,
+    members: [
+      {
+        userId: id(1),
+        email: "owner@example.invalid",
+        role: "owner",
+        version: 1,
+        createdAt: "2026-01-02T03:04:05.678Z",
+        active: true,
+      },
+      {
+        userId: id(2),
+        email: null,
+        role: "view",
+        version: 1,
+        createdAt: "2026-01-02T03:04:05.678Z",
+        active: true,
+      },
+      {
+        userId: id(3),
+        email: "coowner@example.invalid",
+        role: "owner",
+        version: 1,
+        createdAt: "2026-01-02T03:04:05.678Z",
+        active: true,
+      },
+    ],
+  });
+}
+describe("member presentation and request resource policy", () => {
+  it("keys versioned targets separately from identity-derived leave", () => {
+    expect(budgetMemberSubject(role, id(1))).toBe(id(2));
+    expect(budgetMemberSubject(remove, id(1))).toBe(id(2));
+    expect(budgetMemberSubject(leave, id(1))).toBe(id(1));
+    expect(() => budgetMemberSubject({}, id(1))).toThrow();
+    expect(() => budgetMemberSubject(leave, "invalid")).toThrow();
+  });
+  it("projects exact role and removal intent without changing confirmed rows or versions", () => {
+    const input = roster();
+    const edited = optimisticBudgetMembers(input, [role]);
+    expect(edited[1]).toMatchObject({
+      userId: id(2),
+      role: "edit",
+      version: 1,
+    });
+    expect(input.members[1]!.role).toBe("view");
+    expect(
+      optimisticBudgetMembers(input, [remove]).map((member) => member.userId),
+    ).toEqual([id(1), id(3)]);
+    expect(Object.isFrozen(edited)).toBe(true);
+    for (const member of edited) expect(Object.isFrozen(member)).toBe(true);
+    expect(edited).not.toBe(input.members);
+    expect(Object.isFrozen(input.members[0])).toBe(false);
+  });
+  it("never overlays another budget, a stale membership, a co-owner or self-loss", () => {
+    const input = roster();
+    for (const command of [
+      leave,
+      { ...remove, budgetId: id(21) },
+      { ...remove, expectedVersion: 2 },
+      { ...remove, userId: id(3) },
+      { ...remove, userId: id(1) },
+      { ...role, userId: id(1) },
+    ])
+      expect(optimisticBudgetMembers(input, [command])).toEqual(input.members);
+  });
+  it("does not project owner-only changes for a visible non-owner roster", () => {
+    const input = roster();
+    input.actorId = id(2);
+    expect(optimisticBudgetMembers(input, [remove])).toEqual(input.members);
+  });
+  it("returns immutable current rows with no pending changes and rejects malformed state", () => {
+    const input = roster();
+    expect(optimisticBudgetMembers(input, [])).toEqual(input.members);
+    expect(() => optimisticBudgetMembers({}, [])).toThrow();
+    expect(() =>
+      optimisticBudgetMembers(input, [{ ...remove, requestId: "invalid" }]),
+    ).toThrow();
+  });
+});

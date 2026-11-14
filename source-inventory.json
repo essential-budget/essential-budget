@@ -7510,5 +7510,25 @@
   "supabase/migrations/0174_budget_members_revision.sql": {
     "kind": "effect",
     "reason": "Hosted PostgreSQL authorized roster read with the existing transactional budget revision; verified with disposable SQL."
+  },
+  "packages/core/src/budget-member-state.ts": {
+    "kind": "pure",
+    "reason": "Portable strict member request subject and detached optimistic presentation; never authorizes access."
+  },
+  "packages/core/tests/budget-member-state.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction unit coverage for member subject, version fences and immutable presentation."
+  },
+  "packages/platform/src/budget-member-mutation-session.ts": {
+    "kind": "effect",
+    "reason": "Scoped durable member command, parent authorization refresh and roster lifecycle orchestration using covered contracts and presentation policies."
+  },
+  "packages/platform/tests/budget-member-mutation-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic member, durable journal and real parent collection effects for lifecycle verification."
+  },
+  "packages/platform/tests/budget-member-mutation-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral verification of exact uncertain member intent and current authorized state."
   }
 }

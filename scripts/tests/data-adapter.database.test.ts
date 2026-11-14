@@ -78,6 +78,9 @@ import { createAccountCollection } from "../../packages/platform/src/account-col
 import { createBrowserAccountJournal } from "../../packages/platform/src/account-journal.js";
 import { memoryStorage } from "../../packages/platform/tests/restore-setup-fixture.js";
 import { platformError } from "../../packages/core/src/errors.js";
+import { createBudgetCollection } from "../../packages/platform/src/budget-collection.js";
+import { createBrowserBudgetMemberJournal } from "../../packages/platform/src/budget-member-journal.js";
+import { createBudgetMemberMutationSession } from "../../packages/platform/src/budget-member-mutation-session.js";
 import { accountCommandSchema } from "../../packages/core/src/accounts.js";
 import { restoreCommitRequestSchema } from "../../packages/core/src/restore-jobs.js";
 import {
@@ -2806,5 +2809,117 @@ it("runs every shared data method against actual committed SQL and independent f
   await expect(
     adapter.mutateBudgetMember(session, leaveMember),
   ).resolves.toEqual(leftMember);
+  await database.sql(`INSERT INTO public.budget_access(budget_id,user_id,role) VALUES('${memberBudget}','${id(1)}','owner');
+    SELECT eb_private.fn_record_budget_change('${memberBudget}',1,'upsert','${id(19996)}',ARRAY['${id(1)}'::uuid]);`);
+  const memberLifetime = new AbortController();
+  const memberBudgets = createBudgetCollection({
+    context: session,
+    lifetime: memberLifetime.signal,
+    data: adapter,
+    initial: [],
+    scopeRevision: 0,
+  });
+  const memberJournal = createBrowserBudgetMemberJournal(
+    memoryStorage(),
+    "a".repeat(20),
+    session,
+    memberBudget,
+  );
+  const lostMemberReplies = new Set([id(20000), id(20002)]);
+  const memberOwner = createBudgetMemberMutationSession({
+    context: session,
+    lifetime: memberLifetime.signal,
+    budgetId: memberBudget,
+    budgets: memberBudgets,
+    journal: memberJournal,
+    data: {
+      readBudgetMembers: adapter.readBudgetMembers,
+      async mutateBudgetMember(context, command, options) {
+        const result = await adapter.mutateBudgetMember(
+          context,
+          command,
+          options,
+        );
+        if (lostMemberReplies.delete(command.requestId))
+          throw platformError("transport_outcome_unknown");
+        return result;
+      },
+    },
+  });
+  try {
+    await memberOwner.refresh();
+    expect(memberOwner.getSnapshot().roster?.scopeRevision).toBe(6);
+    const ownedRole = { ...memberCommand, requestId: id(20000) };
+    await expect(memberOwner.mutate(ownedRole)).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    expect(memberJournal.read()).toEqual([ownedRole]);
+    expect(
+      memberOwner.getSnapshot().rows.find((member) => member.userId === id(2)),
+    ).toMatchObject({ role: "edit", version: 2 });
+    await adapter.mutateBudgetMember(session, {
+      ...memberCommand,
+      requestId: id(20001),
+      userId: session.userId,
+      role: "view",
+    });
+    await memberOwner.refresh();
+    expect(memberOwner.getSnapshot()).toMatchObject({
+      permission: "view",
+      status: "denied",
+      roster: null,
+    });
+    await expect(memberOwner.retry(ownedRole.requestId)).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    expect(memberOwner.getSnapshot().pending).toMatchObject([
+      {
+        command: ownedRole,
+        status: "uncertain",
+        retryError: { code: "denied" },
+      },
+    ]);
+    const ownedLeave = { ...leaveMember, requestId: id(20002) };
+    await expect(memberOwner.mutate(ownedLeave)).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    expect(memberOwner.getSnapshot()).toMatchObject({
+      permission: null,
+      status: "recovering",
+      roster: null,
+    });
+    expect(memberJournal.read()).toEqual([ownedRole, ownedLeave]);
+    await database.sql(`INSERT INTO public.budget_access(budget_id,user_id,role) VALUES('${memberBudget}','${id(1)}','view');
+      UPDATE public.budgets SET share_details_visible_to_all=true,version=version+1 WHERE id='${memberBudget}';
+      SELECT eb_private.fn_record_budget_change('${memberBudget}',2,'upsert','${id(20003)}',ARRAY['${id(1)}'::uuid]);`);
+    await expect(
+      memberOwner.retry(ownedLeave.requestId),
+    ).resolves.toMatchObject({
+      role: null,
+      memberVersion: 3,
+      scopeRevision: 9,
+    });
+    expect(memberOwner.getSnapshot()).toMatchObject({
+      permission: "view",
+      status: "ready",
+      refreshRequired: false,
+      roster: { scopeRevision: 10, budgetVersion: 2 },
+    });
+    expect(
+      memberOwner.getSnapshot().rows.find((member) => member.userId === id(1)),
+    ).toMatchObject({ role: "view", version: 1 });
+    expect(memberJournal.read()).toEqual([ownedRole]);
+    expect(
+      JSON.parse(
+        await database.sql(
+          `SELECT jsonb_build_array(role,version) FROM public.budget_access WHERE budget_id='${memberBudget}' AND user_id='${id(1)}';`,
+        ),
+      ),
+    ).toEqual(["view", 1]);
+  } finally {
+    memberOwner.dispose();
+    memberBudgets.dispose();
+    memberLifetime.abort();
+  }
   scope.clear();
 });

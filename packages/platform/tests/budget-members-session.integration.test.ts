@@ -74,6 +74,46 @@ it("deduplicates pending reads and publishes one immutable accepted roster", asy
   f.owner.close();
   expect(listener).toHaveBeenCalledTimes(2);
 });
+it("raises the revision floor during a pending read and rejects stale publication", async () => {
+  const f = setup(),
+    held = deferredAuth<unknown>();
+  f.transport.execute.mockImplementation(async () => held.promise);
+  const pending = f.owner.refresh();
+  expect(f.owner.refresh(3)).toBe(pending);
+  const outcome = expect(pending).rejects.toMatchObject({
+    code: "retry_later",
+  });
+  held.resolve({ ...memberFixture(), scopeRevision: 2 });
+  await outcome;
+  expect(f.owner.getSnapshot()).toMatchObject({
+    status: "error",
+    roster: null,
+  });
+  f.owner.close();
+  f.transport.execute.mockResolvedValue({
+    ...memberFixture(),
+    scopeRevision: 2,
+  });
+  await expect(f.owner.refresh(1)).rejects.toMatchObject({
+    code: "retry_later",
+  });
+  f.transport.execute.mockResolvedValue({
+    ...memberFixture(),
+    scopeRevision: 3,
+  });
+  await expect(f.owner.refresh()).resolves.toMatchObject({ scopeRevision: 3 });
+});
+it("rejects unsafe revision floors without dispatch or poisoning the current read", async () => {
+  const f = setup();
+  for (const revision of [-1, 0.5, Number.MAX_SAFE_INTEGER + 1, Number.NaN])
+    await expect(f.owner.refresh(revision)).rejects.toMatchObject({
+      code: "invalid_input",
+    });
+  expect(f.transport.execute).not.toHaveBeenCalled();
+  expect(f.owner.getSnapshot().status).toBe("idle");
+  await f.owner.refresh();
+  expect(f.owner.getSnapshot().status).toBe("ready");
+});
 it("keeps empty or malformed replies distinct from success and permits explicit retry", async () => {
   const f = setup();
   await f.owner.refresh();

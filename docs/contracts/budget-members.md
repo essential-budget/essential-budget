@@ -1,9 +1,9 @@
 # Accepted budget-member read
 
 Status: verified 07.1 core/hosted SQL and scoped platform read dependencies.
-Retained sharing UI, invitations and durable mutation ownership remain subsequent
-slices. The [transactional member command dependency](budget-member-lifecycle.md)
-is now verified separately.
+Retained sharing UI and invitations remain subsequent slices. The
+[transactional commands and durable state owner](budget-member-lifecycle.md) are
+verified separately.
 See [SQL evidence](../plans/migration/evidence/07.1-members-read.md) and
 [platform evidence](../plans/migration/evidence/07.1-members-owner.md).
 
@@ -44,7 +44,8 @@ and translation belong to the future retained UI.
 
 Member mutation authorization, co-owner equality, last-owner protection, role-change
 conflicts, exact uncertain replay and scope invalidation are now enforced by the
-separate transactional command dependency; durable client composition remains next. A read receipt grants no new authority.
+separate transactional command dependency and scoped state owner. Mounted realtime/
+UI composition remains next. A read receipt grants no new authority.
 No-email invitations, copied single-use links, instance provisioning and resets
 must keep budget ownership, instance administration and management authority distinct.
 
@@ -78,7 +79,15 @@ mutation. The existing SQL read rechecks current authority on every request.
 Membership commands advance the existing budget scope revision without changing
 budget metadata version. Removed and recreated grants can begin at member version
 one again. The new revision is read in the same stable snapshot as authorization
-and membership. The future mutation owner must refresh current authorized state
-and fence stale replies with that cursor; an older committed removal receipt must
+and membership. The mutation owner refreshes current authorized state
+and fences stale replies with that cursor; an older committed removal receipt must
 never delete a newer grant locally. The platform/journal dependency and actual SQL
 rejoin scenario are recorded in [executed evidence](../plans/migration/evidence/07.1-member-client-boundary.md).
+
+The reader's `refresh(minimumRevision)` accepts a safe nonnegative budget floor.
+That floor never falls within the same lifetime, including across close/reopen.
+Raising it during a deduplicated read prevents an older result from publishing.
+Invalid floors fail before dispatch; stale replies require explicit retry. The
+mutation state owner raises this floor from observed current snapshots and committed
+receipts, and separately reconciles current parent permission/metadata/visibility.
+See [executed state evidence](../plans/migration/evidence/07.1-member-state.md).

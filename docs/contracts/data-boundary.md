@@ -1,5 +1,18 @@
 # Database and platform data boundary
 
+## Durable accepted-member state in 07.1
+
+A scoped mutation owner now composes existing commands, durable journal, parent
+budget collection and roster read. Exact committed receipts confirm past intent;
+current authorized reads determine permission and membership. Observed/confirmed
+budget revision floors prevent older receipts from overwriting rejoined grants.
+Denied uncertain replays stay uncertain, hidden non-owner leave remains independent,
+and known conflicts preserve draft versions. Parent permission/visibility changes
+clear private rows; post-write refresh crosses older reads. Storage cleanup/read
+failures remain visible without replacing a confirmed receipt. Mounted realtime/UI
+composition remains required. See the [contract](budget-member-lifecycle.md) and
+[executed evidence](../plans/migration/evidence/07.1-member-state.md).
+
 ## Member command transport and current revision in 07.1
 
 The existing DataAdapter dispatches the strict accepted-member command and binds

@@ -869,3 +869,7 @@ export {
   createBrowserBudgetMemberJournal,
   type BudgetMemberMutationJournal,
 } from "./budget-member-journal.js";
+export {
+  createBudgetMemberMutationSession,
+  type BudgetMemberMutationSession,
+} from "./budget-member-mutation-session.js";

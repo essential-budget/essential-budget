@@ -1,5 +1,16 @@
 # Engineering inventory
 
+## Phase 07.1 durable member state
+
+`budget-member-state.ts` owns strict subject identity and immutable optimistic
+presentation. The scoped mutation owner orchestrates journal, shared pipeline,
+current parent/roster reads and cleanup. The reader enforces monotonic minimum
+revision before publication. The inventory contains **1,883 files** and **302 pure
+files** at unit-only per-file four-metric 100% across **3,393 units**. **1,753 platform
+integrations**, **91 selected SQL cases**, seventeen static/build tasks, 125
+components and twenty mutation smoke cases pass. No dependency, transport, SQL,
+backup format or mounted UI is added. See [executed evidence](../plans/migration/evidence/07.1-member-state.md).
+
 ## Phase 07.1 member transport and recovery journal
 
 The existing data boundary gains one named hosted command, strict receipt binding

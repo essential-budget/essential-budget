@@ -1,5 +1,50 @@
 # Resolved defects
 
+## D1701: Initial member-state draft can confuse historical confirmation and current state
+
+Review of the unmounted mutation-owner draft finds four related state transitions
+that need negative controls before correction: a denied replay of an originally
+uncertain request is exposed as a definite denial; a newer observed roster does
+not raise the stored revision floor; confirmation can reuse a read started before
+self-leave; and newly recovered journal intent may not reach the published snapshot.
+Preserve the original draft and controls under `.local/member-state/`. Test each
+behavior independently, then require fresh post-confirmation authority reads,
+monotonic observed revisions, visible recovered intent and explicit uncertainty
+through rejected replays. This finding does not implicate the verified SQL or
+transport/journal dependency. The unchanged negative controls produce four failures
+and one passing baseline case in `platform-negative.log`. Correction and complete
+verification remain pending.
+
+Resolved 2026-11-14: All four negative assertions first fail against the original draft with one baseline pass. The owner now preserves original uncertainty and the separate retry error, retains observed revision floors, drains old reads before post-write refresh and publishes recovered intent. The same assertions pass unchanged. All 1,753 final platform cases, 91 selected SQL scenarios and the final committed-adapter repeat pass. Original source and failures remain preserved.
+
+## D1702: Parent publication cancels the roster read in the same refresh
+
+The first corrected member-state graph passes five pure units and 28 integration
+cases. Its remaining case reaches the correct post-leave authority but performs
+five parent reads instead of the asserted three. The owner's parent subscription
+cancels the concurrent roster read when the same refresh publishes a visibility
+or permission change, forcing avoidable repeat reads. Preserve `platform-first.log`
+and the pre-correction source under `.local/member-state/`. Clear published private
+rows immediately while allowing the internally owned read to finish; verify its
+permission, budget version and visibility against the refreshed parent before any
+publication. Keep the original three-read assertion and bounded attempts.
+
+Resolved 2026-11-14: Parent notifications clear exposed rows immediately while the same internal read finishes for permission/version/visibility comparison. The original exact three-read assertion passes, alongside explicit hidden-visibility mismatch rejection and bounded attempts. All seventeen static/build tasks and 1,753 platform integrations pass; no test bound or assertion is weakened.
+
+## D1703: Member recovery actions expose raw identifier-validation failures
+
+Review finds the new owner's public retry and conflict-dismiss actions parse UUIDs
+directly, allowing malformed identifiers to expose raw validation exceptions instead
+of the stable `invalid_input` error used by mutation callers. No request dispatch is
+needed to reproduce this boundary. Preserve the original owner and add a focused
+negative case under `.local/member-state/`; retain malformed/unknown identifier
+refusal without changing valid request identity, stored intent or transport behavior.
+The focused negative run fails with the raw validation exception; nineteen
+unselected cases are reported as skipped, not passing. Correction now normalizes
+only the malformed identifier result; final verification is pending.
+
+Resolved 2026-11-14: The focused malformed-retry case first fails with a raw validation exception; nineteen unselected cases remain recorded as skipped. Public retry and conflict-dismiss now normalize only malformed identifiers to invalid_input. The final full platform suite passes all 1,753 cases, including malformed and unknown recovery IDs. No valid command, journal or SQL behavior changes.
+
 ## D1697: Hosted member transport fixture skips required bootstrap
 
 The first durable-member graph has 59 passing integration cases and one failure.

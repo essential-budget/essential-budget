@@ -1,5 +1,48 @@
 # Migration session checkpoint
 
+## 07.1 member state verified; invitation lifecycle next (2026-11-14)
+
+Based on **7827a59d**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions remain **0.0.141 / 0169 / 0174**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-member-state.md) records 1,753 platform integrations,
+91 selected SQL cases with the committed adapter repeated after final review, 3,393
+units, 302 pure files at unit-only per-file four-metric 100%, 125 components,
+seventeen static/build tasks and twenty mutation smoke cases. D1701-D1703 close
+with failures retained. D1684, D1672, D1605/D1437 and unrelated findings stay open.
+Next unused defect: **D1704**.
+
+**Exact next action:** audit retained invitation schemas/routes/security and the
+existing invitation table, identity locks, access policy and personal notification/
+blocking contracts. Implement the pending-invitation read and lifecycle dependency
+with strict portable contracts and transactional hosted authorization. Preserve
+email-targeted pending invitations, optional email, copied expiring single-use links,
+accept/decline, duplicate/concurrent acceptance and cancellation distinct from
+accepted-member removal. An authenticated member cannot accept as another identity.
+Budget ownership does not confer authority to provision or reset unrelated instance
+accounts. Signup remains closed; no browser-held privileged Auth credential.
+
+The existing `invitations` table stores token digests and is excluded from portable
+backup content as access grants. Inspect all effective constraints and recovery
+policies before extending it; do not infer complete invitation behavior from that
+table alone. Approved reference source is read-only; never copy its documentation,
+history, identifying locations or private data into artifacts.
+
+The verified member state owner remains unmounted. When porting retained sharing
+UI, connect actual group/account/budget lifetime, parent budget collection and
+existing realtime/foreground refresh. Clear private state on scope loss and preserve
+exact unsettled journal intent. Historical receipts never authorize access or remove
+new grants; uncertain denied replays stay uncertain. The budget revision floor is
+separate from the parent's personal cursor. Hidden non-owner leave remains available
+with another member's uncertain request. Retain conflict drafts and storage recovery.
+
+Complete personal/shared transitions, other sharing reads, notifications/blocking,
+no-email joins, reset/recovery and retained UI before claiming 07.1 complete.
+Evidence and preserved sources are under `.local/member-state/`. Retained encrypted
+backups remain available after live-budget deletion. Continue website/PWA without
+renewed authorization; GCP/deferred desktop remain nonblocking. Keep edits/graphs
+sequential, observe exits, bind coverage immediately with unique logs, preserve
+failures and retire one-shot scripts. A passing dependency/commit is a continuation.
+
 ## 07.1 member transport and journal verified; state ownership next (2026-11-14)
 
 Based on **c1126087**, branch **feature/schedule-timing**. **Active phase is 07.1**.

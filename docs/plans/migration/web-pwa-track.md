@@ -56,6 +56,17 @@ requirements. Publishing source and deploying production remain developer-contro
 
 ## Current checkpoint
 
+The [durable member state dependency](evidence/07.1-member-state.md) now separates
+historical confirmation from current authorized membership, preserves uncertainty
+through denied replays and refreshes permission after self-loss. **1,753 platform
+integrations**, **91 selected SQL cases**, **3,393 units**, **302 pure files at
+four-metric 100%**, **125 components**, **seventeen static/build tasks** and **twenty
+mutation smoke cases** pass. D1701-D1703 close with failed controls retained.
+Versions remain **0.0.141 / 0169 / 0174**, backup content version 3 unchanged.
+**07.1 remains active** for invitations, personal/shared transitions and retained
+sharing UI, including mounted lifecycle/realtime composition. No whole acceptance
+row advances; GCP/desktop remain nonblocking.
+
 The [member transport and recovery-journal dependency](evidence/07.1-member-client-boundary.md)
 now binds exact committed replies, isolates durable intent by project/account/budget,
 and reads current membership with the existing budget revision. **1,731 platform
