@@ -7618,5 +7618,25 @@
   "packages/platform/tests/budget-invitation-cancel-journal.integration.test.ts": {
     "kind": "test",
     "reason": "Durable cancellation identity isolation, corruption refusal, exact request preservation and storage failures."
+  },
+  "packages/core/src/budget-invitation-cancel-state.ts": {
+    "kind": "pure",
+    "reason": "Validated immutable pending invitation presentation; no effects or accepted membership changes."
+  },
+  "packages/platform/src/budget-sharing-invitations-session.ts": {
+    "kind": "effect",
+    "reason": "Instance, user and budget scoped sharing read lifecycle with bounded admission and monotonic revision."
+  },
+  "packages/platform/src/budget-invitation-cancel-session.ts": {
+    "kind": "effect",
+    "reason": "Durable cancellation orchestration over the shared mutation pipeline, journal and authorized sharing reader."
+  },
+  "packages/platform/tests/budget-sharing-invitations-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction scoped sharing read lifecycle and privacy regression tests."
+  },
+  "packages/platform/tests/budget-invitation-cancel-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction cancellation recovery, concurrency, authority and journal failure tests."
   }
 }

@@ -8,9 +8,10 @@ and exact committed receipts preserve read refusal and uncertain-write semantics
 Both native paths and the local adapter reject the deferred capabilities before
 credentials, IPC or admission. A minimal cancellation journal isolates origin,
 instance, user, budget and request while retaining exact intent through reloads.
-Scoped read/mutation owners and mounted UI remain next; a historical receipt never
-supplies current sharing authority. See the [contract](budget-invitations.md) and
-[executed evidence](../plans/migration/evidence/07.1-invitation-platform.md).
+Scoped owners now preserve revision floors, exact intent and unresolved retries.
+Fresh authorized reads supply current sharing authority after historical receipts;
+actual lifetime/realtime and mounted UI composition remain required. See the [contract](budget-invitations.md) and
+[executed evidence](../plans/migration/evidence/07.1-invitation-state.md).
 
 ## Scoped recipient invitations in 07.1
 

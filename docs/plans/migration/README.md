@@ -1,5 +1,16 @@
 # Migration execution guide
 
+The [scoped invitation state dependency](evidence/07.1-invitation-state.md) now
+owns budget sharing reads and durable cancellation recovery. Historical receipts
+confirm intent; fresh authorized reads determine current permission and invitations.
+**1,902 platform cases**, **82 SQL cases**, **3,495 units**, **306 pure files at
+four-metric 100%**, **125 components**, **seventeen static/build tasks** and **twenty
+mutation smoke cases** pass. D1711-D1712 close with original failed fixtures retained.
+Versions remain **0.0.141 / 0175 / 0178**, backup content version 3 unchanged.
+**07.1 remains active** for issuance, pending roles/responses, private blocking,
+Personal/Shared transitions and retained UI with actual lifetime/realtime composition.
+No whole acceptance row advances; GCP/deferred desktop remain nonblocking.
+
 The [invitation platform boundary](evidence/07.1-invitation-platform.md) now
 binds budget sharing-list reads and exact cancellation receipts through the existing
 adapter, with isolated durable cancellation storage. **1,838 platform cases**,

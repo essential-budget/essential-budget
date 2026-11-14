@@ -1,5 +1,47 @@
 # Migration session checkpoint
 
+## 07.1 scoped invitation state verified; remaining lifecycle next (2026-11-14)
+
+Based on **1f496df6**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions remain **0.0.141 / 0175 / 0178**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-invitation-state.md) records 1,902 platform cases,
+82 SQL cases, 3,495 units, 306 pure files at unit-only per-file four-metric 100%,
+125 components, seventeen static/build tasks and twenty mutation smoke cases.
+D1711-D1712 close with failed sources/logs retained; unrelated D1684, D1672,
+D1605/D1437 remain open. Next unused defect: **D1713**.
+
+**Exact next action:** audit and implement the remaining invitation lifecycle,
+starting with issuance/duplicate handling and pending role changes. Keep accepted
+membership separate from invitation intent. Inspect retained owner/recipient policy,
+email-only targets, duplicate/re-invitation behavior, token/expiry contracts, private
+blocking and notification suppression before adding commands or columns. Use current
+identity serialization, exact receipts and same-transaction authorization. Do not
+invent email rebinding, implicit Auth provisioning, a bearer-token receipt, a fixed
+expiry policy or automatic expiry when the issuer loses ownership.
+
+Budget sharing reads and cancellation now have scoped owners. Both capture actual
+instance/user/budget lifetime, retain observed/requested budget floors and refuse
+reentrant stale acknowledgements. Cancellation persists exact intent before dispatch,
+uses the shared mutation pipeline and refreshes after earlier reads drain. Historical
+receipts never replace current authority or newer invitations. Denied uncertain
+retries remain unresolved; conflicts preserve versions and cleanup failures cannot
+replace known commits. Pure optimism removes only exact pending invitation versions,
+never accepted grants. The SQL scenario verifies lost replies, owner loss, newer
+invitation preservation and independent unchanged accepted membership.
+
+These owners remain unmounted. Actual UI composition must retire the caller lifetime,
+connect budget realtime/foreground invalidation, and treat recipient personal revision
+as a separate scope. Remaining work includes issuance, role changes, acceptance/decline,
+private block lists and unblock recovery, bulk responses, notifications, Personal/
+Shared transitions, copied single-use joins, optional email and reset/recovery. Keep
+signup closed and budget/instance/management rights separate; no browser privileged
+Auth credential. Encrypted backups remain available after live-budget deletion.
+
+Continue website/PWA without renewed approval; GCP/deferred desktop are nonblocking.
+Private bindings and preserved failures use `.local/invitation-state/`. Serialize
+runtime/test edits and graphs, observe exits, bind coverage immediately with unique
+logs, and retire completed one-shot controllers before starting the next dependency.
+
 ## 07.1 invitation platform boundary verified; scoped state owners next (2026-11-14)
 
 Based on **d67ae84b**, branch **feature/schedule-timing**. **Active phase is 07.1**.

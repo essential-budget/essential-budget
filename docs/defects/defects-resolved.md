@@ -23921,3 +23921,34 @@ binding and synthetic label. Its original assertions now execute and pass in all
 tasks, 3,488 units with 305 pure files at four-metric 100% and twenty mutation smoke
 cases pass. Runtime behavior is unchanged; the original fixture and failed log are
 preserved, and no unexecuted first-run stage is counted as passing.
+
+## D1711 — Cancellation reload fixture passes an origin instead of a project reference
+
+The first scoped invitation-state graph passes 53 platform cases and fails its
+real browser-journal reload case before recovery begins. The fixture supplies an
+HTTPS origin to the established journal API, which requires a validated project
+reference. Its existing strict scope validator correctly refuses the input.
+Preserve the original fixture and failed log under `.local/invitation-state/`.
+Correct only the synthetic project-reference argument, retain scope validation
+and all assertions, and rerun the complete focused graph before claiming recovery.
+
+D1711 resolution: the fixture now supplies the same valid synthetic project reference
+as the existing journal tests. The original 53-pass/one-failure run remains retained.
+The real reload case and all 64 final focused cases pass with strict validation and
+original assertions preserved. No runtime behavior changes for this correction.
+
+## D1712 — Cancellation deadline fixture never signals transport dispatch
+
+The expanded focused graph passes 62 cases and fails its new cancellation
+deadline expectation, with one reported unhandled assertion rejection. The
+held transport never invokes the established dispatch callback, so the adapter
+correctly reports a safe pre-dispatch retry instead of an uncertain write.
+Preserve the original fixture and log under `.local/invitation-state/`. Signal
+actual dispatch in that scenario, retain its uncertainty and durable-intent
+assertions, and independently verify the pre-dispatch deadline outcome.
+
+D1712 resolution: the held-write scenario now signals the existing transport dispatch
+callback. Its original uncertainty/durable-intent assertions pass. A separate added
+case verifies safe pre-dispatch timeout and intent retirement. The original 62-pass/
+one-failure run and its unhandled assertion rejection remain retained. All 64 focused
+and 1,902 full platform cases pass; no production deadline or failure policy changes.

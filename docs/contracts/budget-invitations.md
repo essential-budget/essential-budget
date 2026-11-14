@@ -2,8 +2,8 @@
 
 Status: verified 07.1 recipient core, hosted SQL, transport and scoped personal
 read owner, pending cancellation and budget sharing-list core/SQL and transport,
-plus an isolated cancellation journal. Scoped list/mutation owners, other commands
-and mounted UI remain pending. See [executed evidence](../plans/migration/evidence/07.1-invitations-read.md).
+plus an isolated cancellation journal and scoped list/mutation owners. Other
+commands and actual lifetime/realtime/UI composition remain pending. See [executed evidence](../plans/migration/evidence/07.1-invitation-state.md).
 
 `public.fn_pending_budget_invitations_read({})` derives the recipient from the
 current active Auth session and requires current instance membership. Input has no
@@ -50,8 +50,8 @@ requirements explicitly. Their implementation remains pending. Public-profile,
 moderation and commercial branches stay excluded. Plain decline and decline with
 blocking must remain indistinguishable to the inviter.
 
-The recipient platform read is verified below. Next connect the budget sharing
-list and cancellation to scoped durable client state, then implement issuance,
+The recipient and budget sharing reads and durable cancellation state are verified
+below. Next implement issuance,
 responses, pending role changes, private blocking/notification effects, Personal/Shared
 transitions and retained UI. Copied expiring single-use joins, optional email, bulk responses, reset/recovery,
 closed signup and separate budget/instance/management authority remain required.
@@ -74,8 +74,8 @@ its acknowledgement. Explicit retry is bounded; no automatic retry is introduced
 
 The owner remains unmounted. Its actual caller must retire the supplied lifetime on
 account/group changes and connect personal realtime/foreground invalidation. It grants
-no invitation action or budget authority. Transactional commands and durable uncertain
-intent ownership are next, followed by the retained UI and join/reset workflows.
+no invitation action or budget authority. Cancellation ownership is verified below;
+other transactional commands, retained UI and join/reset workflows remain required.
 
 ## Pending invitation cancellation
 
@@ -162,8 +162,8 @@ Hosted 0178 adds only the hardened authenticated read; both exact privilege
 inventories and the hosted raw catalog include it. Prior migrations, local catalog,
 row structure, complete recovery column guard and backup content version are
 unchanged. See [executed list evidence](../plans/migration/evidence/07.1-sharing-invitations.md).
-Scoped list ownership, actual caller lifetime/realtime composition and retained UI
-are next; transport is verified below. This supplies the pending read portion of A040 without completing its UI or
+Scoped list ownership and transport are verified below; actual caller lifetime/
+realtime composition and retained UI remain required. This supplies the pending read portion of A040 without completing its UI or
 other invitation commands.
 
 ## Platform transport and cancellation storage
@@ -198,7 +198,41 @@ matching validated request key. The length bound protects storage parsing, not a
 commercial invitation quota.
 
 See [executed platform evidence](../plans/migration/evidence/07.1-invitation-platform.md).
-This dependency does not yet compose scoped list state or automatic durable mutation
-ownership. The next owner must persist before dispatch, retain unresolved outcomes,
-confirm historical receipts separately from fresh authorized state, preserve revision
-floors and retire actual caller lifetimes before the retained UI is mounted.
+Scoped ownership now composes these boundaries as described below.
+
+## Scoped sharing and durable cancellation ownership
+
+`createBudgetSharingInvitationsSession` captures strict immutable instance/user/budget
+scope and owns a bounded, deduplicated read. Observed and requested budget revision
+floors survive close and invalidation. Denial, errors and retirement clear private
+metadata. Reentrant publication cannot acknowledge a result below a newly announced
+floor. An empty authorized list is ready. This budget cursor is independent of the
+recipient inbox's personal cursor.
+
+`createBudgetInvitationCancelSession` owns exact commands, uncertain recovery and
+conflicts using the shared mutation pipeline. It persists before dispatch and admits
+new cancellation only from its current owner list. Server authority remains decisive.
+An uncertain entry blocks replacement for the same invitation; explicit retry uses
+the original request and expected version. Reload never automatically dispatches.
+Unknown outcomes and denied replays remain uncertain; server-confirmed initial refusal
+or a safe pre-dispatch deadline retires intent. Exact conflict drafts remain visible.
+
+Only an exact actor-bound receipt confirms past intent. It never supplies current
+permission or rows. A fresh authorized read runs after earlier reads drain and must
+meet the highest requested, observed or receipt budget revision. Current permission
+and saved sharing visibility come directly from that read, without comparing a
+personal budget-collection cursor. An old receipt cannot hide a newer invitation.
+Independent pending cancellations reconcile once saving entries settle.
+
+Pure optimistic presentation filters only an exact pending budget/invitation/version
+from a current owner list. Uncertain/reloaded intent does not hide current rows.
+Accepted membership is outside this state and remains untouched. Journal corruption
+and storage failures surface; cleanup failure never replaces a known commit, and
+cleanup can retry independently. Retirement clears in-memory private state while
+keeping unresolved durable intent recoverable.
+
+These owners remain unmounted. Actual callers must retire instance/user/budget
+lifetimes, connect budget realtime and foreground invalidation, and surface recovery,
+conflict and refresh failures through the shared translated UI. No automatic writes,
+new SQL grants, backup schema or frontend version changes are introduced. See
+[executed state evidence](../plans/migration/evidence/07.1-invitation-state.md).

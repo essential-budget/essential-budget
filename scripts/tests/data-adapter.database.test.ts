@@ -80,6 +80,7 @@ import { memoryStorage } from "../../packages/platform/tests/restore-setup-fixtu
 import { platformError } from "../../packages/core/src/errors.js";
 import { createBudgetCollection } from "../../packages/platform/src/budget-collection.js";
 import { createBrowserBudgetMemberJournal } from "../../packages/platform/src/budget-member-journal.js";
+import { createBudgetInvitationCancelSession } from "../../packages/platform/src/budget-invitation-cancel-session.js";
 import { createBrowserBudgetInvitationCancelJournal } from "../../packages/platform/src/budget-invitation-cancel-journal.js";
 import { createBudgetMemberMutationSession } from "../../packages/platform/src/budget-member-mutation-session.js";
 import { accountCommandSchema } from "../../packages/core/src/accounts.js";
@@ -3022,5 +3023,116 @@ it("runs every shared data method against actual committed SQL and independent f
   await expect(
     adapter.readBudgetSharingInvitations(session, invitationRequest),
   ).resolves.toMatchObject({ permission: "edit", invitations: [] });
+  {
+    const budgetId = id(20200),
+      target = id(20201);
+    await database.sql(`INSERT INTO public.budgets(id,name,currency) VALUES('${budgetId}','Synthetic cancellation recovery','USD');
+      INSERT INTO public.scope_revisions(kind,id) VALUES('budget','${budgetId}');
+      INSERT INTO public.budget_access(budget_id,user_id,role) VALUES('${budgetId}','${id(1)}','owner'),('${budgetId}','${id(4)}','owner'),('${budgetId}','${id(2)}','edit');
+      INSERT INTO public.invitations(id,token_digest,budget_id,budget_role,created_by,recipient_id,recipient_email,expires_at)
+        VALUES('${target}',encode(sha256(convert_to('synthetic-cancel-recovery-20201','UTF8')),'hex'),'${budgetId}','owner','${id(1)}','${id(2)}','recipient@example.invalid',CURRENT_TIMESTAMP+INTERVAL '1 day');`);
+    const command = {
+      command: "budget-invitation.cancel" as const,
+      requestId: id(20202),
+      budgetId,
+      invitationId: target,
+      expectedVersion: 1,
+    };
+    const lifetime = new AbortController();
+    const journal = createBrowserBudgetInvitationCancelJournal(
+      memoryStorage(),
+      "a".repeat(20),
+      session,
+      budgetId,
+    );
+    let loseReply = true;
+    const owner = createBudgetInvitationCancelSession({
+      context: session,
+      lifetime: lifetime.signal,
+      budgetId,
+      journal,
+      data: {
+        readBudgetSharingInvitations: adapter.readBudgetSharingInvitations,
+        async cancelBudgetInvitation(context, command, options) {
+          const result = await adapter.cancelBudgetInvitation(
+            context,
+            command,
+            options,
+          );
+          if (loseReply) {
+            loseReply = false;
+            throw platformError("transport_outcome_unknown");
+          }
+          return result;
+        },
+      },
+    });
+    try {
+      await owner.refresh();
+      expect(owner.getSnapshot()).toMatchObject({
+        status: "ready",
+        sharing: { permission: "owner", scopeRevision: 0 },
+        rows: [{ id: target, role: "owner" }],
+      });
+      await expect(owner.cancel(command)).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+      });
+      expect(owner.getSnapshot()).toMatchObject({
+        status: "ready",
+        sharing: { scopeRevision: 1 },
+        rows: [],
+        pending: [{ command, status: "uncertain" }],
+      });
+      expect(journal.read()).toEqual([command]);
+      await database.sql(`UPDATE public.budget_access SET role='edit',version=version+1 WHERE budget_id='${budgetId}' AND user_id='${id(1)}';
+        SELECT eb_private.fn_record_budget_change('${budgetId}',1,'upsert','${id(20204)}',ARRAY['${id(1)}'::uuid]);`);
+      await expect(owner.retry(command.requestId)).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+      });
+      expect(owner.getSnapshot()).toMatchObject({
+        status: "denied",
+        sharing: null,
+        rows: [],
+        pending: [
+          { command, status: "uncertain", retryError: { code: "denied" } },
+        ],
+      });
+      expect(journal.read()).toEqual([command]);
+      await database.sql(`UPDATE public.budgets SET share_details_visible_to_all=true,version=version+1 WHERE id='${budgetId}';
+        SELECT eb_private.fn_record_budget_change('${budgetId}',2,'upsert','${id(20205)}',ARRAY['${id(1)}'::uuid]);`);
+      await owner.refresh();
+      expect(owner.getSnapshot()).toMatchObject({
+        status: "ready",
+        sharing: { permission: "edit", scopeRevision: 3 },
+        rows: [],
+      });
+      await database.sql(`UPDATE public.budget_access SET role='owner',version=version+1 WHERE budget_id='${budgetId}' AND user_id='${id(1)}';
+        INSERT INTO public.invitations(id,token_digest,budget_id,budget_role,created_by,recipient_id,recipient_email,expires_at)
+          VALUES('${id(20203)}',encode(sha256(convert_to('synthetic-cancel-recovery-20203','UTF8')),'hex'),'${budgetId}','view','${id(1)}','${id(2)}','recipient@example.invalid',CURRENT_TIMESTAMP+INTERVAL '1 day');
+        SELECT eb_private.fn_record_budget_change('${budgetId}',2,'upsert','${id(20206)}',ARRAY['${id(1)}'::uuid]);`);
+      await expect(owner.retry(command.requestId)).resolves.toMatchObject({
+        scopeRevision: 1,
+        invitationVersion: 2,
+      });
+      expect(owner.getSnapshot()).toMatchObject({
+        status: "ready",
+        sharing: { permission: "owner", scopeRevision: 4 },
+        rows: [{ id: id(20203), version: 1 }],
+        pending: [],
+        refreshRequired: false,
+      });
+      expect(journal.read()).toEqual([]);
+      expect(
+        JSON.parse(
+          await database.sql(
+            `SELECT jsonb_build_array(role,version) FROM public.budget_access WHERE budget_id='${budgetId}' AND user_id='${id(2)}';`,
+          ),
+        ),
+      ).toEqual(["edit", 1]);
+    } finally {
+      owner.dispose();
+      lifetime.abort();
+    }
+  }
   scope.clear();
 });

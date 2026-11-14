@@ -1,5 +1,19 @@
 # Engineering inventory
 
+## Phase 07.1 scoped sharing and cancellation state
+
+`budget-sharing-invitations-session.ts` owns bounded budget-scoped reads and
+monotonic revision. `budget-invitation-cancel-session.ts` composes the existing
+pipeline, strict journal and authorized reader for durable recovery. Pure
+`budget-invitation-cancel-state.ts` owns detached optimistic pending-row filtering.
+Two new platform suites and expanded pure/SQL adapter tests cover lifecycle and
+independent committed readback. Five additions bring the inventory to **1,910 files**,
+including **306 pure files** at per-file four-metric 100% across **3,495 units**.
+**1,902 platform cases**, **82 SQL cases**, 125 components, seventeen static/build
+tasks and twenty mutation smoke cases pass. UI, SQL catalogs, dependencies, backup
+content and frontend versions stay unchanged. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-state.md).
+
 ## Phase 07.1 invitation transport and cancellation journal
 
 The existing operation enum, DataAdapter, hosted policy and native refusal paths

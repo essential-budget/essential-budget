@@ -8,6 +8,8 @@ import {
   type BudgetSharingInvitationsResult,
 } from "../src/budget-sharing-invitations.js";
 import { id } from "./fixtures.js";
+import { optimisticBudgetInvitationCancellations } from "../src/budget-invitation-cancel-state.js";
+import { budgetInvitationCancelCommandSchema } from "../src/budget-invitation-cancel.js";
 
 const request = { budgetId: id(20) };
 function result(): BudgetSharingInvitationsResult {
@@ -185,4 +187,68 @@ describe("budget-scoped pending sharing invitation contracts", () => {
       budgetSharingInvitationsSnapshot({ actorId: id(1) }),
     ).toThrow();
   });
+});
+
+const cancellation = budgetInvitationCancelCommandSchema.parse({
+  command: "budget-invitation.cancel",
+  requestId: id(1000),
+  budgetId: id(20),
+  invitationId: id(30),
+  expectedVersion: 1,
+});
+it("optimistically hides only the exact pending invitation version for an owner", () => {
+  const before = result();
+  before.invitations.push({
+    ...before.invitations[0]!,
+    id: id(31),
+    role: "owner",
+  });
+  const rows = optimisticBudgetInvitationCancellations(before, [cancellation]);
+  expect(rows.map((row) => row.id)).toEqual([id(31)]);
+  expect(Object.isFrozen(rows)).toBe(true);
+  expect(Object.isFrozen(rows[0])).toBe(true);
+  expect(before.invitations).toHaveLength(2);
+  expect(Object.isFrozen(before.invitations)).toBe(false);
+});
+it.each([
+  { ...cancellation, budgetId: id(90) },
+  { ...cancellation, invitationId: id(90) },
+  { ...cancellation, expectedVersion: 2 },
+])(
+  "ignores a cancellation from another budget, invitation or version",
+  (command) => {
+    expect(
+      optimisticBudgetInvitationCancellations(result(), [command]),
+    ).toEqual(result().invitations);
+  },
+);
+it("keeps visible nonowner sharing truthful even with pending old owner intent", () => {
+  const before = {
+    ...result(),
+    permission: "view",
+    shareDetailsVisibleToAll: true,
+  };
+  expect(
+    optimisticBudgetInvitationCancellations(before, [cancellation]),
+  ).toEqual(before.invitations);
+});
+it("preserves empty lists and no-command snapshots as detached frozen values", () => {
+  expect(
+    optimisticBudgetInvitationCancellations({ ...result(), invitations: [] }, [
+      cancellation,
+    ]),
+  ).toEqual([]);
+  const before = result(),
+    rows = optimisticBudgetInvitationCancellations(before, []);
+  expect(rows).toEqual(before.invitations);
+  expect(rows[0]).not.toBe(before.invitations[0]);
+  expect(Object.isFrozen(rows[0])).toBe(true);
+});
+it("validates untrusted sharing and cancellation input before presentation", () => {
+  expect(() => optimisticBudgetInvitationCancellations(null, [])).toThrow();
+  expect(() =>
+    optimisticBudgetInvitationCancellations(result(), [
+      { ...cancellation, expectedVersion: 0 },
+    ]),
+  ).toThrow();
 });
