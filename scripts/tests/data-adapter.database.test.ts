@@ -177,6 +177,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "backup.read": "fn_backup_read",
           "backup.mutate": "fn_backup_create",
           "backup.list": "fn_backup_list",
+          "backup.retained.list": "fn_retained_budgets_read",
           "backup.jobs": "fn_backup_jobs",
           "backup.download.mutate": "fn_backup_download",
           "backup.export.read": "fn_backup_download_metadata",
@@ -228,6 +229,9 @@ it("runs every shared data method against actual committed SQL and independent f
   await expect(
     adapter.readBudgetOwnership(session, { budgetId: budget }),
   ).resolves.toMatchObject({ budgetId: budget, version: 1, ownerCount: 2 });
+  await expect(
+    adapter.listRetainedBudgets(session, { limit: 5, cursor: null }),
+  ).resolves.toEqual({ budgets: [], nextCursor: null });
   const review = await adapter.readBudgetDeletionImpact(session, {
     budgetId: budget,
   });

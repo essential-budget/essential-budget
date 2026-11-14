@@ -138,6 +138,6 @@ describe("portable inventory against the actual hosted catalog", () => {
     }
     expect(
       verifyPortableSchemaInventory(inventory, await catalog()).tables,
-    ).toHaveLength(104);
+    ).toHaveLength(105);
   });
 });

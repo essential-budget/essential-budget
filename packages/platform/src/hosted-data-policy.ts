@@ -67,6 +67,7 @@ const rpcNames = {
   "backup.read": "fn_backup_read",
   "backup.mutate": "fn_backup_create",
   "backup.list": "fn_backup_list",
+  "backup.retained.list": "fn_retained_budgets_read",
   "backup.jobs": "fn_backup_jobs",
   "backup.download.mutate": "fn_backup_download",
   "backup.export.read": "fn_backup_download_metadata",

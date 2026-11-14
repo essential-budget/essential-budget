@@ -1,4 +1,7 @@
 import {
+  retainedBudgetsRequestSchema,
+  retainedBudgetsPageSchema,
+  matchesRetainedBudgetsPage,
   budgetDeletionRequestSchema,
   budgetDeletionImpactSchema,
   matchesBudgetDeletionImpact,
@@ -357,6 +360,11 @@ export function createDataAdapter(input: {
       if (
         operation === "account-deletion.read" &&
         !matchesAccountDeletionImpact(request, result.data)
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "backup.retained.list" &&
+        !matchesRetainedBudgetsPage(request, result.data)
       )
         throw platformError("retry_later");
       if (
@@ -1033,6 +1041,22 @@ export function createDataAdapter(input: {
         "account-deletion.read",
         parsed.data,
         accountDeletionImpactSchema,
+        options,
+      );
+    },
+    listRetainedBudgets(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = retainedBudgetsRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "backup.retained.list",
+        parsed.data,
+        retainedBudgetsPageSchema,
         options,
       );
     },

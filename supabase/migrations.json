@@ -955,6 +955,18 @@
       "scope": "shared",
       "file": "supabase/migrations/0159_budget_deletion_impact.sql",
       "sha256": "6b2c86713736ade057c193dc07d6499fa3d6d99f99e6fb8e11f03877e921cae3"
+    },
+    {
+      "id": "0160_budget_disposal_identity",
+      "scope": "shared",
+      "file": "supabase/migrations/0160_budget_disposal_identity.sql",
+      "sha256": "58e7e1606829dad56144c1542dc844ea2d20da1349cb9e8c8ee17bf468e285c8"
+    },
+    {
+      "id": "0161_retained_budget_recovery",
+      "scope": "hosted",
+      "file": "supabase/migrations/0161_retained_budget_recovery.sql",
+      "sha256": "29f70dc9b876c0f3b447495ec6bed3851b6c952baea12bd0546d3ee5eddb03d3"
     }
   ]
 }

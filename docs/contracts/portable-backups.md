@@ -1,5 +1,39 @@
 # Portable recovery sets
 
+## Recovery authority after budget disposal
+
+Shared migration 0160 adds a private operational disposal identity. The internal
+recorder requires the current authenticated sole owner, locks identity and parent,
+and captures the budget label/currency/version in the disposal transaction. The
+record has no live-budget foreign key, no application/service DML or helper grants,
+and is excluded from portable financial content. It is not a restored permission.
+The populated-disposal command will call it before parent removal; that command
+and its mounted confirmation are still pending.
+
+Hosted migration 0161 accepts current live ownership or that recorded deleting
+owner only after the live parent is absent. Every access still requires an active
+session and current instance membership. A historical generation creator, former
+member or unrelated administrator gains no access. A retained record never bypasses
+current ownership while a live parent exists. New backup creation continues to
+require live-budget ownership through its unchanged guard.
+
+Generation reads/listing, owned job listing, held-download begin/inspect/renew,
+export metadata and captured image/object byte predicates use this authority.
+Existing exact replay, expiry, release, publication and retirement protections stay
+in force. A former owner may release their own hold but cannot read its material.
+Deleting live rows must preserve generations, snapshot encrypted recovery material,
+files, image pins, publication descriptors and active hold protections.
+
+`listRetainedBudgets(context, { limit, cursor })` exposes only the current user's
+removed budgets with published logical generations outside retirement. Its stable
+SQL read returns labels, currency, deletion time and published-generation counts,
+ordered by deletion time then budget identifier descending. Bounded pages have
+strict correlated cursors. It returns no actor identifiers; invalid or discontinuous
+pages fail before publication and retired sessions cannot publish late results.
+The native capability remains deferred. This discovery API still needs its mounted
+recovery entry point. Catalog state and byte permission do not independently prove
+a recovered archive; see [executed evidence](../plans/migration/evidence/06.4-retained-budget-recovery.md).
+
 ## Report choices in explicit device capture and adoption
 
 Hosted migration 0153 carries validated chart choices through existing personal

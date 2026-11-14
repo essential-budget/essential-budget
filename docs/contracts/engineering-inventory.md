@@ -1,5 +1,19 @@
 # Engineering inventory
 
+## Retained-budget recovery authority and discovery in 06.4
+
+Inventory is **1,794 handwritten files**, including **292 pure files** with all
+four per-file coverage metrics at 100%. Shared/hosted migrations 0160/0161 add one
+private operational disposal identity, three private authority routines and one
+hosted discovery read, and update the existing backup read/download authority.
+All **3,170 units**, **1,573 platform integrations**, **112 distinct SQL cases/eight
+files**, **89 components**, **seventeen static/build tasks** and **twenty mutation
+smoke cases** pass across the documented runs. D1594/D1595 preserve fixture and
+catalog-count corrections. Portable inventory classifies 105 tables; content version
+3 and frontend 0.0.134 are unchanged. See
+[executed evidence](../plans/migration/evidence/06.4-retained-budget-recovery.md).
+Populated disposal and mounted recovery remain the next dependency.
+
 ## Authorized whole-budget deletion review in 06.4
 
 Inventory is **1,788 handwritten files**, including **291 pure files** with

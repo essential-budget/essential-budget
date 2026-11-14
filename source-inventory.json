@@ -7150,5 +7150,29 @@
   "supabase/migrations/0159_budget_deletion_impact.sql": {
     "kind": "effect",
     "reason": "Stable authorized whole-budget deletion review with financial and resource counts"
+  },
+  "packages/core/src/retained-budgets.ts": {
+    "kind": "pure",
+    "reason": "Retained-budget discovery schemas and exact cursor/order validation"
+  },
+  "packages/core/tests/retained-budgets.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test boundary"
+  },
+  "packages/platform/tests/retained-budgets.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test boundary"
+  },
+  "scripts/tests/retained-budget-recovery.database.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction retained-authority, recovery and discovery integration tests"
+  },
+  "supabase/migrations/0160_budget_disposal_identity.sql": {
+    "kind": "effect",
+    "reason": "Private transaction-bound disposal identity and current recovery authorization"
+  },
+  "supabase/migrations/0161_retained_budget_recovery.sql": {
+    "kind": "effect",
+    "reason": "Retained recovery discovery and current-owner download authorization"
   }
 }

@@ -658,6 +658,9 @@ export {
 
 export * from "@essential-budget/core/budget-ownership";
 export type {
+  RetainedBudget,
+  RetainedBudgetsRequest,
+  RetainedBudgetsPage,
   BudgetDeletionRequest,
   BudgetDeletionImpact,
 } from "@essential-budget/core";

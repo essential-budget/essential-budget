@@ -10,6 +10,14 @@ type DatabaseJson =
 export type Database = {
   eb_private: {
     Tables: {
+      budget_disposals: {
+        budget_id: string;
+        owner_user_id: string;
+        name: string;
+        currency: string;
+        version: string;
+        deleted_at: string;
+      };
       budget_guards: {
         budget_id: string;
         lock_revision: string;
@@ -152,6 +160,13 @@ export type Database = {
           family: string | null;
         };
         Returns: (string | null)[];
+      };
+      fn_budget_recovery_allowed: {
+        Args: {
+          target_budget: string | null;
+          actor: string | null;
+        };
+        Returns: boolean | null;
       };
       fn_category_command_input: {
         Args: {
@@ -538,6 +553,12 @@ export type Database = {
         };
         Returns: string | null;
       };
+      fn_record_budget_disposal: {
+        Args: {
+          target_budget: string | null;
+        };
+        Returns: undefined | null;
+      };
       fn_record_budget_entity_change: {
         Args: {
           target_budget_id: string | null;
@@ -563,6 +584,12 @@ export type Database = {
           target_transaction: string | null;
         };
         Returns: boolean | null;
+      };
+      fn_require_budget_recovery_owner: {
+        Args: {
+          target_budget: string | null;
+        };
+        Returns: string | null;
       };
       fn_require_mutation_actor: {
         Args: Record<string, never>;

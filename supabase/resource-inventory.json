@@ -319,6 +319,13 @@
       "scopeRule": "private-fenced-budget-owner",
       "test": "scripts/tests/backup-capacity.database.test.ts",
       "tables": ["backup_source_rows"]
+    },
+    {
+      "family": "budget-disposal-recovery",
+      "schema": "eb_private",
+      "scopeRule": "private-deleting-owner-recovery",
+      "test": "scripts/tests/retained-budget-recovery.database.test.ts",
+      "tables": ["budget_disposals"]
     }
   ],
   "functions": [
@@ -2001,6 +2008,26 @@
       "name": "eb_private.fn_flow_account_replacement_input",
       "test": "scripts/tests/flow-account-replacement.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_record_budget_disposal",
+      "test": "scripts/tests/retained-budget-recovery.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_budget_recovery_allowed",
+      "test": "scripts/tests/retained-budget-recovery.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_require_budget_recovery_owner",
+      "test": "scripts/tests/retained-budget-recovery.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_retained_budgets_read",
+      "test": "scripts/tests/retained-budget-recovery.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

@@ -1,5 +1,58 @@
 # Migration session checkpoint
 
+## Retained recovery verified; implement disposal transaction (2026-11-13)
+
+This dependency is based on **e7a3ad6**, branch **feature/schedule-timing**.
+Continuous website/PWA implementation remains in Phase 06.4. Versions are
+**0.0.134 / 0160 / 0161**, backup content version 3 unchanged. The
+[retained recovery dependency](evidence/06.4-retained-budget-recovery.md) passes
+**3,170 units**, **292 pure files/all four metrics at 100%**, **1,573 platform
+integrations**, **112 distinct SQL cases/eight files**, **89 components**,
+**seventeen static/build tasks** and **twenty mutation smoke cases** across the
+recorded runs. D1594/D1595 close with failed sources/logs and exact guard trace
+preserved. D1591/D1437 remain open; next unused ID is **D1596**.
+
+**Exact next action:** implement the reviewed populated-disposal transaction.
+Extend the current review/command contract with an authoritative fingerprint or
+revision for independently changing files, backup generations/pins, jobs/schedules
+and relevant operational resources. Root version and budget revision alone do not
+pin that state. Recheck current sole ownership and every reviewed dependency under
+the established identity/parent/resource locks, preserve exact original replay and
+rollback, and keep the legacy empty-only path protected until the new path passes.
+
+Call the new private `fn_record_budget_disposal` in that same transaction before
+removing the parent. Its authority record must roll back on any failure. Delete
+receipt postings before the parent (D1591), cancel/fence supported jobs using the
+existing settlement semantics, disable schedules, clean notifications, and queue
+orphan image cleanup transactionally while honoring backup and active-download
+pins. Preserve complete encrypted generations, snapshot recovery material, byte
+identities, personal credentials and unrelated budgets. Unsupported/uncertain
+external work stays protected. Do not weaken financial or backup guards.
+
+Recovery listing and byte authorization now accept only a current live owner or
+the recorded deleting owner when the live parent is absent. A historical creator
+cannot recover by provenance. New backup creation still requires a live budget.
+`listRetainedBudgets` is available at the platform boundary; it still needs its
+mounted entry and session/realtime lifecycle. The existing backup management UI
+reads live recovery keys, so adapt its retained mode deliberately rather than
+letting that read prevent discovery/download after deletion.
+
+Then mount complete English/Spanish disposal and retained-recovery flows with a
+frontend version advance, prove full SQL/resource rollback and archive/image
+recovery plus applicable hosted boundaries, and complete A078 grouped amount/
+paid-date fields and A116 manual History. Matching bulk Resolve stays in 09.4.
+Continue 06.5 and the remaining website/PWA dependencies. GCP and deferred desktop
+validation remain nonblocking. Remote/public/production actions remain developer-controlled.
+
+Use exact latest function definitions (download retirement protection is in 0062,
+not its earlier 0061 version). Keep runtime/test edits and graphs sequential, await
+actual process exit, build changed package exports before real-adapter SQL, classify
+new migrations, bind coverage immediately, preserve failures and retire bound
+one-shot scripts after commit. Discover filenames before reads and use fail-fast
+commands. The initial 110-case SQL run had two fixture/count failures; six unchanged
+files passed 86 cases, and the corrected two-file run passes 26, totaling 112
+unique cases. Do not describe that as one entirely successful 112-case invocation.
+
 ## Whole-budget review verified; continue retained recovery (2026-11-13)
 
 This dependency is based on **ef83dab**, branch **feature/schedule-timing**.

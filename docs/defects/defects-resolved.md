@@ -1,5 +1,27 @@
 # Resolved defects
 
+## D1595: Portable-schema negative control retains a stale total
+
+The first retained-recovery SQL run at `e7a3ad6` correctly rejects its synthetic
+unclassified table, but the final restored inventory assertion still expects 104
+tables. The classified disposal identity makes the actual total 105. Preserve
+`.local/retained-budget-recovery/database-first.log` and `portable-test-first.ts`.
+Update the explicit expected catalog total without weakening the negative control.
+
+Resolution (2026-11-13): The explicit expected total is now 105. All four portable-schema cases pass, including the original negative control rejecting an unclassified table. Original failed source, log and guard trace remain retained. See [executed evidence](../plans/migration/evidence/06.4-retained-budget-recovery.md).
+
+## D1594: Retained-authority fixture tries to leave a live budget ownerless
+
+The first retained-recovery SQL run at `e7a3ad6` refuses the live-parent fallback
+fixture before its authorization assertion. A disposable trace reports SQLSTATE
+`23514`, `EB_LAST_BUDGET_OWNER`: after recording the sole owner, the fixture tries
+to demote that final live owner. Preserve `.local/retained-budget-recovery/` receipts
+`database-first.log`, `recovery-test-first.ts` and `owner-guard` source/log/JSON.
+Add a replacement live owner before demotion and rerun the intended denial check;
+do not weaken the owner invariant or retained authority.
+
+Resolution (2026-11-13): The fixture now installs a replacement live owner before demoting the recorded owner. Current live ownership denies retained fallback as intended. All 22 retained-recovery SQL cases pass, including two additional retained-list/read and former-owner held-download checks. Original failed source, log and guard trace remain retained. See [executed evidence](../plans/migration/evidence/06.4-retained-budget-recovery.md).
+
 ## D1593: Disposal review migration omitted from source classification
 
 The first disposal-review static graph at `ef83dab` correctly rejected the new

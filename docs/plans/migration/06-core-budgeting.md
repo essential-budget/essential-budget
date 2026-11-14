@@ -1,5 +1,17 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.4 retained recovery dependency](evidence/06.4-retained-budget-recovery.md)
+now preserves current deleting-owner authority and exposes scoped, paginated
+retained-budget discovery. Existing holds, encrypted snapshot material, image pins
+and retirement protections remain enforced. All **3,170 units**, **292 pure files
+at four-metric 100%**, **1,573 platform integrations**, **112 distinct SQL cases/
+eight files**, **89 components**, **seventeen static/build tasks** and **twenty
+smoke cases** pass across the recorded runs. D1594/D1595 close with failed evidence
+preserved. Versions are **0.0.134 / 0160 / 0161**, backup content version 3. The
+populated-delete command and mounted recovery entry remain pending; continue their
+transactional implementation before A078/A116. D1591/D1437 remain open. Phase 06.4
+stays In progress, no whole acceptance row advances, and website/PWA work continues.
+
 The [06.4 whole-budget deletion review](evidence/06.4-budget-deletion-read.md)
 now returns owner-only financial/resource counts through strict shared schemas,
 a stable SQL snapshot and scoped adapter dispatch. All **3,148 units**, **291 pure
