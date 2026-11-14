@@ -1,5 +1,17 @@
 # Engineering inventory
 
+## Narrow flow-reference reads in 06.4
+
+Inventory is **1,782 handwritten files**. One new pure module and two test files
+add strict base-account/category selection over the existing complete authorized
+read. All **290 pure files** meet per-file four-metric 100% across **3,131 units**.
+All **1,551 platform integrations**, **39 SQL cases**, **89 components** and
+**twenty smoke cases** pass. No new RPC, dependency, migration, storage field,
+backup format or mounted UI change is added. See [contract](budget-contents.md#flows-selected-by-base-account-or-category)
+and [executed evidence](../plans/migration/evidence/06.4-flow-reference-read.md).
+D1586 corrects the bulk audit's populated-deletion overstatement; complete disposal
+remains an implementation dependency. Continuous website/PWA work continues.
+
 ## Durable account-reference replacement in 06.4
 
 Inventory is **1,779 handwritten files**. Four new test/fixture files verify the

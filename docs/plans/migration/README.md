@@ -1,10 +1,21 @@
 # Migration execution guide
 
+The [06.4 narrow flow-reference reads](evidence/06.4-flow-reference-read.md)
+now cover A091/A092 through the complete authorized collection and shared pure
+selection. All **3,131 units**, **290 pure files at per-file four-metric 100%**,
+**1,551 platform integrations**, **39 SQL cases/two files**, **89 components**,
+**seventeen static/build tasks** and **twenty smoke cases** pass. D1586 corrects
+populated-budget disposal to an explicit implementation gap; the empty-only guard
+remains. Continue independent concurrent flow-write assertions, complete disposal,
+A078 grouped fields and A116 manual History. D1437 stays open and matching remains
+in 09.4. Phase 06.4 is In progress; versions **0.0.134 / 0158 / 0155** are unchanged.
+No whole acceptance row advances; continuous website/PWA implementation continues.
+
 The [exact retained bulk mapping](evidence/06.4-bulk-behavior-mapping.md) audits
 all **nine T0088** and **sixteen T0111** cases against bound source and current
-contracts. A094/A095 are verified; narrow A091/A092 selection, exact independent
-multi-request readback, A078 grouped fields and remaining manual History work
-still require their explicit evidence. D1437 remains open; matching/confirmation
+contracts. A091/A092 and A094/A095 are verified; exact independent multi-request
+readback, populated-budget disposal, A078 grouped fields and remaining manual
+History work still require their explicit evidence. D1437 remains open; matching/confirmation
 stays with 09.4. This is a documentation audit, not a new passing runtime gate.
 Phase 06.4 remains In progress, with versions **0.0.134 / 0158 / 0155** unchanged.
 

@@ -1,5 +1,38 @@
 # Resolved defects
 
+## D1587: Final evidence binding miscounts a build dependency
+
+The final type-export follow-up passes all **15 tasks**, including the image-service
+build dependency, with **3 cached** in **22.263s**. The new evidence and private
+binding incorrectly expect fourteen tasks, causing the binding assertion to fail
+although the graph passes. Preserve `.local/flow-reference-read/bind-first.mjs`,
+`binding-first.log` and `static-final.log`. Correct the documented count from the
+actual graph and repeat binding; do not rerun or weaken successful runtime checks.
+
+Resolution (2026-11-13): The evidence and binding now require the actual fifteen
+tasks, including the image-service dependency. The preserved graph remains the
+executed result. Formatting, source/coverage/artifact binding and exact-file review
+pass after correction. No runtime implementation or test expectation changed.
+
+## D1586: Bulk behavior audit overstates populated-budget deletion support
+
+The T0111 case 14 mapping says existing `budget.delete` owns reviewed deletion
+and database cascade. The current data-boundary contract explicitly limits that
+command to empty budgets, and `budget-commands.database.test.ts` asserts
+`EB_DEPENDENCY_CONFLICT` for content or jobs until the complete disposal protocol
+exists. The audit's wording incorrectly suggests populated deletion is already
+implemented and needs only stronger readback. No populated-deletion test passed
+and no whole acceptance row advanced. Correct the mapping and continuation notes,
+retain the existing protection, and keep complete disposal as an implementation
+dependency rather than relaxing it to satisfy a retained transport assertion.
+
+Resolution (2026-11-13): The exact mapping now states populated disposal is
+unimplemented and requires its own protocol and evidence. Current status and the
+resumption checkpoint retain that dependency and the existing empty-only safety
+guard. No cascade pass or whole acceptance completion is claimed. The original
+finding is preserved here; no production constraint was changed. See
+[narrow-read evidence](../plans/migration/evidence/06.4-flow-reference-read.md).
+
 ## D1585: History restoration regression assumes changed references may reopen
 
 Two added account-replacement controls expect frozen History to reopen after its

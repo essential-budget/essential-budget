@@ -7114,5 +7114,17 @@
   "packages/platform/tests/flow-account-adapter.integration.test.ts": {
     "kind": "test",
     "reason": "Strict account replacement dispatch and receipt validation with native capability refusal before credentials or IPC."
+  },
+  "packages/core/src/flow-reference-read.ts": {
+    "kind": "pure",
+    "reason": "Strict base-reference query and complete authorized collection selection; all four unit-coverage metrics apply."
+  },
+  "packages/core/tests/flow-reference-read.unit.test.ts": {
+    "kind": "test",
+    "reason": "Exact primary-account and base-category selection, complete validation, order and detached ownership checks."
+  },
+  "packages/platform/tests/flow-reference-read.integration.test.ts": {
+    "kind": "test",
+    "reason": "Authorized flow selection, strict request and response boundaries, cancellation, bounded retry and native refusal."
   }
 }

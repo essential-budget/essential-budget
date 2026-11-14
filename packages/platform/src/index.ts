@@ -324,6 +324,8 @@ export {
   type FlowScheduleRemovalReview,
   type FlowEntity,
   type FlowListResult,
+  type FlowReferenceRequest,
+  type FlowReferenceList,
   type FlowMutationResult,
   type ScheduleEntity,
   transactionCommandSchema,

@@ -1,5 +1,46 @@
 # Migration session checkpoint
 
+## Narrow flow-reference reads verified; continue independent writes (2026-11-13)
+
+This dependency is based on **a547420** on **feature/schedule-timing**. Continuous
+website/PWA implementation remains active in Phase 06.4. Versions remain
+**0.0.134 / 0158 / 0155**. See [executed evidence](evidence/06.4-flow-reference-read.md)
+for strict A091/A092 selection, complete validation, scope lifecycle and actual
+SQL readback. All **3,131 units**, **290 pure files at per-file four-metric 100%**,
+**1,551 integrations**, **39 SQL cases**, **89 components**, **seventeen static/build
+tasks** and **twenty smoke cases** pass. No whole acceptance row advances.
+D1586 corrects the populated-budget deletion mapping. D1587 corrects the final
+binding task count to fifteen; next unused ID is **D1588**.
+D1437 remains open.
+
+**Exact next action:** complete T0088's independent concurrent flow account/category
+updates and individual deletions against actual SQL. Require every setup row and
+expected result, independent final references, complete preserved financial state
+and exact replay. These requests are not one atomic batch. Current `flow.delete`
+pins the whole budget revision, so concurrent reviewed deletions may conflict;
+retain that guard and explicitly verify fresh-review continuation rather than
+silently rebasing a submitted request. Existing complete flow/category ordering
+and invalid/empty movement preparation keep their established contracts.
+
+The current `budget.delete` only deletes empty budgets. Populated deletion and
+complete disposal remain implementation work, including external resources/jobs,
+co-owner/version checks, dependent rows and unrelated-budget preservation. Do not
+relax that guard or count T0111 case 14 as covered by inaccessible readback. Inspect
+existing disposal protocols before designing the remaining command.
+
+Then complete A078 grouped amount/paid-date changes after inspecting actual
+batch-upsert consumers and A116 manual History after its retained contract. The
+existing `occurrence.move` only sets pay-on date/rank. A063 accepts matched
+transactions and remains owned by 09.4; an absent endpoint tolerated by T0088 does
+not establish a new manual-batch product. Keep D1437 open until exact supported
+consumer/financial/permission outcomes are established.
+
+Continue remaining 06.4 requirements, then 06.5 and subsequent website/PWA work.
+GCP and deferred desktop validation remain nonblocking. Keep runtime/test edits,
+graphs and generated-output readers sequential; retire bound one-shot scripts
+after commit. Checkpoints and commits are continuation points. Remote actions,
+public hosting and production remain developer-controlled.
+
 ## Exact bulk mapping audited; continue narrow reads and grouped fields (2026-11-13)
 
 Implementation is based on **ceb89c8** on **feature/schedule-timing**. Continuous

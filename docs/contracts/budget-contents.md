@@ -191,6 +191,30 @@ and scoped to the replacement device. No new archive format or public RPC is add
 Occurrence editing, resolution and historical screens, plus their dependent
 toolbar actions, remain subsequent dependencies; this does not complete Planner parity.
 
+## Flows selected by base account or category
+
+`listFlowReferences(context, { budgetId, reference: { kind, id } })` accepts
+`account` or `category` and a strict identifier. It uses the existing authorized
+`flow.list` transport with only `{ budgetId }`, validates the complete response,
+and then selects exact base references through shared pure code. An account query
+matches the primary `accountId` only; incoming transfer accounts are excluded.
+A category query matches only `categoryId`, excluding descendants and occurrence
+overrides. A valid missing or foreign reference produces an empty selection in
+the authorized budget. Denied budget access remains a distinct error.
+
+The result preserves permission, scope revision, complete schedules/closed markers
+and the collection's established numeric-rank/identifier order. It adds the exact
+`reference` descriptor so a partial result fails the canonical complete-collection
+schema. Request, row and returned descriptor ownership are detached. Invalid rows
+anywhere in the original collection cause failure, including rows that would not
+match the filter. Selection runs within the existing response-validation boundary,
+with its session lease, cancellation, bounded deadline and guaranteed cleanup.
+
+No new RPC, database migration, storage field or collection owner is introduced.
+Deferred native reads retain explicit capability refusal before dispatch. This
+implements A091/A092's shared read boundary, not a new mounted control or packaged
+native support. See [executed evidence](../plans/migration/evidence/06.4-flow-reference-read.md).
+
 ## Independent financial collections
 
 The platform exposes `listAccounts`, `listCategories` and `listFlows` for the

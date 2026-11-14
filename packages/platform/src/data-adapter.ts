@@ -1,4 +1,6 @@
 import {
+  flowReferenceRequestSchema,
+  flowReferenceListSchema,
   historySearchRequestSchema,
   historySearchPageSchema,
   matchesHistorySearchPage,
@@ -844,6 +846,22 @@ export function createDataAdapter(input: {
         "flow.list",
         parsed.data,
         flowListResultSchema,
+        options,
+      );
+    },
+    listFlowReferences(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = flowReferenceRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "flow.list",
+        { budgetId: parsed.data.budgetId },
+        flowReferenceListSchema(parsed.data),
         options,
       );
     },

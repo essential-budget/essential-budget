@@ -10,6 +10,11 @@ import {
   destination as accountReplacementDestination,
   otherAccount as accountReplacementOther,
   unchangedSnapshot as accountReplacementStableSnapshot,
+  snapshot as accountReplacementSnapshot,
+  flow as accountReplacementFlow,
+  secondFlow as accountReplacementSecondFlow,
+  unrelatedFlow as accountReplacementUnrelatedFlow,
+  transferFlow as accountReplacementTransferFlow,
 } from "./flow-account-replacement-fixture.js";
 import {
   flowCategoryReplacementIntent,
@@ -2194,6 +2199,87 @@ it("runs every shared data method against actual committed SQL and independent f
     INSERT INTO public.budget_access(budget_id,user_id,role) VALUES('${accountReplacementBudget}','${id(1)}','owner');
     INSERT INTO public.scope_revisions(kind,id) VALUES('budget','${accountReplacementBudget}');
     ${isolatedAccountReplacementSeed} COMMIT;`);
+  const beforeReferenceReads: unknown = JSON.parse(
+    await database.sql(`SELECT ${accountReplacementSnapshot}`),
+  );
+  const completeReferenceFlows = await adapter.listFlows(session, {
+    budgetId: accountReplacementBudget,
+  });
+  for (const { reference, expectedIds, column } of [
+    {
+      reference: {
+        kind: "account",
+        id: accountReplacementId(accountReplacementSource),
+      },
+      expectedIds: [accountReplacementFlow, accountReplacementSecondFlow].map(
+        accountReplacementId,
+      ),
+      column: "account_id",
+    },
+    {
+      reference: {
+        kind: "account",
+        id: accountReplacementId(accountReplacementOther),
+      },
+      expectedIds: [
+        accountReplacementUnrelatedFlow,
+        accountReplacementTransferFlow,
+      ].map(accountReplacementId),
+      column: "account_id",
+    },
+    {
+      reference: {
+        kind: "category",
+        id: accountReplacementId(replacementSource),
+      },
+      expectedIds: [accountReplacementFlow, accountReplacementSecondFlow].map(
+        accountReplacementId,
+      ),
+      column: "category_id",
+    },
+    {
+      reference: { kind: "account", id: result.accountId },
+      expectedIds: [],
+      column: "account_id",
+    },
+    {
+      reference: { kind: "category", id: id(39999) },
+      expectedIds: [],
+      column: "category_id",
+    },
+  ]) {
+    const selected = await adapter.listFlowReferences(session, {
+      budgetId: accountReplacementBudget,
+      reference,
+    });
+    expect(selected).toEqual({
+      ...completeReferenceFlows,
+      reference,
+      items: expectedIds.map((target) =>
+        completeReferenceFlows.items.find((flow) => flow.id === target),
+      ),
+    });
+    expect(selected.items.map((flow) => flow.id)).toEqual(expectedIds);
+    const storedIds: unknown = JSON.parse(
+      await database.sql(
+        `SELECT COALESCE(jsonb_agg(id ORDER BY sort_order,id),'[]'::jsonb)
+       FROM public.flows WHERE budget_id='${accountReplacementBudget}' AND ${column}='${reference.id}';`,
+      ),
+    );
+    expect(storedIds).toEqual(expectedIds);
+  }
+  await expect(
+    adapter.listFlowReferences(session, {
+      budgetId: id(39999),
+      reference: {
+        kind: "account",
+        id: accountReplacementId(accountReplacementSource),
+      },
+    }),
+  ).rejects.toMatchObject({ code: "denied" });
+  expect(
+    JSON.parse(await database.sql(`SELECT ${accountReplacementSnapshot}`)),
+  ).toEqual(beforeReferenceReads);
   for (const empty of [false, true]) {
     const before = await adapter.readBudgetOccurrences(session, {
       budgetId: accountReplacementBudget,
