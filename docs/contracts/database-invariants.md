@@ -177,7 +177,8 @@ original schedule/position cannot change. Deleting live flows, schedules,
 accounts or categories preserves stored labels, amounts and historical occurrence
 IDs. Migration `0022` extends that retention proof with complete snapshot checks
 and a typed mapper below. The resolution/restoration boundary is described below;
-arbitrary manual history editing remains pending.
+scheduled manual History creation uses the resolution/skip boundary below. The
+A116 audit establishes no independent free-form History editing operation.
 
 A source identity can outlive its transaction. While linked, deferred composite
 foreign keys require both directions to identify the same pair at commit, and
@@ -212,10 +213,11 @@ entity, explicit nulls, exact safe money, ISO dates, UTC millisecond timestamps
 and ordered transaction IDs. It returns no row for a foreign budget or unknown
 history ID. Database fixtures parse its actual result with `historyEntitySchema`,
 including a non-UTC session and non-ISO database date display. The mapper has no
-client execution grant and does not authorize access by itself. Future callers
-must authenticate and authorize within the same transaction. Authorized reads,
-arbitrary manual history edits remain pending. The resolution/restoration
-boundary below adds scoped history creation, reversal, versions and receipts.
+client execution grant and does not authorize access by itself. Callers must
+authenticate and authorize within the same transaction. Authorized
+History reads and the resolution/restoration boundary below provide scoped
+scheduled History creation, reversal, versions and receipts. See the
+[A116 operation audit](../plans/migration/evidence/06.4-history-creation-audit.md).
 
 ## Authorized budget metadata commands
 

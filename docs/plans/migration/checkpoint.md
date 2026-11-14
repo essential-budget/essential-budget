@@ -1,5 +1,41 @@
 # Migration session checkpoint
 
+## Active 06.5: Home and shared settings (2026-11-14)
+
+Based on **9676fb01**, branch **feature/schedule-timing**. Versions remain
+**0.0.135 / 0166 / 0164**, backup content version 3. The
+[A116 audit and local 06.4 transition review](evidence/06.4-history-creation-audit.md)
+pass 164 SQL cases/four files. Source-bound prior unit/platform/component/smoke
+evidence is carried explicitly; no new runtime, UI or test source changed here.
+D1609 is resolved with original findings preserved. D1605/D1437 and unrelated
+findings remain open; next unused ID **D1610**.
+
+**Exact next action:** audit the approved reference Home dashboard and personal
+settings against current `SessionHome` and shared preferences. Discover actual
+callers/contracts and retained regression IDs before implementing. Port retained
+layout/SASS/behavior, including balance-change notifications; derive aggregates
+with shared pure functions and start independent authorized reads concurrently.
+Scope lifetime, cache, subscriptions and stale responses to instance/user/budget.
+Keep later-feature placeholders honest and disabled where specified. Advance the
+frontend version for shipped UI, translate English/Spanish as implemented, and
+verify pure coverage, component/integration/SQL/browser behavior, responsive visuals
+and mutation smoke. Continue directly through the website/PWA dependencies.
+
+A116 creates resolved/deleted History for a known schedule position. It shares the
+reference repository operation used by Resolve Event/Delete Event; its adapter
+wrapper adds no separate mounted creation screen. Existing resolution/skip SQL,
+durable ownership and Planner actions preserve that operation with server-derived
+financial values. T0305's complete-parent refetch, transfer guard and payment
+archival map to actual current tests. A078 grouped fields/recovery and the other
+06.4 mapped local requirements are verified. Receipt/import/matching lifecycle
+extensions retain phases 08/09; D1437 is not a new manual bulk product requirement.
+
+No whole mixed-platform acceptance row advances. Existing hosted deployment,
+physical/device and native/release evidence stays separate; GCP/desktop do not block
+website/PWA implementation. Continue sequential runtime edits and verification,
+await actual exits, retain failed receipts, bind exact sources and retire committed
+one-shot scripts. Default local tests must not load hosted credentials.
+
 ## Grouped planning ownership verified; continue manual History audit (2026-11-14)
 
 Based on **3dc24984**, branch **feature/schedule-timing**. Phase 06.4 remains In

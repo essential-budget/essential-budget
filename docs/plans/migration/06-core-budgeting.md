@@ -1,5 +1,15 @@
 # Phase 06: Core budgeting and onboarding
 
+The [manual History audit and 06.4 review](evidence/06.4-history-creation-audit.md)
+map A116 precisely to existing scheduled Resolve/Delete behavior. Fresh **164 SQL
+cases/four files** pass; D1609 corrects the inaccurate independent-editor gap with
+original findings preserved. Local website/PWA 06.4 implementation and mappings
+are verified. **Active work is now 06.5: Home and shared settings.** Continue its
+retained dashboard, aggregates, balance-change notification and personal settings
+through the existing platform boundary. Versions remain **0.0.135 / 0166 / 0164**.
+Phase 06 remains In progress; no whole acceptance row advances. Hosted/device/release and
+later receipt/matching obligations keep their existing owners.
+
 The [durable grouped planning owner](evidence/06.4-occurrence-batch-ownership.md)
 now journals original batches, validates entire receipts and recovers exact requests
 after lost replies and newer reads. All **3,283 units**, **295 pure files at four-metric
@@ -1500,16 +1510,14 @@ touch and keyboard ordering controls, then category replacement deletion and
 first-empty financial navigation. Phase 06.2/Phase 06 remain In progress; GCP and
 deferred desktop validation are not website/PWA prerequisites.
 
-Status: In progress for website/PWA slice 06.2; the 06.1 welcome checkpoint is verified. The
-[Phase 05 website dependency review](evidence/05-web-dependencies.md) permits
-continued onboarding/core-feature work over the implemented shared and hosted
-02–05 boundaries. Native parity and final production/upgrade gates remain open;
-the developer-directed website-first track does not require GCP or deferred
-desktop validation. The [explicit sample transaction](evidence/06.1-onboarding-sample.md) and
-[persisted welcome](evidence/06.1-welcome.md) are implemented. Scoped SQL, platform,
-unit, retained visual, native onboarding, Auth/modal and mutation smoke checks
-pass. Continue directly into 06.2 budget/account/category consumers. Mixed-platform 06.1/R18 retain deferred local recovery obligations;
-no complete Phase 06 or release acceptance is inferred.
+Status: In progress for website/PWA slice **06.5 Home and shared settings**.
+Local 06.1–06.4 implementation checkpoints are verified in their documented scopes;
+the [06.4 transition review](evidence/06.4-history-creation-audit.md) closes the
+remaining A078/A116 mapping work. Continue the retained Home dashboard, concurrent
+aggregate reads, balance-change notification behavior and personal settings.
+Mixed-platform recovery, device/hosted deployment and final production/upgrade
+acceptance remain open. GCP and deferred desktop validation are not website/PWA
+prerequisites. No complete Phase 06 or release acceptance is inferred.
 
 Decisions: L8, L15, L34, L36-L37, L40-L42, L46. Evidence: R5-R6, R16-R18, R20, R23, R28, R32.
 

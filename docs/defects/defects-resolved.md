@@ -1,5 +1,33 @@
 # Resolved defects
 
+## D1609: A116 planning labels imply an unverified independent History feature
+
+The latest 06.4 checkpoints repeatedly call A116 "manual History creation" an
+implementation gap, and older boundary/invariant notes say "arbitrary manual
+history editing remains pending." Read-only inspection establishes that A116's
+POST route accepts an identified flow/schedule/position and only resolved/deleted
+status. It delegates to the same repository operation as Resolve Event and Delete
+Event. Its client wrapper has no additional mounted production caller in the
+inspected source. T0305 verifies a complete authorized parent refetch after that
+operation, plus transfer refusal and transaction archival.
+
+The current implementation already exposes occurrence resolve/skip, exact original
+ownership, complete committed parents and History, authoritative balance effects
+and manual payment archival. Audit the exact assertions and current SQL evidence
+before closing this mapping. Do not infer a free-form History editor or mark
+receipt/import lifecycle behavior complete; those retain their later phase owners.
+Preserve the original planning claims and source hashes under
+`.local/history-creation-audit/` while correcting the documented scope.
+
+Resolution (2026-11-14): Exact route/schema/repository/client inspection and T0305's
+original digest establish that A116 is scheduled occurrence resolution/deletion.
+Existing `occurrence.resolve`/`occurrence.skip` and their complete committed receipts
+preserve that operation. Fresh resolution, History and flow-guard SQL passes all
+164 cases across four files. Correct the inventory/boundary wording and continue
+06.5; no new free-form editor or duplicate financial path is required by A116.
+Receipt/import lifecycles retain their later owners. Original findings and planning
+snapshots remain preserved. See [executed audit](../plans/migration/evidence/06.4-history-creation-audit.md).
+
 ## D1608: Composed batch fixtures collide on unique account and category names
 
 The first batch-write SQL graph passes 59 cases and fails 62 (57.76s test run,

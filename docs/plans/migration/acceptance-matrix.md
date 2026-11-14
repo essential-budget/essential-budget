@@ -1,5 +1,15 @@
 # Acceptance and evidence matrix
 
+The [manual History audit and 06.4 review](evidence/06.4-history-creation-audit.md)
+map A116 precisely to existing scheduled Resolve/Delete behavior. Fresh **164 SQL
+cases/four files** pass; D1609 corrects the inaccurate independent-editor gap with
+original findings preserved. Local website/PWA 06.4 implementation and mappings
+are verified. **Active work is now 06.5: Home and shared settings.** Continue its
+retained dashboard, aggregates, balance-change notification and personal settings
+through the existing platform boundary. Versions remain **0.0.135 / 0166 / 0164**.
+Phase 06 remains In progress; no whole acceptance row advances. Hosted/device/release and
+later receipt/matching obligations keep their existing owners.
+
 The [durable grouped planning owner](evidence/06.4-occurrence-batch-ownership.md)
 now journals original batches, validates entire receipts and recovers exact requests
 after lost replies and newer reads. All **3,283 units**, **295 pure files at four-metric

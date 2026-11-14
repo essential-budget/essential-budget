@@ -461,9 +461,11 @@ One positive scope revision and request ID identify the whole committed result.
 
 The [manual financial invariant contract](database-invariants.md#authorized-manual-transactions)
 defines current permission, authoritative context, exact deltas and totals,
-protected rows, replay and rollback. This scoped API handles open occurrences;
-manual history editing, receipt/import editing, atomic
-collection editing, bulk operations, adapters and feature reads remain pending.
+protected rows, replay and rollback. This scoped API handles open occurrences. Scheduled manual History creation uses
+`occurrence.resolve`/`occurrence.skip` through the existing resolution boundary;
+[A116](../plans/migration/evidence/06.4-history-creation-audit.md) establishes that
+operation. Receipt/import-specific editing and matching retain phases 08/09.
+Later sections record implemented combined Save, grouped writes, adapters and reads.
 
 ## Mapper and consumer verification
 

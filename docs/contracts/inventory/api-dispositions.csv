@@ -114,7 +114,7 @@ A112,history,GET,/budgets/:budgetId/history/flow/:flowId,adapt,06,budgeting,Auth
 A113,history,GET,/budgets/:budgetId/history/chart,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
 A114,history,GET,/budgets/:budgetId/history/year/:year,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
 A115,history,GET,/budgets/:budgetId/history/date-range,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
-A116,history,POST,/budgets/:budgetId/history,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A116,history,POST,/budgets/:budgetId/history,adapt,06,budgeting,Scheduled History creation maps to occurrence.resolve/skip and complete committed receipts; A116 audit verifies local behavior; receipt/import lifecycles retain later owners
 A117,history,GET,/budgets/:budgetId/history/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
 A118,history,POST,/budgets/:budgetId/history/:id/undo,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
 A119,history,DELETE,/budgets/:budgetId/history/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
