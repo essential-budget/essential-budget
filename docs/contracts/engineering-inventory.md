@@ -1,5 +1,18 @@
 # Engineering inventory
 
+## Atomic account-reference replacement in 06.4
+
+Inventory is **1,771 handwritten files**. One new pure module owns strict wire
+contracts; one shared migration owns authoritative financial effects; four new
+test/fixture files remain non-production. All **287 pure TypeScript files** meet
+per-file four-metric 100% across **3,052 units**. All **358 distinct SQL cases**,
+**1,504 platform integrations**, **89 components** and **twenty smoke cases** pass.
+Existing posting/balance helpers are reused. No dependency, stored field, backup
+format or mounted UI change is added. Versions are **0.0.134 / 0158 / 0155**.
+See [contract](flow-account-replacement.md) and
+[executed evidence](../plans/migration/evidence/06.4-flow-account-replacement-sql.md).
+Continue complete original intent and scoped client ownership.
+
 ## Durable bulk category replacement in 06.4
 
 Inventory is **1,765 handwritten files**. Four new test/fixture files are

@@ -1,5 +1,81 @@
 # Resolved defects
 
+## D1585: History restoration regression assumes changed references may reopen
+
+Two added account-replacement controls expect frozen History to reopen after its
+inherited account changes. The current History Undo contract intentionally blocks
+changed financial references in both the shared readiness check and authoritative
+SQL. The run passes **69 cases** and fails those two expectations with
+`23503 EB_DEPENDENCY_CONFLICT`: **54.33s**, one uncached graph task in **54.623s**.
+Preserve `.local/flow-account-sql/database-current.log`. Verify that refusal rolls
+back the complete state, then separately verify successful restoration and later
+reversal when a preexisting explicit override retains the original account. Do
+not remove or relax the existing reference guard.
+
+Resolution (2026-11-13): The controls now assert the existing changed-reference
+refusal and complete rollback, and separately establish successful restoration and
+reversal with a preexisting original-account override. All 73 final account-replacement SQL cases,
+3,052 units and the 287-file per-file four-metric 100% coverage gate pass.
+Static/build, platform, SQL regression and mutation smoke gates also pass. The
+original failure remains recorded; no production constraint or deadline is
+weakened. See [account replacement evidence](../plans/migration/evidence/06.4-flow-account-replacement-sql.md).
+
+## D1584: Foreign-budget receipt fixture leaves child schedules in the original budget
+
+The first account-replacement coverage run passes **3,051 units** and fails one
+new correlation control. That control changes the result parents and accounts to
+a foreign budget but leaves nested schedule budgets unchanged, so strict entity
+validation correctly rejects it before the intended command-correlation check.
+Preserve `.local/flow-account-sql/coverage-first.log`: **36.09s**, two successful
+of three uncached graph tasks in **42.986s**. Move the synthetic child schedules
+with their parent to keep the deliberately foreign receipt internally valid;
+retain the expected cross-budget rejection and repeat coverage and typing.
+
+Resolution (2026-11-13): The deliberately foreign receipt now moves nested
+schedule budgets with their parent, keeping strict entity validation successful
+while command correlation correctly refuses the foreign budget. All 73 final account-replacement SQL cases,
+3,052 units and the 287-file per-file four-metric 100% coverage gate pass.
+Static/build, platform, SQL regression and mutation smoke gates also pass. The
+original failure remains recorded; no production constraint or deadline is
+weakened. See [account replacement evidence](../plans/migration/evidence/06.4-flow-account-replacement-sql.md).
+
+## D1583: Protected source-identity fixture omits the reciprocal transaction link
+
+After supplying the durable namespace, the combined account-replacement run
+passes **64 cases** and fails the same protected-link setup on
+`fk_source_identities_transaction`. The current schema requires the identity and
+transaction to name each other. Preserve
+`.local/flow-account-sql/database-second.log`: **53.46s**, one uncached graph task
+in **53.735s**. All fourteen concurrency cases pass. Build both sides using the
+existing deferred constraints, make them immediate before the command, and retain
+the exact dependency refusal and whole-state rollback assertion.
+
+Resolution (2026-11-13): The synthetic source identity and transaction now
+reference each other under the existing deferred constraints, made immediate
+before the protected-link refusal and whole-state rollback assertion. All 73 final account-replacement SQL cases,
+3,052 units and the 287-file per-file four-metric 100% coverage gate pass.
+Static/build, platform, SQL regression and mutation smoke gates also pass. The
+original failure remains recorded; no production constraint or deadline is
+weakened. See [account replacement evidence](../plans/migration/evidence/06.4-flow-account-replacement-sql.md).
+
+## D1582: Account-replacement source-identity fixture omits its durable namespace
+
+The first account-replacement SQL run passes **50 cases** and fails one setup
+before reaching the protected-link assertion. The synthetic source identity omits
+required `source_account_key`, which was added by the banking schema migration.
+The database reports a not-null violation. Preserve
+`.local/flow-account-sql/database-first.log`: **14.44s**, one uncached graph task
+in **14.717s**. Populate the existing durable namespace field, preserve the
+protected-link refusal and complete rollback assertion, and rerun the tests.
+
+Resolution (2026-11-13): The synthetic source identity now supplies its required
+durable namespace. The subsequent reciprocal-link setup failure is preserved
+separately under D1583 and corrected before the final passing run. All 73 final account-replacement SQL cases,
+3,052 units and the 287-file per-file four-metric 100% coverage gate pass.
+Static/build, platform, SQL regression and mutation smoke gates also pass. The
+original failure remains recorded; no production constraint or deadline is
+weakened. See [account replacement evidence](../plans/migration/evidence/06.4-flow-account-replacement-sql.md).
+
 ## D1581: Replacement fixture overwrites a date without narrowing its schedule kind
 
 The first category-owner static graph reports **14 successful of 17 tasks** in

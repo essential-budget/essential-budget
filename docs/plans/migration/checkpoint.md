@@ -1,5 +1,55 @@
 # Migration session checkpoint
 
+## Atomic account replacement verified; continue original intent and ownership (2026-11-13)
+
+Implementation is based on **41ae710** on **feature/schedule-timing**. Continuous
+website/PWA work remains active in Phase 06.4. Frontend/shared/hosted versions are
+**0.0.134 / 0158 / 0155**. Durable category replacement is committed at **41ae710**;
+its SQL dependency is **2126110**.
+
+The [account SQL evidence](evidence/06.4-flow-account-replacement-sql.md) records
+**73 new SQL cases/two files** and **285 existing regressions/nine files**,
+**3,052 units/262 files**, **287 pure files at per-file four-metric 100%**,
+**1,504 platform integrations/130 files**, **89 components**, **seventeen static/
+build tasks** and **twenty smoke cases**. Inventory is **1,771 handwritten files**.
+D1582 through D1585 close with all original failures retained. Next unused
+defect is **D1586**. Exact source, coverage, reference, artifact, command and local
+commit receipts are under `.local/flow-account-sql/`.
+
+**Exact next action:** record this verified A094 SQL/wire dependency locally,
+then prepare complete original intent for `flow.replaceAccount`. Search existing
+occurrence posting/baseline and combined Save correlation helpers before adding
+policy. Capture only the necessary complete parent and posting originals,
+including explicit overrides and live payment context, and keep them out of RPC
+input. Require exact affected parent membership, successor versions, unchanged
+parent content except authorized references/update metadata, and exact net changed
+account membership without inventing account balances. Preserve existing protected
+posting rules and valid empty batches. Basic command correlation is insufficient
+for full original-set ownership.
+
+Then add `flow-account-replacement.mutate`, shared adapter dispatch through
+`fn_flow_account_replace`, and the existing scoped occurrence owner/journal.
+Retain exact uncertain requests after disposal and newer reads, serialize affected
+same-budget writes, require fresh review after definitive conflict, and reload
+complete state after nonempty and empty commits. A reload failure must not turn a
+committed mutation into uncertainty. Respect deferred native capabilities before
+credentials/IPC and verify actual SQL round trips through the owner.
+
+The SQL already replaces both base primary/transfer references under the budget
+lock, moves only changed applied manual contributions through existing helpers,
+leaves explicit overrides, payments and frozen History intact, and rejects
+collisions or protected dependencies atomically. The old account survives with
+its opening/archived contributions. Empty results still record one positive
+revision/delivery/receipt. Both isolation levels and subsequent payment reversal
+have exact financial assertions. No stored field or backup-format change is added.
+
+Continue exact T0088/T0111 mappings, D1437 and remaining manual/bulk requirements,
+then 06.5 and subsequent website/PWA dependencies. Banking B09/B10 remain in 09.4;
+GCP and deferred desktop checks are nonblocking. Keep runtime/test edits, graphs
+and generated-output readers sequential; check disk headroom and retire this
+slice's one-shot scripts after its bound commit. Checkpoints are continuation
+points. Remote actions, public hosting and production remain developer-controlled.
+
 ## Category replacement ownership verified; continue account references (2026-11-13)
 
 Implementation is based on **2126110** on **feature/schedule-timing**. Continuous

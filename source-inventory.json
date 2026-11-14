@@ -7058,5 +7058,29 @@
   "packages/platform/tests/flow-category-adapter.integration.test.ts": {
     "kind": "test",
     "reason": "Strict category replacement dispatch, receipt correlation and native capability boundaries."
+  },
+  "packages/core/src/flow-account-replacement.ts": {
+    "kind": "pure",
+    "reason": "Strict atomic account-reference command, result and basic receipt correlation; all four unit-coverage metrics apply."
+  },
+  "packages/core/tests/flow-account-replacement.unit.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic account-replacement wire and receipt-boundary unit tests."
+  },
+  "scripts/tests/flow-account-replacement-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic live expense and transfer contributions, overrides and frozen archives for actual SQL tests."
+  },
+  "scripts/tests/flow-account-replacement.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL account-reference atomicity, authorization, balance, reversal and rollback checks."
+  },
+  "supabase/migrations/0158_flow_account_replacement.sql": {
+    "kind": "effect",
+    "reason": "Transactional base-account replacement and authoritative live-payment contribution transfer with exact replay and rollback."
+  },
+  "scripts/tests/flow-account-replacement-races.database.test.ts": {
+    "kind": "test",
+    "reason": "Both-isolation races assert exact financial outcomes for account replacement, replay, authority loss, account edits, new flows and new payments."
   }
 }

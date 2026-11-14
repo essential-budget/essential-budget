@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [06.4 atomic account replacement](evidence/06.4-flow-account-replacement-sql.md)
+now replaces primary and transfer references while moving only changed live
+manual contributions, preserving overrides and frozen History, and refusing
+protected or invalid contexts atomically. All **358 distinct SQL cases/11 files**,
+**3,052 units**, **287 pure files at per-file four-metric 100%**, **1,504 platform
+integrations**, **89 components**, **seventeen static/build tasks** and **twenty
+smoke cases** pass. D1582 through D1585 close with original failures retained.
+Versions are **0.0.134 / 0158 / 0155**. Continue A094 original-intent preparation,
+adapter dispatch and ownership, then exact T0088/T0111 mappings and D1437.
+Phase 06.4 remains In progress; no whole acceptance row advances. Website/PWA work continues.
+
 The [06.4 durable category replacement owner](evidence/06.4-flow-category-replacement-owner.md)
 now dispatches strict commands, preserves exact original retries and reloads
 complete state after nonempty or empty commits. All **3,027 units**, **286 pure
