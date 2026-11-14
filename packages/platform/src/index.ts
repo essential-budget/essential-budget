@@ -830,3 +830,5 @@ export {
   homeBudgetLink,
   type BudgetDestination,
 } from "@essential-budget/core";
+export { createBalanceFeedbackSession } from "./balance-feedback-session.js";
+export type { BalanceChange } from "@essential-budget/core";

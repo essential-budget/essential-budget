@@ -1,5 +1,46 @@
 # Migration session checkpoint
 
+## Balance notifications verified; continue personal settings (2026-11-14)
+
+Based on **ee58c5e9**, branch **feature/schedule-timing**. **Active phase is 06.5**.
+Versions **0.0.137 / 0169 / 0168**, backup content version 3 unchanged.
+[Executed evidence](evidence/06.5-balance-feedback.md) records the committed observer,
+scoped consolidation, mounted translated notification and current gates. D1627-D1637
+are resolved with original findings and failures preserved. D1605/D1437 and unrelated
+findings remain open. Next unused defect ID is **D1638**.
+
+**Exact next action:** complete the personal-settings reference audit against
+T0618/T0978/T0992/T1053 and the existing Preferences page, bootstrap, preference store
+and backup capture/adoption contracts. The reference includes timezone, date format,
+notification settings, privacy/blocking, bank connections, support and local cleanup.
+Appearance, font scaling, language and formatting locale already exist. Preserve
+layout and table-of-contents order; translate each implemented section. Community
+prices and commercial quotas are explicitly removed. Bind later controls to their
+owning phases: sharing/blocking 07, banking 09, receipt features 10, notifications
+and account lifecycle 12. Audit support ownership rather than inventing a service.
+Implement timezone through the existing personal ownership boundary and bootstrap,
+with committed saves, failure/retry, stale-session protection and recovery coverage.
+The reference date-format hook is device-only and defaults to short; preserve that
+through the scoped preference store and encrypted device-preference capture/adoption.
+Wire the chosen format into date displays without changing date-only arithmetic. Browser preference cleanup must retain uncertain mutation journals,
+recovery keys and financial data; do not port a blanket storage deletion.
+
+The notification owner observes validated successful replies after state publication,
+never optimistic writes, complete reads or foreign writers. It scopes by current
+budget/permission and complete-read cursor, consolidates earliest-before/latest-after
+account versions, suppresses net-zero/duplicate replies, and clears subscriptions,
+timers and visible feedback on retirement. Legacy receipts without before-balances
+remain silent. Literal account names stay text. Four-second medium feedback retains
+top placement, close glyph and reference wrapping; its close label is translated.
+Later bank/receipt sources belong to 09/10. Current SQL schema is unchanged and its
+420-case receipt evidence is carried, not rerun. Current browser fixtures use actual
+local disposable SQL; they are not fresh hosted deployment or packaged desktop proof.
+
+Continue website/PWA work without another authorization request. GCP and deferred
+desktop checks are nonblocking. Keep runtime edits and verification graphs sequential,
+observe actual exits, bind coverage immediately and retire completed one-shot scripts.
+Do not stop at this verified increment or local commit.
+
 ## Balance receipts verified; continue notification ownership (2026-11-14)
 
 Based on **8eb23934**, branch **feature/schedule-timing**. Active phase remains
@@ -17,7 +58,7 @@ Handle out-of-order account versions and exact replay without duplicate or stale
 feedback. Clear queued facts, timers, observers and visible feedback on budget or
 session retirement. Capture currency/labels in the correct scope. Observer failures
 must not change a successful mutation result. Old receipts omit this metadata and
-must not invent historical before-balances. Receipt/bank sources keep phases 08/09.
+must not invent historical before-balances. Receipt/bank sources keep phases 10/09 (receipts/banking).
 
 The reusable account mutation entry validates optional safe integer metadata while
 stored account entities remain unchanged. Shared migration 0169 extends only the
@@ -48,7 +89,7 @@ medium toast. Capture budget/currency and account labels at the correct lifetime
 derive financial facts only from authoritative committed receipts and validated
 original intent, with safe integer checks. Deduplicate exact replay and clear timers,
 subscriptions and queued feedback on budget/session retirement. Do not restore
-row-bearing Broadcast payloads. Receipt and bank sources keep phases 08/09.
+row-bearing Broadcast payloads. Receipt and bank sources keep phases 10/09 (receipts/banking).
 
 Then complete the personal-settings audit against the retained settings page and
 T0618/T0978/T0992/T1053. Preserve supported layout and interactions, account for
@@ -111,7 +152,7 @@ The reference balance-notification audit confirms a 500 ms settling window,
 earliest-before/latest-after consolidation per account, own-action and active-budget
 filtering, no toast for net-zero effects, and a 4-second medium toast. Preserve this
 behavior using committed RPC receipts and captured budget/currency, with scope
-cleanup and replay deduplication. Later receipt/bank sources retain phases 08/09;
+cleanup and replay deduplication. Later receipt/bank sources retain phases 10/09 (receipts/banking);
 do not restore row-bearing realtime payloads or untranslated fallback names.
 
 Continue sequential runtime/test edits and verification; await actual exits,
@@ -185,7 +226,7 @@ durable ownership and Planner actions preserve that operation with server-derive
 financial values. T0305's complete-parent refetch, transfer guard and payment
 archival map to actual current tests. A078 grouped fields/recovery and the other
 06.4 mapped local requirements are verified. Receipt/import/matching lifecycle
-extensions retain phases 08/09; D1437 is not a new manual bulk product requirement.
+extensions retain phases 10/09 (receipts/banking); D1437 is not a new manual bulk product requirement.
 
 No whole mixed-platform acceptance row advances. Existing hosted deployment,
 physical/device and native/release evidence stays separate; GCP/desktop do not block

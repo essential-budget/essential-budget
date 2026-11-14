@@ -1,3 +1,4 @@
+import { BalanceChangeToastMount } from "./BalanceChangeToast.js";
 import type { BrowserArchiveMaintenance } from "@essential-budget/platform/browser-archive-maintenance";
 import { ArchiveMaintenanceStatus } from "./ArchiveMaintenanceStatus.js";
 import type { PwaSession } from "./pwa-session.js";
@@ -62,6 +63,7 @@ export function App({
         {pwa && <PwaStatus session={pwa} />}
         {maintenance && <ArchiveMaintenanceStatus controller={maintenance} />}
         <IonReactRouter>
+          <BalanceChangeToastMount />
           <IonRouterOutlet>
             <Route exact path="/" component={HomePage} />
             <Route exact path="/groups" component={GroupPage} />

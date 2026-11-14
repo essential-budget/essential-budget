@@ -73,6 +73,11 @@ For an income or expense spanning a date range with no payments, choose
 **Resolve Anyway** to resolve the plan directly. Opening the prefilled draft saves
 nothing. Transfers resolve through their two accounts without this prompt.
 
+When your confirmed action changes account balances, a brief message shows each
+account's before and after amounts. Nearby changes are combined, and actions with
+no net balance change stay silent. The message closes after four seconds; you can
+also use **Close**. It clears when you leave the budget or your session ends.
+
 **Delete Event** removes that scheduled event from Planner and records the deletion
 in history after confirmation. Any recorded payments are archived, and their
 existing account balance changes remain in place. Check the event name and number
@@ -175,6 +180,11 @@ Para un ingreso o gasto que abarca un intervalo de fechas sin pagos, elige
 de pago, o **Resolver de todos modos** para resolver el plan directamente. Abrir el
 borrador prellenado no guarda nada. Las transferencias se resuelven entre sus dos
 cuentas sin este aviso.
+
+Cuando una acción tuya confirmada cambia saldos, un aviso breve muestra el importe
+anterior y el nuevo de cada cuenta. Los cambios cercanos se agrupan; si el cambio
+neto es cero, no aparece un aviso. Se cierra después de cuatro segundos o al elegir
+**Cerrar**. También desaparece al salir del presupuesto o terminar la sesión.
 
 **Eliminar evento** quita ese evento programado del planificador y registra la
 eliminación en el historial después de confirmar. Los pagos registrados se archivan

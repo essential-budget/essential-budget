@@ -51,6 +51,126 @@ const commands = () =>
   state!.requests
     .filter((entry) => entry.name === "fn_resolution_mutate")
     .map((entry) => resolutionCommandSchema.parse(entry.request));
+
+for (const language of ["en", "es"] as const) {
+  test(`${language} balance feedback keeps two committed accounts readable and names literal`, async ({
+    page,
+    context,
+  }, testInfo) => {
+    const labels = language === "en" ? commonEn : commonEs;
+    await page.setViewportSize({ width: 393, height: 900 });
+    await setup(page, origins.get(context)!, { language });
+    await state!.query(
+      `UPDATE public.accounts SET name='<b>Checking</b>' WHERE id='${id(30)}';SELECT to_jsonb(true);`,
+    );
+    await open(page, "resolve", language, 62);
+    await expect(row(page, 62)).toHaveCount(0);
+    await expect(prompt(page)).toHaveCount(0);
+    const toast = page.locator("ion-toast.balance-change-toast");
+    await expect(toast).toBeVisible();
+    await expect(toast).toContainText(
+      language === "en"
+        ? "<b>Checking</b>: $100.00 to $95.00"
+        : "<b>Checking</b>: de 100,00\u00a0US$ a 95,00\u00a0US$",
+    );
+    await expect(toast).toContainText(
+      language === "en"
+        ? "Savings: $50.00 to $55.00"
+        : "Savings: de 50,00\u00a0US$ a 55,00\u00a0US$",
+    );
+    await expect(toast.locator("b")).toHaveCount(0);
+    await page.screenshot({
+      path: testInfo.outputPath(`balance-feedback-${language}.png`),
+    });
+    await toast
+      .getByRole("button", { name: labels.close, exact: true })
+      .click();
+    await expect(toast).toHaveCount(0);
+    expect(await result()).toMatchObject({
+      balances: [9500, 5500],
+      receipts: 1,
+    });
+  });
+}
+
+test("balance feedback drops a held committed reply after leaving the budget", async ({
+  page,
+  context,
+}) => {
+  await setup(page, origins.get(context)!);
+  state!.holdNext("fn_resolution_mutate");
+  await open(page, "resolve");
+  await prompt(page)
+    .getByRole("button", { name: commonEn.resolveAnyway, exact: true })
+    .click();
+  await expect.poll(() => state!.waiting()).toBe(true);
+  await page.evaluate(() => {
+    const state = { key: crypto.randomUUID() };
+    window.history.pushState(state, "", "/");
+    window.dispatchEvent(new PopStateEvent("popstate", { state }));
+  });
+  await expect(page).toHaveURL(origins.get(context)! + "/");
+  state!.release();
+  await expect.poll(() => state!.waiting()).toBe(false);
+  // Observe beyond the 500 ms settling window after the committed reply is released.
+  await page.waitForTimeout(700);
+  await expect(page.locator("ion-toast.balance-change-toast")).toHaveCount(0);
+  expect(await result()).toMatchObject({ balances: [8750, 5000], receipts: 1 });
+});
+
+test("balance feedback clears a visible notification on live session refusal", async ({
+  page,
+  context,
+}) => {
+  const realtime = await setup(page, origins.get(context)!);
+  await open(page, "resolve");
+  await prompt(page)
+    .getByRole("button", { name: commonEn.resolveAnyway, exact: true })
+    .click();
+  const toast = page.locator("ion-toast.balance-change-toast");
+  await expect(toast).toBeVisible();
+  await state!.query(
+    `DELETE FROM auth.sessions WHERE id='${id(101)}';SELECT to_jsonb(true);`,
+  );
+  realtime.broadcast(`eb:v1:budget:${budget}`, "reconcile", {
+    protocolVersion: 1,
+    scope: { kind: "budget", id: budget },
+    reason: "queue-overflow",
+  });
+  await expect(toast).toHaveCount(0, { timeout: 2000 });
+  await expect(
+    page.getByRole("button", { name: commonEn.switchGroup, exact: true }),
+  ).toBeVisible();
+});
+
+test("balance feedback ignores another writer's committed financial change", async ({
+  page,
+  context,
+}) => {
+  const realtime = await setup(page, origins.get(context)!);
+  const command = resolutionCommandSchema.parse({
+    command: "occurrence.resolve",
+    requestId: id(9900),
+    budgetId: budget,
+    flowId: id(51),
+    scheduleId: id(61),
+    position: 1,
+    expectedFlowVersion: 1,
+    paidDate: null,
+  });
+  await state!.query(
+    `BEGIN;${claims(2)}SELECT public.fn_resolution_mutate(${json(command)});COMMIT;`,
+  );
+  realtime.broadcast(`eb:v1:budget:${budget}`, "reconcile", {
+    protocolVersion: 1,
+    scope: { kind: "budget", id: budget },
+    reason: "queue-overflow",
+  });
+  await expect(row(page)).toHaveCount(0);
+  await page.waitForTimeout(700);
+  await expect(page.locator("ion-toast.balance-change-toast")).toHaveCount(0);
+  expect(await result()).toMatchObject({ balances: [8750, 5000], receipts: 1 });
+});
 async function setup(
   page: Page,
   origin: string,
@@ -183,6 +303,16 @@ for (const language of ["en", "es"] as const) {
       .getByRole("button", { name: labels.resolveAnyway, exact: true })
       .click();
     await expect(row(page)).toHaveCount(0);
+    const toast = page.locator("ion-toast.balance-change-toast");
+    await expect(toast).toContainText(
+      language === "en"
+        ? "Checking: $100.00 to $87.50"
+        : "Checking: de 100,00\u00a0US$ a 87,50\u00a0US$",
+    );
+    await expect(toast).toHaveAttribute("color", "medium");
+    await expect(toast).toHaveJSProperty("duration", 4000);
+    await expect(toast).toHaveAttribute("position", "top");
+
     expect(await result()).toEqual({
       balances: [8750, 5000],
       history: [
@@ -192,6 +322,7 @@ for (const language of ["en", "es"] as const) {
       archived: 0,
       receipts: 1,
     });
+    await expect(toast).toHaveCount(0, { timeout: 7000 });
   });
   test(`${language} deleting a paid event archives its payments and preserves the balance`, async ({
     page,

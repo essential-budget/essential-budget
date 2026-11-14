@@ -1,5 +1,18 @@
 # Phase 06: Core budgeting and onboarding
 
+The [confirmed balance notifications](evidence/06.5-balance-feedback.md) now
+subscribe to own committed occurrence receipts for the active budget. They preserve
+500 ms settling, authoritative before/after amounts, replay suppression and scoped
+cleanup, with translated four-second feedback and retained presentation. Verification
+includes **3,314 units**, **298 pure files at four-metric 100%**, **1,645 platform
+integrations**, **102 components**, **14 browser cases**, **64 visual comparisons**,
+**seventeen static/build tasks** and **twenty mutation smoke cases**. D1627-D1637
+close with original findings and failed evidence retained. Versions are **0.0.137 /
+0169 / 0168**, backup content version 3 unchanged. **06.5 remains active**: complete
+personal settings, then continue the website/PWA dependencies. Later bank and receipt
+sources retain phases 09 and 10 respectively. No whole acceptance row advances.
+GCP and deferred desktop checks remain nonblocking.
+
 The [authoritative balance receipts](evidence/06.5-balance-receipts.md)
 now carry each changed account's locked pre-write balance alongside its committed
 entity. Exact replay preserves the original values after later writes. All **3,308

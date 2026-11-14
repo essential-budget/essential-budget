@@ -104,6 +104,7 @@ async function fixture() {
     getSnapshot: unused,
     getPendingIntent: unused,
     subscribe: unused,
+    subscribeCommitted: unused,
     refresh: unused,
     settled: unused,
     recover: unused,

@@ -65,6 +65,7 @@ export function createFinancialCollection<
   const pipeline = createMutationPipeline(controller.signal);
   const events = new EventTarget();
   const listeners = new Set<() => void>();
+  const committedListeners = new Set<(receipt: Receipt) => void>();
   const pending = new Map<string, Pending>();
   const cleanup = new Set<string>();
   let reading: Promise<void> | undefined;
@@ -162,6 +163,7 @@ export function createFinancialCollection<
     for (const listener of listeners)
       events.removeEventListener("change", listener);
     listeners.clear();
+    committedListeners.clear();
   }
   input.lifetime.addEventListener("abort", dispose, { once: true });
   if (input.lifetime.aborted) dispose();
@@ -228,6 +230,7 @@ export function createFinancialCollection<
   }
   function dispatch(entry: Pending): Promise<Receipt> {
     const command = entry.command;
+    let committed: { receipt: Receipt } | undefined;
     const operation = Promise.resolve()
       .then(() => {
         active();
@@ -248,6 +251,7 @@ export function createFinancialCollection<
           throw platformError("transport_outcome_unknown");
         confirmed = input.domain.receipt(confirmed, receipt);
         retire(command.requestId);
+        committed = { receipt };
         return receipt;
       })
       .catch((failure: unknown) => {
@@ -278,6 +282,16 @@ export function createFinancialCollection<
       .finally(() => {
         epoch = Symbol();
         if (!closed) publish();
+        if (committed && !closed && confirmed.permission !== null) {
+          for (const listener of [...committedListeners]) {
+            if (closed || !committedListeners.has(listener)) continue;
+            try {
+              listener(structuredClone(committed.receipt));
+            } catch {
+              /* Feedback observers cannot change a committed mutation outcome. */
+            }
+          }
+        }
       });
     pending.set(command.requestId, {
       ...entry,
@@ -304,6 +318,13 @@ export function createFinancialCollection<
       return () => {
         listeners.delete(listener);
         events.removeEventListener("change", listener);
+      };
+    },
+    subscribeCommitted(listener: (receipt: Receipt) => void) {
+      if (closed) return () => {};
+      committedListeners.add(listener);
+      return () => {
+        committedListeners.delete(listener);
       };
     },
     refresh,

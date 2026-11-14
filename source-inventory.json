@@ -7338,5 +7338,29 @@
   "supabase/migrations/0169_balance_receipts.sql": {
     "kind": "effect",
     "reason": "Locked account before-balances join authorized mutation receipts without financial Broadcast payloads"
+  },
+  "packages/core/src/balance-feedback.ts": {
+    "kind": "pure",
+    "reason": "Validated committed balance facts and immutable version-ordered burst/replay reduction"
+  },
+  "packages/core/tests/balance-feedback.unit.test.ts": {
+    "kind": "test",
+    "reason": "Scoped committed balance facts, out-of-order versions, replay and net-zero boundaries"
+  },
+  "packages/platform/src/balance-feedback-session.ts": {
+    "kind": "effect",
+    "reason": "One active-budget committed observer owns settling timers and private feedback cleanup"
+  },
+  "packages/platform/tests/balance-feedback-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Confirmed feedback timing, replay, scope retirement and observer failure isolation"
+  },
+  "apps/web/src/BalanceChangeToast.tsx": {
+    "kind": "component",
+    "reason": "A single scoped mount displays translated committed balance feedback with owned overlay cleanup"
+  },
+  "apps/web/tests/balance-feedback.component.test.tsx": {
+    "kind": "test",
+    "reason": "Bilingual committed feedback, currency display, overlay replacement and ownership cleanup"
   }
 }

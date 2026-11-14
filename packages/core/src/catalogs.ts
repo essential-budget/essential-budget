@@ -2,6 +2,7 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  balanceChanged: "{{account}}: {{before}} to {{after}}",
   homeBudgetSettings: "Budget Click Destination",
   homeBudgetPrompt: "When clicking a budget, navigate to:",
   homePlannerGrid: "Planner Grid",
@@ -1402,6 +1403,7 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  balanceChanged: "{{account}}: de {{before}} a {{after}}",
   homeBudgetSettings: "Destino al pulsar un presupuesto",
   homeBudgetPrompt: "Al pulsar un presupuesto, ir a:",
   homePlannerGrid: "Tabla del Planificador",

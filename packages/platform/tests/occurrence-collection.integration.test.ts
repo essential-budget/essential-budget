@@ -131,6 +131,78 @@ function fixture(storage = memoryStorage(), aborted = false) {
 }
 
 describe("scoped occurrence mutation owner", () => {
+  it("observes only committed writes after publication and isolates observer failures and mutation", async () => {
+    const f = fixture();
+    const held = deferredAuth<OccurrenceMutationResult>();
+    f.write.mockImplementationOnce(() => held.promise);
+    const second = vi.fn();
+    const observedPending: unknown[] = [];
+    const remove = f.store.subscribeCommitted((receipt) => {
+      observedPending.push(f.store.getSnapshot().pending);
+      receipt.scopeRevision = 999;
+      throw Error("Synthetic observer refusal");
+    });
+    f.store.subscribeCommitted(second);
+    await f.store.refresh();
+    expect(second).not.toHaveBeenCalled();
+    const saving = f.store.mutate(f.command);
+    expect(f.store.mutate(f.command)).toBe(saving);
+    expect(second).not.toHaveBeenCalled();
+    held.resolve(f.receipt);
+    await expect(saving).resolves.toEqual(f.receipt);
+    expect(second).toHaveBeenCalledExactlyOnceWith(f.receipt);
+    expect(observedPending).toEqual([[]]);
+    expect(f.receipt.scopeRevision).toBe(5);
+    remove();
+    await expect(f.store.refresh()).rejects.toEqual(
+      platformError("retry_later"),
+    );
+    expect(second).toHaveBeenCalledTimes(1);
+  });
+  it("waits for exact committed recovery and never treats uncertainty as feedback", async () => {
+    const f = fixture();
+    const listener = vi.fn();
+    f.store.subscribeCommitted(listener);
+    f.write.mockRejectedValueOnce(platformError("transport_outcome_unknown"));
+    await expect(f.store.mutate(f.command)).rejects.toEqual(
+      platformError("transport_outcome_unknown"),
+    );
+    expect(listener).not.toHaveBeenCalled();
+    await expect(f.store.retry(f.command.requestId)).resolves.toEqual(
+      f.receipt,
+    );
+    expect(listener).toHaveBeenCalledExactlyOnceWith(f.receipt);
+  });
+  it("retires committed observers and rejects late completion after lifetime cancellation", async () => {
+    const f = fixture();
+    const held = deferredAuth<OccurrenceMutationResult>();
+    f.write.mockImplementationOnce(() => held.promise);
+    const listener = vi.fn();
+    const stop = f.store.subscribeCommitted(listener);
+    const saving = f.store.mutate(f.command);
+    await vi.waitFor(() => expect(f.write).toHaveBeenCalledTimes(1));
+    const cancelled = expect(saving).rejects.toEqual(
+      platformError("cancelled"),
+    );
+    f.lifetime.abort();
+    held.resolve(f.receipt);
+    await cancelled;
+    expect(listener).not.toHaveBeenCalled();
+    stop();
+    f.store.subscribeCommitted(listener)();
+  });
+  it("honors unsubscribe and retirement during committed observation", async () => {
+    const f = fixture();
+    const removed = vi.fn();
+    f.store.subscribeCommitted(removed)();
+    f.store.subscribeCommitted(() => f.store.dispose());
+    const later = vi.fn();
+    f.store.subscribeCommitted(later);
+    await expect(f.store.mutate(f.command)).resolves.toEqual(f.receipt);
+    expect(removed).not.toHaveBeenCalled();
+    expect(later).not.toHaveBeenCalled();
+  });
+
   it("accepts independent flow writes out of order without advancing the complete-read cursor", async () => {
     const f = fixture();
     const secondFlow = {
@@ -201,6 +273,8 @@ describe("scoped occurrence mutation owner", () => {
   });
   it("does not repopulate a revoked read with a later successful write response", async () => {
     const f = fixture();
+    const committed = vi.fn();
+    f.store.subscribeCommitted(committed);
     await f.store.refresh();
     const read = deferredAuth<BudgetOccurrences>();
     const write = deferredAuth<OccurrenceMutationResult>();
@@ -222,6 +296,7 @@ describe("scoped occurrence mutation owner", () => {
       scopeRevision: 4,
     });
     expect(f.journal.read()).toEqual([]);
+    expect(committed).not.toHaveBeenCalled();
   });
   it("persists original intent, sends the strict public command and retains a separate committed receipt", async () => {
     const f = fixture();

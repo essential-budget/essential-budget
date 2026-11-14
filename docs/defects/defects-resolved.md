@@ -1,5 +1,168 @@
 # Resolved defects
 
+## D1637: Balance-feedback checkpoint assigns receipt sources to provider phase
+
+Four checkpoint paragraphs name phases 08/09 for receipt/bank notification sources.
+The migration dependency table assigns banking to 09 and receipts to 10; 08 owns
+provider integrations. Preserve the original checkpoint privately and correct the
+portable mapping without changing the numbered implementation dependencies.
+
+Resolution (2026-11-14): corrected within the confirmed balance-feedback increment.
+Original findings, source snapshots and failed runs remain under
+`.local/balance-feedback/`. The final static/build, unit, integration, component,
+browser, visual and mutation-smoke evidence is recorded in
+[06.5 balance feedback](../plans/migration/evidence/06.5-balance-feedback.md).
+
+## D1636: New notification wrapping changes the retained presentation
+
+The first comparable visual run checks 64 pairs across two engines, desktop/phone,
+light/dark, normal/enlarged text, English/Spanish and one/two accounts. All pairs
+differ in wrapping CSS; most two-account pairs also change toast geometry. The new
+`pre-line`/`overflow-wrap` stylesheet changes the retained Ionic wrapping and width.
+Preserve the first screenshots, geometry and stylesheet under
+`.local/balance-feedback/`. Remove that added stylesheet and retain the existing
+shared toast presentation, translated close label and literal-text messages.
+Repeat visual and browser checks against the corrected source.
+
+Resolution (2026-11-14): corrected within the confirmed balance-feedback increment.
+Original findings, source snapshots and failed runs remain under
+`.local/balance-feedback/`. The final static/build, unit, integration, component,
+browser, visual and mutation-smoke evidence is recorded in
+[06.5 balance feedback](../plans/migration/evidence/06.5-balance-feedback.md).
+
+## D1635: Notification browser assertion expects a reflected duration attribute
+
+The first notification browser run displays the expected translated amount, but
+four single-account cases fail because Ionic exposes `duration` as a JavaScript
+property without reflecting an HTML attribute. Preserve the first run and source
+under `.local/balance-feedback/`. Assert the actual property and retain the timed
+automatic-dismissal check. Do not change the production duration.
+
+Resolution (2026-11-14): corrected within the confirmed balance-feedback increment.
+Original findings, source snapshots and failed runs remain under
+`.local/balance-feedback/`. The final static/build, unit, integration, component,
+browser, visual and mutation-smoke evidence is recorded in
+[06.5 balance feedback](../plans/migration/evidence/06.5-balance-feedback.md).
+
+## D1634: Transfer notification test waits for an inapplicable confirmation
+
+Four transfer cases in the first notification browser run time out waiting for
+Resolve Anyway. Range transfers already resolve directly, as the existing
+resolution regression requires. Preserve the source and first run under
+`.local/balance-feedback/`. Assert row removal and absence of the prompt, then
+continue the two-account notification, literal-name and dismissal assertions.
+The six scope/session/foreign-writer cases pass in that run.
+
+Resolution (2026-11-14): corrected within the confirmed balance-feedback increment.
+Original findings, source snapshots and failed runs remain under
+`.local/balance-feedback/`. The final static/build, unit, integration, component,
+browser, visual and mutation-smoke evidence is recorded in
+[06.5 balance feedback](../plans/migration/evidence/06.5-balance-feedback.md).
+
+## D1633: Toast component test uses a private result name and an incomplete event target
+
+The third UI graph passes all 102 component assertions but fails web type checking.
+Its fixture imports a result type not exposed by the platform and invokes the
+Ionic dismissal handler with a generic CustomEvent whose target may be null.
+Preserve the original fixture and failed graph under `.local/balance-feedback/`.
+Infer the fixture receipt from its public schema and dispatch a real dismissal
+event through an `ion-toast` element so its target contract is correct. Keep strict
+type checking and the existing public export boundary.
+
+Resolution (2026-11-14): corrected within the confirmed balance-feedback increment.
+Original findings, source snapshots and failed runs remain under
+`.local/balance-feedback/`. The final static/build, unit, integration, component,
+browser, visual and mutation-smoke evidence is recorded in
+[06.5 balance feedback](../plans/migration/evidence/06.5-balance-feedback.md).
+
+## D1632: Feedback component fixture imports another workspace's private tests
+
+The second UI graph stops at the existing boundary check because the new component
+fixture imports a platform test helper through a relative path. Preserve the
+original component fixture and failed graph under `.local/balance-feedback/`.
+Reuse the web workspace's existing synthetic category data and construct a valid
+receipt locally through public platform schemas. Keep the cross-workspace rule.
+
+Resolution (2026-11-14): corrected within the confirmed balance-feedback increment.
+Original findings, source snapshots and failed runs remain under
+`.local/balance-feedback/`. The final static/build, unit, integration, component,
+browser, visual and mutation-smoke evidence is recorded in
+[06.5 balance feedback](../plans/migration/evidence/06.5-balance-feedback.md).
+
+## D1631: Feedback inventory incorrectly includes a SASS file
+
+The first UI graph stops at the source inventory check: SASS is checked by the
+style and artifact gates, but the executable-source inventory does not enumerate
+it. The new toast stylesheet was incorrectly added as a source entry. Preserve the
+original inventory and failed graph under `.local/balance-feedback/`. Remove only
+the stale inventory entry; retain the stylesheet and its normal style/build gates.
+
+Resolution (2026-11-14): corrected within the confirmed balance-feedback increment.
+Original findings, source snapshots and failed runs remain under
+`.local/balance-feedback/`. The final static/build, unit, integration, component,
+browser, visual and mutation-smoke evidence is recorded in
+[06.5 balance feedback](../plans/migration/evidence/06.5-balance-feedback.md).
+
+## D1630: Committed observers need the current read-permission fence
+
+Review of the new observer branch finds that a write reply can reach listeners
+after a concurrent authorized read has already revoked the collection. The state
+reducer correctly keeps rows empty, but the observer condition checks only disposal.
+The feedback session independently rejects that scope; the shared observer boundary
+must also refuse it. Extend the existing delayed-write/read-refusal regression with
+an exact no-observer-call assertion, preserve the failing control and source under
+`.local/balance-feedback/`, and require current permission before notification.
+
+Resolution (2026-11-14): corrected within the confirmed balance-feedback increment.
+Original findings, source snapshots and failed runs remain under
+`.local/balance-feedback/`. The final static/build, unit, integration, component,
+browser, visual and mutation-smoke evidence is recorded in
+[06.5 balance feedback](../plans/migration/evidence/06.5-balance-feedback.md).
+
+## D1629: Committed-observer test refreshes an outdated fixture revision
+
+The first focused integration run passes 25 cases and fails the new observer test
+when its final read returns revision 4 after a committed revision 5. The existing
+stale-read guard correctly returns `retry_later`. Preserve the failed run and test
+under `.local/balance-feedback/`. Assert that exact refusal and that it emits no
+additional committed observation; do not change the read guard. All six focused
+pure cases and eight feedback-session cases pass in their documented runs.
+
+Resolution (2026-11-14): corrected within the confirmed balance-feedback increment.
+Original findings, source snapshots and failed runs remain under
+`.local/balance-feedback/`. The final static/build, unit, integration, component,
+browser, visual and mutation-smoke evidence is recorded in
+[06.5 balance feedback](../plans/migration/evidence/06.5-balance-feedback.md).
+
+## D1628: Report editor test doubles omit the new committed-observer contract
+
+The second feedback static graph passes twelve tasks and fails web type checking.
+The report-editor fixture deliberately supplies a complete inert financial owner,
+but its account/category/flow doubles omit `subscribeCommitted`. Preserve the
+failed graph and original fixture under `.local/balance-feedback/`. Add the same
+fail-if-used stub as the other unused capabilities; do not weaken the owner type.
+Focused unit/integration checks have not yet started.
+
+Resolution (2026-11-14): corrected within the confirmed balance-feedback increment.
+Original findings, source snapshots and failed runs remain under
+`.local/balance-feedback/`. The final static/build, unit, integration, component,
+browser, visual and mutation-smoke evidence is recorded in
+[06.5 balance feedback](../plans/migration/evidence/06.5-balance-feedback.md).
+
+## D1627: Balance feedback projection leaves an unused destructuring binding
+
+The first feedback static graph stops in core lint because its rest projection
+binds an unused `_firstVersion`. No focused unit or integration run starts. Preserve
+`static-first.log` and the original reducer under `.local/balance-feedback/`.
+Project the public change fields explicitly and keep the existing unused-variable
+rule. Rerun the focused checks before claiming notification ownership is verified.
+
+Resolution (2026-11-14): corrected within the confirmed balance-feedback increment.
+Original findings, source snapshots and failed runs remain under
+`.local/balance-feedback/`. The final static/build, unit, integration, component,
+browser, visual and mutation-smoke evidence is recorded in
+[06.5 balance feedback](../plans/migration/evidence/06.5-balance-feedback.md).
+
 ## D1626: Standalone grant assertion uses the transaction-output parser
 
 The first balance-receipt database graph passes 419 cases and fails the new

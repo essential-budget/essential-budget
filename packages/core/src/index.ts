@@ -313,3 +313,11 @@ export {
   type BudgetDestination,
 } from "./display-preferences.js";
 export { homeBudgetLink } from "./home-navigation.js";
+export {
+  initialBalanceFeedback,
+  receiptBalanceChanges,
+  queueBalanceFeedback,
+  flushBalanceFeedback,
+  type BalanceChange,
+  type BalanceFeedbackState,
+} from "./balance-feedback.js";
