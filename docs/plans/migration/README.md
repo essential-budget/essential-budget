@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [Home platform owner](evidence/06.5-home-ownership.md) now validates scoped
+reads, publishes immutable summaries and clears private state on cancellation,
+permission loss or lifetime retirement. All **3,303 units**, **296 pure files at
+four-metric 100%**, **1,631 platform integrations**, **43 SQL cases**, **89 components**,
+**seventeen static/build tasks** and **twenty mutation smoke cases** pass. D1612-D1614
+are resolved with original failures preserved. Versions remain **0.0.135 / 0167 /
+0164**. **06.5 remains active**: compose the owner into the browser session, port
+retained Home cards and saved destinations, then finish balance-change notifications
+and personal settings. No whole acceptance row advances; GCP/desktop are nonblocking.
+
 The [Home read dependency](evidence/06.5-home-read.md) now returns authorized recent
 receipts, lists and recipes plus personally owned theme/icon names in one stable
 snapshot. All **3,302 units**, **296 pure files at four-metric 100%**, **41 SQL

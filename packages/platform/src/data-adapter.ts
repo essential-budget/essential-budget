@@ -1,4 +1,7 @@
 import {
+  homeDashboardRequestSchema,
+  homeDashboardResultSchema,
+  matchesHomeDashboardRequest,
   retainedBudgetsRequestSchema,
   retainedBudgetsPageSchema,
   matchesRetainedBudgetsPage,
@@ -265,6 +268,7 @@ export function createDataAdapter(input: {
           operation.startsWith("onboarding.") ||
           operation.startsWith("budget-navigation.") ||
           operation === "budget-ownership.read" ||
+          operation === "home-dashboard.read" ||
           operation === "budget-deletion.read" ||
           operation === "account-deletion.read" ||
           operation === "category-deletion.read" ||
@@ -320,6 +324,11 @@ export function createDataAdapter(input: {
         bootstrapSchema.parse(result.data).mode !== bound.mode
       )
         throw platformError("capability_unavailable");
+      if (
+        operation === "home-dashboard.read" &&
+        !matchesHomeDashboardRequest(request, result.data)
+      )
+        throw platformError("retry_later");
       if (
         operation === "history-search.read" &&
         !matchesHistorySearchPage(request, result.data)
@@ -1065,6 +1074,22 @@ export function createDataAdapter(input: {
         "backup.retained.list",
         parsed.data,
         retainedBudgetsPageSchema,
+        options,
+      );
+    },
+    readHomeDashboard(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = homeDashboardRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "home-dashboard.read",
+        parsed.data,
+        homeDashboardResultSchema,
         options,
       );
     },

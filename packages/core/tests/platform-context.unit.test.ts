@@ -20,6 +20,7 @@ describe("selected connection and established session contexts", () => {
     for (const name of [
       "bootstrap",
       "budget.list",
+      "home-dashboard.read",
       "budget.mutate",
       "account.mutate",
       "category.mutate",
@@ -127,6 +128,7 @@ it("isolates preferences for cloned instance and user IDs in different projects"
 it("separates read outcomes from uncertain mutation outcomes", () => {
   expect(isDataMutation("bootstrap")).toBe(false);
   expect(isDataMutation("budget.list")).toBe(false);
+  expect(isDataMutation("home-dashboard.read")).toBe(false);
   expect(isDataMutation("budget.mutate")).toBe(true);
 });
 

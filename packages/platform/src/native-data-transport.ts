@@ -19,6 +19,7 @@ export function createNativeDataTransport(effects: {
       if (
         [
           "budget.list",
+          "home-dashboard.read",
           "account.list",
           "account-deletion.read",
           "budget-deletion.read",

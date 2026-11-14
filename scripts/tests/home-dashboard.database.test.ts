@@ -8,6 +8,9 @@ import { DisposableDatabase } from "../../packages/feasibility/src/disposable-da
 import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
 import { budget, id, json, fixture, claims } from "./mutation-fixture.js";
+import { createAdapterScope } from "../../packages/platform/src/adapter-scope.js";
+import { createDataAdapter } from "../../packages/platform/src/data-adapter.js";
+import { createHomeDashboardSession } from "../../packages/platform/src/home-dashboard-session.js";
 
 const request = { recentLimit: 10 };
 const merchantWhitespace =
@@ -112,6 +115,72 @@ describe("Home summary authority and independent collection windows", () => {
   );
   it("returns explicit empty collections for an authorized member with no records", async () => {
     expect(await read(1, "", request, "")).toEqual(empty);
+  });
+  it("publishes actual authorized SQL summaries through the scoped adapter and Home owner", async () => {
+    const scope = createAdapterScope(),
+      lifetime = new AbortController();
+    const connection = scope.select({ connectionId: id(900), mode: "hosted" });
+    let revoked = false;
+    const calls: string[] = [];
+    const data = createDataAdapter({
+      connection,
+      scope,
+      transport: {
+        async execute(call) {
+          call.signal.throwIfAborted();
+          expect(["bootstrap", "home-dashboard.read"]).toContain(
+            call.operation,
+          );
+          calls.push(call.operation);
+          const query =
+            call.operation === "bootstrap"
+              ? "public.fn_session_bootstrap()"
+              : `public.fn_home_dashboard_read(${json(call.request)})`;
+          const revoke = revoked
+            ? `DELETE FROM public.budget_access WHERE user_id='${id(1)}';`
+            : "";
+          const output = await database.sql(
+            `BEGIN;${fixture}${seed}${revoke}${claims(1)}SELECT ${query};ROLLBACK;`,
+          );
+          return JSON.parse(output.split("\n").at(-2) ?? "");
+        },
+      },
+    });
+    try {
+      const context = scope.bind(connection, await data.bootstrap(connection));
+      const owner = createHomeDashboardSession({
+        context,
+        lifetime: lifetime.signal,
+        data,
+      });
+      const first = await owner.refresh();
+      expect(first).toEqual(await read());
+      expect(owner.getSnapshot()).toMatchObject({
+        status: "ready",
+        summary: first,
+      });
+      revoked = true;
+      const next = await owner.refresh();
+      expect(next).toEqual({
+        ...empty,
+        themes: first.themes,
+        iconSets: first.iconSets,
+      });
+      expect(calls).toEqual([
+        "bootstrap",
+        "home-dashboard.read",
+        "home-dashboard.read",
+      ]);
+      lifetime.abort();
+      expect(owner.getSnapshot()).toEqual({
+        status: "closed",
+        summary: null,
+        error: null,
+      });
+    } finally {
+      lifetime.abort();
+      scope.clear();
+    }
   });
   it("limits every recent card independently and orders by update time with stable ID ties", async () => {
     const setup = `UPDATE public.receipts SET updated_at='2026-02-01T00:00:00.000Z' WHERE id='${id(120)}';

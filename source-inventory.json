@@ -7282,5 +7282,21 @@
   "supabase/migrations/0167_home_dashboard.sql": {
     "kind": "effect",
     "reason": "Authorized stable Home aggregate over budget-scoped recents and personally owned assets"
+  },
+  "packages/platform/src/home-dashboard-session.ts": {
+    "kind": "effect",
+    "reason": "Scoped Home read lifetime with deduplication, immutable publication, explicit retry and cancellation"
+  },
+  "packages/platform/tests/home-dashboard-fixture.ts": {
+    "kind": "test",
+    "reason": "Synthetic Home summaries and selected adapter scopes"
+  },
+  "packages/platform/tests/home-dashboard-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Home request/response validation, scoped transport, timeouts and deferred native refusal"
+  },
+  "packages/platform/tests/home-dashboard-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Home read lifecycle, explicit failures, stale results, shared admission and private-state cleanup"
   }
 }

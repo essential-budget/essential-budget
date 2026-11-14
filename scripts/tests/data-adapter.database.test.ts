@@ -159,6 +159,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "budget-navigation.read": "fn_budget_navigation_read",
           "budget-navigation.mutate": "fn_budget_navigation_mutate",
           "budget.list": "fn_budgets_read",
+          "home-dashboard.read": "fn_home_dashboard_read",
           "account.list": "fn_accounts_read",
           "account-deletion.read": "fn_account_deletion_read",
           "category-deletion.read": "fn_category_deletion_read",

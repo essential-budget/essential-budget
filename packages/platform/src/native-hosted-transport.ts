@@ -52,6 +52,7 @@ export function createNativeHostedDataTransport(
   return {
     async execute(call) {
       if (
+        call.operation === "home-dashboard.read" ||
         call.operation === "occurrence-save.mutate" ||
         call.operation === "occurrence-move.mutate" ||
         call.operation === "occurrence-batch.mutate" ||

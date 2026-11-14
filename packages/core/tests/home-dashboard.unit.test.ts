@@ -3,6 +3,7 @@ import {
   homeDashboardRequestSchema,
   homeDashboardResultSchema,
   matchesHomeDashboardRequest,
+  homeDashboardSnapshot,
 } from "../src/home-dashboard.js";
 import { id, freeze } from "./fixtures.js";
 
@@ -20,6 +21,23 @@ const result = {
   iconSets: [{ id: id(3), name: "Synthetic icons" }],
 };
 describe("authorized Home summary shapes", () => {
+  it("publishes detached immutable collections without freezing caller-owned input", () => {
+    const input = structuredClone(result);
+    const snapshot = homeDashboardSnapshot(input);
+    expect(snapshot).toEqual(input);
+    expect(snapshot).not.toBe(input);
+    expect(Object.isFrozen(snapshot)).toBe(true);
+    for (const key of Object.keys(input) as Array<keyof typeof input>) {
+      expect(snapshot[key]).not.toBe(input[key]);
+      expect(Object.isFrozen(snapshot[key])).toBe(true);
+      expect(Object.isFrozen(snapshot[key][0])).toBe(true);
+      expect(Object.isFrozen(input[key][0])).toBe(false);
+      expect(() => snapshot[key].pop()).toThrow();
+    }
+    input.recentReceipts[0]!.budgetName = "Changed after read";
+    expect(snapshot.recentReceipts[0]!.budgetName).toBe("Synthetic budget");
+    expect(() => homeDashboardSnapshot({})).toThrow();
+  });
   it("preserves source labels and nullable receipt names without mutating inputs", () => {
     expect(homeDashboardResultSchema.parse(freeze(result))).toEqual(result);
     expect(matchesHomeDashboardRequest({ recentLimit: 1 }, result)).toBe(true);

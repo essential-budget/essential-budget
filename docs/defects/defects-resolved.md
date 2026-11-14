@@ -1,5 +1,40 @@
 # Resolved defects
 
+## D1614: Shared SQL adapter harness omits the new Home operation
+
+The third Home owner static graph completes fourteen of seventeen tasks (four
+cached) and fails root type checking in 19.294s. The existing real SQL adapter
+harness indexes its routine map with `DataOperation`; the newly added
+`home-dashboard.read` is missing from that map. Preserve `static-third.log` and
+`static-third-adapter-test.ts` under `.local/home-owner/`. Add the exact authorized
+Home RPC mapping and retain exhaustive type checking, then rerun static and SQL
+adapter verification.
+
+Resolution (2026-11-14): The exhaustive harness now maps Home to its authorized SQL routine. All seventeen static tasks and 43 real SQL cases across three files pass, including the original shared adapter harness and a new complete Home adapter/owner read with current-authority revocation. Original findings, failed logs and source snapshots remain preserved. See [executed evidence](../plans/migration/evidence/06.5-home-ownership.md).
+
+## D1613: Home session tests violate strict optional and generic queue contracts
+
+The second Home owner static graph completes thirteen of seventeen tasks (three
+cached) and fails platform test type checking in 19.999s. The fixture explicitly
+passes an undefined optional read queue, and its generic mock erases the queue's
+caller-specific result type. Preserve `static-second.log` and
+`static-second-session-test.ts` under `.local/home-owner/`. Omit absent optional
+arguments and exercise saturation with the real read queue rather than weakening
+strict types or adding unchecked casts.
+
+Resolution (2026-11-14): The fixture omits absent queue arguments and the saturation case now fills the real queue, observes bounded refusal, releases it and retries successfully. Strict type checking passes with no casts or relaxed options. All 1,631 platform integrations pass, including nineteen Home owner cases. Original findings, failed logs and source snapshots remain preserved. See [executed evidence](../plans/migration/evidence/06.5-home-ownership.md).
+
+## D1612: Home owner uses a mutable declaration for an immutable request record
+
+The first Home owner static graph completes five of ten started tasks and fails
+platform lint in 9.996s. The pending request record is assigned once after its
+promise is created, but declared with `let`; `prefer-const` correctly rejects it.
+Preserve `static-first.log` and `static-first-session.ts` under `.local/home-owner/`.
+Declare the record once without weakening lint or changing cancellation behavior,
+then rerun the graph and the meaningful lifecycle checks.
+
+Resolution (2026-11-14): The request record is declared once with const after constructing its deferred promise. Lint remains unchanged. All seventeen static tasks and the full Home lifecycle integration suite pass, including cancellation before dispatch and retirement during publication. Original findings, failed logs and source snapshots remain preserved. See [executed evidence](../plans/migration/evidence/06.5-home-ownership.md).
+
 ## D1611: Home merchant fallback uses narrower whitespace than its core contract
 
 Diff review finds that the Home SQL read checks merchant labels with single-argument

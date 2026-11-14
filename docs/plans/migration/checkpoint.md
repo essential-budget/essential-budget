@@ -1,5 +1,49 @@
 # Migration session checkpoint
 
+## Home platform owner verified; continue retained Home UI (2026-11-14)
+
+Based on **8416ad44**, branch **feature/schedule-timing**. **Active phase is 06.5**.
+Versions remain **0.0.135 / 0167 / 0164**, backup content version 3 unchanged.
+[Executed evidence](evidence/06.5-home-ownership.md) records 3,303 units/271 files,
+296 pure files at all-four-metric 100%, 1,631 platform integrations/139 files,
+43 SQL cases/three files, 89 components, seventeen static/build tasks and twenty
+mutation smoke cases. D1612-D1614 close with their original static failures and
+sources preserved. D1605/D1437 and unrelated findings remain open; next ID **D1615**.
+
+**Exact next action:** compose `createHomeDashboardSession` into BrowserSession
+creation, ready capabilities and teardown. Mount the retained Home cards/SASS through
+`SessionHome`, reusing bootstrap budgets and starting the aggregate independently.
+Expose distinct loading/error/retry states and clear summaries on budget access
+changes or session retirement. Port the saved budget-click destination modal using
+StandardModalLayout and existing planner/calendar/report routes. Audit the existing
+`budgetDestination` portable display preference and device-preference capture/adoption
+SQL before adding its local UI setting. Preserve recovery compatibility and unsupported
+saved values. Later receipts/shopping/recipes/themes/icons/notifications keep honest
+disabled controls until their owning phases. Advance the frontend version, translate
+English/Spanish, verify component/browser behavior and retained responsive visuals.
+Then preserve own committed balance-change notifications and remaining personal
+settings before continuing the website/PWA dependencies.
+
+The read owner captures context and window, deduplicates in-flight calls, clears
+old data during refresh, freezes detached results and rejects late publication.
+Close/invalidate/dispose abort work, and immediate reopen waits for prior cleanup.
+Manual retry is one bounded attempt; real shared-queue saturation is explicitly
+retryable. DataAdapter validates both directions and current scope; unsupported
+native routes refuse before credentials/IPC. Actual SQL bootstrap/read/owner/revocation
+is verified, but BrowserSession composition and mounted Home are not yet claimed.
+
+The reference balance-notification audit confirms a 500 ms settling window,
+earliest-before/latest-after consolidation per account, own-action and active-budget
+filtering, no toast for net-zero effects, and a 4-second medium toast. Preserve this
+behavior using committed RPC receipts and captured budget/currency, with scope
+cleanup and replay deduplication. Later receipt/bank sources retain phases 08/09;
+do not restore row-bearing realtime payloads or untranslated fallback names.
+
+Continue sequential runtime/test edits and verification; await actual exits,
+bind coverage immediately, preserve failures and retire committed one-shot scripts.
+No hosted credentials were used. GCP and deferred desktop validation remain
+nonblocking; no whole mixed-platform or release acceptance row advances.
+
 ## Home read verified; continue scoped dashboard ownership (2026-11-14)
 
 Based on **e425e768**, branch **feature/schedule-timing**. **Active phase is 06.5**.

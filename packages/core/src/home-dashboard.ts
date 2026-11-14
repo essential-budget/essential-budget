@@ -28,6 +28,18 @@ export const homeDashboardResultSchema = z.strictObject({
 export type HomeDashboardRequest = z.infer<typeof homeDashboardRequestSchema>;
 export type HomeDashboardResult = z.infer<typeof homeDashboardResultSchema>;
 
+/** Detach and freeze shared Home state before publishing it to multiple cards. */
+export function homeDashboardSnapshot(
+  input: unknown,
+): Readonly<HomeDashboardResult> {
+  const result = homeDashboardResultSchema.parse(input);
+  for (const rows of Object.values(result)) {
+    rows.forEach((row) => Object.freeze(row));
+    Object.freeze(rows);
+  }
+  return Object.freeze(result);
+}
+
 /** Each recent collection honors the requested window; owned assets have no quota. */
 export function matchesHomeDashboardRequest(
   request: unknown,

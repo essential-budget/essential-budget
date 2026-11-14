@@ -1,5 +1,25 @@
 # Database and platform data boundary
 
+## Scoped Home read ownership
+
+`readHomeDashboard` dispatches `home-dashboard.read` through the existing
+DataAdapter to `public.fn_home_dashboard_read`. It validates strict input/output
+and the requested recent window, captures the current instance/user generation,
+and applies existing abort, timeout and admission cleanup. Invalid input is refused
+before transport; invalid replies remain retryable failures, never empty successes.
+Deferred native local/hosted paths refuse before credentials or IPC.
+
+`createHomeDashboardSession` captures one session and recent window, deduplicates
+in-flight refreshes and publishes detached, frozen collections. Loading, ready,
+denied, retryable error and closed states are distinct. Refresh removes old data
+before reading; explicit retry makes one bounded attempt. Close/invalidation/
+disposal abort work and clear private data immediately. Reopening waits for canceled
+transport cleanup, and late replies cannot replace a newer or retired lifetime.
+Existing read-batch admission can coordinate this owner with other scoped reads;
+queue saturation remains an explicit retryable state. Mounted browser composition,
+Home layout and destination settings remain next. See
+[executed evidence](../plans/migration/evidence/06.5-home-ownership.md).
+
 ## Authorized Home aggregate read
 
 Shared migration `0167_home_dashboard` adds `public.fn_home_dashboard_read` with

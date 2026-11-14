@@ -820,3 +820,8 @@ export {
 
 export { plannerReportTable } from "@essential-budget/core/planner-report-table";
 export { historyReportTable } from "@essential-budget/core/history-report-table";
+export {
+  createHomeDashboardSession,
+  type HomeDashboardSession,
+} from "./home-dashboard-session.js";
+export { type HomeDashboardResult } from "@essential-budget/core";
