@@ -1,4 +1,10 @@
 import {
+  budgetSharingInvitationsRequestSchema,
+  budgetSharingInvitationsResultSchema,
+  matchesBudgetSharingInvitationsRequest,
+  budgetInvitationCancelCommandSchema,
+  budgetInvitationCancelReceiptSchema,
+  matchesBudgetInvitationCancelReceipt,
   pendingBudgetInvitationsRequestSchema,
   pendingBudgetInvitationsResultSchema,
   matchesPendingBudgetInvitationsRequest,
@@ -286,6 +292,8 @@ export function createDataAdapter(input: {
           operation === "home-dashboard.read" ||
           operation === "budget-members.read" ||
           operation === "pending-budget-invitations.read" ||
+          operation === "budget-sharing-invitations.read" ||
+          operation === "budget-invitation-cancel.mutate" ||
           operation === "budget-member.mutate" ||
           operation === "budget-deletion.read" ||
           operation === "account-deletion.read" ||
@@ -342,6 +350,15 @@ export function createDataAdapter(input: {
         bootstrapSchema.parse(result.data).mode !== bound.mode
       )
         throw platformError("capability_unavailable");
+      if (
+        operation === "budget-sharing-invitations.read" &&
+        !matchesBudgetSharingInvitationsRequest(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("retry_later");
       if (
         operation === "pending-budget-invitations.read" &&
         !matchesPendingBudgetInvitationsRequest(
@@ -440,6 +457,15 @@ export function createDataAdapter(input: {
       if (
         operation === "onboarding.mutate" &&
         !matchesOnboardingReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "budget-invitation-cancel.mutate" &&
+        !matchesBudgetInvitationCancelReceipt(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
       )
         throw platformError("transport_outcome_unknown");
       if (
@@ -1131,6 +1157,22 @@ export function createDataAdapter(input: {
         options,
       );
     },
+    readBudgetSharingInvitations(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = budgetSharingInvitationsRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "budget-sharing-invitations.read",
+        parsed.data,
+        budgetSharingInvitationsResultSchema,
+        options,
+      );
+    },
     readPendingBudgetInvitations(
       context: SessionContext,
       request: unknown,
@@ -1231,6 +1273,11 @@ export function createDataAdapter(input: {
       "onboarding.mutate",
       onboardingCommandSchema,
       onboardingReceiptSchema,
+    ),
+    cancelBudgetInvitation: mutation(
+      "budget-invitation-cancel.mutate",
+      budgetInvitationCancelCommandSchema,
+      budgetInvitationCancelReceiptSchema,
     ),
     mutateBudgetMember: mutation(
       "budget-member.mutate",

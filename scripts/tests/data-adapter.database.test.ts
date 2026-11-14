@@ -80,6 +80,7 @@ import { memoryStorage } from "../../packages/platform/tests/restore-setup-fixtu
 import { platformError } from "../../packages/core/src/errors.js";
 import { createBudgetCollection } from "../../packages/platform/src/budget-collection.js";
 import { createBrowserBudgetMemberJournal } from "../../packages/platform/src/budget-member-journal.js";
+import { createBrowserBudgetInvitationCancelJournal } from "../../packages/platform/src/budget-invitation-cancel-journal.js";
 import { createBudgetMemberMutationSession } from "../../packages/platform/src/budget-member-mutation-session.js";
 import { accountCommandSchema } from "../../packages/core/src/accounts.js";
 import { restoreCommitRequestSchema } from "../../packages/core/src/restore-jobs.js";
@@ -167,6 +168,9 @@ it("runs every shared data method against actual committed SQL and independent f
           "budget-members.read": "fn_budget_members_read",
           "pending-budget-invitations.read":
             "fn_pending_budget_invitations_read",
+          "budget-sharing-invitations.read":
+            "fn_budget_sharing_invitations_read",
+          "budget-invitation-cancel.mutate": "fn_budget_invitation_cancel",
           "budget-member.mutate": "fn_budget_member_mutate",
           "account.list": "fn_accounts_read",
           "account-deletion.read": "fn_account_deletion_read",
@@ -2929,5 +2933,94 @@ it("runs every shared data method against actual committed SQL and independent f
     memberBudgets.dispose();
     memberLifetime.abort();
   }
+  const invitationBudget = id(20100),
+    invitationId = id(20101);
+  await database.sql(`INSERT INTO public.budgets(id,name,currency) VALUES('${invitationBudget}','Synthetic invitation management','JPY');
+    INSERT INTO public.scope_revisions(kind,id) VALUES('budget','${invitationBudget}');
+    INSERT INTO public.budget_access(budget_id,user_id,role) VALUES('${invitationBudget}','${id(1)}','owner'),('${invitationBudget}','${id(4)}','owner'),('${invitationBudget}','${id(2)}','edit');
+    INSERT INTO public.invitations(id,token_digest,budget_id,budget_role,created_by,recipient_id,recipient_email,expires_at)
+      VALUES('${invitationId}',encode(sha256(convert_to('synthetic-invitationCancellation-20101','UTF8')),'hex'),'${invitationBudget}','view','${id(1)}','${id(2)}','recipient@example.invalid',CURRENT_TIMESTAMP+INTERVAL '1 day');`);
+  const invitationRequest = { budgetId: invitationBudget };
+  const sharing = await adapter.readBudgetSharingInvitations(
+    session,
+    invitationRequest,
+  );
+  expect(sharing).toMatchObject({
+    actorId: session.userId,
+    budgetId: invitationBudget,
+    permission: "owner",
+    scopeRevision: 0,
+  });
+  expect(sharing.invitations).toHaveLength(1);
+  expect(sharing.invitations[0]).toMatchObject({
+    id: invitationId,
+    recipientId: id(2),
+    version: 1,
+  });
+  const invitationCancellation = {
+    command: "budget-invitation.cancel",
+    requestId: id(20102),
+    budgetId: invitationBudget,
+    invitationId,
+    expectedVersion: 1,
+  } as const;
+  const cancellationJournal = createBrowserBudgetInvitationCancelJournal(
+    memoryStorage(),
+    "a".repeat(20),
+    session,
+    invitationBudget,
+  );
+  cancellationJournal.put(invitationCancellation);
+  const canceled = await adapter.cancelBudgetInvitation(
+    session,
+    invitationCancellation,
+  );
+  expect(canceled).toMatchObject({
+    actorId: session.userId,
+    invitationId,
+    invitationVersion: 2,
+    scopeRevision: 1,
+  });
+  await expect(
+    adapter.cancelBudgetInvitation(session, invitationCancellation),
+  ).resolves.toEqual(canceled);
+  expect(cancellationJournal.read()).toEqual([invitationCancellation]);
+  cancellationJournal.remove(invitationCancellation.requestId);
+  expect(cancellationJournal.read()).toEqual([]);
+  await expect(
+    adapter.readBudgetSharingInvitations(session, invitationRequest),
+  ).resolves.toMatchObject({
+    scopeRevision: 1,
+    budgetVersion: 1,
+    invitations: [],
+  });
+  expect(
+    JSON.parse(
+      await database.sql(
+        `SELECT jsonb_build_array(role,version) FROM public.budget_access WHERE budget_id='${invitationBudget}' AND user_id='${id(2)}';`,
+      ),
+    ),
+  ).toEqual(["edit", 1]);
+  await expect(
+    adapter.cancelBudgetInvitation(session, {
+      ...invitationCancellation,
+      requestId: id(20103),
+    }),
+  ).rejects.toMatchObject({ code: "denied" });
+  await database.sql(
+    `UPDATE public.budget_access SET role='edit' WHERE budget_id='${invitationBudget}' AND user_id='${id(1)}';`,
+  );
+  await expect(
+    adapter.cancelBudgetInvitation(session, invitationCancellation),
+  ).rejects.toMatchObject({ code: "denied" });
+  await expect(
+    adapter.readBudgetSharingInvitations(session, invitationRequest),
+  ).rejects.toMatchObject({ code: "denied" });
+  await database.sql(
+    `UPDATE public.budgets SET share_details_visible_to_all=true WHERE id='${invitationBudget}';`,
+  );
+  await expect(
+    adapter.readBudgetSharingInvitations(session, invitationRequest),
+  ).resolves.toMatchObject({ permission: "edit", invitations: [] });
   scope.clear();
 });

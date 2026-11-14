@@ -7598,5 +7598,25 @@
   "supabase/migrations/0178_budget_sharing_invitations.sql": {
     "kind": "effect",
     "reason": "Hardened hosted pending sharing-list snapshot with current member visibility authorization."
+  },
+  "packages/platform/src/budget-invitation-cancel-journal.ts": {
+    "kind": "effect",
+    "reason": "Browser storage orchestration for exact minimal cancellation intent isolated by origin, instance, account, budget and request."
+  },
+  "packages/platform/tests/budget-sharing-invitations-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic strict sharing-list and cancellation command/receipt data for platform integration checks."
+  },
+  "packages/platform/tests/budget-sharing-invitations-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Sharing-list actor/budget privacy, exact transport mapping, lifetime and deferred capability boundaries."
+  },
+  "packages/platform/tests/budget-invitation-cancel-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Cancellation committed receipt matching, uncertain outcomes, exact retry and scoped retirement boundaries."
+  },
+  "packages/platform/tests/budget-invitation-cancel-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Durable cancellation identity isolation, corruption refusal, exact request preservation and storage failures."
   }
 }

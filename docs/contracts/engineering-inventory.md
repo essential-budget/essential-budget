@@ -1,5 +1,16 @@
 # Engineering inventory
 
+## Phase 07.1 invitation transport and cancellation journal
+
+The existing operation enum, DataAdapter, hosted policy and native refusal paths
+now include the sharing-list read and exact cancellation mutation. Five classified
+platform additions cover scoped durable storage and its fixtures/integrations.
+The inventory has **1,905 files**, including **305 pure files** at per-file
+four-metric 100% across **3,488 units**. **1,838 integrations**, **82 SQL cases**,
+seventeen static/build tasks, 125 components and twenty mutation smoke cases pass.
+SQL catalogs, backup content and frontend versions remain unchanged. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-platform.md).
+
 ## Phase 07.1 budget pending sharing list
 
 `budget-sharing-invitations.ts` owns strict budget-scoped pending metadata,

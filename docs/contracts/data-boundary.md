@@ -1,5 +1,17 @@
 # Database and platform data boundary
 
+## Sharing invitation reads and cancellation in 07.1
+
+The DataAdapter dispatches budget-scoped pending sharing lists and cancellation
+through the existing authenticated hosted transport. Strict actor/budget matching
+and exact committed receipts preserve read refusal and uncertain-write semantics.
+Both native paths and the local adapter reject the deferred capabilities before
+credentials, IPC or admission. A minimal cancellation journal isolates origin,
+instance, user, budget and request while retaining exact intent through reloads.
+Scoped read/mutation owners and mounted UI remain next; a historical receipt never
+supplies current sharing authority. See the [contract](budget-invitations.md) and
+[executed evidence](../plans/migration/evidence/07.1-invitation-platform.md).
+
 ## Scoped recipient invitations in 07.1
 
 The existing DataAdapter and hosted RPC policy now dispatch the strict recipient
@@ -7,7 +19,7 @@ inbox read, with authenticated actor binding and early deferred native/local ref
 A personal owner captures instance/user lifetime, deduplicates bounded reads, clears
 private state on failure/retirement and rejects stale acknowledgements, including
 revision changes during publication. Empty inboxes remain successful authorized
-reads. Actual UI/realtime wiring and invitation commands remain pending. See the
+reads. Actual UI/realtime wiring and remaining invitation lifecycle commands are pending. See the
 [contract](budget-invitations.md) and [evidence](../plans/migration/evidence/07.1-invitations-owner.md).
 
 ## Durable accepted-member state in 07.1

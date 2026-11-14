@@ -23903,3 +23903,21 @@ restored. Syntax validation and the direct resolved-file read succeed. The compl
 binding and document gates are repeated before the local commit. Runtime/test
 sources, prior passing results and all assertions are unchanged; the original
 controller and sanitized failure metadata remain preserved.
+
+## D1710 — The expanded SQL adapter fixture redeclares cancellation intent
+
+The first invitation platform graph passes 43 focused integrations. Its SQL graph
+passes 81 direct invitation cases, but the large committed-adapter suite fails to
+transform because its appended cancellation scenario redeclares an earlier
+`cancellation` variable in the same test scope. That adapter case did not execute.
+Preserve the original fixture and failed `database-focused.log` under
+`.local/invitation-boundary/`. Give the appended invitation command its own explicit
+name and rerun the same assertions. Runtime behavior and direct SQL checks must
+remain unchanged; no unexecuted adapter or later static stage is passing evidence.
+
+D1710 resolution: the appended scenario uses a distinct invitation cancellation
+binding and synthetic label. Its original assertions now execute and pass in all
+82 selected SQL cases. The full 1,838-case platform suite, seventeen static/build
+tasks, 3,488 units with 305 pure files at four-metric 100% and twenty mutation smoke
+cases pass. Runtime behavior is unchanged; the original fixture and failed log are
+preserved, and no unexecuted first-run stage is counted as passing.

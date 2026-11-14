@@ -47,6 +47,8 @@ describe("hosted data destination, identity and failure policies", () => {
       ["home-dashboard.read", "fn_home_dashboard_read"],
       ["budget-members.read", "fn_budget_members_read"],
       ["pending-budget-invitations.read", "fn_pending_budget_invitations_read"],
+      ["budget-sharing-invitations.read", "fn_budget_sharing_invitations_read"],
+      ["budget-invitation-cancel.mutate", "fn_budget_invitation_cancel"],
       ["account.list", "fn_accounts_read"],
       ["account-deletion.read", "fn_account_deletion_read"],
       ["category-deletion.read", "fn_category_deletion_read"],

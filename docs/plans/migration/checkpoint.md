@@ -1,5 +1,50 @@
 # Migration session checkpoint
 
+## 07.1 invitation platform boundary verified; scoped state owners next (2026-11-14)
+
+Based on **d67ae84b**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions remain **0.0.141 / 0175 / 0178**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-invitation-platform.md) records 1,838 platform
+cases, 82 SQL cases, 3,488 units, 305 pure files at unit-only per-file four-metric
+100%, 125 components, seventeen static/build tasks and twenty mutation smoke cases.
+D1710 closes after the fixture's duplicate command binding is renamed; the original
+81-pass/one-untransformed-suite run remains preserved. D1684, D1672, D1605/D1437 and
+unrelated findings remain open. Next unused defect: **D1711**.
+
+**Exact next action:** implement a scoped budget sharing-list read owner and durable
+cancellation mutation owner using the verified DataAdapter and journal. Capture
+actual instance/user/budget lifetime; deduplicate bounded refresh, preserve monotonic
+observed/requested budget revision, clear private state on denial/retirement and
+reject reentrant stale publication. Reuse the sharing readers' existing corrected
+publication behavior. The recipient inbox's personal revision is a different scope.
+
+Persist exact cancellation before dispatch through the existing mutation pipeline.
+Historical receipts confirm old intent; fresh authorized reads determine current
+visibility, permission and pending invitations. An old replay cannot replace newer
+list state. A denied replay of an uncertain cancellation must remain unresolved.
+Drain earlier reads before post-commit refresh, retain conflict versions and surface
+journal failures without replacing known committed results. Cancellation must never
+remove an accepted-member row. Actual caller lifetime/realtime/UI composition remains
+required after these owners exist.
+
+`budget-sharing-invitations.read` and `budget-invitation-cancel.mutate` now use the
+existing hosted mappings. The mutation suffix preserves shared uncertain-write
+handling. Strict schemas bind actor/budget and the exact command/receipt; local and
+both native paths refuse before admission, credentials or IPC. The browser journal
+stores only strict cancellation commands scoped by hosted origin, instance, user,
+budget and request. Reload/generation changes preserve intent; corruption and storage
+failures remain visible. No token, email or sharing list is stored in that journal.
+
+Issuance/duplicates, pending role changes, acceptance/decline, private blocking,
+bulk partial responses, notification recovery, Personal/Shared transitions, copied
+single-use joins, optional email, reset/recovery and retained sharing UI remain
+required. Keep signup closed and budget/instance/management rights separate. The
+browser never receives privileged Auth credentials. Keep encrypted backups after
+live-budget deletion. Continue website/PWA without renewed approval; GCP/deferred
+desktop are nonblocking. Private logs, original fixture and exact bindings use
+`.local/invitation-boundary/`. Serialize edits and graphs, observe exits, bind
+coverage immediately with unique logs and retire completed one-shot controllers.
+
 ## 07.1 pending sharing list verified; scoped transport next (2026-11-14)
 
 Based on **c33cc3b8**, branch **feature/schedule-timing**. **Active phase is 07.1**.

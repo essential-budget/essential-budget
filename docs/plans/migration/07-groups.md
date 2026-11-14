@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [invitation platform boundary](evidence/07.1-invitation-platform.md) now
+binds budget sharing-list reads and exact cancellation receipts through the existing
+adapter, with isolated durable cancellation storage. **1,838 platform cases**,
+**82 SQL cases**, **3,488 units**, **305 pure files at four-metric 100%**, **125
+components**, **seventeen static/build tasks** and **twenty mutation smoke cases**
+pass. D1710 closes with the original failed fixture retained. Versions remain
+**0.0.141 / 0175 / 0178**, backup content version 3 unchanged. **07.1 remains active**
+for scoped list/mutation owners, issuance/responses, private blocking, Personal/Shared
+transitions and retained UI. No whole acceptance row advances; GCP/deferred desktop
+remain nonblocking.
+
 The [budget pending sharing-list dependency](evidence/07.1-sharing-invitations.md)
 now preserves saved sharing visibility, explicit recipient identity and expired
 pending entries for management. **171 SQL cases**, **3,488 units**, **305 pure files
@@ -76,7 +87,8 @@ core/SQL read, scoped read owner and transactional member command dependency are
 verified. Platform transport, scoped journal, current-revision reads and durable
 mutation state ownership, recipient invitation SQL reads and scoped invitation
 transport/state, pending cancellation and budget sharing-list core/SQL are also
-verified. Scoped list/cancellation transport, issuance/responses, durable ownership,
+verified, as are list/cancellation transport and the isolated cancellation journal.
+Scoped state owners, issuance/responses, durable reconciliation,
 personal/shared transitions and retained UI composition are next. Existing identity, first-owner and membership
 guards remain the foundation.
 Broader phases 02-06 acceptance, native provisioning and later hosted/release gates

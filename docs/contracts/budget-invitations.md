@@ -1,9 +1,9 @@
-# Recipient pending budget invitations
+# Budget invitations and pending sharing details
 
 Status: verified 07.1 recipient core, hosted SQL, transport and scoped personal
-read owner, plus pending cancellation and budget sharing-list core/SQL. Other
-commands, sharing-list/cancellation transport and durable state, and mounted UI
-remain pending. See [executed evidence](../plans/migration/evidence/07.1-invitations-read.md).
+read owner, pending cancellation and budget sharing-list core/SQL and transport,
+plus an isolated cancellation journal. Scoped list/mutation owners, other commands
+and mounted UI remain pending. See [executed evidence](../plans/migration/evidence/07.1-invitations-read.md).
 
 `public.fn_pending_budget_invitations_read({})` derives the recipient from the
 current active Auth session and requires current instance membership. Input has no
@@ -121,8 +121,8 @@ foreign identities, extra/private fields and impossible version increments.
 Hosted migration 0177 adds a hardened authenticated-only routine with no table,
 portable row or backup format change. Direct table writes and service/anonymous
 execution remain denied. See [executed cancellation evidence](../plans/migration/evidence/07.1-invitation-cancel.md).
-The command still needs platform transport, exact durable intent ownership and
-retained UI. Issuance, responses, private blocking and pending role changes remain
+The scoped mutation owner and retained UI remain pending; transport and journal
+storage are verified below. Issuance, responses, private blocking and pending roles remain
 subsequent; this is the pending-cancellation portion of A043 only.
 
 ## Budget-scoped pending sharing list
@@ -162,6 +162,43 @@ Hosted 0178 adds only the hardened authenticated read; both exact privilege
 inventories and the hosted raw catalog include it. Prior migrations, local catalog,
 row structure, complete recovery column guard and backup content version are
 unchanged. See [executed list evidence](../plans/migration/evidence/07.1-sharing-invitations.md).
-Platform transport, actual caller lifetime/realtime ownership and retained UI are
-next. This supplies the pending read portion of A040 without completing its UI or
+Scoped list ownership, actual caller lifetime/realtime composition and retained UI
+are next; transport is verified below. This supplies the pending read portion of A040 without completing its UI or
 other invitation commands.
+
+## Platform transport and cancellation storage
+
+`readBudgetSharingInvitations` dispatches `budget-sharing-invitations.read` to the
+existing hosted read. It validates strict input and binds the entire response to
+the authenticated actor and requested budget. A malformed/foreign reply is a retry
+failure; denial remains distinct from a valid empty list. `cancelBudgetInvitation`
+dispatches `budget-invitation-cancel.mutate` to the cancellation RPC. The `.mutate`
+suffix intentionally uses existing dispatched-write uncertainty handling.
+
+Cancellation validates input before dispatch and confirms only an exact committed
+receipt bound to actor, request, budget, invitation and version increment. Malformed,
+private or mismatched replies cannot confirm another action. Current account/group
+retirement, aborts and deadlines reject late replies; a dispatched uncertain result
+retains its request ID for an explicit exact retry. No automatic retry is introduced.
+Confirmed database refusal/conflict keeps its normal meaning. All paths use existing
+admission, deadline, credential and cleanup ownership.
+
+The local adapter and both native transports refuse these deferred operations before
+transport admission, credentials or IPC. Hosted requests use the established current
+user transport with exact RPC bodies, no redirects and no credential logging.
+
+`createBrowserBudgetInvitationCancelJournal` stores strict cancellation commands
+under hosted-origin/instance/user/budget/request keys. Connection generations and
+reloads do not erase them; identical restored IDs in another scope do not collide.
+Only request/budget/invitation IDs, command and expected version are stored, with no
+tokens, email or roster. Replacing an existing request with different intent fails.
+Malformed, oversized, foreign or key-mismatched records and storage failures surface
+without silent deletion. Unrelated records stay untouched; removal targets only the
+matching validated request key. The length bound protects storage parsing, not a
+commercial invitation quota.
+
+See [executed platform evidence](../plans/migration/evidence/07.1-invitation-platform.md).
+This dependency does not yet compose scoped list state or automatic durable mutation
+ownership. The next owner must persist before dispatch, retain unresolved outcomes,
+confirm historical receipts separately from fresh authorized state, preserve revision
+floors and retire actual caller lifetimes before the retained UI is mounted.
