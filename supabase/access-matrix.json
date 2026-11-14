@@ -3020,6 +3020,19 @@
         "instance-administrator",
         "local-app"
       ]
+    },
+    {
+      "name": "public.fn_home_dashboard_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
     }
   ]
 }

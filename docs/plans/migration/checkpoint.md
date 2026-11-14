@@ -1,5 +1,43 @@
 # Migration session checkpoint
 
+## Home read verified; continue scoped dashboard ownership (2026-11-14)
+
+Based on **e425e768**, branch **feature/schedule-timing**. **Active phase is 06.5**.
+Versions **0.0.135 / 0167 / 0164**, backup content version 3 unchanged. The
+[Home read evidence](evidence/06.5-home-read.md) records 3,302 units/271 files,
+296 pure files at all-four-metric 100%, 41 SQL cases/two files, 89 components,
+seventeen static/build tasks and twenty mutation smoke cases. The prior 1,599
+platform integrations are carried explicitly, not rerun. D1610/D1611 are resolved with
+their original failures and sources preserved. D1605/D1437 and unrelated findings
+remain open; next unused ID **D1612**.
+
+**Exact next action:** add `home-dashboard.read` through the existing operation
+catalog, scoped DataAdapter and hosted RPC destination; keep deferred native paths
+explicit. Add one instance/user lifetime owner with loading, ready, denied/error,
+bounded manual retry, abort/deduplication and stale-response rejection. Reuse
+bootstrap budgets and begin independent Home reads concurrently. Then mount the
+retained Home cards/SASS, saved budget destination settings and explicit disabled
+later-feature cards. Audit device-preference export/restore before adding the saved
+destination. Preserve balance-change notifications using own committed financial
+receipts, captured budget/currency and disposal; finish retained personal settings.
+Frontend version advancement, English/Spanish translations, meaningful unit/
+integration/component/SQL/browser coverage and responsive visual comparisons remain
+required. Continue directly through website/PWA dependencies.
+
+The core/SQL read alone is complete in this dependency; no new mounted Home or
+platform read capability is claimed. Current session and membership precede input
+validation. Recent rows use current budget access (including view), while themes
+and icons use personal ownership. Each recent window filters before limiting;
+ordering is update time then ID descending. Null merchant labels are translated
+by later presentation. No new tables, quota, money calculation or archive format.
+Read-only reference source hashes remain private; reference documentation/history
+was not copied. Default tests used no hosted credentials.
+
+Keep runtime/test edits and verification graphs sequential, await actual exits,
+bind sources immediately after coverage, retain failures and retire committed
+one-shot scripts. Existing mixed-platform/hosted/release evidence stays separate;
+GCP and deferred desktop validation are not website/PWA blockers.
+
 ## Active 06.5: Home and shared settings (2026-11-14)
 
 Based on **9676fb01**, branch **feature/schedule-timing**. Versions remain

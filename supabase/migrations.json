@@ -997,6 +997,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0166_occurrence_batch.sql",
       "sha256": "f356e972ff0dcb78c0653cd09b3ae7512b99cf5efc6db8ebc389a2352d070312"
+    },
+    {
+      "id": "0167_home_dashboard",
+      "scope": "shared",
+      "file": "supabase/migrations/0167_home_dashboard.sql",
+      "sha256": "e73795f62e44d9ce6524bfa45082fe878ef073b7bd64cd496b127f0fd8433728"
     }
   ]
 }

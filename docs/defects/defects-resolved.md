@@ -1,5 +1,45 @@
 # Resolved defects
 
+## D1611: Home merchant fallback uses narrower whitespace than its core contract
+
+Diff review finds that the Home SQL read checks merchant labels with single-argument
+`btrim`, while core rejects labels empty after JavaScript `trim`. A receipt whose
+merchant contains only tabs, line breaks or Unicode whitespace may therefore return
+an invalid label and fail the entire aggregate instead of using a translated
+fallback. Add a real SQL regression, preserve its result and source, and align the
+fallback check without altering nonblank source text or ownership rules.
+
+The regression confirms three failures and thirty passes across 33 Home cases
+(8.12s; 8.403s graph). Raw-only whitespace, normalized-only whitespace and raw
+whitespace before a nonblank normalized merchant each fail result validation.
+Nonblank source text with surrounding whitespace already passes. Preserve
+`merchant-first.log`, `merchant-first-source.sql` and `merchant-first-test.ts`
+under `.local/home-dashboard/`.
+
+Resolution (2026-11-14): The SQL fallback now checks the same whitespace characters
+as the core trim contract while returning nonblank merchant text unchanged. All
+41 Home/baseline SQL cases pass, including 33 Home cases with the four new merchant
+regressions. Original findings, failed run and sources remain preserved. See
+[executed evidence](../plans/migration/evidence/06.5-home-read.md).
+
+## D1610: Home revocation fixture removes a sole budget owner
+
+The first Home aggregate database graph passes 36 cases and fails one of 37
+across two files in 14.75s (15.017s graph). The current-authority case deletes all
+budget access for actor 2, who is also the sole owner of its additional fixture
+budget. The disposable boundary reports only an execution failure, so the specific
+SQL rejection must be confirmed before treating this as a Home read failure.
+Preserve the original test and `database-first.log` under `.local/home-dashboard/`.
+Verify the ownership guard, then establish another owner before testing a valid
+revocation. Do not weaken production ownership or access rules.
+
+Resolution (2026-11-14): The isolated disposable probe confirms SQLSTATE `23514`
+and `EB_LAST_BUDGET_OWNER`. The fixture now adds another owner to the additional
+budget before revoking actor 2. All 37 Home/baseline database cases pass with the
+original ownership and access constraints unchanged. Original finding, test source,
+failed log and captured rejection remain under `.local/home-dashboard/`. See
+[executed evidence](../plans/migration/evidence/06.5-home-read.md).
+
 ## D1609: A116 planning labels imply an unverified independent History feature
 
 The latest 06.4 checkpoints repeatedly call A116 "manual History creation" an

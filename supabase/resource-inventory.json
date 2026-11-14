@@ -2068,6 +2068,11 @@
       "name": "public.fn_occurrence_batch",
       "test": "scripts/tests/occurrence-batch.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_home_dashboard_read",
+      "test": "scripts/tests/home-dashboard.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

@@ -1,5 +1,27 @@
 # Database and platform data boundary
 
+## Authorized Home aggregate read
+
+Shared migration `0167_home_dashboard` adds `public.fn_home_dashboard_read` with
+strict `{ recentLimit }` input (integer 1 through 50). Current session and instance
+membership precede input handling. One stable SQL snapshot selects three recent
+collections across current budget access and two personally owned asset collections.
+Instance administration grants no extra budget access. View permission permits
+recent reads; revoked access disappears on the next call. Held receipts and archived
+lists/recipes are filtered before each independent recent window. Results sort by
+update time, then ID descending. Themes/icon sets include only owned IDs/names,
+without a commercial record quota or public gallery.
+
+Core validates exact result keys, unique identities, labels and requested window
+sizes. Receipt labels retain a nonblank merchant name or return null for translated
+presentation. The strict public boundary rejects invalid limits instead of applying
+the reference repository's internal clamping. No monetary totals, asset contents or
+file credentials are exposed. Raw catalogs and privilege/resource inventories include
+the function. No tables, backup fields or content version change. Platform dispatch,
+scoped read ownership and mounted Home presentation remain the next dependency;
+this SQL/core increment is not a completed dashboard. See
+[executed evidence](../plans/migration/evidence/06.5-home-read.md).
+
 ## Durable grouped planning boundary
 
 `mutateOccurrenceBatch` dispatches `occurrence-batch.mutate` to

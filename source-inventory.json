@@ -7266,5 +7266,21 @@
   "packages/platform/tests/occurrence-batch-owner.integration.test.ts": {
     "kind": "test",
     "reason": "Original grouped intent journaling, uncertain retries, atomic visibility, conflicts and permission cleanup"
+  },
+  "packages/core/src/home-dashboard.ts": {
+    "kind": "pure",
+    "reason": "Strict current Home aggregate schemas and independent recent-window correlation"
+  },
+  "packages/core/tests/home-dashboard.unit.test.ts": {
+    "kind": "test",
+    "reason": "Home aggregate validation, labels, duplicate identity and request-window boundaries"
+  },
+  "scripts/tests/home-dashboard.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual cross-budget and personal Home reads, current authority, private fields, ordering and grants"
+  },
+  "supabase/migrations/0167_home_dashboard.sql": {
+    "kind": "effect",
+    "reason": "Authorized stable Home aggregate over budget-scoped recents and personally owned assets"
   }
 }

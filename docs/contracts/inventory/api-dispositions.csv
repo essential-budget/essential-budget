@@ -118,10 +118,10 @@ A116,history,POST,/budgets/:budgetId/history,adapt,06,budgeting,Scheduled Histor
 A117,history,GET,/budgets/:budgetId/history/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
 A118,history,POST,/budgets/:budgetId/history/:id/undo,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
 A119,history,DELETE,/budgets/:budgetId/history/:id,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
-A120,home,GET,/dashboard,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
-A121,home,GET,/recent-receipts,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
-A122,home,GET,/recent-shopping-lists,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
-A123,home,GET,/recent-recipes,adapt,06,budgeting,Authorized platform read/RPC replaces server route; preserve user operation
+A120,home,GET,/dashboard,adapt,06,budgeting,Shared 0167 Home RPC preserves current budget access and recent filtering; core/SQL locally verified in 06.5-home-read; scoped adapter and mounted Home remain pending
+A121,home,GET,/recent-receipts,adapt,06,budgeting,Shared 0167 Home RPC preserves current budget access and recent filtering; core/SQL locally verified in 06.5-home-read; scoped adapter and mounted Home remain pending
+A122,home,GET,/recent-shopping-lists,adapt,06,budgeting,Shared 0167 Home RPC preserves current budget access and recent filtering; core/SQL locally verified in 06.5-home-read; scoped adapter and mounted Home remain pending
+A123,home,GET,/recent-recipes,adapt,06,budgeting,Shared 0167 Home RPC preserves current budget access and recent filtering; core/SQL locally verified in 06.5-home-read; scoped adapter and mounted Home remain pending
 A124,icon-set-download,GET,/:id/download,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
 A125,icon-set-icons,GET,/:id/icons,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"
 A126,icon-set-icons,GET,/:id/effective-icons,adapt,11,personal-assets,"Personal ownership; typed palettes, PNG files, encrypted exchange and catalog capabilities"

@@ -1,5 +1,15 @@
 # Phase 06: Core budgeting and onboarding
 
+The [Home read dependency](evidence/06.5-home-read.md) now returns authorized recent
+receipts, lists and recipes plus personally owned theme/icon names in one stable
+snapshot. All **3,302 units**, **296 pure files at four-metric 100%**, **41 SQL
+cases**, **89 components**, **seventeen static/build tasks** and **twenty mutation
+smoke cases** pass. D1610's invalid revocation fixture is corrected with the original
+failure retained; D1611 aligns merchant whitespace fallback. Versions are **0.0.135 / 0167 / 0164**. **06.5 remains active**:
+scoped platform dispatch/read ownership and mounted Home are next, followed by saved
+destinations, balance-change notifications and remaining personal settings. No whole
+acceptance row advances; GCP and deferred desktop checks remain nonblocking.
+
 The [manual History audit and 06.4 review](evidence/06.4-history-creation-audit.md)
 map A116 precisely to existing scheduled Resolve/Delete behavior. Fresh **164 SQL
 cases/four files** pass; D1609 corrects the inaccurate independent-editor gap with
