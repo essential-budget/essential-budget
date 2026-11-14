@@ -3081,6 +3081,18 @@
         "owner",
         "instance-administrator"
       ]
+    },
+    {
+      "name": "public.fn_budget_invitation_cancel",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
     }
   ]
 }

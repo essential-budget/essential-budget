@@ -7566,5 +7566,21 @@
   "packages/platform/tests/pending-budget-invitations-session.integration.test.ts": {
     "kind": "test",
     "reason": "Recipient privacy, transport and lifetime integration boundary verification"
+  },
+  "packages/core/src/budget-invitation-cancel.ts": {
+    "kind": "pure",
+    "reason": "Strict pending invitation cancellation command, historical receipt and exact acknowledgement binding."
+  },
+  "packages/core/tests/budget-invitation-cancel.unit.test.ts": {
+    "kind": "test",
+    "reason": "Cancellation trust-boundary validation and exact identity/version receipt matching."
+  },
+  "supabase/migrations/0177_budget_invitation_cancel.sql": {
+    "kind": "effect",
+    "reason": "Current-owner pending invitation cancellation with atomic audit, notification retirement and exact receipt replay."
+  },
+  "scripts/tests/budget-invitation-cancel.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual SQL cancellation isolation, lifecycle, replay, rollback and synchronized concurrency verification."
   }
 }

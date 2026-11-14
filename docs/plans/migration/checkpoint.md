@@ -1,5 +1,51 @@
 # Migration session checkpoint
 
+## 07.1 pending invitation cancellation verified; remaining lifecycle next (2026-11-14)
+
+Based on **43f46e19**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions are **0.0.141 / 0175 / 0177**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-invitation-cancel.md) records 195 SQL cases,
+3,451 units, 304 pure files at unit-only per-file four-metric 100%, 125 components,
+seventeen static/build tasks and twenty mutation smoke cases. D1708 closes after
+the unchanged exhaustive privilege assertions pass with the missing inventory row.
+The original 186-pass/nine-failure run and original matrix remain preserved.
+D1684, D1672, D1605/D1437 and unrelated findings stay open. Next unused defect: D1709.
+
+**Exact next action:** implement the budget-scoped pending sharing list needed for
+invitation management. The retained A040 source includes pending entries: owners
+always see sharing details; accepted view/edit members see them only when the saved
+visibility setting permits. Preserve that policy, explicit nullable recipient
+identity/email, invitation versions and budget revision. Keep tokens and private
+blocking state out. Do not infer grouping from member count or silently restrict
+all pending-list reads to owners. Bind strict replies through the existing platform
+boundary and actual instance/user/budget lifetime before mounting the retained UI.
+
+Cancellation now uses the identity serialization lock, current Auth/instance/owner
+checks, expected invitation version and an exact historical receipt. Only pending
+budget invitations can be canceled, including expired and unbound email targets.
+It preserves accepted grants, grouping, financial data and retained backups. The
+matching notice is actioned without fabricating the recipient's response; only
+pending deliveries are skipped. Exact replay still requires current owner rights
+and never mutates a later invitation or membership. The new command is not yet
+connected to platform transport, durable intent or mounted UI.
+
+Then implement issuance/duplicate handling, pending role changes, acceptance/decline
+with private blocking, bulk partial responses and notification recovery on unblock.
+Keep accepted-member commands separate. Use current identity serialization, exact
+receipts and appropriate personal/budget invalidation. Preserve unregistered-email
+invitations without implicit email rebinding or instance-user provisioning by a
+budget owner. Issuer metadata alone neither grants current command authority nor
+defines an unapproved rule expiring every invitation after an issuer role change.
+
+Copied expiring single-use joins, optional email, personal/shared transitions,
+reset/recovery and retained sharing UI remain required. Signup stays closed; browser
+code never receives a privileged Auth credential. Retire actual caller lifetimes
+and connect realtime/foreground refresh. Keep encrypted backups after live-budget
+deletion. Continue website/PWA without renewed approval; GCP/deferred desktop are
+nonblocking. Source bindings, exact logs and the next-read audit are under
+`.local/invitation-lifecycle/`. Serialize edits and graphs, observe exits, bind
+coverage immediately with unique logs and retire completed one-shot controllers.
+
 ## 07.1 scoped invitation read verified; transactional lifecycle next (2026-11-14)
 
 Based on **0f03eed7**, branch **feature/schedule-timing**. **Active phase is 07.1**.

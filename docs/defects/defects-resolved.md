@@ -23868,3 +23868,22 @@ platform suite, followed by 63 real SQL cases, all seventeen static/build tasks,
 3,420 units at per-file four-metric 100% and twenty mutation smoke cases. Original
 sources and the two-failure/49-unselected negative log remain preserved. No assertion,
 deadline, permission or unrelated lifetime behavior is weakened.
+
+## D1708 — Invitation cancellation is missing from the exhaustive access matrix
+
+The first expanded cancellation graph passes 186 SQL cases but fails nine of the
+195 selected cases. The exact installed-resource enumeration and eight hosted
+principal checks find `public.fn_budget_invitation_cancel` in the catalog but not
+in `supabase/access-matrix.json`. The migration grants and resource inventory are
+present; the separate exhaustive access matrix was omitted. Preserve the original
+matrix and failed `database-regressions.log` under `.local/invitation-lifecycle/`.
+Add the hosted authenticated execution entry, retain function-body owner checks,
+and rerun the unchanged exhaustive assertions. Do not omit the new routine from
+comparison or weaken privilege checks.
+
+D1708 resolution: the hosted-only authenticated execution entry is now present in
+the exhaustive access matrix. The policy test source, migration grants and owner
+checks remain unchanged. All 195 selected SQL cases, seventeen static/build tasks,
+3,451 units with 304 pure files at four-metric 100%, and twenty mutation smoke cases
+pass. The original matrix and 186-pass/nine-failure log remain retained. No resource,
+principal or assertion is removed from the exhaustive comparisons.

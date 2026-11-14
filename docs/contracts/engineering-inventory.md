@@ -1,5 +1,16 @@
 # Engineering inventory
 
+## Phase 07.1 pending invitation cancellation
+
+`budget-invitation-cancel.ts` owns strict versioned commands and exact historical
+acknowledgements. Hosted migration 0177 owns current authorization, cancellation,
+notice retirement, audit, invalidation and durable receipts. The inventory has
+**1,896 files**, including **304 pure files** at per-file four-metric 100% across
+**3,451 units**. **195 SQL cases**, seventeen static/build tasks, 125 components
+and twenty mutation smoke cases pass. Both raw catalogs were reproduced; only the
+hosted catalog gains a routine. Public row shapes, backup format and frontend
+version remain unchanged. See [executed evidence](../plans/migration/evidence/07.1-invitation-cancel.md).
+
 ## Phase 07.1 scoped invitation platform state
 
 The operation enum, hosted mapping and DataAdapter use strict recipient binding;

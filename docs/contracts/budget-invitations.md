@@ -1,7 +1,8 @@
 # Recipient pending budget invitations
 
-Status: verified 07.1 core, hosted SQL, transport and scoped personal read owner.
-Commands and mounted sharing UI remain pending. See [executed evidence](../plans/migration/evidence/07.1-invitations-read.md).
+Status: verified 07.1 recipient core, hosted SQL, transport and scoped personal
+read owner, plus pending cancellation core/SQL. Other commands, cancellation
+transport/durable state and mounted sharing UI remain pending. See [executed evidence](../plans/migration/evidence/07.1-invitations-read.md).
 
 `public.fn_pending_budget_invitations_read({})` derives the recipient from the
 current active Auth session and requires current instance membership. Input has no
@@ -74,3 +75,51 @@ The owner remains unmounted. Its actual caller must retire the supplied lifetime
 account/group changes and connect personal realtime/foreground invalidation. It grants
 no invitation action or budget authority. Transactional commands and durable uncertain
 intent ownership are next, followed by the retained UI and join/reset workflows.
+
+## Pending invitation cancellation
+
+`public.fn_budget_invitation_cancel` accepts the strict command
+`budget-invitation.cancel` with request ID, budget ID, invitation ID and expected
+invitation version. It serializes identity before checking current active session,
+instance membership and budget ownership. Instance administration supplies no
+budget-owner bypass. Another owner's pending invitation can be canceled; an
+accepted co-owner grant is a separate resource and remains protected.
+
+Only a pending invitation in that exact budget can be canceled. Expired pending
+rows and unbound email targets are cancelable without assigning a recipient.
+Accepted, declined, already revoked, missing, instance-only and foreign-budget
+rows produce the same denial for a fresh command. A stale pending version produces
+a conflict. Cancellation advances the invitation version once and keeps the row's
+history. Accepted grants, financial state, selected budget, sort order and explicit
+Personal/Shared grouping are unchanged.
+
+The transaction records an access-audit revocation with null previous/next roles:
+it does not claim to remove accepted access. Matching recipient/budget/invitation
+notices become actioned without fabricating an accepted/declined response or marking
+them read. Already-actioned notices, dedup history and unrelated notices remain.
+Only pending matching deliveries become skipped; sent/uncertain/failed history is
+preserved. Later delivery workers must independently recheck live invitation
+authority before attempting delivery. No access-revoked notice is created for a
+pending invitee. Private blocking state is never returned or changed.
+
+The existing budget revision advances with a same-version budget hint; a personal
+hint reaches the explicit recipient even without budget access. An unbound target
+uses the acting owner's personal scope. Hints contain identifiers and versions.
+Consumers must refresh current invitation state rather than rely on a changed
+budget entity version. Overflow rolls back the invitation, notices, delivery,
+audit, hints and receipt together.
+
+The committed receipt binds the command/request/budget/invitation/actor, exact next
+invitation version, cancellation instant and budget revision. An exact retry returns
+the same historical receipt, including after target-account deletion; it does not
+reapply a write. Reuse with different normalized input or another command is refused.
+Current active identity, instance membership and budget ownership remain required
+on replay, including after budget deletion or owner loss. Core matching rejects
+foreign identities, extra/private fields and impossible version increments.
+
+Hosted migration 0177 adds a hardened authenticated-only routine with no table,
+portable row or backup format change. Direct table writes and service/anonymous
+execution remain denied. See [executed cancellation evidence](../plans/migration/evidence/07.1-invitation-cancel.md).
+The command still needs platform transport, exact durable intent ownership and
+retained UI. Issuance, responses, private blocking and pending role changes remain
+subsequent; this is the pending-cancellation portion of A043 only.
