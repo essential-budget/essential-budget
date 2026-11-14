@@ -1,5 +1,37 @@
 # Migration session checkpoint
 
+## 07.1 member commands verified; durable mutation ownership next (2026-11-14)
+
+Based on **171aa79e**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions **0.0.141 / 0169 / 0173**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-member-commands.md) records 112 SQL cases,
+3,387 units, 301 pure files at unit-only per-file four-metric 100%, 125 components,
+seventeen static/build tasks and twenty mutation smoke cases. D1694-D1696 close
+with original failures retained. D1684, D1672, D1605/D1437 and unrelated findings
+remain open. Next unused defect: **D1697**.
+
+**Exact next action:** add `budget-member.mutate` to the existing DataAdapter and
+hosted RPC policy for `fn_budget_member_mutate`, validating the strict core command
+and actor/budget/target/receipt binding. Reject deferred native paths before
+credentials or IPC. Follow existing durable mutation/session/journal ownership for
+current instance/user/budget lifetime, optimistic edits, conflict drafts, committed
+confirmation, cancellation and exact uncertain retry. Self-loss must retire private
+state; confirming a past self-action must not restore access or overwrite a newer
+rejoin. The read owner remains exported but unmounted.
+
+Core/SQL maps A042, accepted-member A043 and A052 only. Pending invitations and
+cancellation, A046/A047 personal/shared transitions, other reads, notifications/
+blocking, no-email single-use joins, reset/recovery and retained sharing UI remain
+required. Reference source bindings and all verification are under
+`.local/member-lifecycle/`; inspect only source, never documentation/history.
+Retained encrypted backups remain available after live-budget deletion.
+
+Continue website/PWA work without renewed authorization. GCP/deferred desktop are
+nonblocking. Keep runtime/test edits and graphs sequential, observe exits, bind
+pure source immediately after coverage, preserve failures and retire completed
+one-shot scripts. Use cache-read-only graphs while disk is limited. A verified
+dependency or local commit is a continuation point.
+
 ## 07.1 scoped member ownership verified; transactional lifecycle next (2026-11-14)
 
 Based on **c6326480**, branch **feature/schedule-timing**. **Active phase is 07.1**.

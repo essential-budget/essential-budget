@@ -1,7 +1,9 @@
 # Accepted budget-member read
 
 Status: verified 07.1 core/hosted SQL and scoped platform read dependencies.
-Retained sharing UI, invitations and member mutations remain subsequent slices.
+Retained sharing UI, invitations and durable mutation ownership remain subsequent
+slices. The [transactional member command dependency](budget-member-lifecycle.md)
+is now verified separately.
 See [SQL evidence](../plans/migration/evidence/07.1-members-read.md) and
 [platform evidence](../plans/migration/evidence/07.1-members-owner.md).
 
@@ -40,8 +42,8 @@ explicit unavailable identity label, never a public-profile fallback. Presentati
 and translation belong to the future retained UI.
 
 Member mutation authorization, co-owner equality, last-owner protection, role-change
-conflicts, exact uncertain replay and scope invalidation remain transactional
-requirements of the next dependencies. A read receipt grants no new authority.
+conflicts, exact uncertain replay and scope invalidation are now enforced by the
+separate transactional command dependency; durable client composition remains next. A read receipt grants no new authority.
 No-email invitations, copied single-use links, instance provisioning and resets
 must keep budget ownership, instance administration and management authority distinct.
 

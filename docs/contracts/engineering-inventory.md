@@ -1,5 +1,16 @@
 # Engineering inventory
 
+## Phase 07.1 member command dependency
+
+`budget-member-mutations.ts` owns strict inferred command/receipt schemas and
+exact historical acknowledgement binding. Hosted 0173 owns current transactional
+authority, existing locks, audit and invalidation. The inventory contains **1,874
+files**, including **301 pure files** at unit-only per-file 100% statements/branches/
+functions/lines, verified by **3,387 units**. **112 real SQL cases**, seventeen broad
+static/build tasks, 125 components and twenty mutation smoke cases pass. No new
+dependency, table, transport, backup format or UI. Durable client ownership remains
+next; see [executed evidence](../plans/migration/evidence/07.1-member-commands.md).
+
 ## Phase 07.1 scoped member read
 
 `budget-members-session.ts` is an effect owner using existing adapter leases,

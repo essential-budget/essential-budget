@@ -1,5 +1,17 @@
 # Database and platform data boundary
 
+## Transactional accepted-member commands in 07.1
+
+Hosted 0173 adds a current-authority role/removal/leave command using existing
+identity serialization, receipts, access audit and scope invalidation. Owners
+cannot alter another owner; self-demotion/removal requires another active owner
+with current instance membership. View/edit leave works without a hidden roster
+read. Minimal self-action receipts remain confirmable after access loss without
+restoring access; other-member replay requires current owner authority. Settings
+cleanup and all invalidations share the transaction. See the
+[contract](budget-member-lifecycle.md) and
+[executed evidence](../plans/migration/evidence/07.1-member-commands.md).
+
 ## Scoped accepted-member ownership in 07.1
 
 The existing DataAdapter now dispatches `budget-members.read` to the authorized

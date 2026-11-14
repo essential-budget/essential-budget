@@ -7478,5 +7478,21 @@
   "packages/platform/tests/budget-members-session.integration.test.ts": {
     "kind": "test",
     "reason": "Member owner isolation, retirement, bounded reads, stale-response rejection and cleanup."
+  },
+  "packages/core/src/budget-member-mutations.ts": {
+    "kind": "pure",
+    "reason": "Strict accepted-member command/receipt schemas and exact historical acknowledgement binding."
+  },
+  "packages/core/tests/budget-member-mutations.unit.test.ts": {
+    "kind": "test",
+    "reason": "Member role/removal/leave contracts, exact receipt matching and trust-boundary validation."
+  },
+  "supabase/migrations/0173_budget_member_commands.sql": {
+    "kind": "effect",
+    "reason": "Hosted transactional accepted-member authorization, audit, invalidation and exact receipt replay."
+  },
+  "scripts/tests/budget-member-commands.database.test.ts": {
+    "kind": "test",
+    "reason": "Real SQL role/removal/leave authorization, exact replay, personal invalidation, rollback and synchronized isolation races."
   }
 }

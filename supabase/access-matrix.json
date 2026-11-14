@@ -3057,6 +3057,18 @@
         "owner",
         "instance-administrator"
       ]
+    },
+    {
+      "name": "public.fn_budget_member_mutate",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
     }
   ]
 }

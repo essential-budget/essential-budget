@@ -56,14 +56,14 @@ requirements. Publishing source and deploying production remain developer-contro
 
 ## Current checkpoint
 
-The [scoped accepted-member read](evidence/07.1-members-owner.md) now uses the
-existing hosted adapter and an immutable owner per instance, user and budget.
-**1,707 platform integrations**, **80 SQL cases**, **3,373 units**, **300 pure files
-at four-metric 100%**, **125 components**, **seventeen static/build tasks** and
-**twenty mutation smoke cases** pass. D1692-D1693 close with original failures
-retained. Versions remain **0.0.141 / 0169 / 0172**, backup content version 3.
-**07.1 remains active** for transactional member/invitation changes and retained
-sharing UI. No whole acceptance row advances; GCP/deferred desktop remain nonblocking.
+The [transactional member command dependency](evidence/07.1-member-commands.md)
+now enforces role changes, owner-managed removal and hidden-list non-owner leave.
+**112 SQL cases**, **3,387 units**, **301 pure files at four-metric 100%**, **125
+components**, **seventeen static/build tasks** and **twenty mutation smoke cases**
+pass. D1694-D1696 close with failed controls retained. Versions are **0.0.141 /
+0169 / 0173**, backup content version 3 unchanged. **07.1 remains active** for
+scoped durable mutation ownership, invitations, personal/shared transitions and
+retained sharing UI. No whole acceptance row advances; GCP/desktop remain nonblocking.
 
 The [website Home and Settings closure review](evidence/06.5-settings-closure.md)
 verifies local 06.5 implementation and precise retained mappings, including Pacific

@@ -1,5 +1,68 @@
 # Resolved defects
 
+## D1694 — Member-lifecycle verification dispatches an undeclared type-generation task
+
+The first lifecycle verification graph passes all ten new core unit cases, then
+the private controller asks Turborepo to run `database:types`, which is not a
+declared graph task. The repository exposes that operation as the root
+`bun run database:types` script. No SQL type-generation or database test pass is
+claimed from this failed invocation. Preserve `types-first.log` and
+`first-verification.json` under `.local/member-lifecycle/`; correct only the
+controller command, then observe type generation and the subsequent SQL gates.
+
+Resolved 2026-11-14: the controller uses the existing root type-generation
+script. Both actual catalogs regenerate successfully, the local catalog stays
+unchanged and only the hosted command appears. All 112 final SQL cases and the
+complete static/type gates pass. The initial undeclared-task failure is retained;
+no task declaration or production behavior was changed to bypass it.
+
+## D1695 — New member receipt schema permits impossible co-owner action history
+
+Review of the unshipped member-command contract finds that a role/removal receipt
+can claim an actor changed another owner's grant, or claim an owner-managed
+self-action began with a non-owner role. The new SQL command correctly refuses
+those operations, but the portable receipt shape only binds identifiers, requested
+role and versions. Reproduce these impossible histories with focused negative
+controls before tightening the new receipt invariant. Preserve source and tests
+under `.local/member-lifecycle/`. Keep the dedicated non-owner leave contract and
+valid promotions unchanged; do not infer current authority from any past receipt.
+
+D1695 follow-up: all four focused negative histories reproduce the validator
+acceptance, while the original ten unit cases still pass. Preserve
+`unit-review-negative.log` and its exact tests. The new receipt invariant requires
+owner-managed self-actions to begin as owner and forbids another owner as their
+target. Dedicated leave still requires a matching non-owner actor. Positive
+owner-history fixtures now use the actor's own grant; the negative controls keep
+all forbidden cases explicit. SQL authorization remains unchanged.
+
+Resolved 2026-11-14: all four negative histories first fail against the
+original validator, with ten other cases passing. Strict receipt validation now
+rejects another-owner changes and non-owner owner-managed self-actions. Valid
+owner-history fixtures identify the actor's own grant; valid promotions and the
+separate view/edit leave remain supported. All fourteen focused contract cases,
+3,387 full units and 112 final SQL cases pass. All 301 pure files reach per-file
+four-metric 100%; original source, tests and failed controls remain preserved.
+SQL authority did not change during this correction.
+
+## D1696 — Reused coverage-binding log stops the verification controller
+
+The reviewed member graph passes all 112 SQL cases, seventeen static/build tasks
+and 3,387 unit cases with 301 pure files at four-metric 100%. Before the automatic
+source binder can run, its exclusive log creation fails with `EEXIST` because the
+prior graph already owns `coverage-binding.log`. The failed controller does not
+reach smoke verification. Preserve both graphs, the original log and the failure
+record under `.local/member-lifecycle/`. The next action binds the unchanged pure
+source directly; retain that recovery separately, then repeat coverage with unique
+stage/log names and immediate automatic binding. Do not overwrite prior evidence
+or count a stage that never started as passing.
+
+Resolved 2026-11-14: unique final stage names preserve every earlier log.
+The final 3,387-unit coverage task passes again and the next automatic stage binds
+all 301 exact pure sources at four-metric 100%, followed by twenty passing mutation
+smoke cases. The interrupted controller, earlier direct unchanged-source binding
+and original logs remain preserved. No runtime, tests or thresholds changed for
+this evidence-runner correction.
+
 ## D1692 — New member transport fixture declares unused request options
 
 The first scoped member-owner graph passes 36 focused integrations and 79 SQL
