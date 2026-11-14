@@ -7658,5 +7658,25 @@
   "supabase/migrations/0180_invitation_block_commands.sql": {
     "kind": "effect",
     "reason": "Hardened personal block read and transactional mutation, notification recovery, receipts and complete backup schema guard."
+  },
+  "packages/platform/src/invitation-block-journal.ts": {
+    "kind": "effect",
+    "reason": "Browser storage orchestration for exact private block intent isolated by project, instance and owner."
+  },
+  "packages/platform/tests/invitation-blocks-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic private block projection and exact add/remove command receipts for platform tests."
+  },
+  "packages/platform/tests/invitation-blocks-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Private list binding, timeout, retirement, hosted routing and deferred native capability tests."
+  },
+  "packages/platform/tests/invitation-block-mutation-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Exact add/remove receipt binding, uncertain outcomes, retirement and native refusal tests."
+  },
+  "packages/platform/tests/invitation-block-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Durable private block identity isolation, minimal intent, corruption and storage failure tests."
   }
 }

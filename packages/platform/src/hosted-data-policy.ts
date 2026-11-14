@@ -34,6 +34,8 @@ const rpcNames = {
   "home-dashboard.read": "fn_home_dashboard_read",
   "budget-members.read": "fn_budget_members_read",
   "pending-budget-invitations.read": "fn_pending_budget_invitations_read",
+  "invitation-blocks.read": "fn_invitation_blocks_read",
+  "invitation-block.mutate": "fn_invitation_block_mutate",
   "budget-sharing-invitations.read": "fn_budget_sharing_invitations_read",
   "budget-invitation-cancel.mutate": "fn_budget_invitation_cancel",
   "budget-member.mutate": "fn_budget_member_mutate",

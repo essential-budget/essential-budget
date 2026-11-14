@@ -55,6 +55,8 @@ export function createNativeHostedDataTransport(
         call.operation === "home-dashboard.read" ||
         call.operation === "budget-members.read" ||
         call.operation === "pending-budget-invitations.read" ||
+        call.operation === "invitation-blocks.read" ||
+        call.operation === "invitation-block.mutate" ||
         call.operation === "budget-sharing-invitations.read" ||
         call.operation === "budget-invitation-cancel.mutate" ||
         call.operation === "budget-member.mutate" ||

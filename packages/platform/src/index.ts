@@ -916,3 +916,8 @@ export {
   createBudgetInvitationCancelSession,
   type BudgetInvitationCancelSession,
 } from "./budget-invitation-cancel-session.js";
+
+export {
+  createBrowserInvitationBlockJournal,
+  type InvitationBlockJournal,
+} from "./invitation-block-journal.js";

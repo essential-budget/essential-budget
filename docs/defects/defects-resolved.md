@@ -24006,3 +24006,33 @@ SQL files or weaken the inventory check. The corrected total must include all fi
 new source/test/migration files.
 
 Resolution (2026-11-14): Classified both new effectful migrations. The unchanged exhaustive source gate now reports 1,915 files and all seventeen static/build tasks pass. Original sources, failed logs and corrected verification are retained under `.local/invitation-blocks/`. See [executed evidence](../plans/migration/evidence/07.1-invitation-blocks.md).
+
+## D1717 — Unblock receipt mismatch fixture reuses its valid request ID
+
+The first private-block platform run passes 59 cases and fails one negative
+receipt assertion. Its supposedly different request ID is 1001, which is the
+unblock command's actual request ID, so the adapter correctly accepts the exact
+receipt. Preserve the original fixture and failed log under
+`.local/invitation-block-platform/`. Use a distinct synthetic request ID for both
+command variants; keep all other mismatch and uncertainty assertions unchanged.
+
+Resolution (2026-11-14): Changed only the mismatched synthetic request ID to 1009, distinct from both add and remove requests. All 60 focused platform cases and the full platform graph pass. Original sources and failed logs remain under `.local/invitation-block-platform/`. See [executed evidence](../plans/migration/evidence/07.1-invitation-block-platform.md).
+
+## D1718 — Private block adapter recovery fixture fails during identity-loss setup
+
+The first SQL adapter graph passes all 63 private-block database cases, but the
+expanded shared adapter scenario fails with the disposable database's sanitized
+execution error. The new recovery fixture attempts to disable its acting user,
+which also owns other budgets in the shared scenario. Preserve the original test
+and failed log under `.local/invitation-block-platform/`, identify the exact refusal
+with a synthetic SQL diagnostic, and retain last-owner invariants. Do not weaken
+identity guards merely to simulate session loss.
+
+D1718 diagnostic confirms SQLSTATE `23514`, `EB_LAST_BUDGET_OWNER`, at the
+attempted account disable. The recovery scenario now expires the actual Auth
+session and restores the synthetic session deadline after the refusal. This tests
+current-session loss without changing any owner grant or weakening identity
+constraints. Disabled non-owner refusal remains in the 63-case SQL suite. The
+original failed source, diagnostic source and both failed logs remain retained.
+
+Resolution (2026-11-14): The exact diagnostic confirms SQLSTATE 23514 and EB_LAST_BUDGET_OWNER. The fixture now expires the actual Auth session and restores its synthetic deadline after the refusal, preserving all owner grants and identity guards. Both the actual shared adapter case and 63 blocking SQL cases pass. Original sources and failed logs remain under `.local/invitation-block-platform/`. See [executed evidence](../plans/migration/evidence/07.1-invitation-block-platform.md).

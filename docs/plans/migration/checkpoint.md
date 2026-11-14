@@ -1,5 +1,50 @@
 # Migration session checkpoint
 
+## 07.1 private-block platform verified; scoped personal state next (2026-11-14)
+
+Based on **399389f3**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions remain **0.0.141 / 0179 / 0180**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-invitation-block-platform.md) records 1,962 platform
+cases, 64 SQL cases, 3,538 units, 307 pure files at per-file four-metric 100%,
+125 components, seventeen static/build tasks and twenty mutation smoke cases.
+D1717-D1718 close with original failed controls retained. D1684, D1672, D1605/D1437
+and unrelated findings remain open. Next unused defect: **D1719**.
+
+**Exact next action:** implement a scoped private block-list reader and durable
+add/remove mutation owner over the verified DataAdapter and personal journal.
+Capture actual instance/user lifetime; preserve requested/observed personal revision,
+bounded read deduplication, retirement and reentrant stale-result refusal. Persist
+exact intent before dispatch, compose the shared mutation pipeline, drain earlier
+reads before refreshing after commits, and keep denied uncertain retries unresolved.
+A historical receipt confirms intent; only a fresh authorized read establishes the
+current list. Old removal cannot hide a later block with a new identity. Retain
+conflict versions and surface storage/read failures without replacing known commits.
+The caller must eventually wire personal settings/realtime/foreground invalidation
+and retire its supplied lifetime on account/group changes.
+
+`invitation-blocks.read` and `invitation-block.mutate` now dispatch through the
+existing hosted mapping. Strict actor/exact-receipt matching and the mutation suffix
+preserve private results and uncertain-write handling. Local/native capability is
+refused before admission, credentials or IPC. Browser intent is minimal and scoped
+by origin, instance, user and request; reload/generation changes preserve it. Storage
+corruption/failures never silently delete intent. The SQL adapter scenario verifies
+lost committed replies, expired-session refusal, later re-block preservation and
+independent accepted-membership/invitation readback. No SQL or UI change occurs.
+
+Private blocks remain live account/group identity policy under the stated recommended
+continuation choice. Portable recovery preserves destination policy; encrypted backups
+remain available after live-budget deletion under the separate explicit decision.
+Issuance, pending roles, acceptance/decline with indistinguishable private blocking,
+bulk partial responses, delivery workers, Personal/Shared transitions, copied expiring
+single-use joins, optional email, reset/recovery and retained UI remain required.
+Keep signup closed and budget/instance/management authority separate. Do not invent
+email rebinding, implicit Auth provisioning or a fixed named-invitation expiry.
+
+Continue the website/PWA track without renewed approval; GCP/deferred desktop remain
+nonblocking. Private records use `.local/invitation-block-platform/`. Serialize edits
+and graphs, observe exits, bind coverage immediately and retire completed one-shot
+controllers before starting the next dependency.
+
 ## 07.1 private block core/SQL verified; platform integration next (2026-11-14)
 
 Based on **710b66c4**, branch **feature/schedule-timing**. **Active phase is 07.1**.

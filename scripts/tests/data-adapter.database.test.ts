@@ -1,3 +1,5 @@
+import { invitationBlockCommandSchema } from "../../packages/core/src/invitation-blocks.js";
+import { createBrowserInvitationBlockJournal } from "../../packages/platform/src/invitation-block-journal.js";
 import {
   flowAccountReplacementIntent,
   flowAccountReplacementIntentCommand,
@@ -150,6 +152,7 @@ it("runs every shared data method against actual committed SQL and independent f
   const connection = scope.select({ connectionId: id(900), mode: "hosted" });
   // Test-only SQL transport. This is shared orchestration/SQL conformance,
   // not native IPC or real hosted HTTP evidence.
+  const lostBlockReplies = new Set<string>();
   const adapter = createDataAdapter({
     connection,
     scope,
@@ -172,6 +175,8 @@ it("runs every shared data method against actual committed SQL and independent f
           "budget-sharing-invitations.read":
             "fn_budget_sharing_invitations_read",
           "budget-invitation-cancel.mutate": "fn_budget_invitation_cancel",
+          "invitation-blocks.read": "fn_invitation_blocks_read",
+          "invitation-block.mutate": "fn_invitation_block_mutate",
           "budget-member.mutate": "fn_budget_member_mutate",
           "account.list": "fn_accounts_read",
           "account-deletion.read": "fn_account_deletion_read",
@@ -245,6 +250,13 @@ it("runs every shared data method against actual committed SQL and independent f
             authority: "user",
             operation: isDataMutation(call.operation) ? "mutation" : "read",
           });
+        if (
+          call.operation === "invitation-block.mutate" &&
+          lostBlockReplies.delete(
+            invitationBlockCommandSchema.parse(call.request).requestId,
+          )
+        )
+          throw new Error("Synthetic committed block reply lost");
         return reply.value;
       },
     },
@@ -3133,6 +3145,132 @@ it("runs every shared data method against actual committed SQL and independent f
       owner.dispose();
       lifetime.abort();
     }
+  }
+  {
+    const blockBudget = id(20300),
+      invitationId = id(20305);
+    await database.sql(`INSERT INTO public.budgets(id,name,currency) VALUES('${blockBudget}','Synthetic private blocking','USD');
+      INSERT INTO public.scope_revisions(kind,id) VALUES('budget','${blockBudget}');
+      INSERT INTO public.budget_access(budget_id,user_id,role) VALUES('${blockBudget}','${id(1)}','edit'),('${blockBudget}','${id(4)}','owner');
+      INSERT INTO public.invitations(id,token_digest,budget_id,budget_role,created_by,recipient_id,recipient_email,expires_at)
+        VALUES('${invitationId}',encode(sha256(convert_to('synthetic-private-block-20305','UTF8')),'hex'),'${blockBudget}','owner','${id(4)}','${id(1)}','recipient@example.invalid',CURRENT_TIMESTAMP+INTERVAL '1 day');`);
+    const before = await adapter.readInvitationBlocks(session, {});
+    expect(before.blocks).toEqual([]);
+    const add = invitationBlockCommandSchema.parse({
+      command: "invitation-block.add",
+      requestId: id(20301),
+      blockedUserId: id(4),
+      reason: "manual",
+    });
+    const storage = memoryStorage(),
+      journal = createBrowserInvitationBlockJournal(
+        storage,
+        "a".repeat(20),
+        session,
+      );
+    journal.put(add);
+    const added = await adapter.mutateInvitationBlock(session, add);
+    expect(added).toMatchObject({
+      command: "invitation-block.add",
+      actorId: session.userId,
+      blockedUserId: id(4),
+      created: true,
+      blockVersion: 1,
+    });
+    expect(added.scopeRevision).toBeGreaterThan(before.scopeRevision);
+    journal.remove(add.requestId);
+    expect(
+      (await adapter.readInvitationBlocks(session, {})).blocks,
+    ).toMatchObject([{ id: added.blockId, blockedUserId: id(4), version: 1 }]);
+    const remove = invitationBlockCommandSchema.parse({
+      command: "invitation-block.remove",
+      requestId: id(20302),
+      blockedUserId: id(4),
+      blockId: added.blockId,
+      expectedVersion: 1,
+    });
+    journal.put(remove);
+    lostBlockReplies.add(remove.requestId);
+    await expect(
+      adapter.mutateInvitationBlock(session, remove),
+    ).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+      requestId: remove.requestId,
+    });
+    expect(journal.read()).toEqual([remove]);
+    const afterRemoval = await adapter.readInvitationBlocks(session, {});
+    expect(afterRemoval.blocks).toEqual([]);
+    expect(afterRemoval.scopeRevision).toBeGreaterThan(added.scopeRevision);
+    expect(
+      await database.sql(
+        `SELECT count(*) FROM public.notifications WHERE invitation_id='${invitationId}' AND actioned_at IS NULL;`,
+      ),
+    ).toBe("1");
+    await database.sql(
+      `UPDATE auth.sessions SET not_after=CURRENT_TIMESTAMP-INTERVAL '1 second' WHERE id='${id(101)}';`,
+    );
+    await expect(
+      adapter.mutateInvitationBlock(session, remove),
+    ).rejects.toMatchObject({ code: "unauthenticated" });
+    expect(journal.read()).toEqual([remove]);
+    await database.sql(
+      `UPDATE auth.sessions SET not_after=NULL WHERE id='${id(101)}';`,
+    );
+    const newAdd = { ...add, requestId: id(20303) };
+    journal.put(newAdd);
+    const reblocked = await adapter.mutateInvitationBlock(session, newAdd);
+    journal.remove(newAdd.requestId);
+    expect(reblocked.blockId).not.toBe(added.blockId);
+    const restored = createBrowserInvitationBlockJournal(
+      storage,
+      "a".repeat(20),
+      session,
+    );
+    expect(restored.read()).toEqual([remove]);
+    const removed = await adapter.mutateInvitationBlock(
+      session,
+      restored.read()[0]!,
+    );
+    expect(removed).toMatchObject({
+      command: "invitation-block.remove",
+      blockId: added.blockId,
+      blockVersion: 2,
+      scopeRevision: afterRemoval.scopeRevision,
+      restoredNotices: 1,
+    });
+    restored.remove(remove.requestId);
+    expect(journal.read()).toEqual([]);
+    await expect(adapter.mutateInvitationBlock(session, add)).resolves.toEqual(
+      added,
+    );
+    await expect(
+      adapter.mutateInvitationBlock(session, {
+        ...remove,
+        requestId: id(20306),
+      }),
+    ).rejects.toMatchObject({ code: "denied" });
+    await database.sql(
+      `INSERT INTO public.invitation_blocks(id,owner_user_id,blocked_user_id,reason) VALUES('${id(20304)}','${id(2)}','${id(1)}','manual');`,
+    );
+    const current = await adapter.readInvitationBlocks(session, {});
+    expect(current.scopeRevision).toBe(reblocked.scopeRevision);
+    expect(current.blocks).toHaveLength(1);
+    expect(current.blocks[0]).toMatchObject({
+      id: reblocked.blockId,
+      blockedUserId: id(4),
+      version: 1,
+    });
+    expect(
+      JSON.parse(
+        await database.sql(`SELECT jsonb_build_object('role',(SELECT jsonb_build_array(role,version) FROM public.budget_access WHERE budget_id='${blockBudget}' AND user_id='${id(1)}'),
+      'budgetRevision',(SELECT revision FROM public.scope_revisions WHERE kind='budget' AND id='${blockBudget}'),
+      'invitation',(SELECT jsonb_build_array(accepted_at,declined_at,revoked_at,version) FROM public.invitations WHERE id='${invitationId}'));`),
+      ),
+    ).toEqual({
+      role: ["edit", 1],
+      budgetRevision: 0,
+      invitation: [null, null, null, 1],
+    });
   }
   scope.clear();
 });

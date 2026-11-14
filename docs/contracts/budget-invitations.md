@@ -296,6 +296,44 @@ live-budget deletion.
 Issuance, pending role changes, decline-and-block and later notification workers
 must use the private predicate inside their authorized transaction. Inviter-visible
 responses must not distinguish blocked recipients, including plain decline versus
-decline-and-block. Those integrations, scoped platform transport/recovery and the
+decline-and-block. Those integrations, scoped personal state and the
 retained block-management UI remain required. This boundary alone does not complete
 A030-A032, T0083 or phase 07.1.
+
+## Private block platform boundary
+
+`readInvitationBlocks` and `mutateInvitationBlock` use the existing DataAdapter and
+hosted transport. The strict read accepts only an empty request and validates the
+current authenticated actor before returning detached rows. Add/remove writes use
+`invitation-block.mutate`; its suffix retains the shared dispatched-write uncertainty
+policy. Only exact actor/request/subject/command receipts confirm a write, including
+exact removed-block identity/version. Historical successful adds can retain an older
+reason and creation time. Malformed/private/foreign replies never establish success.
+
+Both methods share bounded admission/deadlines, caller/session/connection retirement,
+explicit retry, committed error handling and guaranteed cleanup. Local and both
+native transports refuse this deferred capability before credentials, IPC or
+admission. No new SQL endpoint or application server is introduced.
+
+`createBrowserInvitationBlockJournal` captures hosted project/instance/user scope
+and persists strict minimal commands by request ID. Add retains the explicit reason;
+remove retains exact block ID and expected version. No email, token, receipt or
+private list is stored. Generation changes and reloads retain unresolved intent;
+other origins, instances or users cannot read or remove it. Self-targeting, unknown
+fields, mismatched request keys, corrupted JSON and oversized records are refused.
+Storage read/write/removal failures remain visible, and malformed intent is not
+silently deleted or replaced. A changed request cannot overwrite an existing intent.
+
+The actual SQL adapter scenario loses a committed unblock reply, retains its journal,
+expires the current synthetic Auth session, then restores that session and creates a
+new block. Replaying the old remove confirms its original receipt without removing
+the new block; an old add replay likewise leaves current policy unchanged. A fresh
+request for the old block is denied. Independent readback verifies only the current
+actor's list, one recovered notice, unchanged accepted access, budget revision and
+invitation status. This is local SQL evidence, not a real hosted Auth deployment.
+
+The journal does not dispatch or reconcile commands by itself. A scoped personal
+state owner must still combine it with the shared mutation pipeline, fresh reads,
+monotonic personal revision, unresolved uncertain retries and caller lifetime.
+Personal realtime/foreground invalidation and the translated management UI remain
+required. See [executed evidence](../plans/migration/evidence/07.1-invitation-block-platform.md).

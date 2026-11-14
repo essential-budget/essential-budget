@@ -1,5 +1,18 @@
 # Database and platform data boundary
 
+## Private invitation policy transport in 07.1
+
+`invitation-blocks.read` and `invitation-block.mutate` use the existing DataAdapter
+and authenticated hosted mapping. Strict actor matching and exact receipt checks
+retain read refusals and uncertain-write semantics. Local/native calls stop before
+admission, credentials or IPC. The personal browser journal stores minimal exact
+commands by hosted origin, instance and user, preserving intent across reloads and
+generation changes while surfacing corruption and storage errors. Actual SQL replay
+after lost replies, session expiry and a later re-block confirms only historical
+intent. Scoped state, personal invalidation and retained UI remain required. See the
+[contract](budget-invitations.md#private-block-platform-boundary) and
+[evidence](../plans/migration/evidence/07.1-invitation-block-platform.md).
+
 ## Sharing invitation reads and cancellation in 07.1
 
 The DataAdapter dispatches budget-scoped pending sharing lists and cancellation

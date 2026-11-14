@@ -1,5 +1,17 @@
 # Engineering inventory
 
+## Phase 07.1 private-block platform boundary
+
+Existing operation, adapter and hosted routing modules now bind strict private
+block reads and exact add/remove replies. Deferred local/native paths refuse before
+admission or credentials. The browser journal persists minimal personal intent;
+five new effect/test/fixture entries bring source classification to **1,920 files**.
+All **307 pure files** reach per-file four-metric 100% across **3,538 units**.
+**1,962 platform cases**, **64 SQL cases**, 125 components, seventeen static/build
+tasks and twenty mutation smoke cases pass. No SQL/catalog, dependency, backup
+content or frontend version changes occur. Scoped personal ownership and UI remain
+next. See [executed evidence](../plans/migration/evidence/07.1-invitation-block-platform.md).
+
 ## Phase 07.1 private invitation blocking
 
 `invitation-blocks.ts` owns strict personal projections, command/receipt matching

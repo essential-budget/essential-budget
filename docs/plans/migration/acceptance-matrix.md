@@ -1,5 +1,17 @@
 # Acceptance and evidence matrix
 
+The [private-block platform boundary](evidence/07.1-invitation-block-platform.md)
+now binds personal reads and exact mutations through the existing adapter, with
+minimal durable intent isolated by origin, instance and user. Historical retries
+preserve a later re-block; actual SQL readback confirms current policy separately.
+**1,962 platform cases**, **64 SQL cases**, **3,538 units**, **307 pure files at
+four-metric 100%**, **125 components**, **seventeen static/build tasks** and **twenty
+mutation smoke cases** pass. D1717-D1718 close with original failed fixtures retained.
+Versions remain **0.0.141 / 0179 / 0180**, backup content version 3 unchanged.
+**07.1 remains active** for scoped private-block state/UI, issuer/response/delivery
+integration, remaining invitation and identity lifecycle, and Personal/Shared changes.
+No whole acceptance row advances; GCP/deferred desktop remain nonblocking.
+
 The [private invitation blocking dependency](evidence/07.1-invitation-blocks.md)
 now supplies personal-only reads, exact add/remove receipts, pending-delivery
 suppression and eligible missing-notice recovery. Live block relationships remain

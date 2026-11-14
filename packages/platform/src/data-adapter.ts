@@ -1,4 +1,10 @@
 import {
+  invitationBlocksRequestSchema,
+  invitationBlocksResultSchema,
+  matchesInvitationBlocksRequest,
+  invitationBlockCommandSchema,
+  invitationBlockReceiptSchema,
+  matchesInvitationBlockReceipt,
   budgetSharingInvitationsRequestSchema,
   budgetSharingInvitationsResultSchema,
   matchesBudgetSharingInvitationsRequest,
@@ -292,6 +298,8 @@ export function createDataAdapter(input: {
           operation === "home-dashboard.read" ||
           operation === "budget-members.read" ||
           operation === "pending-budget-invitations.read" ||
+          operation === "invitation-blocks.read" ||
+          operation === "invitation-block.mutate" ||
           operation === "budget-sharing-invitations.read" ||
           operation === "budget-invitation-cancel.mutate" ||
           operation === "budget-member.mutate" ||
@@ -353,6 +361,15 @@ export function createDataAdapter(input: {
       if (
         operation === "budget-sharing-invitations.read" &&
         !matchesBudgetSharingInvitationsRequest(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "invitation-blocks.read" &&
+        !matchesInvitationBlocksRequest(
           request,
           result.data,
           sessionContextSchema.parse(context).userId,
@@ -457,6 +474,15 @@ export function createDataAdapter(input: {
       if (
         operation === "onboarding.mutate" &&
         !matchesOnboardingReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "invitation-block.mutate" &&
+        !matchesInvitationBlockReceipt(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
       )
         throw platformError("transport_outcome_unknown");
       if (
@@ -1173,6 +1199,22 @@ export function createDataAdapter(input: {
         options,
       );
     },
+    readInvitationBlocks(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = invitationBlocksRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "invitation-blocks.read",
+        parsed.data,
+        invitationBlocksResultSchema,
+        options,
+      );
+    },
     readPendingBudgetInvitations(
       context: SessionContext,
       request: unknown,
@@ -1273,6 +1315,11 @@ export function createDataAdapter(input: {
       "onboarding.mutate",
       onboardingCommandSchema,
       onboardingReceiptSchema,
+    ),
+    mutateInvitationBlock: mutation(
+      "invitation-block.mutate",
+      invitationBlockCommandSchema,
+      invitationBlockReceiptSchema,
     ),
     cancelBudgetInvitation: mutation(
       "budget-invitation-cancel.mutate",
