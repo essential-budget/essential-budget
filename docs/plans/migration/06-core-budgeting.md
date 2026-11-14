@@ -1,5 +1,17 @@
 # Phase 06: Core budgeting and onboarding
 
+The [authoritative balance receipts](evidence/06.5-balance-receipts.md)
+now carry each changed account's locked pre-write balance alongside its committed
+entity. Exact replay preserves the original values after later writes. All **3,308
+units**, **297 pure files at four-metric 100%**, **1,633 platform integrations**,
+**420 distinct SQL cases/nine files**, **98 components**, **seventeen static/build tasks**
+and **twenty mutation smoke cases** pass across the documented runs. D1626 closes
+with its original parser failure preserved. Versions are **0.0.136 / 0169 / 0168**;
+backup content version 3 is unchanged. **06.5 remains active**: connect confirmed
+own-write notifications, then complete personal settings and the website/PWA track.
+This is a receipt dependency, not a completed notification surface. No whole
+acceptance row advances; GCP/desktop remain nonblocking.
+
 The [mounted Home dashboard and destinations](evidence/06.5-home-ui.md) now use
 scoped summaries, retained cards and immediate per-device preferences. Encrypted
 capture and explicit recovery adoption preserve the saved destination. Verified

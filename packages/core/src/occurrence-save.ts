@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { accountEntitySchema } from "./accounts.js";
+import { accountMutationEntrySchema } from "./accounts.js";
 import { flowEntitySchema } from "./flows.js";
 import {
   occurrenceChangeEntitySchema,
@@ -65,7 +65,7 @@ export const occurrenceSaveCommandSchema = target
 
 const entitySchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("flow"), entity: flowEntitySchema }),
-  z.strictObject({ kind: z.literal("account"), entity: accountEntitySchema }),
+  accountMutationEntrySchema,
   z.strictObject({
     kind: z.literal("occurrence-change"),
     entity: occurrenceChangeEntitySchema,

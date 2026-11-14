@@ -128,6 +128,28 @@ describe("scoped resolution, archival and restoration", () => {
         actor,
       ),
     ).toBe(true);
+  it("returns the locked balance for resolution and its committed reversal", async () => {
+    const results = z
+      .array(resolutionMutationResultSchema)
+      .length(2)
+      .parse(
+        await run(
+          `${save(resolve)} SELECT set_config('synthetic.resolved',current_setting('synthetic.result'),true); ${undoSaved()}`,
+          `jsonb_build_array(current_setting('synthetic.resolved')::jsonb,current_setting('synthetic.result')::jsonb)`,
+        ),
+      );
+    expect(
+      results.map((result) =>
+        result.entities
+          .filter((entry) => entry.kind === "account")
+          .map((entry) => [
+            entry.entity.id,
+            entry.balanceBefore,
+            entry.entity.balance,
+          ]),
+      ),
+    ).toEqual([[[account, 100, -23]], [[account, -23, 100]]]);
+  });
   it.each([
     {
       name: "empty resolution with reversal",

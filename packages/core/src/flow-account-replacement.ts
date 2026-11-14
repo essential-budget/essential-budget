@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { accountEntitySchema } from "./accounts.js";
+import { accountMutationEntrySchema } from "./accounts.js";
 import { flowEntitySchema } from "./flows.js";
 import { countSchema, positionSchema, uuidSchema } from "./primitives.js";
 
@@ -26,10 +26,7 @@ export const flowAccountReplacementResultSchema = z
     entities: z.array(
       z.discriminatedUnion("kind", [
         z.strictObject({ kind: z.literal("flow"), entity: flowEntitySchema }),
-        z.strictObject({
-          kind: z.literal("account"),
-          entity: accountEntitySchema,
-        }),
+        accountMutationEntrySchema,
       ]),
     ),
     deleted: z.array(z.never()).length(0),

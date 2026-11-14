@@ -183,9 +183,57 @@ describe("authorized manual transactions and atomic balance effects", () => {
       for (const result of execution.results) {
         expect(matchesTransactionReceipt(command, result)).toBe(true);
         expect(matchesTransactionIntent(intent, result)).toBe(true);
+        for (const entry of result.entities.filter(
+          (row) => row.kind === "account",
+        ))
+          expect(entry.balanceBefore).toBe(
+            entry.entity.id === account ? 100 : 200,
+          );
       }
     },
   );
+  it("keeps original before/after values on replay after another writer moves the same account", async () => {
+    const second = {
+      ...create,
+      requestId: id(705),
+      expectedFlowVersion: 2,
+      input: { date: "2011-12-30", amount: 11 },
+    };
+    const results = z
+      .array(transactionMutationResultSchema)
+      .length(3)
+      .parse(
+        await run(
+          `${save(create)} SELECT set_config('synthetic.first',current_setting('synthetic.result'),true);
+       RESET ROLE; ${claims(2)} ${save(second)} SELECT set_config('synthetic.second',current_setting('synthetic.result'),true);
+       RESET ROLE; ${claims(1)} ${save(create)}`,
+          `jsonb_build_array(current_setting('synthetic.first')::jsonb,current_setting('synthetic.second')::jsonb,current_setting('synthetic.result')::jsonb)`,
+        ),
+      );
+    expect(results[2]).toEqual(results[0]);
+    expect(
+      results.map((result) =>
+        result.entities
+          .filter((entry) => entry.kind === "account")
+          .map((entry) => [
+            entry.balanceBefore,
+            entry.entity.balance,
+            entry.entity.lastModifiedBy,
+          ]),
+      ),
+    ).toEqual([[[100, 77, id(1)]], [[77, 66, id(2)]], [[100, 77, id(1)]]]);
+  });
+  it("keeps balance receipt construction private to transactional command owners", async () => {
+    const allowed = await database.sql(
+      `SELECT jsonb_agg(jsonb_build_object('role',r,'allowed',has_function_privilege(r,'eb_private.fn_apply_account_deltas(uuid,jsonb,uuid,timestamptz)','EXECUTE'))) FROM unnest(ARRAY['anon','authenticated','service_role']) r;`,
+    );
+    const grants: unknown = JSON.parse(allowed);
+    expect(grants).toEqual([
+      { role: "anon", allowed: false },
+      { role: "authenticated", allowed: false },
+      { role: "service_role", allowed: false },
+    ]);
+  });
   it.each([1, 2, 4])(
     "allows current budget writer %s to post an authoritative complete result",
     async (actor) => {

@@ -7334,5 +7334,9 @@
   "scripts/browser/home.spec.ts": {
     "kind": "test",
     "reason": "Built Home dashboard, saved destination, storage failure and session retirement browser verification."
+  },
+  "supabase/migrations/0169_balance_receipts.sql": {
+    "kind": "effect",
+    "reason": "Locked account before-balances join authorized mutation receipts without financial Broadcast payloads"
   }
 }

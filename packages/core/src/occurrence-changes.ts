@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { accountEntitySchema } from "./accounts.js";
+import { accountMutationEntrySchema } from "./accounts.js";
 import {
   entityDescriptionSchema,
   entityNameSchema,
@@ -94,10 +94,7 @@ export const occurrenceMutationResultSchema = z
             kind: z.literal("occurrence-change"),
             entity: occurrenceChangeEntitySchema,
           }),
-          z.strictObject({
-            kind: z.literal("account"),
-            entity: accountEntitySchema,
-          }),
+          accountMutationEntrySchema,
         ]),
       )
       .min(1)

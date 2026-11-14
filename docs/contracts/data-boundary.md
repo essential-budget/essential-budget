@@ -1,5 +1,14 @@
 # Database and platform data boundary
 
+## Authoritative account balance receipts
+
+Shared 0169 adds optional `balanceBefore` to account mutation entries, sourced
+from locked pre-write rows. Committed entities provide after-balances and versions.
+Exact replay preserves the receipt; account storage, authorization, totals and
+identifier-only Broadcast remain unchanged. Old receipts omit the metadata.
+Notification ownership and presentation remain next. See
+[executed receipt evidence](../plans/migration/evidence/06.5-balance-receipts.md).
+
 ## Mounted Home and destination preferences
 
 BrowserSession owns Home creation/teardown and retires ready capabilities after

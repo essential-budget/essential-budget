@@ -1,5 +1,34 @@
 # Migration session checkpoint
 
+## Balance receipts verified; continue notification ownership (2026-11-14)
+
+Based on **8eb23934**, branch **feature/schedule-timing**. Active phase remains
+**06.5 Home and shared settings**. Versions are **0.0.136 / 0169 / 0168**, backup
+content version 3. [Executed evidence](evidence/06.5-balance-receipts.md) verifies
+the shared transactional receipt dependency. D1626 is resolved; D1605/D1437
+and unrelated findings remain open. Next unused defect ID is **D1627**.
+
+**Exact next action:** expose validated own committed occurrence receipts through
+the existing durable owner and subscribe once for the active budget lifetime.
+Use the new optional `balanceBefore` and committed account entity, never cached
+balances or inferred deltas. Preserve 500 ms settling, earliest-before/latest-after
+per account, translated four-second medium feedback, and no empty/net-zero output.
+Handle out-of-order account versions and exact replay without duplicate or stale
+feedback. Clear queued facts, timers, observers and visible feedback on budget or
+session retirement. Capture currency/labels in the correct scope. Observer failures
+must not change a successful mutation result. Old receipts omit this metadata and
+must not invent historical before-balances. Receipt/bank sources keep phases 08/09.
+
+The reusable account mutation entry validates optional safe integer metadata while
+stored account entities remain unchanged. Shared migration 0169 extends only the
+existing private delta helper; grants, locks, rollback, totals, version bounds and
+identifier-only change delivery remain intact. Both disposable catalogs regenerate.
+All current pure hashes are bound immediately after coverage. The Home UI and its
+visual/browser evidence remain in the prior checkpoint; this dependency adds no
+visible UI change. Continue remaining personal settings after notification ownership
+and presentation, then website/PWA dependencies. Do not stop at this commit or ask
+again for execution authorization. GCP/deferred desktop checks are nonblocking.
+
 ## Mounted Home verified; continue balance notifications (2026-11-14)
 
 Based on **d94de10a**, branch **feature/schedule-timing**. Active phase remains

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { accountEntitySchema } from "./accounts.js";
+import { accountMutationEntrySchema } from "./accounts.js";
 import { flowEntitySchema } from "./flows.js";
 import { historyEntitySchema } from "./history.js";
 import {
@@ -45,10 +45,7 @@ export const resolutionMutationResultSchema = z
             kind: z.literal("history"),
             entity: historyEntitySchema,
           }),
-          z.strictObject({
-            kind: z.literal("account"),
-            entity: accountEntitySchema,
-          }),
+          accountMutationEntrySchema,
           z.strictObject({
             kind: z.literal("transaction"),
             entity: transactionEntitySchema,

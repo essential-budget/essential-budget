@@ -1,5 +1,13 @@
 # Engineering inventory
 
+## Phase 06.5 balance receipt dependency
+
+The shared account mutation entry is a pure schema reused by the financial
+receipt families. Shared 0169 owns locked pre-write capture without a new read,
+table or dependency. All 297 pure files retain four-metric 100% coverage; the
+source inventory has 1,835 entries. The committed-feedback owner and mounted
+notification remain next. See [executed evidence](../plans/migration/evidence/06.5-balance-receipts.md).
+
 ## Phase 06.5 mounted Home ownership
 
 `home-navigation.ts` is a pure schema/route boundary with unit-only per-file 100%

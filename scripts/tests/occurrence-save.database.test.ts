@@ -177,6 +177,15 @@ describe("atomic occurrence field and payment saves", () => {
       );
     expect(actual.balances).toEqual([1075, 1900, 3000, 4000]);
     expect(
+      actual.result.entities
+        .filter((row) => row.kind === "account")
+        .map((row) => [row.entity.id, row.balanceBefore, row.entity.balance]),
+    ).toEqual([
+      [account, 1000, 1075],
+      [destination, 2000, 1900],
+    ]);
+
+    expect(
       actual.result.entities.find((row) => row.kind === "flow")!.entity.version,
     ).toBe(2);
     expect(

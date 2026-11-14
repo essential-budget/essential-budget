@@ -1009,6 +1009,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0168_home_destination_preferences.sql",
       "sha256": "3d122fbc226eda6f8c77bc036be4c574c04bf1ab1b8762262c9562228c7c491c"
+    },
+    {
+      "id": "0169_balance_receipts",
+      "scope": "shared",
+      "file": "supabase/migrations/0169_balance_receipts.sql",
+      "sha256": "d7bbf77b059229d04faa0b9321606d2c6335934a9613b80978e6416ca85c37d5"
     }
   ]
 }

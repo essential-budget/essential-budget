@@ -1,5 +1,20 @@
 # Resolved defects
 
+## D1626: Standalone grant assertion uses the transaction-output parser
+
+The first balance-receipt database graph passes 419 cases and fails the new
+private-helper grant assertion before comparing permissions. Its standalone SELECT
+has no trailing transaction marker, but the reused `lastJson` helper reads the
+penultimate output line and parses an empty string. Preserve the full failed graph
+and original test under `.local/balance-receipts/`. Parse the standalone JSON result
+directly and retain exact anonymous/authenticated/service-role denial assertions.
+Rerun the affected transaction suite; the eight other passing files remain valid.
+
+D1626 resolution: Parse the complete standalone JSON result. All 97 transaction
+cases now pass with the original permission assertions, including private helper
+refusal. The original failed graph and source remain preserved. See
+[executed evidence](../plans/migration/evidence/06.5-balance-receipts.md).
+
 ## D1625: Enlarged Home headings can overlap their icons
 
 The second visual comparison matches the retained modal and ordinary cards, but
