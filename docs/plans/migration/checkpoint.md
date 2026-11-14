@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## Independent requests verified; continue populated-budget disposal (2026-11-13)
+
+This dependency is based on **0eb6fa4** on **feature/schedule-timing**. Continuous
+website/PWA implementation remains active in Phase 06.4. Versions stay
+**0.0.134 / 0158 / 0155**. See [executed evidence](evidence/06.4-flow-independent-writes.md)
+for eight passing SQL cases and eight final static/build tasks. Production source
+is unchanged; prior coverage, platform, component and smoke results are explicitly
+carried forward with exact source/artifact hashes. D1588–D1590 are resolved; next
+unused defect is **D1591**. D1437 stays open. No whole acceptance row advances.
+
+**Exact next action:** inspect the existing budget command, deletion UI/owner,
+retained disposal behavior and all database/external-resource dependencies, then
+implement reviewed populated-budget disposal for T0111 case 14. Current
+`budget.delete` deliberately refuses content/jobs and only deletes empty budgets.
+Preserve that guard until a complete replacement protocol exists. Retain sole-owner
+requirements, current authorization, version/revision review, exact retry, protected
+jobs, images and other external resources; prove dependent-row removal and
+unrelated-budget preservation with actual SQL and client lifecycle evidence.
+Do not turn inaccessible readback into a cascade pass.
+
+T0088 cases 5–7 now have exact independent-request SQL evidence. Valid account and
+category updates both complete, with exact receipt/readback and financial state.
+Read-only requests may initially lose their Repeatable Read snapshot at the shared
+identity guard, but a fresh attempt must be denied with no financial effects.
+Concurrent reviewed deletions intentionally conflict on the budget revision; a new
+impact review/new request completes the second deletion. Each emits a tombstone
+and budget invalidation. Existing complete ordering and empty/invalid movement
+preparation retain their guards. No atomic batch or mounted bulk editor is claimed.
+
+After populated disposal, finish A078 grouped amount/paid-date changes and A116
+manual History from actual consumers. The existing `occurrence.move` only changes
+pay-on date/rank. A063 matched-transaction bulk Resolve stays in 09.4; keep D1437
+open until its supported consumer and exact financial/permission behavior are
+verified. Finish remaining 06.4, then 06.5 and subsequent website/PWA dependencies.
+GCP and deferred desktop validation remain nonblocking. Keep runtime/test edits,
+graphs and generated readers sequential, use fail-fast dependent commands, preserve
+failed evidence and retire one-shot scripts after commit. Commits/checkpoints are
+continuation points. Remote actions, public hosting and production stay developer-controlled.
+
 ## Narrow flow-reference reads verified; continue independent writes (2026-11-13)
 
 This dependency is based on **a547420** on **feature/schedule-timing**. Continuous

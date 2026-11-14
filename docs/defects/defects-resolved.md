@@ -1,5 +1,60 @@
 # Resolved defects
 
+## D1590: Failed test-edit preparation launches an unchanged verification run
+
+The first correction script expects a multiline test declaration after formatting
+has made it one line. Its lookup raises `ValueError: substring not found` before
+writing the corrected test. The dependent shell sequence does not stop and starts
+a second SQL graph against byte-identical original test source. Preserve
+`.local/flow-independent-writes/edit-first.log`, `database-unchanged.log` and
+`first-test.ts`. Treat that run as unchanged failing evidence. Make the edit match
+the actual source, assert all replacements before writing, use fail-fast dependent
+commands and rerun verification only after the intended source change exists.
+
+Resolution (2026-11-13): The actual source was corrected with asserted replacements
+and fail-fast dependent commands. All eight final SQL cases pass, including four
+final deletion changes and exact fresh-transaction permission denial. Eight final
+static/build tasks, formatting and exact bindings pass. Original failure evidence
+is preserved and no production constraint changed. See
+[independent-request evidence](../plans/migration/evidence/06.4-flow-independent-writes.md).
+
+## D1589: Independent-write test assumes authorization always precedes serialization
+
+The first independent-write SQL run receives `stale` for a concurrent read-only
+actor under Repeatable Read where the test expects immediate `denied`. The shared
+mutation actor guard updates the singleton identity lock before budget permission
+checks; a committed concurrent write can invalidate that transaction snapshot
+first. The denied operation must still commit no financial changes or receipt.
+Preserve `.local/flow-independent-writes/database-first.log`: **5 passed, 3 failed**,
+**30.14s**, one unsuccessful uncached graph task in **30.422s**. Model only this
+isolation-specific initial outcome, then require exact denial from a fresh
+transaction and unchanged stored financial state. Do not weaken authorization.
+
+Resolution (2026-11-13): The actual source was corrected with asserted replacements
+and fail-fast dependent commands. All eight final SQL cases pass, including four
+final deletion changes and exact fresh-transaction permission denial. Eight final
+static/build tasks, formatting and exact bindings pass. Original failure evidence
+is preserved and no production constraint changed. See
+[independent-request evidence](../plans/migration/evidence/06.4-flow-independent-writes.md).
+
+## D1588: Independent-deletion test undercounts final change records
+
+The first independent-write SQL run fails both deletion cases after both target
+flows and schedules have been removed correctly. The final assertion expects two
+change records but receives four: each deletion emits one flow tombstone and one
+budget invalidation. The first-deletion assertion already expects two. Preserve
+`.local/flow-independent-writes/database-first.log` and `first-test.ts`: **5 passed,
+3 failed**, **30.14s**, one unsuccessful uncached graph task in **30.422s**. Require
+four final changes while retaining two revisions, receipts and deliveries, exact
+removed targets, unchanged unrelated financial rows and replay checks.
+
+Resolution (2026-11-13): The actual source was corrected with asserted replacements
+and fail-fast dependent commands. All eight final SQL cases pass, including four
+final deletion changes and exact fresh-transaction permission denial. Eight final
+static/build tasks, formatting and exact bindings pass. Original failure evidence
+is preserved and no production constraint changed. See
+[independent-request evidence](../plans/migration/evidence/06.4-flow-independent-writes.md).
+
 ## D1587: Final evidence binding miscounts a build dependency
 
 The final type-export follow-up passes all **15 tasks**, including the image-service

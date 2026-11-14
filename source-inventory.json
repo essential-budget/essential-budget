@@ -7126,5 +7126,9 @@
   "packages/platform/tests/flow-reference-read.integration.test.ts": {
     "kind": "test",
     "reason": "Authorized flow selection, strict request and response boundaries, cancellation, bounded retry and native refusal."
+  },
+  "scripts/tests/flow-independent-writes.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual SQL independent concurrent flow updates and deletions with strict outcomes, fresh review, exact replay and preserved financial state."
   }
 }

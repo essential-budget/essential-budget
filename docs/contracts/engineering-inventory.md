@@ -1,5 +1,16 @@
 # Engineering inventory
 
+## Independent concurrent flow assertions in 06.4
+
+Inventory is **1,783 handwritten files**. One new SQL test file verifies eight
+Read Committed/Repeatable Read cases for independent updates and reviewed deletion.
+Eight final static/build dependency tasks pass. Production implementation, all
+290 pure-source hashes and all 64 artifact hashes match the preceding verified
+read dependency; its runtime gates are carried forward, not rerun or newly claimed.
+D1588–D1590 preserve corrected test and verification findings. See
+[executed evidence](../plans/migration/evidence/06.4-flow-independent-writes.md).
+Continue complete populated-budget disposal and remaining 06.4 work.
+
 ## Narrow flow-reference reads in 06.4
 
 Inventory is **1,782 handwritten files**. One new pure module and two test files

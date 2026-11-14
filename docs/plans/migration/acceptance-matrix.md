@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [06.4 independent flow requests](evidence/06.4-flow-independent-writes.md)
+now verify both concurrent account/category updates and reviewed deletions with
+exact financial readback, permission refusal, conflict recovery and replay under
+both SQL isolation levels. All **eight new SQL cases** and **eight final static/build
+tasks** pass. Production source is unchanged; prior unit, platform, component and
+smoke evidence is explicitly carried forward. D1588–D1590 preserve corrected test
+and verification findings. Continue populated-budget disposal, A078 grouped fields
+and A116 manual History. D1437 remains open; matching stays in 09.4. Phase 06.4
+remains In progress and versions **0.0.134 / 0158 / 0155** are unchanged. No whole
+acceptance row advances; continuous website/PWA work continues.
+
 The [06.4 narrow flow-reference reads](evidence/06.4-flow-reference-read.md)
 now cover A091/A092 through the complete authorized collection and shared pure
 selection. All **3,131 units**, **290 pure files at per-file four-metric 100%**,
