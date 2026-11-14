@@ -44,6 +44,7 @@ const names = z.enum([
   "fn_category_mutate",
   "fn_budget_mutate",
   "fn_onboarding_complete",
+  "fn_timezone_mutate",
 ]);
 const reply = z.discriminatedUnion("ok", [
   z.object({ ok: z.literal(true), value: z.unknown() }),

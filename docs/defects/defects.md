@@ -1,5 +1,18 @@
 # Open defects
 
+## D1672: WebKit recovery does not reopen its dialog after a lost receipt
+
+The third encrypted recovery graph has seven passes and one WebKit English timeout.
+Unlike D1671, verification and submission complete, the uncertain restore survives
+reload, and the test clicks Restore Backups in Main Menu. The trace records a
+completed click followed by a nineteen-second wait for Check restore 1, with no
+restore dialog mounted in its last snapshot. The application cause is unconfirmed.
+Preserve `browser-recovery-third.log`, the unchanged source and all traces under
+`.local/timezone-ui/`. Repeat this exact path in isolation without increasing bounds
+or retrying the click inside the test. Keep the original failure and distinguish
+nonreproduction from a runtime fix; do not change unrelated menu behavior without
+a confirmed causal finding.
+
 ## D1605: Existing mutation smoke stalls during budget bootstrap
 
 The first grouped-contract smoke run passes nineteen cases but the budget-access

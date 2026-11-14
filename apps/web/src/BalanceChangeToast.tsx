@@ -65,7 +65,7 @@ export function BalanceChangeToast({
       lifetime.abort();
       owner.dispose();
     };
-  }, [source, budgetId, currency, session]);
+  }, [source, budgetId, currency, session.getPreferences, session.i18n]);
   return (
     notice && (
       <IonToast

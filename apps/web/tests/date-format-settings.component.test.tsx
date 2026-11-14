@@ -208,3 +208,28 @@ it("loads the current session's settings catalog after a locale-provider replace
   );
   expect(f.container.textContent).not.toContain("dateFormatDescription");
 });
+
+it("keeps an open preference draft and loaded namespace across a timezone-only session view", async () => {
+  const f = await setup();
+  fireEvent.click(f.row);
+  const dialog = screen.getByRole("dialog", { name: f.title });
+  fireEvent.click(within(dialog).getByText("Long (January 15, 2025)"));
+  const transitions: boolean[] = [];
+  f.rerender(
+    <ObservedPage
+      session={Object.freeze({ ...f.session, timeZone: "Asia/Tokyo" })}
+      onCommit={() =>
+        transitions.push(!!f.container.querySelector("#date-format"))
+      }
+    />,
+  );
+  expect(screen.getByRole("dialog", { name: f.title })).toBe(dialog);
+  expect(dialog).toHaveAttribute("data-dirty", "true");
+  expect(transitions.every(Boolean)).toBe(true);
+  fireEvent.click(
+    within(dialog).getByRole("button", { name: "Save test dialog" }),
+  );
+  await waitFor(() =>
+    expect(f.session.getPreferences().dateFormat).toBe("long"),
+  );
+});

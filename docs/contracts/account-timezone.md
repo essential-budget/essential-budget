@@ -80,7 +80,33 @@ one additional read to reach the receipt's version/revision floor. Repeated stal
 results require explicit retry rather than an unbounded loop. Retirement clears
 private in-memory state and listeners, preserving durable pending records.
 
-The retained settings card follows this dependency. It must preserve drafts through
-conflict review, use the shared modal/request API, translate all labels, and adopt
-committed timezone changes without resetting unrelated preferences or date-only
-financial schedules.
+## Settings and current-date presentation
+
+The retained card follows Theme and stages the twelve translated choices in
+StandardModalLayout through the shared request API. The current imported timezone
+remains visible even when it is outside those choices; no replacement is implicit.
+Both native control state and click admission prevent editing while a request,
+journal recovery or required refresh remains unresolved. Retry uses the stored
+request exactly. Conflict review keeps the chosen draft and explicitly adopts the
+current settings version before a new save. Committed save feedback is distinct
+from subsequent refresh failure. Dismissal returns focus to the mounted, enabled
+native trigger; unmount cancels its scheduled focus work.
+
+Browser locale ownership depends on the actual session scope and bootstrap
+preference seed. An immutable view supplies the current account timezone without
+recreating translations or device preferences for timezone-only changes. Settings
+catalog readiness follows its translation instance, preserving open drafts during
+those changes. Restore, header theme saves and balance feedback depend on their
+stable scoped save, translation or preference methods, so a timezone-only view does
+not restart or cancel them. Scope replacement still retires the previous private
+session.
+
+Mounted date pickers refresh today's bounds when the timezone changes, on visibility
+changes and on the existing minute-scale clock convention. Entered dates stay intact.
+Planner's current-day marker follows the account zone, including daylight-saving
+boundaries; date-only schedules, amounts and balances retain their stored values.
+
+Encrypted personal capture includes timezone in account settings. Recovery keeps
+destination settings unless the user explicitly adopts saved account settings.
+Device-preference adoption is a separate choice and cannot implicitly select the
+account timezone.

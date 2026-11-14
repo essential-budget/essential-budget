@@ -46,9 +46,20 @@ export function DatePicker({
     "closed",
   );
   const open = phase === "presented";
-  const [today] = useState(() =>
+  const [today, setToday] = useState(() =>
     DateUtils.toDateOnlyString(new Date(), session.timeZone),
   );
+  useEffect(() => {
+    const update = () =>
+      setToday(DateUtils.toDateOnlyString(new Date(), session.timeZone));
+    update();
+    const timer = setInterval(update, 60_000);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, [session.timeZone]);
   const bounds = datePickerBounds(today, value);
   useEffect(() => {
     const element = button.current;

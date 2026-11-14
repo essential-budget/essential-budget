@@ -57,6 +57,7 @@ const rpcNames = z.enum([
   "fn_session_bootstrap",
   "fn_budgets_read",
   "fn_home_dashboard_read",
+  "fn_timezone_mutate",
   "fn_budget_navigation_read",
   "fn_changes_read",
   "fn_personal_export",
@@ -389,6 +390,37 @@ for (const language of ["en", "es"] as const) {
         height: 900,
       });
       let state = await connect(page, origins.get(context)!, language);
+      await page.goto(origins.get(context)! + "/user/settings");
+      await page
+        .locator("#timezone")
+        .getByRole("button", {
+          name: language === "en" ? "Timezone" : "Zona horaria",
+          exact: true,
+        })
+        .click();
+      const timezone = page.locator("ion-modal.timezone-modal.show-modal");
+      await timezone
+        .getByRole("button", {
+          name: language === "en" ? "Tokyo (JST)" : "Tokio (JST)",
+          exact: true,
+        })
+        .click();
+      await timezone
+        .getByRole("button", {
+          name: language === "en" ? "Save" : "Guardar",
+          exact: true,
+        })
+        .click();
+      await expect(timezone).toHaveCount(0);
+      expect(
+        await query(
+          `SELECT to_jsonb(timezone) FROM public.user_settings WHERE user_id='${id(1)}';`,
+        ),
+      ).toBe("Asia/Tokyo");
+      await page.goto(origins.get(context)! + "/budgets");
+      await expect(
+        page.getByRole("button", { name: "Synthetic original", exact: true }),
+      ).toBeVisible();
       if (language === "es") {
         await page
           .getByRole("button", { name: "Ajustes de la tabla", exact: true })
@@ -570,6 +602,11 @@ for (const language of ["en", "es"] as const) {
         imageObjectId: id(50001),
       });
       expect(result.images).toBe(1);
+      const savedSettings = state.plain.get("user-settings");
+      expect(savedSettings).toBeDefined();
+      expect(JSON.parse(new TextDecoder().decode(savedSettings))).toMatchObject(
+        { timezone: "Asia/Tokyo" },
+      );
       expect([...state.plain.keys()].sort()).toEqual(
         [...personalPortableKinds].sort(),
       );
@@ -780,10 +817,17 @@ for (const language of ["en", "es"] as const) {
       await expect(
         restoreModal.getByRole("checkbox").first(),
       ).not.toBeChecked();
-      if (language === "es")
+      if (language === "es") {
+        await restoreModal
+          .getByRole("checkbox", {
+            name: "Usar los ajustes guardados en la copia personal.",
+            exact: true,
+          })
+          .click();
         await restoreModal
           .getByRole("checkbox", { name: /Usar el idioma/ })
           .click();
+      }
       await confirmRestore.click();
       if (language === "en" || scenario === "unsubmitted") {
         const checkName =
@@ -843,10 +887,17 @@ for (const language of ["en", "es"] as const) {
             .click();
           await verifySelection();
           await expect(confirmRestore).toBeVisible({ timeout: 30000 });
-          if (language === "es")
+          if (language === "es") {
+            await restoreModal
+              .getByRole("checkbox", {
+                name: "Usar los ajustes guardados en la copia personal.",
+                exact: true,
+              })
+              .click();
             await restoreModal
               .getByRole("checkbox", { name: /Usar el idioma/ })
               .click();
+          }
           await confirmRestore.click();
         }
       }
@@ -979,6 +1030,11 @@ for (const language of ["en", "es"] as const) {
           `SELECT to_jsonb(interface_language) FROM public.user_settings WHERE user_id='${id(1)}';`,
         ),
       ).toBe(language);
+      expect(
+        await query(
+          `SELECT to_jsonb(timezone) FROM public.user_settings WHERE user_id='${id(1)}';`,
+        ),
+      ).toBe(language === "es" ? "Asia/Tokyo" : "UTC");
       expect(await query("SELECT count(*) FROM public.budgets;")).toBe(2);
       expect(
         await query(

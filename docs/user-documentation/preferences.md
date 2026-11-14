@@ -9,6 +9,23 @@ language leaves your regional format unchanged. Open **Number and date format**
 to change that separately. The example shows your selected format; it is an
 illustration rather than a financial record.
 
+The **Timezone** card changes your account's timezone. Open the row, choose a
+timezone, and select **Save**. The current date and timestamp displays follow the
+saved timezone; scheduled dates, entered dates and financial amounts stay unchanged.
+If an imported timezone is outside the available choices, its name stays visible
+until you explicitly choose a replacement.
+
+If another change reaches your account while the dialog is open, review the current
+settings before saving your selection again. If a change cannot be confirmed,
+select **Retry timezone change** to check that same change, including after a
+reload. Follow **Check pending changes** or **Refresh account settings** when
+shown. A refresh failure after a confirmed save does not undo that save.
+
+An encrypted personal export includes the account timezone. During restore,
+select **Use saved settings from the personal backup.** to adopt it. Leaving that
+option unchecked keeps the destination account's current settings. The separate
+device-preferences choice controls preferences such as Date Format.
+
 The **Date Format** card lets you choose **Short**, **Medium**, or **Long**.
 Open the row, select the example you prefer, and select **Save**. Short is the
 default. The examples follow your regional format. Your choice changes displayed
@@ -67,3 +84,17 @@ los importes. Si cierras sin guardar, puedes seguir editando o descartar el camb
 Si falla el guardado, se conserva la selección anterior y puedes volver a intentarlo.
 La preferencia se guarda para esta instancia y usuario en este dispositivo y puede
 incluirse en la exportación personal cifrada para adoptarla durante la restauración.
+
+## Zona horaria
+
+En **Ajustes**, abre **Zona horaria**, elige una opción y selecciona **Guardar**.
+La fecha actual y las horas mostradas siguen la zona guardada en tu cuenta, sin
+cambiar las fechas programadas, las fechas introducidas ni los importes. Si otros
+ajustes cambian mientras editas, revisa los ajustes actuales antes de guardar de
+nuevo. Si el cambio no se confirma, usa **Reintentar cambio de zona horaria** para
+comprobar ese mismo cambio, incluso después de recargar la página.
+
+La exportación personal cifrada incluye la zona horaria de la cuenta. Al restaurar,
+selecciona **Usar los ajustes guardados en la copia personal.** para adoptarla.
+Si no marcas esa opción, se conservan los ajustes actuales de la cuenta de destino.
+La opción de preferencias del dispositivo es independiente.

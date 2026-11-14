@@ -1,5 +1,155 @@
 # Resolved defects
 
+## D1663: Timezone choice admission relies on the native disabled control
+
+The first timezone UI static graph has 111 passing component cases and one failure:
+the lightweight component environment does not reflect Ionic's disabled property
+as the attribute asserted by the new test. Review also finds the click handler
+checks availability but omits pending/recovery/refresh admission. Preserve the
+sources and failed graph under `.local/timezone-ui/`. Guard the handler with the
+same complete admission condition as the control, assert that a synthetic click
+cannot open replacement editing, and verify the actual native disabled control in
+the browser. Do not change the owner's durable-request protections.
+
+Resolved 2026-11-14: The full admission condition guards the click handler and native control. The component behavior assertion and final browser cases pass. Original evidence remains under `.local/timezone-ui/`.
+
+## D1664: Same-user bootstrap refresh unnecessarily replaces locale ownership
+
+The prior BrowserApplication effect depends on the entire ready snapshot, so an
+account refresh recreates translations and preferences even when scope is unchanged.
+Settings then temporarily unmounts its content while reloading that locale's catalog;
+a nested timezone conflict draft would be lost. Preserve the prior sources under
+`.local/timezone-ui/`. Separate scoped locale ownership from the current timezone
+view and bind Settings catalog readiness to the actual namespace identity. Verify
+that conflict review preserves the selection and unrelated preferences, while scope
+replacement still clears private state.
+
+Resolved 2026-11-14: Stable scoped locale ownership and immutable timezone views preserve the same conflict dialog and unrelated preferences. Scope-retirement cases remain passing. Original evidence remains under `.local/timezone-ui/`.
+
+## D1665: Mounted date picker retains the timezone's original today
+
+DatePicker initializes today once and never updates it when the account timezone
+changes or midnight passes. Its calendar bounds can therefore use the previous
+zone's date. Preserve the source under `.local/timezone-ui/`; update this current
+clock without replacing an entered date, and verify a boundary crossing. The
+occurrence editor audit refines the prior checkpoint: its add-transaction callback
+already reads the current zone on demand. Existing occurrence and Welcome drafts
+must remain unchanged, rather than being reset by a timezone update.
+
+Resolved 2026-11-14: The mounted clock refreshes on timezone, visibility and minute ticks; the entered-date regression and daylight-saving browser cases pass. Existing drafts are preserved. Original evidence remains under `.local/timezone-ui/`.
+
+## D1666: Lost-response browser assertion races the saving state
+
+Both engines' first timezone browser runs assert the live SQL value as soon as the
+retry button becomes visible. That button is already present but disabled during
+saving, so the query can observe the pre-commit UTC/version-one row. Preserve the
+failed run and source under `.local/timezone-ui/`. Wait for the exact retry control
+to become enabled, which establishes the settled uncertain state, before checking
+the committed database and exercising replay. Keep all SQL and exact-intent checks.
+
+Resolved 2026-11-14: The browser waits for the exact pending retry to become enabled before reading committed SQL; both engines pass without relaxing the database or replay assertions. Original evidence remains under `.local/timezone-ui/`.
+
+## D1667: WebKit loses the timezone trigger's focus after a committed save
+
+The first browser graph passes conflict draft preservation but both WebKit language
+cases fail focus restoration after saving. The current choice is committed and
+accessible, but its native button is inactive. The card closes its draft inside
+onSave before StandardModalLayout can finish its committed dismissal. Preserve the
+source, trace and screenshots under `.local/timezone-ui/`. Let the shared modal own
+that dismissal and retain the original focus assertions in both engines; investigate
+further if lifecycle ordering alone does not resolve it.
+
+D1667 follow-up (2026-11-14): The third browser run passes sixteen cases, but
+both WebKit focus assertions still fail after shared-modal dismissal ordering is
+restored. Preserve `browser-third.log` and its traces. Restore focus explicitly to
+the mounted, enabled native trigger after dismissal, with frame cancellation on
+unmount, then repeat the same assertions. No focus success is claimed yet.
+
+Resolved 2026-11-14: Shared dismissal ordering alone did not fix WebKit. Cancellable post-dismissal native focus now passes both language cases and the final combined graph. Original evidence remains under `.local/timezone-ui/`.
+
+## D1668: Calendar clock fixture activates native elements with incomplete dependencies
+
+The clock component regression passes its assertions but its custom-tag mocks still
+instantiate the real Ionic datetime elements. Their missing link metadata and
+IntersectionObserver dependency produce console errors. Preserve the source and
+`static-third.log` under `.local/timezone-ui/`. Use clearly synthetic custom tags
+for this component-level property/lifecycle test and keep real browser calendar
+checks separate. Do not suppress the native errors or claim a clean component gate
+until the fixture is corrected and rerun.
+
+Resolved 2026-11-14: Synthetic custom tags isolate the component clock fixture; the final 117-component gate reports no native fixture errors. Real browser calendar coverage remains separate. Original evidence remains under `.local/timezone-ui/`.
+
+## D1669: Local disk exhaustion interrupts timezone browser verification and cleanup
+
+The second timezone browser graph passes five Chromium cases before ENOSPC interrupts
+context cleanup and disposable database removal. Nine cases fail or cannot start;
+the remaining WebKit focus check is not validated. Preserve the graph, available
+traces and screenshots under `.local/timezone-ui/`. After the graph exits, remove
+only rebuildable task cache and positively identified unused test profiles. The
+isolated test container's labels/name/image/network/mount guards pass, but its
+metadata removal reports an input/output error after disk exhaustion. Restart the
+test engine only after checking active workloads, retain the unrelated stopped
+container, then complete guarded cleanup and rerun unchanged assertions. Disable
+rebuildable cache writes for the remaining graphs; do not delete prior evidence.
+
+Resolved 2026-11-14: Guarded disposal and subsequent zero-owned-resource inspection pass after the documented engine restart. Rebuildable cache writes are disabled; original sources, failed graphs and unrelated resources are retained. Original evidence remains under `.local/timezone-ui/`.
+
+## D1670: Recovery assertion assumes account settings are adopted by default
+
+All four timezone recovery browser cases reach verified recovery but fail the new
+Tokyo assertion because neither language selects account-setting adoption. The
+Spanish case selects only device preferences, a separate choice. The destination
+correctly keeps its current UTC setting. Preserve the failed graph, source and
+traces under `.local/timezone-ui/`. Assert Tokyo in the captured plaintext that the
+encrypted recovery verifier checks, retain the English keep-current case, and
+explicitly select saved account settings in Spanish before expecting Tokyo. Cover
+that same explicit decision after an unsubmitted retry. Do not change the product's
+safe restore defaults or remove cryptographic, SQL, image or replacement-browser
+checks.
+
+Resolved 2026-11-14: Captured encrypted settings explicitly contain Tokyo. Spanish selects saved account settings while English retains current UTC; device adoption stays separate. All eight scenarios pass across the documented runs. Original evidence remains under `.local/timezone-ui/`.
+
+## D1671: Chromium restore staging times out during severe disk pressure
+
+After correcting explicit account adoption, the eight-case encrypted recovery graph
+has four passes and four timeouts. Every failure restores through Chromium; the
+WebKit destinations pass, including saved Tokyo adoption and unsubmitted recovery.
+The failed pages report a temporarily unavailable service while waiting for restore
+review, before submission. Host free space falls below 200 MiB. Preserve the graph,
+source and traces under `.local/timezone-ui/`. Storage pressure is a suspected
+cause, not an established application diagnosis. Recover reproducible cache space,
+verify owned-resource cleanup, and repeat unchanged runtime, assertions and bounds.
+Do not mask the failure with retries or extend the production/test deadlines.
+
+Resolved 2026-11-14: All four original staging-timeout cases pass unchanged after cache reclamation. The third graph preserves a separate dialog-reopen failure as D1672. Storage pressure remains a causal inference, not a claimed product fix. Original evidence remains under `.local/timezone-ui/`.
+
+## D1673: Timezone view changes retire unrelated locale consumers
+
+Review of the new immutable timezone view finds three remaining effects keyed to
+the whole locale object. RestoreDialog recreates and disposes its setup, balance
+feedback drops its pending notification owner, and AppHeader aborts a theme save
+when only the account timezone changes. These effects need the stable scoped save,
+translation or preference methods, not the timezone view's identity. Preserve the
+original sources under `.local/timezone-ui/before-D1673/`. Add focused regressions
+that keep a restore draft, settling balance receipt and pending theme save through
+a timezone-only view update, while preserving actual scope/unmount retirement.
+Finish the already running verification graph before changing runtime or tests.
+
+Resolved 2026-11-14: All three focused regressions fail against the original lifecycle dependencies and pass with stable scoped method/translation dependencies. All 117 components, final static gates, 18 affected browser cases and twenty mutation smoke cases pass; scope/unmount retirement remains covered. Original evidence remains under `.local/timezone-ui/`.
+
+## D1674: Component query uses an unsupported browser-test option
+
+The lifetime correction passes all 117 component assertions, but its broad graph
+stops at type checking after fifteen successful tasks. The new header test passes
+Playwright's exact option to React Testing Library's getByRole, whose string-name
+matching is already exact and does not accept that property. Preserve the source
+and `static-lifetimes.log` under `.local/timezone-ui/`. Remove only the unsupported
+option, retain the accessible-name and cancellation assertions, and rerun the full
+static gate. Restore existing inventory ordering as review cleanup; only the five
+new executable entries belong in this slice's inventory diff.
+
+Resolved 2026-11-14: The component query now uses its supported exact string-name matcher. Final type checking and the full 17-task gate pass; original inventory order is retained with only five new entries. Original evidence remains under `.local/timezone-ui/`.
+
 ## D1660: Timezone owner fixture violates immutable binding lint
 
 The first timezone-owner static graph stops after five successful tasks when

@@ -19,6 +19,7 @@ import {
   accessibilityOutline,
   languageOutline,
   calendarOutline,
+  timeOutline,
   caretDownSharp,
   moon,
   sunny,
@@ -37,6 +38,7 @@ import { useBrowserSession } from "./BrowserSessionProvider.js";
 import { StandardModalLayout } from "./StandardModalLayout.js";
 import { AppHeader } from "./components/AppHeader.js";
 import { Icon } from "./components/Icon.js";
+import { TimezoneSettingsMount } from "./TimezoneSettingsCard.js";
 import "./PreferencesPage.scss";
 import "./components/Toggle.scss";
 import "./components/SelectionModal.scss";
@@ -49,9 +51,9 @@ export function PreferencesPage() {
   const dateFormatItem = useRef<HTMLIonItemElement>(null);
   const operation = useRef<AbortController | null>(null);
   const [load, setLoad] = useState<{
-    session: typeof session;
+    i18n: typeof session.i18n;
     status: "loading" | "ready" | "failed";
-  }>({ session, status: "loading" });
+  }>({ i18n: session.i18n, status: "loading" });
   const [attempt, setAttempt] = useState(0);
   const [editing, setEditing] = useState<
     "language" | "formatLocale" | "dateFormat" | null
@@ -78,20 +80,21 @@ export function PreferencesPage() {
   }, []);
   useEffect(() => {
     let current = true;
-    setLoad({ session, status: "loading" });
+    const i18n = session.i18n;
+    setLoad({ i18n, status: "loading" });
     void session.loadSettings().then(
       () => {
-        if (current) setLoad({ session, status: "ready" });
+        if (current) setLoad({ i18n, status: "ready" });
       },
       () => {
-        if (current) setLoad({ session, status: "failed" });
+        if (current) setLoad({ i18n, status: "failed" });
       },
     );
     return () => {
       current = false;
       operation.current?.abort();
     };
-  }, [session, attempt]);
+  }, [session.i18n, session.loadSettings, attempt]);
   useEffect(() => {
     const element = dateFormatItem.current;
     if (!element) return;
@@ -147,7 +150,7 @@ export function PreferencesPage() {
     }
   };
   const status =
-    load.session === session && (!browser || browser.localeReady)
+    load.i18n === session.i18n && (!browser || browser.localeReady)
       ? load.status
       : "loading";
   if (status !== "ready") {
@@ -186,6 +189,11 @@ export function PreferencesPage() {
       id: "theme",
       label: t("themeVariant", { ns: "settings" }),
       icon: isDark ? moon : sunny,
+    },
+    {
+      id: "timezone",
+      label: t("timezone", { ns: "settings" }),
+      icon: timeOutline,
     },
     {
       id: "date-format",
@@ -378,6 +386,7 @@ export function PreferencesPage() {
                 </IonButton>
               </IonCardContent>
             </IonCard>
+            <TimezoneSettingsMount />
             <IonCard id="date-format">
               <IonCardHeader>
                 <IonCardTitle>

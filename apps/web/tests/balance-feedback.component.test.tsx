@@ -216,3 +216,31 @@ it("cancels queued feedback when its owner changes and when the component unmoun
   expect(screen.queryByRole("status")).not.toBeInTheDocument();
   expect(next.commits.size).toBe(0);
 });
+
+it("keeps settling and visible balance feedback through timezone-only locale views", async () => {
+  const f = await setup();
+  act(() => {
+    f.emit();
+    vi.advanceTimersByTime(200);
+  });
+  f.rerender(
+    <LocaleProvider
+      session={Object.freeze({ ...f.session, timeZone: "Asia/Tokyo" })}
+    >
+      <BalanceChangeToast source={f.store} budgetId={budgetId} currency="USD" />
+    </LocaleProvider>,
+  );
+  act(() => vi.advanceTimersByTime(300));
+  const notice = screen.getByRole("status");
+  expect(notice).toHaveTextContent("Synthetic checking: $10.00 to $9.75");
+  f.rerender(
+    <LocaleProvider
+      session={Object.freeze({ ...f.session, timeZone: "Europe/Paris" })}
+    >
+      <BalanceChangeToast source={f.store} budgetId={budgetId} currency="USD" />
+    </LocaleProvider>,
+  );
+  expect(screen.getByRole("status")).toBe(notice);
+  f.unmount();
+  expect(f.commits.size).toBe(0);
+});

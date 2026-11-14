@@ -1,5 +1,40 @@
 # Migration session checkpoint
 
+## Timezone UI verified; continue safe device cleanup (2026-11-14)
+
+Based on **fb337321**, branch **feature/schedule-timing**. **Active phase is 06.5**.
+Versions **0.0.139 / 0169 / 0171**, backup content version 3 unchanged.
+[Executed evidence](evidence/06.5-timezone-ui.md) records retained presentation,
+durable retry/conflict behavior, stable locale ownership, date-boundary behavior,
+actual encrypted account adoption and current gates. D1663-D1671 and D1673-D1674 close with original
+findings retained. D1672's intermittent WebKit restore-dialog reopening remains
+open after two isolated passes; D1605/D1437 and unrelated findings stay open.
+Next unused ID: **D1675**.
+
+**Exact next action:** audit and implement the retained Clear Local Data behavior
+through a precise scoped device-reset contract. Start with the existing preference
+store, locale owner, runtime cache/maintenance capabilities and active browser scope.
+Reset only explicitly owned nonfinancial preferences and safely disposable caches;
+never clear an entire origin or erase uncertain mutation/restore journals, recovery
+identities, credentials, financial data or active archive jobs. Preserve data on
+failure and provide translated shared-modal confirmation and explicit retry. Inspect
+existing code before adding another storage owner or deleting any storage key.
+
+Complete the retained Settings composition in reference order: Accessibility,
+Theme, Timezone, Notifications, Date Format, Privacy & Blocking, Linked Accounts,
+Support and Clear Local Data, plus approved language/regional-format additions.
+Notifications/support remain phase 12, blocking/sharing 07 and banking 09; show
+honest unavailable states until their implementations. Community prices and
+commercial quotas are removed. There is no retained community receipt-sharing card.
+Support must use the user-reviewed issue flow. Keep T0618/T0978/T0992/T1053 mappings
+precise; this timezone subset does not complete all Settings acceptance.
+
+Continue the website/PWA track without renewed authorization. GCP/deferred desktop
+remain nonblocking. Serialize runtime edits and graphs, observe actual exits, bind
+pure hashes immediately, preserve failures and retire one-shot finalizers. Disk
+space is limited: retain evidence and use the private cache-read-only task runner
+until capacity is sufficient. A verified slice or commit is a continuation point.
+
 ## Timezone owner verified; continue its retained Settings card (2026-11-14)
 
 Based on **d9cd8668**, branch **feature/schedule-timing**. **Active phase is 06.5**.

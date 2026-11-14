@@ -102,7 +102,7 @@ export function AppHeader({
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
   }, [preferences.theme]);
-  useEffect(() => () => operation.current?.abort(), [session]);
+  useEffect(() => () => operation.current?.abort(), [session.save]);
   useEffect(() => {
     const container = headerButtonsRef.current;
     const left = leftSectionRef.current;

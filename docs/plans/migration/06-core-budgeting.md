@@ -1,5 +1,17 @@
 # Phase 06: Core budgeting and onboarding
 
+The [timezone Settings card](evidence/06.5-timezone-ui.md) now stages twelve
+translated choices, preserves conflict drafts and exact uncertain retries, and
+updates current-date presentation without resetting device preferences or financial
+dates. **3,346 units**, **299 pure files at four-metric 100%**, **1,671 integrations**,
+**117 components**, **60 combined browser cases**, **eight distinct encrypted recovery
+cases across recorded runs**, **96 visual pairs** and **twenty mutation smoke cases**
+pass in the stated scopes. D1663-D1671 and D1673-D1674 close with original failures retained;
+D1672's intermittent restore-dialog reopening remains open. Versions are **0.0.139 /
+0169 / 0171**, backup content version 3 unchanged. **06.5 remains active**: finish
+safe device cleanup and retained later-feature settings cards, then continue the
+website/PWA track. No whole acceptance row advances; GCP/desktop remain nonblocking.
+
 The [durable timezone owner](evidence/06.5-timezone-owner.md) now preserves exact
 pending account requests through reload/sign-out, blocks replacements until recovery
 settles, and keeps current bootstrap authoritative after replay. Confirmed writes
@@ -1617,8 +1629,9 @@ deferred desktop validation are not website/PWA prerequisites.
 Status: In progress for website/PWA slice **06.5 Home and shared settings**.
 Local 06.1–06.4 implementation checkpoints are verified in their documented scopes;
 the [06.4 transition review](evidence/06.4-history-creation-audit.md) closes the
-remaining A078/A116 mapping work. Continue the retained Home dashboard, concurrent
-aggregate reads, balance-change notification behavior and personal settings.
+remaining A078/A116 mapping work. Home, scoped aggregate reads, committed balance
+feedback, Date Format and account timezone now have verified implementation slices.
+Complete safe device cleanup and the remaining personal-settings composition.
 Mixed-platform recovery, device/hosted deployment and final production/upgrade
 acceptance remain open. GCP and deferred desktop validation are not website/PWA
 prerequisites. No complete Phase 06 or release acceptance is inferred.

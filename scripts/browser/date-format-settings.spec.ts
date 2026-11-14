@@ -81,6 +81,7 @@ for (const language of ["en", "es"] as const) {
     const sections = [
       ...(language === "en" ? ["accessibility"] : []),
       "theme",
+      "timezone",
       "date-format",
       "language",
     ];

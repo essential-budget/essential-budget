@@ -7410,5 +7410,25 @@
   "packages/platform/tests/timezone-session.integration.test.ts": {
     "kind": "test",
     "reason": "Nonproduction behavioral test boundary"
+  },
+  "apps/web/src/TimezoneSettingsCard.tsx": {
+    "kind": "component",
+    "reason": "Ionic and React lifecycle, translated account controls and shared modal integration"
+  },
+  "apps/web/tests/date-picker-clock.component.test.tsx": {
+    "kind": "test",
+    "reason": "Mounted date-only calendar bounds and entered-date preservation across timezone and midnight"
+  },
+  "apps/web/tests/timezone-lifetimes.component.test.tsx": {
+    "kind": "test",
+    "reason": "Restore draft and pending header-save lifetimes remain scoped across timezone-only locale views."
+  },
+  "apps/web/tests/timezone-settings.component.test.tsx": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral component verification"
+  },
+  "scripts/browser/timezone-settings.spec.ts": {
+    "kind": "test",
+    "reason": "Built browser and disposable SQL timezone mutation, conflict and recovery verification"
   }
 }

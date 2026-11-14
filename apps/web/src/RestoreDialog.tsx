@@ -40,7 +40,7 @@ export function RestoreDialog({
       setFailure(error);
     }
     return () => current?.dispose();
-  }, [create, session]);
+  }, [create, session.save]);
   return setup ? (
     <RestoreForm setup={setup} onClose={onClose} />
   ) : failure ? (
