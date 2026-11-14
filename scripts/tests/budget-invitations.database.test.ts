@@ -7,6 +7,10 @@ import {
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
+import { createAdapterScope } from "../../packages/platform/src/adapter-scope.js";
+import { createDataAdapter } from "../../packages/platform/src/data-adapter.js";
+import { createPendingBudgetInvitationsSession } from "../../packages/platform/src/pending-budget-invitations-session.js";
+import { databaseFailure } from "../../packages/platform/src/database-errors.js";
 import { budget, claims, fixture, id, json } from "./mutation-fixture.js";
 
 const seed = `
@@ -41,6 +45,129 @@ describe("recipient pending budget invitations", () => {
   afterAll(async () => {
     if (database) await database.dispose();
   });
+  it.each([
+    [
+      "completion",
+      null,
+      `UPDATE public.invitations SET declined_at=CURRENT_TIMESTAMP WHERE recipient_id='${id(2)}' AND accepted_at IS NULL AND revoked_at IS NULL;`,
+    ],
+    [
+      "expiry",
+      null,
+      `UPDATE public.invitations SET expires_at=CURRENT_TIMESTAMP WHERE recipient_id='${id(2)}';`,
+    ],
+    [
+      "cancellation",
+      null,
+      `UPDATE public.invitations SET revoked_at=CURRENT_TIMESTAMP WHERE recipient_id='${id(2)}' AND accepted_at IS NULL AND declined_at IS NULL;`,
+    ],
+    [
+      "instance removal",
+      "membership_required",
+      `DELETE FROM public.instance_members WHERE user_id='${id(2)}';`,
+    ],
+    [
+      "session loss",
+      "unauthenticated",
+      `DELETE FROM auth.sessions WHERE user_id='${id(2)}';`,
+    ],
+    [
+      "identity retirement",
+      "unauthenticated",
+      `UPDATE public.users SET disabled_at=CURRENT_TIMESTAMP WHERE id='${id(2)}';`,
+    ],
+  ])(
+    "clears the actual scoped adapter inbox after %s",
+    async (_name, code, changedSetup) => {
+      const scope = createAdapterScope(),
+        lifetime = new AbortController(),
+        connection = scope.select({ connectionId: id(901), mode: "hosted" });
+      let changed = false;
+      const calls: string[] = [];
+      const data = createDataAdapter({
+        connection,
+        scope,
+        transport: {
+          async execute(call) {
+            call.signal.throwIfAborted();
+            expect(["bootstrap", "pending-budget-invitations.read"]).toContain(
+              call.operation,
+            );
+            calls.push(call.operation);
+            const query =
+              call.operation === "bootstrap"
+                ? "public.fn_session_bootstrap()"
+                : `public.fn_pending_budget_invitations_read(${json(call.request)})`;
+            const output =
+              await database.sql(`BEGIN;${fixture}${seed}${changed ? changedSetup : ""}${claims(2)}
+        DO $capture$ DECLARE result jsonb;BEGIN
+          BEGIN result:=jsonb_build_object('data',${query});
+          EXCEPTION WHEN OTHERS THEN result:=jsonb_build_object('error',jsonb_build_object('code',SQLSTATE,'message',SQLERRM));END;
+          PERFORM set_config('synthetic.result',result::text,true);END $capture$;
+        SELECT current_setting('synthetic.result');ROLLBACK;`);
+            const response: unknown = JSON.parse(
+              output.split("\n").at(-2) ?? "",
+            );
+            if (typeof response === "object" && response !== null) {
+              if ("error" in response)
+                throw databaseFailure(response.error, {
+                  authority: "user",
+                  operation: "read",
+                });
+              if ("data" in response) return response.data;
+            }
+            throw new Error("Malformed synthetic SQL response");
+          },
+        },
+      });
+      try {
+        const context = scope.bind(
+          connection,
+          await data.bootstrap(connection),
+        );
+        const owner = createPendingBudgetInvitationsSession({
+          context,
+          lifetime: lifetime.signal,
+          data,
+        });
+        const first = await owner.refresh();
+        expect(first.invitations).toHaveLength(3);
+        expect(first.scopeRevision).toBe(17);
+        changed = true;
+        if (code === null) {
+          await expect(owner.refresh()).resolves.toMatchObject({
+            invitations: [],
+          });
+          expect(owner.getSnapshot()).toMatchObject({
+            status: "ready",
+            inbox: { invitations: [] },
+            error: null,
+          });
+        } else {
+          await expect(owner.refresh()).rejects.toMatchObject({ code });
+          expect(owner.getSnapshot()).toMatchObject({
+            status: "denied",
+            inbox: null,
+            error: { code },
+          });
+        }
+        expect(calls).toEqual([
+          "bootstrap",
+          "pending-budget-invitations.read",
+          "pending-budget-invitations.read",
+        ]);
+        lifetime.abort();
+        expect(owner.getSnapshot()).toEqual({
+          status: "closed",
+          inbox: null,
+          error: null,
+        });
+      } finally {
+        lifetime.abort();
+        scope.clear();
+      }
+    },
+  );
   it("binds excluded invitation fields without allowing an unknown recovery column", async () => {
     const output = await database.sql(`BEGIN;
       SELECT set_config('synthetic.schema_before',eb_private.fn_backup_snapshot_schema_valid()::text,true);

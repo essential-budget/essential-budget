@@ -1,5 +1,15 @@
 # Database and platform data boundary
 
+## Scoped recipient invitations in 07.1
+
+The existing DataAdapter and hosted RPC policy now dispatch the strict recipient
+inbox read, with authenticated actor binding and early deferred native/local refusal.
+A personal owner captures instance/user lifetime, deduplicates bounded reads, clears
+private state on failure/retirement and rejects stale acknowledgements, including
+revision changes during publication. Empty inboxes remain successful authorized
+reads. Actual UI/realtime wiring and invitation commands remain pending. See the
+[contract](budget-invitations.md) and [evidence](../plans/migration/evidence/07.1-invitations-owner.md).
+
 ## Durable accepted-member state in 07.1
 
 A scoped mutation owner now composes existing commands, durable journal, parent

@@ -93,3 +93,9 @@ Invalid floors fail before dispatch; stale replies require explicit retry. The
 mutation state owner raises this floor from observed current snapshots and committed
 receipts, and separately reconciles current parent permission/metadata/visibility.
 See [executed state evidence](../plans/migration/evidence/07.1-member-state.md).
+
+Publication observers can announce a newer revision while a read is still pending.
+The reader now clears its older published roster immediately, preserves the exact
+active promise and rechecks the floor before acknowledgement. Both member and
+invitation readers have failed controls and corrected coverage in the
+[scoped invitation evidence](../plans/migration/evidence/07.1-invitations-owner.md).

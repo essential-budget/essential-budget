@@ -1,5 +1,48 @@
 # Migration session checkpoint
 
+## 07.1 scoped invitation read verified; transactional lifecycle next (2026-11-14)
+
+Based on **0f03eed7**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions remain **0.0.141 / 0175 / 0176**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-invitations-owner.md) records 1,795 platform cases,
+63 SQL cases, 3,420 units, 303 pure files at unit-only per-file four-metric 100%,
+125 components, seventeen static/build tasks and twenty mutation smoke cases.
+D1707 closes with its two failed controls and original reader sources preserved.
+D1684, D1672, D1605/D1437 and unrelated findings stay open. Next unused defect: D1708.
+
+**Exact next action:** implement transactional invitation issue/respond/cancel.
+First audit retained pending-owner reads, duplicate/re-invitation semantics, token
+handling, current identity/instance authority, private blocking and notification
+suppression/deduplication. Use existing identity serialization, authorized writes,
+exact request receipts, audit and personal/budget invalidation. Pending invitations
+are separate from accepted grants; a replayed receipt never restores later access.
+Preserve unregistered-recipient pending email without implicit email rebinding,
+accept/decline, private decline-and-block, bulk partial responses, cancellation,
+single-use/expired/revoked links, concurrent acceptance and account deletion.
+
+The new personal owner captures actual instance/user lifetime, validates actor-bound
+replies and advances its personal floor from explicit and observed revisions. Empty
+inboxes are ready. Denial, invalidation, close and disposal clear private metadata;
+late replies cannot repopulate it. Both sharing readers clear rows and recheck the
+floor when a publication observer announces a newer revision. Negative controls
+reproduce both old acknowledgements; all corrected integration/SQL cases pass.
+The owner remains unmounted. Actual UI must wire scope retirement and personal
+realtime/foreground refresh; do not compare personal and budget revisions.
+
+Verification and original failure sources are under `.local/invitation-client/`.
+The prior nine retained source bindings and blocking-disposition correction are under
+`.local/invitation-contract/`. Private blocking remains required and its implementation
+is pending; plain decline and decline with blocking look identical to the inviter.
+The exact recovery schema guard includes the three excluded invitation fields.
+
+Finish durable commands, owner pending lists, notifications/blocking, personal/shared
+transitions, joins/reset/recovery and retained sharing UI before claiming 07.1 done.
+Signup stays closed. Budget ownership does not grant unrelated instance reset or
+management authority; no browser holds a privileged Auth credential. Keep encrypted
+backups after live-budget deletion. Continue website/PWA without renewed approval;
+GCP/deferred desktop remain nonblocking. Serialize edits and graphs, observe exits,
+bind coverage immediately with unique logs and retire completed one-shot scripts.
+
 ## 07.1 recipient invitation read verified; scoped transport next (2026-11-14)
 
 Based on **2d04cdd3**, branch **feature/schedule-timing**. **Active phase is 07.1**.

@@ -54,6 +54,7 @@ export function createNativeHostedDataTransport(
       if (
         call.operation === "home-dashboard.read" ||
         call.operation === "budget-members.read" ||
+        call.operation === "pending-budget-invitations.read" ||
         call.operation === "budget-member.mutate" ||
         call.operation === "occurrence-save.mutate" ||
         call.operation === "occurrence-move.mutate" ||

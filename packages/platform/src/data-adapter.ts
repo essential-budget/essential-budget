@@ -1,4 +1,7 @@
 import {
+  pendingBudgetInvitationsRequestSchema,
+  pendingBudgetInvitationsResultSchema,
+  matchesPendingBudgetInvitationsRequest,
   budgetMemberCommandSchema,
   budgetMemberReceiptSchema,
   matchesBudgetMemberReceipt,
@@ -282,6 +285,7 @@ export function createDataAdapter(input: {
           operation === "budget-ownership.read" ||
           operation === "home-dashboard.read" ||
           operation === "budget-members.read" ||
+          operation === "pending-budget-invitations.read" ||
           operation === "budget-member.mutate" ||
           operation === "budget-deletion.read" ||
           operation === "account-deletion.read" ||
@@ -338,6 +342,15 @@ export function createDataAdapter(input: {
         bootstrapSchema.parse(result.data).mode !== bound.mode
       )
         throw platformError("capability_unavailable");
+      if (
+        operation === "pending-budget-invitations.read" &&
+        !matchesPendingBudgetInvitationsRequest(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("retry_later");
       if (
         operation === "budget-members.read" &&
         !matchesBudgetMembersRequest(
@@ -1115,6 +1128,22 @@ export function createDataAdapter(input: {
         "backup.retained.list",
         parsed.data,
         retainedBudgetsPageSchema,
+        options,
+      );
+    },
+    readPendingBudgetInvitations(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = pendingBudgetInvitationsRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "pending-budget-invitations.read",
+        parsed.data,
+        pendingBudgetInvitationsResultSchema,
         options,
       );
     },

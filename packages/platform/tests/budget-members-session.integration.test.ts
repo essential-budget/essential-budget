@@ -410,3 +410,36 @@ it("reports bounded queue saturation as retryable and succeeds on an explicit re
   await f.owner.refresh();
   expect(f.owner.getSnapshot().status).toBe("ready");
 });
+
+it("rejects a reentrant revision floor raised while publishing ready state", async () => {
+  const f = setup();
+  let raised = false,
+    reentrant: ReturnType<typeof f.owner.refresh> | undefined,
+    afterRaise: ReturnType<typeof f.owner.getSnapshot> | undefined;
+  f.transport.execute.mockResolvedValue({
+    ...memberFixture(),
+    scopeRevision: 20,
+  });
+  const unsubscribe = f.owner.subscribe(() => {
+    if (!raised && f.owner.getSnapshot().status === "ready") {
+      raised = true;
+      reentrant = f.owner.refresh(21);
+      afterRaise = f.owner.getSnapshot();
+    }
+  });
+  const pending = f.owner.refresh();
+  await expect(pending).rejects.toMatchObject({ code: "retry_later" });
+  expect(reentrant).toBe(pending);
+  expect(afterRaise).toMatchObject({ status: "loading", roster: null });
+  expect(f.owner.getSnapshot()).toMatchObject({
+    status: "error",
+    roster: null,
+  });
+  expect(f.transport.execute).toHaveBeenCalledTimes(1);
+  unsubscribe();
+  f.transport.execute.mockResolvedValue({
+    ...memberFixture(),
+    scopeRevision: 21,
+  });
+  await expect(f.owner.refresh()).resolves.toMatchObject({ scopeRevision: 21 });
+});

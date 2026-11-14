@@ -165,6 +165,8 @@ it("runs every shared data method against actual committed SQL and independent f
           "budget.list": "fn_budgets_read",
           "home-dashboard.read": "fn_home_dashboard_read",
           "budget-members.read": "fn_budget_members_read",
+          "pending-budget-invitations.read":
+            "fn_pending_budget_invitations_read",
           "budget-member.mutate": "fn_budget_member_mutate",
           "account.list": "fn_accounts_read",
           "account-deletion.read": "fn_account_deletion_read",
@@ -243,6 +245,12 @@ it("runs every shared data method against actual committed SQL and independent f
     },
   });
   const session = scope.bind(connection, await adapter.bootstrap(connection));
+  await expect(
+    adapter.readPendingBudgetInvitations(session, {}),
+  ).resolves.toMatchObject({
+    actorId: session.userId,
+    invitations: [],
+  });
   await expect(adapter.refreshBootstrap(session)).resolves.toMatchObject({
     state: "ready",
     instanceId: session.instanceId,

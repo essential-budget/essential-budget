@@ -73,6 +73,8 @@ export function createBudgetMembersSession(input: {
       throw platformError("retry_later");
     publish({ status: "ready", roster, error: null });
     if (!current(operation)) throw platformError("cancelled");
+    if (roster.scopeRevision < minimumRevision)
+      throw platformError("retry_later");
     return roster;
   }
 
@@ -81,7 +83,13 @@ export function createBudgetMembersSession(input: {
     const parsed = countSchema.safeParse(revision);
     if (!parsed.success) return Promise.reject(platformError("invalid_input"));
     minimumRevision = Math.max(minimumRevision, parsed.data);
-    if (reading && !reading.controller.signal.aborted) return reading.promise;
+    const active = reading;
+    if (active && !active.controller.signal.aborted) {
+      // A publication subscriber may learn a newer revision before this read settles.
+      if (state.roster && state.roster.scopeRevision < minimumRevision)
+        publish({ status: "loading", roster: null, error: null });
+      return active.promise;
+    }
     const previous = reading;
     const promise: Promise<Readonly<BudgetMembersResult>> = Promise.resolve()
       .then(async () => {

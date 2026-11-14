@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [scoped invitation read](evidence/07.1-invitations-owner.md) now binds the
+recipient through the existing platform boundary and owns immutable personal state.
+**1,795 platform integrations**, **63 SQL cases**, **3,420 units**, **303 pure files
+at four-metric 100%**, **125 components**, **seventeen static/build tasks** and
+**twenty mutation smoke cases** pass. D1707 closes with both failed controls retained.
+Versions remain **0.0.141 / 0175 / 0176**, backup content version 3 unchanged.
+**07.1 remains active** for invitation commands, blocking/notifications, personal/shared
+transitions and retained sharing UI. No whole acceptance row advances; GCP/desktop
+remain nonblocking.
+
 The [recipient invitation read](evidence/07.1-invitations-read.md) now uses explicit
 recipient identity, excludes completed/expired invitations and keeps tokens private.
 **125 SQL cases**, **3,420 units**, **303 pure files at four-metric 100%**, **125

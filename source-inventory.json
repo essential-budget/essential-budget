@@ -7550,5 +7550,21 @@
   "supabase/migrations/0176_pending_budget_invitations.sql": {
     "kind": "effect",
     "reason": "Append-only SQL invitation storage or authenticated recipient read boundary"
+  },
+  "packages/platform/src/pending-budget-invitations-session.ts": {
+    "kind": "effect",
+    "reason": "Scoped personal invitation reads, async admission, immutable publication and lifecycle cleanup"
+  },
+  "packages/platform/tests/pending-budget-invitations-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic invitation metadata and actual adapter setup for integration tests"
+  },
+  "packages/platform/tests/pending-budget-invitations-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Recipient privacy, transport and lifetime integration boundary verification"
+  },
+  "packages/platform/tests/pending-budget-invitations-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Recipient privacy, transport and lifetime integration boundary verification"
   }
 }

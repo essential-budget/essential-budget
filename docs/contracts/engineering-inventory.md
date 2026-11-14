@@ -1,5 +1,17 @@
 # Engineering inventory
 
+## Phase 07.1 scoped invitation platform state
+
+The operation enum, hosted mapping and DataAdapter use strict recipient binding;
+both native paths refuse before credentials/IPC. The new effect owner captures
+personal lifetime and monotonic revision, with four classified platform additions.
+Both sharing readers also reject a revision raised during result publication.
+The inventory contains **1,892 files**, including **303 pure files** at unit-only
+per-file four-metric 100% across **3,420 units**. **1,795 integrations**, **63 SQL
+cases**, seventeen static/build tasks, 125 components and twenty mutation smoke
+cases pass. SQL, backup content and frontend versions are unchanged. See
+[executed evidence](../plans/migration/evidence/07.1-invitations-owner.md).
+
 ## Phase 07.1 recipient invitation read
 
 `budget-invitations.ts` owns strict recipient metadata, actor binding and immutable

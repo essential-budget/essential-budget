@@ -23842,3 +23842,29 @@ string escaping and compile the script before its next execution. Verify the
 resulting documents, privacy and links before committing.
 
 D1706 resolution: The document controller now uses correctly escaped replacement strings and passes a syntax compilation check before execution. The corrected execution completes; final formatting, privacy, link and source checks follow before commit. Runtime sources and their passing evidence are unchanged. The original failed controller and observed exit metadata are retained.
+
+## D1707 — Sharing readers may acknowledge below a reentrant revision floor
+
+Review of the new recipient read owner finds that a ready-state subscriber can
+raise the minimum revision while the original read still owns its pending promise.
+The pending refresh is deduplicated, but the already-published rows are not cleared
+and the load checks the floor only before publication. The same sequence exists
+in the accepted-member reader used by this sharing dependency. Preserve both
+original sources under `.local/invitation-client/` and run focused controls requiring
+immediate clearing and refusal of the older acknowledgement. Keep deduplication,
+bounded explicit retry and unrelated read lifetimes intact.
+
+D1707 negative control: both focused cases fail because the original promise resolves
+instead of refusing the raised revision. Forty-nine unrelated cases are unselected,
+not passing. The correction clears published rows immediately when the floor exceeds
+them, retains the exact active promise during reentrant listeners, and rechecks the
+floor after publication before acknowledgement. Preserve `reentrant-negative.log`
+and its observed exit 1; full positive coverage and SQL follow unchanged assertions.
+
+D1707 resolution: both sharing readers immediately clear rows below the raised
+floor, retain the exact active promise through reentrant observers and validate the
+floor again after publication. The unchanged controls pass in the full 1,795-case
+platform suite, followed by 63 real SQL cases, all seventeen static/build tasks,
+3,420 units at per-file four-metric 100% and twenty mutation smoke cases. Original
+sources and the two-failure/49-unselected negative log remain preserved. No assertion,
+deadline, permission or unrelated lifetime behavior is weakened.
