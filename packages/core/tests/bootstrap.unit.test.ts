@@ -27,6 +27,22 @@ const budget = {
 };
 
 describe("session bootstrap boundary", () => {
+  it("preserves an explicit settings version without inventing one for older payloads", () => {
+    expect(bootstrapSchema.parse(ready)).not.toHaveProperty("settingsVersion");
+    expect(
+      bootstrapSchema.parse({ ...ready, settingsVersion: 7 }),
+    ).toMatchObject({ timezone: "UTC", settingsVersion: 7 });
+    for (const settingsVersion of [
+      0,
+      -1,
+      1.5,
+      Number.MAX_SAFE_INTEGER + 1,
+      null,
+    ])
+      expect(
+        bootstrapSchema.safeParse({ ...ready, settingsVersion }).success,
+      ).toBe(false);
+  });
   it("keeps local setup, hosted membership and ready states distinct", () => {
     expect(
       bootstrapSchema.parse({

@@ -1,5 +1,43 @@
 # Resolved defects
 
+## D1659: Timezone adapter regression reuses an earlier fixture request identifier
+
+The first SQL graph passes 100 cases, including all 26 direct timezone cases,
+but the extended full adapter journey expects a stale-version refusal using an
+identifier already consumed by an earlier command. The database correctly returns
+`duplicate_request_mismatch`. Preserve the fixture and failed graph under
+`.local/account-timezone/`. Allocate distinct fixture identifiers and retain both
+exact replay and stale-version assertions; do not change receipt-key protection.
+
+Resolution (2026-11-14): Unused fixture request identifiers preserve both exact replay and the expected stale-version refusal. The full real SQL adapter journey passes; receipt-key protection is unchanged.
+See [account-timezone evidence](../plans/migration/evidence/06.5-account-timezone.md).
+
+## D1658: Timezone boundary fixture triggers TypeScript's excess-property check
+
+The first timezone static graph stops at platform type checking after twelve of
+seventeen tasks succeed. Its hostile-input test passes an extra identity field as
+an inline literal to a typed method, so compilation rejects the fixture before
+runtime validation is exercised. Preserve the source and failed log under
+`.local/account-timezone/`. Follow the existing boundary-test pattern: bind the
+malformed object to a variable, retain the real strict-schema rejection, and rerun
+the gates without weakening production types. Unit and SQL graphs did not start.
+
+Resolution (2026-11-14): A variable supplies the hostile extra field without suppressing types. The strict production schema still rejects it, and current static, unit and integration gates pass.
+See [account-timezone evidence](../plans/migration/evidence/06.5-account-timezone.md).
+
+## D1657: Local commit verification expects an incomplete neutral identity string
+
+The Date Format commit succeeds, but its private finalizer then rejects the
+committer identity because the expected string omits its final angle bracket.
+The actual author and committer both use the approved neutral identity; no
+identity or product change is needed. Preserve the failed finalizer and log
+under `.local/date-format-ui/`. Verify the existing commit independently against
+its bound parent, tree, message and identities, then retire the one-shot scripts
+without rerunning the commit action or rewriting history.
+
+Resolution (2026-11-14): Independent verification confirms the existing commit matches all 67 bound files, its parent/tree/message and both neutral identities. The failed finalizer and successful verification are retained; the commit action was not rerun and history was not rewritten.
+See [account-timezone evidence](../plans/migration/evidence/06.5-account-timezone.md).
+
 ## D1656: History report capture omits the device date format
 
 Review finds that Planner reports already capture their displayed due labels, while

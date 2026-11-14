@@ -4,6 +4,10 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./timezone": {
+      "types": "./dist/timezone.d.ts",
+      "default": "./dist/timezone.js"
+    },
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"

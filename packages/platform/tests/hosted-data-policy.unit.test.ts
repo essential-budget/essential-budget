@@ -62,6 +62,7 @@ describe("hosted data destination, identity and failure policies", () => {
       ["changes.read", "fn_changes_read"],
       ["budget.mutate", "fn_budget_mutate"],
       ["onboarding.mutate", "fn_onboarding_complete"],
+      ["timezone.mutate", "fn_timezone_mutate"],
       ["budget-navigation.read", "fn_budget_navigation_read"],
       ["budget-navigation.mutate", "fn_budget_navigation_mutate"],
       ["account.mutate", "fn_account_mutate"],

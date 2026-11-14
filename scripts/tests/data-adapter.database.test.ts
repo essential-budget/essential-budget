@@ -156,6 +156,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "bootstrap.refresh": "fn_session_bootstrap",
           "budget.mutate": "fn_budget_mutate",
           "onboarding.mutate": "fn_onboarding_complete",
+          "timezone.mutate": "fn_timezone_mutate",
           "budget-navigation.read": "fn_budget_navigation_read",
           "budget-navigation.mutate": "fn_budget_navigation_mutate",
           "budget.list": "fn_budgets_read",
@@ -2668,5 +2669,40 @@ it("runs every shared data method against actual committed SQL and independent f
     batchOwner.dispose();
     recoveredBatch?.dispose();
   }
+  const settingsBefore = await adapter.refreshBootstrap(session);
+  if (
+    settingsBefore.state !== "ready" ||
+    settingsBefore.settingsVersion === undefined
+  )
+    throw Error("Expected versioned settings bootstrap");
+  const timezoneCommand = {
+    command: "timezone.set",
+    requestId: id(19981),
+    expectedVersion: settingsBefore.settingsVersion,
+    timezone: settingsBefore.timezone === "Asia/Tokyo" ? "UTC" : "Asia/Tokyo",
+  } as const;
+  const timezoneSaved = await adapter.setTimezone(session, timezoneCommand);
+  expect(timezoneSaved).toMatchObject({
+    userId: session.userId,
+    timezone: timezoneCommand.timezone,
+    settingsVersion: settingsBefore.settingsVersion + 1,
+  });
+  await expect(adapter.setTimezone(session, timezoneCommand)).resolves.toEqual(
+    timezoneSaved,
+  );
+  await expect(
+    adapter.setTimezone(session, { ...timezoneCommand, requestId: id(19982) }),
+  ).rejects.toMatchObject({ code: "version_conflict" });
+  await expect(adapter.refreshBootstrap(session)).resolves.toMatchObject({
+    timezone: timezoneCommand.timezone,
+    settingsVersion: timezoneSaved.settingsVersion,
+  });
+  expect(
+    JSON.parse(
+      await database.sql(
+        `SELECT jsonb_build_array(timezone,version) FROM public.user_settings WHERE user_id='${session.userId}';`,
+      ),
+    ),
+  ).toEqual([timezoneCommand.timezone, timezoneSaved.settingsVersion]);
   scope.clear();
 });

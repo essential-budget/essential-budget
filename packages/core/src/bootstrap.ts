@@ -29,6 +29,8 @@ const ready = z
       appearance: z.enum(["device", "light", "dark"]),
     }),
     timezone: timeZoneSchema,
+    // Older local and hosted payloads remain readable without a guessed version.
+    settingsVersion: versionSchema.optional(),
     selectedBudgetId: uuidSchema.nullable(),
     localRecoveryRequired: z.boolean(),
     // Hosted bootstrap owns this prerequisite. The deferred local protocol predates it.

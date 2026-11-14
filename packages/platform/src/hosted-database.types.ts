@@ -3374,6 +3374,12 @@ export type Database = {
         Args: Record<string, never>;
         Returns: DatabaseJson | null;
       };
+      fn_timezone_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_transaction_mutate: {
         Args: {
           request: DatabaseJson | null;

@@ -1021,6 +1021,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0170_date_format_preferences.sql",
       "sha256": "e6d31e48b0c15ef3054b82a675c46281fe803e449e991904770b793bda6abb48"
+    },
+    {
+      "id": "0171_account_timezone",
+      "scope": "hosted",
+      "file": "supabase/migrations/0171_account_timezone.sql",
+      "sha256": "dfa6459099550d50af7f0f62725a68ac47dabb4a87a8ba2d563c59ec2575804a"
     }
   ]
 }

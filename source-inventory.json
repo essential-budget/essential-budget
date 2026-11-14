@@ -7378,5 +7378,21 @@
   "scripts/browser/date-format-settings.spec.ts": {
     "kind": "test",
     "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/core/src/timezone.ts": {
+    "kind": "pure",
+    "reason": "Retained timezone choices, strict current-user command and correlated versioned receipt"
+  },
+  "packages/core/tests/timezone.unit.test.ts": {
+    "kind": "test",
+    "reason": "Timezone trust boundaries, exact actor/request choice and safe committed versions"
+  },
+  "supabase/migrations/0171_account_timezone.sql": {
+    "kind": "effect",
+    "reason": "Atomic current-user timezone mutation, exact replay and versioned hosted bootstrap"
+  },
+  "scripts/tests/account-timezone.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable SQL timezone authorization, conflicts, replay, overflow and concurrency"
   }
 }

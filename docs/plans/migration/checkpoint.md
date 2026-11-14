@@ -1,5 +1,45 @@
 # Migration session checkpoint
 
+## Account-timezone transaction verified; continue its scoped owner and card (2026-11-14)
+
+Based on **c194e118**, branch **feature/schedule-timing**. **Active phase is 06.5**.
+Versions **0.0.138 / 0169 / 0171**, backup content version 3 unchanged.
+[Executed evidence](evidence/06.5-account-timezone.md) records strict actor/version
+validation, exact replay, concurrent SQL, bootstrap compatibility, immutable
+personal capture and current coverage. D1657-D1659 close with originals preserved;
+D1605/D1437 and unrelated findings stay open. Next unused ID: **D1660**.
+
+**Exact next action:** build the timezone session owner and scoped durable journal,
+then connect the retained timezone card through StandardModalLayout. Reuse the
+existing mutation pipeline and inspect the budget-navigation journal/session;
+the financial journal requires a budget and is not a personal-setting boundary.
+Persist exact requests before dispatch, keep uncertain requests across reload,
+never retire them from a read, and block replacement writes until they are resolved.
+Known conflicts must preserve the draft for explicit review/retry. Receipts already
+bind user/request/choice and adjacent version; current bootstrap is authoritative,
+so an older exact replay cannot replace a newer account timezone.
+
+BrowserSession already refreshes bootstrap for personal settings invalidation.
+Review same-user locale replacement: BrowserApplication currently keys readiness
+by connection/user while recreating the locale after a ready-bootstrap change.
+Ensure the committed timezone and namespace settle without accepting a draft for
+stale prerequisites. Audit mounted today/instant consumers: Planner updates today
+on timezone changes, while DatePicker captures today at mount. Preserve date-only
+schedules and integer balances. Keep existing imported zones unchanged unless the
+user explicitly chooses one of the twelve retained options. Add complete en/es
+copy, conflict/uncertain retry, reload and stale-session browser checks, a date-
+boundary/daylight-saving scenario, actual encrypted recovery, and matching reference
+card comparisons. Advance the frontend version when the control ships.
+
+Then finish remaining settings: sharing/blocking 07, banks 09, receipts 10,
+notifications/account lifecycle/diagnostics 12. Preserve supported cards and honest
+later states, remove only locked commercial/community features, and keep uncertain
+journals/recovery keys/financial data out of device-cleanup deletion. Continue the
+website/PWA track without renewed authorization; GCP/deferred desktop remain
+nonblocking. Serialize edits and graphs, observe actual exits, bind pure hashes
+immediately, preserve failed evidence and retire one-shot finalization scripts.
+A verified dependency or commit is a continuation point.
+
 ## Date Format verified; continue account timezone (2026-11-14)
 
 Based on **7c59a864**, branch **feature/schedule-timing**. **Active phase is 06.5**.

@@ -23,6 +23,7 @@ export const dataOperationSchema = z.enum([
   "changes.read",
   "budget.mutate",
   "onboarding.mutate",
+  "timezone.mutate",
   "budget-navigation.read",
   "budget-navigation.mutate",
   "account.mutate",

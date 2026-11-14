@@ -60,6 +60,11 @@ import {
   matchesOnboardingReceipt,
 } from "@essential-budget/core/onboarding";
 import {
+  timezoneCommandSchema,
+  timezoneReceiptSchema,
+  matchesTimezoneReceipt,
+} from "@essential-budget/core/timezone";
+import {
   personalExportRequestSchema,
   personalExportResultSchema,
   requirePersonalExportResult,
@@ -266,6 +271,7 @@ export function createDataAdapter(input: {
         bound.mode !== "hosted" &&
         (operation === "bootstrap.refresh" ||
           operation.startsWith("onboarding.") ||
+          operation === "timezone.mutate" ||
           operation.startsWith("budget-navigation.") ||
           operation === "budget-ownership.read" ||
           operation === "home-dashboard.read" ||
@@ -404,6 +410,15 @@ export function createDataAdapter(input: {
       if (
         operation === "onboarding.mutate" &&
         !matchesOnboardingReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "timezone.mutate" &&
+        !matchesTimezoneReceipt(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
       )
         throw platformError("transport_outcome_unknown");
       if (
@@ -1145,6 +1160,11 @@ export function createDataAdapter(input: {
       "onboarding.mutate",
       onboardingCommandSchema,
       onboardingReceiptSchema,
+    ),
+    setTimezone: mutation(
+      "timezone.mutate",
+      timezoneCommandSchema,
+      timezoneReceiptSchema,
     ),
     mutateBudget: mutation(
       "budget.mutate",

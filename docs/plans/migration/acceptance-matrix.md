@@ -1,5 +1,17 @@
 # Acceptance and evidence matrix
 
+The [versioned account-timezone dependency](evidence/06.5-account-timezone.md)
+now supplies a strict current-user transaction, exact receipts and a compatible
+bootstrap settings version. Authorization, conflicts, no-ops, rollback, concurrent
+requests and immutable recovery capture are verified. **3,346 units**, **299 pure
+files at four-metric 100%**, **1,648 integrations**, **101 distinct SQL cases/seven
+files**, **106 components** and **twenty mutation smoke cases** pass across the
+recorded runs. D1657-D1659 close with failures retained. Versions are **0.0.138 /
+0169 / 0171**, backup content version 3 unchanged. **06.5 remains active**: implement
+the durable timezone session owner and retained settings control, then remaining
+personal settings and the website/PWA track. No whole acceptance row advances;
+GCP/deferred desktop validation remain nonblocking.
+
 The [Date Format settings and presentation](evidence/06.5-date-format-ui.md)
 now preserve the retained card, staged Short/Medium/Long choices, scoped saves and
 translated examples across budgeting screens and encrypted reports. Startup waits

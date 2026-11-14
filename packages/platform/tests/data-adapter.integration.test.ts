@@ -1931,6 +1931,117 @@ describe("current-session welcome completion", () => {
   });
 });
 
+describe("current-user account timezone mutation", () => {
+  const command = {
+    command: "timezone.set",
+    requestId: id,
+    expectedVersion: 1,
+    timezone: "Asia/Tokyo",
+  } as const;
+  const receipt = {
+    requestId: id,
+    userId: id,
+    timezone: "Asia/Tokyo",
+    settingsVersion: 2,
+    scopeRevision: 1,
+  };
+  it("refuses client identity and confirms only the exact actor, choice and version", async () => {
+    const state = setup(async (call) => {
+      call.dispatched();
+      return receipt;
+    });
+    const excess = { ...command, userId: other };
+    await expect(
+      state.adapter.setTimezone(state.session, excess),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(state.transport.execute).not.toHaveBeenCalled();
+    await expect(
+      state.adapter.setTimezone(state.session, command),
+    ).resolves.toEqual(receipt);
+    expect(state.transport.execute.mock.calls[0]?.[0]).toMatchObject({
+      operation: "timezone.mutate",
+      request: command,
+      context: state.session,
+    });
+    for (const output of [
+      { ...receipt, requestId: other },
+      { ...receipt, userId: other },
+      { ...receipt, timezone: "UTC" },
+      { ...receipt, settingsVersion: 3 },
+      { ...receipt, scopeRevision: 0 },
+    ]) {
+      state.transport.execute.mockResolvedValueOnce(output);
+      await expect(
+        state.adapter.setTimezone(state.session, command),
+      ).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+        requestId: id,
+      });
+    }
+    state.scope.clear();
+    await expect(
+      state.adapter.setTimezone(state.session, command),
+    ).rejects.toMatchObject({ code: "cancelled" });
+  });
+  it("retains exact intent after a dispatched lost response and rejects a retired session", async () => {
+    const state = setup(async (call) => {
+      call.dispatched();
+      throw Error("Synthetic lost response");
+    });
+    await expect(
+      state.adapter.setTimezone(state.session, command),
+    ).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+      requestId: id,
+    });
+    state.transport.execute.mockImplementationOnce(async (call) => {
+      call.dispatched();
+      return receipt;
+    });
+    await expect(
+      state.adapter.setTimezone(state.session, command),
+    ).resolves.toEqual(receipt);
+    expect(
+      state.transport.execute.mock.calls.map(([call]) => call.request),
+    ).toEqual([command, command]);
+    state.scope.clear();
+    await expect(
+      state.adapter.setTimezone(state.session, command),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    expect(state.transport.execute).toHaveBeenCalledTimes(2);
+  });
+  it("distinguishes pre-dispatch cancellation and keeps the deferred native protocol unavailable", async () => {
+    const state = setup();
+    const controller = new AbortController();
+    controller.abort();
+    await expect(
+      state.adapter.setTimezone(state.session, command, {
+        signal: controller.signal,
+      }),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    expect(state.transport.execute).not.toHaveBeenCalled();
+    state.scope.clear();
+    const scope = createAdapterScope();
+    const connection = scope.select({ connectionId: id, mode: "local" });
+    const session = scope.bind(connection, {
+      ...ready,
+      mode: "local",
+      localRecoveryRequired: true,
+    });
+    const execute = vi.fn();
+    const adapter = createDataAdapter({
+      connection,
+      scope,
+      transport: { execute },
+    });
+    await expect(adapter.setTimezone(session, command)).rejects.toMatchObject({
+      code: "capability_unavailable",
+    });
+    expect(execute).not.toHaveBeenCalled();
+    scope.clear();
+  });
+});
+
 describe("scoped financial collection reads", () => {
   const request = { budgetId: id };
   const contents = {
