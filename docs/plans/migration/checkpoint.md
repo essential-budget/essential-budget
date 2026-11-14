@@ -1,5 +1,45 @@
 # Migration session checkpoint
 
+## 07.1 member transport and journal verified; state ownership next (2026-11-14)
+
+Based on **c1126087**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions **0.0.141 / 0169 / 0174**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-member-client-boundary.md) records 1,731 platform
+integrations, 115 SQL cases, 3,388 units, 301 pure files at unit-only per-file
+four-metric 100%, 125 components, seventeen static/build tasks and twenty mutation
+smoke cases. D1697-D1700 close with original findings retained. D1684, D1672,
+D1605/D1437 and unrelated findings remain open. Next unused defect: **D1701**.
+
+**Exact next action:** compose the durable member mutation state owner with the
+existing mutation pipeline, `createBrowserBudgetMemberJournal`, `mutateBudgetMember`
+and accepted-member read owner. Scope it to the actual instance/user/budget lifetime.
+Use current authorized reads and the new budget scope revision to reconcile state;
+member versions can restart after rejoining, and budget metadata versions do not
+advance for role changes. A historical receipt confirms past intent only.
+
+Refresh parent budget permissions after self-demotion/removal, including own event
+echoes; do not compare a personal cursor to the separate budget cursor. Clear private
+roster rows on self-loss, revocation, malformed reads and uncertain self-loss. Preserve
+uncertain other-member intent when a denied retry cannot prove the original outcome.
+Allow dedicated non-owner leave despite hidden roster details or an unrelated pending
+command. Keep exact request IDs, conflict drafts, visible storage recovery failures,
+bounded explicit retry and cleanup. Test reentrancy, late replies, fresh grants after
+old receipts, group/account switches and journal failures with actual SQL where useful.
+
+Transport/journal/read dependencies remain exported but unmounted. Invitations and
+pending cancellation, A046/A047 personal/shared transitions, other reads, notifications/
+blocking, no-email single-use joins, reset/recovery and retained sharing UI remain
+required. Logs, original test fixtures and exact source/coverage bindings are under
+`.local/member-client/`. The reference source binding from the prior dependency
+remains read-only; never copy documentation/history or identifying locations.
+Retained encrypted backups remain available after live-budget deletion.
+
+Continue website/PWA work without renewed authorization. GCP/deferred desktop are
+nonblocking. Keep edits and graphs sequential, observe actual exits, bind pure source
+immediately after coverage with unique log names, preserve failures and retire one-shot
+scripts. Use cache-read-only graphs while disk is limited. A verified dependency or
+local commit is a continuation point.
+
 ## 07.1 member commands verified; durable mutation ownership next (2026-11-14)
 
 Based on **171aa79e**, branch **feature/schedule-timing**. **Active phase is 07.1**.

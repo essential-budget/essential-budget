@@ -12,6 +12,7 @@ export function memberFixture(actorId = memberId(1), budgetId = memberId(20)) {
     budgetId,
     actorId,
     budgetVersion: 1,
+    scopeRevision: 0,
     shareDetailsVisibleToAll: false,
     members: [
       {

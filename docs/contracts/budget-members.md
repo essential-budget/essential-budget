@@ -15,7 +15,7 @@ never client-supplied. An owner may read sharing details. View/edit members requ
 Missing/foreign budgets and hidden details return denied, not an invented empty list.
 
 The result contains the requested budget ID, server-derived actor ID, current budget
-version, visibility flag and accepted membership rows. Each row has user ID, nullable
+version, nonnegative budget scope revision, visibility flag and accepted membership rows. Each row has user ID, nullable
 email, view/edit/owner role, membership version, UTC millisecond creation instant
 and active status. Active requires both the existing active-identity predicate and
 current instance membership. Retained inactive grants stay visible as inactive;
@@ -32,7 +32,8 @@ The stable definer fixes its search path to `pg_catalog` and schema-qualifies it
 data and authorization functions. Only the hosted authenticated role can execute
 it; current authorization still applies inside the function. Anonymous/service
 execution and direct membership-table reads remain denied. Migration 0172 is hosted
-only; local sharing stays absent. No table, backup-content or financial write changes.
+only; migration 0174 extends that stable read with the existing revision and the
+established zero fallback when no revision row exists. Current read contracts require 0174. Local sharing stays absent. No table, backup-content or financial write changes.
 
 `packages/core/src/budget-members.ts` owns strict inferred schemas, exact request/
 authenticated-actor binding and detached immutable snapshots. Unknown fields,
@@ -71,3 +72,13 @@ This owner does not independently observe browser navigation or subscribe to
 server changes. Future mounted composition must connect access invalidation,
 refresh and lifetime disposal. Neither this read nor a cached roster authorizes a
 mutation. The existing SQL read rechecks current authority on every request.
+
+## Current state versus historical confirmation
+
+Membership commands advance the existing budget scope revision without changing
+budget metadata version. Removed and recreated grants can begin at member version
+one again. The new revision is read in the same stable snapshot as authorization
+and membership. The future mutation owner must refresh current authorized state
+and fence stale replies with that cursor; an older committed removal receipt must
+never delete a newer grant locally. The platform/journal dependency and actual SQL
+rejoin scenario are recorded in [executed evidence](../plans/migration/evidence/07.1-member-client-boundary.md).

@@ -14,6 +14,7 @@ function result(): BudgetMembersResult {
     budgetId: id(20),
     actorId: id(1),
     budgetVersion: 1,
+    scopeRevision: 0,
     shareDetailsVisibleToAll: false,
     members: [
       {
@@ -45,6 +46,24 @@ function result(): BudgetMembersResult {
 }
 
 describe("accepted budget-member read contracts", () => {
+  it("requires a safe revision independent of budget and member row versions", () => {
+    for (const scopeRevision of [
+      undefined,
+      -1,
+      0.5,
+      "1",
+      Number.MAX_SAFE_INTEGER + 1,
+    ])
+      expect(
+        budgetMembersResultSchema.safeParse({ ...result(), scopeRevision })
+          .success,
+      ).toBe(false);
+    for (const scopeRevision of [0, 1, Number.MAX_SAFE_INTEGER])
+      expect(
+        budgetMembersResultSchema.parse({ ...result(), scopeRevision })
+          .scopeRevision,
+      ).toBe(scopeRevision);
+  });
   it("accepts hidden owner details, nullable email and every retained role", () => {
     const value = result();
     expect(budgetMembersResultSchema.parse(value)).toEqual(value);

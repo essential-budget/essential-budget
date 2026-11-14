@@ -858,3 +858,14 @@ export {
   createBudgetMembersSession,
   type BudgetMembersSession,
 } from "./budget-members-session.js";
+export {
+  budgetMemberCommandSchema,
+  budgetMemberReceiptSchema,
+  matchesBudgetMemberReceipt,
+  type BudgetMemberCommand,
+  type BudgetMemberReceipt,
+} from "@essential-budget/core";
+export {
+  createBrowserBudgetMemberJournal,
+  type BudgetMemberMutationJournal,
+} from "./budget-member-journal.js";

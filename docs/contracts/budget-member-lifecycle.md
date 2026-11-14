@@ -1,7 +1,7 @@
 # Accepted budget-member commands
 
-Status: verified 07.1 portable contract and hosted SQL dependency. Platform mutation
-ownership and retained UI are subsequent work. See
+Status: verified 07.1 portable, hosted SQL, platform transport and journal dependencies.
+Mutation state ownership and retained UI are subsequent work. See
 [executed evidence](../plans/migration/evidence/07.1-member-commands.md).
 
 `public.fn_budget_member_mutate` accepts three strict commands:
@@ -68,6 +68,33 @@ The function is hosted-only, a hardened definer with `pg_catalog` search path an
 schema-qualified resources. Only authenticated execution is granted; anonymous,
 service and direct membership DML stay denied. Existing guard triggers are unchanged.
 There is no new table, backup format, commercial quota, transport or dependency.
+
+## Platform dispatch and durable intent
+
+`mutateBudgetMember` dispatches `budget-member.mutate` through the existing hosted
+RPC transport. The adapter validates strict commands before effects and binds the
+receipt to the authenticated actor and exact command, budget, target, role and
+version change. Malformed, foreign and late dispatched replies remain uncertain;
+shared deadlines, admission and cleanup apply. Local and deferred native paths
+refuse before credentials or IPC. A hidden roster is not a transport prerequisite
+for the separate leave action. Current server authority remains decisive.
+
+`createBrowserBudgetMemberJournal` derives durable scope from the trusted hosted
+project reference and validated instance/user context, then adds budget and request
+IDs. Reload and connection-generation changes preserve exact commands; different
+projects remain separate even with identical restored instance/entity IDs. Only
+strict command fields are stored, with no roster emails, credentials or tokens.
+Valid command sizes are bounded by UUID/enum/safe-version schemas. Reads reject
+records above 4096 characters and corrupt, mismatched or foreign records without
+erasing them. Storage errors remain visible. Per-request keys preserve unrelated
+tab intent, and reuse with different serialized intent is rejected. No background
+retry or state owner is introduced by this dependency.
+
+The future owner must retain uncertain intent when a replay is denied after lost
+authority: that refusal does not establish whether the first attempt committed.
+Self-action confirmation must not restore access or overwrite a new grant. Refresh
+current roster and parent budget permission independently of historical receipt
+application, including own event echoes. See the [transport/journal evidence](../plans/migration/evidence/07.1-member-client-boundary.md).
 
 ## Remaining sharing lifecycle
 

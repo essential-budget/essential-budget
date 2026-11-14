@@ -1,5 +1,15 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [member transport and recovery-journal dependency](evidence/07.1-member-client-boundary.md)
+now binds exact committed replies, isolates durable intent by project/account/budget,
+and reads current membership with the existing budget revision. **1,731 platform
+integrations**, **115 SQL cases**, **3,388 units**, **301 pure files at four-metric
+100%**, **125 components**, **seventeen static/build tasks** and **twenty mutation
+smoke cases** pass. D1697-D1700 close with original findings retained. Versions are
+**0.0.141 / 0169 / 0174**, backup content version 3 unchanged. **07.1 remains active**
+for mutation state ownership, invitations, personal/shared transitions and retained
+sharing UI. No whole acceptance row advances; GCP/desktop remain nonblocking.
+
 The [transactional member command dependency](evidence/07.1-member-commands.md)
 now enforces role changes, owner-managed removal and hidden-list non-owner leave.
 **112 SQL cases**, **3,387 units**, **301 pure files at four-metric 100%**, **125
@@ -12,7 +22,7 @@ retained sharing UI. No whole acceptance row advances; GCP/desktop remain nonblo
 Status: In progress for website/PWA **07.1 sharing and identity lifecycle**, after
 the [local 06.5 closure review](evidence/06.5-settings-closure.md). The accepted-member
 core/SQL read, scoped read owner and transactional member command dependency are
-verified. Durable mutation ownership, invitations and retained UI are next. Existing identity, first-owner and membership guards remain the foundation.
+verified. The platform transport, scoped journal and current-revision read dependency are also verified. Mutation state ownership, invitations and retained UI are next. Existing identity, first-owner and membership guards remain the foundation.
 Broader phases 02-06 acceptance, native provisioning and later hosted/release gates
 retain their explicit pending scopes; GCP/deferred desktop do not block website
 continuation. No complete Phase 07 or sharing-UI pass is claimed here.

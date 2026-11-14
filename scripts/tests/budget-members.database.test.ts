@@ -59,6 +59,53 @@ describe("authorized accepted budget members", () => {
           AND SQLERRM='${message}' THEN RETURN;END IF;RAISE;END;
         RAISE EXCEPTION 'Expected member read rejection';END $assert$;ROLLBACK;`);
   }
+  it("reads the existing revision with zero fallback without changing budget metadata", async () => {
+    expect((await read()).scopeRevision).toBe(0);
+    const advanced = await read(
+      1,
+      `UPDATE public.scope_revisions SET revision=19 WHERE kind='budget' AND id='${budget}';`,
+    );
+    expect(advanced.scopeRevision).toBe(19);
+    expect(advanced.budgetVersion).toBe(1);
+    expect(
+      (
+        await read(
+          1,
+          `DELETE FROM public.scope_revisions WHERE kind='budget' AND id='${budget}';`,
+        )
+      ).scopeRevision,
+    ).toBe(0);
+  });
+  it("distinguishes a new grant from an older removal receipt even when member versions reset", async () => {
+    const remove = {
+      command: "budget-member.remove",
+      requestId: id(700),
+      budgetId: budget,
+      userId: id(2),
+      expectedVersion: 1,
+    };
+    const output = await database.sql(`BEGIN;${fixture}${seed}${claims(1)}
+      SELECT set_config('synthetic.removed',public.fn_budget_member_mutate(${json(remove)})::text,true);
+      RESET ROLE;
+      INSERT INTO public.budget_access(budget_id,user_id,role) VALUES('${budget}','${id(2)}','view');
+      SELECT eb_private.fn_record_budget_change('${budget}',1,'upsert','${id(701)}',ARRAY['${id(2)}'::uuid]);
+      ${claims(1)}
+      SELECT jsonb_build_array(current_setting('synthetic.removed')::jsonb,
+        public.fn_budget_members_read(${json(request)}),public.fn_budget_member_mutate(${json(remove)}));ROLLBACK;`);
+    const rows: unknown[] = JSON.parse(output.split("\n").at(-2) ?? "");
+    const current = budgetMembersResultSchema.parse(rows[1]);
+    expect(rows[0]).toEqual(rows[2]);
+    expect(rows[0]).toMatchObject({
+      role: null,
+      memberVersion: 2,
+      scopeRevision: 1,
+    });
+    expect(current.scopeRevision).toBe(2);
+    expect(current.budgetVersion).toBe(1);
+    expect(
+      current.members.find((member) => member.userId === id(2)),
+    ).toMatchObject({ role: "view", version: 1 });
+  });
   it.each([
     [
       "hidden roster",

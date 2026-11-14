@@ -7494,5 +7494,21 @@
   "scripts/tests/budget-member-commands.database.test.ts": {
     "kind": "test",
     "reason": "Real SQL role/removal/leave authorization, exact replay, personal invalidation, rollback and synchronized isolation races."
+  },
+  "packages/platform/src/budget-member-journal.ts": {
+    "kind": "effect",
+    "reason": "Scoped browser storage orchestration for exact member commands; pure validation and origin scope use covered shared contracts."
+  },
+  "packages/platform/tests/budget-member-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test of sharing command transport or durable scoped intent."
+  },
+  "packages/platform/tests/budget-member-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test of sharing command transport or durable scoped intent."
+  },
+  "supabase/migrations/0174_budget_members_revision.sql": {
+    "kind": "effect",
+    "reason": "Hosted PostgreSQL authorized roster read with the existing transactional budget revision; verified with disposable SQL."
   }
 }

@@ -1,5 +1,17 @@
 # Engineering inventory
 
+## Phase 07.1 member transport and recovery journal
+
+The existing data boundary gains one named hosted command, strict receipt binding
+and early refusal for deferred native dispatch. The browser journal is a scoped
+storage effect using covered command and hosted-origin contracts. Hosted 0174
+extends the stable read with the existing budget revision. The inventory contains
+**1,878 files**, including **301 pure files** at unit-only per-file four-metric 100%
+across **3,388 unit cases**. **1,731 platform integrations**, **115 SQL cases**,
+seventeen static/build tasks, 125 components and twenty mutation smoke cases pass.
+No dependency, transport, table, backup format or UI is added. Mutation state
+ownership remains next; see [executed evidence](../plans/migration/evidence/07.1-member-client-boundary.md).
+
 ## Phase 07.1 member command dependency
 
 `budget-member-mutations.ts` owns strict inferred command/receipt schemas and

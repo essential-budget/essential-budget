@@ -33,6 +33,7 @@ const rpcNames = {
   "budget.list": "fn_budgets_read",
   "home-dashboard.read": "fn_home_dashboard_read",
   "budget-members.read": "fn_budget_members_read",
+  "budget-member.mutate": "fn_budget_member_mutate",
   "account.list": "fn_accounts_read",
   "account-deletion.read": "fn_account_deletion_read",
   "category-deletion.read": "fn_category_deletion_read",

@@ -1,6 +1,11 @@
 import { z } from "zod";
 import { budgetPermissionSchema } from "./budgets.js";
-import { instantSchema, uuidSchema, versionSchema } from "./primitives.js";
+import {
+  countSchema,
+  instantSchema,
+  uuidSchema,
+  versionSchema,
+} from "./primitives.js";
 
 export const budgetMembersRequestSchema = z.strictObject({
   budgetId: uuidSchema,
@@ -20,6 +25,7 @@ export const budgetMembersResultSchema = z
     budgetId: uuidSchema,
     actorId: uuidSchema,
     budgetVersion: versionSchema,
+    scopeRevision: countSchema,
     shareDetailsVisibleToAll: z.boolean(),
     members: z.array(budgetMemberSchema).min(1),
   })

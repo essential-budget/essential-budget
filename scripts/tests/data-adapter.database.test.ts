@@ -162,6 +162,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "budget.list": "fn_budgets_read",
           "home-dashboard.read": "fn_home_dashboard_read",
           "budget-members.read": "fn_budget_members_read",
+          "budget-member.mutate": "fn_budget_member_mutate",
           "account.list": "fn_accounts_read",
           "account-deletion.read": "fn_account_deletion_read",
           "category-deletion.read": "fn_category_deletion_read",
@@ -2725,5 +2726,85 @@ it("runs every shared data method against actual committed SQL and independent f
       ),
     ),
   ).toEqual([timezoneCommand.timezone, timezoneSaved.settingsVersion]);
+  const memberBudget = id(19990);
+  await database.sql(`INSERT INTO public.budgets(id,name,currency) VALUES('${memberBudget}','Synthetic sharing','USD');
+    INSERT INTO public.scope_revisions(kind,id) VALUES('budget','${memberBudget}');
+    INSERT INTO public.budget_access(budget_id,user_id,role) VALUES('${memberBudget}','${id(1)}','owner'),('${memberBudget}','${id(4)}','owner'),('${memberBudget}','${id(2)}','view');`);
+  expect(
+    await database.sql(
+      `SELECT revision FROM public.scope_revisions WHERE kind='budget' AND id='${memberBudget}';`,
+    ),
+  ).toBe("0");
+  const memberCommand = {
+    command: "budget-member.role.set",
+    requestId: id(19991),
+    budgetId: memberBudget,
+    userId: id(2),
+    expectedVersion: 1,
+    role: "edit",
+  } as const;
+  const memberSaved = await adapter.mutateBudgetMember(session, memberCommand);
+  expect(memberSaved).toMatchObject({
+    actorId: session.userId,
+    userId: id(2),
+    previousRole: "view",
+    role: "edit",
+    memberVersion: 2,
+    scopeRevision: 1,
+  });
+  await expect(
+    adapter.mutateBudgetMember(session, memberCommand),
+  ).resolves.toEqual(memberSaved);
+  const removeMember = {
+    command: "budget-member.remove",
+    requestId: id(19992),
+    budgetId: memberBudget,
+    userId: id(2),
+    expectedVersion: 2,
+  } as const;
+  const removedMember = await adapter.mutateBudgetMember(session, removeMember);
+  expect(removedMember).toMatchObject({
+    role: null,
+    memberVersion: 3,
+    scopeRevision: 2,
+  });
+  await database.sql(`INSERT INTO public.budget_access(budget_id,user_id,role) VALUES('${memberBudget}','${id(2)}','view');
+    SELECT eb_private.fn_record_budget_change('${memberBudget}',1,'upsert','${id(19993)}',ARRAY['${id(2)}'::uuid]);`);
+  await expect(
+    adapter.mutateBudgetMember(session, removeMember),
+  ).resolves.toEqual(removedMember);
+  const rejoined = await adapter.readBudgetMembers(session, {
+    budgetId: memberBudget,
+  });
+  expect(rejoined).toMatchObject({ scopeRevision: 3, budgetVersion: 1 });
+  expect(
+    rejoined.members.find((member) => member.userId === id(2)),
+  ).toMatchObject({ role: "view", version: 1 });
+  await adapter.mutateBudgetMember(session, {
+    ...memberCommand,
+    requestId: id(19994),
+    userId: session.userId,
+    role: "view",
+  });
+  await expect(
+    adapter.readBudgetMembers(session, { budgetId: memberBudget }),
+  ).rejects.toMatchObject({ code: "denied" });
+  const leaveMember = {
+    command: "budget-member.leave",
+    requestId: id(19995),
+    budgetId: memberBudget,
+  } as const;
+  const leftMember = await adapter.mutateBudgetMember(session, leaveMember);
+  expect(leftMember).toMatchObject({
+    actorId: session.userId,
+    userId: session.userId,
+    previousRole: "view",
+    role: null,
+    memberVersion: 3,
+    scopeRevision: 5,
+  });
+  await expect(
+    adapter.mutateBudgetMember(session, leaveMember),
+  ).resolves.toEqual(leftMember);
   scope.clear();
 });

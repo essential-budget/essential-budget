@@ -1,5 +1,16 @@
 # Database and platform data boundary
 
+## Member command transport and current revision in 07.1
+
+The existing DataAdapter dispatches the strict accepted-member command and binds
+committed replies to the authenticated actor and exact intent. A scoped browser
+journal retains minimal commands across reloads while isolating hosted origins,
+instances, users and budgets. Hosted 0174 adds the existing budget revision to the
+stable authorized roster read so older receipts cannot be mistaken for current
+grants. Raw function signatures, catalogs and privileges stay unchanged. State
+ownership and retained UI remain next; see the [contract](budget-member-lifecycle.md)
+and [executed evidence](../plans/migration/evidence/07.1-member-client-boundary.md).
+
 ## Transactional accepted-member commands in 07.1
 
 Hosted 0173 adds a current-authority role/removal/leave command using existing

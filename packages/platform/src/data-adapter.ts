@@ -1,4 +1,7 @@
 import {
+  budgetMemberCommandSchema,
+  budgetMemberReceiptSchema,
+  matchesBudgetMemberReceipt,
   budgetMembersRequestSchema,
   budgetMembersResultSchema,
   matchesBudgetMembersRequest,
@@ -279,6 +282,7 @@ export function createDataAdapter(input: {
           operation === "budget-ownership.read" ||
           operation === "home-dashboard.read" ||
           operation === "budget-members.read" ||
+          operation === "budget-member.mutate" ||
           operation === "budget-deletion.read" ||
           operation === "account-deletion.read" ||
           operation === "category-deletion.read" ||
@@ -423,6 +427,15 @@ export function createDataAdapter(input: {
       if (
         operation === "onboarding.mutate" &&
         !matchesOnboardingReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "budget-member.mutate" &&
+        !matchesBudgetMemberReceipt(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
       )
         throw platformError("transport_outcome_unknown");
       if (
@@ -1189,6 +1202,11 @@ export function createDataAdapter(input: {
       "onboarding.mutate",
       onboardingCommandSchema,
       onboardingReceiptSchema,
+    ),
+    mutateBudgetMember: mutation(
+      "budget-member.mutate",
+      budgetMemberCommandSchema,
+      budgetMemberReceiptSchema,
     ),
     setTimezone: mutation(
       "timezone.mutate",

@@ -1039,6 +1039,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0173_budget_member_commands.sql",
       "sha256": "c29a34c607663f2ea11006ec162345c1f1fc893d615e0f11c2f3312f2d23c54f"
+    },
+    {
+      "id": "0174_budget_members_revision",
+      "scope": "hosted",
+      "file": "supabase/migrations/0174_budget_members_revision.sql",
+      "sha256": "5077fabfd544e845b3959c2cb2e2760f967777402e9eb17c715ee9f8c7086aaa"
     }
   ]
 }

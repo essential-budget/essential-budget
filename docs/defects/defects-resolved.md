@@ -1,5 +1,55 @@
 # Resolved defects
 
+## D1697: Hosted member transport fixture skips required bootstrap
+
+The first durable-member graph has 59 passing integration cases and one failure.
+The new hosted leave transport case returns `cancelled` because its concrete
+transport has not established the authenticated session through bootstrap. The
+shared scope fixture alone does not establish the concrete transport's identity.
+Preserve `platform-first.log`, the failed controller and original test under
+`.local/member-client/`. Bootstrap the synthetic hosted transport, retain the
+exact command/body/header checks and verify no roster read is required. No runtime
+session guard may be weakened to repair this fixture.
+
+Resolved 2026-11-14: The corrected transport fixture bootstraps its authenticated session and proves exactly bootstrap plus leave, with no roster request. All 60 focused and 1,731 full platform integrations pass. Runtime session guards remain unchanged.
+
+## D1698: New SQL rejoin test parses identity setup output as a receipt
+
+Review finds the unexecuted rejoin test selects every JSON-shaped output line,
+including JWT claim setup results. Its positional receipt assertions would then
+inspect unrelated setup output. Preserve the original test under
+`.local/member-client/`. Capture the three intended results into one final JSON
+array and parse only that identified output. The remove/rejoin/replay assertions
+and runtime authorization remain unchanged; this is a review finding, not a
+reported SQL execution failure.
+
+Resolved 2026-11-14: The test now captures only removal, current roster and replay into its final JSON array. All 31 member-read SQL cases pass; the new grant remains version one at revision two while the exact removal receipt remains at revision one. No SQL execution failure is attributed to the original unexecuted parser.
+
+## D1699: Committed sharing fixture omits its budget revision row
+
+The second graph passes all 60 focused integrations and 25 member-read units.
+Its SQL graph has 90 passes and one committed adapter failure: the newly seeded
+budget has membership rows but lacks the revision row created by normal budget
+creation. The existing recorder rejects its first mutation with revision overflow,
+which maps to `capability_unavailable`. Preserve `database-second.log` and the
+original fixture under `.local/member-client/`. Add and independently assert the
+missing zero revision in this disposable fixture; retain runtime overflow guards,
+all command/replay/rejoin expectations and the complete financial conformance case.
+
+Resolved 2026-11-14: The synthetic budget now includes and independently asserts revision zero before its first member mutation. All 91 selected SQL cases pass, including the complete committed financial/adapter scenario and rejoin/self-loss assertions. Runtime revision and authorization guards remain unchanged.
+
+## D1700: Negative journal fixture widens its retained role literal
+
+After all 91 selected SQL cases pass, the broad static graph completes twelve
+tasks before platform typing rejects the new negative journal fixture. The array
+of command patches widens `edit` to string although the public command type keeps
+the retained role enum. Preserve `static-corrected.log` and the original fixture
+under `.local/member-client/`. Keep the literal narrow in that fixture and retain
+all private-field, foreign-target and replacement rejection assertions. No runtime
+type, cast suppression or production schema change is needed.
+
+Resolved 2026-11-14: The negative patch keeps its edit role as a literal. All seventeen static/build tasks, 125 component cases and 1,731 platform integrations pass with the original rejection assertions intact. Production contracts remain unchanged.
+
 ## D1694 — Member-lifecycle verification dispatches an undeclared type-generation task
 
 The first lifecycle verification graph passes all ten new core unit cases, then
