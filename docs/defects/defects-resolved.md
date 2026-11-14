@@ -23952,3 +23952,57 @@ callback. Its original uncertainty/durable-intent assertions pass. A separate ad
 case verifies safe pre-dispatch timeout and intent retirement. The original 62-pass/
 one-failure run and its unhandled assertion rejection remain retained. All 64 focused
 and 1,902 full platform cases pass; no production deadline or failure policy changes.
+
+## D1713 — Unblock notification fixture calls the validator with an envelope
+
+The first private-block SQL graph passes 33 cases and fails two. One failed
+case confirms the expected unblock, notice counts and identity before calling
+the established notice validator with one envelope argument. That API requires
+separate kind and parameters arguments, so the fixture reports invalid input.
+Preserve the original fixture and failed log under `.local/invitation-blocks/`.
+Correct the call without changing the validated payload or expected outcomes.
+
+Resolution (2026-11-14): Corrected only the validator call to its established two-argument API. The same payload assertions pass in the corrected 35-case and final 63-case block suites. Original sources, failed logs and corrected verification are retained under `.local/invitation-blocks/`. See [executed evidence](../plans/migration/evidence/07.1-invitation-blocks.md).
+
+## D1714 — Existing private block at zero personal revision cannot record its receipt
+
+The same first SQL graph fails the existing-block no-op scenario with a zero
+personal cursor. The draft implementation returns zero without advancing the
+cursor, then attempts to store a committed receipt. Confirm the exact database
+constraint and preserve the original contracts, migration and fixture before
+correction. Do not weaken committed-revision invariants or silently discard the
+no-op recovery case. Evidence remains under `.local/invitation-blocks/`.
+
+D1714 diagnostic: the unchanged failed scenario reports SQLSTATE `23514` and
+`ck_positive_integer_safe` on the committed receipt's positive revision. The
+zero-cursor no-op now emits one personal invalidation and retains the original
+block identity, nullable reason, creation time and version. Receipt schemas require
+a positive committed revision; the zero input remains in regression coverage.
+The exact diagnostic is retained in `zero-revision-diagnostic.json`.
+
+Resolution (2026-11-14): Confirmed SQLSTATE 23514 and the positive committed-revision constraint. The zero-cursor existing-block case now emits one personal invalidation while preserving the row; strict receipt validation requires a positive revision. The original zero input and atomic effects pass. Original sources, failed logs and corrected verification are retained under `.local/invitation-blocks/`. See [executed evidence](../plans/migration/evidence/07.1-invitation-blocks.md).
+
+## D1715 — Portable schema negative control retains the prior table count
+
+The expanded private-block SQL graph passes 198 cases and fails the final
+assertion in the new-table negative control: its hardcoded baseline expects
+105 relations after the added synthetic table is dropped, while the reviewed
+private block relation makes 106. Unknown-table and unknown-column refusal
+assertions themselves still pass. Preserve the original fixture and failed log
+under `.local/invitation-blocks/`. Update the independent count to 106 and add
+the new relation to the explicit exclusion assertion without weakening either
+negative control or the exact column inventory.
+
+Resolution (2026-11-14): Updated the independent baseline to 106 and asserted the new identity-policy exclusion. Both unknown-table and unknown-column refusals remain intact and all four actual-catalog cases pass. Original sources, failed logs and corrected verification are retained under `.local/invitation-blocks/`. See [executed evidence](../plans/migration/evidence/07.1-invitation-blocks.md).
+
+## D1716 — New private blocking migrations are missing from source classification
+
+The first broad gate stops in `check:source` because shared 0179 and hosted 0180
+are absent from the source inventory. The database graph already passes 285
+cases, but those results do not satisfy exhaustive source classification. Preserve
+the original inventory and failed graph under `.local/invitation-blocks/`, classify
+both effectful migrations explicitly and rerun the unchanged gate. Do not exclude
+SQL files or weaken the inventory check. The corrected total must include all five
+new source/test/migration files.
+
+Resolution (2026-11-14): Classified both new effectful migrations. The unchanged exhaustive source gate now reports 1,915 files and all seventeen static/build tasks pass. Original sources, failed logs and corrected verification are retained under `.local/invitation-blocks/`. See [executed evidence](../plans/migration/evidence/07.1-invitation-blocks.md).

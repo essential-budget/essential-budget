@@ -35,6 +35,14 @@ verified reference replacement and ordering from independent concurrent requests
 missing narrow reads/grouped fields, and the banking Resolve scope. It does not
 convert tolerant or skipped source checks into passing acceptance.
 
+The [07.1 private-block boundary](../plans/migration/evidence/07.1-invitation-blocks.md)
+implements the personal core/SQL portions of A030-A032 and T0083: private list,
+self-block refusal, idempotent add, exact unblock, suppression and eligible missing
+notice recovery. Original reason/time survives re-block; existing or permanently
+deduplicated inbox history is preserved. Public usernames, moderation and commercial
+restrictions remain excluded. Platform ownership, decline-and-block integration,
+notification workers and retained UI remain required; no whole behavior row passes.
+
 ## Features, screens and acceptance owners
 
 Each row includes component interaction/accessibility/translation tests and both applicable adapter journeys in addition to its named regression focus. All dialogs use `StandardModalLayout`; all changes use the shared mutation surface. Local mode hides sharing and completes backup setup before financial entry. Route spelling is implementation detail; navigation must preserve these screens and deep-link identities.

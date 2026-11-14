@@ -326,6 +326,13 @@
       "scopeRule": "private-deleting-owner-recovery",
       "test": "scripts/tests/retained-budget-recovery.database.test.ts",
       "tables": ["budget_disposals"]
+    },
+    {
+      "family": "private-invitation-policy",
+      "schema": "public",
+      "scopeRule": "personal-owner",
+      "test": "scripts/tests/invitation-blocks.database.test.ts",
+      "tables": ["invitation_blocks"]
     }
   ],
   "functions": [
@@ -2102,6 +2109,26 @@
     {
       "name": "public.fn_budget_sharing_invitations_read",
       "test": "scripts/tests/budget-sharing-invitations.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_invitation_is_blocked",
+      "test": "scripts/tests/invitation-blocks.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_invitation_preferences_changed",
+      "test": "scripts/tests/invitation-blocks.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_invitation_blocks_read",
+      "test": "scripts/tests/invitation-blocks.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_invitation_block_mutate",
+      "test": "scripts/tests/invitation-blocks.database.test.ts",
       "hostedExecute": ["authenticated"]
     }
   ]

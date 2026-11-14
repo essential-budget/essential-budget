@@ -1,5 +1,19 @@
 # Engineering inventory
 
+## Phase 07.1 private invitation blocking
+
+`invitation-blocks.ts` owns strict personal projections, command/receipt matching
+and immutable snapshots. Shared 0179 owns closed live identity relationships;
+hosted 0180 owns current authorization, transactional add/remove, notice recovery,
+personal invalidation and historical receipts. Exact catalogs, privilege matrices,
+portable exclusion and complete schema guards include every new resource/column.
+Five additions bring the inventory to **1,915 files**, including **307 pure files**
+at per-file four-metric 100% across **3,538 units**. **285 SQL cases**, **1,902
+platform cases**, 125 components, seventeen static/build tasks and twenty mutation
+smoke cases pass. Dependencies, frontend and backup content versions are unchanged.
+Platform ownership, issuer/response integration and UI remain pending. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-blocks.md).
+
 ## Phase 07.1 scoped sharing and cancellation state
 
 `budget-sharing-invitations-session.ts` owns bounded budget-scoped reads and

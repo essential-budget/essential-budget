@@ -39,6 +39,17 @@ describe("atomic private restore publication", () => {
   });
   const last = (sql: string) => runRestoreControl(database, sql);
 
+  it("preserves the exact destination private block list during personal and budget recovery", async () => {
+    expect(
+      await last(`INSERT INTO public.invitation_blocks(id,owner_user_id,blocked_user_id,reason) VALUES
+        ('${id(41901)}','${id(1)}','${id(2)}','manual'),('${id(41902)}','${id(2)}','${id(1)}','declined-invitation');
+        SELECT set_config('synthetic.blocks',(SELECT jsonb_agg(to_jsonb(b) ORDER BY id)::text FROM public.invitation_blocks b),true);
+        ${setup()}SELECT ${publish};
+        SELECT (SELECT jsonb_agg(to_jsonb(b) ORDER BY id) FROM public.invitation_blocks b)=current_setting('synthetic.blocks')::jsonb,
+          (SELECT count(*) FROM public.budgets),(SELECT count(*) FROM eb_private.portable_restore_publications);`),
+    ).toBe("t|2|1");
+  });
+
   it("commits the selected graph, sole new owner, explicit preferences and inactive inbox together", async () => {
     expect(
       await last(`${setup()}SELECT ${publish};

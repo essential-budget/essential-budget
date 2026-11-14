@@ -56,6 +56,18 @@ requirements. Publishing source and deploying production remain developer-contro
 
 ## Current checkpoint
 
+The [private invitation blocking dependency](evidence/07.1-invitation-blocks.md)
+now supplies personal-only reads, exact add/remove receipts, pending-delivery
+suppression and eligible missing-notice recovery. Live block relationships remain
+excluded identity policy; actual personal capture and restore preserve that boundary.
+**285 SQL cases**, **1,902 platform cases**, **3,538 units**, **307 pure files at
+four-metric 100%**, **125 components**, **seventeen static/build tasks** and **twenty
+mutation smoke cases** pass. D1713-D1716 close with failed sources/logs retained.
+Versions are **0.0.141 / 0179 / 0180**, backup content version 3 unchanged.
+**07.1 remains active** for private-block platform/state/UI integration, issuance,
+pending roles/responses, Personal/Shared transitions and remaining identity workflows.
+No whole acceptance row advances; GCP/deferred desktop remain nonblocking.
+
 The [scoped invitation state dependency](evidence/07.1-invitation-state.md) now
 owns budget sharing reads and durable cancellation recovery. Historical receipts
 confirm intent; fresh authorized reads determine current permission and invitations.

@@ -2114,6 +2114,20 @@
         "input_sha256": "text",
         "created_at": "timestamptz"
       }
+    },
+    {
+      "schema": "public",
+      "table": "invitation_blocks",
+      "scope": "excluded",
+      "reason": "identity-policy",
+      "columns": {
+        "id": "uuid",
+        "owner_user_id": "uuid",
+        "blocked_user_id": "uuid",
+        "reason": "text?",
+        "created_at": "timestamptz",
+        "version": "int8"
+      }
     }
   ]
 }

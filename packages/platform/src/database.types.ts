@@ -390,6 +390,13 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_invitation_is_blocked: {
+        Args: {
+          recipient: string | null;
+          inviter: string | null;
+        };
+        Returns: boolean | null;
+      };
       fn_job_json: {
         Args: {
           target_job_id: string | null;
@@ -1077,6 +1084,14 @@ export type Database = {
       instance_members: {
         user_id: string;
         role: string;
+        created_at: string;
+        version: string;
+      };
+      invitation_blocks: {
+        id: string;
+        owner_user_id: string;
+        blocked_user_id: string;
+        reason: string | null;
         created_at: string;
         version: string;
       };

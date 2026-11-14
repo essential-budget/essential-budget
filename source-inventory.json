@@ -7638,5 +7638,25 @@
   "packages/platform/tests/budget-invitation-cancel-session.integration.test.ts": {
     "kind": "test",
     "reason": "Nonproduction cancellation recovery, concurrency, authority and journal failure tests."
+  },
+  "packages/core/src/invitation-blocks.ts": {
+    "kind": "pure",
+    "reason": "Strict private invitation block projections, command/receipt binding and immutable snapshots."
+  },
+  "packages/core/tests/invitation-blocks.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction actor isolation, private projection and exact block lifecycle contract tests."
+  },
+  "scripts/tests/invitation-blocks.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable SQL verification for personal block authority, historical receipts, notification recovery and complete schema guards."
+  },
+  "supabase/migrations/0179_invitation_blocks.sql": {
+    "kind": "effect",
+    "reason": "Private live identity policy storage, identity serialization and closed reverse block predicate."
+  },
+  "supabase/migrations/0180_invitation_block_commands.sql": {
+    "kind": "effect",
+    "reason": "Hardened personal block read and transactional mutation, notification recovery, receipts and complete backup schema guard."
   }
 }

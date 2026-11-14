@@ -16,6 +16,7 @@ const identityColumnType = z.enum(["uuid", "uuid?"]);
 const reason = z.enum([
   "authentication",
   "access-grants",
+  "identity-policy",
   "built-in-catalog",
   "recovery-material",
   "credentials",

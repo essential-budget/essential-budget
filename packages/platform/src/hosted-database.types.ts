@@ -1000,6 +1000,20 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_invitation_is_blocked: {
+        Args: {
+          recipient: string | null;
+          inviter: string | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_invitation_preferences_changed: {
+        Args: {
+          actor: string | null;
+          request_id: string | null;
+        };
+        Returns: string | null;
+      };
       fn_job_continue: {
         Args: {
           target: string | null;
@@ -2174,6 +2188,14 @@ export type Database = {
         created_at: string;
         version: string;
       };
+      invitation_blocks: {
+        id: string;
+        owner_user_id: string;
+        blocked_user_id: string;
+        reason: string | null;
+        created_at: string;
+        version: string;
+      };
       invitations: {
         id: string;
         token_digest: string;
@@ -3184,6 +3206,18 @@ export type Database = {
       fn_initialize_local_identity: {
         Args: Record<string, never>;
         Returns: string | null;
+      };
+      fn_invitation_block_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_invitation_blocks_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
       };
       fn_job_cancel: {
         Args: {

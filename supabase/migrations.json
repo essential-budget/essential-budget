@@ -1069,6 +1069,18 @@
       "scope": "hosted",
       "file": "supabase/migrations/0178_budget_sharing_invitations.sql",
       "sha256": "b277cdee12c2a4885899506230e1bf16a45cf08462d5173e77cc5e8a16b43fb3"
+    },
+    {
+      "id": "0179_invitation_blocks",
+      "scope": "shared",
+      "file": "supabase/migrations/0179_invitation_blocks.sql",
+      "sha256": "35167b0a713072a2038ed1158ab87ca6e1e69aeb8aeecdf2145031c1e1dfe63b"
+    },
+    {
+      "id": "0180_invitation_block_commands",
+      "scope": "hosted",
+      "file": "supabase/migrations/0180_invitation_block_commands.sql",
+      "sha256": "c09d45a0803aa901543bbe7c53eb1dc61db0c8b2373c6aa5cc00ddfefdfa09ed"
     }
   ]
 }

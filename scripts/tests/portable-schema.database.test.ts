@@ -57,6 +57,7 @@ describe("portable inventory against the actual hosted catalog", () => {
       "instance_members",
       "budget_access",
       "invitations",
+      "invitation_blocks",
       "personal_secret_bindings",
       "personal_secret_authorizations",
       "push_subscriptions",
@@ -138,6 +139,6 @@ describe("portable inventory against the actual hosted catalog", () => {
     }
     expect(
       verifyPortableSchemaInventory(inventory, await catalog()).tables,
-    ).toHaveLength(105);
+    ).toHaveLength(106);
   });
 });

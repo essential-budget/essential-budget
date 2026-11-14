@@ -3,7 +3,10 @@
 Status: verified 07.1 recipient core, hosted SQL, transport and scoped personal
 read owner, pending cancellation and budget sharing-list core/SQL and transport,
 plus an isolated cancellation journal and scoped list/mutation owners. Other
-commands and actual lifetime/realtime/UI composition remain pending. See [executed evidence](../plans/migration/evidence/07.1-invitation-state.md).
+commands and actual lifetime/realtime/UI composition remain pending. Private block
+core and hosted storage/commands are verified in the
+[private-block evidence](../plans/migration/evidence/07.1-invitation-blocks.md).
+See [scoped state evidence](../plans/migration/evidence/07.1-invitation-state.md).
 
 `public.fn_pending_budget_invitations_read({})` derives the recipient from the
 current active Auth session and requires current instance membership. Input has no
@@ -46,7 +49,8 @@ after live-budget deletion under the recorded product decision.
 The retained invitation audit also establishes private decline-and-block, personal
 block-list management, notification suppression and pending notification recovery
 on unblock. A030-A032, T0083 and the observed block storage/predicate now retain these
-requirements explicitly. Their implementation remains pending. Public-profile,
+requirements explicitly. The private core/storage/command boundary is described
+below; its platform ownership, issuer/response integration and UI remain pending. Public-profile,
 moderation and commercial branches stay excluded. Plain decline and decline with
 blocking must remain indistinguishable to the inviter.
 
@@ -236,3 +240,62 @@ lifetimes, connect budget realtime and foreground invalidation, and surface reco
 conflict and refresh failures through the shared translated UI. No automatic writes,
 new SQL grants, backup schema or frontend version changes are introduced. See
 [executed state evidence](../plans/migration/evidence/07.1-invitation-state.md).
+
+## Private invitation blocking
+
+Shared migration 0179 adds `public.invitation_blocks`, a private live relationship
+between its owner and a blocked user. Each pair is unique, self-blocking is refused,
+and deleting either live identity removes the relationship. Nullable reasons retain
+`manual` and `declined-invitation`; public-profile moderation is excluded. RLS and
+explicit revocations deny direct application/service table access. The private
+reverse predicate has no application/service execution grant.
+
+Hosted 0180 exposes only the current active instance member's list and commands.
+`fn_invitation_blocks_read({})` accepts no identity or budget selector. Its stable,
+read-only response binds the actor and personal revision to block identity, target,
+current nullable email, nullable reason, creation instant and safe version. Inactive
+targets remain visible; another user or instance administrator cannot select the
+owner's list. No public username or reverse blocking status is returned. Core
+snapshots are strictly validated, detached and frozen.
+
+`fn_invitation_block_mutate` serializes identity before current authorization and
+keeps changes, notices, hints and receipts in one transaction. `invitation-block.add`
+binds a request ID, blocked user ID and explicit nullable reason. An existing pair
+succeeds without replacing its original identity, reason, time or version. A legacy
+zero personal cursor advances once so the historical receipt has a valid committed
+revision. Fresh adds skip only matching pending invitation deliveries; existing
+inbox read/action/response history, sent or uncertain deliveries, invitation status,
+accepted membership and budget data remain unchanged.
+
+`invitation-block.remove` also requires the exact block ID and expected version.
+A stale request cannot remove a later re-block whose version starts again at one.
+Removal restores missing notices only for still-pending, unexpired, explicitly
+addressed budget invitations from that inviter. Accepted, declined, revoked,
+expired, instance-only and other-recipient entries are excluded. Existing unactioned
+notices and permanent dedup records prevent duplication and resurrection of deleted
+inbox items. Restored notices use the existing typed payload and current inviter
+email, with stable identifier fallback when email is absent. Unblocking creates no
+outbound delivery work by itself.
+
+Both commands use exact actor/request fingerprints and historical receipts. Replay
+requires current active identity and instance membership, but never reapplies an
+old add/remove after later policy changes. A new request for an old block ID is
+denied. Personal invalidation uses the existing settings channel and current
+settings version without placing the blocked target in a realtime hint. Future
+platform ownership must refresh the private list on this personal revision; the
+receipt never establishes the current list. Overflow rolls back all effects.
+
+Continuation uses the stated recommended recovery policy: private blocks remain
+live account/group identity policy. Portable recovery neither recreates source
+relationships nor modifies the destination list. The inventory marks this exact
+relation `identity-policy`; the complete backup guard still binds every column
+and rejects unknown schema changes. Exported row profiles and content version 3
+remain unchanged. This choice is independent of retaining encrypted backups after
+live-budget deletion.
+
+Issuance, pending role changes, decline-and-block and later notification workers
+must use the private predicate inside their authorized transaction. Inviter-visible
+responses must not distinguish blocked recipients, including plain decline versus
+decline-and-block. Those integrations, scoped platform transport/recovery and the
+retained block-management UI remain required. This boundary alone does not complete
+A030-A032, T0083 or phase 07.1.

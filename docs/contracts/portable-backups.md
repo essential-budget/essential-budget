@@ -1,5 +1,18 @@
 # Portable recovery sets
 
+## Live private invitation policy
+
+Private invitation blocks remain tied to the live account and group under the
+stated recommended policy used for continued implementation. Portable personal
+export excludes these identity relationships; recovery preserves any existing
+destination block list. `public.invitation_blocks` is classified as excluded
+`identity-policy`, with every column still covered by the complete schema guard.
+Unknown tables or fields continue to fail closed. No exported row profile or
+backup content version changes. See the [private blocking contract](budget-invitations.md#private-invitation-blocking).
+
+This policy does not remove encrypted backups after live-budget deletion. Those
+backups remain available under the separate retained-recovery decision.
+
 ## Reviewed live-budget disposal
 
 `budget.delete` accepts an optional strict `review` with budget `scopeRevision`

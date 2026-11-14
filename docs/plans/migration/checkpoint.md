@@ -1,5 +1,51 @@
 # Migration session checkpoint
 
+## 07.1 private block core/SQL verified; platform integration next (2026-11-14)
+
+Based on **710b66c4**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions are **0.0.141 / 0179 / 0180**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-invitation-blocks.md) records 285 SQL cases,
+1,902 platform cases, 3,538 units, 307 pure files at per-file four-metric 100%,
+125 components, seventeen static/build tasks and twenty mutation smoke cases.
+D1713-D1716 close with original failures retained. D1684, D1672, D1605/D1437 and
+unrelated findings remain open. Next unused defect: **D1717**.
+
+**Exact next action:** connect `fn_invitation_blocks_read` and
+`fn_invitation_block_mutate` through the existing DataAdapter and hosted operation
+policy. Keep the mutation operation's `.mutate` suffix so shared uncertain-write
+handling applies. Bind strict current-actor projections and exact command receipts;
+refuse deferred local/native capability before admission, credentials or IPC.
+Persist minimal exact block intent in an origin/instance/user-scoped browser journal,
+then own bounded private reads and durable mutations under the actual caller lifetime.
+Use personal revision, drain earlier reads before post-commit refresh, keep denied
+uncertain retries unresolved and never treat an old receipt as current policy.
+
+Private storage allows only one owner/target pair and refuses self-blocking. Add
+preserves an existing row's identity/reason/time/version, including a zero-cursor
+legacy case with one new personal hint. Removal requires exact block identity and
+version, so an old command cannot remove a later re-block. Current active identity
+and instance membership are rechecked before historical replay. Accepted budget
+access and financial data remain unchanged. Hints use existing settings invalidation
+without exposing the blocked target. Missing notices recover only for live eligible
+pending invitations, with permanent dedup and inbox history preserved; no outbound
+delivery work is created by unblocking.
+
+Continuation uses the stated recommendation: blocks stay live account/group identity
+policy, excluded from portable recovery. Actual personal capture omits them and
+restore publication preserves the destination list. Every excluded column remains
+in the complete schema guard. This does not alter the separate decision to retain
+encrypted backups after deleting a live budget.
+
+Issuance, pending roles, acceptance/decline with indistinguishable private blocking,
+bulk partial responses, notification workers, Personal/Shared transitions, copied
+expiring single-use joins, optional email, reset/recovery and retained UI remain.
+No implicit Auth provisioning, email rebinding, fixed expiry or automatic expiry
+on issuer owner loss is authorized by this dependency. Keep signup closed and
+budget/instance/management rights separate. Continue website/PWA without renewed
+approval; GCP/deferred desktop remain nonblocking. Private records use
+`.local/invitation-blocks/`. Serialize edits and verification, observe exits, bind
+coverage immediately and retire completed one-shot controllers before continuing.
+
 ## 07.1 scoped invitation state verified; remaining lifecycle next (2026-11-14)
 
 Based on **1f496df6**, branch **feature/schedule-timing**. **Active phase is 07.1**.
