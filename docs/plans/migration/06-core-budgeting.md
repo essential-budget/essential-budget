@@ -1,5 +1,14 @@
 # Phase 06: Core budgeting and onboarding
 
+The [populated-disposal audit](evidence/06.4-budget-disposal-audit.md) records the
+confirmed requirement to keep encrypted backups recoverable after deleting live
+budget data. Current populated deletion remains unimplemented. D1591 traces a
+linked-cascade guard failure; ordered receipt-posting removal succeeds in disposable
+probes without changing production guards. Continue the authorized disposal review,
+transactional resource handling, retained recovery authority and mounted lifecycle.
+This is preparation, not a passing feature gate. Phase 06.4 remains In progress;
+versions **0.0.134 / 0158 / 0155** stay unchanged and website/PWA work continues.
+
 The [06.4 independent flow requests](evidence/06.4-flow-independent-writes.md)
 now verify both concurrent account/category updates and reviewed deletions with
 exact financial readback, permission refusal, conflict recovery and replay under

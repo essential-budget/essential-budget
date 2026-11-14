@@ -1,5 +1,54 @@
 # Migration session checkpoint
 
+## Retained recovery confirmed; implement disposal review (2026-11-13)
+
+Preparation is based on **bb2db50** on **feature/schedule-timing**. Continuous
+website/PWA work remains active in Phase 06.4. Versions are unchanged at
+**0.0.134 / 0158 / 0155**. The latest executed runtime gates remain the
+[independent requests](evidence/06.4-flow-independent-writes.md); the new
+[disposal audit](evidence/06.4-budget-disposal-audit.md) is preparation only.
+D1591 is open; next unused ID is **D1592**. D1437 remains open.
+
+**Confirmed product choice:** deleting the live budget must keep its existing
+encrypted backups available for recovery. Preserve generations, required images,
+encrypted identities, pins and download protections. Recovery authority stays with
+the deleting sole owner and current identity/membership; former members and past
+creators must not regain access. Provide an accessible recovery entry point after
+the live budget disappears. This choice is recorded in the product contract.
+
+**Exact next action:** implement the authorized disposal review read: shared pure
+request/result schemas, stable SQL with current owner/count/version/revision and
+financial/file/job/backup counts, platform dispatch and scope-safe publication.
+Keep the current empty-only mutation guard until the reviewed populated protocol
+is verified. Continue into the audited transactional/resource/recovery dependencies
+without stopping after the read's checkpoint.
+
+The current catalog has 206 foreign keys, 119 scope-related columns and 96 triggers.
+Basic financial cascades work. Linked receipt/banking rows fail when flow removal
+sets `receipt_postings.flow_id` null and `fn_mark_financial_currency` tries locking
+the already deleted budget. D1591's ordered prototype deletes the target budget's
+receipt postings before the budget and both synthetic fixtures then cascade with
+immediate constraints satisfied. No schema/production guard was changed. Implement
+and test this order with exact authorization, rollback and unrelated-scope proof;
+do not weaken financial invariants or count the raw probe as public-feature evidence.
+
+Most live rows cascade; files, backup generations/pins, jobs/schedules, notifications
+and operation history need explicit handling. Existing backup reads/byte grants
+require live ownership, so retaining rows alone is insufficient. Add durable
+retained-recovery authority and discovery, preserve existing download/retirement
+protections, queue image cleanup transactionally while honoring pins, cancel/fence
+supported jobs with existing helpers, disable schedules and protect unknown or
+uncertain external work. Preserve unrelated personal credentials and budgets.
+
+Then mount the review/recovery UI with full localization and version advancement,
+verify SQL/client/backup recovery and applicable hosted boundaries, and finish
+A078 grouped fields/A116 manual History. Matching bulk Resolve remains in 09.4.
+Finish 06.4, then 06.5 and subsequent website/PWA dependencies. GCP and deferred
+desktop validation remain nonblocking. Use fail-fast dependent commands, discover
+filenames before reads, keep runtime/test edits and graphs sequential, preserve
+failed receipts and retire bound one-shot scripts after commit. Remote actions,
+public hosting and production remain developer-controlled.
+
 ## Independent requests verified; continue populated-budget disposal (2026-11-13)
 
 This dependency is based on **0eb6fa4** on **feature/schedule-timing**. Continuous
