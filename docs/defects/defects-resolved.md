@@ -1,5 +1,166 @@
 # Resolved defects
 
+## D1625: Enlarged Home headings can overlap their icons
+
+The second visual comparison matches the retained modal and ordinary cards, but
+manual inspection of its 360px Spanish 150% card screenshot exposes title/icon
+overlap for a long shopping-list heading. The earlier narrow-card correction
+reserves flexible space for the icon column and intrinsic space for the title,
+allowing the icon column to collapse. Preserve the source, measurements and
+screenshots under `.local/home-ui/`. Reserve the icon's intrinsic width, let the
+title shrink with its existing ellipsis, and verify both languages at 150%/200%
+on narrow phones with all actions inside the card.
+
+D1625 resolution: The corrected Home increment preserves the original finding
+and failed evidence, verifies the applicable replacement assertions and completes
+its required local gates. See [executed evidence](../plans/migration/evidence/06.5-home-ui.md)
+for the specific correction, actual results and remaining phase scope.
+
+## D1624: Destination component assertions read labels before slot hydration
+
+After restoring the retained radio/label markup, the static graph passes 96
+component cases and fails two immediate text queries while the Ionic groups and
+labels are temporarily empty during hydration. Preserve `static-visual.log` and
+the original component tests under `.local/home-ui/`. Wait for the same exact
+translated labels instead of weakening their wording or mocking the Ionic
+components. Keep the browser pointer/keyboard and one-write assertions unchanged.
+
+D1624 resolution: The corrected Home increment preserves the original finding
+and failed evidence, verifies the applicable replacement assertions and completes
+its required local gates. See [executed evidence](../plans/migration/evidence/06.5-home-ui.md)
+for the specific correction, actual results and remaining phase scope.
+
+## D1623: Destination radio markup changes retained dividers and row spacing
+
+The first visual comparison finishes 96 pairs with no page errors. All 48 modal
+pairs expose unintended divider alignment and accumulated row-height changes from
+full-row radio hosts and their added minimum height. Preserve the original modal,
+styles, measurements and screenshots under `.local/home-ui/`. Restore the retained
+start-slot radio and separate label layout. Row activation must forward to the
+radio, keeping the group change handler as the sole save path; storage-failure,
+keyboard and label-click tests must still prove one committed choice per action.
+Sixteen enlarged-phone card pairs retain the previously reviewed D251 correction.
+
+D1623 resolution: The corrected Home increment preserves the original finding
+and failed evidence, verifies the applicable replacement assertions and completes
+its required local gates. See [executed evidence](../plans/migration/evidence/06.5-home-ui.md)
+for the specific correction, actual results and remaining phase scope.
+
+## D1622: Immediate component focus assertion produces an uncaught event error
+
+The first focus-correction static graph reports 98 passing component assertions
+but also an uncaught focus assertion from the new HomeCard click callback, so the
+graph correctly fails. The jsdom document still reports the body as active. Preserve
+`static-focus.log` and the exact component test under `.local/home-ui/`. Check the
+actual browser behavior before deciding whether the component requires hydration
+synchronization or a different test boundary; do not suppress unhandled errors.
+
+D1622 resolution: The corrected Home increment preserves the original finding
+and failed evidence, verifies the applicable replacement assertions and completes
+its required local gates. See [executed evidence](../plans/migration/evidence/06.5-home-ui.md)
+for the specific correction, actual results and remaining phase scope.
+
+## D1621: Home destination modal lacks a pointer focus-return target in WebKit
+
+The first WebKit Home/export graph passes thirteen cases, including all eight
+encrypted export/recovery journeys, but both language Home cases fail focus return
+after closing destination settings. Pointer activation does not focus its native
+button in that engine, so the modal has no trigger to restore. Preserve the
+original HomeCard, log, traces and screenshots under `.local/home-ui/`. Focus the
+settings button before opening and verify the unchanged cross-engine focus
+assertions plus the component callback boundary.
+
+D1621 resolution: The corrected Home increment preserves the original finding
+and failed evidence, verifies the applicable replacement assertions and completes
+its required local gates. See [executed evidence](../plans/migration/evidence/06.5-home-ui.md)
+for the specific correction, actual results and remaining phase scope.
+
+## D1620: Home browser visibility assertion includes cached Ionic pages
+
+The first Home browser run reaches the saved Spanish report successfully, but its
+ancestor selector still counts seven cached Home cards. The captured screenshot
+shows the report. Preserve the original spec, Home component, traces and screenshots
+under `.local/home-ui/`. Assert visible cards and additionally require private Home
+summaries to disappear from the entire DOM after leaving. A successful route alone
+must not conceal a stale-summary lifetime defect.
+
+D1620 resolution: The corrected Home increment preserves the original finding
+and failed evidence, verifies the applicable replacement assertions and completes
+its required local gates. See [executed evidence](../plans/migration/evidence/06.5-home-ui.md)
+for the specific correction, actual results and remaining phase scope.
+
+## D1619: Home browser request assertion ignores foreground convergence
+
+The first Home browser run passes four cases and fails the English request-count
+assertion because a background convergence check legitimately calls `fn_budgets_read`.
+The Home component itself never calls that refresh on mount. Preserve the first
+run and source under `.local/home-ui/`. Check one aggregate per published budget
+snapshot, keep the exact bootstrap and aggregate request contracts, and retain the
+component assertion that Home does not issue another prerequisite read.
+
+D1619 resolution: The corrected Home increment preserves the original finding
+and failed evidence, verifies the applicable replacement assertions and completes
+its required local gates. See [executed evidence](../plans/migration/evidence/06.5-home-ui.md)
+for the specific correction, actual results and remaining phase scope.
+
+## D1618: New browser counter uses a DOM global outside the scripts type contract
+
+The Home browser preflight stops at root type checking before any browser test
+runs. Its preference-write counter uses `document`, which is outside the existing
+scripts library contract. Preserve `browser-static-first.log` and the original
+specification under `.local/home-ui/`. Store the synthetic counter through the
+captured original Storage method instead; retain exact one-write and retry
+assertions without widening the production or scripts type configuration.
+
+D1618 resolution: The corrected Home increment preserves the original finding
+and failed evidence, verifies the applicable replacement assertions and completes
+its required local gates. See [executed evidence](../plans/migration/evidence/06.5-home-ui.md)
+for the specific correction, actual results and remaining phase scope.
+
+## D1617: Existing recovery projection assertion omits the newly supported Home destination
+
+The first Home UI database run passes 93 cases and fails the existing dark-theme
+recovery case because its exact device-field list excludes the archived
+`budgetDestination`. All 23 new destination capture/adoption cases pass. Preserve
+`database-first.log` and the original recovery test under `.local/home-ui/`.
+Update the exact field list conditionally and assert the actual archived value;
+older omissions must still omit the field. Rerun the related recovery SQL suites.
+
+D1617 resolution: The corrected Home increment preserves the original finding
+and failed evidence, verifies the applicable replacement assertions and completes
+its required local gates. See [executed evidence](../plans/migration/evidence/06.5-home-ui.md)
+for the specific correction, actual results and remaining phase scope.
+
+## D1616: Home integration assertion expects a message from a structured platform error
+
+The first Home UI platform integration run passes 1,632 cases and fails the new
+post-revocation `ready()` assertion. Membership refusal, private-state cleanup and
+capability retirement already pass; the final assertion incorrectly expects an
+Error message string although the platform contract throws a structured error
+with `code: unauthenticated`. Preserve the original source and
+`integration-first.log` under `.local/home-ui/`. Assert the actual structured code
+without weakening the refusal or cleanup checks, then rerun the suite.
+
+D1616 resolution: The corrected Home increment preserves the original finding
+and failed evidence, verifies the applicable replacement assertions and completes
+its required local gates. See [executed evidence](../plans/migration/evidence/06.5-home-ui.md)
+for the specific correction, actual results and remaining phase scope.
+
+## D1615: Home destination migration is selected for the wrong runtime
+
+The first Home UI verification attempt stops in database type generation before
+the static graph starts. The disposable local migration run reports `docker exec
+failed`. Review finds migration 0168 classified as shared even though it replaces
+the hosted-only device export/adoption functions from 0153 and names hosted roles.
+Preserve `types-first.log`, the original manifest and migration under
+`.local/home-ui/`. Confirm the exact local SQL rejection, then select the migration
+only for the runtime owning these functions. Do not weaken migration or role checks.
+
+D1615 resolution: The corrected Home increment preserves the original finding
+and failed evidence, verifies the applicable replacement assertions and completes
+its required local gates. See [executed evidence](../plans/migration/evidence/06.5-home-ui.md)
+for the specific correction, actual results and remaining phase scope.
+
 ## D1614: Shared SQL adapter harness omits the new Home operation
 
 The third Home owner static graph completes fourteen of seventeen tasks (four

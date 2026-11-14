@@ -1,5 +1,17 @@
 # Database and platform data boundary
 
+## Mounted Home and destination preferences
+
+BrowserSession owns Home creation/teardown and retires ready capabilities after
+Home session refusal. The page uses cached confirmed budgets and one scoped
+aggregate per published budget snapshot, with explicit error/retry and stale-response
+cleanup. Personal/instance preference storage owns immediate destination choices;
+core validates their routes and preserves unsupported archived values with an
+explained Planner fallback. Hosted 0168 extends private encrypted device capture
+and explicit post-recovery adoption, retaining old omission semantics and refusing
+untrusted extra fields. No live settings change during export/review. See
+[executed UI/recovery evidence](../plans/migration/evidence/06.5-home-ui.md).
+
 ## Scoped Home read ownership
 
 `readHomeDashboard` dispatches `home-dashboard.read` through the existing
@@ -17,7 +29,7 @@ disposal abort work and clear private data immediately. Reopening waits for canc
 transport cleanup, and late replies cannot replace a newer or retired lifetime.
 Existing read-batch admission can coordinate this owner with other scoped reads;
 queue saturation remains an explicit retryable state. Mounted browser composition,
-Home layout and destination settings remain next. See
+Home layout and destination settings are now verified in the UI increment above. See
 [executed evidence](../plans/migration/evidence/06.5-home-ownership.md).
 
 ## Authorized Home aggregate read
@@ -38,8 +50,8 @@ presentation. The strict public boundary rejects invalid limits instead of apply
 the reference repository's internal clamping. No monetary totals, asset contents or
 file credentials are exposed. Raw catalogs and privilege/resource inventories include
 the function. No tables, backup fields or content version change. Platform dispatch,
-scoped read ownership and mounted Home presentation remain the next dependency;
-this SQL/core increment is not a completed dashboard. See
+scoped read ownership and mounted Home presentation now have separate verified
+increments; the original SQL/core evidence remains limited to its dependency scope. See
 [executed evidence](../plans/migration/evidence/06.5-home-read.md).
 
 ## Durable grouped planning boundary

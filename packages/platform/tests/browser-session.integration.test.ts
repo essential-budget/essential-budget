@@ -1545,3 +1545,101 @@ it.each(["EB_MEMBERSHIP_REQUIRED", "EB_UNAUTHENTICATED"] as const)(
     expect(() => controller.ready()).toThrow();
   },
 );
+
+it("constructs Home without another prerequisite read and retires all data after Home membership refusal", async () => {
+  const summary = {
+    recentReceipts: [],
+    recentShoppingLists: [],
+    recentRecipes: [],
+    themes: [],
+    iconSets: [],
+  };
+  let denied = false;
+  const { controller, fetch } = fixture((url) =>
+    authResponse(
+      url,
+      url.includes("/token?")
+        ? authSession()
+        : url.endsWith("/fn_home_dashboard_read")
+          ? denied
+            ? { code: "42501", message: "EB_MEMBERSHIP_REQUIRED" }
+            : summary
+          : readyBootstrap(),
+      url.endsWith("/fn_home_dashboard_read") && denied ? 403 : 200,
+    ),
+  );
+  controller.select(browserConnection);
+  await signedOut(controller);
+  await controller.signIn(password);
+  await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  const ready = controller.ready();
+  expect(ready.home.getSnapshot().status).toBe("idle");
+  expect(
+    fetch.mock.calls.filter(([url]) => url.endsWith("/fn_home_dashboard_read")),
+  ).toHaveLength(0);
+  await ready.home.refresh();
+  expect(ready.home.getSnapshot().summary).toEqual(summary);
+  denied = true;
+  await expect(ready.home.refresh()).rejects.toMatchObject({
+    code: "membership_required",
+  });
+  expect(controller.getSnapshot()).toMatchObject({
+    status: "auth-error",
+    error: { code: "membership_required" },
+  });
+  expect(ready.home.getSnapshot()).toEqual({
+    status: "closed",
+    summary: null,
+    error: null,
+  });
+  expect(ready.budgets.getSnapshot().rows).toEqual([]);
+  expect(() => controller.ready()).toThrow(
+    expect.objectContaining({ code: "unauthenticated" }),
+  );
+  expect(
+    fetch.mock.calls.filter(([url]) => url.endsWith("/fn_home_dashboard_read")),
+  ).toHaveLength(2);
+});
+it("fences a held Home response after switching away from its browser session", async () => {
+  const held = deferredAuth<Response>();
+  let requested = false,
+    homeUrl = "";
+  const { controller } = fixture((url) => {
+    if (url.endsWith("/fn_home_dashboard_read")) {
+      requested = true;
+      homeUrl = url;
+      return held.promise;
+    }
+    return authResponse(
+      url,
+      url.includes("/token?") ? authSession() : readyBootstrap(),
+    );
+  });
+  controller.select(browserConnection);
+  await signedOut(controller);
+  await controller.signIn(password);
+  await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  const home = controller.ready().home;
+  const outcome = expect(home.refresh()).rejects.toMatchObject({
+    code: "cancelled",
+  });
+  await expect.poll(() => requested).toBe(true);
+  controller.disconnect();
+  await outcome;
+  held.resolve(
+    authResponse(homeUrl, {
+      recentReceipts: [],
+      recentShoppingLists: [],
+      recentRecipes: [],
+      themes: [{ id: sessionUser, name: "Synthetic late" }],
+      iconSets: [],
+    }),
+  );
+  await Promise.resolve();
+  expect(home.getSnapshot()).toEqual({
+    status: "closed",
+    summary: null,
+    error: null,
+  });
+  expect(controller.getSnapshot().status).toBe("unselected");
+});

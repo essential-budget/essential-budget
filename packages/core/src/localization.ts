@@ -1,7 +1,10 @@
 import { savedChartPreferencesSchema } from "./chart-preferences.js";
 import { gridLayoutsSchema } from "./grid-preferences.js";
 import { z } from "zod";
-import { fontScaleSchema } from "./display-preferences.js";
+import {
+  fontScaleSchema,
+  budgetDestinationSchema,
+} from "./display-preferences.js";
 import {
   savedPlannerPreferencesSchema,
   plannerHeaderTypeSchema,
@@ -41,6 +44,7 @@ export const preferencesSchema = z.strictObject({
   formatLocale: formatLocaleSchema,
   theme: z.enum(["system", "light", "dark"]),
   fontScale: fontScaleSchema.optional(),
+  budgetDestination: budgetDestinationSchema.optional(),
   gridLayouts: gridLayoutsSchema.optional(),
   plannerPreferences: savedPlannerPreferencesSchema.optional(),
   chartPreferences: savedChartPreferencesSchema.optional(),
@@ -54,6 +58,9 @@ export function captureDevicePreferences(input: unknown) {
   const preferences = preferencesSchema.parse(input);
   return {
     ...preferences,
+    budgetDestination: preferences.budgetDestination ?? {
+      kind: "planner" as const,
+    },
     plannerPreferences: preferences.plannerPreferences ?? {},
     chartPreferences: preferences.chartPreferences ?? {},
     plannerHeaderType: preferences.plannerHeaderType ?? 1,

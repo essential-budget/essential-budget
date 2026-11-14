@@ -17,11 +17,12 @@ export const reportIdSchema = z.enum([
   "receipt-stores",
   "receipt-recap",
 ]);
-const budgetDestinationSchema = z.discriminatedUnion("kind", [
+export const budgetDestinationSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("planner") }),
   z.strictObject({ kind: z.literal("calendar") }),
   z.strictObject({ kind: z.literal("report"), report: reportIdSchema }),
 ]);
+export type BudgetDestination = z.infer<typeof budgetDestinationSchema>;
 /** Absence means unspecified; parsing never fills feature defaults. */
 export const savedDisplayPreferencesSchema = z.union([
   z.strictObject({}),

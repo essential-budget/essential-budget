@@ -56,6 +56,7 @@ const origin = `https://${connection.projectReference}.supabase.co`;
 const rpcNames = z.enum([
   "fn_session_bootstrap",
   "fn_budgets_read",
+  "fn_home_dashboard_read",
   "fn_budget_navigation_read",
   "fn_changes_read",
   "fn_personal_export",
@@ -414,6 +415,7 @@ for (const language of ["en", "es"] as const) {
                 ...JSON.parse(entry[1]),
                 plannerPreferences,
                 chartPreferences,
+                budgetDestination: { kind: "calendar" },
                 plannerHeaderType: 3,
                 maxEventsPerDay: null,
               }),
@@ -596,6 +598,7 @@ for (const language of ["en", "es"] as const) {
               gridLayouts: { budgets: archivedGridLayout },
               plannerPreferences: archivedPlanner,
               chartPreferences: archivedCharts,
+              budgetDestination: { kind: "calendar" },
               plannerHeaderType: 3,
               maxEventsPerDay: null,
             }
@@ -884,6 +887,7 @@ for (const language of ["en", "es"] as const) {
                       ],
                     },
                   },
+                  budgetDestination: { kind: "calendar" },
                   plannerHeaderType: 3,
                   maxEventsPerDay: null,
                 },
@@ -1050,6 +1054,7 @@ test("personal export retries a transient capture refusal, then cancels the nati
       begin.data.operation === "begin" &&
       begin.data.devicePreferences,
   ).toMatchObject({
+    budgetDestination: { kind: "planner" },
     chartPreferences: {},
     plannerPreferences: {},
     plannerHeaderType: 1,

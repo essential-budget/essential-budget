@@ -7298,5 +7298,41 @@
   "packages/platform/tests/home-dashboard-session.integration.test.ts": {
     "kind": "test",
     "reason": "Home read lifecycle, explicit failures, stale results, shared admission and private-state cleanup"
+  },
+  "packages/core/src/home-navigation.ts": {
+    "kind": "pure",
+    "reason": "Validated Home budget destination routes with explicit preserved later-feature fallback"
+  },
+  "packages/core/tests/home-navigation.unit.test.ts": {
+    "kind": "test",
+    "reason": "Supported and deferred Home destinations, strict input and effective device capture"
+  },
+  "scripts/tests/home-destination-preferences.database.test.ts": {
+    "kind": "test",
+    "reason": "Home destination export/adoption compatibility and malformed boundary checks"
+  },
+  "supabase/migrations/0168_home_destination_preferences.sql": {
+    "kind": "effect",
+    "reason": "Existing hosted encrypted device capture and explicit recovery adoption include Home destinations"
+  },
+  "apps/web/src/home/BudgetClickSettingsModal.tsx": {
+    "kind": "component",
+    "reason": "Retained immediate destination settings with scoped persistence and Ionic selection rollback"
+  },
+  "apps/web/src/home/ReadyHome.tsx": {
+    "kind": "component",
+    "reason": "Retained Home cards bound to scoped read state, bootstrap budgets, navigation and honest later-feature availability"
+  },
+  "apps/web/tests/home-settings.component.test.tsx": {
+    "kind": "test",
+    "reason": "Retained immediate destination labels, single writes, storage failure rollback and archived choices"
+  },
+  "apps/web/tests/home.component.test.tsx": {
+    "kind": "test",
+    "reason": "Mounted Home cards, scoped loading/retry, current budget filtering and saved navigation"
+  },
+  "scripts/browser/home.spec.ts": {
+    "kind": "test",
+    "reason": "Built Home dashboard, saved destination, storage failure and session retirement browser verification."
   }
 }

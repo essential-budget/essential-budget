@@ -20,7 +20,7 @@ Choose **Verify backups**. After verification, review the number of budgets,
 records and images. You can independently choose whether to use saved settings,
 notification preferences and the backup's device preferences. Leave an option
 unchecked to keep its current value. Device preferences include language,
-regional format, appearance, text size, grid layouts, Planner choices and report
+regional format, appearance, text size, grid layouts, where budgets open, Planner choices and report
 choices. Restored account filters follow the selected budget backups. References
 to removed accounts stay inactive.
 

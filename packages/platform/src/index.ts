@@ -825,3 +825,8 @@ export {
   type HomeDashboardSession,
 } from "./home-dashboard-session.js";
 export { type HomeDashboardResult } from "@essential-budget/core";
+export {
+  budgetDestinationSchema,
+  homeBudgetLink,
+  type BudgetDestination,
+} from "@essential-budget/core";

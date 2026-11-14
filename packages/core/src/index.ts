@@ -308,3 +308,8 @@ export {
 export * from "./flow-account-replacement.js";
 export * from "./flow-account-replacement-intent.js";
 export * from "./home-dashboard.js";
+export {
+  budgetDestinationSchema,
+  type BudgetDestination,
+} from "./display-preferences.js";
+export { homeBudgetLink } from "./home-navigation.js";

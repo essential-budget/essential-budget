@@ -1003,6 +1003,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0167_home_dashboard.sql",
       "sha256": "e73795f62e44d9ce6524bfa45082fe878ef073b7bd64cd496b127f0fd8433728"
+    },
+    {
+      "id": "0168_home_destination_preferences",
+      "scope": "hosted",
+      "file": "supabase/migrations/0168_home_destination_preferences.sql",
+      "sha256": "3d122fbc226eda6f8c77bc036be4c574c04bf1ab1b8762262c9562228c7c491c"
     }
   ]
 }

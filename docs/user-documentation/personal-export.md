@@ -11,7 +11,7 @@ you can retrieve the passphrase without this device. Keep it separately from the
 export; losing it prevents recovery of that encrypted copy.
 
 Optionally include this device's language, regional format, appearance, text
-size, grid layouts, Planner choices and report choices. This choice copies
+size, grid layouts, where budgets open, Planner choices and report choices. This choice copies
 preferences into the export without changing them.
 Select **Create encrypted export** and wait for verification, then select
 **Save encrypted export** within one minute. If the offer expires or preparation

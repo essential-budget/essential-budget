@@ -2,6 +2,34 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  homeBudgetSettings: "Budget Click Destination",
+  homeBudgetPrompt: "When clicking a budget, navigate to:",
+  homePlannerGrid: "Planner Grid",
+  homePlannerCalendar: "Planner Calendar",
+  homeCharts: "Charts",
+  homeChartPrompt: "Chart to display:",
+  homeDestinationUnavailable:
+    "Your saved destination is not available yet. Budgets open in Planner Grid until you choose another destination.",
+  homeRecentReceipts: "Recent Receipts",
+  homeRecentShoppingLists: "Recent Shopping Lists",
+  homeRecentRecipes: "Recent Recipes",
+  homeThemes: "Themes",
+  homeIconSets: "Icon Sets",
+  homeNotifications: "Notifications",
+  homeNoReceipts: "No receipts yet",
+  homeNoShoppingLists: "No shopping lists yet",
+  homeNoRecipes: "No recipes yet",
+  homeNoThemes: "No themes yet",
+  homeNoIconSets: "No icon sets yet",
+  homeReceipt: "Receipt",
+  homeLaterFeature: "This feature will be available in a future update.",
+  homeReceiptsHelp: "Your most recent receipts will appear here.",
+  homeShoppingListsHelp: "Your most recent shopping lists will appear here.",
+  homeRecipesHelp: "Your most recent recipes will appear here.",
+  homeThemesHelp: "Your saved themes will appear here.",
+  homeIconSetsHelp: "Your saved icon sets will appear here.",
+  homeNotificationsHelp:
+    "Updates will appear here when notifications are available.",
   reportExportTitle: "Export Report",
   reportExportFormat: "File format",
   reportExportWorkbook: "Excel workbook (.xlsx)",
@@ -1137,7 +1165,7 @@ export const commonEn = {
   restoreNotifications:
     "Use notification preferences from the personal backup.",
   restoreDevice:
-    "Use this backup’s language, regional format, appearance, text size, grid layouts, Planner choices, and report choices on this device.",
+    "Use this backup’s language, regional format, appearance, text size, grid layouts, where budgets open, Planner choices, and report choices on this device.",
   restoreConfirm: "Restore selected backups",
   restoreSubmitting: "Submitting your restore…",
   restoreChecking: "Checking restore progress…",
@@ -1158,7 +1186,7 @@ export const commonEn = {
     "Includes your saved settings, themes, icons, product information, and notifications. Budget data requires a separate budget backup.",
   personalExportSheetTitle: "Personal export recovery sheet",
   personalExportDevice:
-    "Include this device’s language, regional format, appearance, text size, grid layouts, Planner choices, and report choices.",
+    "Include this device’s language, regional format, appearance, text size, grid layouts, where budgets open, Planner choices, and report choices.",
   personalExportCreate: "Create encrypted export",
   personalExportPreparing: "Preparing and verifying your encrypted export…",
   personalExportSending: "Sending the download to your browser…",
@@ -1374,6 +1402,35 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  homeBudgetSettings: "Destino al pulsar un presupuesto",
+  homeBudgetPrompt: "Al pulsar un presupuesto, ir a:",
+  homePlannerGrid: "Tabla del Planificador",
+  homePlannerCalendar: "Calendario del Planificador",
+  homeCharts: "Gráficos",
+  homeChartPrompt: "Gráfico que se mostrará:",
+  homeDestinationUnavailable:
+    "Tu destino guardado aún no está disponible. Los presupuestos se abren en la tabla del Planificador hasta que elijas otro destino.",
+  homeRecentReceipts: "Recibos recientes",
+  homeRecentShoppingLists: "Listas de compras recientes",
+  homeRecentRecipes: "Recetas recientes",
+  homeThemes: "Temas",
+  homeIconSets: "Conjuntos de iconos",
+  homeNotifications: "Notificaciones",
+  homeNoReceipts: "Aún no hay recibos",
+  homeNoShoppingLists: "Aún no hay listas de compras",
+  homeNoRecipes: "Aún no hay recetas",
+  homeNoThemes: "Aún no hay temas",
+  homeNoIconSets: "Aún no hay conjuntos de iconos",
+  homeReceipt: "Recibo",
+  homeLaterFeature:
+    "Esta función estará disponible en una actualización futura.",
+  homeReceiptsHelp: "Tus recibos más recientes aparecerán aquí.",
+  homeShoppingListsHelp: "Tus listas de compras más recientes aparecerán aquí.",
+  homeRecipesHelp: "Tus recetas más recientes aparecerán aquí.",
+  homeThemesHelp: "Tus temas guardados aparecerán aquí.",
+  homeIconSetsHelp: "Tus conjuntos de iconos guardados aparecerán aquí.",
+  homeNotificationsHelp:
+    "Las novedades aparecerán aquí cuando las notificaciones estén disponibles.",
   reportExportTitle: "Exportar informe",
   reportExportFormat: "Formato de archivo",
   reportExportWorkbook: "Libro de Excel (.xlsx)",
@@ -2533,7 +2590,7 @@ export const commonEs = {
   restoreNotifications:
     "Usar las preferencias de notificación de la copia personal.",
   restoreDevice:
-    "Usar el idioma, formato regional, apariencia, tamaño de texto, diseño de tablas y opciones del Planificador y de informes de esta copia en este dispositivo.",
+    "Usar el idioma, formato regional, apariencia, tamaño de texto, diseño de tablas, destino al abrir presupuestos y opciones del Planificador y de informes de esta copia en este dispositivo.",
   restoreConfirm: "Restaurar copias seleccionadas",
   restoreSubmitting: "Enviando tu restauración…",
   restoreChecking: "Consultando el progreso de la restauración…",
@@ -2554,7 +2611,7 @@ export const commonEs = {
     "Incluye tus ajustes guardados, temas, iconos, información de productos y notificaciones. Los datos de presupuestos requieren una copia de seguridad aparte.",
   personalExportSheetTitle: "Hoja de recuperación de la exportación personal",
   personalExportDevice:
-    "Incluir el idioma, formato regional, apariencia, tamaño de texto, diseño de tablas y opciones del Planificador y de informes de este dispositivo.",
+    "Incluir el idioma, formato regional, apariencia, tamaño de texto, diseño de tablas, destino al abrir presupuestos y opciones del Planificador y de informes de este dispositivo.",
   personalExportCreate: "Crear exportación cifrada",
   personalExportPreparing: "Preparando y verificando tu exportación cifrada…",
   personalExportSending: "Enviando la descarga a tu navegador…",

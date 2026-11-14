@@ -41,6 +41,12 @@
     margin-inline-end: 0.75rem;
   }
 
+  .home-card-unavailable {
+    margin: 0.25rem 0.5rem 0.75rem;
+    color: var(--ion-text-color);
+    font-size: 0.875em;
+  }
+
   ion-card-content {
     display: flex;
     flex-direction: column;
@@ -83,7 +89,7 @@
 @container (width < 16rem) {
   .home-page .home-cards-grid .home-card .card-header ion-card-title {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
 
   .home-card .card-title-group {
@@ -92,6 +98,7 @@
 
   .home-card .card-header .card-header-settings {
     grid-column: 2;
+    justify-self: end;
     margin: 0;
   }
 

@@ -21,6 +21,7 @@ describe("localization contracts", () => {
     const base = { language: "en", formatLocale: "en-US", theme: "system" };
     expect(captureDevicePreferences(base)).toEqual({
       ...base,
+      budgetDestination: { kind: "planner" },
       chartPreferences: {},
       plannerPreferences: {},
       plannerHeaderType: 1,
@@ -33,6 +34,7 @@ describe("localization contracts", () => {
     });
     const explicit = {
       ...base,
+      budgetDestination: { kind: "report", report: "receipt-recap" },
       chartPreferences: chartPreferencesFixture(),
       plannerPreferences: {
         version: 1,

@@ -1,3 +1,7 @@
+import {
+  createHomeDashboardSession,
+  type HomeDashboardSession,
+} from "./home-dashboard-session.js";
 import { createReadBatches } from "./read-batches.js";
 import {
   createBrowserReportExportWorker,
@@ -173,6 +177,7 @@ export function createBrowserSession(
   let personalExport:
     ReturnType<typeof createPersonalExportSession> | undefined;
   let budgets: BudgetCollection | undefined;
+  let home: HomeDashboardSession | undefined;
   let budgetNavigation: BudgetNavigationSession | undefined;
   let budgetEntry: BudgetEntrySession | undefined;
   let budgetAccounts: BudgetAccountSession | undefined;
@@ -190,6 +195,7 @@ export function createBrowserSession(
   let identity: AuthIdentity | null = null;
   let unsubscribeAuth = () => {};
   let unsubscribeBootstrap = () => {};
+  let unsubscribeHome = () => {};
   let closed = false;
   let signingOut: Promise<void> | undefined;
 
@@ -199,6 +205,10 @@ export function createBrowserSession(
     events.dispatchEvent(new Event("change"));
   }
   function clearData() {
+    unsubscribeHome();
+    unsubscribeHome = () => {};
+    home?.dispose();
+    home = undefined;
     budgetOccurrences?.dispose();
     budgetOccurrences = undefined;
     budgetFlows?.dispose();
@@ -416,6 +426,30 @@ export function createBrowserSession(
           return;
         }
         if (snapshot.status === "ready" && !budgets && data) {
+          home = createHomeDashboardSession({
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            data,
+            readBatches,
+          });
+          const selectedHome = home;
+          unsubscribeHome = selectedHome.subscribe(() => {
+            if (
+              closed ||
+              home !== selectedHome ||
+              bootstrap !== currentBootstrap
+            )
+              return;
+            const current = selectedHome.getSnapshot();
+            if (current.status === "denied" && current.error) {
+              clearData();
+              publish({
+                status: "auth-error",
+                connection,
+                error: current.error,
+              });
+            }
+          });
           budgetEntry = createBudgetEntrySession({
             readBatches,
             beforeRead: async () => {
@@ -975,6 +1009,7 @@ export function createBrowserSession(
         !personalImages ||
         !personalExport ||
         !budgets ||
+        !home ||
         !budgetNavigation ||
         !budgetEntry ||
         !budgetAccounts ||
@@ -994,6 +1029,7 @@ export function createBrowserSession(
         personalExport,
         personalArchive,
         budgets,
+        home,
         budgetNavigation,
         budgetEntry,
         budgetAccounts,

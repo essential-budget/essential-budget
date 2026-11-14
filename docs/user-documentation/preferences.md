@@ -41,3 +41,7 @@ On narrower screens or with larger text, some budget actions move into
 **More Options**. Open it to reach those actions. Actions you cannot use remain
 disabled. Choose an action to open its screen, or press Escape or select **Close**
 to return to the toolbar.
+
+On the [Home dashboard](home.md), the gear on the Budgets card chooses where a
+budget opens. That choice saves immediately and can accompany device preferences
+in your encrypted personal export.

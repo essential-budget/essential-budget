@@ -5,6 +5,7 @@ export default defineConfig({
     "pwa-gateway.spec.ts",
     "pwa-runtime.spec.ts",
     "onboarding.spec.ts",
+    "home.spec.ts",
     "budget-forms.spec.ts",
     "budget-disposal.spec.ts",
     "budget-grid.spec.ts",

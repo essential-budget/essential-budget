@@ -16,6 +16,7 @@ import {
   type SavedPlannerPreferences,
   type SavedChartPreferences,
   type Preferences,
+  type BudgetDestination,
   type PreviewLocale,
   UiError,
 } from "@essential-budget/platform";
@@ -174,6 +175,8 @@ export async function createLocaleSession(options: SessionOptions) {
       }
     },
     saveBudgetGrid: (layout: BudgetGridLayout) => saveGrid("budgets", layout),
+    saveBudgetDestination: (budgetDestination: BudgetDestination) =>
+      savePresentation({ ...preferences, budgetDestination }),
     saveAccountGrid: (layout: AccountGridLayout) =>
       saveGrid("accounts", layout),
     saveFlowGrid: (layout: FlowGridLayout) => saveGrid("flows", layout),

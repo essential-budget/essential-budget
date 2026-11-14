@@ -1,5 +1,51 @@
 # Migration session checkpoint
 
+## Mounted Home verified; continue balance notifications (2026-11-14)
+
+Based on **d94de10a**, branch **feature/schedule-timing**. Active phase remains
+**06.5 Home and shared settings**. Versions are **0.0.136 / 0167 / 0168**, backup
+content version 3. [Executed evidence](evidence/06.5-home-ui.md) records the complete
+Home composition, retained seven cards, saved destinations, archive compatibility,
+browser lifetime checks, visual review and current quality gates. D1615-D1625 close
+with original findings/logs/sources preserved. D1605/D1437 and unrelated findings
+remain open. Next unused defect ID is **D1626**.
+
+**Exact next action:** audit the existing committed occurrence/transaction/resolution
+owner and receipt contracts against the retained balance-change notification hook
+and its mount tests. Implement a 500 ms settling window that retains earliest-before
+and latest-after values per account, filters to the caller's confirmed actions and
+active budget, suppresses empty/net-zero batches and displays a translated 4-second
+medium toast. Capture budget/currency and account labels at the correct lifetime;
+derive financial facts only from authoritative committed receipts and validated
+original intent, with safe integer checks. Deduplicate exact replay and clear timers,
+subscriptions and queued feedback on budget/session retirement. Do not restore
+row-bearing Broadcast payloads. Receipt and bank sources keep phases 08/09.
+
+Then complete the personal-settings audit against the retained settings page and
+T0618/T0978/T0992/T1053. Preserve supported layout and interactions, account for
+explicitly removed commercial/community features, and leave honest placeholders
+only where a later numbered phase owns the feature. Continue the website/PWA track
+without asking for existing authorization; GCP and deferred desktop checks are
+not blockers.
+
+Home now composes its scoped read owner in BrowserSession. It uses bootstrap budget
+rows, refreshes one aggregate per published budget snapshot, clears summaries on
+route departure and retires all financial capabilities after session refusal.
+Foreground convergence remains independent. Current report destinations and Planner
+routes are validated centrally. Unsupported archived report destinations remain
+saved and use an explained Planner fallback. Settings save only once per action,
+restore the prior radio on storage failure and return focus after dismissal.
+
+Hosted migration 0168 extends the existing hosted export/adoption helpers. Old
+captures preserve omission semantics; current captures include effective Planner
+defaults. No live settings are silently changed by export or review. The completed
+browser recovery journeys use actual disposable SQL, encrypted Workers and images,
+not a fresh hosted deployment or packaged desktop runtime.
+
+Keep verification sequential, observe actual exits, bind pure hashes immediately,
+preserve failures and retire committed one-shot scripts. No hosted credentials were
+used. No whole mixed-platform or release acceptance is inferred.
+
 ## Home platform owner verified; continue retained Home UI (2026-11-14)
 
 Based on **8416ad44**, branch **feature/schedule-timing**. **Active phase is 06.5**.

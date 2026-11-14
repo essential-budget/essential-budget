@@ -1,5 +1,17 @@
 # Engineering inventory
 
+## Phase 06.5 mounted Home ownership
+
+`home-navigation.ts` is a pure schema/route boundary with unit-only per-file 100%
+coverage. BrowserSession composes the existing Home effect owner; `ReadyHome`,
+`HomeCard` and `BudgetClickSettingsModal` retain presentation and lifecycle effects.
+The locale session owns persistence; the inferred destination type and device
+capture schema stay in core. Hosted 0168 owns export/adoption SQL and adds no table
+or dependency. Source inventory: 1,834 entries, including 297 fully covered pure
+files. Component, SQL, browser, visual and mutation evidence is in
+[the Home increment](../plans/migration/evidence/06.5-home-ui.md). Balance notifications
+and remaining personal settings continue in this phase.
+
 ## Durable grouped planning ownership in 06.4
 
 Inventory contains **1,817 handwritten files**, including **295 pure files** at
@@ -3918,8 +3930,8 @@ icon/icon-button rendering, home card, inline empty/loading states, settings
 card/table-of-contents layout, selection list and standard modal presentation.
 `apps/web/src/components/`, `home/`, `theme/` and the adjacent page/modal SASS
 hold the presentation. Full feature data, search/overflow consumers, custom
-assets and notification consumers retain their phase owners. Home cards run
-in the synthetic fixture until their real data dependencies are implemented.
+assets and notification consumers retain their phase owners. Home cards were initially exercised
+in the synthetic fixture; mounted 06.5 behavior is now recorded in the Home increment above.
 
 `LocaleProvider` and the existing locale session remain the only owners of
 committed preferences. The schema adds optional bounded `fontScale` while old

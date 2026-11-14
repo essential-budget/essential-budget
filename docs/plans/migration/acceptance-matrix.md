@@ -1,5 +1,17 @@
 # Acceptance and evidence matrix
 
+The [mounted Home dashboard and destinations](evidence/06.5-home-ui.md) now use
+scoped summaries, retained cards and immediate per-device preferences. Encrypted
+capture and explicit recovery adoption preserve the saved destination. Verified
+checks include **3,307 units**, **297 pure files at four-metric 100%**, **1,633 platform
+integrations**, **94 SQL cases**, **98 components**, **22 current browser cases**,
+retained visual comparisons and **twenty mutation smoke cases**. D1615-D1625 close
+with original findings and failed evidence preserved. Versions are **0.0.136 /
+0167 / 0168**, backup content version 3 unchanged. **06.5 remains active**: continue
+own committed balance-change notifications, then remaining personal settings and
+the website/PWA dependencies. No whole acceptance row advances; GCP/desktop remain
+nonblocking.
+
 The [Home platform owner](evidence/06.5-home-ownership.md) now validates scoped
 reads, publishes immutable summaries and clears private state on cancellation,
 permission loss or lifetime retirement. All **3,303 units**, **296 pure files at

@@ -28,6 +28,7 @@ const origin = `https://${connection.projectReference}.supabase.co`;
 const rpcName = z.enum([
   "fn_session_bootstrap",
   "fn_budgets_read",
+  "fn_home_dashboard_read",
   "fn_budget_navigation_read",
   "fn_changes_read",
   "fn_recovery_key_read",

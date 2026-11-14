@@ -24,12 +24,13 @@ interface HomeCardItem {
   icon?: string;
 
   sublabel?: string;
+  disabled?: boolean;
 }
 
 interface HomeCardProps {
   title: string;
   icon: string;
-  count: number;
+  count?: number;
   items: HomeCardItem[] | null;
   emptyTitle: string;
   emptyMessage: string;
@@ -38,6 +39,7 @@ interface HomeCardProps {
   ariaLabel: string;
 
   onSettingsClick?: () => void;
+  settingsLabel?: string;
 
   emptyActionLabel?: string;
 
@@ -47,6 +49,8 @@ interface HomeCardProps {
   errorMessage?: string;
 
   onRetry?: () => void;
+  disabledMessage?: string;
+  notice?: string;
 }
 
 const HomeCard: FC<HomeCardProps> = ({
@@ -60,11 +64,14 @@ const HomeCard: FC<HomeCardProps> = ({
   onHeaderClick,
   ariaLabel,
   onSettingsClick,
+  settingsLabel,
   emptyActionLabel,
   onEmptyAction,
   errorTitle,
   errorMessage,
   onRetry,
+  disabledMessage,
+  notice,
 }) => {
   const { t } = useTranslation();
   const isLoading = items === null;
@@ -78,28 +85,43 @@ const HomeCard: FC<HomeCardProps> = ({
           <Icon ionIcon={icon} className="card-header-icon" />
           <div className="card-title-group">
             <span className="card-title-text">{title}</span>
-            <IonBadge color="medium" className="card-title-badge">
-              {count}
-            </IonBadge>
+            {count !== undefined && (
+              <IonBadge color="medium" className="card-title-badge">
+                {count}
+              </IonBadge>
+            )}
           </div>
           {onSettingsClick && (
             <IconButton
               ionIcon={settingsOutline}
               className="card-header-settings"
-              onClick={onSettingsClick}
-              ariaLabel={t("preferences")}
+              onClick={(event) => {
+                // Pointer activation must give the modal a return target on every engine.
+                event.currentTarget.focus();
+                onSettingsClick();
+              }}
+              ariaLabel={settingsLabel ?? t("preferences")}
             />
           )}
           <IconButton
             ionIcon={chevronForwardOutline}
             className="card-header-arrow"
             onClick={onHeaderClick}
+            disabled={Boolean(disabledMessage)}
             ariaLabel={ariaLabel}
           />
         </IonCardTitle>
       </IonCardHeader>
       <IonCardContent>
         <div className="card-content-wrapper">
+          {disabledMessage && (
+            <p className="home-card-unavailable">{disabledMessage}</p>
+          )}
+          {notice && (
+            <p role="status" className="home-card-unavailable">
+              {notice}
+            </p>
+          )}
           {hasError ? (
             <EmptyListMessage
               title={errorTitle ?? t("couldNotLoad")}
@@ -125,7 +147,12 @@ const HomeCard: FC<HomeCardProps> = ({
           ) : (
             <IonList lines="full">
               {items?.map((item) => (
-                <IonItem key={item.id} button onClick={() => onItemClick(item)}>
+                <IonItem
+                  key={item.id}
+                  button
+                  disabled={Boolean(disabledMessage) || item.disabled === true}
+                  onClick={() => onItemClick(item)}
+                >
                   {item.icon && (
                     <Icon
                       ionIcon={item.icon}
