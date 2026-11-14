@@ -107,6 +107,20 @@ import { DisposableDatabase } from "../../packages/feasibility/src/disposable-da
 import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
 import { fixture, claims, id, json, budget } from "./mutation-fixture.js";
+import {
+  seed as batchSeed,
+  request as batchRequest,
+  financial as batchFinancial,
+} from "./occurrence-group-fixture.js";
+import {
+  occurrenceBatchCommandSchema,
+  occurrenceBatchResultSchema,
+} from "../../packages/core/src/occurrence-batch.js";
+import {
+  occurrenceBatchIntent,
+  occurrenceBatchIntentCommand,
+  matchesOccurrenceBatchIntent,
+} from "../../packages/core/src/occurrence-batch-intent.js";
 
 let database: DisposableDatabase;
 beforeAll(async () => {
@@ -169,6 +183,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "occurrence.mutate": "fn_occurrence_mutate",
           "occurrence-save.mutate": "fn_occurrence_save",
           "occurrence-move.mutate": "fn_occurrence_move",
+          "occurrence-batch.mutate": "fn_occurrence_batch",
           "resolution.mutate": "fn_resolution_mutate",
           "history-deletion.mutate": "fn_history_delete",
           "job.read": "fn_job_read",
@@ -2499,5 +2514,158 @@ it("runs every shared data method against actual committed SQL and independent f
     'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE request_id='${id(30802)}'))`),
     ),
   ).toEqual({ live: 0, accounts: 0, owner: id(1), receipts: 1 });
+
+  // Give the shared grouped fixture its own synthetic identity namespace.
+  const batchNamespace = (value: string) =>
+    value.replaceAll("00000000-0000-4000-8000-", "10000000-0000-4000-8000-");
+  const batchBudget = batchNamespace(budget);
+  await database.sql(`BEGIN;
+    INSERT INTO public.budgets(id,name,currency) VALUES('${batchBudget}','Synthetic grouped planning recovery','USD');
+    INSERT INTO public.budget_access(budget_id,user_id,role) VALUES('${batchBudget}','${id(1)}','owner');
+    INSERT INTO public.scope_revisions(kind,id) VALUES('budget','${batchBudget}');
+    ${batchNamespace(batchSeed)} COMMIT;`);
+  const batchOriginal = await adapter.readBudgetOccurrences(session, {
+    budgetId: batchBudget,
+  });
+  const batchCommand = occurrenceBatchCommandSchema.parse(
+    JSON.parse(batchNamespace(JSON.stringify(batchRequest))),
+  );
+  const batchIntent = occurrenceBatchIntent(batchCommand, batchOriginal);
+  const batchFinancialBefore = JSON.parse(
+    await database.sql(`SELECT ${batchFinancial}`),
+  );
+  const batchLifetime = new AbortController();
+  const batchStorage = memoryStorage();
+  const batchJournal = createBrowserOccurrenceJournal(
+    batchStorage,
+    { instance: session.instanceId, user: session.userId },
+    batchBudget,
+  );
+  const batchOwner = createBudgetOccurrenceCollection({
+    context: session,
+    lifetime: batchLifetime.signal,
+    journal: batchJournal,
+    initial: { budgetId: batchBudget, permission: "owner", scopeRevision: 0 },
+    data: {
+      ...adapter,
+      async mutateOccurrenceBatch(context, command, options) {
+        expect(batchJournal.read()).toEqual([batchIntent]);
+        expect(command).toEqual(batchCommand);
+        expect(command).not.toHaveProperty("baseline");
+        await adapter.mutateOccurrenceBatch(context, command, options);
+        throw platformError("transport_outcome_unknown");
+      },
+    },
+  });
+  let recoveredBatch:
+    ReturnType<typeof createBudgetOccurrenceCollection> | undefined;
+  try {
+    await batchOwner.refresh();
+    await expect(batchOwner.mutate(batchIntent)).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    expect(batchOwner.getSnapshot().data).toEqual(batchOriginal);
+    expect(batchOwner.getSnapshot().presentation?.committed).toEqual([]);
+    expect(batchJournal.read()).toEqual([batchIntent]);
+    batchOwner.dispose();
+
+    const committedBatch = await adapter.readBudgetOccurrences(session, {
+      budgetId: batchBudget,
+    });
+    expect(committedBatch.scopeRevision).toBe(1);
+    const firstTarget = batchCommand.changes[0]!;
+    const laterCommand = occurrenceBatchCommandSchema.parse({
+      ...batchCommand,
+      requestId: batchNamespace(id(801)),
+      expectedScopeRevision: 1,
+      changes: [
+        {
+          ...firstTarget,
+          expectedFlowVersion: 2,
+          expectedVersion: 2,
+          patch: { amount: { operation: "set", value: 11001 } },
+        },
+      ],
+    });
+    const laterIntent = occurrenceBatchIntent(laterCommand, committedBatch);
+    const laterReceipt = await adapter.mutateOccurrenceBatch(
+      session,
+      laterCommand,
+    );
+    expect(matchesOccurrenceBatchIntent(laterIntent, laterReceipt)).toBe(true);
+
+    const recoveredJournal = createBrowserOccurrenceJournal(
+      batchStorage,
+      { instance: session.instanceId, user: session.userId },
+      batchBudget,
+    );
+    recoveredBatch = createBudgetOccurrenceCollection({
+      context: session,
+      lifetime: batchLifetime.signal,
+      journal: recoveredJournal,
+      initial: { budgetId: batchBudget, permission: "owner", scopeRevision: 0 },
+      data: {
+        ...adapter,
+        async mutateOccurrenceBatch(context, command, options) {
+          expect(command).toEqual(occurrenceBatchIntentCommand(batchIntent));
+          return adapter.mutateOccurrenceBatch(context, command, options);
+        },
+      },
+    });
+    await recoveredBatch.refresh();
+    const newer = recoveredBatch.getSnapshot().data;
+    expect(newer?.scopeRevision).toBe(2);
+    expect(recoveredBatch.getSnapshot().presentation?.pending).toEqual([]);
+    expect(recoveredJournal.read()).toEqual([batchIntent]);
+    const originalReceipt = occurrenceBatchResultSchema.parse(
+      await recoveredBatch.retry(batchIntent.requestId),
+    );
+    expect(matchesOccurrenceBatchIntent(batchIntent, originalReceipt)).toBe(
+      true,
+    );
+    expect(originalReceipt.scopeRevision).toBe(1);
+    expect(recoveredJournal.read()).toEqual([]);
+    expect(recoveredBatch.getSnapshot().data).toEqual(newer);
+    expect(recoveredBatch.getSnapshot().presentation?.committed).toEqual([]);
+    await recoveredBatch.refresh();
+    expect(recoveredBatch.getSnapshot().data).toEqual(newer);
+    expect(
+      newer?.changes.find((row) => row.scheduleId === firstTarget.scheduleId),
+    ).toMatchObject({
+      amount: 11001,
+      version: 3,
+      name: "Synthetic original",
+      description: "Keep note",
+      paidDate: "2026-01-05",
+    });
+    expect(newer?.accounts).toEqual(batchOriginal.accounts);
+    expect(newer?.openTransactions).toEqual(batchOriginal.openTransactions);
+    expect(newer?.history).toEqual(batchOriginal.history);
+    await expect(
+      adapter.mutateOccurrenceBatch(session, {
+        ...batchCommand,
+        requestId: batchNamespace(id(802)),
+      }),
+    ).rejects.toMatchObject({ code: "version_conflict" });
+    expect(JSON.parse(await database.sql(`SELECT ${batchFinancial}`))).toEqual(
+      batchFinancialBefore,
+    );
+    expect(
+      JSON.parse(
+        await database.sql(`SELECT jsonb_build_object(
+      'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE scope_id='${batchBudget}'),
+      'versions',(SELECT jsonb_agg(version ORDER BY id) FROM public.flows WHERE budget_id='${batchBudget}'),
+      'original',(SELECT result FROM public.mutation_receipts WHERE request_id='${batchCommand.requestId}'))`),
+      ),
+    ).toEqual({
+      receipts: 2,
+      versions: [3, 2, 1, 1],
+      original: originalReceipt,
+    });
+  } finally {
+    batchLifetime.abort();
+    batchOwner.dispose();
+    recoveredBatch?.dispose();
+  }
   scope.clear();
 });

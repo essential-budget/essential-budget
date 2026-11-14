@@ -1,3 +1,4 @@
+import type { OccurrenceCommand } from "./occurrence-changes.js";
 import { dateOnlySchema } from "./primitives.js";
 import { dateRangeSchema } from "./dates.js";
 import { projectReportOccurrences } from "./report-occurrences.js";
@@ -28,6 +29,28 @@ function replaceNewer<Row extends { id: string; version: number }>(
   row: Row,
 ): void {
   if (row.version > (rows.get(row.id)?.version ?? 0)) rows.set(row.id, row);
+}
+
+/** Apply planning overrides only to calculation inputs while retaining payment context. */
+function patchedDraft(
+  target: Pick<OccurrenceChange, "flowId" | "scheduleId" | "position">,
+  previous: OccurrenceChange | undefined,
+  patch: Extract<OccurrenceCommand, { command: "occurrence.update" }>["patch"],
+): OccurrenceChange {
+  const fields: Record<string, unknown> = {
+    flowId: target.flowId,
+    scheduleId: target.scheduleId,
+    position: target.position,
+    transactions: previous?.transactions ?? [],
+    actualAmount: null,
+    ...previous,
+  };
+  for (const [field, action] of Object.entries(patch)) {
+    if (action === undefined) continue;
+    if (action.operation === "inherit") delete fields[field];
+    else fields[field] = action.value;
+  }
+  return occurrenceChangeSchema.parse(fields);
 }
 
 /** One shared receipt/draft assembly for Planner and report calculation. */
@@ -125,6 +148,14 @@ function prepareOccurrencePresentation(
     calculation.current.changes.map((row) => [key(row), row]),
   );
   for (const { command } of visible.pending) {
+    if (command.command === "occurrence.batchUpdate") {
+      for (const target of command.changes)
+        drafts.set(
+          key(target),
+          patchedDraft(target, drafts.get(key(target)), target.patch),
+        );
+      continue;
+    }
     if (command.command === "occurrence.move") {
       for (const move of command.moves) {
         const previous = drafts.get(key(move));
@@ -158,18 +189,8 @@ function prepareOccurrencePresentation(
       actualAmount: null,
     };
     let next = paymentContext;
-    if (command.command === "occurrence.update") {
-      const fields: Record<string, unknown> = {
-        ...paymentContext,
-        ...previous,
-      };
-      for (const [field, action] of Object.entries(command.patch)) {
-        if (action === undefined) continue;
-        if (action.operation === "inherit") delete fields[field];
-        else fields[field] = action.value;
-      }
-      next = occurrenceChangeSchema.parse(fields);
-    }
+    if (command.command === "occurrence.update")
+      next = patchedDraft(command, previous, command.patch);
     drafts.set(key(command), next);
   }
   return {

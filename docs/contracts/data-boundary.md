@@ -1,5 +1,24 @@
 # Database and platform data boundary
 
+## Durable grouped planning boundary
+
+`mutateOccurrenceBatch` dispatches `occurrence-batch.mutate` to
+`public.fn_occurrence_batch`. The adapter validates the strict command and correlated
+receipt; the existing occurrence owner additionally verifies pinned originals,
+stable IDs/timestamps and every untouched field before accepting a whole group.
+Malformed or partial dispatched replies remain uncertain. Recovery reuses the
+unchanged original command, even when the current complete read is newer.
+
+The existing version-1 occurrence journal stores the complete original intent before
+dispatch, scoped to instance/user/budget. Same-budget complete-revision writes
+serialize. Draft amount/rank/date overrides affect calculation inputs only and
+retain actual payments; changed originals suppress the whole draft. Committed
+receipts remain separate from complete read snapshots until an authoritative
+refresh. Older replay cannot replace a newer read. Definitive permission loss
+retires presentation and recovery state. Native local/hosted transport support is
+deferred and refused before credentials or IPC. See
+[executed evidence](../plans/migration/evidence/06.4-occurrence-batch-ownership.md).
+
 ## Atomic grouped planning RPC
 
 `public.fn_occurrence_batch` consumes the strict `occurrence.batchUpdate` envelope

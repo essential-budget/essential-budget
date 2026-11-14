@@ -35,6 +35,11 @@ import {
 } from "./occurrence-move-intent.js";
 import { occurrenceMoveResultSchema } from "./occurrence-move.js";
 import {
+  occurrenceBatchIntentSchema,
+  matchesOccurrenceBatchIntent,
+} from "./occurrence-batch-intent.js";
+import { occurrenceBatchResultSchema } from "./occurrence-batch.js";
+import {
   historyDeletionIntentSchema,
   historyDeletionResultSchema,
   historyDeletionIntentCommand,
@@ -48,6 +53,7 @@ export const occurrenceWriteIntentSchema = z.union([
   transactionMutationIntentSchema,
   occurrenceSaveIntentSchema,
   occurrenceMoveIntentSchema,
+  occurrenceBatchIntentSchema,
   historyDeletionIntentSchema,
   flowCategoryReplacementIntentSchema,
   flowAccountReplacementIntentSchema,
@@ -58,6 +64,7 @@ export const occurrenceWriteResultSchema = z.union([
   transactionMutationResultSchema,
   occurrenceSaveResultSchema,
   occurrenceMoveResultSchema,
+  occurrenceBatchResultSchema,
   historyDeletionResultSchema,
   flowCategoryReplacementResultSchema,
   flowAccountReplacementResultSchema,
@@ -77,6 +84,8 @@ export function matchesOccurrenceWrite(intentInput: unknown, result: unknown) {
       historyDeletionIntentCommand(intent.data),
       result,
     );
+  if (intent.data.command === "occurrence.batchUpdate")
+    return matchesOccurrenceBatchIntent(intent.data, result);
   if (intent.data.command === "occurrence.move")
     return matchesOccurrenceMoveIntent(intent.data, result);
   if (intent.data.command === "occurrence.save")

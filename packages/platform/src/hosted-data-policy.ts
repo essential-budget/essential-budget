@@ -59,6 +59,7 @@ const rpcNames = {
   "occurrence.mutate": "fn_occurrence_mutate",
   "occurrence-save.mutate": "fn_occurrence_save",
   "occurrence-move.mutate": "fn_occurrence_move",
+  "occurrence-batch.mutate": "fn_occurrence_batch",
   "resolution.mutate": "fn_resolution_mutate",
   "history-deletion.mutate": "fn_history_delete",
   "job.read": "fn_job_read",

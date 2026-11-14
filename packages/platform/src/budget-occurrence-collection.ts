@@ -24,6 +24,7 @@ export function createBudgetOccurrenceCollection(input: {
         | "mutateTransaction"
         | "mutateOccurrenceSave"
         | "mutateOccurrenceMove"
+        | "mutateOccurrenceBatch"
         | "mutateHistoryDeletion"
         | "mutateFlowCategoryReplacement"
         | "mutateFlowAccountReplacement"
@@ -58,6 +59,11 @@ export function createBudgetOccurrenceCollection(input: {
         if (!input.data.mutateHistoryDeletion)
           return Promise.reject(platformError("capability_unavailable"));
         return input.data.mutateHistoryDeletion(context, command, options);
+      },
+      mutateOccurrenceBatch: (context, command, options) => {
+        if (!input.data.mutateOccurrenceBatch)
+          return Promise.reject(platformError("capability_unavailable"));
+        return input.data.mutateOccurrenceBatch(context, command, options);
       },
       mutateOccurrenceMove: (context, command, options) => {
         if (!input.data.mutateOccurrenceMove)

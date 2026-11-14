@@ -14,6 +14,7 @@ import {
 import { DomainError } from "./primitives.js";
 import type { PlatformError } from "./errors.js";
 import { matchesOccurrenceMoveOriginal } from "./occurrence-move-intent.js";
+import { matchesOccurrenceBatchOriginal } from "./occurrence-batch-intent.js";
 import { matchesFlowCategoryReplacementOriginal } from "./flow-category-replacement.js";
 
 export interface OccurrenceRecords {
@@ -216,6 +217,14 @@ export function optimisticOccurrenceRows(
           JSON.stringify(
             data.history.find((row) => row.id === command.historyId),
           ) === JSON.stringify(command.baseline.history)
+        )
+          visible.push(Object.freeze({ command, status: entry.status }));
+        continue;
+      }
+      if (command.command === "occurrence.batchUpdate") {
+        if (
+          state.scopeRevision === command.expectedScopeRevision &&
+          matchesOccurrenceBatchOriginal(command, data)
         )
           visible.push(Object.freeze({ command, status: entry.status }));
         continue;

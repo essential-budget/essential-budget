@@ -1,5 +1,17 @@
 # Engineering inventory
 
+## Durable grouped planning ownership in 06.4
+
+Inventory contains **1,817 handwritten files**, including **295 pure files** at
+per-file 100% statements/branches/functions/lines from **3,283 unit cases**. Existing
+occurrence state and presentation own grouped drafts; platform orchestration owns
+strict dispatch, durable originals, receipt correlation and exact recovery. Four
+test/fixture files cover pure reconciliation, adapter boundaries and owner lifetime.
+The existing real SQL adapter test now covers a committed lost reply, a subsequent
+edit and recreated-owner replay with independent financial readback. No dependency,
+table, journal version or mounted control is added. See
+[executed evidence](../plans/migration/evidence/06.4-occurrence-batch-ownership.md).
+
 ## Atomic grouped planning writes in 06.4
 
 Inventory contains **1,813 handwritten files**, including the same **295 pure

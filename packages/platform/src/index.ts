@@ -1,4 +1,17 @@
 export {
+  occurrenceBatchCommandSchema,
+  occurrenceBatchResultSchema,
+  matchesOccurrenceBatchReceipt,
+  occurrenceBatchIntentSchema,
+  occurrenceBatchIntent,
+  occurrenceBatchIntentCommand,
+  matchesOccurrenceBatchIntent,
+  matchesOccurrenceBatchOriginal,
+  type OccurrenceBatchCommand,
+  type OccurrenceBatchResult,
+  type OccurrenceBatchIntent,
+} from "@essential-budget/core";
+export {
   prepareCashflowReport,
   type CashflowReport,
 } from "@essential-budget/core";

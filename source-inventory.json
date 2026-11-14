@@ -7250,5 +7250,21 @@
   "supabase/migrations/0166_occurrence_batch.sql": {
     "kind": "effect",
     "reason": "Atomic explicit grouped planning overrides with shared Planner transaction engine, current permissions and original replay preservation"
+  },
+  "packages/core/tests/occurrence-batch-write.unit.test.ts": {
+    "kind": "test",
+    "reason": "Grouped planning ownership, exact original visibility, optimistic projections and committed replay preservation"
+  },
+  "packages/platform/tests/occurrence-batch-owner-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic grouped planning owner with retained payments and distinct per-target dates"
+  },
+  "packages/platform/tests/occurrence-batch-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Strict batch adapter routing, response correlation, scope retirement and deferred native capability boundaries"
+  },
+  "packages/platform/tests/occurrence-batch-owner.integration.test.ts": {
+    "kind": "test",
+    "reason": "Original grouped intent journaling, uncertain retries, atomic visibility, conflicts and permission cleanup"
   }
 }

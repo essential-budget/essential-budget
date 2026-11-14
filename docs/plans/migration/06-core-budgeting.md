@@ -1,5 +1,15 @@
 # Phase 06: Core budgeting and onboarding
 
+The [durable grouped planning owner](evidence/06.4-occurrence-batch-ownership.md)
+now journals original batches, validates entire receipts and recovers exact requests
+after lost replies and newer reads. All **3,283 units**, **295 pure files at four-metric
+100%**, **1,599 platform integrations**, **114 SQL cases/three files**, **89 components**,
+**seventeen static/build tasks** and **twenty mutation smoke cases** pass. A078's
+grouped amount/rank/date mappings are verified locally. Versions remain **0.0.135 /
+0166 / 0164**. Phase 06.4 stays In progress; no whole acceptance row advances.
+Continue the exact A116 manual History audit and any remaining behavior, then 06.5
+and the website/PWA track. D1605/D1437 and unrelated findings remain open.
+
 The [atomic grouped planning SQL](evidence/06.4-occurrence-batch-sql.md) now applies
 explicit amount/rank/date patches together, preserves actual financial rows and
 replays existing Planner receipts through a shared transaction engine. All **121

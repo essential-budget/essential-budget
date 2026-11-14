@@ -142,6 +142,9 @@ import {
   occurrenceMoveCommandSchema,
   occurrenceMoveResultSchema,
   matchesOccurrenceMoveReceipt,
+  occurrenceBatchCommandSchema,
+  occurrenceBatchResultSchema,
+  matchesOccurrenceBatchReceipt,
   historyDeletionCommandSchema,
   historyDeletionResultSchema,
   matchesHistoryDeletionReceipt,
@@ -422,6 +425,11 @@ export function createDataAdapter(input: {
       if (
         operation === "history-deletion.mutate" &&
         !matchesHistoryDeletionReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "occurrence-batch.mutate" &&
+        !matchesOccurrenceBatchReceipt(request, result.data)
       )
         throw platformError("transport_outcome_unknown");
       if (
@@ -1152,6 +1160,11 @@ export function createDataAdapter(input: {
       "flow-category-replacement.mutate",
       flowCategoryReplacementCommandSchema,
       flowCategoryReplacementResultSchema,
+    ),
+    mutateOccurrenceBatch: mutation(
+      "occurrence-batch.mutate",
+      occurrenceBatchCommandSchema,
+      occurrenceBatchResultSchema,
     ),
     mutateOccurrenceMove: mutation(
       "occurrence-move.mutate",

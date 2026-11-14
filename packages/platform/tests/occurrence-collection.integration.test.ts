@@ -96,6 +96,9 @@ function fixture(storage = memoryStorage(), aborted = false) {
       mutateHistoryDeletion: vi.fn(async () => {
         throw platformError("capability_unavailable");
       }),
+      mutateOccurrenceBatch: vi.fn(async () => {
+        throw platformError("capability_unavailable");
+      }),
       mutateOccurrenceMove: vi.fn(async () => {
         throw platformError("capability_unavailable");
       }),

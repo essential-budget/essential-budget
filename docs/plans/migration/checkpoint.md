@@ -1,5 +1,41 @@
 # Migration session checkpoint
 
+## Grouped planning ownership verified; continue manual History audit (2026-11-14)
+
+Based on **3dc24984**, branch **feature/schedule-timing**. Phase 06.4 remains In
+progress; versions **0.0.135 / 0166 / 0164**, backup content version 3 unchanged.
+[Executed evidence](evidence/06.4-occurrence-batch-ownership.md) covers 3,283 units,
+295 pure files/all four metrics 100%, 1,599 platform integrations, 114 SQL cases,
+89 components, seventeen static/build tasks and twenty mutation smoke cases.
+No failed run or new defect is recorded in this increment. D1605/D1437 remain
+open; next unused ID is **D1609**.
+
+**Exact next action:** finish A116's approved-reference route/schema/repository and
+consumer audit, then map its precise assertions to existing resolution/skip writes.
+Initial read-only inspection shows POST History creates resolved/deleted entries
+from an identified schedule position; do not assume it defines an independent
+free-form History editor. Check retained tests, actual callers, balances, archived
+payments and complete parent reads. Implement any demonstrated gap through existing
+authoritative financial helpers and durable ownership. Correct inaccurate mapping
+claims explicitly, preserving their original findings and source bindings.
+Finish the remaining 06.4 requirements before proceeding directly to 06.5 Home and
+shared settings, then the website/PWA dependencies. GCP/desktop remain nonblocking.
+
+The batch command now traverses the existing scoped adapter, occurrence journal,
+financial collection, optimistic presentation and committed receipt reconciliation.
+Original context stays local and immutable through uncertainty; only strict public
+commands reach SQL. Same-budget writes serialize. Changed originals suppress all
+drafts. Exact lost-reply retry succeeds even after a later edit, without reverting
+the newer complete read or repeating financial effects. Version-1 journal keys and
+earlier command families remain compatible. Deferred native paths refuse before
+credentials or IPC. No new mounted bulk control or frontend version change is claimed.
+
+All runtime edits and verification graphs were sequential, with actual process
+exits observed. Coverage is bound immediately to exact pure-source hashes. Retire
+bound one-shot scripts after commit, retain process-scoped sleep guards, discover
+exact test paths and keep default tests free of hosted credentials. Real hosted
+deployment and packaged native validation remain separate evidence.
+
 ## Grouped planning SQL verified; continue durable ownership (2026-11-14)
 
 Based on **44e19aa8**, branch **feature/schedule-timing**. Phase 06.4 remains In

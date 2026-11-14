@@ -12,6 +12,7 @@ import {
   transactionIntentCommand,
   occurrenceSaveIntentCommand,
   occurrenceMoveIntentCommand,
+  occurrenceBatchIntentCommand,
   historyDeletionIntentCommand,
   flowCategoryReplacementIntentCommand,
   flowAccountReplacementIntentCommand,
@@ -39,6 +40,7 @@ export function createOccurrenceCollection(input: {
     | "mutateTransaction"
     | "mutateOccurrenceSave"
     | "mutateOccurrenceMove"
+    | "mutateOccurrenceBatch"
     | "mutateHistoryDeletion"
     | "mutateFlowCategoryReplacement"
     | "mutateFlowAccountReplacement"
@@ -78,38 +80,44 @@ export function createOccurrenceCollection(input: {
                 historyDeletionIntentCommand(intent),
                 { signal },
               )
-            : intent.command === "occurrence.move"
-              ? input.data.mutateOccurrenceMove(
+            : intent.command === "occurrence.batchUpdate"
+              ? input.data.mutateOccurrenceBatch(
                   input.context,
-                  occurrenceMoveIntentCommand(intent),
+                  occurrenceBatchIntentCommand(intent),
                   { signal },
                 )
-              : intent.command === "occurrence.save"
-                ? input.data.mutateOccurrenceSave(
+              : intent.command === "occurrence.move"
+                ? input.data.mutateOccurrenceMove(
                     input.context,
-                    occurrenceSaveIntentCommand(intent),
+                    occurrenceMoveIntentCommand(intent),
                     { signal },
                   )
-                : intent.command === "transaction.create" ||
-                    intent.command === "transaction.update" ||
-                    intent.command === "transaction.delete"
-                  ? input.data.mutateTransaction(
+                : intent.command === "occurrence.save"
+                  ? input.data.mutateOccurrenceSave(
                       input.context,
-                      transactionIntentCommand(intent),
+                      occurrenceSaveIntentCommand(intent),
                       { signal },
                     )
-                  : intent.command === "occurrence.update" ||
-                      intent.command === "occurrence.reset"
-                    ? input.data.mutateOccurrence(
+                  : intent.command === "transaction.create" ||
+                      intent.command === "transaction.update" ||
+                      intent.command === "transaction.delete"
+                    ? input.data.mutateTransaction(
                         input.context,
-                        occurrenceIntentCommand(intent),
+                        transactionIntentCommand(intent),
                         { signal },
                       )
-                    : input.data.mutateResolution(
-                        input.context,
-                        resolutionIntentCommand(intent),
-                        { signal },
-                      ),
+                    : intent.command === "occurrence.update" ||
+                        intent.command === "occurrence.reset"
+                      ? input.data.mutateOccurrence(
+                          input.context,
+                          occurrenceIntentCommand(intent),
+                          { signal },
+                        )
+                      : input.data.mutateResolution(
+                          input.context,
+                          resolutionIntentCommand(intent),
+                          { signal },
+                        ),
     domain: {
       command: occurrenceWriteIntentSchema,
       initial: initialOccurrenceRecords,
