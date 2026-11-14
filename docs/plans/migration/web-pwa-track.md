@@ -56,6 +56,17 @@ requirements. Publishing source and deploying production remain developer-contro
 
 ## Current checkpoint
 
+The [website Home and Settings closure review](evidence/06.5-settings-closure.md)
+verifies local 06.5 implementation and precise retained mappings, including Pacific
+Time. The preference opener now preserves native return focus. **32 preferences
+cases**, **38 adjacent Settings cases**, **125 components**, **32 visual pairs**,
+**seventeen static/build tasks** and **twenty mutation smoke cases** pass. D1683 is
+dismissed; D1686-D1688 close with original failures retained. D1684, D1672 and
+unrelated findings remain open. Versions are **0.0.141 / 0169 / 0171**, backup content
+version 3 unchanged. **Active website work is 07.1 sharing and identity lifecycle.**
+Phase 06 and whole acceptance rows retain their broader incomplete scopes;
+GCP/deferred desktop remain nonblocking.
+
 The [owner-facing budget backup increment](evidence/05.5-budget-export-ui.md)
 connects localized creation, durable uncertain-request replay, bounded job controls,
 generation discovery and verified saved ZIPs. Eight native cases pass in Chromium

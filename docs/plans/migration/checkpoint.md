@@ -1,5 +1,39 @@
 # Migration session checkpoint
 
+## Home/Settings website review verified; continue 07.1 (2026-11-14)
+
+Based on **dc24a2bf**, branch **feature/schedule-timing**. **Active website phase is
+07.1: sharing and identity lifecycle.** Versions **0.0.141 / 0169 / 0171**, backup
+content version 3 unchanged. [Executed closure evidence](evidence/06.5-settings-closure.md)
+records the exact reference mappings, 32 passing preferences cases, 38 adjacent
+Settings cases, 32 Pacific Time visual pairs, 125 components, seventeen static/build
+tasks and twenty mutation smoke cases. All 299 pure sources retain the preceding
+unit-only four-metric 100% binding; no fresh coverage/integration/recovery run is
+claimed for this focus-only increment.
+
+D1683 is dismissed: the shared modal supplies its fieldset. D1686 corrects macOS
+WebKit's native-button navigation key; D1687 focuses each preference opener before
+shared-modal presentation; D1688 scopes new role locators to actual cards. Originals,
+negative controls and passing final runs remain under `.local/settings-closure/`.
+D1684, D1672, D1605/D1437 and unrelated findings stay open. Next unused ID **D1689**.
+
+**Exact next action:** read the 07.1 plan and existing identity/bootstrap contract,
+then audit `0013_identity.sql`, `0014_hosted_identity.sql`, identity lock-order
+migrations, current budget membership/storage/read contracts and their tests.
+Search all later migrations before extending a routine. Define and implement the
+first missing invitation/member lifecycle dependency with transactional current
+authority, idempotent receipts, last-owner protection and scoped invalidation.
+Keep budget owner, instance administrator and proven management authority distinct.
+No-email invitation/reset recovery is required; privileged Auth keys never enter a
+browser. Review the supplied reference read-only for retained sharing UI behavior.
+
+Continue the website/PWA track without renewed authorization. Native provisioning,
+GCP and deferred desktop are nonblocking; broad hosted/device/release acceptance is
+still pending. Serialize runtime/test edits and graphs, observe exits, bind changed
+pure source immediately after unit-only coverage, preserve failures and retire
+completed one-shot scripts. Disk space remains limited; use cache-read-only graphs
+and retain evidence. A passing slice or local commit is a continuation point.
+
 ## Scoped device reset verified; finish website Settings audit (2026-11-14)
 
 Based on **455c91b8**, branch **feature/schedule-timing**. **Active phase is 06.5**.

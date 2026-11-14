@@ -2216,19 +2216,6 @@ lifecycle cause remains unestablished; this increment changes no browser fixture
 or production storage code. Do not infer that removal fixes the underlying
 retention mechanism.
 
-## D1683 — Older Settings accessibility cases still target a removed fieldset
-
-The remaining-settings closure audit finds three overflow assertions in
-`apps/web/tests/e2e/preferences.spec.ts` that locate `fieldset` inside the language
-selection modal. The current `PreferencesPage` renders its retained Ionic selection
-list without a fieldset. The safe-area and en-XA/en-XB cases therefore appear unable
-to reach their intended layout assertions. This is a source-review candidate;
-those cases have not been executed in this increment. Reproduce through the web
-browser runner, preserve the original failure, and adapt the locator to the actual
-selection content while retaining overflow, focus, direction and cancellation
-checks. Keep this open for the immediate Phase 06.5 closure audit rather than
-claiming full Settings accessibility acceptance from the reset-specific cases.
-
 ## D1684 — WebKit Home retry disappears before a session-refusal click settles
 
 The combined settings/Home/onboarding graph has 71 passes and one WebKit timeout

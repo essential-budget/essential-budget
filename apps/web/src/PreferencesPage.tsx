@@ -72,6 +72,15 @@ export function PreferencesPage() {
   const [isMobilePhone, setIsMobilePhone] = useState(
     () => window.innerWidth <= 480,
   );
+  const edit = (
+    field: NonNullable<typeof editing>,
+    item: HTMLIonItemElement,
+  ) => {
+    // Pointer activation must give the shared modal a native return target.
+    item.shadowRoot?.querySelector("button")?.focus();
+    setDraft(preferences);
+    setEditing(field);
+  };
   useEffect(() => {
     const resize = () => setIsMobilePhone(window.innerWidth <= 480);
     const media = matchMedia("(prefers-color-scheme: dark)");
@@ -450,10 +459,7 @@ export function PreferencesPage() {
                     className="date-format-item"
                     disabled={pending}
                     aria-label={t("dateFormat", { ns: "settings" })}
-                    onClick={() => {
-                      setDraft(preferences);
-                      setEditing("dateFormat");
-                    }}
+                    onClick={(event) => edit("dateFormat", event.currentTarget)}
                   >
                     <IonLabel>{t("dateFormat", { ns: "settings" })}</IonLabel>
                     <IonNote slot="end" className="date-format-choice">
@@ -492,10 +498,7 @@ export function PreferencesPage() {
                   <IonItem
                     button
                     detail
-                    onClick={() => {
-                      setDraft(preferences);
-                      setEditing("language");
-                    }}
+                    onClick={(event) => edit("language", event.currentTarget)}
                     disabled={pending}
                     aria-label={t("language", { ns: "settings" })}
                   >
@@ -507,10 +510,9 @@ export function PreferencesPage() {
                   <IonItem
                     button
                     detail
-                    onClick={() => {
-                      setDraft(preferences);
-                      setEditing("formatLocale");
-                    }}
+                    onClick={(event) =>
+                      edit("formatLocale", event.currentTarget)
+                    }
                     disabled={pending}
                     aria-label={t("formatLocale", { ns: "settings" })}
                   >

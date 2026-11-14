@@ -1,5 +1,74 @@
 # Resolved defects
 
+## D1686 — WebKit skips the expected next button during Settings keyboard traversal
+
+The full unchanged preferences suite passes all thirteen Chromium cases, but
+WebKit passes twelve and fails the focus case after programmatically focusing
+Save and pressing Tab: Close remains inactive. The three safe-area/pseudo-locale
+cases pass in both engines, confirming D1683’s dismissal. Preserve the original
+WebKit trace and `preferences-webkit.log` under `.local/settings-closure/`. Determine
+whether this is browser keyboard-access configuration or shared-modal focus
+behavior using a minimal native-control comparison before changing application
+focus handling or test expectations. Preserve the keyboard-accessibility contract.
+
+Resolved 2026-11-14: a separate native two-button/input comparison reproduces
+the default macOS WebKit Tab behavior; Option-Tab reaches the next native button.
+[Apple's keyboard documentation](https://support.apple.com/en-lamr/guide/safari/cpsh003/mac)
+describes that control-navigation distinction. The test uses Option-Tab only for
+macOS WebKit and preserves Tab elsewhere, plus all focus/discard assertions. The
+first corrected run gets past Close focus and exposes D1687. After that separate
+application fix, all sixteen cases pass in each engine. Native comparison results
+and both original failing graphs remain under `.local/settings-closure/`.
+
+## D1687 — Pointer-opened preference dialogs lose their return focus in WebKit
+
+After the native-key correction for D1686, the full suite still has thirteen
+Chromium passes and twelve WebKit passes/one failure. The Save-to-Close focus
+assertion now passes, but Escape closes the dialog without returning focus to
+Interface language. The preference rows open dialogs without focusing their native
+button; macOS WebKit pointer activation does not supply that focus automatically.
+Preserve `preferences-final-webkit.log` and its trace under
+`.local/settings-closure/`. Use the existing shared modal focus restoration and
+verify pointer-opened language, regional-format and date-format rows through
+Escape, Save and the existing discard-confirmation flow. Do not weaken assertions.
+
+Resolved 2026-11-14: all three correctly scoped new WebKit cases reproduce
+missing opener focus against the original runtime. The shared preference opener
+now focuses its native button before opening the modal, giving existing shared
+dismissal handling the correct return target. No new focus timer, listener or
+dismissal owner is introduced. All sixteen cases pass in both engines, including
+Escape/Save for all three rows and the original discard confirmation journey.
+The original failures and negative controls remain under `.local/settings-closure/`.
+
+## D1688 — Focus regression locators also select Settings contents navigation
+
+The first three-case WebKit negative control fails all three cases. Regional
+format reproduces D1687, while language and date format stop at strict locator
+ambiguity because both the contents button and card control have the same label.
+Preserve `focus-negative-webkit.log` and traces under `.local/settings-closure/`.
+Scope the same accessible-role locators to the actual settings cards, then repeat
+the unchanged focus requirements. This fixture error is not runtime evidence.
+
+Resolved 2026-11-14: all three accessible-role locators now target the actual
+settings cards. The scoped negative run fails all three focus assertions against
+the original runtime; the final two-engine suite passes after D1687. The initial
+ambiguous-locator failures remain preserved and are not counted as runtime proof.
+
+## D1683 — Older Settings accessibility cases still target a removed fieldset
+
+The remaining-settings closure audit finds three overflow assertions in
+`apps/web/tests/e2e/preferences.spec.ts` that locate `fieldset` inside the language
+selection modal. The current `PreferencesPage` renders its retained Ionic selection
+list without a fieldset. The safe-area and en-XA/en-XB cases therefore appear unable
+to reach their intended layout assertions. This is a source-review candidate;
+those cases have not been executed in this increment. Reproduce through the web
+browser runner, preserve the original failure, and adapt the locator to the actual
+selection content while retaining overflow, focus, direction and cancellation
+checks. Keep this open for the immediate Phase 06.5 closure audit rather than
+claiming full Settings accessibility acceptance from the reset-specific cases.
+
+Dismissed, 2026-11-14: all three original safe-area/en-XA/en-XB cases pass unchanged through the web-only runner. The source review inspected only the page’s children and overlooked `StandardModalLayout`, which wraps those children in the expected disabled/inert fieldset. No selector, assertion, runtime code or timeout needs changing. Preserve the original candidate and `.local/settings-closure/browser-first.log`; the current shared-modal composition explains the passing assertions.
+
 ## D1675 — Device reset initially inherited a network prerequisite
 
 Review of the unshipped reset card found that the shared request wrapper checks

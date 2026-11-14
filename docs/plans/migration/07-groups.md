@@ -1,6 +1,12 @@
 # Phase 07: Sharing, group provisioning, and administration
 
-Status: Planned. Requires phases 02-06 and the early hosted proof from phase 00.
+Status: In progress for website/PWA **07.1 sharing and identity lifecycle**, after
+the [local 06.5 closure review](evidence/06.5-settings-closure.md). Existing identity,
+first-owner and membership guards remain the implementation foundation. Begin with
+a precise invitation/member/reset contract audit, then numbered dependencies and
+their verification. Broader phases 02-06 acceptance, native provisioning and later
+hosted/release gates retain their explicit pending scopes; GCP/deferred desktop do
+not block website continuation. No Phase 07 implementation pass is claimed here.
 
 Decisions: L1, L5, L8, L13, L23, L37-L38, L47-L48. Evidence: R1, R3-R4, R8, R33-R35; X6, X14-X15.
 

@@ -1,5 +1,16 @@
 # Phase 06: Core budgeting and onboarding
 
+The [website Home and Settings closure review](evidence/06.5-settings-closure.md)
+verifies local 06.5 implementation and precise retained mappings, including Pacific
+Time. The preference opener now preserves native return focus. **32 preferences
+cases**, **38 adjacent Settings cases**, **125 components**, **32 visual pairs**,
+**seventeen static/build tasks** and **twenty mutation smoke cases** pass. D1683 is
+dismissed; D1686-D1688 close with original failures retained. D1684, D1672 and
+unrelated findings remain open. Versions are **0.0.141 / 0169 / 0171**, backup content
+version 3 unchanged. **Active website work is 07.1 sharing and identity lifecycle.**
+Phase 06 and whole acceptance rows retain their broader incomplete scopes;
+GCP/deferred desktop remain nonblocking.
+
 The [safe device reset and remaining Settings cards](evidence/06.5-device-settings.md)
 now reset only the current profile’s display record, preserve recovery/pending data,
 and show honest later-feature availability. **3,349 units**, **299 pure files at
@@ -1638,15 +1649,14 @@ touch and keyboard ordering controls, then category replacement deletion and
 first-empty financial navigation. Phase 06.2/Phase 06 remain In progress; GCP and
 deferred desktop validation are not website/PWA prerequisites.
 
-Status: In progress for website/PWA slice **06.5 Home and shared settings**.
-Local 06.1–06.4 implementation checkpoints are verified in their documented scopes;
-the [06.4 transition review](evidence/06.4-history-creation-audit.md) closes the
-remaining A078/A116 mapping work. Home, scoped aggregate reads, committed balance
-feedback, Date Format and account timezone now have verified implementation slices.
-Complete safe device cleanup and the remaining personal-settings composition.
-Mixed-platform recovery, device/hosted deployment and final production/upgrade
-acceptance remain open. GCP and deferred desktop validation are not website/PWA
-prerequisites. No complete Phase 06 or release acceptance is inferred.
+Status: In progress for broader Phase 06 acceptance. Local website/PWA 06.1–06.5
+implementation checkpoints are verified in their documented scopes; the
+[Home/Settings closure review](evidence/06.5-settings-closure.md) completes the
+current 06.5 mapping and accessibility audit. **Active website work is 07.1**.
+D1684 and D1672 retain unresolved intermittent browser findings. Mixed-platform
+recovery, device/hosted deployment and final production/upgrade acceptance remain
+open. GCP and deferred desktop validation are not website/PWA prerequisites.
+No complete Phase 06 or release acceptance is inferred.
 
 Decisions: L8, L15, L34, L36-L37, L40-L42, L46. Evidence: R5-R6, R16-R18, R20, R23, R28, R32.
 
