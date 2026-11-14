@@ -1,3 +1,8 @@
+import {
+  occurrencePosting,
+  movableAppliedPayment,
+  netPostingAccountIds,
+} from "./occurrence-posting.js";
 import { matchesTransactionOriginal } from "./transaction-intent.js";
 import { z } from "zod";
 import { accountEntitySchema } from "./accounts.js";
@@ -11,10 +16,7 @@ import {
   type OccurrenceSaveCommand,
 } from "./occurrence-save.js";
 import { matchesOccurrenceSaveReceipt } from "./occurrence-save-receipt.js";
-import {
-  transactionEntitySchema,
-  type TransactionEntity,
-} from "./transactions.js";
+import { transactionEntitySchema } from "./transactions.js";
 import { transactionFormEditable } from "./transaction-form.js";
 import { uuidSchema } from "./primitives.js";
 
@@ -66,32 +68,10 @@ function posting(baseline: Baseline, change: OccurrenceSaveCommand["change"]) {
     flow.transferToAccountId,
     patch.transferToAccountId,
   );
-  const category = baseline.categories.find((row) => row.id === categoryId);
-  if (!category || !baseline.accounts.some((row) => row.id === accountId))
-    return null;
-  if (category.type === "transfer") {
-    if (
-      transferToAccountId === null ||
-      transferToAccountId === accountId ||
-      !baseline.accounts.some((row) => row.id === transferToAccountId)
-    )
-      return null;
-  } else if (transferToAccountId !== null) return null;
-  return {
-    accountId,
-    categoryId,
-    transferToAccountId,
-    direction: category.type,
-  };
-}
-
-/** Moving untouched payments changes posting context but does not version those rows. */
-function movable(row: TransactionEntity): boolean {
-  return (
-    row.source === "manual" &&
-    row.sourceIdentity === null &&
-    row.receiptId === null &&
-    row.balanceState === "applied"
+  return occurrencePosting(
+    { accountId, categoryId, transferToAccountId },
+    baseline.accounts,
+    baseline.categories,
   );
 }
 
@@ -167,7 +147,8 @@ export const occurrenceSaveIntentSchema = shape.refine((intent) => {
     previous.accountId !== next.accountId ||
     previous.categoryId !== next.categoryId ||
     previous.transferToAccountId !== next.transferToAccountId;
-  if (moved && !baseline.transactions.every(movable)) return false;
+  if (moved && !baseline.transactions.every(movableAppliedPayment))
+    return false;
   return (
     (intent.transactions.length === 0 && !moved) ||
     paymentTotals(intent).active <= BigInt(Number.MAX_SAFE_INTEGER)
@@ -231,20 +212,7 @@ function affectedAccounts(intent: ParsedIntent): Set<string> {
   const previous = posting(intent.baseline, null)!,
     next = posting(intent.baseline, intent.change)!;
   const { original, total } = paymentTotals(intent);
-  const deltas = new Map<string, bigint>();
-  const add = (id: string, delta: bigint) =>
-    deltas.set(id, (deltas.get(id) ?? 0n) + delta);
-  add(
-    previous.accountId,
-    previous.direction === "income" ? -original : original,
-  );
-  if (previous.transferToAccountId !== null)
-    add(previous.transferToAccountId, -original);
-  add(next.accountId, next.direction === "income" ? total : -total);
-  if (next.transferToAccountId !== null) add(next.transferToAccountId, total);
-  return new Set(
-    [...deltas].filter(([, delta]) => delta !== 0n).map(([id]) => id),
-  );
+  return netPostingAccountIds([{ previous, next, original, total }]);
 }
 
 /** Match original values and exact net account membership, never account balances or versions. */

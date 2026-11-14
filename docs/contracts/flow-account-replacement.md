@@ -73,9 +73,43 @@ the existing 8 MiB RPC envelope rolls back the entire transaction.
 
 The shared wire schemas validate counts, uniqueness, same-budget membership,
 account-pair shape and bounded values. Basic receipt correlation checks request,
-revision, destination references and allowed account identities. Exact original
-parent/posting correlation and durable client ownership are the next dependency;
-basic command correlation alone cannot establish the complete original parent set.
+revision, destination references and allowed account identities. The original-intent
+matcher additionally checks the complete affected parent set, exact successor
+versions, preserved parent/schedule content except the authorized reference and
+update metadata, and exact net changed account membership. It accepts authoritative
+account balances and versions without synthesizing them from a stale client read.
+
+## Original intent
+
+`flowAccountReplacementIntent` prepares one complete authorized budget snapshot.
+Its private baseline contains affected parents, their open overrides/payments and
+only needed account/category references, including the destination and any present
+source. Closed markers remain within complete parents; closed overrides, frozen
+History and unrelated rows are omitted. The strict public command selector removes
+all baseline data before dispatch. Missing unused sources and valid empty batches
+remain supported.
+
+The preparation checks current review revision, membership, uniqueness, open
+schedule positions, visible reference validity, parent version capacity, transfer
+collisions and protected changed payments. Explicit old-account or cleared-transfer
+overrides can make a base change financially inert. Unchanged protected payments
+remain valid. Moving an untouched payment does not increment its version, so an
+exhausted payment version alone is not a blocker. Accounts at their version limit
+are allowed when the complete batch has zero net contribution.
+
+`occurrence-posting.ts` now owns the existing shared posting validation, movable
+payment predicate and exact net account identity calculation used by ordinary Save
+and this batch. Integer contributions aggregate across all original open payment
+positions, allowing opposing contributions to cancel and exact intermediate values
+above the wire range. Changed per-occurrence totals still have the safe bound.
+These helpers correlate membership only; SQL independently enforces final balances,
+account-type totals, hidden receipt/source associations and current authority.
+
+A new complete read may confirm the same original baseline after deterministic
+ordering, but a changed review, payment, parent, override or relevant account never
+rebases the pending request. Serialized originals remain valid for exact retry.
+The owner integration follows next; this preparation alone does not dispatch or
+persist a request.
 
 ## Evidence boundary and continuation
 
@@ -86,7 +120,11 @@ or local application role can execute the public function, and local recovery
 prerequisites still apply. No table DML permission, stored field, backup format or
 new application service is introduced.
 
-Prepare the complete original intent, then add shared adapter dispatch and scoped
+[Executed original-intent evidence](../plans/migration/evidence/06.4-flow-account-replacement-intent.md)
+binds the preparation to complete unit coverage, ordinary Save regressions and
+actual committed SQL rows for all three writer roles.
+
+Add shared adapter dispatch and scoped
 retry ownership. Preserve uncertain originals across newer reads, serialize
 same-budget writes through the existing owner, and reload complete committed state
 for nonempty and empty batches without reclassifying a commit after read failure.

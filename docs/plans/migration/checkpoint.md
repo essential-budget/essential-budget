@@ -1,5 +1,49 @@
 # Migration session checkpoint
 
+## Original account replacement verified; continue adapter and ownership (2026-11-13)
+
+Implementation is based on **0c71af9** on **feature/schedule-timing**. Continuous
+website/PWA implementation remains active in Phase 06.4. Frontend/shared/hosted
+versions remain **0.0.134 / 0158 / 0155**. Atomic account replacement is committed
+at **0c71af9**; category ownership is **41ae710**.
+
+The [original-intent evidence](evidence/06.4-flow-account-replacement-intent.md)
+records **3,109 units/263 files**, **289 pure files at per-file four-metric 100%**,
+**1,504 platform integrations/130 files**, **94 actual SQL cases/two files**,
+**89 components**, **seventeen static/build tasks**, the **eight-task final follow-up**
+and **twenty smoke cases**. Inventory is **1,775 handwritten files**. No new defect
+is closed; next unused ID remains **D1586**. Exact source, coverage, artifact,
+command and commit receipts are under `.local/flow-account-intent/`.
+
+**Exact next action:** record this verified A094 preparation locally, then add
+`flow-account-replacement.mutate`, shared adapter dispatch through
+`fn_flow_account_replace`, and the existing scoped occurrence owner/journal.
+Use `flowAccountReplacementIntentCommand` for public input and the complete
+original matcher for receipt ownership. Wire correlation alone cannot prove the
+original parent set or net account membership. Extend the existing category bulk
+pattern and reuse the complete reload already triggered by `updatedCount`.
+
+Retain exact uncertain originals after disposal/recreation and newer reads;
+serialize same-budget writes, require fresh review after definitive conflict,
+and reload complete state after nonempty and empty commits. A reload failure must
+not turn a committed write into uncertainty. Preserve native capability refusal
+before credentials/IPC. Verify strict dispatch and actual SQL lost-reply/retry,
+current authority, exact receipt and full financial readback through the owner.
+
+Preparation now captures only affected complete parents, open overrides/payments
+and needed references, retaining closed guards inside each parent. It preserves
+explicit old/cleared transfer contexts and validates exact aggregate net account
+membership without inventing balances. The extracted posting helpers are shared
+with ordinary Save. SQL remains authoritative for hidden dependencies, final money
+bounds and current permission. No stored field or backup-format change is added.
+
+Continue exact T0088/T0111 mappings, D1437 and remaining manual/bulk requirements,
+then 06.5 and subsequent website/PWA dependencies. Banking B09/B10 remain in 09.4;
+GCP and deferred desktop checks remain nonblocking. Keep runtime/test edits,
+graphs and generated-output readers sequential. Retire this dependency's one-shot
+scripts after its bound commit. Checkpoints are continuation points; remote
+operations, public hosting and production remain developer-controlled.
+
 ## Atomic account replacement verified; continue original intent and ownership (2026-11-13)
 
 Implementation is based on **41ae710** on **feature/schedule-timing**. Continuous

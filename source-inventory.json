@@ -7082,5 +7082,21 @@
   "scripts/tests/flow-account-replacement-races.database.test.ts": {
     "kind": "test",
     "reason": "Both-isolation races assert exact financial outcomes for account replacement, replay, authority loss, account edits, new flows and new payments."
+  },
+  "packages/core/src/occurrence-posting.ts": {
+    "kind": "pure",
+    "reason": "Shared validated posting context, movable payment protection and exact net account identity correlation; all four unit-coverage metrics apply."
+  },
+  "packages/core/src/flow-account-replacement-intent.ts": {
+    "kind": "pure",
+    "reason": "Complete original account-reference replacement intent, readiness, exact receipt correlation and fresh-read matching; all four unit-coverage metrics apply."
+  },
+  "packages/core/tests/flow-account-intent-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic original flows, open payments, frozen history and independently specified committed account replacement rows."
+  },
+  "packages/core/tests/flow-account-replacement-intent.unit.test.ts": {
+    "kind": "test",
+    "reason": "Original bulk account reference, protected context, net contribution and exact receipt boundary unit tests."
   }
 }

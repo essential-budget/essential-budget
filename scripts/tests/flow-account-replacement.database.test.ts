@@ -1,3 +1,7 @@
+import {
+  flowAccountReplacementIntent,
+  matchesFlowAccountReplacementIntent,
+} from "../../packages/core/src/flow-account-replacement-intent.js";
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { z } from "zod";
@@ -146,6 +150,12 @@ describe("atomic base-account reference replacement", () => {
           ),
         );
       expect(matchesFlowAccountReplacementReceipt(request, result)).toBe(true);
+      expect(
+        matchesFlowAccountReplacementIntent(
+          flowAccountReplacementIntent(request, initial),
+          result,
+        ),
+      ).toBe(true);
       expect(result.updatedCount).toBe(3);
       expect(result.scopeRevision).toBe(1);
       const parents = result.entities.filter((row) => row.kind === "flow");

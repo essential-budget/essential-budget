@@ -1,5 +1,17 @@
 # Engineering inventory
 
+## Original account-reference replacement in 06.4
+
+Inventory is **1,775 handwritten files**. Two new pure modules own original-intent
+preparation and extracted shared posting rules; the latter is also used by combined
+Save. Two new test/fixture files remain non-production. All **289 pure files** meet
+per-file four-metric 100% across **3,109 units**. All **1,504 platform integrations**,
+**94 actual SQL cases**, **89 components** and **twenty smoke cases** pass.
+No dependency, migration, stored field, backup format or mounted UI change is added.
+See [contract](flow-account-replacement.md) and
+[executed evidence](../plans/migration/evidence/06.4-flow-account-replacement-intent.md).
+Continue adapter dispatch and scoped durable ownership.
+
 ## Atomic account-reference replacement in 06.4
 
 Inventory is **1,771 handwritten files**. One new pure module owns strict wire

@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [06.4 original account replacement intent](evidence/06.4-flow-account-replacement-intent.md)
+now pins complete necessary parents/postings, matches exact committed parent and
+net account membership, and shares existing posting rules with combined Save.
+All **3,109 units**, **289 pure files at per-file four-metric 100%**, **1,504 platform
+integrations**, **94 SQL cases/two files**, **89 components**, **seventeen static/build
+tasks**, the **eight-task final follow-up** and **twenty smoke cases** pass.
+Versions remain **0.0.134 / 0158 / 0155**. Continue A094 adapter dispatch and durable
+ownership, then exact T0088/T0111 mappings and D1437. Phase 06.4 remains In progress;
+no whole acceptance row advances. Website/PWA work continues.
+
 The [06.4 atomic account replacement](evidence/06.4-flow-account-replacement-sql.md)
 now replaces primary and transfer references while moving only changed live
 manual contributions, preserving overrides and frozen History, and refusing
