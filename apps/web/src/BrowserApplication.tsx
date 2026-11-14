@@ -75,6 +75,7 @@ export function BrowserApplication({
         write: store.write,
       },
       browserLanguage: navigator.language,
+      defaultPreferences: { language, formatLocale, theme },
       // The immutable view below supplies current account timezone independently
       // of the scoped translation/preference lifetime.
       timeZone: guestTimeZone,

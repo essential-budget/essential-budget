@@ -106,6 +106,13 @@
     }
   }
 
+  // Scope descriptions without overriding Ionic’s retained paragraph defaults.
+  :where(.section-description) {
+    color: var(--ion-color-medium);
+    margin-bottom: 16px;
+    font-size: 0.9375rem;
+  }
+
   ion-item {
     --padding-start: 0;
     --padding-end: 0;

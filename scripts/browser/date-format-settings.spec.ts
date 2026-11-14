@@ -82,8 +82,13 @@ for (const language of ["en", "es"] as const) {
       ...(language === "en" ? ["accessibility"] : []),
       "theme",
       "timezone",
+      "notifications",
       "date-format",
       "language",
+      "privacy",
+      "connected-banks",
+      "support",
+      "clear-data",
     ];
     await expect
       .poll(() =>

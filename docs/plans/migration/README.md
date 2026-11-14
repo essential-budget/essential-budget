@@ -1,5 +1,17 @@
 # Migration execution guide
 
+The [safe device reset and remaining Settings cards](evidence/06.5-device-settings.md)
+now reset only the current profile’s display record, preserve recovery/pending data,
+and show honest later-feature availability. **3,349 units**, **299 pure files at
+four-metric 100%**, **1,671 integrations**, **125 components**, **six encrypted recovery
+cases**, **160 visual pairs** and **twenty mutation smoke cases** pass. The combined
+browser graph has **71 passes/one Home timeout**; the exact Home case passes twice
+unchanged in isolation, so D1684 remains open. All twelve reset cases pass.
+Versions are **0.0.140 / 0169 / 0171**, backup content version 3 unchanged.
+D1675-D1682 and D1685 close with findings retained. **06.5 remains active** for the
+precise Settings closure audit, including D1683 and T0992’s Pacific Time state,
+then website 07.1. No whole acceptance row advances; GCP/desktop remain nonblocking.
+
 The [timezone Settings card](evidence/06.5-timezone-ui.md) now stages twelve
 translated choices, preserves conflict drafts and exact uncertain retries, and
 updates current-date presentation without resetting device preferences or financial

@@ -6,6 +6,7 @@ import {
   errorsEn,
   errorsEs,
   initialPreferences,
+  devicePreferenceDefaults,
   preferencesSchema,
   pseudoCatalog,
   type PreferenceStore,
@@ -24,6 +25,7 @@ import {
 interface SessionOptions {
   store: PreferenceStore;
   browserLanguage: string;
+  defaultPreferences?: Preferences;
   timeZone: string;
   preview?: PreviewLocale;
   development: boolean;
@@ -34,6 +36,10 @@ interface SessionOptions {
 
 /** Bootstrap creates one instance per instance/user scope and disposes the previous session. */
 export async function createLocaleSession(options: SessionOptions) {
+  const defaultPreferences = devicePreferenceDefaults(
+    options.defaultPreferences,
+    options.browserLanguage,
+  );
   const i18n = createInstance();
   let stored: unknown;
   let readFailed = false;
@@ -102,6 +108,26 @@ export async function createLocaleSession(options: SessionOptions) {
       gridLayouts: { ...preferences.gridLayouts, [kind]: layout },
     });
   }
+  async function save(input: Preferences, signal: AbortSignal) {
+    if (disposed || signal.aborted || saving)
+      throw new UiError("preferences_save");
+    const next = preferencesSchema.safeParse(input);
+    if (!next.success) throw new UiError("invalid_input");
+    saving = true;
+    try {
+      await i18n.changeLanguage(options.preview ?? next.data.language);
+      if (disposed || signal.aborted) throw new UiError("preferences_save");
+      options.store.write(next.data);
+      preferences = next.data;
+      for (const listener of listeners) listener();
+    } catch {
+      if (!disposed)
+        await i18n.changeLanguage(options.preview ?? preferences.language);
+      throw new UiError("preferences_save");
+    } finally {
+      saving = false;
+    }
+  }
   const session = {
     i18n,
     timeZone: options.timeZone,
@@ -154,26 +180,8 @@ export async function createLocaleSession(options: SessionOptions) {
         });
       return settings;
     },
-    save: async (input: Preferences, signal: AbortSignal) => {
-      if (disposed || signal.aborted || saving)
-        throw new UiError("preferences_save");
-      const next = preferencesSchema.safeParse(input);
-      if (!next.success) throw new UiError("invalid_input");
-      saving = true;
-      try {
-        await i18n.changeLanguage(options.preview ?? next.data.language);
-        if (disposed || signal.aborted) throw new UiError("preferences_save");
-        options.store.write(next.data);
-        preferences = next.data;
-        for (const listener of listeners) listener();
-      } catch {
-        if (!disposed)
-          await i18n.changeLanguage(options.preview ?? preferences.language);
-        throw new UiError("preferences_save");
-      } finally {
-        saving = false;
-      }
-    },
+    save,
+    reset: (signal: AbortSignal) => save(defaultPreferences, signal),
     saveBudgetGrid: (layout: BudgetGridLayout) => saveGrid("budgets", layout),
     saveBudgetDestination: (budgetDestination: BudgetDestination) =>
       savePresentation({ ...preferences, budgetDestination }),

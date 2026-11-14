@@ -1,5 +1,103 @@
 # Resolved defects
 
+## D1675 — Device reset initially inherited a network prerequisite
+
+Review of the unshipped reset card found that the shared request wrapper checks
+online status by default, preventing a purely local preference reset offline. It
+also maps a local preference-save failure to an uncertain transport outcome. Set
+the local call’s explicit offline policy, forward its managed cancellation signal
+and preserve the existing translated preference-save error. Verify offline reset,
+storage failure/retry and teardown before closing this finding.
+
+Resolution, 2026-11-14: The reset explicitly permits offline execution, forwards the request-owned signal and rethrows the existing preference-save UI error. Focused components and both native browser engines verify offline success, preserved values, explicit retry and retirement without raw diagnostics.
+
+## D1676 — Reset lifecycle assertions expect an Ionic property as an attribute
+
+The first settings UI graph passes 123 components and fails two new lifecycle
+cases before their completion assertions. The tests expect a `disabled` attribute
+on the Ionic host, whose wrapper sets the native component property. Preserve
+`static-ui-first.log` under `.local/device-settings/`. Assert that property and
+keep the handler admission, cancellation and eventual persistence checks, then
+verify the actual native disabled control in a browser.
+
+Resolution, 2026-11-14: The Ionic host property assertion passes, along with the retained handler-admission, held-write retirement and timezone-view continuity assertions. All 125 components pass; native browser confirmation, dismissal, focus and disabled later-feature controls also pass. The original two assertion failures remain recorded.
+
+## D1677 — Remaining settings descriptions lack retained typography
+
+The remaining-card review finds that the existing settings stylesheet has no
+section-description rule, while the retained Privacy and Clear Local Data cards
+use muted 0.9375rem descriptions with a 16px bottom margin. Notifications and
+Support instead use the retained content font size and the same color/margin.
+Apply the precise styles within the settings page and compare the adapted cards
+at both viewport sizes and text scales before closing this finding.
+
+Resolution, 2026-11-14: Settings description styling is restored with its retained Ionic cascade. The standards-mode visual matrix matches all 160 adapted-reference card pairs. The stronger initial selector and its separate correction are preserved under D1682.
+
+## D1678 — Browser reset fixture uses DOM globals in the server script type scope
+
+All 125 component assertions pass in the second settings graph, but seven
+browser-fixture references fail the root TypeScript check: `document`, `caches`,
+and navigator storage/online properties are outside its server-only global scope.
+Preserve `static-ui-second.log` under `.local/device-settings/`. Access those
+browser APIs through Playwright’s typed HTML element owner window; do not weaken
+the root compiler contract or suppress diagnostics.
+
+Resolution, 2026-11-14: The fixture accesses browser-only APIs through the typed element owner window. Root and web type checks pass without compiler changes or suppressions, and the actual local/session/cache/OPFS preservation checks pass in both engines.
+
+## D1679 — Deferred card supplies an explicit undefined Ionic expansion prop
+
+The third settings graph passes all 125 components and root types but the web
+type check rejects `expand={undefined}` under exact optional property checking.
+Preserve `static-ui-third.log` under `.local/device-settings/`. Omit the optional
+Ionic prop for inline actions and supply `block` only for Support, retaining strict
+compiler settings and the existing control layout.
+
+Resolution, 2026-11-14: Inline cards omit the optional expansion prop; Support supplies block explicitly. Exact optional property checks and the final seventeen-task graph pass, preserving the verified button layouts.
+
+## D1680 — Reset description assumes an account in the guest settings scope
+
+Review finds that the new card describes account defaults even when the public
+settings route belongs to a guest. The reset contract already chooses guest
+browser-language defaults correctly. Use scope-neutral display-default wording
+in both catalogs and document the authenticated and guest defaults precisely.
+The same composition audit restores the retained Support & Feedback heading;
+its old messaging workflow remains replaced by the planned user-reviewed issue flow.
+
+Resolution, 2026-11-14: Both catalogs use profile-scoped default-display wording, and the user instructions distinguish account and guest defaults. Both engines verify guest reset, while strict pure tests include Spanish browser-language fallback. The Support & Feedback heading is restored; its later reviewed issue flow remains explicitly unavailable.
+
+## D1681 — Standalone remaining-card visual fixture enters quirks mode
+
+The first visual run records differences in all 160 adapted-reference card pairs.
+Its standalone HTML lacks a doctype; Ionic buttons resolve percentage heights
+against the viewport and become roughly 850px tall. Built-app screenshots and
+all ten native browser cases show normal controls. Preserve the first visual log,
+JSON and PNGs under `.local/device-settings/`; put the fixture in standards mode
+and rerun without changing the production document.
+
+Resolution, 2026-11-14: Adding the standalone doctype restores standards-mode native button heights without changing the production document. The diagnostic subset then isolates six remaining description mismatches; after D1682, all 160 pairs and ten byte/RGB-identical PNG pairs pass. Original results and images remain retained.
+
+## D1682 — Scoped description rule changes retained CSS precedence
+
+The first visual run also reports 15px descriptions and extra spacing in current
+Privacy, Linked Accounts and Clear Local Data, versus the retained stylesheet’s
+computed 14px paragraphs. The new nested selector outranks Ionic paragraph rules;
+the original section-description rule does not. Check the standards-mode fixture
+and preserve the retained cascade while keeping descriptions scoped to Settings.
+
+Resolution, 2026-11-14: A scoped :where selector preserves the original paragraph specificity. The diagnostic run retains four matching and six differing pairs before the correction; the full corrected run matches 160 geometry/style pairs with no page overflow. Both browser engines and all viewport/theme/text-scale/language combinations pass.
+
+## D1685 — Date Format evidence overstates one identically titled regression item
+
+The Date Format evidence names the date-format portions of T0978/T0992/T1053.
+Read-only reference inspection bound to the locked source hashes establishes that
+T0992 contains only the Pacific Time screenshot; the user-flow settings suite is
+T1053. Both manifest titles are “settings,” which is insufficient to distinguish
+them. Correct the earlier evidence with an explicit review note, retain T0992’s
+precise timezone visual obligation, and use hashes rather than titles in the
+closure mapping. No extra executed test coverage is inferred by this correction.
+
+Resolution, 2026-11-14: The earlier Date Format evidence now explicitly corrects the mistaken T0992 inclusion. The hash-bound audit assigns Pacific Time to T0992 and the settings/profile user-flow suite to T1053; their remaining closure obligations are recorded without inventing execution evidence.
+
 ## D1663: Timezone choice admission relies on the native disabled control
 
 The first timezone UI static graph has 111 passing component cases and one failure:

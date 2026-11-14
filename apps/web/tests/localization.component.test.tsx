@@ -419,3 +419,126 @@ it("fences reentrant, language-change and retired report preference writes", asy
   expect(() => session.saveChartPreferences({})).toThrow("preferences_save");
   expect(session.getPreferences()).toBe(before);
 });
+
+it("resets only the current preference record to account defaults and publishes after persistence", async () => {
+  const { createPreferenceStore, preferenceKey } =
+    await import("@essential-budget/platform");
+  const scope = { instance: "synthetic-instance", user: "synthetic-user" };
+  const key = preferenceKey(scope);
+  const held = new Map([
+    ["synthetic-pending-request", "held intent"],
+    ["synthetic-recovery-identity", "held recovery"],
+    [
+      preferenceKey({ ...scope, user: "another-user" }),
+      "another preference record",
+    ],
+  ]);
+  const values = new Map(held);
+  values.set(
+    key,
+    JSON.stringify({
+      language: "en",
+      formatLocale: "en-US",
+      theme: "light",
+      dateFormat: "long",
+      fontScale: 1.5,
+      budgetDestination: { kind: "calendar" },
+    }),
+  );
+  const writes: string[] = [];
+  const store = createPreferenceStore(
+    {
+      getItem: (name) => values.get(name) ?? null,
+      setItem: (name, value) => {
+        writes.push(name);
+        values.set(name, value);
+      },
+    },
+    scope,
+  );
+  const defaults = {
+    language: "es" as const,
+    formatLocale: "es-ES",
+    theme: "dark" as const,
+  };
+  const session = await createLocaleSession({
+    ...options(),
+    store,
+    defaultPreferences: defaults,
+  });
+  const published = vi.fn(() => {
+    expect(JSON.parse(values.get(key)!)).toEqual(session.getPreferences());
+    expect(session.i18n.language).toBe("es");
+  });
+  session.subscribe(published);
+  await session.reset(new AbortController().signal);
+  expect(session.getPreferences()).toEqual(defaults);
+  expect(session.timeZone).toBe("America/New_York");
+  expect(writes).toEqual([key]);
+  expect(published).toHaveBeenCalledTimes(1);
+  expect(new Map([...values].filter(([name]) => name !== key))).toEqual(held);
+  session.dispose();
+});
+
+it("keeps committed preferences after a failed reset and permits an explicit retry", async () => {
+  const input = options();
+  input.store.read.mockReturnValue({
+    language: "en",
+    formatLocale: "en-US",
+    theme: "light",
+    dateFormat: "long",
+    fontScale: 1.5,
+  });
+  const defaults = {
+    language: "es" as const,
+    formatLocale: "es-ES",
+    theme: "system" as const,
+  };
+  const session = await createLocaleSession({
+    ...input,
+    defaultPreferences: defaults,
+  });
+  const before = session.getPreferences(),
+    published = vi.fn();
+  session.subscribe(published);
+  input.store.write.mockImplementationOnce(() => {
+    throw Error("Synthetic storage refusal");
+  });
+  await expect(session.reset(new AbortController().signal)).rejects.toThrow(
+    "preferences_save",
+  );
+  expect(session.getPreferences()).toBe(before);
+  expect(session.i18n.language).toBe("en");
+  expect(published).not.toHaveBeenCalled();
+  await session.reset(new AbortController().signal);
+  expect(session.getPreferences()).toEqual(defaults);
+  expect(published).toHaveBeenCalledTimes(1);
+  session.dispose();
+});
+
+it("serializes device resets and never publishes canceled or retired reset writes", async () => {
+  const input = options();
+  const session = await createLocaleSession({
+    ...input,
+    defaultPreferences: {
+      language: "es",
+      formatLocale: "es-ES",
+      theme: "dark",
+    },
+  });
+  const before = session.getPreferences();
+  const controller = new AbortController();
+  const pending = session.reset(controller.signal);
+  const duplicate = expect(
+    session.reset(new AbortController().signal),
+  ).rejects.toThrow("preferences_save");
+  controller.abort();
+  await duplicate;
+  await expect(pending).rejects.toThrow("preferences_save");
+  expect(session.getPreferences()).toBe(before);
+  expect(input.store.write).not.toHaveBeenCalled();
+  const retired = session.reset(new AbortController().signal);
+  session.dispose();
+  await expect(retired).rejects.toThrow("preferences_save");
+  expect(input.store.write).not.toHaveBeenCalled();
+});

@@ -286,6 +286,7 @@ export {
   errorsEn,
   errorsEs,
   initialPreferences,
+  devicePreferenceDefaults,
   captureDevicePreferences,
   preferencesSchema,
   preferenceKey,

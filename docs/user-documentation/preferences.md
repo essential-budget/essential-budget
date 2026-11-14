@@ -54,6 +54,22 @@ If saving fails, your previous preferences remain in effect. Try again. If
 Settings cannot load, select **Try again**. If your browser blocks or clears
 local storage, the application may use defaults on your next visit.
 
+Under **Clear Local Data**, select **Reset device preferences**, review the
+confirmation, then select **Reset preferences**. This restores display defaults
+for this profile on this device, including text size, date style, saved views,
+language, regional format and appearance. Signed-in profiles use their account
+defaults; guest settings use the browser language and device appearance.
+
+Reset works offline and keeps you signed in. It preserves account data, timezone,
+pending changes, backups, recovery information and offline app files. Other
+profiles and devices do not change. It does not free backup storage. Close the
+confirmation to cancel; if saving fails, your previous preferences remain and
+you can retry. Future encrypted personal exports can include the reset preferences;
+existing backup copies retain their earlier choices.
+
+**Notifications**, **Privacy & Blocking**, **Linked Accounts**, and
+**Support & Feedback** show when their settings are unavailable in this version.
+
 On **Budgets** or **Accounts**, open **Grid Settings** to show or hide columns, change their order,
 or choose flexible or fixed widths. Flexible columns fill the available space.
 With fixed columns, **Auto-Size Columns** fits their contents; you can also drag
@@ -98,3 +114,25 @@ La exportación personal cifrada incluye la zona horaria de la cuenta. Al restau
 selecciona **Usar los ajustes guardados en la copia personal.** para adoptarla.
 Si no marcas esa opción, se conservan los ajustes actuales de la cuenta de destino.
 La opción de preferencias del dispositivo es independiente.
+
+## Restablecer preferencias del dispositivo
+
+En **Borrar datos locales**, selecciona **Restablecer preferencias del dispositivo**,
+revisa la confirmación y selecciona **Restablecer preferencias**. Se restablecen
+los valores de visualización de este perfil en este dispositivo: tamaño del texto,
+estilo de fecha, vistas guardadas, idioma, formato regional y apariencia. Los
+perfiles con sesión iniciada usan los valores de su cuenta; los ajustes de
+invitado usan el idioma del navegador y la apariencia del dispositivo.
+
+Funciona sin conexión y mantiene la sesión iniciada. Se conservan los datos de la
+cuenta, la zona horaria, los cambios pendientes, las copias de seguridad, la
+información de recuperación y los archivos de la aplicación sin conexión. Los
+demás perfiles y dispositivos no cambian. No libera espacio de las copias de
+seguridad. Cierra la confirmación para cancelar. Si falla el guardado, se conservan
+las preferencias anteriores y puedes volver a intentarlo. Las futuras exportaciones
+personales cifradas pueden incluir las preferencias restablecidas; las copias
+existentes conservan sus elecciones anteriores.
+
+**Notificaciones**, **Privacidad y bloqueo**, **Cuentas vinculadas** y
+**Ayuda y comentarios** indican cuándo sus ajustes no están disponibles en esta
+versión.

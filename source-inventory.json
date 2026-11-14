@@ -7430,5 +7430,21 @@
   "scripts/browser/timezone-settings.spec.ts": {
     "kind": "test",
     "reason": "Built browser and disposable SQL timezone mutation, conflict and recovery verification"
+  },
+  "apps/web/src/DeferredSettingsCard.tsx": {
+    "kind": "component",
+    "reason": "Translated Ionic settings cards and scoped shared-modal lifecycle"
+  },
+  "apps/web/src/DevicePreferencesResetCard.tsx": {
+    "kind": "component",
+    "reason": "Translated Ionic settings cards and scoped shared-modal lifecycle"
+  },
+  "apps/web/tests/device-settings.component.test.tsx": {
+    "kind": "test",
+    "reason": "Scoped preference reset, confirmation, offline operation, refusal/retry and owner retirement"
+  },
+  "scripts/browser/device-settings.spec.ts": {
+    "kind": "test",
+    "reason": "Real browser and disposable SQL device-reset isolation, offline confirmation, recovery preservation and retry"
   }
 }

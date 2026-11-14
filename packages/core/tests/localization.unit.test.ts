@@ -4,6 +4,7 @@ import {
   catalogIssues,
   captureDevicePreferences,
   initialPreferences,
+  devicePreferenceDefaults,
   navigationTarget,
   preferenceKey,
   preferencesSchema,
@@ -17,6 +18,55 @@ import { settingsEn, settingsEs } from "../src/settings-catalog.js";
 import { domainErrorCodeSchema } from "../src/primitives.js";
 
 describe("localization contracts", () => {
+  it("uses browser language defaults only when the reset scope has no seed", () => {
+    expect(devicePreferenceDefaults(undefined, "es-MX")).toEqual({
+      language: "es",
+      formatLocale: "es-ES",
+      theme: "system",
+    });
+    expect(devicePreferenceDefaults(undefined, "fr-FR")).toEqual({
+      language: "en",
+      formatLocale: "en-US",
+      theme: "system",
+    });
+  });
+  it("resets optional presentation choices without mutating the trusted scope seed", () => {
+    const seed = {
+      language: "es",
+      formatLocale: "en-US",
+      theme: "dark",
+      fontScale: 1.5,
+      dateFormat: "long",
+      budgetDestination: { kind: "calendar" },
+      plannerPreferences: {
+        version: 1,
+        viewMode: "calendar",
+        forecastYears: 4,
+      },
+      chartPreferences: chartPreferencesFixture(),
+      plannerHeaderType: 3,
+      maxEventsPerDay: null,
+    };
+    const before = structuredClone(seed);
+    const result = devicePreferenceDefaults(seed, "en-US");
+    expect(result).toEqual({
+      language: "es",
+      formatLocale: "en-US",
+      theme: "dark",
+    });
+    expect(result).not.toBe(seed);
+    expect(seed).toEqual(before);
+  });
+  it("rejects malformed reset seeds instead of silently choosing another profile's defaults", () => {
+    for (const seed of [
+      null,
+      {},
+      { language: "es", formatLocale: "es-ES", theme: "unknown" },
+      { language: "en", formatLocale: "en-US", theme: "system", extra: true },
+    ])
+      expect(() => devicePreferenceDefaults(seed, "en-US")).toThrow();
+  });
+
   it("keeps date format independent of locale and preserves omission until explicit device capture", () => {
     const base = { language: "es", formatLocale: "en-US", theme: "system" };
     expect(preferencesSchema.parse(base)).not.toHaveProperty("dateFormat");

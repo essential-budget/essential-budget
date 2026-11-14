@@ -99,6 +99,22 @@ export function initialPreferences(
   };
 }
 
+/** A device reset retains only its trusted scope's language, locale and appearance seed. */
+export function devicePreferenceDefaults(
+  seed: unknown,
+  browserLanguage: string,
+): Preferences {
+  const base =
+    seed === undefined
+      ? initialPreferences(undefined, browserLanguage)
+      : preferencesSchema.parse(seed);
+  return {
+    language: base.language,
+    formatLocale: base.formatLocale,
+    theme: base.theme,
+  };
+}
+
 export type Catalog = Readonly<Record<string, string>>;
 export type TranslationOf<T extends Catalog> = { [K in keyof T]: string };
 

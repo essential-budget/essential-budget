@@ -378,9 +378,25 @@ const archivedCharts = {
   },
 };
 
+const resetDevicePreferences = {
+  language: "es",
+  formatLocale: "en-US",
+  theme: "system",
+  dateFormat: "short",
+  budgetDestination: { kind: "planner" },
+  plannerPreferences: {},
+  chartPreferences: {},
+  plannerHeaderType: 1,
+  maxEventsPerDay: 5,
+} as const;
 for (const language of ["en", "es"] as const) {
-  for (const scenario of ["recovery", "refusals", "unsubmitted"] as const) {
-    test(`personal export and restore ${language} ${scenario}: actual UI, SQL, encrypted Workers and verified images round trip`, async ({
+  const variants =
+    language === "es"
+      ? (["recovery", "refusals", "unsubmitted", "reset-defaults"] as const)
+      : (["recovery", "refusals", "unsubmitted"] as const);
+  for (const variant of variants) {
+    const scenario = variant === "reset-defaults" ? "recovery" : variant;
+    test(`personal export and restore ${language} ${variant}: actual UI, SQL, encrypted Workers and verified images round trip`, async ({
       page,
       context,
       browserName,
@@ -460,6 +476,31 @@ for (const language of ["en", "es"] as const) {
           },
         );
         await page.reload();
+        await expect(
+          page.getByRole("button", { name: "Synthetic original", exact: true }),
+        ).toBeVisible();
+      }
+      if (variant === "reset-defaults") {
+        await page.goto(origins.get(context)! + "/user/settings");
+        await page
+          .locator("#clear-data")
+          .getByRole("button", {
+            name: "Restablecer preferencias del dispositivo",
+            exact: true,
+          })
+          .click();
+        const reset = page.locator("ion-modal.device-reset-modal.show-modal");
+        await reset
+          .getByRole("button", {
+            name: "Restablecer preferencias",
+            exact: true,
+          })
+          .click();
+        await expect(reset).toHaveCount(0);
+        await expect(
+          page.locator("#clear-data").getByRole("status"),
+        ).toHaveText("Preferencias del dispositivo restablecidas.");
+        await page.goto(origins.get(context)! + "/budgets");
         await expect(
           page.getByRole("button", { name: "Synthetic original", exact: true }),
         ).toBeVisible();
@@ -628,20 +669,22 @@ for (const language of ["en", "es"] as const) {
           begin.data.operation === "begin" &&
           begin.data.devicePreferences,
       ).toEqual(
-        language === "es"
-          ? {
-              language: "es",
-              formatLocale: "en-US",
-              theme: "system",
-              gridLayouts: { budgets: archivedGridLayout },
-              plannerPreferences: archivedPlanner,
-              chartPreferences: archivedCharts,
-              dateFormat: "long",
-              budgetDestination: { kind: "calendar" },
-              plannerHeaderType: 3,
-              maxEventsPerDay: null,
-            }
-          : null,
+        variant === "reset-defaults"
+          ? resetDevicePreferences
+          : language === "es"
+            ? {
+                language: "es",
+                formatLocale: "en-US",
+                theme: "system",
+                gridLayouts: { budgets: archivedGridLayout },
+                plannerPreferences: archivedPlanner,
+                chartPreferences: archivedCharts,
+                dateFormat: "long",
+                budgetDestination: { kind: "calendar" },
+                plannerHeaderType: 3,
+                maxEventsPerDay: null,
+              }
+            : null,
       );
       expect(
         await page.evaluate(() => JSON.stringify(localStorage)),
@@ -913,42 +956,44 @@ for (const language of ["en", "es"] as const) {
         expect(state.downloads()).toBe(0);
         expect(state.capture()).toBeUndefined();
         expect(await devicePreferences()).toEqual(
-          language === "es"
-            ? [
-                {
-                  language: "es",
-                  formatLocale: "en-US",
-                  theme: "system",
-                  gridLayouts: { budgets: archivedGridLayout },
-                  chartPreferences: expect.anything(),
-                  plannerPreferences: {
-                    ...archivedPlanner,
-                    grid: {
-                      ...archivedPlanner.grid,
-                      columns: [
-                        archivedPlanner.grid.columns[0],
-                        {
-                          ...archivedPlanner.grid.columns[1],
-                          budgetId: expect.any(String),
-                          accountId: expect.any(String),
-                        },
-                        {
-                          ...archivedPlanner.grid.columns[2],
-                          budgetId: expect.any(String),
-                          accountId: expect.any(String),
-                        },
-                      ],
+          variant === "reset-defaults"
+            ? [resetDevicePreferences]
+            : language === "es"
+              ? [
+                  {
+                    language: "es",
+                    formatLocale: "en-US",
+                    theme: "system",
+                    gridLayouts: { budgets: archivedGridLayout },
+                    chartPreferences: expect.anything(),
+                    plannerPreferences: {
+                      ...archivedPlanner,
+                      grid: {
+                        ...archivedPlanner.grid,
+                        columns: [
+                          archivedPlanner.grid.columns[0],
+                          {
+                            ...archivedPlanner.grid.columns[1],
+                            budgetId: expect.any(String),
+                            accountId: expect.any(String),
+                          },
+                          {
+                            ...archivedPlanner.grid.columns[2],
+                            budgetId: expect.any(String),
+                            accountId: expect.any(String),
+                          },
+                        ],
+                      },
                     },
+                    dateFormat: "long",
+                    budgetDestination: { kind: "calendar" },
+                    plannerHeaderType: 3,
+                    maxEventsPerDay: null,
                   },
-                  dateFormat: "long",
-                  budgetDestination: { kind: "calendar" },
-                  plannerHeaderType: 3,
-                  maxEventsPerDay: null,
-                },
-              ]
-            : beforeDevicePreferences,
+                ]
+              : beforeDevicePreferences,
         );
-        if (language === "es") {
+        if (language === "es" && variant !== "reset-defaults") {
           const adopted = preferencesSchema.parse(
             (await devicePreferences())[0],
           );

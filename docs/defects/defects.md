@@ -2215,3 +2215,34 @@ directories. Subsequent checks cover both temporary roots. The earlier profile
 lifecycle cause remains unestablished; this increment changes no browser fixture
 or production storage code. Do not infer that removal fixes the underlying
 retention mechanism.
+
+## D1683 — Older Settings accessibility cases still target a removed fieldset
+
+The remaining-settings closure audit finds three overflow assertions in
+`apps/web/tests/e2e/preferences.spec.ts` that locate `fieldset` inside the language
+selection modal. The current `PreferencesPage` renders its retained Ionic selection
+list without a fieldset. The safe-area and en-XA/en-XB cases therefore appear unable
+to reach their intended layout assertions. This is a source-review candidate;
+those cases have not been executed in this increment. Reproduce through the web
+browser runner, preserve the original failure, and adapt the locator to the actual
+selection content while retaining overflow, focus, direction and cancellation
+checks. Keep this open for the immediate Phase 06.5 closure audit rather than
+claiming full Settings accessibility acceptance from the reset-specific cases.
+
+## D1684 — WebKit Home retry disappears before a session-refusal click settles
+
+The combined settings/Home/onboarding graph has 71 passes and one WebKit timeout
+in `Home session refusal retires cached budgets and private summaries`. Its five
+error cards initially render; after the synthetic Auth session is removed, the
+retry click waits for stability and then finds its target detached. The click
+spans about 41.5 seconds before the unchanged 45-second test deadline; the final
+screenshots are blank. The runtime cause is unconfirmed. Preserve the complete
+`browser-regression.log`, trace and screenshots under `.local/device-settings/`.
+Repeat the exact case in isolation with unchanged runtime, assertions and bounds;
+do not force a click or treat a passing repeat as a causal fix. All twelve new
+reset browser cases pass in that combined graph.
+
+D1684 follow-up: the exact WebKit case passes twice in isolation in 11.7 seconds,
+with unchanged runtime, assertions and deadlines. The original cause remains
+unconfirmed; retain the finding open. Evidence: `browser-home-isolated.log` and
+`second-verification.json` under `.local/device-settings/`.

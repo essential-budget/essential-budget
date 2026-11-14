@@ -17,6 +17,9 @@ import {
 } from "@ionic/react";
 import {
   accessibilityOutline,
+  notificationsOutline,
+  banOutline,
+  chatbubbleEllipsesOutline,
   languageOutline,
   calendarOutline,
   timeOutline,
@@ -25,6 +28,7 @@ import {
   sunny,
   checkmarkOutline,
 } from "ionicons/icons";
+import { Landmark, Trash, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   DateUtils,
@@ -39,6 +43,8 @@ import { StandardModalLayout } from "./StandardModalLayout.js";
 import { AppHeader } from "./components/AppHeader.js";
 import { Icon } from "./components/Icon.js";
 import { TimezoneSettingsMount } from "./TimezoneSettingsCard.js";
+import { DeferredSettingsCard } from "./DeferredSettingsCard.js";
+import { DevicePreferencesResetCard } from "./DevicePreferencesResetCard.js";
 import "./PreferencesPage.scss";
 import "./components/Toggle.scss";
 import "./components/SelectionModal.scss";
@@ -175,7 +181,12 @@ export function PreferencesPage() {
   const isDark =
     preferences.theme === "dark" ||
     (preferences.theme === "system" && systemDark);
-  const sections = [
+  const sections: {
+    id: string;
+    label: string;
+    icon?: string;
+    glyph?: LucideIcon;
+  }[] = [
     ...(!isMobilePhone
       ? [
           {
@@ -196,6 +207,11 @@ export function PreferencesPage() {
       icon: timeOutline,
     },
     {
+      id: "notifications",
+      label: t("notifications", { ns: "settings" }),
+      icon: notificationsOutline,
+    },
+    {
       id: "date-format",
       label: t("dateFormat", { ns: "settings" }),
       icon: calendarOutline,
@@ -204,6 +220,26 @@ export function PreferencesPage() {
       id: "language",
       label: t("language", { ns: "settings" }),
       icon: languageOutline,
+    },
+    {
+      id: "privacy",
+      label: t("privacyBlocking", { ns: "settings" }),
+      icon: banOutline,
+    },
+    {
+      id: "connected-banks",
+      label: t("linkedAccounts", { ns: "settings" }),
+      glyph: Landmark,
+    },
+    {
+      id: "support",
+      label: t("support", { ns: "settings" }),
+      icon: chatbubbleEllipsesOutline,
+    },
+    {
+      id: "clear-data",
+      label: t("clearLocalData", { ns: "settings" }),
+      glyph: Trash,
     },
   ];
   const dateOptions = dateStyleSchema.options.map((id) => ({
@@ -270,7 +306,7 @@ export function PreferencesPage() {
                         );
                     }}
                   >
-                    <Icon ionIcon={section.icon} />
+                    <Icon ionIcon={section.icon} icon={section.glyph} />
                     <span>{section.label}</span>
                   </button>
                 </li>
@@ -387,6 +423,7 @@ export function PreferencesPage() {
               </IonCardContent>
             </IonCard>
             <TimezoneSettingsMount />
+            <DeferredSettingsCard kind="notifications" />
             <IonCard id="date-format">
               <IonCardHeader>
                 <IonCardTitle>
@@ -507,6 +544,10 @@ export function PreferencesPage() {
                 </p>
               </IonCardContent>
             </IonCard>
+            <DeferredSettingsCard kind="privacy" />
+            <DeferredSettingsCard kind="banks" />
+            <DeferredSettingsCard kind="support" />
+            <DevicePreferencesResetCard />
             {saved && <p role="status">{t("saved", { ns: "settings" })}</p>}
             {saveFailed && (
               <p role="alert">{t("preferences_save", { ns: "errors" })}</p>

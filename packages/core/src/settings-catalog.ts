@@ -1,6 +1,35 @@
 import type { TranslationOf } from "./localization.js";
 
 export const settingsEn = {
+  notifications: "Notifications",
+  notificationsDescription: "Manage how you receive updates and reminders.",
+  notificationsUnavailable:
+    "Notification settings are not available in this version.",
+  notificationSettings: "Notification settings",
+  privacyBlocking: "Privacy & Blocking",
+  privacyDescription: "Manage blocked users and sharing privacy.",
+  privacyUnavailable:
+    "Privacy and blocking settings are not available in this version.",
+  linkedAccounts: "Linked Accounts",
+  linkedAccountsDescription:
+    "Connect your bank accounts to import transactions.",
+  linkedAccountsUnavailable:
+    "Bank connections are not available in this version.",
+  connectBank: "Connect a bank",
+  support: "Support & Feedback",
+  supportDescription: "Review a problem report before sharing it.",
+  supportUnavailable: "Problem reporting is not available in this version.",
+  reportProblem: "Report a problem",
+  clearLocalData: "Clear Local Data",
+  clearLocalDataDescription:
+    "Restore default display preferences for this profile on this device.",
+  resetDevicePreferences: "Reset device preferences",
+  resetPreferences: "Reset preferences",
+  devicePreferencesReset: "Device preferences reset.",
+  resetPreferencesReview:
+    "Reset language, regional format, appearance, text size, date style, and saved views for this profile on this device?",
+  resetPreferencesPreserved:
+    "Account data, timezone, sign-in, pending changes, backups, recovery information, and offline app files will be kept. Other profiles and devices will not change.",
   title: "Settings",
   timezone: "Timezone",
   timezoneDescription:
@@ -64,6 +93,37 @@ export const settingsEn = {
   saved: "Preferences saved.",
 } as const;
 export const settingsEs = {
+  notifications: "Notificaciones",
+  notificationsDescription: "Gestiona cómo recibes novedades y recordatorios.",
+  notificationsUnavailable:
+    "Los ajustes de notificaciones no están disponibles en esta versión.",
+  notificationSettings: "Ajustes de notificaciones",
+  privacyBlocking: "Privacidad y bloqueo",
+  privacyDescription:
+    "Gestiona los usuarios bloqueados y la privacidad al compartir.",
+  privacyUnavailable:
+    "Los ajustes de privacidad y bloqueo no están disponibles en esta versión.",
+  linkedAccounts: "Cuentas vinculadas",
+  linkedAccountsDescription:
+    "Conecta tus cuentas bancarias para importar transacciones.",
+  linkedAccountsUnavailable:
+    "Las conexiones bancarias no están disponibles en esta versión.",
+  connectBank: "Conectar un banco",
+  support: "Ayuda y comentarios",
+  supportDescription: "Revisa un informe de problemas antes de compartirlo.",
+  supportUnavailable:
+    "Los informes de problemas no están disponibles en esta versión.",
+  reportProblem: "Informar de un problema",
+  clearLocalData: "Borrar datos locales",
+  clearLocalDataDescription:
+    "Restablece las preferencias de visualización predeterminadas de este perfil en este dispositivo.",
+  resetDevicePreferences: "Restablecer preferencias del dispositivo",
+  resetPreferences: "Restablecer preferencias",
+  devicePreferencesReset: "Preferencias del dispositivo restablecidas.",
+  resetPreferencesReview:
+    "¿Quieres restablecer el idioma, el formato regional, la apariencia, el tamaño del texto, el estilo de fecha y las vistas guardadas de este perfil en este dispositivo?",
+  resetPreferencesPreserved:
+    "Se conservarán los datos de la cuenta, la zona horaria, la sesión, los cambios pendientes, las copias de seguridad, la información de recuperación y los archivos de la aplicación sin conexión. Los demás perfiles y dispositivos no cambiarán.",
   title: "Ajustes",
   timezone: "Zona horaria",
   timezoneDescription:

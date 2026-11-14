@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## Scoped device reset verified; finish website Settings audit (2026-11-14)
+
+Based on **455c91b8**, branch **feature/schedule-timing**. **Active phase is 06.5**.
+Versions **0.0.140 / 0169 / 0171**, backup content version 3 unchanged.
+[Executed evidence](evidence/06.5-device-settings.md) records precise scoped reset,
+offline confirmation, unchanged recovery/pending data, actual encrypted adoption,
+retained cards and current gates. All twelve reset browser cases pass. The broader
+combined graph has 71 passes/one Home timeout, followed by two unchanged isolated
+Home passes. D1684 remains open; nonreproduction is not a fix. D1672, D1605/D1437
+and unrelated findings stay open. Next unused defect ID: **D1686**.
+
+**Exact next action:** reproduce D1683 with the existing web preferences runner.
+Its safe-area and en-XA/en-XB cases target `fieldset`, while the actual retained
+language selection modal uses an Ionic list. Preserve the original failures and
+adapt only the stale locator boundary, retaining overflow, direction, native focus,
+cancellation and timeout checks. Read the current web runner/configuration and
+server target definitions before running it; deferred desktop remains nonblocking.
+
+Complete the Phase 06.5 website closure mapping against the locked source hashes.
+T0992 is specifically the Pacific Time screenshot; T1053 is the settings/profile
+user-flow suite. Their identical manifest titles must not substitute for those
+hashes. Bind the exact Pacific Time visual state, audit existing Home/Settings
+coverage and retain D1684’s uncertain cause. Notifications/support are phase 12,
+blocking/sharing 07 and banking 09. Removed public-profile, helpdesk and commercial
+behavior must not be recreated. Then continue website 07.1 sharing/identity contracts,
+searching existing SQL and scoped owners before adding implementation.
+
+Continue without renewed authorization. GCP and deferred desktop are not website
+blockers. Serialize runtime/test edits and graphs, observe exits, bind pure hashes
+immediately, preserve failed evidence and retire completed one-shot scripts. Disk
+space is limited; use the cache-read-only runner and retain evidence. A passing
+slice or local commit is a continuation point.
+
 ## Timezone UI verified; continue safe device cleanup (2026-11-14)
 
 Based on **fb337321**, branch **feature/schedule-timing**. **Active phase is 06.5**.
