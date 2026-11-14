@@ -12,6 +12,7 @@ export const budgetDeletionImpactSchema = z.strictObject({
   version: versionSchema,
   scopeRevision: countSchema,
   ownerCount: versionSchema,
+  resourceToken: z.string().regex(/^[a-f0-9]{64}$/),
   affected: z.strictObject({
     accounts: countSchema,
     categories: countSchema,

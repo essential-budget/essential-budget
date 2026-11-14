@@ -1,5 +1,16 @@
 # Engineering inventory
 
+## Independent-resource disposal review in 06.4
+
+Inventory is **1,797 handwritten files**, including **292 pure files** with all
+four per-file coverage metrics at 100%. Shared migration 0162 adds a private stable
+resource fingerprint and extends the owner-only review response. Generated catalogs,
+access/resource inventories and source classification match. All **3,171 units**,
+**1,573 platform integrations**, **56 SQL cases**, **89 components**, static/build
+and mutation smoke checks pass. This is a reviewed-state dependency; public populated
+disposal and mounted recovery are still pending. See
+[executed evidence](../plans/migration/evidence/06.4-budget-disposal-review.md).
+
 ## Retained-budget recovery authority and discovery in 06.4
 
 Inventory is **1,794 handwritten files**, including **292 pure files** with all

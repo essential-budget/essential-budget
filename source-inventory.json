@@ -7174,5 +7174,17 @@
   "supabase/migrations/0161_retained_budget_recovery.sql": {
     "kind": "effect",
     "reason": "Retained recovery discovery and current-owner download authorization"
+  },
+  "supabase/migrations/0162_budget_disposal_review.sql": {
+    "kind": "effect",
+    "reason": "Stable independent disposal-resource fingerprint and authorized review snapshot"
+  },
+  "scripts/tests/budget-deletion-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic linked financial and independent resource fixtures for disposal review"
+  },
+  "scripts/tests/budget-disposal-review.database.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction resource-review scope, identity and concurrency boundary tests"
   }
 }

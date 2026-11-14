@@ -1,5 +1,50 @@
 # Migration session checkpoint
 
+## Resource review verified; continue disposal transaction (2026-11-13)
+
+Based on **8806fcd**, branch **feature/schedule-timing**. Phase 06.4 remains In
+progress. Versions **0.0.134 / 0162 / 0161**, backup content version 3 unchanged.
+The [resource review dependency](evidence/06.4-budget-disposal-review.md) passes
+**3,171 units**, **292 pure files/all four metrics 100%**, **1,573 platform
+integrations**, **56 SQL cases/six files**, **89 components**, **seventeen static/
+build tasks** and **twenty mutation smoke cases**. No new defect is observed;
+D1591/D1437 remain open and next unused ID is **D1596**.
+
+**Exact next action:** extend existing `budget.delete` with an optional strict
+review containing budget scope revision and the new `resourceToken`. Preserve the
+legacy empty-only path and exact original request replay. Recheck current sole
+ownership, root version, financial revision and independent resources under the
+established identity/parent/resource locks before any disposal writes. The new
+fingerprint alone does not authorize deletion. Audit hosted-only operational state
+and preserve publication, download, retirement and unfinished-generation cleanup.
+
+Call private `fn_record_budget_disposal` within that same transaction; remove
+receipt postings before the parent (D1591). Cancel/fence supported jobs using the
+existing settlement semantics, disable schedules, clean notifications and enqueue
+orphan images while honoring backup/download pins. Preserve encrypted generations,
+snapshot recovery material, byte identities, personal credentials and unrelated
+budgets. Unknown or uncertain external work must fail closed. The current shared
+fingerprint excludes routine heartbeat timing and personal inbox read/action state;
+it includes notification membership, delivery state and linked jobs even outside
+budget scope. Do not silently cancel unrelated personal jobs.
+
+Then mount complete English/Spanish confirmation and retained-recovery entry with
+a frontend version advance. Retained backup management must skip live recovery-key
+reads. Prove full public disposal rollback/replay, archive/image recovery and
+applicable hosted boundaries. Finish A078 grouped amount/paid-date fields and A116
+manual History, then continue 06.5 and the website/PWA track. Matching bulk Resolve
+remains in 09.4. GCP/deferred desktop are nonblocking; remote/public/production
+actions remain developer-controlled.
+
+Keep runtime/test changes and graphs sequential; await actual exit, build changed
+exports before real-adapter SQL, classify every migration, bind coverage immediately,
+retain failures, discover filenames before reads and retire bound one-shot scripts.
+Latest job settlement is replaced in shared 0042 and hosted 0114; current public
+job cancellation is in 0107. Preserve its rule that a published backup completes
+rather than becoming cancelled, including queued/retry-wait publication recovery.
+Shared disposal cannot depend unconditionally on hosted-only snapshot routines.
+This checkpoint is a continuation point, not a pause.
+
 ## Retained recovery verified; implement disposal transaction (2026-11-13)
 
 This dependency is based on **e7a3ad6**, branch **feature/schedule-timing**.

@@ -967,6 +967,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0161_retained_budget_recovery.sql",
       "sha256": "29f70dc9b876c0f3b447495ec6bed3851b6c952baea12bd0546d3ee5eddb03d3"
+    },
+    {
+      "id": "0162_budget_disposal_review",
+      "scope": "shared",
+      "file": "supabase/migrations/0162_budget_disposal_review.sql",
+      "sha256": "515b661499804714c3c2a5b123d0d504c47d4cc78323024ecae7daac2f8a8a17"
     }
   ]
 }

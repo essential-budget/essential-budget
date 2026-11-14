@@ -2028,6 +2028,11 @@
       "name": "public.fn_retained_budgets_read",
       "test": "scripts/tests/retained-budget-recovery.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_budget_disposal_token",
+      "test": "scripts/tests/budget-disposal-review.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

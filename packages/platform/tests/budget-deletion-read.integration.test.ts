@@ -14,6 +14,7 @@ const fixture = () =>
     version: 1,
     scopeRevision: 0,
     ownerCount: 2,
+    resourceToken: "b".repeat(64),
     affected: {
       accounts: 0,
       categories: 0,

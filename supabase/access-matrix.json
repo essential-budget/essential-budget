@@ -2972,6 +2972,11 @@
         "owner",
         "instance-administrator"
       ]
+    },
+    {
+      "name": "eb_private.fn_budget_disposal_token",
+      "presentIn": ["local", "hosted"],
+      "execute": []
     }
   ]
 }

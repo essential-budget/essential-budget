@@ -13,6 +13,7 @@ const impact = {
   version: 1,
   scopeRevision: 0,
   ownerCount: 2,
+  resourceToken: "b".repeat(64),
   affected: {
     accounts: 0,
     categories: 0,
@@ -59,6 +60,7 @@ it.each([
   null,
   { ...impact, permission: "edit" },
   { ...impact, ownerCount: 0 },
+  { ...impact, resourceToken: "invalid" },
   { ...impact, version: 0 },
   { ...impact, scopeRevision: -1 },
   { ...impact, owners: [budgetId] },

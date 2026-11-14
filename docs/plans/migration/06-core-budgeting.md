@@ -1,5 +1,17 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.4 independent-resource review](evidence/06.4-budget-disposal-review.md)
+adds a budget-bound resource fingerprint to the owner-only deletion review. It
+captures independently changing files, pins, generations, jobs, schedules and
+notification delivery state without exposing their contents. All **3,171 units**,
+**292 pure files at four-metric 100%**, **1,573 platform integrations**, **56 SQL
+cases/six files**, **89 components**, **seventeen static/build tasks** and **twenty
+mutation smoke cases** pass. Versions are **0.0.134 / 0162 / 0161**, backup content
+version 3 unchanged. The populated-delete command must still consume and recheck
+the review atomically. D1591/D1437 remain open; Phase 06.4 stays In progress and no
+whole acceptance row advances. Continue the disposal transaction and mounted
+retained recovery before A078/A116 and 06.5, then the website/PWA track.
+
 The [06.4 retained recovery dependency](evidence/06.4-retained-budget-recovery.md)
 now preserves current deleting-owner authority and exposes scoped, paginated
 retained-budget discovery. Existing holds, encrypted snapshot material, image pins
