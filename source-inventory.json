@@ -7446,5 +7446,21 @@
   "scripts/browser/device-settings.spec.ts": {
     "kind": "test",
     "reason": "Real browser and disposable SQL device-reset isolation, offline confirmation, recovery preservation and retry"
+  },
+  "packages/core/src/budget-members.ts": {
+    "kind": "pure",
+    "reason": "Strict accepted-member read schemas, actor/budget binding and immutable snapshots."
+  },
+  "packages/core/tests/budget-members.unit.test.ts": {
+    "kind": "test",
+    "reason": "Unit-only coverage for member privacy, identity binding, strict validation and immutability."
+  },
+  "scripts/tests/budget-members.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable hosted SQL member visibility, authorization, lifecycle and privilege coverage."
+  },
+  "supabase/migrations/0172_budget_members_read.sql": {
+    "kind": "effect",
+    "reason": "Hosted stable authorized member read, current identity and visibility checks, and explicit function grants."
   }
 }

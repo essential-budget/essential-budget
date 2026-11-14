@@ -3033,6 +3033,30 @@
         "instance-administrator",
         "local-app"
       ]
+    },
+    {
+      "name": "public.fn_budget_members_read",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
+    },
+    {
+      "name": "public.fn_timezone_mutate",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
     }
   ]
 }

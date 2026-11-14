@@ -2073,6 +2073,16 @@
       "name": "public.fn_home_dashboard_read",
       "test": "scripts/tests/home-dashboard.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_budget_members_read",
+      "test": "scripts/tests/budget-members.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_timezone_mutate",
+      "test": "scripts/tests/account-timezone.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

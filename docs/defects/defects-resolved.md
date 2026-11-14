@@ -1,5 +1,63 @@
 # Resolved defects
 
+## D1689 — Timezone routine is missing from the installed privilege inventories
+
+The first 07.1 member-read database graph passes all 24 new cases but has eleven
+failures in the existing baseline/policy suites: 37 passes and eleven failures
+across 48 cases. The installed `public.fn_timezone_mutate` from migration 0171
+is absent from both resource and access inventories, so complete enumeration and
+actual grants differ by that existing routine. Preserve `database-first.log`
+under `.local/sharing-contract/`. Add its actual hosted-only authenticated grant
+and existing account-timezone test owner to both inventories, preserving every
+complete-catalog assertion and the original migration unchanged.
+
+Resolved 2026-11-14: both inventories now name the existing hosted-only timezone
+routine, its actual authenticated execution grant and its existing test owner.
+No timezone SQL or privilege changes. Complete baseline/policy checks pass in the
+48-pass/one-new-read-predicate-failure control and all 75 final SQL cases. Original
+catalog failures remain under `.local/sharing-contract/`.
+
+## D1690 — New member response validation assumes an active owner must be present
+
+Source review finds that the new accepted-member schema rejects a roster unless
+an owner is active in both identity and instance membership. Existing membership
+lifecycle storage can retain budget-owner grants after their instance membership
+is removed. A currently authorized viewer with visible sharing details must see
+those inactive grants truthfully; a read does not grant that viewer owner rights.
+Reproduce with real SQL before changing the new response constraint. Preserve
+identity/visibility validation and all independent last-owner mutation guards.
+
+D1690 follow-up: the real-SQL negative control has 48 passes/one failure. Both
+complete catalog/privilege suites now pass after D1689's inventory correction.
+The only failure is the new active-owner predicate rejecting a truthful permitted
+read after both owners' instance memberships are removed. Preserve
+`database-review-negative.log`. Remove that unshipped read-only health assumption,
+retain exact current caller/visibility and unique-member validation, and assert
+that the viewer remains a viewer. Mutation authority and last-owner guards do not
+change.
+
+Resolved 2026-11-14: the real SQL control reproduced the unshipped predicate's
+rejection, with 48 other cases passing. The read schema now preserves truthful
+inactive owner rows while still validating the active current caller, visibility,
+unique identities, strict fields and versions. It does not infer or grant owner
+authority. All 75 final SQL cases and 3,373 units pass; 300 pure files meet four-metric
+100%. Existing mutation and last-owner guards are unchanged. The original source
+and failed control remain preserved.
+
+## D1691 — New member-read migration lacks executable source classification
+
+After all 75 SQL cases pass, the first broad graph stops before any task completes:
+`0172_budget_members_read.sql` is missing from the executable source inventory.
+The new core and tests are classified, but SQL effects also require an explicit
+entry. Preserve `.local/sharing-contract/static.log`. Add the migration as an
+effect without altering SQL or classification enforcement, then rerun the broad
+graph and remaining gates.
+
+Resolved 2026-11-14: the SQL migration has its explicit effect entry, bringing
+the executable inventory to 1,866 files. The final broad graph passes all seventeen
+uncached tasks, including 125 components. The original early classification failure
+is retained; no source gate, SQL or test assertion was weakened.
+
 ## D1686 — WebKit skips the expected next button during Settings keyboard traversal
 
 The full unchanged preferences suite passes all thirteen Chromium cases, but

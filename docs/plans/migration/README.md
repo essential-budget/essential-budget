@@ -1,5 +1,14 @@
 # Migration execution guide
 
+The [accepted-member read dependency](evidence/07.1-members-read.md) now supplies
+an authorized hosted roster with strict actor/budget binding and retained visibility.
+**3,373 units**, **300 pure files at four-metric 100%**, **75 SQL cases**, **125
+components**, **seventeen static/build tasks** and **twenty mutation smoke cases**
+pass. D1689-D1691 close with original failures retained. Versions are **0.0.141 /
+0169 / 0172**; backup content version 3 is unchanged. **07.1 remains active**:
+connect scoped platform ownership, then invitation/member mutations and retained
+sharing UI. No whole acceptance row advances; GCP/deferred desktop remain nonblocking.
+
 The [website Home and Settings closure review](evidence/06.5-settings-closure.md)
 verifies local 06.5 implementation and precise retained mappings, including Pacific
 Time. The preference opener now preserves native return focus. **32 preferences

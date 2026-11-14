@@ -1,5 +1,17 @@
 # Engineering inventory
 
+## Phase 07.1 accepted-member read dependency
+
+`packages/core/src/budget-members.ts` owns strict inferred request/member/result
+schemas, authenticated actor/budget binding and detached immutable snapshots.
+Hosted migration 0172 owns the stable authorization/visibility read and explicit
+grants. The executable inventory contains **1,866 files** and **300 pure files**
+at unit-only per-file 100% statements/branches/functions/lines, verified by **3,373
+unit cases**. Real SQL checks cover the new boundary and complete catalogs/policies.
+No new dependency, table, backup format, UI or platform transport is introduced.
+Scoped platform ownership remains next. See
+[executed evidence](../plans/migration/evidence/07.1-members-read.md).
+
 ## Phase 06.5 balance receipt dependency
 
 The shared account mutation entry is a pure schema reused by the financial

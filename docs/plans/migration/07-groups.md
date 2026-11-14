@@ -1,12 +1,21 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [accepted-member read dependency](evidence/07.1-members-read.md) now supplies
+an authorized hosted roster with strict actor/budget binding and retained visibility.
+**3,373 units**, **300 pure files at four-metric 100%**, **75 SQL cases**, **125
+components**, **seventeen static/build tasks** and **twenty mutation smoke cases**
+pass. D1689-D1691 close with original failures retained. Versions are **0.0.141 /
+0169 / 0172**; backup content version 3 is unchanged. **07.1 remains active**:
+connect scoped platform ownership, then invitation/member mutations and retained
+sharing UI. No whole acceptance row advances; GCP/deferred desktop remain nonblocking.
+
 Status: In progress for website/PWA **07.1 sharing and identity lifecycle**, after
-the [local 06.5 closure review](evidence/06.5-settings-closure.md). Existing identity,
-first-owner and membership guards remain the implementation foundation. Begin with
-a precise invitation/member/reset contract audit, then numbered dependencies and
-their verification. Broader phases 02-06 acceptance, native provisioning and later
-hosted/release gates retain their explicit pending scopes; GCP/deferred desktop do
-not block website continuation. No Phase 07 implementation pass is claimed here.
+the [local 06.5 closure review](evidence/06.5-settings-closure.md). The accepted-member
+core/SQL read is verified; scoped platform ownership and invitation/member lifecycle
+are next. Existing identity, first-owner and membership guards remain the foundation.
+Broader phases 02-06 acceptance, native provisioning and later hosted/release gates
+retain their explicit pending scopes; GCP/deferred desktop do not block website
+continuation. No complete Phase 07 or sharing-UI pass is claimed here.
 
 Decisions: L1, L5, L8, L13, L23, L37-L38, L47-L48. Evidence: R1, R3-R4, R8, R33-R35; X6, X14-X15.
 

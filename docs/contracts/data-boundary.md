@@ -1,5 +1,16 @@
 # Database and platform data boundary
 
+## Authorized accepted-member read in 07.1
+
+Hosted 0172 adds `fn_budget_members_read` with current session/instance/budget
+checks and the retained owner-or-visible-details rule. Strict core schemas bind
+server-derived actor and budget, preserve nullable emails/inactive grants, validate
+safe versions and publish immutable snapshots. No invitation tokens, public
+profiles, unrelated users or financial data enter the result. Local catalog and
+live tables are unchanged. Scoped adapter/owner composition and mutations remain
+next; see the [contract](budget-members.md) and
+[executed evidence](../plans/migration/evidence/07.1-members-read.md).
+
 ## Authoritative account balance receipts
 
 Shared 0169 adds optional `balanceBefore` to account mutation entries, sourced

@@ -1,5 +1,37 @@
 # Migration session checkpoint
 
+## 07.1 member-read dependency verified; connect scoped platform ownership (2026-11-14)
+
+Based on **d5502808**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions **0.0.141 / 0169 / 0172**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-members-read.md) records 75 SQL cases, 3,373 units,
+300 pure files at unit-only per-file four-metric 100%, 125 components, seventeen
+static/build tasks and twenty mutation smoke cases. D1689-D1691 close with original
+failures retained. D1684, D1672, D1605/D1437 and unrelated findings remain open.
+Next unused defect ID: **D1692**.
+
+**Exact next action:** add the member read to `packages/platform/src/data-adapter.ts`
+and `hosted-data-policy.ts`, using `fn_budget_members_read` and the strict core
+request/result/actor binding. Follow `home-dashboard-session.ts` for a scoped,
+immutable owner, current instance/user/budget generation, bounded refresh, stale
+response rejection, cleanup and explicit denied/error states. Audit both native
+transport dispatchers and reject this deferred capability before credentials/IPC.
+Test hosted dispatch, malformed/foreign replies, caller changes, revocation,
+concurrent reads and cancellation with real SQL where appropriate.
+
+This dependency covers accepted members only. Pending invitations, token handling,
+role changes/removal, co-owner protection, last-owner rules, optional-email joins,
+reset/recovery and the retained sharing UI remain required. Reference source hashes
+are under `.local/sharing-contract/`; inspect the supplied implementation read-only,
+never its documentation/history. Budget owners, instance administrators and proven
+management authority remain separate. Local mode hides sharing.
+
+Continue website/PWA work without renewed authorization. GCP and deferred desktop
+remain nonblocking; hosted/device/release acceptance stays pending. Keep edits and
+graphs sequential, observe exits, bind pure source immediately after coverage,
+retain failures and retire completed one-shot scripts. Use cache-read-only graphs
+while disk space is limited. A passing slice or local commit is a continuation point.
+
 ## Home/Settings website review verified; continue 07.1 (2026-11-14)
 
 Based on **dc24a2bf**, branch **feature/schedule-timing**. **Active website phase is
