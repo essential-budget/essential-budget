@@ -1,5 +1,14 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [recipient invitation read](evidence/07.1-invitations-read.md) now uses explicit
+recipient identity, excludes completed/expired invitations and keeps tokens private.
+**125 SQL cases**, **3,420 units**, **303 pure files at four-metric 100%**, **125
+components**, **seventeen static/build tasks** and **twenty mutation smoke cases**
+pass. D1704-D1706 close with original findings retained. Versions are **0.0.141 /
+0175 / 0176**, backup content version 3 unchanged. **07.1 remains active** for scoped
+invitation transport/state, lifecycle commands, personal/shared transitions and
+retained sharing UI. No whole acceptance row advances; GCP/desktop remain nonblocking.
+
 The [durable member state dependency](evidence/07.1-member-state.md) now separates
 historical confirmation from current authorized membership, preserves uncertainty
 through denied replays and refreshes permission after self-loss. **1,753 platform
@@ -34,8 +43,9 @@ Status: In progress for website/PWA **07.1 sharing and identity lifecycle**, aft
 the [local 06.5 closure review](evidence/06.5-settings-closure.md). The accepted-member
 core/SQL read, scoped read owner and transactional member command dependency are
 verified. Platform transport, scoped journal, current-revision reads and durable
-mutation state ownership are also verified. Invitations, personal/shared transitions
-and retained UI composition are next. Existing identity, first-owner and membership
+mutation state ownership and recipient invitation SQL reads are also verified.
+Scoped invitation transport, lifecycle commands, personal/shared transitions and
+retained UI composition are next. Existing identity, first-owner and membership
 guards remain the foundation.
 Broader phases 02-06 acceptance, native provisioning and later hosted/release gates
 retain their explicit pending scopes; GCP/deferred desktop do not block website

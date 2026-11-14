@@ -7,7 +7,7 @@ relation,app_settings,,excluded,01.5;14,Absent from the exact target catalog; pr
 relation,app_updates,,platform-replacement-pending,04;13,Service worker and signed desktop updater in phase 13
 relation,attestations,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 relation,audit_logs,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
-relation,blocked_users,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+relation,blocked_users,public.users;public.invitations;public.notifications,protocol-pending,07;12,Private invitation block storage and authorized personal commands remain pending; public-profile and moderation branches stay excluded
 relation,budget_access,public.budget_access;public.invitations;public.instance_members,structural-baseline,02;07,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
 relation,budget_access_audit_log,public.access_audit,structural-baseline,02;07,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
 relation,budget_creation_log,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
@@ -192,7 +192,7 @@ routine,fn_icon_set_usage,public.user_themes;public.icon_sets;public.icon_set_it
 routine,fn_increment_plaid_balance_calls,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 routine,fn_increment_version,public.budgets;public.accounts;public.categories;public.flows;public.schedules;public.occurrence_changes;public.history;public.transactions,protocol-pending,02;06,"Authorized commands, versions, lifecycle and feature verification remain with the recorded owners"
 routine,fn_is_last_day_indicator,packages/core/src/dates.ts#isLastDayIndicator,portable-core-tested,02;12,Core responsibility tested; consuming notification/adapter integration remains pending
-routine,fn_is_user_blocked,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
+routine,fn_is_user_blocked,public.users;public.invitations;public.notifications,protocol-pending,07;12,Private invitation block storage and authorized personal commands remain pending; public-profile and moderation branches stay excluded
 routine,fn_is_username_available,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 routine,fn_list_consultants,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks
 routine,fn_list_manual_premium_users,,excluded,01.5;14,Absent from the exact target catalog; preserve dependency/privacy checks

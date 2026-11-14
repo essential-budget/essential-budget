@@ -28,9 +28,9 @@ A026,auth,GET,operational endpoint 2,replace,02;07,identity-sharing,Supabase/loc
 A027,auth,GET,operational endpoint 3,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
 A028,backup,POST,/budget/:budgetId/export,replace,05,protection,Versioned encrypted consistent export/restore with recovery verification
 A029,backup,POST,/budget,replace,05,protection,Versioned encrypted consistent export/restore with recovery verification
-A030,blocked-users,GET,/,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
-A031,blocked-users,POST,/,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
-A032,blocked-users,DELETE,/:blockedUserId,exclude,01.5,retired,Commercial/public/pooled/server-only surface removed under L9/L33
+A030,blocked-users,GET,/,replace,07;12,identity-sharing,Retain private invitation blocking and personal block management under L8; remove public-profile and moderation branches under L9
+A031,blocked-users,POST,/,replace,07;12,identity-sharing,Retain private invitation blocking and personal block management under L8; remove public-profile and moderation branches under L9
+A032,blocked-users,DELETE,/:blockedUserId,replace,07;12,identity-sharing,Retain private invitation blocking and personal block management under L8; remove public-profile and moderation branches under L9
 A033,budget-analyze,POST,/:budgetId/analyze,adapt,08;09,provider-features,Personal chosen provider; native structured output plus domain validation and reviewed application
 A034,budget-invites,GET,/,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path
 A035,budget-invites,POST,/:inviteId/respond,replace,02;07,identity-sharing,Supabase/local identity; atomic instance/budget rights and no-email invitation path

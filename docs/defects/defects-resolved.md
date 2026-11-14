@@ -23790,3 +23790,55 @@ graph with three cached builds, followed by all twenty mutation/recovery smoke
 cases in an 83.269-second graph with three cached builds. No application or
 deadline change is made. The original launch failures and uncertainty about the
 shutdown cause remain recorded.
+
+## D1704 — Private invitation blocking is classified as a removed public feature
+
+The 07.1 reference audit finds that A030-A032, T0083 and the observed block table
+and predicate are excluded wholesale as public-profile/moderation behavior.
+Retained invitation response and sharing routes use those same personal controls:
+decline can block the inviter, future invitation notifications are suppressed,
+and the recipient can list and remove their own blocks. The product contract
+retains sharing and account lifecycle; removing public profiles does not remove
+this private control. Preserve the original disposition rows and source bindings
+under `.local/invitation-contract/`. Reconcile private invitation requirements
+without restoring public-profile, moderation or commercial capabilities. Runtime
+blocking remains pending and must not be described as implemented by an inventory
+correction.
+
+D1704 resolution: The four disposition inventories now retain private invitation blocking and personal management under 07/12, explicitly leaving runtime work pending. Public-profile/moderation exclusions remain. Original rows and nine source bindings are retained.
+
+## D1705 — Personal restore SQL controls reject seven selected scenarios
+
+The invitation dependency's first broader SQL graph passes 93 of 100 cases and
+fails seven personal-projection scenarios with `EB_RECOVERY_INVALID` or a generic
+owned disposable SQL failure. All 24 new invitation reads, 31 accepted-member reads,
+eight baseline, sixteen policy and four portable-inventory checks pass. Preserve
+`catalog-and-recovery-sql.log`, `second-verification.json` and original fixture
+sources under `.local/invitation-contract/`. Determine whether the new shared
+recipient metadata changes native restore validation or the unchanged prior
+fixtures already fail; do not weaken recovery assertions or claim an unexplained
+repeat resolves this finding. Broader static, coverage and smoke stages did not
+run after the failed SQL stage.
+
+D1705 diagnostic: the identical seventeen personal-projection assertions pass
+against the prior migration set through 0174. The fixed complete-schema guard
+still binds the old invitation columns; it correctly rejects the newly expanded
+excluded access-grant table. Preserve the diagnostic source and passing log.
+The correction updates the exact fixed profile with only the three new nullable
+invitation fields, retaining strict comparison for all public relations and
+columns. No exported entity, portable content version or recovery assertion is
+removed. A direct synthetic unknown-column control is added before repeating the
+full selected SQL graph.
+
+D1705 resolution: The corrected exact profile adds only the three nullable invitation fields and still rejects unknown columns. All 125 selected SQL cases pass, including seventeen unchanged personal projections and 24 backup snapshots. The initial 93-pass/seven-failure log, prior-migration seventeen-case pass and original fixtures are preserved. Backup content version remains 3. No permission, assertion, deadline or strict schema check is weakened.
+
+## D1706 — Documentation controller fails before writing its checkpoint
+
+The invitation evidence controller exits 1 with an unterminated string literal
+at its multiline member-contract replacement. Parsing fails before any document
+write. Runtime checks are already complete and unchanged. Preserve the failed
+controller and observed exit metadata under `.local/invitation-contract/`; correct
+string escaping and compile the script before its next execution. Verify the
+resulting documents, privacy and links before committing.
+
+D1706 resolution: The document controller now uses correctly escaped replacement strings and passes a syntax compilation check before execution. The corrected execution completes; final formatting, privacy, link and source checks follow before commit. Runtime sources and their passing evidence are unchanged. The original failed controller and observed exit metadata are retained.

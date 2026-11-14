@@ -1,5 +1,15 @@
 # Engineering inventory
 
+## Phase 07.1 recipient invitation read
+
+`budget-invitations.ts` owns strict recipient metadata, actor binding and immutable
+snapshots. Shared 0175 adds explicit nullable recipient fields; hosted 0176 adds the
+hardened read and updates the exact excluded-column recovery guard. The inventory
+contains **1,888 files**, including **303 pure files** at unit-only per-file
+four-metric 100% across **3,420 units**. **125 SQL cases**, seventeen static/build
+tasks, 125 components and twenty mutation smoke cases pass. No new dependency,
+transport, exported backup field or mounted UI is added. See [executed evidence](../plans/migration/evidence/07.1-invitations-read.md).
+
 ## Phase 07.1 durable member state
 
 `budget-member-state.ts` owns strict subject identity and immutable optimistic

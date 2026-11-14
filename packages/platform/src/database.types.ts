@@ -1092,6 +1092,9 @@ export type Database = {
         revoked_at: string | null;
         created_at: string;
         version: string;
+        recipient_id: string | null;
+        recipient_email: string | null;
+        declined_at: string | null;
       };
       job_attempts: {
         job_id: string;

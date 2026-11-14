@@ -56,6 +56,15 @@ requirements. Publishing source and deploying production remain developer-contro
 
 ## Current checkpoint
 
+The [recipient invitation read](evidence/07.1-invitations-read.md) now uses explicit
+recipient identity, excludes completed/expired invitations and keeps tokens private.
+**125 SQL cases**, **3,420 units**, **303 pure files at four-metric 100%**, **125
+components**, **seventeen static/build tasks** and **twenty mutation smoke cases**
+pass. D1704-D1706 close with original findings retained. Versions are **0.0.141 /
+0175 / 0176**, backup content version 3 unchanged. **07.1 remains active** for scoped
+invitation transport/state, lifecycle commands, personal/shared transitions and
+retained sharing UI. No whole acceptance row advances; GCP/desktop remain nonblocking.
+
 The [durable member state dependency](evidence/07.1-member-state.md) now separates
 historical confirmation from current authorized membership, preserves uncertainty
 through denied replays and refreshes permission after self-loss. **1,753 platform

@@ -822,7 +822,10 @@
         "accepted_at": "timestamptz?",
         "revoked_at": "timestamptz?",
         "created_at": "timestamptz",
-        "version": "int8"
+        "version": "int8",
+        "recipient_id": "uuid?",
+        "recipient_email": "text?",
+        "declined_at": "timestamptz?"
       },
       "reason": "access-grants"
     },

@@ -2186,6 +2186,9 @@ export type Database = {
         revoked_at: string | null;
         created_at: string;
         version: string;
+        recipient_id: string | null;
+        recipient_email: string | null;
+        declined_at: string | null;
       };
       job_attempts: {
         job_id: string;
@@ -3225,6 +3228,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_onboarding_complete: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_pending_budget_invitations_read: {
         Args: {
           request: DatabaseJson | null;
         };

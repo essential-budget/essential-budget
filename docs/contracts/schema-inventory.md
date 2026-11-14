@@ -1,5 +1,16 @@
 # Effective schema and target invariants
 
+## Recipient invitation metadata
+
+Shared migration 0175 adds nullable `recipient_id`, `recipient_email` and `declined_at`
+to `public.invitations`, with targeted account cleanup and exclusive terminal decline.
+Hosted 0176 adds the authenticated recipient read and refreshes the exact complete
+recovery schema guard. Both raw catalogs and complete access/resource/portable
+inventories agree. Invitations remain excluded access grants; unknown columns still
+fail the guard and backup content version remains 3. Private inviter blocking remains
+required by the corrected source dispositions, with its storage and commands pending.
+See [the invitation contract](budget-invitations.md).
+
 ## Shared grouped planning mutation
 
 Migration `0166` adds private `fn_occurrence_batch_input` and

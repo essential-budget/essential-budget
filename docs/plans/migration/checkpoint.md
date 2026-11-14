@@ -1,5 +1,48 @@
 # Migration session checkpoint
 
+## 07.1 recipient invitation read verified; scoped transport next (2026-11-14)
+
+Based on **2d04cdd3**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions **0.0.141 / 0175 / 0176**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-invitations-read.md) records 125 selected SQL cases,
+3,420 units, 303 pure files at unit-only per-file four-metric 100%, 125 components,
+seventeen static/build tasks and twenty mutation smoke cases. D1704-D1706 close
+with original findings and the failed 93-pass/seven-failure control retained.
+D1684, D1672, D1605/D1437 and unrelated findings stay open. Next unused defect: D1707.
+
+**Exact next action:** connect `fn_pending_budget_invitations_read` through the
+existing DataAdapter/hosted RPC policy, reject deferred local/native paths before
+credentials or IPC, and validate strict authenticated actor binding. Compose a
+personal read owner under the actual instance/user lifetime: bounded deduplicated
+refresh, monotonic personal revision, stale-response refusal, disposal and explicit
+denied/error states. Later UI must wire actual personal realtime/foreground changes.
+
+The read requires no budget grant and never selects a recipient from input or email.
+New nullable target fields leave legacy invitations unbound. Target deletion removes
+its invitations while nullable notification references preserve surviving history.
+The exact recovery guard includes the three excluded columns; unknown columns still
+fail. Invitations remain excluded access grants and content version 3 is unchanged.
+The prior seventeen restore controls pass without the new migrations; the corrected
+current set passes all 125 selected SQL cases. Original fixtures remain unchanged.
+
+Private invitation blocking is retained under L8. A030-A032, T0083 and observed
+block storage/predicate dispositions now preserve private block management without
+public-profile or moderation branches. Runtime blocking remains pending; decline
+with blocking must look like ordinary decline to the inviter. Unblocking can restore
+pending notifications with deduplication. Nine read-only source bindings, original
+inventory rows, failed controls and verification are in `.local/invitation-contract/`.
+
+Complete issue/respond/cancel, exact durable retries, bulk responses, notifications/
+blocking, owner pending lists, personal/shared transitions, joins/reset/recovery and
+retained sharing UI before claiming 07.1 complete. Signup stays closed and no browser
+holds a privileged Auth credential. Budget ownership does not confer unrelated
+instance-account control. Existing member state remains unmounted.
+
+Keep encrypted backups available after live-budget deletion. Continue website/PWA
+without renewed authorization; GCP/deferred desktop remain nonblocking. Serialize
+edits and verification, observe exits, immediately bind coverage with unique logs,
+preserve failures and retire one-shot scripts. A passing dependency/commit continues.
+
 ## 07.1 member state verified; invitation lifecycle next (2026-11-14)
 
 Based on **7827a59d**, branch **feature/schedule-timing**. **Active phase is 07.1**.

@@ -2088,6 +2088,11 @@
       "name": "public.fn_budget_member_mutate",
       "test": "scripts/tests/budget-member-commands.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_pending_budget_invitations_read",
+      "test": "scripts/tests/budget-invitations.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

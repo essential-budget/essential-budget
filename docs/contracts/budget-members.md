@@ -1,7 +1,8 @@
 # Accepted budget-member read
 
 Status: verified 07.1 core/hosted SQL and scoped platform read dependencies.
-Retained sharing UI and invitations remain subsequent slices. The
+Retained sharing UI and invitation commands remain subsequent slices. The
+[recipient invitation read](budget-invitations.md) is verified separately. The
 [transactional commands and durable state owner](budget-member-lifecycle.md) are
 verified separately.
 See [SQL evidence](../plans/migration/evidence/07.1-members-read.md) and
@@ -25,8 +26,9 @@ assert that every retained owner can currently sign in.
 Rows sort deterministically by case-folded email with binary collation, null emails
 last, then identity. There is no commercial member cap. Other budgets, unshared
 instance users, public usernames, invitation records/digests, Auth metadata,
-credentials and financial rows are absent. Pending invitations require their own
-later lifecycle/read; this accepted roster must not simulate an empty invitation list.
+credentials and financial rows are absent. Pending invitations use their own
+[recipient read](budget-invitations.md); this accepted roster never simulates an empty
+invitation list. The invitation lifecycle and scoped transport remain pending.
 
 The stable definer fixes its search path to `pg_catalog` and schema-qualifies its
 data and authorization functions. Only the hosted authenticated role can execute

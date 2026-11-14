@@ -7530,5 +7530,25 @@
   "packages/platform/tests/budget-member-mutation-session.integration.test.ts": {
     "kind": "test",
     "reason": "Nonproduction behavioral verification of exact uncertain member intent and current authorized state."
+  },
+  "packages/core/src/budget-invitations.ts": {
+    "kind": "pure",
+    "reason": "Strict recipient invitation schemas, authenticated response binding and detached immutable snapshots"
+  },
+  "packages/core/tests/budget-invitations.unit.test.ts": {
+    "kind": "test",
+    "reason": "Unit behavior and boundary verification for recipient invitation metadata"
+  },
+  "scripts/tests/budget-invitations.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual disposable SQL recipient isolation, pending lifecycle, identity and privilege verification"
+  },
+  "supabase/migrations/0175_invitation_recipients.sql": {
+    "kind": "effect",
+    "reason": "Append-only SQL invitation storage or authenticated recipient read boundary"
+  },
+  "supabase/migrations/0176_pending_budget_invitations.sql": {
+    "kind": "effect",
+    "reason": "Append-only SQL invitation storage or authenticated recipient read boundary"
   }
 }

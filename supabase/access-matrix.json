@@ -3069,6 +3069,18 @@
         "owner",
         "instance-administrator"
       ]
+    },
+    {
+      "name": "public.fn_pending_budget_invitations_read",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
     }
   ]
 }
