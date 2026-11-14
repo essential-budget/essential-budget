@@ -1,5 +1,28 @@
 # Open defects
 
+## D1605: Existing mutation smoke stalls during budget bootstrap
+
+The first grouped-contract smoke run passes nineteen cases but the budget-access
+revocation case times out before reaching its revocation assertions. The Budgets
+grid is absent and the captured page remains in Loading with retry controls. Its
+unchanged 45-second test is reported as 16.9 minutes; the complete graph takes
+18m30.61s. Preserve `smoke-first.log` and the original failure context under
+`.local/occurrence-batch/smoke/`. No new grouped command is exposed to this UI.
+The duration alone does not establish host suspension or an application cause.
+The final traced repeat passes all twenty cases without changing runtime, deadlines
+or assertions. Normalized power records align sleep transitions with the earlier
+stalls. The system-sleep guard is limited to the test command. Keep the original
+failures and precise application-cause uncertainty; this is not a runtime fix.
+
+D1605 follow-up (2026-11-14): The traced second graph also fails, with eighteen
+passing cases and two timeouts (48m22.822s graph, 31.4-minute browser run). The
+silent-loss case spans a 13.9-minute trace gap; the subsequent revocation case
+spans 16.5 minutes after its fixture is recreated by the failed worker. Normalized
+power events align Sleep/DarkWake intervals with both delays. An idle-only guard
+did not prevent those transitions. Preserve both traces and normalized power
+events; no application fix or passing rerun is claimed. Repeat with a temporary
+process-scoped system-sleep guard and unchanged assertions/deadlines.
+
 ## D1531: Retained workbook dependency allows a UUID version with a known advisory
 
 Verification update (2026-11-13): UUID 11.1.1 is pinned in the workspace,

@@ -1,5 +1,24 @@
 # Database and platform data boundary
 
+## Grouped occurrence planning contract
+
+Core defines `occurrence.batchUpdate` with one budget, original scope revision,
+request ID and nonempty changes keyed by flow, schedule and position. Each target
+pins its original flow/change versions and supplies at least one explicit
+set/inherit action for `amount`, `sortOrder`, `payOnDate` or `paidDate`. Omitted
+fields retain their prior override; null paid date differs from inheritance.
+Amounts use safe integer minor units, ranks use the shared decimal contract, and
+dates use the shared date-only schema. Duplicate targets and inconsistent parent
+versions are refused. Different target dates are allowed; existing Planner move
+semantics remain unchanged.
+
+The strict result contains one updated parent per affected flow, one change per
+target, the next scope revision and no deletions. Receipt correlation verifies
+requested fields and exact version advances. Full preservation of original IDs,
+timestamps and omitted fields belongs to the pending original-intent layer.
+This dependency exposes no SQL endpoint or platform mutation yet. See
+[executed evidence](../plans/migration/evidence/06.4-occurrence-batch-contract.md).
+
 ## Complete report forecast ownership
 
 Platform exposes `prepareReportForecast` and its inferred result type from core.

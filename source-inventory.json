@@ -7214,5 +7214,17 @@
   "scripts/browser/budget-disposal.spec.ts": {
     "kind": "test",
     "reason": "Mounted bilingual populated deletion with real disposable SQL and isolated service peers"
+  },
+  "packages/core/src/occurrence-batch.ts": {
+    "kind": "pure",
+    "reason": "Strict atomic planning override schemas and request/receipt correlation; no I/O or hidden state"
+  },
+  "packages/core/tests/occurrence-batch-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic grouped occurrence command and committed result fixtures"
+  },
+  "packages/core/tests/occurrence-batch.unit.test.ts": {
+    "kind": "test",
+    "reason": "Grouped planning override validation and hostile receipt boundary coverage"
   }
 }

@@ -1,5 +1,39 @@
 # Migration session checkpoint
 
+## Grouped occurrence contract verified; continue original intent and atomic write (2026-11-14)
+
+Based on **b08c5f08**, branch **feature/schedule-timing**. Phase 06.4 remains In
+progress; frontend/shared/hosted versions remain **0.0.135 / 0165 / 0164**, backup
+content version 3 unchanged. The [core dependency](evidence/06.4-occurrence-batch-contract.md)
+passes 3,229 units, 293 pure files/all four metrics 100%, 1,576 platform integrations,
+89 components, seventeen static/build tasks and twenty mutation smoke cases.
+D1604 closes with the original sparse-patch coverage failure preserved; next unused
+ID **D1606**. D1605 retains the unexplained bootstrap timeout; D1437 and unrelated
+defects remain open.
+
+**Exact next action:** implement pinned original intent for `occurrence.batchUpdate`,
+using complete budget reads and existing override comparison. Match stable IDs,
+creation/update timestamps, unchanged parent definitions and every omitted field.
+Then implement the atomic SQL group through the existing occurrence mutation
+invariants, retaining `occurrence.move`'s strict Planner contract and old request
+fingerprints/replays. Add the new family to the shared durable occurrence owner,
+journal and adapter dispatch; verify whole-group rollback, permissions, concurrent
+conflicts, lost-reply retry and independent committed financial readback. Amount
+and date overrides must not rewrite actual payments, balances or frozen History.
+
+The approved reference audit establishes grouped amount/rank without a required
+pay-on date and explicit mixed pay-on/paid dates. Its optimistic group is one atomic
+write; existing single writes do not prove that behavior. The core schema uses
+explicit set/inherit actions so omitted overrides are preserved. This checkpoint
+adds no SQL endpoint, transport or consumer; receipt correlation alone does not
+prove original-row preservation. Do not mark A078 complete yet. Next implement
+A116 manual History, finish 06.4, proceed to 06.5 and continue website/PWA work.
+GCP and deferred desktop are nonblocking; hosted/publication evidence stays explicit.
+
+Keep runtime edits and verification graphs sequential, await actual process exit,
+bind coverage immediately, discover exact filenames before reads/test selection,
+and retire bound one-shot scripts after commit. This checkpoint is a continuation.
+
 ## Mounted disposal and retained recovery verified; continue grouped changes (2026-11-13)
 
 Based on **2631c6c0**, branch **feature/schedule-timing**. Phase 06.4 remains In

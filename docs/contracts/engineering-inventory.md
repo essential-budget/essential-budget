@@ -1,5 +1,14 @@
 # Engineering inventory
 
+## Grouped occurrence contract in 06.4
+
+Inventory is **1,807 handwritten files**, including **293 pure files** with all
+four per-file unit-coverage metrics at 100%. Core reuses the existing occurrence
+patch primitives for a strict four-field batch command and committed receipt
+correlation. No dependency, runtime, adapter or UI owner changes in this increment.
+Original-row intent, SQL and durable ownership remain pending. See
+[executed evidence](../plans/migration/evidence/06.4-occurrence-batch-contract.md).
+
 ## Mounted disposal and retained recovery in 06.4
 
 Inventory is **1,804 handwritten files**, including **292 pure files** with all

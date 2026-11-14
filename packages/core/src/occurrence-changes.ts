@@ -34,7 +34,7 @@ function overrideAction<T extends z.ZodType>(value: T) {
     z.strictObject({ operation: z.literal("inherit") }),
   ]);
 }
-const patch = z
+export const occurrencePatchSchema = z
   .strictObject({
     name: overrideAction(fields.name),
     description: overrideAction(fields.description),
@@ -62,7 +62,7 @@ export const occurrenceCommandSchema = z.discriminatedUnion("command", [
     command: z.literal("occurrence.update"),
     ...target,
     expectedVersion: versionSchema.nullable(),
-    patch,
+    patch: occurrencePatchSchema,
   }),
   z.strictObject({
     command: z.literal("occurrence.reset"),

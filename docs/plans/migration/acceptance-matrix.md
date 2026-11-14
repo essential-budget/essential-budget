@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [grouped occurrence contract](evidence/06.4-occurrence-batch-contract.md)
+now defines explicit amount, rank, pay-on and paid-date patches with strict target,
+version and receipt correlation. All **3,229 units**, **293 pure files at four-metric
+100%**, **1,576 platform integrations**, **89 components** and **twenty mutation
+smoke cases** pass. D1604 closes with original failed coverage evidence retained. D1605 retains the
+two interrupted smoke runs; the final repeat passes without runtime or deadline changes.
+This is a verified core dependency: original-row intent, SQL atomicity and durable
+ownership remain next before A078 is complete. A116 manual History follows.
+Phase 06.4 stays In progress; no whole acceptance row advances. Versions remain
+**0.0.135 / 0165 / 0164**. Continue the website/PWA track through 06.5 and beyond.
+
 The [06.4 mounted disposal and retained recovery](evidence/06.4-budget-disposal-ui.md)
 now reviews populated records, exposes current blockers, preserves original uncertain
 retries and offers deleted-budget backups without a live budget or recovery-key read.

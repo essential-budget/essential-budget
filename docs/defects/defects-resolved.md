@@ -1,5 +1,22 @@
 # Resolved defects
 
+## D1604: Grouped receipt tests omit the sparse-patch path
+
+The first grouped-occurrence coverage graph passes all 3,228 units, including
+56 new cases, but fails the per-file gate for `occurrence-batch.ts`: statements
+98.52%, branches 98.18%, functions/lines 100%. Its uncovered line 157 skips
+an omitted field; every positive fixture supplied all four fields. Preserve
+`coverage-first.log`, `coverage-first-summary.json`, `contract-first.ts` and
+`tests-first.ts` under `.local/occurrence-batch/` (42.571s graph). Add a sparse
+amount-only request proving omission differs from inheritance. Keep the 100%
+threshold and original contract unchanged.
+
+Resolution (2026-11-14): An amount-only positive request now proves omitted fields
+may remain present without being interpreted as inheritance. Production behavior
+and coverage thresholds are unchanged. All 3,229 units pass and all 293 pure files
+have 100% statements, branches, functions and lines. The failed graph and original
+sources remain preserved. See [executed evidence](../plans/migration/evidence/06.4-occurrence-batch-contract.md).
+
 ## D1603: Mutation smoke fixture still expects the former deletion preflight
 
 The first UI-slice smoke run has one failing round-trip and nineteen passing cases
