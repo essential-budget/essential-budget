@@ -1,5 +1,15 @@
 # Engineering inventory
 
+## Atomic grouped planning writes in 06.4
+
+Inventory contains **1,813 handwritten files**, including the same **295 pure
+files** verified at per-file 100% across four metrics in the preceding intent
+increment. Exact source hashes establish that carried coverage remains applicable.
+Shared SQL migration 0166 and both generated catalogs add strict batch validation,
+a private grouped mutation engine and the public batch command. Planner tests share
+the original seed unchanged; batch fixtures add distinct synthetic archived data.
+See [executed evidence](../plans/migration/evidence/06.4-occurrence-batch-sql.md).
+
 ## Shared grouped original preservation in 06.4
 
 Inventory contains **1,810 handwritten files**, including **295 pure files**, all

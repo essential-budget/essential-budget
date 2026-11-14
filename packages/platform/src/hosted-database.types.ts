@@ -1126,6 +1126,12 @@ export type Database = {
         };
         Returns: boolean | null;
       };
+      fn_occurrence_batch_input: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_occurrence_change_json: {
         Args: {
           target_budget: string | null;
@@ -1136,6 +1142,13 @@ export type Database = {
       fn_occurrence_command_input: {
         Args: {
           request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_occurrence_group_mutate: {
+        Args: {
+          normalized: DatabaseJson | null;
+          targets: DatabaseJson | null;
         };
         Returns: DatabaseJson | null;
       };
@@ -3164,6 +3177,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_job_yield: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_occurrence_batch: {
         Args: {
           request: DatabaseJson | null;
         };

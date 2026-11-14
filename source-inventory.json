@@ -7238,5 +7238,17 @@
   "packages/core/tests/occurrence-batch-intent.unit.test.ts": {
     "kind": "test",
     "reason": "Batch original membership, immutable snapshots, untouched overrides and hostile receipt checks"
+  },
+  "scripts/tests/occurrence-group-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Shared synthetic Planner and grouped override seeds with independent financial and original-row snapshots"
+  },
+  "scripts/tests/occurrence-batch.database.test.ts": {
+    "kind": "test",
+    "reason": "Atomic batch overrides, hostile inputs, financial preservation, legacy replay and permission concurrency with disposable SQL"
+  },
+  "supabase/migrations/0166_occurrence_batch.sql": {
+    "kind": "effect",
+    "reason": "Atomic explicit grouped planning overrides with shared Planner transaction engine, current permissions and original replay preservation"
   }
 }

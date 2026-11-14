@@ -2997,6 +2997,29 @@
       "name": "eb_private.fn_budget_disposal_blockers",
       "presentIn": ["local", "hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_occurrence_batch_input",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_occurrence_group_mutate",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "public.fn_occurrence_batch",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
     }
   ]
 }

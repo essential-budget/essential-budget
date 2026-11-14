@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## Grouped planning SQL verified; continue durable ownership (2026-11-14)
+
+Based on **44e19aa8**, branch **feature/schedule-timing**. Phase 06.4 remains In
+progress; versions **0.0.135 / 0166 / 0164**, backup content version 3 unchanged.
+[Executed evidence](evidence/06.4-occurrence-batch-sql.md) covers 121 SQL cases/three
+files, 89 components, seventeen static/build tasks and twenty mutation smoke cases.
+Pure-source hashes exactly match the prior 3,268-unit/295-file four-metric 100%
+proof; prior platform integrations are carried forward, not rerun. D1607/D1608
+close with original failures retained. D1605/D1437 stay open; next unused ID **D1609**.
+
+**Exact next action:** add `occurrence.batchUpdate` and its pinned original intent
+to the existing occurrence-write union, state, journal, collection owner and scoped
+adapter dispatch. Call `public.fn_occurrence_batch` through the platform boundary.
+Retain the original request/baseline through uncertainty and reload, serialize
+same-budget complete-revision writes, suppress drafts after original-state changes,
+validate complete committed intent before acknowledgment and reload authoritative
+state. Exercise lost replies, recreated owners, permission loss, malformed replies,
+rollback and independent real SQL readback. Preserve existing Planner behavior.
+Then close A078's exact mappings, implement A116 manual History, finish 06.4 and
+continue 06.5 and the website/PWA track. No new bulk UI has been claimed.
+
+Shared migration 0166 preserves the old move validator/fingerprint envelope and
+routes both public commands through the private grouped engine. Batch validation
+reuses single-occurrence primitives and permits only explicit planning fields.
+Current actor/budget locks and permission rechecks precede replay/writes; parent
+versions advance once and all patches/revision/events/receipt commit together.
+Tests verify legacy SQL-body receipt replay, whole-group rollback, exact balances,
+payments, History and untouched rows, both SQL isolation levels, private grants,
+local recovery prerequisites and operational bounds. The legacy test swaps only
+fixture routine bodies inside a rollback transaction; it is not a production
+migration or a replacement for the verified-backup upgrade workflow.
+
+Keep current unit evidence scoped accurately: no handwritten pure source changed
+in this SQL increment. Default local tests use no hosted credentials. Actual hosted
+deployment and packaged native proof remain separate; GCP/desktop are nonblocking.
+Run edits/graphs sequentially, await actual exit, bind exact sources, discover paths
+before selecting tests and retire bound one-shot scripts. Sleep guards remain
+limited to individual verification commands; no deadlines were increased.
+
 ## Grouped original intent verified; continue atomic SQL (2026-11-14)
 
 Based on **1a05ee18**, branch **feature/schedule-timing**. Phase 06.4 remains In

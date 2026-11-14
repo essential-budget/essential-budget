@@ -1,5 +1,15 @@
 # Acceptance and evidence matrix
 
+The [atomic grouped planning SQL](evidence/06.4-occurrence-batch-sql.md) now applies
+explicit amount/rank/date patches together, preserves actual financial rows and
+replays existing Planner receipts through a shared transaction engine. All **121
+SQL cases/three files**, **89 components**, **seventeen static/build tasks** and
+**twenty mutation smoke cases** pass. All **295 pure files** exactly match the
+previously verified four-metric 100% sources; no new unit run is claimed. D1607/D1608
+close; D1605/D1437 remain open. Versions are **0.0.135 / 0166 / 0164**. Continue batch
+durable ownership, A116 manual History and 06.5. Phase 06.4 remains In progress;
+no whole acceptance row advances and the website/PWA track continues.
+
 The [grouped original intent](evidence/06.4-occurrence-batch-intent.md) now pins
 complete affected originals, preserves untouched fields and shares those protections
 with existing Planner moves. All **3,268 units**, **295 pure files at four-metric

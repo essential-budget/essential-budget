@@ -2053,6 +2053,21 @@
       "name": "eb_private.fn_budget_disposal_blockers",
       "test": "scripts/tests/budget-disposal-blockers.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_occurrence_batch_input",
+      "test": "scripts/tests/occurrence-batch.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_occurrence_group_mutate",
+      "test": "scripts/tests/occurrence-batch.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_occurrence_batch",
+      "test": "scripts/tests/occurrence-batch.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

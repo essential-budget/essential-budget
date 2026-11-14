@@ -1,5 +1,21 @@
 # Database and platform data boundary
 
+## Atomic grouped planning RPC
+
+`public.fn_occurrence_batch` consumes the strict `occurrence.batchUpdate` envelope
+and returns its correlated flow/change receipt. Set/inherit actions affect only
+amount, rank, pay-on date and paid date. Omitted overrides retain their stored
+values; actual payments, account balances and History are unchanged. Current edit
+or owner authority, exact scope/parent/change versions and open target membership
+are checked within the transaction. Each affected parent advances once; all changes,
+events, revision and receipt commit or roll back together. Current permission is
+required even for exact replay. Input/result transport bounds remain 8 MiB.
+
+Planner move keeps its original strict same-day validator and normalized fingerprint,
+while both commands share one private write engine. Existing receipts replay after
+the wrapper change. Batch transport/collection ownership remains pending. See
+[executed evidence](../plans/migration/evidence/06.4-occurrence-batch-sql.md).
+
 ## Pinned grouped occurrence originals
 
 `occurrenceBatchIntent` validates a complete current edit/owner read, rejects

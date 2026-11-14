@@ -16,15 +16,10 @@ import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
 import { budget, claims, fixture, id, json } from "./mutation-fixture.js";
 import { synchronizedSql } from "./database-race.js";
+import { plannerSeed as seed } from "./occurrence-group-fixture.js";
 
 const maximum = Number.MAX_SAFE_INTEGER;
-const seed = `INSERT INTO public.accounts(id,budget_id,name,type,balance) VALUES ('${id(30)}','${budget}','Synthetic checking','checking',1000),('${id(31)}','${budget}','Synthetic savings','savings',2000);
-INSERT INTO public.categories(id,budget_id,name,type) VALUES ('${id(40)}','${budget}','Synthetic expense','expense');
-INSERT INTO public.flows(id,budget_id,account_id,category_id,name) VALUES ${[50, 51, 52].map((n) => `('${id(n)}','${budget}','${id(30)}','${id(40)}','Synthetic flow ${n}')`).join(",")};
-INSERT INTO public.schedules(id,budget_id,flow_id,amount,kind,start_date,interval_every,month_days) VALUES ('${id(60)}','${budget}','${id(50)}',100,'monthly','2026-01-01',1,ARRAY[1]::smallint[]),('${id(61)}','${budget}','${id(50)}',100,'monthly','2026-01-02',1,ARRAY[2]::smallint[]);
-INSERT INTO public.schedules(id,budget_id,flow_id,amount,kind,one_time_date) VALUES ('${id(62)}','${budget}','${id(51)}',100,'one-time','2026-01-03'),('${id(63)}','${budget}','${id(52)}',100,'one-time','2026-01-04');
-INSERT INTO public.occurrence_changes(id,budget_id,flow_id,schedule_id,position,patch) VALUES ('${id(70)}','${budget}','${id(50)}','${id(60)}',1,'{"name":"Synthetic original","description":"Keep note","amount":125,"paidDate":"2026-01-05","status":"pending","sortOrder":"9"}'),('${id(71)}','${budget}','${id(52)}','${id(63)}',1,'{"description":"Unrelated"}');
-INSERT INTO public.transactions(id,budget_id,flow_id,schedule_id,live_schedule_id,position,date,amount,description,source,balance_state) VALUES ('${id(80)}','${budget}','${id(50)}','${id(60)}','${id(60)}',1,'2026-01-05',25,'Keep payment','manual','applied');`;
+
 const first = {
   flowId: id(50),
   scheduleId: id(60),

@@ -1,5 +1,31 @@
 # Resolved defects
 
+## D1608: Composed batch fixtures collide on unique account and category names
+
+The first batch-write SQL graph passes 59 cases and fails 62 (57.76s test run,
+58.045s graph). Existing Planner and baseline suites pass. The new fixture combines
+two independently valid seeds that both use Synthetic checking and Synthetic
+expense. Setup fails with SQLSTATE 23505 and `idx_accounts_budget_name`; source
+review confirms the same category-name collision under `idx_categories_budget_name`.
+The local recovery-prerequisite case does not use the composed seed and passes.
+Preserve `database-first.log` and both original fixture/test sources under
+`.local/occurrence-batch-write/`. Give the combined fixture distinct synthetic
+labels; retain production constraints and the original Planner seed unchanged.
+
+Resolution (2026-11-14): The combined fixture renames its planning account and category before adding the archived seed. The original Planner seed and production constraints are unchanged. All 121 database cases now pass, including 63 batch cases, 50 existing Planner cases and eight baseline cases. Independent assertions also compare complete untouched flow/customization rows. Original findings, sources and failed logs remain preserved. See [executed evidence](../plans/migration/evidence/06.4-occurrence-batch-sql.md).
+
+## D1607: Grouped SQL migration is missing from the handwritten source inventory
+
+The first batch-write static graph rejects unclassified
+`supabase/migrations/0166_occurrence_batch.sql` before any task completes
+(zero of six started tasks, 226ms). The migration manifest, access/resource
+inventories and generated catalogs include it, but the source inventory does not.
+Preserve `static-first.log` and `source-inventory-first.json` under
+`.local/occurrence-batch-write/`. Classify the transactional migration consistently
+with existing SQL effects and rerun without weakening the unclassified-source gate.
+
+Resolution (2026-11-14): The transactional migration is now classified as an effect, matching existing SQL ownership. All seventeen corrected static tasks pass uncached; the unclassified-source gate remains unchanged. Original findings, sources and failed logs remain preserved. See [executed evidence](../plans/migration/evidence/06.4-occurrence-batch-sql.md).
+
 ## D1606: Shared original-intent extraction leaves value imports used only as types
 
 The first grouped-intent static graph fails core lint for the Zod imports in

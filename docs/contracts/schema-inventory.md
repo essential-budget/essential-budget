@@ -1,5 +1,16 @@
 # Effective schema and target invariants
 
+## Shared grouped planning mutation
+
+Migration `0166` adds private `fn_occurrence_batch_input` and
+`fn_occurrence_group_mutate` routines plus public `fn_occurrence_batch`. The existing
+Planner command now delegates to that engine without changing its signature,
+validator or request fingerprint. Private helpers grant no application execution;
+the public command grants only the appropriate hosted or local application role
+and enforces current membership, recovery prerequisites and budget edit authority.
+No table, column, event shape or backup format changes. Access/resource inventories
+and both raw catalogs match. See [executed evidence](../plans/migration/evidence/06.4-occurrence-batch-sql.md).
+
 Status: G1 inventory established in slice 01.2 on 2026-10-16. The [phase 02.1 structural baseline](database-foundation.md) is complete with twelve shared migrations, 67 application tables and four routines on PostgreSQL 17. The [source-target reconciliation](inventory/schema-targets.csv) accounts for all 355 observed objects and preserves every pending protocol/projection/platform replacement. The complete phase 02 authorization and hostile-client gate remains in progress; no security pass is claimed.
 
 ## Financial collection reads
