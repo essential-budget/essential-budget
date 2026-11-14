@@ -7186,5 +7186,17 @@
   "scripts/tests/budget-disposal-review.database.test.ts": {
     "kind": "test",
     "reason": "Nonproduction resource-review scope, identity and concurrency boundary tests"
+  },
+  "supabase/migrations/0163_budget_disposal.sql": {
+    "kind": "effect",
+    "reason": "Reviewed atomic budget disposal, shared job settlement and durable pinned-image cleanup"
+  },
+  "supabase/migrations/0164_hosted_budget_disposal_jobs.sql": {
+    "kind": "effect",
+    "reason": "Hosted backup publication reconciliation before budget disposal"
+  },
+  "scripts/tests/budget-disposal.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual transaction, rollback, replay, resource retention and disposal cleanup checks"
   }
 }

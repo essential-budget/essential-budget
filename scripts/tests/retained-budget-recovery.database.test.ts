@@ -338,4 +338,73 @@ describe("retained budget recovery identity, discovery and held access", () => {
       })),
     );
   });
+  it.each(["running", "queued", "retry-wait"])(
+    "public deletion reconciles a %s published backup and preserves held recovery",
+    async (state) => {
+      const deleteCommand = {
+        command: "budget.delete",
+        requestId: id(790),
+        budgetId: budget,
+        expectedVersion: 1,
+      };
+      const publicDispose = `${claims()}
+   SELECT set_config('synthetic.disposal_review',(public.fn_budget_deletion_read(${json({ budgetId: budget })})-ARRAY['budgetId','permission','version','ownerCount','affected','resources'])::text,true);
+   SELECT public.fn_budget_mutate(${json(deleteCommand)}||jsonb_build_object('review',current_setting('synthetic.disposal_review')::jsonb));RESET ROLE;`;
+      const result = await value(`BEGIN;
+   DELETE FROM public.budget_access WHERE budget_id='${budget}' AND user_id='${id(4)}';
+   ${state === "running" ? "" : `UPDATE public.jobs SET state='${state}',lease_token=NULL,heartbeat_at=NULL,lease_expires_at=NULL WHERE id='${job}';`}
+   SELECT set_config('synthetic.before',(${protectedState})::text,true);${hold()}${publicDispose}${claims()}
+   SELECT set_config('synthetic.after_hold',(${inspect})::text,true);
+   SELECT set_config('synthetic.byte_access',jsonb_build_object('object',${allowed()},'image',${imageAllowed()})::text,true);RESET ROLE;
+   SELECT jsonb_build_object('preserved',current_setting('synthetic.before')::jsonb=${protectedState},
+    'job',(SELECT state FROM public.jobs WHERE id='${job}'),
+    'live',(SELECT count(*) FROM public.budgets WHERE id='${budget}'),
+    'held',current_setting('synthetic.after_hold')::jsonb=current_setting('synthetic.hold')::jsonb,
+    'bytes',current_setting('synthetic.byte_access')::jsonb,
+    'imageIntent',(SELECT count(*) FROM public.pending_object_deletions WHERE object_id='${image}'));ROLLBACK;`);
+      expect(result).toEqual({
+        preserved: true,
+        job: "succeeded",
+        live: 0,
+        held: true,
+        bytes: { object: true, image: true },
+        imageIntent: 1,
+      });
+    },
+  );
+  it("cancels unpublished capture and leaves its normal bounded discard path usable", async () => {
+    const pendingJob = id(791),
+      pendingToken = id(792);
+    const result = await value(`BEGIN;
+   DELETE FROM public.budget_access WHERE budget_id='${budget}' AND user_id='${id(4)}';
+   INSERT INTO public.jobs(id,actor_id,scope_kind,scope_id,kind,idempotency_key,input_revision,state,attempts,fence,lease_token,heartbeat_at,lease_expires_at)
+    VALUES('${pendingJob}','${id(1)}','budget','${budget}','backup.generate','synthetic-pending-disposal',0,'running',1,1,'${pendingToken}',clock_timestamp(),clock_timestamp()+interval '1 minute');
+   INSERT INTO public.job_attempts(job_id,attempt,fence) VALUES('${pendingJob}',1,1);
+   SELECT set_config('synthetic.pending',eb_private.fn_backup_snapshot_capture('${pendingJob}','${pendingToken}',1)::text,true);
+   ${claims()}
+   SELECT public.fn_budget_mutate(${json({ command: "budget.delete", requestId: id(793), budgetId: budget, expectedVersion: 1 })}||jsonb_build_object('review',
+    public.fn_budget_deletion_read(${json({ budgetId: budget })})-ARRAY['budgetId','permission','version','ownerCount','affected','resources']));RESET ROLE;
+   DO $discard$ DECLARE response jsonb;target uuid:=(current_setting('synthetic.pending')::jsonb->>'generationId')::uuid;BEGIN
+    FOR attempt IN 1..10 LOOP
+     response:=public.fn_backup_discard(jsonb_build_object('generationId',target,'limitRows',256));
+     EXIT WHEN response->>'state'='generation-unlinked';
+     IF response->>'state'<>'discard-progress' THEN RAISE EXCEPTION 'Expected pending disposal cleanup';END IF;
+    END LOOP;
+    IF response->>'state'<>'generation-unlinked' THEN RAISE EXCEPTION 'Pending disposal cleanup exceeded test bound';END IF;
+   END $discard$;
+   SELECT jsonb_build_object('job',(SELECT state FROM public.jobs WHERE id='${pendingJob}'),
+    'attempt',(SELECT outcome FROM public.job_attempts WHERE job_id='${pendingJob}'),
+    'pendingGone',NOT EXISTS(SELECT 1 FROM public.backup_generations WHERE id=(current_setting('synthetic.pending')::jsonb->>'generationId')::uuid),
+    'published',(SELECT state FROM public.backup_generations WHERE id='${generation}'),
+    'image',(SELECT state FROM public.file_objects WHERE id='${image}'),
+    'retainedPins',(SELECT count(*) FROM public.object_pins WHERE object_id='${image}' AND generation_id='${generation}'));ROLLBACK;`);
+    expect(result).toEqual({
+      job: "cancelled",
+      attempt: "cancelled",
+      pendingGone: true,
+      published: "published",
+      image: "confirmed",
+      retainedPins: 1,
+    });
+  });
 });

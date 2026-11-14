@@ -1,5 +1,33 @@
 # Portable recovery sets
 
+## Reviewed live-budget disposal
+
+`budget.delete` accepts an optional strict `review` with budget `scopeRevision`
+and `resourceToken`. Omitting it preserves the legacy empty-only command. The
+reviewed path rechecks current identity/membership, sole ownership, root version,
+financial revision and independently changing resources under the established
+identity/parent serialization locks. Exact original receipts remain replayable;
+a changed request identifier/body never silently reuses a successful deletion.
+
+The same transaction records retained recovery authority, removes receipt postings
+before the guarded parent, settles supported jobs, disables schedules, removes
+safe terminal notifications with personal invalidations, clears selected settings
+and enqueues budget images. It preserves encrypted generations, private snapshot
+material, immutable archive identity and backup/active-download pins. Published
+backup work settles successfully even if its producer has not acknowledged it;
+unpublished cancelled captures remain eligible for the existing bounded discard
+service. Other personal credentials, resources and budgets remain untouched.
+
+Pinned images stay confirmed with durable cleanup intents. Cleanup revisits only
+explicitly queued images after their live parent is absent and every reference/pin
+has released. Unknown active work, uncertain external delivery, populated tables
+without a disposal policy and unsupported non-image files fail closed. This does
+not add a document/encrypted-key byte cleanup capability. The mounted review must
+explain persistent blockers; a refreshed identical review must not imply that an
+unsupported resource became safe. Recovery entry, complete archive/image recovery
+and applicable hosted-service evidence remain required. See
+[executed evidence](../plans/migration/evidence/06.4-budget-disposal-write.md).
+
 ## Recovery authority after budget disposal
 
 Shared migration 0160 adds a private operational disposal identity. The internal
@@ -7,8 +35,8 @@ recorder requires the current authenticated sole owner, locks identity and paren
 and captures the budget label/currency/version in the disposal transaction. The
 record has no live-budget foreign key, no application/service DML or helper grants,
 and is excluded from portable financial content. It is not a restored permission.
-The populated-disposal command will call it before parent removal; that command
-and its mounted confirmation are still pending.
+The reviewed populated-disposal command now calls it before parent removal; its
+mounted confirmation is still pending.
 
 Hosted migration 0161 accepts current live ownership or that recorded deleting
 owner only after the live parent is absent. Every access still requires an active

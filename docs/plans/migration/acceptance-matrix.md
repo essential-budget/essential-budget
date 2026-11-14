@@ -1,5 +1,17 @@
 # Acceptance and evidence matrix
 
+The [06.4 reviewed disposal transaction](evidence/06.4-budget-disposal-write.md)
+now deletes populated budgets with current sole-owner, root/revision/resource checks,
+exact replay, ordered financial cleanup and rollback. Existing encrypted recovery,
+backup/download pins and unrelated personal resources remain protected. All **3,172
+units**, **292 pure files at four-metric 100%**, **1,573 platform integrations**,
+**200 distinct SQL cases/nine files**, **89 components**, static/build and **twenty
+mutation smoke cases** pass across the documented runs. D1591/D1596/D1597 close; D1598 is dismissed,
+with original findings and failed evidence retained. Versions are **0.0.134 / 0163 /
+0164**, backup content version 3 unchanged. Mounted confirmation, retained recovery
+and full archive/image recovery remain next before A078/A116 and 06.5. Phase 06.4
+stays In progress; no whole acceptance row advances. Continue the website/PWA track.
+
 The [06.4 independent-resource review](evidence/06.4-budget-disposal-review.md)
 adds a budget-bound resource fingerprint to the owner-only deletion review. It
 captures independently changing files, pins, generations, jobs, schedules and

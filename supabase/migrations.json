@@ -973,6 +973,18 @@
       "scope": "shared",
       "file": "supabase/migrations/0162_budget_disposal_review.sql",
       "sha256": "515b661499804714c3c2a5b123d0d504c47d4cc78323024ecae7daac2f8a8a17"
+    },
+    {
+      "id": "0163_budget_disposal",
+      "file": "supabase/migrations/0163_budget_disposal.sql",
+      "scope": "shared",
+      "sha256": "77721b9b5de0b9e73fd8903296462b0e6f64fd5236f1fde689037df179b91d1a"
+    },
+    {
+      "id": "0164_hosted_budget_disposal_jobs",
+      "file": "supabase/migrations/0164_hosted_budget_disposal_jobs.sql",
+      "scope": "hosted",
+      "sha256": "eb32a5410a9b7944c360b6f9cd575d7abedc21ec4980977d2c9831d653249f38"
     }
   ]
 }

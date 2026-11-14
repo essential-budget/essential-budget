@@ -1,5 +1,79 @@
 # Resolved defects
 
+## D1598: Selected-setting audience concern is excluded by the membership foreign key
+
+Review questioned whether a previously selected budget could remain in settings
+for someone outside the deletion audience, leaving its invalidation without a new
+personal revision. The first private probe attempted to seed that condition and
+failed before disposal. Preserve `selected-audience-first.ts`, its failed log and
+`selected-audience-trace.json` under `.local/budget-disposal-write/`.
+
+Dismissal (2026-11-13): The exact trace is SQLSTATE 23503,
+`fk_user_settings_budget`. The composite foreign key requires the selected budget
+and user to have a live budget-access row; deleting that access sets selection to
+null. Every nonnull selection therefore belongs to the captured audience under the
+existing identity lock. The suspected disposal state is not representable. No
+production change or passing invalid-fixture test is claimed.
+
+## D1597: Expired-worker disposal regression fails before verification
+
+The added final disposal suite has 37 passes and one failure. Preserve
+`.local/budget-disposal-write/database-disposal-final.log` and
+`disposal-test-final-first.ts`. Identify the exact SQL failure before changing
+lease semantics or the fixture; earlier passing concurrency, rollback and recovery
+results do not establish this expired-worker case.
+
+Trace follow-up (2026-11-13): `expired-lease-trace.json` identifies SQLSTATE `23514`
+and constraint `ck_jobs_lease`: the fixture places expiry before its heartbeat.
+Use a heartbeat two minutes in the past and an expiry one minute in the past to
+represent an expired, structurally valid lease. Preserve the invariant unchanged
+and rerun all 38 disposal cases.
+
+Resolution (2026-11-13): The exact trace records SQLSTATE 23514 and ck_jobs_lease: the fixture expiry preceded its heartbeat. The corrected fixture uses a heartbeat two minutes in the past and expiry one minute in the past. All 38 disposal cases pass without changing production lease invariants. Original findings, failed sources and logs remain preserved. See [executed evidence](../plans/migration/evidence/06.4-budget-disposal-write.md).
+
+## D1596: Public disposal of published backup fixtures fails
+
+The first extended disposal run passes all 36 direct disposal cases, including
+public image-pin races under Read Committed and Repeatable Read, but all three
+published-backup public-disposal cases fail with the disposable harness's generic
+`docker exec failed` error. The existing 22 retained-recovery cases still pass.
+The initial five-file run passed 121 cases; the extended run has 58 passes and
+three failures. Preserve `.local/budget-disposal-write/database-extended.log` and
+`recovery-test-extended.ts`. Trace the actual SQL condition before changing the
+fixture or transaction. Do not claim public published-backup disposal or recovery
+as passing until the cause and regression are verified.
+
+Trace follow-up (2026-11-13): `review-setting-trace.json` records SQLSTATE `42602`,
+invalid configuration parameter name `synthetic.disposal-review`, before the
+public mutation executes. The independent `published-trace.json` reaches complete
+public disposal with the same published fixture. Replace all three hyphenated test
+setting names with valid underscore names, preserve the failed source and exact
+trace, and rerun the full affected cases without changing production guards.
+
+Resolution (2026-11-13): The exact trace records SQLSTATE 42602 for a hyphenated custom test setting, before mutation execution. All three setting names now use underscores. All 26 retained-recovery cases pass, including public disposal with running/queued/retry-wait publication reconciliation and cancellation/discard of an unpublished capture. Production guards are unchanged. Original findings, failed sources and logs remain preserved. See [executed evidence](../plans/migration/evidence/06.4-budget-disposal-write.md).
+
+## D1591: Linked whole-budget cascade reaches a deleted-parent guard
+
+A disposable-schema audit at `bb2db50` deletes a synthetic live/archived budget
+successfully, but the linked financial fixture refuses the same raw whole-budget
+cascade with SQLSTATE `23503`, `EB_BUDGET_NOT_FOUND`. All seeded financial rows
+remain after rollback. The current public budget command still refuses populated
+budgets, so this is a concrete dependency of the planned disposal implementation,
+not a passing public operation. Preserve `.local/budget-disposal/cascade-initial.ts`,
+`cascade-initial.json` and `cascade-initial.log`. Trace the exact trigger/foreign-key
+path, retain hostile-client financial invariants, and verify complete dependent-row
+removal and unrelated-scope preservation before enabling the new command.
+
+Audit follow-up (2026-11-13): The trace identifies the posting's `flow_id` foreign-key
+`SET NULL`, then `fn_mark_financial_currency`/`fn_lock_budget` after parent deletion.
+Deleting the budget's receipt postings before the budget makes both disposable
+fixtures cascade with immediate constraints satisfied. Preserve `cascade-context`
+and `cascade-ordered` receipts in the same private folder. This ordered prototype
+changes no production code and does not establish authorization or full disposal;
+D1591 stays open. See [disposal audit](../plans/migration/evidence/06.4-budget-disposal-audit.md).
+
+Resolution (2026-11-13): The reviewed public transaction removes receipt postings before the parent while retaining every financial guard. Actual linked-fixture disposal leaves only retained files/generations among all public budget-owned tables, with immediate constraints satisfied. All 38 disposal cases pass, including rollback and unrelated-scope/credential preservation; 26 retained-recovery cases cover the public backup path. Mounted confirmation and complete archive-byte recovery remain separate next work. Original findings, failed sources and logs remain preserved. See [executed evidence](../plans/migration/evidence/06.4-budget-disposal-write.md).
+
 ## D1595: Portable-schema negative control retains a stale total
 
 The first retained-recovery SQL run at `e7a3ad6` correctly rejects its synthetic

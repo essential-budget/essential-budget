@@ -1,25 +1,5 @@
 # Open defects
 
-## D1591: Linked whole-budget cascade reaches a deleted-parent guard
-
-A disposable-schema audit at `bb2db50` deletes a synthetic live/archived budget
-successfully, but the linked financial fixture refuses the same raw whole-budget
-cascade with SQLSTATE `23503`, `EB_BUDGET_NOT_FOUND`. All seeded financial rows
-remain after rollback. The current public budget command still refuses populated
-budgets, so this is a concrete dependency of the planned disposal implementation,
-not a passing public operation. Preserve `.local/budget-disposal/cascade-initial.ts`,
-`cascade-initial.json` and `cascade-initial.log`. Trace the exact trigger/foreign-key
-path, retain hostile-client financial invariants, and verify complete dependent-row
-removal and unrelated-scope preservation before enabling the new command.
-
-Audit follow-up (2026-11-13): The trace identifies the posting's `flow_id` foreign-key
-`SET NULL`, then `fn_mark_financial_currency`/`fn_lock_budget` after parent deletion.
-Deleting the budget's receipt postings before the budget makes both disposable
-fixtures cascade with immediate constraints satisfied. Preserve `cascade-context`
-and `cascade-ordered` receipts in the same private folder. This ordered prototype
-changes no production code and does not establish authorization or full disposal;
-D1591 stays open. See [disposal audit](../plans/migration/evidence/06.4-budget-disposal-audit.md).
-
 ## D1531: Retained workbook dependency allows a UUID version with a known advisory
 
 Verification update (2026-11-13): UUID 11.1.1 is pinned in the workspace,

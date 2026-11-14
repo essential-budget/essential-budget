@@ -2033,6 +2033,21 @@
       "name": "eb_private.fn_budget_disposal_token",
       "test": "scripts/tests/budget-disposal-review.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_cancel_disposal_job",
+      "test": "scripts/tests/budget-disposal.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_dispose_budget_job",
+      "test": "scripts/tests/budget-disposal.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_dispose_budget_contents",
+      "test": "scripts/tests/budget-disposal.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

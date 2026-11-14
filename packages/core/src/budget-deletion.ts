@@ -57,3 +57,8 @@ export function matchesBudgetDeletionImpact(
     expected.data.budgetId === actual.data.budgetId
   );
 }
+
+export const budgetDisposalReviewSchema = budgetDeletionImpactSchema.pick({
+  scopeRevision: true,
+  resourceToken: true,
+});

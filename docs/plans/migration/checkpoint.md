@@ -1,5 +1,49 @@
 # Migration session checkpoint
 
+## Public disposal verified; mount confirmation and retained recovery (2026-11-13)
+
+Based on **7eb84e1**, branch **feature/schedule-timing**. Phase 06.4 remains In
+progress. Versions **0.0.134 / 0163 / 0164**, backup content version 3 unchanged.
+The [reviewed public transaction](evidence/06.4-budget-disposal-write.md) passes
+**3,172 units**, **292 pure files/all four metrics 100%**, **1,573 platform
+integrations**, **200 distinct SQL cases/nine files**, **89 components**, **seventeen
+static/build tasks** and **twenty mutation smoke cases** across the recorded runs.
+D1591/D1596/D1597 are resolved and D1598 is dismissed with original findings and
+failed logs/sources/traces preserved. D1437 and unrelated findings remain open; next unused ID is **D1599**.
+
+**Exact next action:** mount the populated-budget confirmation and retained-backup
+recovery entry with complete English/Spanish copy and a frontend version advance.
+Reuse `budget.delete`, the existing budget collection/journal and original uncertain
+request retry. Obtain `readBudgetDeletionImpact`; submit its root version plus
+`review: { scopeRevision, resourceToken }`. Refresh stale reviews without silently
+rebasing destructive intent. Show retained-backup protection and exact affected
+counts. Explain persistent unsupported-file/external-work blockers truthfully;
+consider a correlated blocker read so a valid unchanged review does not lead to an
+endless dependency-conflict retry. Do not relax transaction guards.
+
+Use `listRetainedBudgets` for scoped paginated discovery after live budgets vanish.
+Adapt backup management's retained mode to skip live recovery-key reads while
+preserving exact download holds, retirement, byte authorization and session fencing.
+Prove mounted rollback/error/uncertain retry, full archive/image recovery in a fresh
+context and applicable hosted boundaries. SQL metadata/permission tests are not
+complete byte recovery or real hosted HTTP evidence. Existing image cleanup owns
+images; unsupported document/encrypted-key files and unknown/uncertain external
+work stay protected. Preserve this explicit remaining capability scope.
+
+Then complete A078 grouped amount/paid-date fields and A116 manual History, followed
+by 06.5 and the remaining website/PWA track. Matching bulk Resolve remains in 09.4.
+GCP and deferred desktop validation remain nonblocking. Remote/public/production
+actions remain developer-controlled. This checkpoint is a continuation point.
+
+Current SQL evidence is combined: original budget commands 34, image lifecycle 44
+and baseline 8; corrected direct disposal 38; latest retained recovery 26, backup
+jobs 17, scheduler 17 and object cleanup 15; final real-adapter suite 1. That is
+200 distinct cases/nine files, not one all-passing 200-case invocation. Preserve the
+three failed custom-setting cases and one invalid expired-lease fixture; both exact
+traces precede mutation. Keep edits/graphs sequential, await actual completion,
+build changed exports before adapter SQL, bind coverage immediately and retire
+one-shot scripts after their bound commit. Discover filenames before reads.
+
 ## Resource review verified; continue disposal transaction (2026-11-13)
 
 Based on **8806fcd**, branch **feature/schedule-timing**. Phase 06.4 remains In

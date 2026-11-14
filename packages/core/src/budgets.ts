@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { budgetDisposalReviewSchema } from "./budget-deletion.js";
 import { entityNameSchema, storedEntityNameSchema } from "./entity-fields.js";
 import { languageSchema } from "./localization.js";
 import {
@@ -69,7 +70,11 @@ export const budgetCommandSchema = z.discriminatedUnion("command", [
     }),
   }),
   z.strictObject({ command: z.literal("budget.update"), ...target, patch }),
-  z.strictObject({ command: z.literal("budget.delete"), ...target }),
+  z.strictObject({
+    command: z.literal("budget.delete"),
+    ...target,
+    review: budgetDisposalReviewSchema.optional(),
+  }),
 ]);
 
 export const budgetMutationResultSchema = z

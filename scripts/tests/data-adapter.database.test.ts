@@ -2439,5 +2439,65 @@ it("runs every shared data method against actual committed SQL and independent f
       recovered?.dispose();
     }
   }
+
+  const disposalCreated = await adapter.mutateBudget(session, {
+    command: "budget.create",
+    requestId: id(30800),
+    input: {
+      name: "Synthetic disposal",
+      currency: "JPY",
+      receiptsFirst: false,
+      shareDetailsVisibleToAll: false,
+    },
+  });
+  const disposalBudget = disposalCreated.entities[0]?.entity;
+  if (!disposalBudget) throw new Error("Expected synthetic disposal budget");
+  await adapter.mutateAccount(
+    session,
+    accountCommandSchema.parse({
+      command: "account.create",
+      requestId: id(30801),
+      budgetId: disposalBudget.id,
+      input: { name: "Synthetic disposable account", balance: 1000 },
+    }),
+  );
+  const disposalReview = await adapter.readBudgetDeletionImpact(session, {
+    budgetId: disposalBudget.id,
+  });
+  expect(disposalReview.affected.accounts).toBe(1);
+  const disposalCommand = {
+    command: "budget.delete" as const,
+    requestId: id(30802),
+    budgetId: disposalBudget.id,
+    expectedVersion: disposalReview.version,
+    review: {
+      scopeRevision: disposalReview.scopeRevision,
+      resourceToken: disposalReview.resourceToken,
+    },
+  };
+  const disposed = await adapter.mutateBudget(session, disposalCommand);
+  expect(disposed).toEqual({
+    requestId: id(30802),
+    scopeRevision: disposalReview.scopeRevision + 1,
+    entities: [],
+    deleted: [
+      {
+        kind: "budget",
+        id: disposalBudget.id,
+        version: disposalReview.version + 1,
+      },
+    ],
+  });
+  await expect(adapter.mutateBudget(session, disposalCommand)).resolves.toEqual(
+    disposed,
+  );
+  expect(
+    JSON.parse(
+      await database.sql(`SELECT jsonb_build_object('live',(SELECT count(*) FROM public.budgets WHERE id='${disposalBudget.id}'),
+    'accounts',(SELECT count(*) FROM public.accounts WHERE budget_id='${disposalBudget.id}'),
+    'owner',(SELECT owner_user_id FROM eb_private.budget_disposals WHERE budget_id='${disposalBudget.id}'),
+    'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE request_id='${id(30802)}'))`),
+    ),
+  ).toEqual({ live: 0, accounts: 0, owner: id(1), receipts: 1 });
   scope.clear();
 });

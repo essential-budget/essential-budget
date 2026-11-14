@@ -1,5 +1,17 @@
 # Engineering inventory
 
+## Reviewed populated-budget disposal in 06.4
+
+Inventory is **1,800 handwritten files**, including **292 pure files** with all
+four per-file coverage metrics at 100%. Shared migration 0163 extends existing
+budget mutation/validation, adds three private disposal helpers and reuses the
+durable image cleanup queue. Hosted 0164 specializes backup publication settlement.
+Generated catalogs and access/resource/source inventories match. All **3,172 units**,
+**1,573 platform integrations**, **200 distinct SQL cases/nine files**, **89 components**,
+static/build and mutation smoke checks pass across the recorded runs. No duplicate
+frontend mutation owner or business implementation is introduced. See
+[executed evidence](../plans/migration/evidence/06.4-budget-disposal-write.md).
+
 ## Independent-resource disposal review in 06.4
 
 Inventory is **1,797 handwritten files**, including **292 pure files** with all

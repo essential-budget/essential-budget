@@ -174,6 +174,12 @@ export type Database = {
         };
         Returns: boolean | null;
       };
+      fn_cancel_disposal_job: {
+        Args: {
+          target_job: string | null;
+        };
+        Returns: undefined | null;
+      };
       fn_category_command_input: {
         Args: {
           request: DatabaseJson | null;
@@ -232,6 +238,20 @@ export type Database = {
           input: string | null;
         };
         Returns: string | null;
+      };
+      fn_dispose_budget_contents: {
+        Args: {
+          target_budget: string | null;
+          review: DatabaseJson | null;
+          request_id_value: string | null;
+        };
+        Returns: undefined | null;
+      };
+      fn_dispose_budget_job: {
+        Args: {
+          target_job: string | null;
+        };
+        Returns: undefined | null;
       };
       fn_file_referenced: {
         Args: {

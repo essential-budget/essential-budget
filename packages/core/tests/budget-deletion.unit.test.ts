@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+import { budgetCommandSchema } from "../src/budgets.js";
 import {
   budgetDeletionRequestSchema,
   budgetDeletionImpactSchema,
@@ -93,4 +94,29 @@ it("requires the requested budget and complete financial/resource groups", () =>
       ).toBe(false);
     }
   }
+});
+
+it("accepts a detached explicit disposal review while preserving legacy deletion", () => {
+  const command = {
+    command: "budget.delete",
+    requestId: budgetId,
+    budgetId,
+    expectedVersion: 1,
+  };
+  expect(budgetCommandSchema.parse(command)).toEqual(command);
+  const review = { scopeRevision: 0, resourceToken: "b".repeat(64) };
+  expect(budgetCommandSchema.parse({ ...command, review })).toEqual({
+    ...command,
+    review,
+  });
+  for (const invalid of [
+    null,
+    {},
+    { ...review, scopeRevision: -1 },
+    { ...review, resourceToken: "invalid" },
+    { ...review, ownerId: budgetId },
+  ])
+    expect(
+      budgetCommandSchema.safeParse({ ...command, review: invalid }).success,
+    ).toBe(false);
 });

@@ -2977,6 +2977,21 @@
       "name": "eb_private.fn_budget_disposal_token",
       "presentIn": ["local", "hosted"],
       "execute": []
+    },
+    {
+      "name": "eb_private.fn_cancel_disposal_job",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_dispose_budget_job",
+      "presentIn": ["local", "hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_dispose_budget_contents",
+      "presentIn": ["local", "hosted"],
+      "execute": []
     }
   ]
 }
