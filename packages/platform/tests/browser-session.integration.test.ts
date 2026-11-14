@@ -41,6 +41,120 @@ const password = {
   password: "synthetic-password",
 };
 const key = `essential-budget:auth:${browserConnection.projectReference}`;
+
+it("keeps timezone ownership across bootstrap refresh and exact journal recovery across sign-out", async () => {
+  const mutationStorage = memoryStorage();
+  const requestId = "00000000-0000-4000-8000-000000000095";
+  const command = {
+    command: "timezone.set",
+    requestId,
+    expectedVersion: 1,
+    timezone: "America/New_York",
+  };
+  let version = 1,
+    timezone = "UTC",
+    writes = 0;
+  const { controller } = fixture(
+    (url, init) => {
+      if (url.includes("/token?")) return authResponse(url, authSession());
+      if (url.includes("/logout?")) return authResponse(url, null, 204);
+      if (url.endsWith("/fn_timezone_mutate")) {
+        expect(JSON.parse(String(init.body))).toEqual({ request: command });
+        version = 2;
+        timezone = "America/New_York";
+        writes++;
+        if (writes === 1) throw new Error("synthetic lost response");
+        return authResponse(url, {
+          requestId,
+          userId: sessionUser,
+          timezone,
+          settingsVersion: version,
+          scopeRevision: 5,
+        });
+      }
+      return authResponse(url, {
+        ...readyBootstrap(),
+        timezone,
+        settingsVersion: version,
+        scopeRevision: version + 3,
+      });
+    },
+    { mutationStorage },
+  );
+  controller.select(browserConnection);
+  await signedOut(controller);
+  await controller.signIn(password);
+  await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  const first = controller.ready().timezone;
+  await expect(first.mutate(command)).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  await controller.refresh();
+  expect(controller.ready().timezone).toBe(first);
+  expect(first.getSnapshot()).toMatchObject({
+    timezone: "America/New_York",
+    pending: [{ command, status: "uncertain" }],
+  });
+  await controller.signOut();
+  expect(first.getSnapshot()).toMatchObject({
+    closed: true,
+    timezone: null,
+    pending: [],
+  });
+  expect(mutationStorage.length).toBe(1);
+  await controller.signIn(password);
+  await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  const second = controller.ready().timezone;
+  expect(second).not.toBe(first);
+  await second.retry(requestId);
+  expect(second.getSnapshot()).toMatchObject({
+    timezone: "America/New_York",
+    settingsVersion: 2,
+    pending: [],
+  });
+  expect(writes).toBe(2);
+  expect(mutationStorage.length).toBe(0);
+});
+
+it("preserves a confirmed timezone receipt when post-commit bootstrap failure retires its owner", async () => {
+  const mutationStorage = memoryStorage();
+  const requestId = "00000000-0000-4000-8000-000000000096";
+  let committed = false;
+  const { controller } = fixture(
+    (url) => {
+      if (url.includes("/token?")) return authResponse(url, authSession());
+      if (url.endsWith("/fn_timezone_mutate")) {
+        committed = true;
+        return authResponse(url, {
+          requestId,
+          userId: sessionUser,
+          timezone: "Asia/Tokyo",
+          settingsVersion: 2,
+          scopeRevision: 5,
+        });
+      }
+      if (committed) throw new Error("synthetic read unavailable");
+      return authResponse(url, { ...readyBootstrap(), settingsVersion: 1 });
+    },
+    { mutationStorage },
+  );
+  controller.select(browserConnection);
+  await signedOut(controller);
+  await controller.signIn(password);
+  await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  const owner = controller.ready().timezone;
+  await expect(
+    owner.mutate({
+      command: "timezone.set",
+      requestId,
+      expectedVersion: 1,
+      timezone: "Asia/Tokyo",
+    }),
+  ).resolves.toMatchObject({ requestId, timezone: "Asia/Tokyo" });
+  expect(controller.getSnapshot().status).toBe("error");
+  expect(owner.getSnapshot().closed).toBe(true);
+  expect(mutationStorage.length).toBe(0);
+});
 async function signedOut(controller: BrowserSession) {
   await expect.poll(() => controller.getSnapshot().status).toBe("signed-out");
 }

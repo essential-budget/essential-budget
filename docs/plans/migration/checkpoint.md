@@ -1,5 +1,41 @@
 # Migration session checkpoint
 
+## Timezone owner verified; continue its retained Settings card (2026-11-14)
+
+Based on **d9cd8668**, branch **feature/schedule-timing**. **Active phase is 06.5**.
+Versions **0.0.138 / 0169 / 0171**, backup content version 3 unchanged.
+[Executed evidence](evidence/06.5-timezone-owner.md) records the durable journal,
+exact retry/reload, confirmed receipt versus read failure, bounded stale refresh,
+current scope cleanup and actual gates. D1660-D1662 close with originals retained;
+D1605/D1437 stay open. Next unused ID: **D1663**.
+
+**Exact next action:** connect `BrowserSession.ready().timezone` to the retained
+Settings timezone card through StandardModalLayout and the shared request API.
+Use its immutable snapshot, `mutate`, exact `retry`, `recover` and `refresh`; never
+invent a replacement request while a pending entry exists. Persisted requests
+already include their original chosen zone/version. Keep conflicts' UI drafts for
+explicit review against current bootstrap. Show committed success separately from
+refresh failure. Missing storage/version and deferred native remain unavailable.
+
+Retain the twelve reference choices, timezone card immediately after Theme,
+complete English/Spanish labels and selected-value accessibility. Use matching
+viewport/theme/text-scale reference comparisons. Audit BrowserApplication locale
+ownership before wiring the card: recreating the whole locale on every same-user
+bootstrap refresh can reset a conflict draft. Preserve current namespaces and
+preferences across timezone-only changes, while replacing everything at scope
+changes. DatePicker and occurrence-dialog today defaults capture mount-time zones;
+Planner and Reports already update today for timezone changes. Preserve existing
+user drafts and date-only financial values, and verify date-boundary/daylight-saving
+behavior plus actual encrypted account recovery.
+
+Then finish remaining settings: sharing/blocking 07, banks 09, receipts 10,
+notifications/account lifecycle/diagnostics 12. Preserve supported cards and honest
+later states. Device cleanup must retain uncertain journals and recovery keys.
+Continue website/PWA without renewed authorization. GCP/deferred desktop remain
+nonblocking. Serialize edits and graphs, observe actual exits, bind pure hashes
+immediately, preserve failures and retire one-shot finalization scripts. A verified
+checkpoint or commit is a continuation point.
+
 ## Account-timezone transaction verified; continue its scoped owner and card (2026-11-14)
 
 Based on **c194e118**, branch **feature/schedule-timing**. **Active phase is 06.5**.

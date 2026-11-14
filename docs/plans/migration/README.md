@@ -1,5 +1,16 @@
 # Migration execution guide
 
+The [durable timezone owner](evidence/06.5-timezone-owner.md) now preserves exact
+pending account requests through reload/sign-out, blocks replacements until recovery
+settles, and keeps current bootstrap authoritative after replay. Confirmed writes
+stay distinct from later read failures. **3,346 units**, **299 pure files at
+four-metric 100%**, **1,671 integrations**, **106 components** and **twenty mutation
+smoke cases** pass across the recorded runs. D1660-D1662 close with original findings
+preserved. Versions remain **0.0.138 / 0169 / 0171**, backup content version 3.
+**06.5 remains active**: mount the retained timezone card, preserve conflict drafts
+and current locale/today behavior, then continue personal settings and website/PWA.
+No whole acceptance row advances; GCP/deferred desktop remain nonblocking.
+
 The [versioned account-timezone dependency](evidence/06.5-account-timezone.md)
 now supplies a strict current-user transaction, exact receipts and a compatible
 bootstrap settings version. Authorization, conflicts, no-ops, rollback, concurrent

@@ -1,5 +1,38 @@
 # Resolved defects
 
+## D1660: Timezone owner fixture violates immutable binding lint
+
+The first timezone-owner static graph stops after five successful tasks when
+`timezone-session.integration.test.ts` declares its bootstrap fixture with `let`
+but never reassigns it. The exact source and failed `static-first.log` remain under
+`.local/timezone-owner/`. Use a constant binding while preserving the intentional
+optional-version property deletion, then repeat the unchanged gates.
+
+Resolved 2026-11-14: Use a constant fixture binding; all final lint/type/source gates pass without changing the missing-version test. Original sources and failed evidence remain in `.local/timezone-owner/`.
+
+## D1661: Discovered timezone requests are not immediately published
+
+Review of the new timezone owner finds that a save can discover another tab’s
+pending journal entry, refuse the replacement write, and leave subscribers with
+the previous empty pending snapshot until a separate recovery call. Publish changes
+from journal recovery before admission without recursively notifying unchanged
+reentrant saves. Preserve the reviewed source under `.local/timezone-owner/` and
+add a regression that observes the recovered request directly after refusal.
+
+Resolved 2026-11-14: Recovery publishes newly discovered pending state before admission, while unchanged reentrant saves retain one promise. The direct cross-tab regression and final integrations pass. Original sources and failed evidence remain in `.local/timezone-owner/`.
+
+## D1662: Cross-tab assertion placed in the unrelated storage-failure fixture
+
+The first broad timezone-owner integration run fails the journal-write failure
+case because the newly added cross-tab recovery assertion was inserted into that
+case instead of the neighboring cross-tab case. The storage failure correctly
+leaves no persisted request. Preserve the original source and failing
+`integration-broad-first.log` under `.local/timezone-owner/`, move the unchanged
+assertion to the fixture that actually inserts the second tab request, and rerun
+the full integration graph.
+
+Resolved 2026-11-14: The unchanged assertion now runs in the fixture that inserts a second tab request. All 1,671 integrations pass, followed by 55 focused cases after shared-policy reuse. Original sources and failed evidence remain in `.local/timezone-owner/`.
+
 ## D1659: Timezone adapter regression reuses an earlier fixture request identifier
 
 The first SQL graph passes 100 cases, including all 26 direct timezone cases,

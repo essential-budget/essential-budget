@@ -7394,5 +7394,21 @@
   "scripts/tests/account-timezone.database.test.ts": {
     "kind": "test",
     "reason": "Disposable SQL timezone authorization, conflicts, replay, overflow and concurrency"
+  },
+  "packages/platform/src/timezone-journal.ts": {
+    "kind": "effect",
+    "reason": "Scoped browser persistence and asynchronous account mutation lifecycle; portable validation remains in core"
+  },
+  "packages/platform/tests/timezone-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test boundary"
+  },
+  "packages/platform/src/timezone-session.ts": {
+    "kind": "effect",
+    "reason": "Scoped browser persistence and asynchronous account mutation lifecycle; portable validation remains in core"
+  },
+  "packages/platform/tests/timezone-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test boundary"
   }
 }

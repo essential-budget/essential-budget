@@ -98,6 +98,11 @@ import {
 } from "./collection-convergence.js";
 import { createBrowserBudgetJournal } from "./budget-journal.js";
 import { createBrowserBudgetNavigationJournal } from "./budget-navigation-journal.js";
+import { createBrowserTimezoneJournal } from "./timezone-journal.js";
+import {
+  createTimezoneSession,
+  type TimezoneSession,
+} from "./timezone-session.js";
 import {
   createBudgetNavigationSession,
   type BudgetNavigationSession,
@@ -179,6 +184,7 @@ export function createBrowserSession(
   let budgets: BudgetCollection | undefined;
   let home: HomeDashboardSession | undefined;
   let budgetNavigation: BudgetNavigationSession | undefined;
+  let timezone: TimezoneSession | undefined;
   let budgetEntry: BudgetEntrySession | undefined;
   let budgetAccounts: BudgetAccountSession | undefined;
   let budgetCategories: BudgetCategorySession | undefined;
@@ -227,6 +233,8 @@ export function createBrowserSession(
     budgetEntry = undefined;
     budgetNavigation?.dispose();
     budgetNavigation = undefined;
+    timezone?.dispose();
+    timezone = undefined;
     unsubscribeBootstrap();
     unsubscribeBootstrap = () => {};
     bootstrap?.dispose();
@@ -426,6 +434,23 @@ export function createBrowserSession(
           return;
         }
         if (snapshot.status === "ready" && !budgets && data) {
+          timezone = createTimezoneSession({
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            data,
+            bootstrap: currentBootstrap,
+            ...(effects.mutationStorage
+              ? {
+                  journal: createBrowserTimezoneJournal(
+                    effects.mutationStorage,
+                    hostedPreferenceScope(
+                      connection.projectReference,
+                      snapshot.context,
+                    ),
+                  ),
+                }
+              : {}),
+          });
           home = createHomeDashboardSession({
             context: snapshot.context,
             lifetime: scope.captureSession(snapshot.context).signal,
@@ -1011,6 +1036,7 @@ export function createBrowserSession(
         !budgets ||
         !home ||
         !budgetNavigation ||
+        !timezone ||
         !budgetEntry ||
         !budgetAccounts ||
         !budgetCategories ||
@@ -1031,6 +1057,7 @@ export function createBrowserSession(
         budgets,
         home,
         budgetNavigation,
+        timezone,
         budgetEntry,
         budgetAccounts,
         budgetCategories,

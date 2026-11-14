@@ -47,6 +47,40 @@ schema and backup content version do not change.
 Personal export already captures the account timezone. A current SQL regression
 sets it through the new command, captures recovery data, changes the live timezone,
 and verifies that the captured value stays immutable. Existing capture/adoption
-checks remain in the SQL gate. This dependency adds no settings control or durable
-pending-request owner. Those follow next with scoped journal recovery, committed
-bootstrap refresh, explicit conflict/retry and retained English/Spanish UI.
+checks remain in the SQL gate.
+
+## Session and durable recovery
+
+The browser session owns one timezone mutation session per connection generation,
+instance and user. Its journal uses atomic per-request keys scoped by the hosted
+project, instance and user. Strict command parsing, key/request correlation and a
+bounded raw JSON size protect recovery. Changed reuse, malformed records and
+storage failures remain visible; recovery never deletes unrecognized data.
+Durable storage and an explicit hosted settings version are required before new
+writes. Older bootstrap payloads and deferred native clients stay readable but do
+not expose an unsupported write capability.
+
+The owner persists the exact command before dispatch through the shared mutation
+pipeline. Reentrant submissions share one in-flight promise. Uncertain requests
+survive reload and session retirement; a read never retires them. Recovery discovers
+other tabs' requests before admitting another save and immediately publishes newly
+found pending entries. Multiple recovered intents retry individually without
+rebasing their versions. Current scope checks reuse the shared session policy.
+
+A correlated committed receipt retires only its own journal record. Cleanup failures
+block replacement writes until recovery succeeds. The receipt does not become the
+current timezone: bootstrap remains authoritative even when replay confirms an
+older request after a later account change. A known version conflict retires its
+failed request and refreshes the current account for explicit UI review.
+
+Post-commit refresh failure stays separate from committed success. Replacement
+writes remain blocked until an explicit read succeeds; the confirmed write is never
+reissued because a read failed. A read already in flight before commit may require
+one additional read to reach the receipt's version/revision floor. Repeated stale
+results require explicit retry rather than an unbounded loop. Retirement clears
+private in-memory state and listeners, preserving durable pending records.
+
+The retained settings card follows this dependency. It must preserve drafts through
+conflict review, use the shared modal/request API, translate all labels, and adopt
+committed timezone changes without resetting unrelated preferences or date-only
+financial schedules.
