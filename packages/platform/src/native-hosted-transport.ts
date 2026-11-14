@@ -55,7 +55,8 @@ export function createNativeHostedDataTransport(
         call.operation === "occurrence-save.mutate" ||
         call.operation === "occurrence-move.mutate" ||
         call.operation === "history-deletion.mutate" ||
-        call.operation === "flow-category-replacement.mutate"
+        call.operation === "flow-category-replacement.mutate" ||
+        call.operation === "flow-account-replacement.mutate"
       )
         throw platformError("capability_unavailable");
       return transport.execute(call);

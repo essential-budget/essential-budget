@@ -1,3 +1,4 @@
+import { matchesFlowAccountReplacementOriginal } from "./flow-account-replacement-intent.js";
 import {
   applyBudgetOccurrenceRead,
   initialBudgetOccurrenceRecords,
@@ -193,6 +194,14 @@ export function optimisticOccurrenceRows(
         entry.command,
       );
       if (command.budgetId !== state.budgetId) continue;
+      if (command.command === "flow.replaceAccount") {
+        if (
+          state.scopeRevision === command.expectedScopeRevision &&
+          matchesFlowAccountReplacementOriginal(command, data)
+        )
+          visible.push(Object.freeze({ command, status: entry.status }));
+        continue;
+      }
       if (command.command === "flow.replaceCategory") {
         if (
           state.scopeRevision === command.expectedScopeRevision &&

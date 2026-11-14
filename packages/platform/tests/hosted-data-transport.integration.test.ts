@@ -1,3 +1,4 @@
+import { flowAccountOwnerFixture } from "./flow-account-owner-fixture.js";
 import { flowCategoryOwnerFixture } from "./flow-category-owner-fixture.js";
 import { historyDeletionOwnerFixture } from "./history-deletion-owner-fixture.js";
 import { occurrenceMoveFixture } from "./occurrence-move-fixture.js";
@@ -200,6 +201,39 @@ function harness(...replies: Responder[]) {
 afterEach(() => vi.useRealTimers());
 
 describe("hosted data transport boundary", () => {
+  it.each([false, true])(
+    "sends a account replacement through one scoped RPC, empty=%s",
+    async (empty) => {
+      const { command, receipt } = flowAccountOwnerFixture(empty);
+      const state = harness(json(ready), json(receipt));
+      try {
+        const session = await state.initialize();
+        await expect(
+          state.adapter.mutateFlowAccountReplacement(session, command),
+        ).resolves.toEqual(receipt);
+        expect(state.fetch.mock.calls.map(([url]) => url)).toEqual([
+          origin + "/rest/v1/rpc/fn_session_bootstrap",
+          origin + "/rest/v1/rpc/fn_flow_account_replace",
+        ]);
+        expect(state.fetch.mock.calls[1]![1]).toMatchObject({
+          method: "POST",
+          redirect: "error",
+          credentials: "omit",
+          cache: "no-store",
+          body: JSON.stringify({ request: command }),
+          headers: {
+            apikey: config.publishableKey,
+            Authorization: `Bearer ${accessToken}`,
+          },
+        });
+        expect(state.fetch.mock.calls[1]![1].signal?.aborted).toBe(true);
+        expect(state.credentials).toHaveBeenCalledTimes(2);
+      } finally {
+        state.scope.clear();
+      }
+    },
+  );
+
   it.each([false, true])(
     "sends a category replacement through one scoped RPC, empty=%s",
     async (empty) => {

@@ -1,5 +1,50 @@
 # Migration session checkpoint
 
+## Account replacement ownership verified; continue exact bulk mappings (2026-11-13)
+
+Implementation is based on **08ad93a** on **feature/schedule-timing**. Continuous
+website/PWA work remains active in Phase 06.4. Frontend/shared/hosted versions stay
+**0.0.134 / 0158 / 0155**. Account original preparation is committed at **08ad93a**,
+its atomic SQL at **0c71af9**, and category ownership at **41ae710**.
+
+The [ownership evidence](evidence/06.4-flow-account-replacement-owner.md) records
+**3,115 units/264 files**, **289 pure files at per-file four-metric 100%**,
+**1,538 platform integrations/132 files**, **60 actual SQL cases/two files**,
+**89 components**, **seventeen static/build tasks** and **twenty smoke cases**.
+Inventory is **1,779 handwritten files**. No new defect closes; next unused ID
+remains **D1586**. Exact source, coverage, artifact, command and local commit
+receipts are under `.local/flow-account-owner/`.
+
+**Exact next action:** record this verified ownership dependency locally, then
+finish exact T0088/T0111 mappings with the approved read-only reference. Verify
+both stored source hashes and inspect each retained scenario/route, without
+copying identifying paths or unrelated reference material. Map existing shared
+SQL/adapter/UI evidence precisely and identify genuine missing behavior before
+adding another implementation. A094/A095 now have atomic SQL, complete original
+intent, strict adapter dispatch, durable retry and complete committed reload.
+
+Keep D1437 open until the affected bulk-event success and access cases have exact
+supported results, required nonempty setup, independent financial state and
+permission/rollback assertions. Do not treat success-or-not-found or early-return
+reference checks as evidence. T0088 also includes sequential individual updates,
+deletions/reordering and banking-dependent confirmation. T0111 includes reads by
+account/category, replacements, grouped occurrence changes/moves and budget cascade.
+Banking B09/B10 remain assigned to 09.4; do not duplicate already verified owners.
+
+The account owner now retains private original postings across newer reads and
+recreation, rejects incomplete or unrelated receipts, serializes same-budget writes,
+and reloads complete state after both empty and nonempty commits. Actual SQL
+lost-reply/replay checks preserve exact account balances and unchanged archived/
+payment rows. Read failure never reclassifies a committed mutation as uncertain.
+Native transports explicitly refuse before credentials/IPC until their deferred
+capability exists. No stored field, backup format or new mounted control is added.
+
+Continue remaining manual/bulk requirements, then 06.5 and subsequent website/PWA
+dependencies. GCP and deferred desktop validation remain nonblocking. Keep runtime/
+test edits, graphs and generated-output readers sequential. Retire this dependency's
+one-shot scripts after its bound commit. Checkpoints are continuation points;
+remote operations, public hosting and production remain developer-controlled.
+
 ## Original account replacement verified; continue adapter and ownership (2026-11-13)
 
 Implementation is based on **0c71af9** on **feature/schedule-timing**. Continuous

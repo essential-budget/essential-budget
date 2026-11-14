@@ -1,3 +1,8 @@
+import {
+  flowAccountReplacementIntentSchema,
+  matchesFlowAccountReplacementIntent,
+} from "./flow-account-replacement-intent.js";
+import { flowAccountReplacementResultSchema } from "./flow-account-replacement.js";
 import { z } from "zod";
 import {
   flowCategoryReplacementIntentSchema,
@@ -45,6 +50,7 @@ export const occurrenceWriteIntentSchema = z.union([
   occurrenceMoveIntentSchema,
   historyDeletionIntentSchema,
   flowCategoryReplacementIntentSchema,
+  flowAccountReplacementIntentSchema,
 ]);
 export const occurrenceWriteResultSchema = z.union([
   occurrenceMutationResultSchema,
@@ -54,6 +60,7 @@ export const occurrenceWriteResultSchema = z.union([
   occurrenceMoveResultSchema,
   historyDeletionResultSchema,
   flowCategoryReplacementResultSchema,
+  flowAccountReplacementResultSchema,
 ]);
 export type OccurrenceWriteIntent = z.infer<typeof occurrenceWriteIntentSchema>;
 export type OccurrenceWriteResult = z.infer<typeof occurrenceWriteResultSchema>;
@@ -61,6 +68,8 @@ export type OccurrenceWriteResult = z.infer<typeof occurrenceWriteResultSchema>;
 export function matchesOccurrenceWrite(intentInput: unknown, result: unknown) {
   const intent = occurrenceWriteIntentSchema.safeParse(intentInput);
   if (!intent.success) return false;
+  if (intent.data.command === "flow.replaceAccount")
+    return matchesFlowAccountReplacementIntent(intent.data, result);
   if (intent.data.command === "flow.replaceCategory")
     return matchesFlowCategoryReplacementIntent(intent.data, result);
   if (intent.data.command === "history.delete")

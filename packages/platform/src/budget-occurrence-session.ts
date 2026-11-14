@@ -20,6 +20,7 @@ export function createBudgetOccurrenceSession(
           | "mutateOccurrenceMove"
           | "mutateHistoryDeletion"
           | "mutateFlowCategoryReplacement"
+          | "mutateFlowAccountReplacement"
         >
       >;
     journal?(budgetId: string): OccurrenceMutationJournal;

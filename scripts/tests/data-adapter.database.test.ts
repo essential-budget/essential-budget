@@ -1,4 +1,17 @@
 import {
+  flowAccountReplacementIntent,
+  flowAccountReplacementIntentCommand,
+  matchesFlowAccountReplacementIntent,
+} from "../../packages/core/src/flow-account-replacement-intent.js";
+import { flowAccountReplacementResultSchema } from "../../packages/core/src/flow-account-replacement.js";
+import {
+  seed as accountReplacementSeed,
+  account as accountReplacementSource,
+  destination as accountReplacementDestination,
+  otherAccount as accountReplacementOther,
+  unchangedSnapshot as accountReplacementStableSnapshot,
+} from "./flow-account-replacement-fixture.js";
+import {
   flowCategoryReplacementIntent,
   flowCategoryReplacementIntentCommand,
   flowCategoryReplacementResultSchema,
@@ -145,6 +158,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "category.mutate": "fn_category_mutate",
           "flow.mutate": "fn_flow_mutate",
           "flow-category-replacement.mutate": "fn_flow_category_replace",
+          "flow-account-replacement.mutate": "fn_flow_account_replace",
           "transaction.mutate": "fn_transaction_mutate",
           "occurrence.mutate": "fn_occurrence_mutate",
           "occurrence-save.mutate": "fn_occurrence_save",
@@ -2159,6 +2173,161 @@ it("runs every shared data method against actual committed SQL and independent f
       expect(
         JSON.parse(
           await database.sql(`SELECT ${replacementFinancialSnapshot}`),
+        ),
+      ).toEqual(financialBefore);
+    } finally {
+      lifetime.abort();
+      owner.dispose();
+      recovered?.dispose();
+    }
+  }
+  // Account replacement moves one net live contribution and never reapplies it after reply loss.
+  const accountReplacementId = (value: string) =>
+    id(Number(value.slice(-12)) + 30000);
+  const accountReplacementBudget = accountReplacementId(budget);
+  const isolatedAccountReplacementSeed = accountReplacementSeed.replace(
+    /00000000-0000-4000-8000-\d{12}/g,
+    accountReplacementId,
+  );
+  await database.sql(`BEGIN;
+    INSERT INTO public.budgets(id,name,currency) VALUES('${accountReplacementBudget}','Synthetic bulk account replacement','USD');
+    INSERT INTO public.budget_access(budget_id,user_id,role) VALUES('${accountReplacementBudget}','${id(1)}','owner');
+    INSERT INTO public.scope_revisions(kind,id) VALUES('budget','${accountReplacementBudget}');
+    ${isolatedAccountReplacementSeed} COMMIT;`);
+  for (const empty of [false, true]) {
+    const before = await adapter.readBudgetOccurrences(session, {
+      budgetId: accountReplacementBudget,
+    });
+    const financialBefore: unknown = JSON.parse(
+      await database.sql(`SELECT ${accountReplacementStableSnapshot}`),
+    );
+    const intent = flowAccountReplacementIntent(
+      {
+        command: "flow.replaceAccount",
+        requestId: id(empty ? 30771 : 30770),
+        budgetId: accountReplacementBudget,
+        expectedScopeRevision: before.scopeRevision,
+        oldAccountId: accountReplacementId(accountReplacementSource),
+        newAccountId: accountReplacementId(accountReplacementDestination),
+      },
+      before,
+    );
+    expect(intent.baseline.flows).toHaveLength(empty ? 0 : 3);
+    const journal = createBrowserOccurrenceJournal(
+      memoryStorage(),
+      { instance: session.instanceId, user: session.userId },
+      accountReplacementBudget,
+    );
+    const lifetime = new AbortController();
+    const initial = {
+      budgetId: accountReplacementBudget,
+      permission: "owner",
+      scopeRevision: before.scopeRevision,
+    };
+    const owner = createBudgetOccurrenceCollection({
+      context: session,
+      lifetime: lifetime.signal,
+      journal,
+      initial,
+      data: {
+        ...adapter,
+        async mutateFlowAccountReplacement(context, command, options) {
+          expect(command).toEqual(flowAccountReplacementIntentCommand(intent));
+          expect(command).not.toHaveProperty("baseline");
+          await adapter.mutateFlowAccountReplacement(context, command, options);
+          throw platformError("transport_outcome_unknown");
+        },
+      },
+    });
+    let recovered:
+      ReturnType<typeof createBudgetOccurrenceCollection> | undefined;
+    try {
+      await owner.refresh();
+      await expect(owner.mutate(intent)).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+      });
+      expect(journal.read()).toEqual([intent]);
+      expect(owner.getSnapshot().data).toEqual(before);
+      owner.dispose();
+      recovered = createBudgetOccurrenceCollection({
+        context: session,
+        lifetime: lifetime.signal,
+        journal,
+        initial,
+        data: adapter,
+      });
+      // Retry before reading: the durable original must match the exact stored receipt.
+      const committed = flowAccountReplacementResultSchema.parse(
+        await recovered.retry(intent.requestId),
+      );
+      expect(matchesFlowAccountReplacementIntent(intent, committed)).toBe(true);
+      expect(committed.updatedCount).toBe(empty ? 0 : 3);
+      expect(committed.scopeRevision).toBe(before.scopeRevision + 1);
+      await recovered.settled();
+      const after = recovered.getSnapshot().data!;
+      expect(after.scopeRevision).toBe(committed.scopeRevision);
+      expect(after.flows).toEqual(
+        before.flows.map(
+          (flow) =>
+            committed.entities.find(
+              (row) => row.kind === "flow" && row.entity.id === flow.id,
+            )?.entity ?? flow,
+        ),
+      );
+      expect(after.accounts).toEqual(
+        before.accounts.map(
+          (account) =>
+            committed.entities.find(
+              (row) => row.kind === "account" && row.entity.id === account.id,
+            )?.entity ?? account,
+        ),
+      );
+      expect(
+        after.accounts.map((row) => [row.id, row.balance, row.version]),
+      ).toEqual([
+        [accountReplacementId(accountReplacementSource), 877, 2],
+        [accountReplacementId(accountReplacementDestination), 1015, 2],
+        [accountReplacementId(accountReplacementOther), 960, 1],
+      ]);
+      expect(after.categories).toEqual(before.categories);
+      expect(after.changes).toEqual(before.changes);
+      expect(after.history).toEqual(before.history);
+      expect(after.openTransactions).toEqual(before.openTransactions);
+      expect(recovered.getSnapshot()).toMatchObject({
+        scopeRevision: committed.scopeRevision,
+        latestRevision: committed.scopeRevision,
+        pending: [],
+        error: null,
+      });
+      expect(recovered.getSnapshot().presentation?.committed).toEqual([]);
+      expect(journal.read()).toEqual([]);
+      await expect(
+        adapter.mutateFlowAccountReplacement(
+          session,
+          flowAccountReplacementIntentCommand(intent),
+        ),
+      ).resolves.toEqual(committed);
+      expect(
+        JSON.parse(
+          await database.sql(
+            `SELECT count(*) FROM public.mutation_receipts WHERE request_id='${intent.requestId}'`,
+          ),
+        ),
+      ).toBe(1);
+      expect(
+        JSON.parse(
+          await database.sql(`SELECT ${accountReplacementStableSnapshot}`),
+        ),
+      ).toEqual(financialBefore);
+      await expect(
+        adapter.mutateFlowAccountReplacement(session, {
+          ...flowAccountReplacementIntentCommand(intent),
+          requestId: id(empty ? 30773 : 30772),
+        }),
+      ).rejects.toMatchObject({ code: "version_conflict" });
+      expect(
+        JSON.parse(
+          await database.sql(`SELECT ${accountReplacementStableSnapshot}`),
         ),
       ).toEqual(financialBefore);
     } finally {

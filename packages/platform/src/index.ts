@@ -80,6 +80,19 @@ export {
   type OccurrenceMoveResult,
 } from "@essential-budget/core";
 export {
+  flowAccountReplacementCommandSchema,
+  flowAccountReplacementResultSchema,
+  flowAccountReplacementIntentSchema,
+  flowAccountReplacementIntent,
+  flowAccountReplacementIntentCommand,
+  matchesFlowAccountReplacementReceipt,
+  matchesFlowAccountReplacementIntent,
+  matchesFlowAccountReplacementOriginal,
+  type FlowAccountReplacementCommand,
+  type FlowAccountReplacementResult,
+  type FlowAccountReplacementIntent,
+} from "@essential-budget/core";
+export {
   flowCategoryReplacementCommandSchema,
   flowCategoryReplacementResultSchema,
   flowCategoryReplacementIntentSchema,

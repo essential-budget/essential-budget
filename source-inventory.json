@@ -7098,5 +7098,21 @@
   "packages/core/tests/flow-account-replacement-intent.unit.test.ts": {
     "kind": "test",
     "reason": "Original bulk account reference, protected context, net contribution and exact receipt boundary unit tests."
+  },
+  "packages/core/tests/flow-account-replacement-write.unit.test.ts": {
+    "kind": "test",
+    "reason": "Original account replacement registration, pending visibility, budget serialization and actual committed financial presentation."
+  },
+  "packages/platform/tests/flow-account-owner-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic frozen and live expense contributions with exact initial and committed account replacement balances."
+  },
+  "packages/platform/tests/flow-account-owner.integration.test.ts": {
+    "kind": "test",
+    "reason": "Durable original account replacement retry, net-account receipt correlation, full committed reload and lifecycle boundaries."
+  },
+  "packages/platform/tests/flow-account-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Strict account replacement dispatch and receipt validation with native capability refusal before credentials or IPC."
   }
 }

@@ -1,5 +1,17 @@
 # Engineering inventory
 
+## Durable account-reference replacement in 06.4
+
+Inventory is **1,779 handwritten files**. Four new test/fixture files verify the
+shared owner, adapter and actual financial presentation. No new production module
+is required; strict dispatch and original ownership extend existing boundaries.
+All **289 pure files** meet per-file four-metric 100% across **3,115 units**.
+All **1,538 platform integrations**, **60 actual SQL cases**, **89 components** and
+**twenty smoke cases** pass. No dependency, migration, stored field, backup format
+or mounted UI change is added. See [contract](flow-account-replacement.md) and
+[executed evidence](../plans/migration/evidence/06.4-flow-account-replacement-owner.md).
+Continue exact retained bulk mappings and the remaining 06.4 requirements.
+
 ## Original account-reference replacement in 06.4
 
 Inventory is **1,775 handwritten files**. Two new pure modules own original-intent

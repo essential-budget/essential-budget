@@ -26,6 +26,7 @@ export function createBudgetOccurrenceCollection(input: {
         | "mutateOccurrenceMove"
         | "mutateHistoryDeletion"
         | "mutateFlowCategoryReplacement"
+        | "mutateFlowAccountReplacement"
       >
     >;
   journal?: OccurrenceMutationJournal;
@@ -35,6 +36,15 @@ export function createBudgetOccurrenceCollection(input: {
     data: {
       readBudgetOccurrences: (context, request, options) =>
         input.data.readBudgetOccurrences(context, request, options),
+      mutateFlowAccountReplacement: (context, command, options) => {
+        if (!input.data.mutateFlowAccountReplacement)
+          return Promise.reject(platformError("capability_unavailable"));
+        return input.data.mutateFlowAccountReplacement(
+          context,
+          command,
+          options,
+        );
+      },
       mutateFlowCategoryReplacement: (context, command, options) => {
         if (!input.data.mutateFlowCategoryReplacement)
           return Promise.reject(platformError("capability_unavailable"));

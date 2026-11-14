@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [06.4 account replacement owner](evidence/06.4-flow-account-replacement-owner.md)
+now dispatches strict commands, retains exact uncertain originals, serializes
+same-budget writes and reloads complete state after empty and nonempty commits.
+Actual SQL lost-reply/recreated-owner recovery preserves exact balances and never
+applies the contribution twice. All **3,115 units**, **289 pure files at per-file
+four-metric 100%**, **1,538 platform integrations**, **60 SQL cases/two files**,
+**89 components**, **seventeen static/build tasks** and **twenty smoke cases** pass.
+Versions remain **0.0.134 / 0158 / 0155**. Continue exact T0088/T0111 mappings, D1437
+and remaining manual/bulk requirements. Phase 06.4 remains In progress; no whole
+acceptance row advances. Website/PWA work continues.
+
 The [06.4 original account replacement intent](evidence/06.4-flow-account-replacement-intent.md)
 now pins complete necessary parents/postings, matches exact committed parent and
 net account membership, and shares existing posting rules with combined Save.

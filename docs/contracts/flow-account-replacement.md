@@ -108,8 +108,31 @@ account-type totals, hidden receipt/source associations and current authority.
 A new complete read may confirm the same original baseline after deterministic
 ordering, but a changed review, payment, parent, override or relevant account never
 rebases the pending request. Serialized originals remain valid for exact retry.
-The owner integration follows next; this preparation alone does not dispatch or
-persist a request.
+The scoped owner persists that exact intent before dispatch and retains it when
+an outcome is uncertain.
+
+## Adapter and durable owner
+
+`flow-account-replacement.mutate` maps to `fn_flow_account_replace` through
+`mutateFlowAccountReplacement`. Adapter validation accepts only the public command
+and correlates the strict complete result. A dispatched malformed or unrelated
+reply remains uncertain; guaranteed cleanup releases its request slot. Both native
+paths explicitly report their deferred capability before credentials, call IDs or
+IPC. The controlled local adapter contract does not establish native support.
+
+The existing occurrence owner/journal now accepts this command family and applies
+the stronger original-intent matcher. Same-budget writes serialize against the
+pending batch, in either ordering. Neither a newer read nor owner recreation can
+rebase the stored request. Returned pending copies are detached. A definitive
+conflict requires fresh review; denial clears visible financial state. Uncertain
+originals survive disposal and can retry the same durable receipt.
+
+Pending intent never fabricates financial rows. After commit, presentation uses
+actual complete flow/account entities while canonical rows remain the last complete
+read. The existing `updatedCount` invalidation reloads the entire budget for both
+nonempty and empty batches, draining an invalidated older read when necessary.
+Failure of that later read cannot turn a committed write into uncertainty. A
+complete newer read replaces receipt presentation and clears its temporary overlay.
 
 ## Evidence boundary and continuation
 
@@ -124,10 +147,9 @@ new application service is introduced.
 binds the preparation to complete unit coverage, ordinary Save regressions and
 actual committed SQL rows for all three writer roles.
 
-Add shared adapter dispatch and scoped
-retry ownership. Preserve uncertain originals across newer reads, serialize
-same-budget writes through the existing owner, and reload complete committed state
-for nonempty and empty batches without reclassifying a commit after read failure.
+[Executed owner evidence](../plans/migration/evidence/06.4-flow-account-replacement-owner.md)
+covers adapter/owner lifecycle boundaries, controlled hosted HTTP and actual SQL
+commit/lost-reply/recreated-owner replay with independent financial readback.
 No new mounted control, real hosted-service validation or packaged native
-acceptance is established by this dependency. Exact T0088/T0111 mappings and D1437
-remain open before whole bulk acceptance can advance.
+acceptance is established. Continue exact T0088/T0111 mappings, D1437 and remaining
+manual/bulk obligations before whole bulk acceptance can advance.
