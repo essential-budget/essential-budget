@@ -1,5 +1,17 @@
 # Phase 06: Core budgeting and onboarding
 
+The [06.4 whole-budget deletion review](evidence/06.4-budget-deletion-read.md)
+now returns owner-only financial/resource counts through strict shared schemas,
+a stable SQL snapshot and scoped adapter dispatch. All **3,148 units**, **291 pure
+files at per-file four-metric 100%**, **1,562 platform integrations**, **65 SQL cases/
+five files**, **89 components**, **seventeen static/build tasks** and **twenty
+smoke cases** pass. D1592/D1593 close with failed receipts preserved. Versions are
+**0.0.134 / 0159 / 0155**. Populated deletion remains blocked by the existing
+empty-only command. Continue retained-recovery authority/discovery, transactional
+resource handling and mounted review before A078/A116. D1591/D1437 remain open;
+Phase 06.4 stays In progress and no whole acceptance row advances. Website/PWA
+implementation continues.
+
 The [populated-disposal audit](evidence/06.4-budget-disposal-audit.md) records the
 confirmed requirement to keep encrypted backups recoverable after deleting live
 budget data. Current populated deletion remains unimplemented. D1591 traces a

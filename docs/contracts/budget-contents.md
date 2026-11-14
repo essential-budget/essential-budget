@@ -255,6 +255,37 @@ unimplemented destination complete. The next entry controller must start require
 reads concurrently, discard stale budget work and distinguish setup requirements
 from denied and retryable error states.
 
+## Current whole-budget deletion review
+
+`readBudgetDeletionImpact(context, { budgetId })` dispatches
+`budget-deletion.read` to `fn_budget_deletion_read`. One stable authorized snapshot
+returns the budget version, budget revision, current owner count and twelve
+financial collection counts. Only current owners may inspect it; co-owners can
+see the count needed for a refusal. Edit/view access and unrelated instance
+administration confer no deletion-review authority. Session or membership
+revocation remains distinct from empty content or a retryable transport error.
+
+The separate resource group counts budget-owned files, distinct images with
+unexpired or permanent pins, all backup generations, published generations,
+queued/running/retry-wait jobs, uncertain jobs and enabled schedules. Published
+counts describe catalog state, not independently verified downloadable bytes.
+Expired holds do not count as pins, multiple pins do not duplicate an image, and
+personal or other-budget resources are excluded. No resource identities or
+credentials are returned. The read changes no financial, resource or delivery row.
+
+Strict shared schemas reject extra authority fields, malformed or unsafe counts,
+inconsistent subset counts and mismatched budget responses. Parsed values are
+detached. The shared adapter fences retired sessions/connections and aborted or
+expired requests before publication, releases admission for retry, and refuses
+this deferred native capability before dispatch.
+
+This snapshot does not authorize deletion. The current mutation still refuses
+populated budgets. The later disposal transaction must recheck sole ownership,
+root version, financial revision and independent resource state, preserve existing
+encrypted backups and recovery authority, and dispose live resources atomically.
+See [executed read evidence](../plans/migration/evidence/06.4-budget-deletion-read.md)
+and [disposal audit](../plans/migration/evidence/06.4-budget-disposal-audit.md).
+
 ## Current account deletion impact
 
 `readAccountDeletionImpact` accepts only `{ budgetId, accountId }`. Current budget

@@ -1,5 +1,27 @@
 # Resolved defects
 
+## D1593: Disposal review migration omitted from source classification
+
+The first disposal-review static graph at `ef83dab` correctly rejected the new
+`0159_budget_deletion_impact.sql` migration as unclassified and stopped before
+completion. Preserve `.local/budget-deletion-read/static-first.log`. Classify the
+authorized database read as effectful source and rerun the complete graph; no
+coverage exception or threshold change is appropriate.
+
+Resolution (2026-11-13): The migration is now classified as effectful SQL. The complete seventeen-task static/build graph passes without any coverage exclusion or threshold change. See [executed evidence](../plans/migration/evidence/06.4-budget-deletion-read.md).
+
+## D1592: Disposal-read database verification preceded its dependency build
+
+The first disposal-read SQL run at `ef83dab` passed all 17 new review cases and
+34 existing budget-command cases, but its shared-adapter case failed because the
+new core request schema was absent from the prior built package exports. The
+error was `Cannot read properties of undefined (reading safeParse)`. Preserve
+`.local/budget-deletion-read/database-first.log`. Refresh generated types, build
+the actual dependency graph, and rerun the same SQL selection before claiming
+completion. Keep runtime edits, builds and database readers sequential.
+
+Resolution (2026-11-13): Generated types were refreshed and the actual dependency graph rebuilt before the rerun. All 65 SQL cases across five files now pass, including the real adapter call. The first log remains retained; the failure was build ordering, not an authorization bypass. See [executed evidence](../plans/migration/evidence/06.4-budget-deletion-read.md).
+
 ## D1590: Failed test-edit preparation launches an unchanged verification run
 
 The first correction script expects a multiline test declaration after formatting

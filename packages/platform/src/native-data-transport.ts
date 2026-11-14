@@ -21,6 +21,7 @@ export function createNativeDataTransport(effects: {
           "budget.list",
           "account.list",
           "account-deletion.read",
+          "budget-deletion.read",
           "category-deletion.read",
           "flow-deletion.read",
           "schedule-deletion.read",

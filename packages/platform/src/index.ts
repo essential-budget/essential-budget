@@ -657,6 +657,10 @@ export {
 } from "@essential-budget/core/budget-navigation";
 
 export * from "@essential-budget/core/budget-ownership";
+export type {
+  BudgetDeletionRequest,
+  BudgetDeletionImpact,
+} from "@essential-budget/core";
 export {
   createBudgetEntrySession,
   type BudgetEntrySession,

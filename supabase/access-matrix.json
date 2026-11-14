@@ -2576,6 +2576,19 @@
       ]
     },
     {
+      "name": "public.fn_budget_deletion_read",
+      "presentIn": ["local", "hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator",
+        "local-app"
+      ]
+    },
+    {
       "name": "eb_private.fn_portable_row_profile_version",
       "presentIn": ["local", "hosted"],
       "execute": []

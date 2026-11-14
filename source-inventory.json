@@ -7130,5 +7130,25 @@
   "scripts/tests/flow-independent-writes.database.test.ts": {
     "kind": "test",
     "reason": "Actual SQL independent concurrent flow updates and deletions with strict outcomes, fresh review, exact replay and preserved financial state."
+  },
+  "packages/core/src/budget-deletion.ts": {
+    "kind": "pure",
+    "reason": "Strict budget deletion review schemas and request correlation"
+  },
+  "packages/core/tests/budget-deletion.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test boundary"
+  },
+  "packages/platform/tests/budget-deletion-read.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test boundary"
+  },
+  "scripts/tests/budget-deletion-impact.database.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test boundary"
+  },
+  "supabase/migrations/0159_budget_deletion_impact.sql": {
+    "kind": "effect",
+    "reason": "Stable authorized whole-budget deletion review with financial and resource counts"
   }
 }

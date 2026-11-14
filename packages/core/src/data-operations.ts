@@ -18,6 +18,7 @@ export const dataOperationSchema = z.enum([
   "history-transactions.read",
   "history-search.read",
   "budget-ownership.read",
+  "budget-deletion.read",
   "changes.read",
   "budget.mutate",
   "onboarding.mutate",

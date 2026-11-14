@@ -1,5 +1,18 @@
 # Engineering inventory
 
+## Authorized whole-budget deletion review in 06.4
+
+Inventory is **1,788 handwritten files**, including **291 pure files** with
+per-file statements/branches/functions/lines at 100%. The new pure review contract,
+shared adapter operation, stable shared SQL read, generated raw types and three
+new test files preserve current authority, exact scope, resource counts and cleanup.
+All **3,148 units**, **1,562 platform integrations**, **65 SQL cases/five files**,
+**89 components**, **seventeen static/build tasks** and **twenty mutation smoke
+cases** pass. D1592/D1593 preserve verification ordering/classification corrections.
+No UI, dependency or backup format changes. Shared migration is 0159; hosted remains
+0155 and frontend 0.0.134. Full populated disposal is still pending; see
+[executed evidence](../plans/migration/evidence/06.4-budget-deletion-read.md).
+
 ## Independent concurrent flow assertions in 06.4
 
 Inventory is **1,783 handwritten files**. One new SQL test file verifies eight

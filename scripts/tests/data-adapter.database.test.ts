@@ -158,6 +158,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "category.list": "fn_categories_read",
           "flow.list": "fn_flows_read",
           "budget-ownership.read": "fn_budget_ownership_read",
+          "budget-deletion.read": "fn_budget_deletion_read",
           "changes.read": "fn_changes_read",
           "account.mutate": "fn_account_mutate",
           "category.mutate": "fn_category_mutate",
@@ -227,6 +228,18 @@ it("runs every shared data method against actual committed SQL and independent f
   await expect(
     adapter.readBudgetOwnership(session, { budgetId: budget }),
   ).resolves.toMatchObject({ budgetId: budget, version: 1, ownerCount: 2 });
+  const review = await adapter.readBudgetDeletionImpact(session, {
+    budgetId: budget,
+  });
+  expect(review).toMatchObject({
+    budgetId: budget,
+    permission: "owner",
+    version: 1,
+    scopeRevision: 0,
+    ownerCount: 2,
+  });
+  expect(Object.values(review.affected)).toEqual(Array(12).fill(0));
+  expect(Object.values(review.resources)).toEqual(Array(7).fill(0));
   const result = await dataConformance(adapter, session);
   expect(result.mutationFamilies).toBe(7);
   const [accounts, categories, flows] = await Promise.all([

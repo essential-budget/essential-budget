@@ -1,5 +1,46 @@
 # Migration session checkpoint
 
+## Whole-budget review verified; continue retained recovery (2026-11-13)
+
+This dependency is based on **ef83dab**, branch **feature/schedule-timing**.
+Continuous website/PWA work remains in Phase 06.4. Versions are
+**0.0.134 / 0159 / 0155**, with unchanged backup content version 3. The new
+[review read](evidence/06.4-budget-deletion-read.md) passes **3,148 units**,
+**291 pure files/all four metrics at 100%**, **1,562 platform integrations**,
+**65 SQL cases/five files**, **89 components**, **seventeen static/build tasks**
+and **twenty mutation smoke cases**. D1592/D1593 are resolved with original logs;
+D1591/D1437 remain open. Next unused ID is **D1594**.
+
+**Exact next action:** implement retained-backup recovery authority and discovery
+as the prerequisite to enabling populated disposal. Use a private durable record
+of the deleting sole owner with current identity/membership checks. Preserve
+existing encrypted generations, snapshot recovery material, pins and held downloads.
+Update the specific read/download/byte authorization paths; backup creation must
+continue requiring a live budget. Do not fall back to a past generation creator.
+Expose retained recovery after the live budget disappears. Inspect each latest
+function definition before replacing it, including later backup format revisions.
+
+Then complete reviewed disposal with transactional root/revision/resource checks,
+exact request replay, ordered receipt-posting removal before the parent (D1591),
+job cancellation/fencing and schedule disablement, notification cleanup, durable
+image cleanup that honors retained pins, and unrelated personal-resource protection.
+The current empty-only command is unchanged. Current review counts are descriptive;
+independently changing resources need an authoritative reviewed token/recheck before
+writes. Preserve unsupported/uncertain external work and never weaken financial
+or backup guards to force deletion.
+
+Mount complete English/Spanish review and retained-recovery flows with a frontend
+version advance, test actual SQL/adapters/recovery and appropriate service boundaries,
+then finish A078 grouped amount/paid-date fields and A116 manual History. Matching
+bulk Resolve stays in 09.4. Continue 06.5 and subsequent website/PWA dependencies.
+GCP/deferred desktop remain nonblocking. Local commits are authorized; remote,
+public hosting and production actions remain developer-controlled.
+
+Build changed package exports before real-adapter SQL, classify new migrations,
+keep runtime/test edits and verification graphs sequential, await actual process
+exit, bind coverage immediately and retire one-shot record/bind/commit scripts after
+their commit. Discover filenames before reading and use fail-fast dependent commands.
+
 ## Retained recovery confirmed; implement disposal review (2026-11-13)
 
 Preparation is based on **bb2db50** on **feature/schedule-timing**. Continuous

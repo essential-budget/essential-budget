@@ -1783,6 +1783,11 @@
       "hostedExecute": ["authenticated"]
     },
     {
+      "name": "public.fn_budget_deletion_read",
+      "test": "scripts/tests/budget-deletion-impact.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
       "name": "eb_private.fn_portable_row_profile_version",
       "test": "scripts/tests/budget-sharing-storage.database.test.ts",
       "hostedExecute": []

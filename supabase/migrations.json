@@ -949,6 +949,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0158_flow_account_replacement.sql",
       "sha256": "d3d742069e66b0acda3d8b172a9e4684c4ea55d206581c2722dd6d8a4696deae"
+    },
+    {
+      "id": "0159_budget_deletion_impact",
+      "scope": "shared",
+      "file": "supabase/migrations/0159_budget_deletion_impact.sql",
+      "sha256": "6b2c86713736ade057c193dc07d6499fa3d6d99f99e6fb8e11f03877e921cae3"
     }
   ]
 }

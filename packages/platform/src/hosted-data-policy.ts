@@ -44,6 +44,7 @@ const rpcNames = {
   "category.list": "fn_categories_read",
   "flow.list": "fn_flows_read",
   "budget-ownership.read": "fn_budget_ownership_read",
+  "budget-deletion.read": "fn_budget_deletion_read",
   "changes.read": "fn_changes_read",
   "budget.mutate": "fn_budget_mutate",
   "onboarding.mutate": "fn_onboarding_complete",

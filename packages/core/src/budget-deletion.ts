@@ -1,0 +1,58 @@
+import { z } from "zod";
+import { countSchema, uuidSchema, versionSchema } from "./primitives.js";
+
+export const budgetDeletionRequestSchema = z.strictObject({
+  budgetId: uuidSchema,
+});
+
+/** A current review snapshot, never authorization for a later destructive write. */
+export const budgetDeletionImpactSchema = z.strictObject({
+  budgetId: uuidSchema,
+  permission: z.literal("owner"),
+  version: versionSchema,
+  scopeRevision: countSchema,
+  ownerCount: versionSchema,
+  affected: z.strictObject({
+    accounts: countSchema,
+    categories: countSchema,
+    flows: countSchema,
+    schedules: countSchema,
+    occurrenceChanges: countSchema,
+    history: countSchema,
+    transactions: countSchema,
+    receipts: countSchema,
+    shoppingLists: countSchema,
+    recipes: countSchema,
+    bankConnections: countSchema,
+    bankTransactions: countSchema,
+  }),
+  resources: z
+    .strictObject({
+      files: countSchema,
+      pinnedImages: countSchema,
+      backupGenerations: countSchema,
+      publishedBackups: countSchema,
+      activeJobs: countSchema,
+      uncertainJobs: countSchema,
+      enabledJobSchedules: countSchema,
+    })
+    .refine((resources) => resources.pinnedImages <= resources.files)
+    .refine(
+      (resources) => resources.publishedBackups <= resources.backupGenerations,
+    ),
+});
+export type BudgetDeletionRequest = z.infer<typeof budgetDeletionRequestSchema>;
+export type BudgetDeletionImpact = z.infer<typeof budgetDeletionImpactSchema>;
+
+export function matchesBudgetDeletionImpact(
+  request: unknown,
+  result: unknown,
+): boolean {
+  const expected = budgetDeletionRequestSchema.safeParse(request);
+  const actual = budgetDeletionImpactSchema.safeParse(result);
+  return (
+    expected.success &&
+    actual.success &&
+    expected.data.budgetId === actual.data.budgetId
+  );
+}
