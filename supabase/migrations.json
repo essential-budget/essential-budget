@@ -1015,6 +1015,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0169_balance_receipts.sql",
       "sha256": "d7bbf77b059229d04faa0b9321606d2c6335934a9613b80978e6416ca85c37d5"
+    },
+    {
+      "id": "0170_date_format_preferences",
+      "scope": "hosted",
+      "file": "supabase/migrations/0170_date_format_preferences.sql",
+      "sha256": "e6d31e48b0c15ef3054b82a675c46281fe803e449e991904770b793bda6abb48"
     }
   ]
 }

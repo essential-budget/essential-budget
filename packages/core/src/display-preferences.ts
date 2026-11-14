@@ -1,6 +1,7 @@
 import { gridLayoutsSchema } from "./grid-preferences.js";
 import { z } from "zod";
 import { DomainError } from "./primitives.js";
+import { dateStyleSchema } from "./dates.js";
 
 export const fontScaleSchema = z.number().min(0.75).max(2);
 /** Retained report destinations exclude removed community comparisons. */
@@ -29,6 +30,7 @@ export const savedDisplayPreferencesSchema = z.union([
   z.strictObject({
     version: z.literal(1),
     fontScale: fontScaleSchema.optional(),
+    dateFormat: dateStyleSchema.optional(),
     gridLayouts: gridLayoutsSchema.optional(),
     budgetDestination: budgetDestinationSchema.optional(),
   }),

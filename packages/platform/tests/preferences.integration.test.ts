@@ -18,11 +18,17 @@ it("isolates persisted settings, validates writes and reports corrupt or unavail
     user: "test-user",
   });
   expect(first.read()).toBeUndefined();
-  first.write({ language: "es", formatLocale: "en-US", theme: "system" });
+  first.write({
+    language: "es",
+    formatLocale: "en-US",
+    theme: "system",
+    dateFormat: "long",
+  });
   expect(first.read()).toEqual({
     language: "es",
     formatLocale: "en-US",
     theme: "system",
+    dateFormat: "long",
   });
   expect(second.read()).toBeUndefined();
   const corrupt = createPreferenceStore(

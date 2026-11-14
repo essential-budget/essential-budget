@@ -31,7 +31,8 @@ export const dateRangeSchema = z
   .strictObject({ start: dateOnlySchema, end: dateOnlySchema })
   .refine((value) => value.start <= value.end);
 export type DateRange = z.infer<typeof dateRangeSchema>;
-export type DateStyle = "short" | "medium" | "long";
+export const dateStyleSchema = z.enum(["short", "medium", "long"]);
+export type DateStyle = z.infer<typeof dateStyleSchema>;
 
 export const timeZoneSchema = z
   .string()

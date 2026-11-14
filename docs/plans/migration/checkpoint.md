@@ -1,5 +1,41 @@
 # Migration session checkpoint
 
+## Date-format persistence verified; continue its settings control (2026-11-14)
+
+Based on **8306dab7**, branch **feature/schedule-timing**. **Active phase is 06.5**.
+Versions **0.0.137 / 0169 / 0170**, backup content version 3 unchanged.
+[Executed evidence](evidence/06.5-date-format-persistence.md) records the reference
+settings audit, validated device preference, strict SQL capture/adoption, current
+coverage and encrypted browser recovery. D1638 closes with the original missing
+inventory entry preserved. D1605/D1437 and unrelated findings remain open. Next
+unused defect ID is **D1639**.
+
+**Exact next action:** port the retained Date Format settings card and its three
+choices through StandardModalLayout and the existing scoped locale session. Add
+complete English/Spanish copy and examples, retain settings-card/table-of-contents
+order, show committed saves and restore the prior value on storage failure. The
+reference hook keeps this device-only and defaults to short; do not convert it into
+an account-synced field. Use `preferences.dateFormat ?? "short"` at date-display
+boundaries. Audit Planner, History, event/schedule dialogs, reports and date helpers
+so the setting changes actual presentation, while sorting, date-only arithmetic,
+search semantics and canonical exported data remain correct. Review format-safe
+and timestamp helpers before changing signatures. Advance the frontend version for
+that UI, verify both languages, reload, failure/retry, modal focus and comparable
+retained visuals. The persistence increment intentionally exposes no new control.
+
+Then implement the bootstrap-owned account timezone with committed personal
+permissions, version conflicts, exact retry, session cleanup and recovery coverage.
+Continue the remaining settings audit: preserve all retained cards and honest later
+controls, remove only locked commercial/community features. Sharing/blocking remains
+07, banking 09, receipt features 10, notifications/account lifecycle and diagnostics 12. Safe device cleanup must not erase financial data, uncertain journals or recovery
+keys. Keep T0618/T0978/T0992/T1053 mappings precise; their complete UI acceptance is
+not inferred from schema or archive coverage.
+
+Continue the website/PWA track without asking for existing authorization. GCP and
+deferred desktop checks are nonblocking. Await each graph's actual exit before edits,
+bind pure hashes immediately after coverage, preserve failures and retire completed
+one-shot finalization scripts. A verified increment or commit is a continuation point.
+
 ## Balance notifications verified; continue personal settings (2026-11-14)
 
 Based on **ee58c5e9**, branch **feature/schedule-timing**. **Active phase is 06.5**.

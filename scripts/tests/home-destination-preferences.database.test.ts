@@ -62,6 +62,7 @@ describe("Home destination device capture and recovery adoption", () => {
       );
       expect(JSON.parse(exported.display_preferences)).toEqual({
         version: 1,
+        dateFormat: "short",
         fontScale: 1.5,
         budgetDestination,
       });

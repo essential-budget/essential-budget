@@ -1,5 +1,17 @@
 # Migration execution guide
 
+The [date-format persistence dependency](evidence/06.5-date-format-persistence.md)
+now validates optional short/medium/long device choices and preserves them through
+encrypted capture and explicit recovery adoption. Older omissions stay compatible;
+only explicit capture supplies the effective short default. **3,323 units**, **298
+pure files at four-metric 100%**, **1,645 integrations**, **70 SQL cases**, **102
+components**, **six encrypted browser recovery cases** and **twenty mutation smoke
+cases** pass. D1638 closes with its original inventory failure preserved. Versions
+are **0.0.137 / 0169 / 0170**; backup content version 3 is unchanged. **06.5 remains
+active**: mount the date-format control and apply its choice at display boundaries,
+then complete timezone and remaining personal settings. No whole acceptance row
+advances; GCP/deferred desktop validation remain nonblocking.
+
 The [confirmed balance notifications](evidence/06.5-balance-feedback.md) now
 subscribe to own committed occurrence receipts for the active budget. They preserve
 500 ms settling, authoritative before/after amounts, replay suppression and scoped

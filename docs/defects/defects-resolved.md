@@ -1,5 +1,18 @@
 # Resolved defects
 
+## D1638: Date-format persistence migration is missing from the source inventory
+
+The first settings dependency graph stops at the source gate because the new
+hosted migration is not classified. No unit or database checks start. Preserve
+the failed graph and original inventory under `.local/personal-settings/`.
+Classify the SQL effect alongside its synthetic database tests and rerun the
+unchanged source gate before claiming date-format persistence is verified.
+
+Resolution (2026-11-14): the new hosted migration is classified as an effect.
+The unchanged source gate and the complete documented checks pass. Original
+inventory and failed graph remain under `.local/personal-settings/`; see
+[date-format persistence evidence](../plans/migration/evidence/06.5-date-format-persistence.md).
+
 ## D1637: Balance-feedback checkpoint assigns receipt sources to provider phase
 
 Four checkpoint paragraphs name phases 08/09 for receipt/bank notification sources.

@@ -7362,5 +7362,13 @@
   "apps/web/tests/balance-feedback.component.test.tsx": {
     "kind": "test",
     "reason": "Bilingual committed feedback, currency display, overlay replacement and ownership cleanup"
+  },
+  "scripts/tests/date-format-preferences.database.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic disposable SQL validates device-only date format capture, legacy omission, explicit adoption and private helper grants."
+  },
+  "supabase/migrations/0170_date_format_preferences.sql": {
+    "kind": "effect",
+    "reason": "Hosted PostgreSQL validates and preserves device-only date format during encrypted capture and explicit restore adoption; exercised through disposable SQL."
   }
 }

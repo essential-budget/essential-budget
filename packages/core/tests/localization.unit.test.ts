@@ -17,10 +17,27 @@ import { settingsEn, settingsEs } from "../src/settings-catalog.js";
 import { domainErrorCodeSchema } from "../src/primitives.js";
 
 describe("localization contracts", () => {
+  it("keeps date format independent of locale and preserves omission until explicit device capture", () => {
+    const base = { language: "es", formatLocale: "en-US", theme: "system" };
+    expect(preferencesSchema.parse(base)).not.toHaveProperty("dateFormat");
+    for (const dateFormat of ["short", "medium", "long"]) {
+      const input = { ...base, dateFormat };
+      expect(initialPreferences(input, "en")).toEqual(input);
+      expect(captureDevicePreferences(input)).toMatchObject(input);
+      expect(input).toEqual({ ...base, dateFormat });
+    }
+    for (const dateFormat of [null, 0, true, {}, [], "locale", "full"]) {
+      expect(preferencesSchema.safeParse({ ...base, dateFormat }).success).toBe(
+        false,
+      );
+      expect(() => captureDevicePreferences({ ...base, dateFormat })).toThrow();
+    }
+  });
   it("captures effective report and Planner device defaults and preserves explicit choices without mutation", () => {
     const base = { language: "en", formatLocale: "en-US", theme: "system" };
     expect(captureDevicePreferences(base)).toEqual({
       ...base,
+      dateFormat: "short",
       budgetDestination: { kind: "planner" },
       chartPreferences: {},
       plannerPreferences: {},
@@ -34,6 +51,7 @@ describe("localization contracts", () => {
     });
     const explicit = {
       ...base,
+      dateFormat: "long",
       budgetDestination: { kind: "report", report: "receipt-recap" },
       chartPreferences: chartPreferencesFixture(),
       plannerPreferences: {
