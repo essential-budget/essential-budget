@@ -1,5 +1,13 @@
 # Phase 06: Core budgeting and onboarding
 
+The [exact retained bulk mapping](evidence/06.4-bulk-behavior-mapping.md) audits
+all **nine T0088** and **sixteen T0111** cases against bound source and current
+contracts. A094/A095 are verified; narrow A091/A092 selection, exact independent
+multi-request readback, A078 grouped fields and remaining manual History work
+still require their explicit evidence. D1437 remains open; matching/confirmation
+stays with 09.4. This is a documentation audit, not a new passing runtime gate.
+Phase 06.4 remains In progress, with versions **0.0.134 / 0158 / 0155** unchanged.
+
 The [06.4 account replacement owner](evidence/06.4-flow-account-replacement-owner.md)
 now dispatches strict commands, retains exact uncertain originals, serializes
 same-budget writes and reloads complete state after empty and nonempty commits.

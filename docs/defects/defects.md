@@ -141,6 +141,14 @@ successful setup, the exact supported result, authoritative financial state and
 permission/rollback assertions. No replacement bulk-operation acceptance is claimed
 from the inherited test names or tolerant assertions. The reference is unchanged.
 
+Mapping update (2026-11-13): The [exact T0088/T0111 audit](../plans/migration/evidence/06.4-bulk-behavior-mapping.md)
+confirms the same tolerant pattern in T0088's reorder cases and distinguishes
+independent concurrent flow writes from atomic reference replacement. The actual
+A063 route consumes matched transactions and remains within 09.4. Its existence
+does not establish the test's different `/flows/resolve` payload. This finding
+remains open pending exact supported operation/consumer mapping and financial,
+permission and rollback assertions; no absent endpoint is counted as a pass.
+
 ## D1332: Unpublished ancestry contains personal author metadata
 
 The initial remote-publication audit identifies configured personal author

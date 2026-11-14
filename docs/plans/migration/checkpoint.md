@@ -1,5 +1,50 @@
 # Migration session checkpoint
 
+## Exact bulk mapping audited; continue narrow reads and grouped fields (2026-11-13)
+
+Implementation is based on **ceb89c8** on **feature/schedule-timing**. Continuous
+website/PWA work remains active in Phase 06.4. Versions remain
+**0.0.134 / 0158 / 0155**. Account ownership is committed at **ceb89c8**, original
+intent at **08ad93a**, and atomic SQL at **0c71af9**. The latest runtime gates are
+recorded in the [owner evidence](evidence/06.4-flow-account-replacement-owner.md);
+this [25-case mapping](evidence/06.4-bulk-behavior-mapping.md) adds no runtime claim.
+Next unused defect remains **D1586**; D1437 remains open.
+
+**Exact next action:** record the verified documentation audit, then complete
+A091/A092's narrow authorized flow-reference reads. The retained account query
+matches only the base primary account; category selection matches only the base
+category. Reuse `flow.list`/complete collection validation, preserve complete
+parents and order, and distinguish empty results from denied access. Keep filters
+behind the platform boundary with shared pure selection and verify both adapter
+contracts, actual SQL readback, malformed/foreign input and scope disposal. Inspect
+current read orchestration before choosing an implementation; do not add a second
+financial data owner or an unnecessary application server.
+
+Map T0088's individual concurrent update/delete requests and T0111's cascade to
+exact current readback, requiring all synthetic setup and intended outcomes. They
+are independent requests, not one atomic batch; earlier sequential shorthand was
+imprecise. Existing flow/category ordering already requires complete reviewed
+membership, while empty/invalid movement preparation is a no-op. Preserve those
+established guards rather than relaxing the RPC to accept incomplete legacy input.
+
+Then implement A078's missing grouped amount and paid-date behavior after inspecting
+its actual batch-upsert consumers. `occurrence.move` only sets pay-on date/rank and
+preserves unrelated paid dates; it does not cover all retained grouped fields.
+Continue A116 manual History creation after its retained contract is inspected.
+Do not mark the whole slice complete from the finished reference replacements.
+
+The real A063 route accepts matched transactions and belongs to 09.4's existing
+matching/bulk Resolve scope. T0088's tolerated absent `/flows/resolve` route does
+not establish a separate manual-batch product. Keep D1437 open, inspect the real
+consumer and require exact supported results, permission and financial rollback
+proof. B09/B10 retain their mixed-phase obligations.
+
+Continue remaining 06.4 work, then 06.5 and subsequent website/PWA dependencies.
+GCP and deferred desktop validation remain nonblocking. Keep runtime/test edits,
+graphs and generated-output readers sequential; preserve evidence and retire
+one-shot scripts after their bound commit. Checkpoints are continuation points;
+remote actions, public hosting and production remain developer-controlled.
+
 ## Account replacement ownership verified; continue exact bulk mappings (2026-11-13)
 
 Implementation is based on **08ad93a** on **feature/schedule-timing**. Continuous
