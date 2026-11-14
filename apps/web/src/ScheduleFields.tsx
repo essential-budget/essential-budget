@@ -14,6 +14,7 @@ import {
 import { useTranslation } from "react-i18next";
 import {
   DateUtils,
+  type DateStyle,
   scheduleFormValidation,
   scheduleFormPreview,
   scheduleFormSelection,
@@ -86,6 +87,7 @@ function ScheduleLabel({
   );
 }
 export function ScheduleFields({
+  dateFormat = "medium",
   draft,
   currency,
   locale,
@@ -96,6 +98,7 @@ export function ScheduleFields({
   reviewNote,
   onChange,
 }: {
+  dateFormat?: DateStyle;
   draft: ScheduleFormDraft;
   currency: string;
   locale: string;
@@ -464,6 +467,7 @@ export function ScheduleFields({
                       startDate,
                       t("datePickerNone"),
                       locale,
+                      dateFormat,
                     )}
               </div>
             ) : (
@@ -509,7 +513,7 @@ export function ScheduleFields({
               {readOnly ? (
                 <div className="schedule-read-value">
                   {draft.endDate
-                    ? DateUtils.formatDate(draft.endDate, locale)
+                    ? DateUtils.formatDate(draft.endDate, locale, dateFormat)
                     : t("scheduleNoEndDate")}
                 </div>
               ) : (

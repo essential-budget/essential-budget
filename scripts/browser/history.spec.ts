@@ -381,7 +381,7 @@ for (const language of ["en", "es"] as const) {
     await expect(detail(page)).toContainText(labels.historyBudgetedAmount);
     await expect(detail(page)).toContainText("Recorded grocery notes");
     await expect(detail(page)).toContainText(
-      language === "en" ? "Nov 7, 2026" : "7 nov 2026",
+      language === "en" ? "11/7/26" : "7/11/26",
     );
     await expect(detail(page)).not.toContainText("Current checking");
     await expect(detail(page).getByRole("progressbar")).toHaveAttribute(

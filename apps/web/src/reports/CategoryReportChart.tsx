@@ -2,6 +2,7 @@ import { useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   DateUtils,
+  type DateStyle,
   NumberUtils,
   type CategoryReportDisplay,
   type CategoryReportDisplayNode,
@@ -10,6 +11,7 @@ import { categorySunburst, categoryEventDate } from "./category-chart.js";
 import "./CategoryReport.scss";
 
 export function CategoryReportChart({
+  dateFormat = "medium",
   report,
   colors,
   currency,
@@ -25,6 +27,7 @@ export function CategoryReportChart({
   onClear,
   onScrollContainer,
 }: {
+  dateFormat?: DateStyle;
   report: CategoryReportDisplay;
   colors: ReadonlyMap<string, string>;
   currency: string;
@@ -179,6 +182,7 @@ export function CategoryReportChart({
                             value: DateUtils.formatDate(
                               node.events[0]!.payOnDate,
                               locale,
+                              dateFormat,
                             ),
                           })
                         : node.name,

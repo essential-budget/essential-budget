@@ -13,6 +13,7 @@ const context = createContext<{
   controller: BrowserSession;
   connections: BrowserConnections;
   incomingLink: string | null;
+  localeReady: boolean;
 } | null>(null);
 export function BrowserSessionProvider({
   children,
@@ -22,6 +23,7 @@ export function BrowserSessionProvider({
   controller: BrowserSession;
   connections: BrowserConnections;
   incomingLink: string | null;
+  localeReady: boolean;
 }) {
   return <context.Provider value={value}>{children}</context.Provider>;
 }

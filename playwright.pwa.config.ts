@@ -6,6 +6,7 @@ export default defineConfig({
     "pwa-runtime.spec.ts",
     "onboarding.spec.ts",
     "home.spec.ts",
+    "date-format-settings.spec.ts",
     "budget-forms.spec.ts",
     "budget-disposal.spec.ts",
     "budget-grid.spec.ts",

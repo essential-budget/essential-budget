@@ -118,7 +118,7 @@ for (const language of ["en", "es"] as const) {
     );
     await first.focus();
     if (language === "en")
-      await expect(page.getByRole("tooltip")).toContainText("Nov 8, 2026");
+      await expect(page.getByRole("tooltip")).toContainText("11/8/26");
     await page.keyboard.press("Enter");
     await expect(first).toHaveAttribute("aria-pressed", "true");
     await expect(second).toHaveAttribute("aria-pressed", "false");

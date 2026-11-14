@@ -13,6 +13,7 @@ it("binds date-only schedules and planner facts to fixed English/Spanish transla
     resources: { en: { common: commonEn }, es: { common: commonEs } },
     lng: "en",
     defaultNS: "common",
+    interpolation: { escapeValue: false },
   });
   const en = engine.getFixedT("en", "common");
   const es = engine.getFixedT("es", "common");
@@ -25,6 +26,12 @@ it("binds date-only schedules and planner facts to fixed English/Spanish transla
   expect(scheduleLabel(once, en, "en", "en-US")).toBe("Once on Oct 17, 2026");
   expect(scheduleLabel(once, es, "es", "en-US")).toBe(
     "Una vez el Oct 17, 2026",
+  );
+  expect(scheduleLabel(once, en, "en", "en-US", "short")).toBe(
+    "Once on 10/17/26",
+  );
+  expect(plannerHeaderLabel("week", "2026-10-12", es, "es-ES", "long")).toBe(
+    "Inicio de semana: 12 de octubre de 2026",
   );
   const weekly: ScheduleTiming = {
     ...common,

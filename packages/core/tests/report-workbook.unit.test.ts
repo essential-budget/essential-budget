@@ -65,6 +65,22 @@ function recordCells(
   return row.cells;
 }
 describe("portable workbook preparation", () => {
+  it.each([
+    ["short", "2/1/26"],
+    ["medium", "2 ene 2026"],
+    ["long", "2 de enero de 2026"],
+  ] as const)(
+    "renders captured %s dates as text without changing the calendar value",
+    (dateFormat, expected) => {
+      const input = freeze({ ...table(), formatLocale: "es-ES", dateFormat });
+      const result = prepareReportWorkbook(input, labels);
+      expect(recordCells(result, 1)[2]).toMatchObject({
+        value: expected,
+        numFmt: "@",
+      });
+      expect(input.rows).toEqual(table().rows);
+    },
+  );
   it("retains selected order, exact zeros, date text and two-line section metadata", () => {
     const input = freeze(table());
     const result = prepareReportWorkbook(input, freeze(labels));

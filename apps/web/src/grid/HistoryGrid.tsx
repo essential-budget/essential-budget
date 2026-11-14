@@ -189,7 +189,11 @@ export default function HistoryGrid({
       headerClass: "text-right",
       valueFormatter: ({ data }) =>
         data
-          ? DateUtils.formatDate(data.dueDate, preferences.formatLocale)
+          ? DateUtils.formatDate(
+              data.dueDate,
+              preferences.formatLocale,
+              preferences.dateFormat ?? "short",
+            )
           : "",
     },
     {
@@ -201,7 +205,11 @@ export default function HistoryGrid({
       headerClass: "text-center",
       valueFormatter: ({ data }) =>
         data?.paidDate
-          ? DateUtils.formatDate(data.paidDate, preferences.formatLocale)
+          ? DateUtils.formatDate(
+              data.paidDate,
+              preferences.formatLocale,
+              preferences.dateFormat ?? "short",
+            )
           : "",
     },
     {
@@ -213,7 +221,11 @@ export default function HistoryGrid({
       headerClass: "text-right",
       valueFormatter: ({ data }) =>
         data
-          ? DateUtils.formatDate(data.actionDate, preferences.formatLocale)
+          ? DateUtils.formatDate(
+              data.actionDate,
+              preferences.formatLocale,
+              preferences.dateFormat ?? "short",
+            )
           : "",
     },
   ];

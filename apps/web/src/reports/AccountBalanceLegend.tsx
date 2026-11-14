@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { pencilOutline } from "ionicons/icons";
 import {
   DateUtils,
+  type DateStyle,
   NumberUtils,
   type AccountEntity,
   type ReportBalancePeriod,
@@ -11,6 +12,7 @@ import { IconButton } from "../components/IconButton.js";
 import type { BalanceChartFocus } from "./AccountBalanceChart.js";
 
 export function AccountBalanceLegend({
+  dateFormat = "medium",
   period,
   accounts,
   colors,
@@ -21,6 +23,7 @@ export function AccountBalanceLegend({
   onOpenAccount,
   onOpenOccurrence,
 }: {
+  dateFormat?: DateStyle;
   period: ReportBalancePeriod;
   accounts: readonly Readonly<AccountEntity>[];
   colors: ReadonlyMap<string, string>;
@@ -56,7 +59,11 @@ export function AccountBalanceLegend({
             key: `${occurrence.scheduleId}:${occurrence.position}`,
             label: t("reportLabelValue", {
               label: name,
-              value: DateUtils.formatDate(occurrence.payOnDate, locale),
+              value: DateUtils.formatDate(
+                occurrence.payOnDate,
+                locale,
+                dateFormat,
+              ),
             }),
           };
         })
@@ -66,7 +73,7 @@ export function AccountBalanceLegend({
             a.key.localeCompare(b.key, "en"),
         ),
     }));
-  }, [period, accounts, locale, t]);
+  }, [period, accounts, locale, dateFormat, t]);
   const format = (value: number) =>
     NumberUtils.formatCurrency(value, currency, locale);
   return (

@@ -653,7 +653,7 @@ test("permission downgrade retires the dirty event and permits an immutable view
     }),
   ).toHaveCount(0);
   await expect(form(page).getByTestId("occurrence-read-date")).toHaveText(
-    "Nov 9, 2026",
+    "11/9/26",
   );
   expect(commands()).toHaveLength(0);
 });

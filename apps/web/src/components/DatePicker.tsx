@@ -148,7 +148,11 @@ export function DatePicker({
             ? (placeholder ?? t("datePickerNone"))
             : wide
               ? DateUtils.formatWeekdayDate(value, preferences.formatLocale)
-              : DateUtils.formatDate(value, preferences.formatLocale, "medium")}
+              : DateUtils.formatDate(
+                  value,
+                  preferences.formatLocale,
+                  preferences.dateFormat ?? "short",
+                )}
         </span>
       </IonDatetimeButton>
       {value !== null && !disabled && clearable && (
@@ -184,7 +188,14 @@ export function DatePicker({
           min={bounds.min}
           max={bounds.max}
           formatOptions={{
-            date: { year: "numeric", month: "short", day: "numeric" },
+            date: wide
+              ? {
+                  weekday: "short",
+                  year: "numeric",
+                  month: "short",
+                  day: "numeric",
+                }
+              : { dateStyle: preferences.dateFormat ?? "short" },
           }}
           onIonChange={(event) => {
             if (!open || disabled || event.target !== datetime.current) return;

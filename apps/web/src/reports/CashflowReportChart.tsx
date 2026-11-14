@@ -11,6 +11,7 @@ import {
 import { useTranslation } from "react-i18next";
 import {
   DateUtils,
+  type DateStyle,
   NumberUtils,
   defaultAccountColor,
   type CashflowReport,
@@ -64,6 +65,7 @@ function Details({
 }
 
 export function CashflowReportChart({
+  dateFormat = "medium",
   report,
   normalize,
   showTrend,
@@ -79,6 +81,7 @@ export function CashflowReportChart({
   onOpen,
   onScrollContainer,
 }: {
+  dateFormat?: DateStyle;
   report: CashflowReport;
   normalize: boolean;
   showTrend: boolean;
@@ -434,6 +437,7 @@ export function CashflowReportChart({
                                               date: DateUtils.formatDate(
                                                 segment.row.payOnDate,
                                                 locale,
+                                                dateFormat,
                                               ),
                                               amount:
                                                 NumberUtils.formatCurrency(
@@ -772,7 +776,11 @@ export function CashflowReportChart({
           <div>
             {pointed.segment.kind === "event" && (
               <span>
-                {DateUtils.formatDate(pointed.segment.row.payOnDate, locale)}
+                {DateUtils.formatDate(
+                  pointed.segment.row.payOnDate,
+                  locale,
+                  dateFormat,
+                )}
               </span>
             )}
             <b

@@ -67,7 +67,7 @@ function cellValue(cell: Cell, table: ReportTable) {
   }
   const text =
     cell.kind === "date"
-      ? formatDate(cell.value, table.formatLocale)
+      ? formatDate(cell.value, table.formatLocale, table.dateFormat)
       : cell.value;
   return {
     value: reportWorkbookText(text),

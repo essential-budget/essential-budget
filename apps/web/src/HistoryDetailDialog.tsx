@@ -373,13 +373,18 @@ export function HistoryDetailDialog({
                           session.timeZone,
                         ),
                         locale,
+                        preferences.dateFormat ?? "short",
                       )}
                     </IonText>
                   </div>
                   <div>
                     <FieldLabel label={t("plannerDue")} />
                     <IonText>
-                      {DateUtils.formatDate(history.dueDate, locale)}
+                      {DateUtils.formatDate(
+                        history.dueDate,
+                        locale,
+                        preferences.dateFormat ?? "short",
+                      )}
                     </IonText>
                   </div>
                 </div>
@@ -387,7 +392,11 @@ export function HistoryDetailDialog({
               {history.paidDate && (
                 <Field simple label={t("historyPaid")}>
                   <IonText>
-                    {DateUtils.formatDate(history.paidDate, locale)}
+                    {DateUtils.formatDate(
+                      history.paidDate,
+                      locale,
+                      preferences.dateFormat ?? "short",
+                    )}
                   </IonText>
                 </Field>
               )}
@@ -469,7 +478,11 @@ export function HistoryDetailDialog({
                           <div className="transaction-row-values">
                             <IonText>
                               <small>
-                                {DateUtils.formatDate(payment.date, locale)}
+                                {DateUtils.formatDate(
+                                  payment.date,
+                                  locale,
+                                  preferences.dateFormat ?? "short",
+                                )}
                               </small>
                             </IonText>
                             {payment.description && (
@@ -602,6 +615,7 @@ export function HistoryDetailDialog({
                       lines="none"
                     >
                       <ScheduleSummary
+                        dateFormat={preferences.dateFormat ?? "short"}
                         draft={initialScheduleForm(
                           schedule,
                           history.dueDate,

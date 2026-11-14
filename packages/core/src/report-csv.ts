@@ -28,7 +28,7 @@ export function* reportCsvRecords(input: unknown): Generator<string> {
           return currencyToMajorUnits(cell.value, table.currency);
         return textCell(
           cell.kind === "date"
-            ? formatDate(cell.value, table.formatLocale)
+            ? formatDate(cell.value, table.formatLocale, table.dateFormat)
             : cell.value,
         );
       })

@@ -650,7 +650,7 @@ test("two flow conflicts review the complete current aggregate and preserve the 
     "$9.00",
   );
   await expect(conflict.getByTestId("schedule-read-start")).toHaveText(
-    "Mar 1, 2024",
+    "3/1/24",
   );
   await otherFlowWrite(2, "Latest flow writer");
   await conflict
@@ -725,7 +725,7 @@ test("live flow permission downgrade closes a conflict and permits a read-only v
     "$9.00",
   );
   await expect(form(page).getByTestId("schedule-read-start")).toHaveText(
-    "Mar 1, 2024",
+    "3/1/24",
   );
   await expect(
     form(page).getByRole("textbox", {

@@ -259,6 +259,7 @@ export function PlannerView({
                 locale: preferences.formatLocale,
               },
               grouping,
+              preferences.dateFormat ?? "short",
             )
           : null,
         error: null,
@@ -266,7 +267,14 @@ export function PlannerView({
     } catch (error) {
       return { view: null, error };
     }
-  }, [state.presentation, today, years, preferences.formatLocale, grouping]);
+  }, [
+    state.presentation,
+    today,
+    years,
+    preferences.formatLocale,
+    preferences.dateFormat,
+    grouping,
+  ]);
   const rows = useMemo(
     () =>
       filterPlannerRows(
@@ -370,7 +378,13 @@ export function PlannerView({
         no: t("reportExportNo"),
         paid: t("plannerPaid"),
         group: (grouping, start) =>
-          plannerHeaderLabel(grouping, start, t, preferences.formatLocale),
+          plannerHeaderLabel(
+            grouping,
+            start,
+            t,
+            preferences.formatLocale,
+            preferences.dateFormat ?? "short",
+          ),
       },
     });
     const captured = {

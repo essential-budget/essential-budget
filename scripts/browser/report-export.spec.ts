@@ -294,6 +294,38 @@ for (const language of ["en", "es"] as const)
         const labels = language === "en" ? commonEn : commonEs;
         await seed(source, language);
         await connect(page, origins.get(context)!, source);
+        if (kind === "xlsx") {
+          await page.goto(`${origins.get(context)!}/user/settings`);
+          await page
+            .locator("#date-format")
+            .getByRole("button", {
+              name: language === "en" ? "Date Format" : "Formato de fecha",
+              exact: true,
+            })
+            .click();
+          const settings = page.locator("ion-modal.selection-modal.show-modal");
+          await settings
+            .getByRole("button", {
+              name:
+                language === "en"
+                  ? "Long (January 15, 2025)"
+                  : "Largo (15 de enero de 2025)",
+              exact: true,
+            })
+            .click();
+          await settings
+            .getByRole("button", { name: labels.save, exact: true })
+            .click();
+          await expect(settings).toHaveCount(0);
+          await page.goto(
+            `${origins.get(context)!}/budgets/${budget}/${source}`,
+          );
+          await expect(
+            page.locator(
+              source === "planner" ? ".planner-grid" : ".history-grid",
+            ),
+          ).toContainText(exactName);
+        }
         await hideAccount(page, language);
         await search(page, language, "Report");
         await expect(
@@ -322,7 +354,13 @@ for (const language of ["en", "es"] as const)
         const dueColumn = header.indexOf(labels.plannerDue);
         expect(dueColumn).toBeGreaterThanOrEqual(0);
         expect(exact?.[dueColumn]).toBe(
-          language === "en" ? "Nov 8, 2026" : "8 nov 2026",
+          kind === "csv"
+            ? language === "en"
+              ? "11/8/26"
+              : "8/11/26"
+            : language === "en"
+              ? "November 8, 2026"
+              : "8 de noviembre de 2026",
         );
         expect(rows.some((row) => row.includes("Hidden expense"))).toBe(false);
         if (source === "history") expect(rows).toHaveLength(3);

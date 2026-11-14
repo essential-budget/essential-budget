@@ -163,6 +163,7 @@ export function HistoryView({
       title: t("history"),
       currency,
       formatLocale: preferences.formatLocale,
+      dateFormat: preferences.dateFormat ?? "short",
       timeZone: session.timeZone,
       layout,
       rows: search.value.items,

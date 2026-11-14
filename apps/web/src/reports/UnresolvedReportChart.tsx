@@ -12,6 +12,7 @@ import { select } from "d3-selection";
 import "d3-transition";
 import {
   DateUtils,
+  type DateStyle,
   NumberUtils,
   type UnresolvedReport,
 } from "@essential-budget/platform";
@@ -28,6 +29,7 @@ import {
 import "./UnresolvedReport.scss";
 
 export function UnresolvedReportChart({
+  dateFormat = "medium",
   report,
   normalize,
   current,
@@ -42,6 +44,7 @@ export function UnresolvedReportChart({
   onOpen,
   onScrollContainer,
 }: {
+  dateFormat?: DateStyle;
   report: UnresolvedReport;
   normalize: boolean;
   current: boolean;
@@ -360,7 +363,11 @@ export function UnresolvedReportChart({
                       aria-pressed={selected === bill.key}
                       aria-label={t("reportBillLabel", {
                         name: bill.row.name,
-                        date: DateUtils.formatDate(bill.row.payOnDate, locale),
+                        date: DateUtils.formatDate(
+                          bill.row.payOnDate,
+                          locale,
+                          dateFormat,
+                        ),
                         amount: NumberUtils.formatCurrency(
                           bill.amount,
                           currency,
@@ -514,7 +521,11 @@ export function UnresolvedReportChart({
           </p>
           <p>
             {t("reportBillDue", {
-              date: DateUtils.formatDate(pointed.row.payOnDate, locale),
+              date: DateUtils.formatDate(
+                pointed.row.payOnDate,
+                locale,
+                dateFormat,
+              ),
             })}
           </p>
           <p>

@@ -19,6 +19,7 @@ import { curveMonotoneX, line } from "d3-shape";
 import "d3-transition";
 import {
   DateUtils,
+  type DateStyle,
   NumberUtils,
   type ReportBalancePeriod,
 } from "@essential-budget/platform";
@@ -32,6 +33,7 @@ export type BalanceChartFocus = {
 };
 
 export function AccountBalanceChart({
+  dateFormat = "medium",
   period,
   hasAccounts,
   currency,
@@ -43,6 +45,7 @@ export function AccountBalanceChart({
   onInspect,
   onScrollContainer,
 }: {
+  dateFormat?: DateStyle;
   period: ReportBalancePeriod;
   hasAccounts: boolean;
   currency: string;
@@ -488,7 +491,9 @@ export function AccountBalanceChart({
         selectedBalance !== undefined &&
         period.accounts.length > 0 && (
           <div className="report-balance-chart-tooltip" role="status">
-            <strong>{DateUtils.formatDate(selected.date, locale)}</strong>
+            <strong>
+              {DateUtils.formatDate(selected.date, locale, dateFormat)}
+            </strong>
             <span>
               {t("reportLabelValue", {
                 label: selectedAccount?.account.name ?? t("reportTotal"),

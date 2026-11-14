@@ -284,6 +284,45 @@ describe("coherent Planner presentation", () => {
     expect(row.displayPayOn).toBe("Jan 3\u2009–\u200916, 2026");
   });
 
+  it("changes only date presentation for explicit styles, including moved periods", () => {
+    const data = snapshot();
+    const medium = createPlannerView(data, window, "none");
+    const long = createPlannerView(data, window, "none", "long");
+    expect(long.occurrences[0]).toMatchObject({
+      displayDue: "January 1, 2026",
+      displayPayOn: "January 1, 2026",
+    });
+    const financial = (view: typeof medium) =>
+      view.occurrences.map((row) => ({
+        ...row,
+        displayDue: null,
+        displayPayOn: null,
+      }));
+    expect(financial(long)).toEqual(financial(medium));
+    expect(filterPlannerRows(long.rows, "Jan 1, 2026", "en-US")).toHaveLength(
+      1,
+    );
+    data.flows[0]!.spansPeriod = true;
+    data.changes = [
+      {
+        ...metadata,
+        id: id(82),
+        flowId: id(1),
+        scheduleId: id(2),
+        position: 1,
+        payOnDate: "2026-01-03",
+      },
+    ];
+    const short = createPlannerView(data, window, "none", "short");
+    expect(short.occurrences[0]).toMatchObject({
+      displayDue: "1/1/26\u2009–\u20091/14/26",
+      displayPayOn: "1/3/26\u2009–\u20091/16/26",
+    });
+    expect(financial(short)).toEqual(
+      financial(createPlannerView(data, window, "none")),
+    );
+  });
+
   it("rejects invalid snapshots, windows and overflow before presenting financial values", () => {
     const data = snapshot();
     data.accounts[0]!.budgetId = id(21);

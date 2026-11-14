@@ -1,5 +1,43 @@
 # Migration session checkpoint
 
+## Date Format verified; continue account timezone (2026-11-14)
+
+Based on **7c59a864**, branch **feature/schedule-timing**. **Active phase is 06.5**.
+Versions **0.0.138 / 0169 / 0170**, backup content version 3 unchanged.
+[Executed evidence](evidence/06.5-date-format-ui.md) records retained presentation,
+scoped startup/readiness, accessible staged saves, date-display integration and
+actual encrypted report downloads. D1639-D1656 close with original findings and
+failed runs preserved. D1605/D1437 and unrelated findings remain open. Next unused
+defect ID is **D1657**.
+
+**Exact next action:** implement the validated account-timezone command/receipt and
+its versioned bootstrap contract before mounting the retained settings card. The
+read-only audit confirms timezone is account-owned; Date Format remains device-only.
+`bootstrapSchema` currently exposes timezone but no settings version; the current
+hosted bootstrap definition is migration 0116. Existing onboarding completion shows
+the personal mutation receipt, current-actor guard, row lock, settings version,
+positive scope cursor and change-delivery pattern. Audit shared/hosted differences
+and old bootstrap compatibility before adding the new migration. Preserve strict
+validation, transaction-bound authorization, expected-version conflicts, exact
+request replay, session cleanup, committed refresh and encrypted recovery of the
+account setting. Do not duplicate date arithmetic or silently replace the local
+protocol. Use the reference timezone choices and retained card/SASS through the
+required shared modal, with complete English/Spanish labels and actual verification.
+
+Then finish the remaining personal-settings audit: retain every supported card and
+honest later controls. Sharing/blocking remains 07, banking 09, receipt features 10,
+and notifications/account lifecycle/diagnostics 12. Remove only locked commercial
+and community features. Support uses the user-reviewed issue flow. Safe device
+cleanup must preserve uncertain journals, recovery keys and financial data. Keep
+T0618/T0978/T0992/T1053 mappings precise; the new date-format subset does not complete
+all settings acceptance.
+
+Continue the website/PWA track without renewed authorization. GCP and deferred
+desktop validation remain nonblocking. Serialize runtime edits and verification,
+observe actual exits, bind pure hashes immediately after coverage, and retire the
+completed one-shot edit/finalization scripts. A verified slice or local commit is a
+continuation point, not a stop.
+
 ## Date-format persistence verified; continue its settings control (2026-11-14)
 
 Based on **8306dab7**, branch **feature/schedule-timing**. **Active phase is 06.5**.

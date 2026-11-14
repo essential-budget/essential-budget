@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { formatLocaleSchema } from "./localization.js";
+import { dateStyleSchema } from "./dates.js";
 import {
   currencySchema,
   dateOnlySchema,
@@ -41,6 +42,7 @@ export const reportTableSchema = z
     title: z.string().min(1),
     currency: currencySchema,
     formatLocale: formatLocaleSchema,
+    dateFormat: dateStyleSchema.optional(),
     columns: z.array(columnSchema).min(1),
     rows: z.array(rowSchema),
   })

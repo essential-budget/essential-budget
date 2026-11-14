@@ -279,6 +279,7 @@ const PlannerCalendar = forwardRef<
         date: DateUtils.formatDate(
           row.occurrence.payOnDate,
           preferences.formatLocale,
+          preferences.dateFormat ?? "short",
         ),
       })}
       onClick={() => onSelect(row.id)}
@@ -478,7 +479,11 @@ const PlannerCalendar = forwardRef<
       {overflow && (
         <StandardModalLayout
           isOpen
-          title={DateUtils.formatDate(overflow.date, preferences.formatLocale)}
+          title={DateUtils.formatDate(
+            overflow.date,
+            preferences.formatLocale,
+            preferences.dateFormat ?? "short",
+          )}
           onClose={() => setOverflow(null)}
         >
           <div className="planner-overflow-events">

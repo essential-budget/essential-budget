@@ -15,7 +15,8 @@ Column headings use the retained blue fill; sections use gray. Negative amounts
 and a negative section difference use red. Column widths retain bounded fitting
 for names, amounts, dates, automatic flags, statuses and other fields.
 
-Dates use the shared report formatter and explicit text cells, preserving
+Dates use the shared report formatter with the captured date style and explicit
+text cells, preserving
 calendar values without spreadsheet date conversion. Missing cells remain empty,
 and zero remains numeric zero. Money is converted only at this output boundary
 through shared currency utilities. Amounts whose integer minor-unit representation

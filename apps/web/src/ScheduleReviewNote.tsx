@@ -2,6 +2,7 @@ import { IonButton, IonNote } from "@ionic/react";
 import { useTranslation } from "react-i18next";
 import {
   DateUtils,
+  type DateStyle,
   errorTranslationKey,
   platformErrorSchema,
   type FlowScheduleOverview,
@@ -11,9 +12,11 @@ import "./ScheduleFields.scss";
 
 /** The same current timing consequences appear inline and in explicit conflict review. */
 export function ScheduleTimingSummary({
+  dateFormat = "medium",
   impact,
   locale,
 }: {
+  dateFormat?: DateStyle;
   impact: ScheduleTimingImpact;
   locale: string;
 }) {
@@ -31,7 +34,7 @@ export function ScheduleTimingSummary({
           {change.kind === "truncate" && (
             <p>
               {t("scheduleTimingTruncate", {
-                date: DateUtils.formatDate(change.cutoff, locale),
+                date: DateUtils.formatDate(change.cutoff, locale, dateFormat),
               })}
             </p>
           )}
@@ -59,6 +62,7 @@ export function ScheduleTimingSummary({
 }
 
 export function ScheduleReviewNote({
+  dateFormat = "medium",
   scheduleId,
   overview,
   impact,
@@ -68,6 +72,7 @@ export function ScheduleReviewNote({
   onRetry,
   onReview,
 }: {
+  dateFormat?: DateStyle;
   scheduleId: string;
   overview: FlowScheduleOverview | null;
   impact: ScheduleTimingImpact | undefined;
@@ -104,7 +109,14 @@ export function ScheduleReviewNote({
         {t("scheduleReviewLoading")}
       </IonNote>
     );
-  if (impact) return <ScheduleTimingSummary impact={impact} locale={locale} />;
+  if (impact)
+    return (
+      <ScheduleTimingSummary
+        dateFormat={dateFormat}
+        impact={impact}
+        locale={locale}
+      />
+    );
   if (!overview) return null;
   const counts = overview.customizationCounts.find(
     (entry) => entry.scheduleId === scheduleId,

@@ -2,6 +2,12 @@ import type { TranslationOf } from "./localization.js";
 
 export const settingsEn = {
   title: "Settings",
+  dateFormat: "Date Format",
+  dateFormatDescription:
+    "Choose how dates are displayed throughout the app. All formats use your selected regional format.",
+  dateFormatShort: "Short ({{date}})",
+  dateFormatMedium: "Medium ({{date}})",
+  dateFormatLong: "Long ({{date}})",
   accessibility: "Accessibility",
   textSize: "Text Size: {{percent}}%",
   textSizeDescription: "Adjust text size for better readability",
@@ -29,6 +35,12 @@ export const settingsEn = {
 } as const;
 export const settingsEs = {
   title: "Ajustes",
+  dateFormat: "Formato de fecha",
+  dateFormatDescription:
+    "Elige cómo se muestran las fechas en toda la aplicación. Todos los estilos usan el formato regional seleccionado.",
+  dateFormatShort: "Corto ({{date}})",
+  dateFormatMedium: "Medio ({{date}})",
+  dateFormatLong: "Largo ({{date}})",
   accessibility: "Accesibilidad",
   textSize: "Tamaño del texto: {{percent}}%",
   textSizeDescription: "Ajusta el tamaño del texto para mejorar la legibilidad",

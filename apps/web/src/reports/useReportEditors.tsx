@@ -510,6 +510,7 @@ export function useReportEditors({
                       value: DateUtils.formatDate(
                         row.payOnDate,
                         preferences.formatLocale,
+                        preferences.dateFormat ?? "short",
                       ),
                     })}
                   </IonLabel>

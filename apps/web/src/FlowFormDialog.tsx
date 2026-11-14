@@ -535,6 +535,7 @@ export function FlowFormDialog({
                   )}
                   <IonLabel>
                     <ScheduleSummary
+                      dateFormat={preferences.dateFormat ?? "short"}
                       draft={schedule}
                       currency={format.currency}
                       locale={format.locale}
@@ -558,6 +559,7 @@ export function FlowFormDialog({
                 </IonItem>
                 <div slot="content" className="ion-padding">
                   <ScheduleFields
+                    dateFormat={preferences.dateFormat ?? "short"}
                     draft={schedule}
                     currency={format.currency}
                     locale={format.locale}
@@ -570,6 +572,7 @@ export function FlowFormDialog({
                       baseline &&
                       (timingTarget || schedule.kind !== "one-time") ? (
                         <ScheduleReviewNote
+                          dateFormat={preferences.dateFormat ?? "short"}
                           scheduleId={schedule.id}
                           overview={scheduleReview.overview}
                           impact={scheduleReview.timingImpacts.find(
@@ -764,6 +767,7 @@ export function FlowFormDialog({
                     <dt>{t("scheduleLabel", { number: index + 1 })}</dt>
                     <dd>
                       <ScheduleFields
+                        dateFormat={preferences.dateFormat ?? "short"}
                         draft={initialScheduleForm(
                           schedule,
                           format.today,
@@ -797,6 +801,7 @@ export function FlowFormDialog({
                             })}
                           </p>
                           <ScheduleTimingSummary
+                            dateFormat={preferences.dateFormat ?? "short"}
                             impact={impact}
                             locale={format.locale}
                           />

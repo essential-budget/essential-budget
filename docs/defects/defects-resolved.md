@@ -1,5 +1,265 @@
 # Resolved defects
 
+## D1656: History report capture omits the device date format
+
+Review finds that Planner reports already capture their displayed due labels, while
+History retains canonical date cells that CSV/workbook writers always format as
+medium. Thus the new preference reaches the grid but not its encrypted History
+report. Preserve the source under `.local/date-format-ui/`. Carry an optional
+validated date style in the internal reporting table, retain medium compatibility
+for older captures, and apply the captured style only when rendering date cells.
+Keep canonical dates, integer amounts, frozen labels, encryption and read scopes
+unchanged. Verify decrypted CSV/workbook files from both languages and sources.
+This refines D1654's initial export audit after tracing both capture paths.
+
+Resolution (2026-11-14): Optional validated report metadata carries History date style; both writers retain canonical cells and older Medium omission. Sixteen actual encrypted export cases verify Short CSV and selected Long workbooks in both languages/sources.
+Original findings and failed evidence remain under `.local/date-format-ui/`.
+See [Date Format evidence](../plans/migration/evidence/06.5-date-format-ui.md).
+
+## D1655: Date picker's internal fallback ignores the selected format
+
+The broader browser graph passes 38 cases and fails six in 6.9 minutes. Four
+failures, English and Spanish in both engines, show short dates in the slotted
+visible date label but medium dates in the native button's fallback text. The
+existing explicit Ionic format options remain fixed to medium. Preserve source,
+traces and failures under `.local/date-format-ui/`. Align native date formatting
+with the selected device style, retain the intentional weekday layout for wide
+controls, and assert both visible and native text in the long-format journey.
+
+Resolution (2026-11-14): Ionic native formatting follows the device style and deliberate wide weekday layout. Both engines verify native and visible Long labels and Short payment prefills.
+Original findings and failed evidence remain under `.local/date-format-ui/`.
+See [Date Format evidence](../plans/migration/evidence/06.5-date-format-ui.md).
+
+## D1654: Remaining browser expectations assume the former medium display default
+
+The broader graph's English Cashflow case fails in both engines because its tooltip
+now correctly shows `11/8/26`, while the assertion still expects `Nov 8, 2026`.
+Review also finds two flow conflict/read-only assertions expecting medium dates.
+Preserve originals under `.local/date-format-ui/`. Update only these UI expectations
+and rerun their financial/conflict journeys. Compact Sankey month/day labels and
+existing exported report formatting have separate intentional contracts and stay
+unchanged.
+
+Resolution (2026-11-14): Affected Cashflow and flow conflict/read-only expectations reflect the effective Short default; compact Sankey labels stay unchanged. The subsequent export audit is recorded separately in D1656.
+Original findings and failed evidence remain under `.local/date-format-ui/`.
+See [Date Format evidence](../plans/migration/evidence/06.5-date-format-ui.md).
+
+## D1653: Held-bootstrap fixture queries unrelated page-wide statuses
+
+The fifth browser graph's WebKit held-bootstrap case encounters two status elements:
+the settings loading state and the application status surface. Preserve the failed
+fixture and trace under `.local/date-format-ui/`. Scope the loading assertion to
+the settings main region while retaining the held request, absent controls and
+authenticated save assertions.
+
+Resolution (2026-11-14): The loading assertion is scoped to Settings main while preserving held-request and save assertions.
+Original findings and failed evidence remain under `.local/date-format-ui/`.
+See [Date Format evidence](../plans/migration/evidence/06.5-date-format-ui.md).
+
+## D1652: Date-format button's accessible name omits the selected value
+
+Review finds that the new button's explicit name hides its selected child text
+from the accessible name. The retained selector announces its value. Associate the
+committed note as the button's description and declare its dialog popup. Verify
+the localized short default and saved long description in both browser engines.
+
+The first implementation's host attributes do not reach Ionic's native button;
+all four language journeys fail the accessible-description assertion. Use the
+existing date-picker pattern: observe native-button creation, synchronize its
+translated label, direct description and popup semantics, and disconnect on
+retirement. Outer description IDs cannot resolve across its shadow boundary.
+
+Resolution (2026-11-14): The native button receives its translated name, direct selected-value description and dialog-popup attribute, with observation cleanup.
+Original findings and failed evidence remain under `.local/date-format-ui/`.
+See [Date Format evidence](../plans/migration/evidence/06.5-date-format-ui.md).
+
+## D1651: Settings can accept an anonymous draft during authenticated bootstrap
+
+The fourth browser run passes both language journeys in both engines and Chromium's
+storage retry, but WebKit's retry case opens the guest settings dialog before the
+authenticated scope is ready. Bootstrap then replaces the page and removes the
+dialog before its first choice. Preserve the five-pass/one-failure run and sources
+under `.local/date-format-ui/`. Have browser composition expose locale readiness;
+keep settings in loading state through authentication/bootstrap and until the
+matching scoped locale exists. Preserve settled guest settings, and prove the
+boundary with a held bootstrap before allowing an authenticated preference save.
+
+Resolution (2026-11-14): Bootstrap composition exposes locale readiness, and a held bootstrap proves that no draft is accepted before the matching scope exists.
+Original findings and failed evidence remain under `.local/date-format-ui/`.
+See [Date Format evidence](../plans/migration/evidence/06.5-date-format-ui.md).
+
+## D1650: Atomic contents fixture uses a DOM global absent from root script types
+
+The root browser static gate rejects the new page evaluation's `document` reference;
+root scripts intentionally omit the broad DOM library. Four of five tasks succeed
+in 13.446s, and the queued browser graph does not start. Preserve the fixture and
+log under `.local/date-format-ui/`. Evaluate both lists through the existing typed
+settings-layout locator without broadening root types or weakening the assertions.
+
+Resolution (2026-11-14): The typed settings-layout locator owns evaluation; root script types remain narrow.
+Original findings and failed evidence remain under `.local/date-format-ui/`.
+See [Date Format evidence](../plans/migration/evidence/06.5-date-format-ui.md).
+
+## D1649: New cross-screen date assertion uses a nonexistent Planner test ID
+
+The third new browser graph reaches the translated Spanish flow and Planner screens,
+but its grid assertion targets a test ID that the retained Planner does not expose.
+The failure snapshot shows the expected long date in the actual row. Preserve the
+source and failures under `.local/date-format-ui/`. Use the established `.planner-grid`
+selector and exact occurrence identity, retaining the literal date assertion.
+
+Resolution (2026-11-14): The browser targets the established Planner class and exact occurrence row.
+Original findings and failed evidence remain under `.local/date-format-ui/`.
+See [Date Format evidence](../plans/migration/evidence/06.5-date-format-ui.md).
+
+## D1648: New contents-order assertion compares two different render snapshots
+
+The third browser graph's English case reads the contents list, then the cards in
+a separate browser evaluation during the initial session transition. One read sees
+the complete page and the other its loading state. Preserve the original fixture
+and log under `.local/date-format-ui/`. Read both collections atomically and await
+the exact nonempty section order for that viewport. Keep the direct settings entry,
+keyboard and session-readiness assertions.
+
+Resolution (2026-11-14): Contents and card order are read atomically from the same nonempty settings layout.
+Original findings and failed evidence remain under `.local/date-format-ui/`.
+See [Date Format evidence](../plans/migration/evidence/06.5-date-format-ui.md).
+
+## D1647: Replacement regression uses disallowed inline type imports
+
+The next static graph reaches web lint and rejects two inline import type
+annotations in the new delayed-catalog regression. Nine of sixteen started tasks
+succeed in 15.882s; queued browser checks do not run. Preserve the source and log
+under `.local/date-format-ui/`. Use the existing type-only namespace-import pattern
+while retaining the real dynamic catalog load and session-transition assertions.
+
+Resolution (2026-11-14): Type-only namespace imports preserve the delayed real catalog regression and satisfy lint.
+Original findings and failed evidence remain under `.local/date-format-ui/`.
+See [Date Format evidence](../plans/migration/evidence/06.5-date-format-ui.md).
+
+## D1646: New projection comparison leaves unused destructured test values
+
+The next static graph stops at core lint: the date-presentation regression discards
+two fields into unused bindings. One of six started tasks succeeds in 4.581s;
+the queued browser graph does not run. Preserve the original fixture and log under
+`.local/date-format-ui/`. Normalize only the two display labels in the comparison,
+retain every financial/identity field, and repeat the static and browser gates.
+
+Resolution (2026-11-14): The comparison normalizes only display labels without unused bindings or dropping financial fields.
+Original findings and failed evidence remain under `.local/date-format-ui/`.
+See [Date Format evidence](../plans/migration/evidence/06.5-date-format-ui.md).
+
+## D1645: Planner projection retains medium dates despite the new preference
+
+Review of date-format integration finds Planner's due/payment row labels are
+precomputed in the portable projection, outside the initially audited UI calls.
+They still use the utility's medium default, so changing the device preference
+would update headings and editors but leave those rows inconsistent. Thread the
+explicit display style into the projection and its memo dependency. Cover moved
+periods and individual dates while preserving occurrence identities, amounts,
+balances, arithmetic and style-independent search. Add a mounted grid assertion.
+
+Resolution (2026-11-14): Planner receives the selected style explicitly and recomputes its labels; unit and mounted assertions preserve financial/identity and search behavior.
+Original findings and failed evidence remain under `.local/date-format-ui/`.
+See [Date Format evidence](../plans/migration/evidence/06.5-date-format-ui.md).
+
+## D1644: Date-format selection differs from retained typography and icon
+
+The first comparable card review finds the new selection note at 14 px in medium
+gray instead of the reference's 16 px foreground text at normal scale. Its padding,
+line height and right-pointing detail icon also change the row. Preserve the
+initial screenshots and measurements under `.local/date-format-ui/`. Restore the
+retained typography, spacing and downward selector icon while keeping the required
+shared modal and translated examples. Check phone and enlarged-text boundaries.
+
+Follow-up: all 64 card geometry/style comparisons pass, but the pixel review finds
+84 different pixels confined to one captured dark selector arrow. Its color omitted
+Ionic's text-step fallback. Preserve those comparisons and images, add the glyph to
+the measured nodes, use the original nested theme fallback, and await actual
+animations before the final capture.
+
+Resolution (2026-11-14): Typography, spacing, caret dimensions and the complete dark-theme fallback match all 64 measured pairs and ten byte-identical captures.
+Original findings and failed evidence remain under `.local/date-format-ui/`.
+See [Date Format evidence](../plans/migration/evidence/06.5-date-format-ui.md).
+
+## D1643: First WebKit date-format journeys lose the accessible control
+
+The first built-browser run passes all three Chromium cases and WebKit's storage
+retry case, but fails both WebKit language journeys. English first sees the control,
+then times out focusing it; Spanish cannot find it at its initial visibility check.
+The preserved failure captures are blank. Keep the original traces, source and
+four-pass/two-failure log under `.local/date-format-ui/`. Investigate before changing
+product behavior or test assertions; no unique runtime cause is established.
+
+Follow-up: the unchanged WebKit journeys fail again after the visual correction
+(three failures). The original trace's final frame and the second Spanish snapshot
+show raw settings translation keys after initially translated content. Common
+navigation labels remain translated. Investigate the locale-session replacement and
+lazy namespace readiness; preserve both runs and add a focused replacement check.
+
+A temporary, removed diagnostic confirms that the current Spanish session renders
+with the previous session's ready state before its own namespace is added. Its
+later ready update can be redundant, leaving raw labels. A layout-observed component
+replacement now reproduces that intermediate render (three passes, one failure).
+Associate readiness with its owning session and publish a fresh completion record;
+keep controls in loading state until that same session's catalog is available.
+
+Resolution (2026-11-14): Settings-catalog readiness is keyed to its locale session; a fresh completion record and layout-observed regression prevent intermediate raw-key rendering.
+Original findings and failed evidence remain under `.local/date-format-ui/`.
+See [Date Format evidence](../plans/migration/evidence/06.5-date-format-ui.md).
+
+## D1642: Domain-label fixture uses HTML escaping unlike the text-rendering session
+
+The first focused date/domain unit run passes 20 date cases and fails the label
+case because its standalone translator escapes short-date slashes as HTML entities.
+The actual locale session disables interpolation escaping for React text rendering.
+Preserve the failed run under `.local/date-format-ui/`. Match that translation
+configuration in the fixture; retain the literal date assertion and verify the
+built browser's displayed dates. No unsafe HTML rendering is introduced.
+
+Resolution (2026-11-14): The isolated translator uses the same non-HTML text interpolation configuration as production.
+Original findings and failed evidence remain under `.local/date-format-ui/`.
+See [Date Format evidence](../plans/migration/evidence/06.5-date-format-ui.md).
+
+## D1641: Date-format fixture omits the locale session's required abort signal
+
+The first focused component run passes the storage-refusal case and fails both
+language cases at their final direct locale update. The fixture calls the existing
+session save contract without its required abort signal. Preserve the original
+fixture and failed log under `.local/date-format-ui/`. Supply a live signal in
+the fixture, retain the locale-change assertions, and rerun the affected checks.
+The preceding UI save assertions complete; no product save failure is established.
+
+Resolution (2026-11-14): Direct fixture saves supply the existing required live abort signal.
+Original findings and failed evidence remain under `.local/date-format-ui/`.
+See [Date Format evidence](../plans/migration/evidence/06.5-date-format-ui.md).
+
+## D1640: Date-format fixture rereads an attribute moved by Ionic hydration
+
+The second new settings component run again has 102 passes and three setup
+failures. Its wait sees the labeled item before Ionic hydration, but the following
+query no longer finds the host label after Ionic transfers it to the control.
+Preserve the source and failed graph under `.local/date-format-ui/`. Capture the
+stable item inside its date-format card during the wait. Keep actual accessible
+control verification in the built-browser journey; do not override Ionic hydration.
+
+Resolution (2026-11-14): The fixture retains the stable item across hydration, with real native accessibility verified in browsers.
+Original findings and failed evidence remain under `.local/date-format-ui/`.
+See [Date Format evidence](../plans/migration/evidence/06.5-date-format-ui.md).
+
+## D1639: Date-format component setup uses an ambiguous page-wide text query
+
+The first new settings component run passes the 102 existing cases and fails
+three new cases during setup: Date Format appears in the contents list, card
+heading and control label. Preserve the failed graph and original component
+fixture under `.local/date-format-ui/`. Wait for the labeled settings control
+within its rendered container, then retain the order, draft/commit, locale and
+storage-refusal assertions. Do not change product labels to satisfy the query.
+
+Resolution (2026-11-14): The component query is scoped to the card and stable item; the existing labels remain unchanged.
+Original findings and failed evidence remain under `.local/date-format-ui/`.
+See [Date Format evidence](../plans/migration/evidence/06.5-date-format-ui.md).
+
 ## D1638: Date-format persistence migration is missing from the source inventory
 
 The first settings dependency graph stops at the source gate because the new

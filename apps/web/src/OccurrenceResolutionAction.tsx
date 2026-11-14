@@ -237,6 +237,7 @@ export function OccurrenceResolutionAction({
                       row.occurrence.change?.payOnDate ??
                         row.occurrence.dueDate,
                       preferences.formatLocale,
+                      preferences.dateFormat ?? "short",
                     )}
                   </dd>
                   <dt>{t("gridAccount")}</dt>
@@ -271,6 +272,7 @@ export function OccurrenceResolutionAction({
                         date: DateUtils.formatDate(
                           payment.date,
                           preferences.formatLocale,
+                          preferences.dateFormat ?? "short",
                         ),
                         amount: NumberUtils.formatCurrency(
                           payment.amount,

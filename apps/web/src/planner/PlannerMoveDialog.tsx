@@ -128,7 +128,11 @@ export function PlannerMoveDialog({
       choices?.peers.some((row) => plannerOccurrenceId(row) === target.afterId),
     );
   const format = (date: string) =>
-    DateUtils.formatDate(date, preferences.formatLocale);
+    DateUtils.formatDate(
+      date,
+      preferences.formatLocale,
+      preferences.dateFormat ?? "short",
+    );
   return (
     <StandardModalLayout
       isOpen

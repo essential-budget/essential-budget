@@ -9,7 +9,9 @@ dependencies.
 ## Captured values
 
 A table contains its source, title, budget currency, formatting locale, ordered
-columns and ordered rows. Columns have stable identities, translated labels and
+columns and ordered rows. Optional `dateFormat` validates Short/Medium/Long for
+captured date-cell rendering; older tables that omit it retain Medium. Columns
+have stable identities, translated labels and
 one cell kind: text, money or date. Record cells match their column kind exactly.
 `null` means missing; an empty string and zero remain distinct values. Money is
 always a safe integer in minor units. Dates use validated date-only strings.
@@ -42,7 +44,10 @@ embedded double quotes are doubled. Embedded commas, LF and bare CR remain
 inside their original field. Spreadsheet section rows are omitted. Missing cells
 are empty; zero money is an explicit decimal value. Shared currency conversion
 produces exact decimal text, including zero-, two- and three-decimal currencies
-and safe-integer extremes. Shared date formatting uses the captured locale.
+and safe-integer extremes. Shared date formatting uses the captured locale and
+date style. History captures that style beside canonical date-only cells; Planner
+retains its already formatted due labels and section headings. Neither path
+changes stored dates or integer money.
 These choices follow the record and field conventions in
 [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180).
 

@@ -10,6 +10,7 @@ import {
   formatCompactDateRange,
   getDateRange,
   getDaysDifference,
+  type DateStyle,
 } from "./dates.js";
 import { type FlowCalculation, type Occurrence } from "./occurrences.js";
 import {
@@ -50,6 +51,7 @@ export function createPlannerView(
   input: BudgetOccurrences | OccurrenceView,
   window: Pick<FlowCalculation, "from" | "until" | "locale">,
   grouping: PlannerGrouping,
+  dateFormat: DateStyle = "medium",
 ) {
   const data = presentBudgetOccurrences(
     "data" in input ? input : { data: input, committed: [], pending: [] },
@@ -82,8 +84,8 @@ export function createPlannerView(
         ? getDaysDifference(occurrence.period.end, occurrence.period.start) + 1
         : null;
       const displayDue = occurrence.period
-        ? formatCompactDateRange(occurrence.period, window.locale)
-        : formatDate(occurrence.dueDate, window.locale);
+        ? formatCompactDateRange(occurrence.period, window.locale, dateFormat)
+        : formatDate(occurrence.dueDate, window.locale, dateFormat);
       const displayPayOn = occurrence.period
         ? formatCompactDateRange(
             {
@@ -98,8 +100,9 @@ export function createPlannerView(
               ),
             },
             window.locale,
+            dateFormat,
           )
-        : formatDate(occurrence.payOnDate, window.locale);
+        : formatDate(occurrence.payOnDate, window.locale, dateFormat);
       return {
         kind: "occurrence" as const,
         id: plannerOccurrenceId(occurrence),

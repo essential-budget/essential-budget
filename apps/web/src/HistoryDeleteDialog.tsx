@@ -31,7 +31,13 @@ function DeletionSummary({
       <p>
         <strong>{history.name}</strong>
       </p>
-      <p>{DateUtils.formatDate(history.dueDate, preferences.formatLocale)}</p>
+      <p>
+        {DateUtils.formatDate(
+          history.dueDate,
+          preferences.formatLocale,
+          preferences.dateFormat ?? "short",
+        )}
+      </p>
       <p>
         {NumberUtils.formatCurrency(
           history.amount,

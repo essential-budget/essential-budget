@@ -229,6 +229,7 @@ function GroupHeader({
             data.start,
             t,
             preferences.formatLocale,
+            preferences.dateFormat ?? "short",
           )}
         </div>
         <div className="planner-desktop-stats">{statistics}</div>

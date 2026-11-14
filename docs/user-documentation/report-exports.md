@@ -4,6 +4,10 @@ In **Planner** or **History**, choose **Export Report**. On a narrow screen, ope
 **More Options** first. View access is sufficient. Wait for loading, refresh or
 pending changes to finish before creating a report.
 
+Dates follow the **Date Format** and regional format selected in [Settings](preferences.md)
+when you create the report. Changing that preference later does not change a report
+already prepared or downloaded.
+
 Choose **Excel workbook (.xlsx)** or **CSV (.csv)**. The report captures the current
 search, filters, visible columns and their order, language and regional format
 when you choose **Create encrypted report**. It includes every matching row,

@@ -832,3 +832,5 @@ export {
 } from "@essential-budget/core";
 export { createBalanceFeedbackSession } from "./balance-feedback-session.js";
 export type { BalanceChange } from "@essential-budget/core";
+
+export { dateStyleSchema, type DateStyle } from "@essential-budget/core";

@@ -4,6 +4,7 @@ import { Plus, Pencil, Trash } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   DateUtils,
+  type DateStyle,
   NumberUtils,
   errorTranslationKey,
   transactionEditorTotal,
@@ -21,6 +22,7 @@ import type { TransactionEditor } from "./useTransactionEditor.js";
 import "./OccurrenceTransactions.scss";
 
 export function OccurrenceTransactions({
+  dateFormat = "medium",
   editor,
   baseline,
   planned,
@@ -29,6 +31,7 @@ export function OccurrenceTransactions({
   disabled,
   readOnly,
 }: {
+  dateFormat?: DateStyle;
   editor: TransactionEditor;
   baseline: TransactionFormBaseline;
   planned: number;
@@ -317,7 +320,11 @@ export function OccurrenceTransactions({
                     <div className="transaction-row-values">
                       <IonText>
                         <small>
-                          {DateUtils.formatDate(row.value.date, locale)}
+                          {DateUtils.formatDate(
+                            row.value.date,
+                            locale,
+                            dateFormat,
+                          )}
                         </small>
                       </IonText>
                       {row.value.description && (

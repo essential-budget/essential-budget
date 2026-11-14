@@ -4,6 +4,7 @@ import {
 } from "./grid-preferences.js";
 import { historyGridRows } from "./history-presentation.js";
 import type { HistoryEntity } from "./history.js";
+import type { DateStyle } from "./dates.js";
 import { reportTableSchema, type ReportTable } from "./report-table.js";
 
 type Cell = Extract<
@@ -19,6 +20,7 @@ export function historyReportTable(input: {
   title: string;
   currency: string;
   formatLocale: string;
+  dateFormat?: DateStyle;
   timeZone: string;
   layout: unknown;
   rows: readonly HistoryEntity[];
@@ -36,6 +38,7 @@ export function historyReportTable(input: {
     title: input.title,
     currency: input.currency,
     formatLocale: input.formatLocale,
+    ...(input.dateFormat === undefined ? {} : { dateFormat: input.dateFormat }),
     columns: visible.map(({ colId }) => ({
       id: colId,
       label: input.labels.columns[colId],

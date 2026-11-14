@@ -260,7 +260,7 @@ for (const language of ["en", "es"] as const) {
         name: labels.transactionDate,
         exact: true,
       }),
-    ).toContainText(language === "en" ? "Nov 9, 2026" : "9 nov 2026");
+    ).toContainText(language === "en" ? "11/9/26" : "9/11/26");
     await form(page)
       .getByRole("button", { name: labels.close, exact: true })
       .click();

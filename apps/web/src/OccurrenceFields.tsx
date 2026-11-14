@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import {
   NumberUtils,
   DateUtils,
+  type DateStyle,
   budgetFormNameIssue,
   type AccountEntity,
   type CategoryEntity,
@@ -20,6 +21,7 @@ import { Icon } from "./components/Icon.js";
 import { useInputAccessibility } from "./components/useInputAccessibility.js";
 
 export function OccurrenceFields({
+  dateFormat = "medium",
   baseline,
   draft,
   onChange,
@@ -31,6 +33,7 @@ export function OccurrenceFields({
   locale,
   nameInput,
 }: {
+  dateFormat?: DateStyle;
   baseline: OccurrenceFormBaseline;
   draft: OccurrenceFormDraft;
   onChange(draft: OccurrenceFormDraft): void;
@@ -173,7 +176,7 @@ export function OccurrenceFields({
               className="occurrence-read-value"
               data-testid="occurrence-read-date"
             >
-              {DateUtils.formatDate(draft.payOnDate, locale)}
+              {DateUtils.formatDate(draft.payOnDate, locale, dateFormat)}
             </div>
           ) : (
             <DatePicker

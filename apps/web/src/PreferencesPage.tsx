@@ -6,6 +6,7 @@ import {
   IonItem,
   IonLabel,
   IonNote,
+  IonIcon,
   IonCard,
   IonCardHeader,
   IonCardTitle,
@@ -17,6 +18,8 @@ import {
 import {
   accessibilityOutline,
   languageOutline,
+  calendarOutline,
+  caretDownSharp,
   moon,
   sunny,
   checkmarkOutline,
@@ -24,11 +27,13 @@ import {
 import { useTranslation } from "react-i18next";
 import {
   DateUtils,
+  dateStyleSchema,
   NumberUtils,
   preferencesSchema,
   type Preferences,
 } from "@essential-budget/platform";
 import { useLocaleSession } from "./LocaleProvider.js";
+import { useBrowserSession } from "./BrowserSessionProvider.js";
 import { StandardModalLayout } from "./StandardModalLayout.js";
 import { AppHeader } from "./components/AppHeader.js";
 import { Icon } from "./components/Icon.js";
@@ -38,14 +43,19 @@ import "./components/SelectionModal.scss";
 
 export function PreferencesPage() {
   const { session, preferences } = useLocaleSession();
+  const browser = useBrowserSession();
   const { t } = useTranslation();
   const contentRef = useRef<HTMLIonContentElement>(null);
+  const dateFormatItem = useRef<HTMLIonItemElement>(null);
   const operation = useRef<AbortController | null>(null);
-  const [load, setLoad] = useState<"loading" | "ready" | "failed">("loading");
+  const [load, setLoad] = useState<{
+    session: typeof session;
+    status: "loading" | "ready" | "failed";
+  }>({ session, status: "loading" });
   const [attempt, setAttempt] = useState(0);
-  const [editing, setEditing] = useState<"language" | "formatLocale" | null>(
-    null,
-  );
+  const [editing, setEditing] = useState<
+    "language" | "formatLocale" | "dateFormat" | null
+  >(null);
   const [draft, setDraft] = useState<Preferences>(preferences);
   const [saved, setSaved] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
@@ -68,13 +78,13 @@ export function PreferencesPage() {
   }, []);
   useEffect(() => {
     let current = true;
-    setLoad("loading");
+    setLoad({ session, status: "loading" });
     void session.loadSettings().then(
       () => {
-        if (current) setLoad("ready");
+        if (current) setLoad({ session, status: "ready" });
       },
       () => {
-        if (current) setLoad("failed");
+        if (current) setLoad({ session, status: "failed" });
       },
     );
     return () => {
@@ -82,6 +92,43 @@ export function PreferencesPage() {
       operation.current?.abort();
     };
   }, [session, attempt]);
+  useEffect(() => {
+    const element = dateFormatItem.current;
+    if (!element) return;
+    let current = true;
+    let observer: MutationObserver | undefined;
+    void customElements.whenDefined(element.localName).then(() => {
+      if (!current || !element.shadowRoot) return;
+      const root = element.shadowRoot;
+      const describe = () => {
+        const control = root.querySelector("button");
+        if (!control) return;
+        control.setAttribute("aria-label", t("dateFormat", { ns: "settings" }));
+        control.setAttribute("aria-haspopup", "dialog");
+        // The native button cannot resolve description IDs outside its shadow root.
+        control.setAttribute(
+          "aria-description",
+          element
+            .querySelector(".date-format-choice > span")!
+            .textContent!.trim(),
+        );
+      };
+      observer = new MutationObserver(describe);
+      observer.observe(root, { childList: true, subtree: true });
+      describe();
+    });
+    return () => {
+      current = false;
+      observer?.disconnect();
+    };
+  }, [
+    load,
+    session,
+    t,
+    browser?.localeReady,
+    preferences.dateFormat,
+    preferences.formatLocale,
+  ]);
   const save = async (value: unknown) => {
     if (operation.current) return;
     const controller = new AbortController();
@@ -99,12 +146,16 @@ export function PreferencesPage() {
       if (operation.current === controller) operation.current = null;
     }
   };
-  if (load !== "ready") {
+  const status =
+    load.session === session && (!browser || browser.localeReady)
+      ? load.status
+      : "loading";
+  if (status !== "ready") {
     return (
       <IonPage>
         <AppHeader featureName={t("preferences")} />
         <IonContent role="main">
-          {load === "loading" ? (
+          {status === "loading" ? (
             <p role="status">{t("loading")}</p>
           ) : (
             <div role="alert">
@@ -137,21 +188,56 @@ export function PreferencesPage() {
       icon: isDark ? moon : sunny,
     },
     {
+      id: "date-format",
+      label: t("dateFormat", { ns: "settings" }),
+      icon: calendarOutline,
+    },
+    {
       id: "language",
       label: t("language", { ns: "settings" }),
       icon: languageOutline,
     },
   ];
+  const dateOptions = dateStyleSchema.options.map((id) => ({
+    id,
+    label: t(
+      (
+        {
+          short: "dateFormatShort",
+          medium: "dateFormatMedium",
+          long: "dateFormatLong",
+        } as const
+      )[id],
+      {
+        ns: "settings",
+        date: DateUtils.formatDate("2025-01-15", preferences.formatLocale, id),
+      },
+    ),
+  }));
+  const selected =
+    editing === "dateFormat"
+      ? (draft.dateFormat ?? "short")
+      : editing
+        ? draft[editing]
+        : undefined;
+  const committed =
+    editing === "dateFormat"
+      ? (preferences.dateFormat ?? "short")
+      : editing
+        ? preferences[editing]
+        : undefined;
   const options =
-    editing === "language"
-      ? [
-          { id: "en", label: t("english") },
-          { id: "es", label: t("spanish") },
-        ]
-      : [
-          { id: "en-US", label: t("enUS", { ns: "settings" }) },
-          { id: "es-ES", label: t("esES", { ns: "settings" }) },
-        ];
+    editing === "dateFormat"
+      ? dateOptions
+      : editing === "language"
+        ? [
+            { id: "en", label: t("english") },
+            { id: "es", label: t("spanish") },
+          ]
+        : [
+            { id: "en-US", label: t("enUS", { ns: "settings" }) },
+            { id: "es-ES", label: t("esES", { ns: "settings" }) },
+          ];
   return (
     <IonPage>
       <AppHeader featureName={t("preferences")} />
@@ -292,6 +378,57 @@ export function PreferencesPage() {
                 </IonButton>
               </IonCardContent>
             </IonCard>
+            <IonCard id="date-format">
+              <IonCardHeader>
+                <IonCardTitle>
+                  <div className="section-header">
+                    <Icon ionIcon={calendarOutline} />
+                    <span>{t("dateFormat", { ns: "settings" })}</span>
+                  </div>
+                </IonCardTitle>
+              </IonCardHeader>
+              <IonCardContent>
+                <p
+                  style={{
+                    color: "var(--ion-color-medium)",
+                    marginBottom: "16px",
+                  }}
+                >
+                  {t("dateFormatDescription", { ns: "settings" })}
+                </p>
+                <IonList lines="none">
+                  <IonItem
+                    ref={dateFormatItem}
+                    button
+                    detail={false}
+                    className="date-format-item"
+                    disabled={pending}
+                    aria-label={t("dateFormat", { ns: "settings" })}
+                    onClick={() => {
+                      setDraft(preferences);
+                      setEditing("dateFormat");
+                    }}
+                  >
+                    <IonLabel>{t("dateFormat", { ns: "settings" })}</IonLabel>
+                    <IonNote slot="end" className="date-format-choice">
+                      <span>
+                        {
+                          dateOptions.find(
+                            (option) =>
+                              option.id === (preferences.dateFormat ?? "short"),
+                          )?.label
+                        }
+                      </span>
+                      <IonIcon
+                        icon={caretDownSharp}
+                        aria-hidden="true"
+                        className="date-format-icon"
+                      />
+                    </IonNote>
+                  </IonItem>
+                </IonList>
+              </IonCardContent>
+            </IonCard>
             <IonCard id="language">
               <IonCardHeader>
                 <IonCardTitle>
@@ -355,6 +492,7 @@ export function PreferencesPage() {
                     date: DateUtils.formatDate(
                       "2026-10-17",
                       preferences.formatLocale,
+                      preferences.dateFormat ?? "short",
                     ),
                   })}
                 </p>
@@ -372,7 +510,7 @@ export function PreferencesPage() {
         onClose={() => setEditing(null)}
         title={t(editing ?? "language", { ns: "settings" })}
         className="selection-modal"
-        dirty={editing !== null && draft[editing] !== preferences[editing]}
+        dirty={editing !== null && selected !== committed}
         onSave={async (signal) => {
           await session.save(draft, signal);
           if (!signal.aborted) setSaved(true);
@@ -385,7 +523,7 @@ export function PreferencesPage() {
                 key={option.id}
                 button
                 detail={false}
-                className={`selection-modal-item ${editing && draft[editing] === option.id ? "selection-modal-item-selected" : ""}`}
+                className={`selection-modal-item ${editing && selected === option.id ? "selection-modal-item-selected" : ""}`}
                 onClick={() => {
                   if (editing)
                     setDraft(
@@ -399,7 +537,7 @@ export function PreferencesPage() {
                 <IonLabel>
                   <h2>{option.label}</h2>
                 </IonLabel>
-                {editing && draft[editing] === option.id && (
+                {editing && selected === option.id && (
                   <Icon
                     ionIcon={checkmarkOutline}
                     slot="end"

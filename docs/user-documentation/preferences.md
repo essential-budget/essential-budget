@@ -1,4 +1,4 @@
-# Language and appearance
+# Language, appearance, and dates
 
 Open **Menu**, then **Settings**. On wider screens, the list beside the cards
 jumps to each settings section. The logo returns to the dashboard.
@@ -8,6 +8,17 @@ Under **Interface language**, select the language row, choose **English** or
 language leaves your regional format unchanged. Open **Number and date format**
 to change that separately. The example shows your selected format; it is an
 illustration rather than a financial record.
+
+The **Date Format** card lets you choose **Short**, **Medium**, or **Long**.
+Open the row, select the example you prefer, and select **Save**. Short is the
+default. The examples follow your regional format. Your choice changes displayed
+dates in Planner, History, editors, reports and backup details, including dates in
+new encrypted report exports. It does not change scheduled dates or amounts.
+Compact chart labels and calendar headings keep their space-saving formats.
+
+This preference belongs to the current instance and user on this device. Include
+device preferences in an encrypted personal export to recover the choice later;
+choose to adopt those preferences during restore.
 
 The **Theme Variant** card switches between light and dark appearance. Select
 **Use device appearance** to follow your device again. These changes save
@@ -45,3 +56,14 @@ to return to the toolbar.
 On the [Home dashboard](home.md), the gear on the Budgets card chooses where a
 budget opens. That choice saves immediately and can accompany device preferences
 in your encrypted personal export.
+
+## Formato de fecha
+
+En **Ajustes**, abre **Formato de fecha** y elige **Corto**, **Medio** o **Largo**.
+Selecciona **Guardar** para aplicar el cambio. Los ejemplos usan tu formato
+regional y Corto es la opción predeterminada. La selección cambia las fechas que
+ves y las de los nuevos informes cifrados, sin cambiar las fechas programadas ni
+los importes. Si cierras sin guardar, puedes seguir editando o descartar el cambio.
+Si falla el guardado, se conserva la selección anterior y puedes volver a intentarlo.
+La preferencia se guarda para esta instancia y usuario en este dispositivo y puede
+incluirse en la exportación personal cifrada para adoptarla durante la restauración.

@@ -106,7 +106,12 @@ function BackupForm({
       checkOffline: false,
     });
   const date = (value: string) =>
-    DateUtils.formatDateTime(value, preferences.formatLocale, session.timeZone);
+    DateUtils.formatDateTime(
+      value,
+      preferences.formatLocale,
+      session.timeZone,
+      preferences.dateFormat ?? "short",
+    );
   function jobCard(job: BackupJob, tracked = false) {
     return (
       <li key={job.id} className="budget-backup-card">

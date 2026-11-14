@@ -219,6 +219,7 @@ export function HistoryUndoDialog({
                   {DateUtils.formatDate(
                     review.baseline.history.dueDate,
                     preferences.formatLocale,
+                    preferences.dateFormat ?? "short",
                   )}
                 </p>
                 <p>
@@ -245,6 +246,7 @@ export function HistoryUndoDialog({
                         {DateUtils.formatDate(
                           payment.date,
                           preferences.formatLocale,
+                          preferences.dateFormat ?? "short",
                         )}
                       </span>
                       <span>

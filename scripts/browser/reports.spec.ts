@@ -120,7 +120,9 @@ for (const language of ["en", "es"] as const) {
         name: labels.reportChangePeriod,
         exact: true,
       }),
-    ).toContainText(language === "en" ? "Nov 1 – 30, 2026" : "nov");
+    ).toContainText(
+      language === "en" ? "11/1/26 – 11/30/26" : "1/11/26 – 30/11/26",
+    );
     await expect(total(page)).toContainText(amount("$580.00", "580,00"));
     await expect(total(page)).toContainText(amount("$565.00", "565,00"));
     const first = page
@@ -222,7 +224,7 @@ test("daily points, keyboard inspection, anchored zoom and persistent desktop/mo
   await page.keyboard.press("Home");
   await page.keyboard.press("ArrowRight");
   await expect(page.locator(".report-balance-chart-tooltip")).toContainText(
-    "Nov 9",
+    "11/9/26",
   );
   await page.keyboard.press("Enter");
   await expect(modal(page)).toContainText("Savings transfer");
@@ -244,7 +246,7 @@ test("daily points, keyboard inspection, anchored zoom and persistent desktop/mo
   await chart(page).focus();
   await page.keyboard.press("End");
   await expect(page.locator(".report-balance-chart-tooltip")).toContainText(
-    "Nov 30",
+    "11/30/26",
   );
   await expect
     .poll(() =>
@@ -556,20 +558,20 @@ test("income-derived pay periods stop at the actual forecast horizon even throug
     name: commonEn.reportChangePeriod,
     exact: true,
   });
-  await expect(title).toContainText("Nov 1 – 30, 2026");
+  await expect(title).toContainText("11/1/26 – 11/30/26");
   for (let offset = 1; offset <= 14; offset++) {
     const before = await title.textContent();
     await action(page, commonEn.plannerNext);
     await expect(title).not.toHaveText(before!);
   }
-  await expect(title).toContainText("Dec 26, 2027 – Jan 24, 2028");
+  await expect(title).toContainText("12/26/27 – 1/24/28");
   await expect(
     await toolbarControl(page, commonEn.plannerNext, commonEn.moreOptions),
   ).toBeDisabled();
   await expect(total(page)).toContainText("$765.00 → $765.00");
   await expect(page.locator(".report-balance-account li")).toHaveCount(0);
   await action(page, commonEn.plannerToday);
-  await expect(title).toContainText("Nov 1 – 30, 2026");
+  await expect(title).toContainText("11/1/26 – 11/30/26");
   await expect(
     await toolbarControl(page, commonEn.plannerPrevious, commonEn.moreOptions),
   ).toBeDisabled();

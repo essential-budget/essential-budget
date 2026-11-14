@@ -422,6 +422,7 @@ export function OccurrenceFormDialog({
             </button>
           </div>
           <OccurrenceFields
+            dateFormat={preferences.dateFormat ?? "short"}
             baseline={baseline}
             draft={draft}
             onChange={setDraft}
@@ -435,6 +436,7 @@ export function OccurrenceFormDialog({
           />
           {transactionBaseline.category.type !== "transfer" && (
             <OccurrenceTransactions
+              dateFormat={preferences.dateFormat ?? "short"}
               editor={transactions}
               baseline={transactionBaseline}
               planned={
@@ -476,6 +478,7 @@ export function OccurrenceFormDialog({
                   {DateUtils.formatDate(
                     reviewed.fields.payOnDate,
                     format.locale,
+                    preferences.dateFormat ?? "short",
                   )}
                 </dd>
                 <dt>{t("gridCategory")}</dt>
@@ -537,6 +540,7 @@ export function OccurrenceFormDialog({
                               date: DateUtils.formatDate(
                                 row.date,
                                 format.locale,
+                                preferences.dateFormat ?? "short",
                               ),
                               amount: NumberUtils.formatCurrency(
                                 row.amount,

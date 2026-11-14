@@ -78,6 +78,13 @@ export function BrowserApplication({
       controller={controller}
       connections={connections}
       incomingLink={incomingLink}
+      localeReady={
+        ready
+          ? scoped?.key === key
+          : snapshot.status !== "checking-auth" &&
+            snapshot.status !== "unknown" &&
+            snapshot.status !== "checking"
+      }
     >
       <App
         key={key}

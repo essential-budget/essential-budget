@@ -127,6 +127,7 @@ describe("portable reporting table contract", () => {
     { title: "" },
     { currency: "INVALID" },
     { formatLocale: "!" },
+    { dateFormat: "full" },
     { secret: "unexpected" },
     { columns: [] },
     { columns: [{ id: "name", label: "", kind: "text" }] },
@@ -198,6 +199,20 @@ describe("portable reporting table contract", () => {
 });
 
 describe("report CSV records", () => {
+  it.each([
+    ["short", "1/1/26"],
+    ["medium", "Jan 1, 2026"],
+    ["long", "January 1, 2026"],
+  ] as const)(
+    "renders captured %s dates without changing canonical values",
+    (dateFormat, expected) => {
+      const input = freeze({ ...table(), dateFormat });
+      expect([...reportCsvRecords(input)][1]).toBe(
+        `"Café",0.00,"${expected}"\r\n`,
+      );
+      expect(input.rows).toEqual(table().rows);
+    },
+  );
   it("preserves Unicode pairs and rejects unpaired surrogates in labels and values", () => {
     for (const value of ["\ud800", "\udfff", "x\ud800z", "\udc00\ud800"]) {
       const input = table();
@@ -449,6 +464,14 @@ describe("Planner report preparation", () => {
 });
 
 describe("History report preparation", () => {
+  it("captures the explicit style separately from canonical dates and preserves older omission", () => {
+    const input = freeze(archived());
+    const original = historyReportTable(input);
+    expect(original).not.toHaveProperty("dateFormat");
+    const selected = historyReportTable({ ...input, dateFormat: "long" });
+    expect(selected).toEqual({ ...original, dateFormat: "long" });
+    expect(selected.rows).toEqual(original.rows);
+  });
   it("preserves recorded labels, signed amount, nullable paid date and explicit-zone action date", () => {
     const input = archived();
     input.rows[0]!.createdAt = "2026-03-08T04:30:00.000Z";

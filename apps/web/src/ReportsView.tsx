@@ -559,6 +559,7 @@ export function ReportsView({
             title={DateUtils.formatCompactDateRange(
               navigation.range,
               preferences.formatLocale,
+              preferences.dateFormat ?? "short",
             )}
             period={period}
             canPrevious={navigation.canNavigatePrevious}
@@ -785,6 +786,7 @@ export function ReportsView({
           }
         >
           <CashflowReportChart
+            dateFormat={preferences.dateFormat ?? "short"}
             report={cashflow}
             normalize={cashflowChoices.normalizeBarHeights ?? true}
             showTrend={cashflowChoices.showTrendLine ?? true}
@@ -826,6 +828,7 @@ export function ReportsView({
           }
         >
           <UnresolvedReportChart
+            dateFormat={preferences.dateFormat ?? "short"}
             report={unresolved}
             normalize={unresolvedChoices.normalizeBarHeights ?? true}
             current={offset === 0}
@@ -867,6 +870,7 @@ export function ReportsView({
           }
         >
           <CategoryReportChart
+            dateFormat={preferences.dateFormat ?? "short"}
             fontScale={preferences.fontScale ?? 1}
             report={categoryReport}
             colors={selected.value.colors}
@@ -897,6 +901,7 @@ export function ReportsView({
           }
           legend={
             <AccountBalanceLegend
+              dateFormat={preferences.dateFormat ?? "short"}
               period={balances}
               accounts={prepared.value.accounts}
               colors={colors}
@@ -910,6 +915,7 @@ export function ReportsView({
           }
         >
           <AccountBalanceChart
+            dateFormat={preferences.dateFormat ?? "short"}
             period={balances}
             hasAccounts={prepared.value.accounts.length > 0}
             currency={currency}
@@ -1204,6 +1210,7 @@ export function ReportsView({
             date: DateUtils.formatDate(
               inspect.focus.date,
               preferences.formatLocale,
+              preferences.dateFormat ?? "short",
             ),
           })}
           onClose={() => {

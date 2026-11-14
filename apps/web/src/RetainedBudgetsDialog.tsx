@@ -128,6 +128,7 @@ function RetainedBudgetsList({ controller, create, onClose }: Props) {
                         budget.deletedAt,
                         preferences.formatLocale,
                         session.timeZone,
+                        preferences.dateFormat ?? "short",
                       ),
                     })}
                   </p>

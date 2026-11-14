@@ -7370,5 +7370,13 @@
   "supabase/migrations/0170_date_format_preferences.sql": {
     "kind": "effect",
     "reason": "Hosted PostgreSQL validates and preserves device-only date format during encrypted capture and explicit restore adoption; exercised through disposable SQL."
+  },
+  "apps/web/tests/date-format-settings.component.test.tsx": {
+    "kind": "test",
+    "reason": "Date-format draft/commit, storage failure retry, translated examples and settings table-of-contents order."
+  },
+  "scripts/browser/date-format-settings.spec.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
   }
 }

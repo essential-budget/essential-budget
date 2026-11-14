@@ -1,5 +1,17 @@
 # Phase 06: Core budgeting and onboarding
 
+The [Date Format settings and presentation](evidence/06.5-date-format-ui.md)
+now preserve the retained card, staged Short/Medium/Long choices, scoped saves and
+translated examples across budgeting screens and encrypted reports. Startup waits
+for the current locale and its settings catalog; accessible native controls retain
+the selected value. **3,332 units**, **298 pure files at four-metric 100%**,
+**1,645 integrations**, **106 components**, **74 distinct browser cases**, **64
+visual pairs** and **twenty mutation smoke cases** pass across the documented runs.
+D1639-D1656 close with original findings and failures retained. Versions are
+**0.0.138 / 0169 / 0170**, backup content version 3 unchanged. **06.5 remains active**:
+implement account timezone, then remaining personal settings and the website/PWA
+track. No whole acceptance row advances; GCP/deferred desktop remain nonblocking.
+
 The [date-format persistence dependency](evidence/06.5-date-format-persistence.md)
 now validates optional short/medium/long device choices and preserves them through
 encrypted capture and explicit recovery adoption. Older omissions stay compatible;
