@@ -1,3 +1,5 @@
+import { NotificationCenter } from "./NotificationCenter.js";
+import { NotificationsPage } from "./NotificationsPage.js";
 import { BalanceChangeToastMount } from "./BalanceChangeToast.js";
 import type { BrowserArchiveMaintenance } from "@essential-budget/platform/browser-archive-maintenance";
 import { ArchiveMaintenanceStatus } from "./ArchiveMaintenanceStatus.js";
@@ -66,53 +68,66 @@ export function App({
         {pwa && <PwaStatus session={pwa} />}
         {maintenance && <ArchiveMaintenanceStatus controller={maintenance} />}
         <IonReactRouter>
-          <BalanceChangeToastMount />
-          <IonRouterOutlet>
-            <Route exact path="/" component={HomePage} />
-            <Route exact path="/groups" component={GroupPage} />
-            <Route exact path="/invitations" component={InvitationsPage} />
-            <Route
-              exact
-              path="/sharing-requests"
-              component={BudgetSharingRequestsPage}
-            />
-            <Route
-              exact
-              path="/budgets/:budgetId/sharing"
-              component={BudgetSharingPage}
-            />
-            <Route
-              exact
-              path="/budgets/:budgetId/accounts"
-              component={AccountsPage}
-            />
-            <Route
-              exact
-              path="/budgets/:budgetId/categories"
-              component={CategoriesPage}
-            />
-            <Route
-              exact
-              path="/budgets/:budgetId/flows"
-              component={FlowsPage}
-            />
-            <Route
-              exact
-              path="/budgets/:budgetId/open"
-              component={BudgetOpenPage}
-            />
-            <Route
-              exact
-              path="/budgets/:budgetId/history"
-              component={HistoryPage}
-            />
-            <Route exact path="/budgets" component={BudgetsPage} />
-            <Route path="/budgets/:budgetId/reports" component={ReportsPage} />
-            <Route path="/budgets/:budgetId/planner" component={PlannerPage} />
-            <Route exact path="/preferences" component={PreferencesPage} />
-            <Route exact path="/user/settings" component={PreferencesPage} />
-            <Redirect to="/" />
-          </IonRouterOutlet>
+          <NotificationCenter pwa={pwa}>
+            <BalanceChangeToastMount />
+            <IonRouterOutlet>
+              <Route exact path="/" component={HomePage} />
+              <Route exact path="/groups" component={GroupPage} />
+              <Route exact path="/invitations" component={InvitationsPage} />
+              <Route
+                exact
+                path="/notifications"
+                component={NotificationsPage}
+              />
+              <Route
+                exact
+                path="/sharing-requests"
+                component={BudgetSharingRequestsPage}
+              />
+              <Route
+                exact
+                path="/budgets/:budgetId/sharing"
+                component={BudgetSharingPage}
+              />
+              <Route
+                exact
+                path="/budgets/:budgetId/accounts"
+                component={AccountsPage}
+              />
+              <Route
+                exact
+                path="/budgets/:budgetId/categories"
+                component={CategoriesPage}
+              />
+              <Route
+                exact
+                path="/budgets/:budgetId/flows"
+                component={FlowsPage}
+              />
+              <Route
+                exact
+                path="/budgets/:budgetId/open"
+                component={BudgetOpenPage}
+              />
+              <Route
+                exact
+                path="/budgets/:budgetId/history"
+                component={HistoryPage}
+              />
+              <Route exact path="/budgets" component={BudgetsPage} />
+              <Route
+                path="/budgets/:budgetId/reports"
+                component={ReportsPage}
+              />
+              <Route
+                path="/budgets/:budgetId/planner"
+                component={PlannerPage}
+              />
+              <Route exact path="/preferences" component={PreferencesPage} />
+              <Route exact path="/user/settings" component={PreferencesPage} />
+              <Redirect to="/" />
+            </IonRouterOutlet>
+          </NotificationCenter>
         </IonReactRouter>
       </IonApp>
     </LocaleProvider>

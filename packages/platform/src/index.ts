@@ -1005,3 +1005,11 @@ export {
   createPersonalNotificationsSession,
   type PersonalNotificationsSession,
 } from "./personal-notifications-session.js";
+export {
+  notificationInboxRequestSchema,
+  notificationReadCommandSchema,
+  notificationReadBatchResult,
+  type NotificationInboxItem,
+  type NotificationReadCommand,
+  type NotificationReadReceipt,
+} from "@essential-budget/core";

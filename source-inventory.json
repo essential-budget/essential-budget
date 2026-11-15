@@ -8126,5 +8126,65 @@
   "packages/platform/tests/personal-notifications-session.integration.test.ts": {
     "kind": "test",
     "reason": "Captured notification composition, lazy observation, current authority, durable recovery and retired-lifetime integration boundaries."
+  },
+  "apps/web/src/NotificationContent.tsx": {
+    "kind": "component",
+    "reason": "Translated presentation of every validated personal notification kind, retained plain text, historical response state and currency-separated bill detail."
+  },
+  "apps/web/tests/notification-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic typed notification snapshots for component and UI lifecycle verification through public exports."
+  },
+  "apps/web/tests/notification-content.component.test.tsx": {
+    "kind": "test",
+    "reason": "English/Spanish notification content, plain-text safety, retained responses, exact currency display and compact detail lifecycle."
+  },
+  "apps/web/src/useNotificationActions.ts": {
+    "kind": "effect",
+    "reason": "Owns notification surface requests, cancellable complete capture, exact writes and explicit original-result recovery."
+  },
+  "apps/web/src/NotificationContext.ts": {
+    "kind": "effect",
+    "reason": "Scopes shared notification presentation and observes the existing page-wide PWA update owner."
+  },
+  "apps/web/src/NotificationRecovery.tsx": {
+    "kind": "component",
+    "reason": "Translated uncertain read recovery, ordered partial outcomes and reviewed conflict dismissal."
+  },
+  "apps/web/src/NotificationSurface.tsx": {
+    "kind": "component",
+    "reason": "Scoped responsive notification history, current invitation consent, current-access navigation and captured read controls."
+  },
+  "apps/web/src/NotificationCenter.tsx": {
+    "kind": "component",
+    "reason": "Authenticated UI lifetime, one global bell modal and lazy observation of the existing notification owner."
+  },
+  "apps/web/src/NotificationBell.tsx": {
+    "kind": "component",
+    "reason": "Scoped notification unread badge including the existing synthesized update notice."
+  },
+  "apps/web/src/NotificationsPage.tsx": {
+    "kind": "component",
+    "reason": "Shared notification route with explicit unavailable and authentication states."
+  },
+  "apps/web/src/home/NotificationHomeCard.tsx": {
+    "kind": "component",
+    "reason": "Current scoped notification preview, bounded visible list and retained total history count."
+  },
+  "apps/web/tests/notification-owner-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Public notification owner with controlled current pages, exact receipts and durable storage for lifecycle components."
+  },
+  "apps/web/tests/notification-actions.component.test.tsx": {
+    "kind": "test",
+    "reason": "Captured multi-page read targets, ordered partial outcomes, explicit original recovery and unmount admission boundaries."
+  },
+  "apps/web/tests/notification-surface.component.test.tsx": {
+    "kind": "test",
+    "reason": "Translated history/error surfaces, current budget access, selection, exact retry, badge lifecycle and synthesized update ownership."
+  },
+  "scripts/browser/notifications.spec.ts": {
+    "kind": "test",
+    "reason": "Built bilingual responsive notification UI with disposable SQL, original bulk recovery, current invitation consent and explicit PWA application."
   }
 }

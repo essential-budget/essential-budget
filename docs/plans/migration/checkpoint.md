@@ -1,5 +1,31 @@
 # Migration session checkpoint
 
+## 07.1 retained notification UI verified; copied joins and identity next (2026-11-15)
+
+Based on `5751cd57`, branch `feature/schedule-timing`. The shared page/bell/Home presentation now
+preserves current history, original read recovery, independent invitation consent and explicit PWA
+application. [Executed evidence](evidence/07.1-notification-ui.md) records twelve notification browser
+cases in Chromium/WebKit, translated layouts and enlarged text, current membership withdrawal,
+held-receipt consent and built-worker/offline behavior. Full static/build, SQL, pure coverage,
+platform, component and mutation smoke gates pass. Frontend **0.0.144**, schemas **0188**, backup
+content 3. D1793-D1813 close with original findings and controls retained. Next unused: **D1814**.
+
+**Exact next action:** complete final formatting/root checks, privacy/link/source/artifact bindings
+and the verified local UI commit, then continue directly to the no-email copied invitation dependency.
+Inspect current identity/bootstrap, invitation storage and hosted boundary contracts before implementing
+expiring single-use instance joins. Distinguish instance administration from budget ownership and
+management authority. Reuse current exact mutation/recovery contracts, keep connection/invitation
+material in validated fragments, and never expose privileged Auth credentials in the browser. Member
+password setup, revocation/expiry/concurrent acceptance, optional email under the same authorization,
+owner-assisted reset and management-authority owner recovery remain required. Do not conflate the
+existing realtime change-hint dispatcher with user notification delivery. Continue Personal/Shared
+transitions and remaining 07.1 work without renewed authorization.
+
+Private evidence: `.local/notification-ui/`. Retire completed one-shot controllers after commit.
+Notification diagnostics remain pending in 12.3; broader preferences and production/delivery remain
+12.1/12.2. No whole acceptance row advances. Preserve website/PWA priority, retained encrypted backups
+after live-budget deletion and nonblocking GCP/deferred desktop status.
+
 ## 07.1 notification browser composition verified; retained UI next (2026-11-15)
 
 Based on `3b08bb92`, branch `feature/schedule-timing`. The optional browser notification capability

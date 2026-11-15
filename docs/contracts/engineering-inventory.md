@@ -1,5 +1,14 @@
 # Engineering inventory
 
+## Retained notification UI in 07.1
+
+Fifteen append-only classifications bring the source inventory to 2,047 entries: shared presentation,
+effectful action/context ownership, synthetic fixtures and component/browser verification. SCSS remains
+under the existing stylesheet gate, outside code-source classification. The unchanged 320-file pure
+scope includes the updated catalogs and reaches all four per-file 100% metrics from 3,929 units/294
+files. All 223 components/31 files pass. Frontend advances once to 0.0.144; schemas 0188 and backup
+content 3 remain unchanged. See [executed evidence](../plans/migration/evidence/07.1-notification-ui.md).
+
 ## Notification browser composition in 07.1
 
 Four classified additions bring the inventory to 2,032 entries: one effectful composition owner,

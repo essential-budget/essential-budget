@@ -1,3 +1,5 @@
+import { NotificationBell } from "../NotificationBell.js";
+import { useNotificationCenter } from "../NotificationContext.js";
 import {
   useEffect,
   useRef,
@@ -51,6 +53,7 @@ export function AppHeader({
 }) {
   const { t } = useTranslation();
   const browser = useBrowserSession();
+  const hasNotifications = useNotificationCenter() !== null;
   const { session, preferences } = useLocaleSession();
   const { navigate } = useNavigation();
   const [showSearch, setShowSearch] = useState(false);
@@ -117,15 +120,15 @@ export function AppHeader({
               "--user-font-scale-factor",
             ),
           ) || 1;
+        const reserved = (hasNotifications ? 132 : 88) * scale;
         setShowSearchButton(
           Boolean(onSearch) &&
-            container.offsetWidth - left.offsetWidth - 88 * scale >=
+            container.offsetWidth - left.offsetWidth - reserved >=
               44 * scale + 8,
         );
-        // Preserve the original visibility budget; the notification slot is added with its feature.
+        // Reserve the mounted notification control before fitting optional actions.
         setShowThemeToggle(
-          container.offsetWidth - left.offsetWidth - 88 * scale >=
-            88 * scale + 8,
+          container.offsetWidth - left.offsetWidth - reserved >= 88 * scale + 8,
         );
       });
     };
@@ -143,7 +146,7 @@ export function AppHeader({
       mutation.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [onSearch]);
+  }, [onSearch, hasNotifications]);
   const toggleTheme = async () => {
     if (operation.current) return;
     const controller = new AbortController();
@@ -211,6 +214,7 @@ export function AppHeader({
             )}
           </div>
           <div className="right-buttons">
+            <NotificationBell />
             {onSearch && showSearchButton && (
               <div className="search-button-wrapper">
                 <IconButton

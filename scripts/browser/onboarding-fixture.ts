@@ -45,6 +45,8 @@ const names = z.enum([
   "fn_budget_mutate",
   "fn_onboarding_complete",
   "fn_timezone_mutate",
+  "fn_notifications_read",
+  "fn_notifications_mark_read",
   "fn_pending_budget_invitations_read",
   "fn_budget_invitation_respond",
   "fn_invitation_blocks_read",

@@ -80,6 +80,10 @@ async function setup(
   language: "en" | "es" = "en",
   mode: "invitations" | "blocks" = "invitations",
   prepare?: (f: ReturnType<typeof personalSharingFixture>) => void,
+  targeted?: Pick<
+    ComponentProps<typeof InvitationsPanel>,
+    "invitationId" | "afterResponse" | "renderPanel"
+  >,
 ) {
   const f = personalSharingFixture();
   prepare?.(f);
@@ -101,7 +105,7 @@ async function setup(
   const view = (key: string) => (
     <LocaleProvider session={locale}>
       {mode === "invitations" ? (
-        <InvitationsPanel key={key} owner={f.owner.invitations} />
+        <InvitationsPanel key={key} owner={f.owner.invitations} {...targeted} />
       ) : (
         <InvitationBlockList key={key} owner={f.owner.blocks} />
       )}
@@ -122,6 +126,60 @@ function confirm() {
     }),
   );
 }
+it("scopes notification consent to the current linked offer and isolates refresh callback failures", async () => {
+  const afterResponse = vi.fn(async () => {
+    throw new Error("Synthetic observation failure");
+  });
+  const f = await setup("en", "invitations", undefined, {
+    invitationId: id(30),
+    afterResponse,
+  });
+  expect(screen.getAllByText("Synthetic response offer")).toHaveLength(1);
+  expect(screen.queryByText("Accept all")).toBeNull();
+  fireEvent.click(screen.getByText("Accept"));
+  confirm();
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  expect(f.writes()).toHaveLength(1);
+  expect(afterResponse).toHaveBeenCalledOnce();
+  expect(f.owner.invitations.getSnapshot().pending).toEqual([]);
+  expect(screen.queryByText("Save refused")).toBeNull();
+});
+it("never grants invitation actions from a historical ID absent from current offers", async () => {
+  const f = await setup("en", "invitations", undefined, {
+    invitationId: id(999),
+  });
+  expect(screen.queryByText("Accept")).toBeNull();
+  expect(screen.queryByText("Decline")).toBeNull();
+  expect(f.writes()).toHaveLength(0);
+});
+
+it("keeps the same current consent when notification presentation is removed or regrouped", async () => {
+  let visible = true;
+  const f = await setup("en", "invitations", undefined, {
+    invitationId: id(30),
+    renderPanel: (panel) => (visible ? <aside>{panel}</aside> : null),
+  });
+  fireEvent.click(screen.getByText("Accept"));
+  expect(screen.getByRole("dialog")).toHaveTextContent(
+    "Synthetic response offer",
+  );
+  visible = false;
+  f.rerender(f.view("first"));
+  expect(screen.queryByText("Accept")).toBeNull();
+  expect(screen.getByRole("dialog")).toHaveTextContent(
+    "Synthetic response offer",
+  );
+  visible = true;
+  f.rerender(f.view("first"));
+  confirm();
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  expect(f.writes()).toHaveLength(1);
+  expect(f.writes()[0]?.request).toMatchObject({
+    invitationId: id(30),
+    expectedRole: "view",
+    expectedVersion: 1,
+  });
+});
 for (const language of ["en", "es"] as const) {
   it(`${language} confirms exactly the role displayed and prevents duplicate dispatch`, async () => {
     const f = await setup(language);

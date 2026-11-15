@@ -24704,3 +24704,110 @@ current-state assertions remain. Runtime hashes are unchanged across these test 
 focused cases, 78 SQL cases and the full gate pass. Inventory retains every prior entry/order and adds
 only four new classifications. Original source copies, type failure, nine-failure graph and reordered
 inventory remain under `.local/notification-browser-session/`. See [executed evidence](../plans/migration/evidence/07.1-notification-browser-session.md).
+
+## D1793: notification bill disclosure retains a stale expanded attribute
+
+The first notification-content graph passes formatting and strict types, then passes 39 component cases and fails compact digest expansion. The visible toggle label changes to Hide bills, but its aria-expanded attribute remains false instead of true. Preserve the original content/test sources and failed graph. Keep the behavioral and accessibility assertions, and make the disclosure control reflect current expansion without remounting it on every toggle.
+
+## D1794: Notification panel navigates before completed modal dismissal
+
+Source review found notification panel navigation calls close and navigate in the same event. React schedules closure while Ionic dismisses asynchronously, so page navigation can occur before the modal finishes releasing its overlay. Preserve the original center and surface. Defer panel destinations until StandardModalLayout reports its completed close; scope pending navigation to the authenticated center lifetime.
+
+## D1795: Notification stylesheet uses an unsupported source classification
+
+Source review found the new stylesheet classified as style in source-inventory.json. The source gate accepts only its defined code classifications and does not inventory SCSS. Preserve the original entry and remove this stale, unsupported classification without changing the source gate or stylesheet coverage.
+
+## D1796: Notification action fixture accesses an unvalidated read request
+
+The first action verification passes formatting, then strict types refuses the new test fixture: its DataAdapter read request is unknown but is accessed without validation; the hook test also imports unused vi. Component tests did not run. Preserve the original fixtures and graph. Parse the request through the public inbox request contract and remove the unused import before repeating unchanged behavioral assertions.
+
+## D1797: Immediate notification control disabled assertions fail
+
+The first surface graph passes strict types and 31 component cases but fails three immediate disabled assertions on Ionic controls: both translated empty mark-all buttons and the applying-update button. Their visible content is present, but disabled reflection is not established at the immediate assertion. Preserve the original source and graph. Check the actual settled control lifecycle without changing runtime, controls, assertions or timeouts; do not label this an application fix without causal evidence.
+
+## D1798: Notification page is absent from shell navigation allowlists
+
+Source review found the mounted /notifications route absent from both the service-worker shell navigation allowlist and the isolated browser static server allowlist. Direct visits and offline shell navigation would not reach the new page. Preserve both original allowlist sources, add only the authorized notification shell route, and exercise direct navigation and the actual built worker.
+
+## D1799: Notification stylesheet fails the approved color function rule
+
+The first full UI graph passes formatting and classifies 2,047 sources, then stops at Stylelint: Notifications.scss uses rgba where the approved rule requires rgb. The browser stage did not run. Preserve the original stylesheet and failed graph; correct the function alias without changing color or the rule.
+
+## D1800: Browser notification seed uses the wrong system message field
+
+While the first static graph was running, source review found the new browser seed stores body, but the strict system notification contract accepts message. Preserve the unexecuted seed source. Correct the synthetic data to the public schema before browser execution; do not weaken stored-content validation.
+
+## D1801: Bill notification label bypasses typed translation
+
+The second full UI graph passes the stylesheet correction and source classification, then the unchanged localization gate refuses a literal colon joining bill budget and flow names in NotificationContent. Browser execution remains unstarted. Preserve the source and failed graph; move the complete presentation pattern into both typed catalogs and keep the static gate unchanged.
+
+## D1802: Home regression still counts the replaced notification placeholder
+
+The third full UI graph passes 218 components and fails the existing Home placeholder count: the test still expects six generic future-feature messages after Notifications now exposes a capability-specific unavailable state outside an authenticated notification center. Preserve the original test and graph. Keep the disabled navigation assertions, expect five remaining generic placeholders, and assert the notification capability message explicitly. No runtime correction is claimed.
+
+## D1803: Home component assertion uses an unsupported role option
+
+The next full graph completes fourteen tasks, then strict types rejects exact in the newly added Testing Library getByRole options. That option belongs to the browser test API; the component role matcher already matches the provided string name exactly. The parallel full component run is interrupted (exit 130), so it is not counted as passing. Preserve original source/graph and remove only the invalid option.
+
+## D1804: Built notification bell and capture lose their mounted UI
+
+The first executed ten-case browser graph passes both invitation consent journeys and fails eight cases. Both languages/engines complete the initial bell click but no notification panel appears; both 205-item captures dispatch zero read commands and lose the visible page. Preserve the exact build, sources, screenshots and traces. Investigate actual mounted ownership and routing with an unchanged-source control before changing runtime; do not retry clicks or enlarge deadlines.
+
+## D1805: Offline notification browser assertion expects the wrong page heading
+
+Both built-worker journeys complete mark-all, retain the synthesized unread update, and reload only after explicit application. Their final offline check expects Essential Budget, while the page correctly retains the Notifications heading and shows a bounded service-unavailable state. Preserve the original graph and source. Assert the actual notification shell and absence of retained financial rows; keep worker/update/write assertions unchanged.
+
+D1804 diagnostic follow-up: Three unchanged-build bell controls reproduce the failure. Fiber/portal inspection shows the open state becomes true while the notification modal host and its captured application portal are disconnected; current page-local modal hosts remain connected. The global modal must wait until the replacement application host commits. Two unchanged-build bulk controls instead show a safe cancellation when initial personal convergence replaces the first history traversal. The page remains visible and recovers its current rows; the white failure screenshot does not establish a runtime page-loss defect. The successful bulk journey must wait for that initial refresh to settle. Preserve both controls, the original claim and the failed graph; add intentional interruption coverage without automatic replay.
+
+## D1806: Notification header geometry query includes a cached page
+
+The lifecycle-corrected graph passes seventeen static/build tasks and 220 components, then six browser cases pass and four translated layout cases stop at the header geometry query. The broad ancestor selector includes both the retained Budgets header and the current Notifications header, producing a strict two-element match. Modal presentation/dismissal, selection and real read-state assertions already pass. Preserve the source/traces and scope geometry to the closest page containing the notification surface; keep the original bounds and assertions.
+
+## D1807: Home unread notification locator omits its sublabel
+
+The scoped browser graph passes root lint/types and eight cases, including both mounted membership-withdrawal/recovery journeys. Four translated layout/Home cases pass geometry, screenshots and modal/navigation/read-state assertions, then time out matching the unread Home label exactly. Ionic combines the notice title and unread sublabel; the previously asserted read notice has no sublabel. Preserve traces and source, target the actual notification item control, and keep the single click, navigation, original write count and deadlines.
+
+## D1808: Notification read reconciliation retires an invitation confirmation
+
+The Home-locator-corrected browser graph passes ten cases and fails both invitation journeys. The confirmation briefly mounts but disappears before its presentation event while the selected notification is acknowledged and reconciled. The existing InvitationsPanel owns its choice/dialog inside a transient history row; regrouping or resetting history can retire that independent consent. Preserve the original runtime/test sources and both traces. Reproduce a held read-receipt interleaving, then keep the existing current-consent controller/dialog outside transient row presentation without changing exact authorization or replay semantics.
+
+## D1809: Home notification badge changes the retained total into an unread count
+
+Read-only retained Home inspection confirms its notification badge counts all retained notices, and Home item navigation does not acknowledge them. The new Home card currently uses unreadCount. Preserve that source and the portable reference hash; restore the current total count plus any synthesized update, while the bell continues to show unread count. Add a component assertion that reading a notice changes the bell but not the Home history total.
+
+D1808 control: Both browsers reproduce loss of an already presented confirmation after the held notification read receipt is released and current history repopulates. The isolated control uses unchanged runtime, the original click/deadline and the same current-consent assertions. Preserve `invitation-control-verification.json`, both traces and original sources.
+
+## D1810: Mutation browser fixture rejects the current notification read
+
+Source review before the broad graph found that the mutation browser fixture rejects the notification read now observed by the mounted center. Preserve the original fixture. Allow only fn_notifications_read through the same authenticated real-SQL boundary and keep the existing unexpected-request assertions; no application behavior or authorization is changed.
+
+## D1811: Existing browser fixtures reject the mounted notification reader
+
+The broad graph passes 78 SQL cases, full 320-file pure coverage and 2,565 platform cases, then the mutation smoke run passes eleven cases and fails all nine recovery cases. The recovery fixture throws while validating the current notification read against its older RPC enum. Source review finds the same omission in the personal-export and budget-backup fixtures. Preserve the failed graph, traces and original fixtures. Admit only fn_notifications_read through each existing authenticated real-SQL boundary; retain unexpected-request assertions and rerun smoke plus all affected fixture consumers.
+
+## D1812: Compact empty bill digests hide their empty state
+
+Source review while the backup/export graph runs finds that a valid zero-bill digest exposes its empty message only inside the expanded-detail branch. Compact presentation suppresses that branch and offers no disclosure button for an empty list, so the explicit empty state is unreachable. Preserve the original content and tests. After the active graph finishes, reproduce both translated compact empty states without changing runtime, then place the empty message outside the optional bill-detail disclosure and retain the existing detail assertions.
+
+## D1813: Personal export fixture omits the existing invitation-block settings read
+
+The affected-consumer graph passes the first ten Chromium backup cases, then personal-export journeys reach their gateway-failure assertion with two rejected fn_invitation_blocks_read calls. Trace inspection confirms the new notification read succeeds. Source hashes show that the mounted invitation-block settings and the export enum omission predate this slice. Preserve the original fixture, trace and source-history binding. Complete the already changed fixture compatibility update by admitting the existing personal settings read through authenticated SQL, without changing application behavior or weakening the empty-failure assertion, then rerun its consumers.
+
+Resolved D1793-D1813 on 2026-11-15. Original findings and failed graphs remain above and under
+`.local/notification-ui/`. Native bill disclosure reflects its expansion state (D1793); bell navigation
+waits for dismissal (D1794). Inventory/style/localization/fixture corrections retain their gates and
+assertions (D1795-D1803). D1797 changes only when the existing disabled assertion observes settled Ionic
+reflection, not application behavior. D1804 controls prove the stale portal host and safe pre-admission
+capture cancellation; they do not prove the initial screenshot's claimed page loss. The modal now waits
+for the committed host, and capture interruption has explicit coverage. D1805-D1807 correct shell and
+cached-page/item queries without loosening bounds, clicks, write assertions or deadlines. Both unchanged
+runtime controls reproduce D1808 after a held read receipt; stable independent consent then passes the
+same interleaving in both engines. D1809 restores the retained Home total while the bell stays unread.
+D1810 allows the current read through the existing authenticated real-SQL smoke fixture. D1811 preserves the eleven-pass/nine-failure smoke run and original recovery, backup and personal-export
+fixtures. Their existing authenticated boundaries now admit the current read, and all affected
+consumer suites pass without changing their assertions. D1812 adds two unchanged-runtime compact
+empty-digest failures, then moves the existing empty message outside disclosure. D1813 preserves the
+export fixture failures and source-history proof of its pre-existing settings-read omission; only
+that authenticated fixture allowlist changes. Both corrected suites pass. All twelve
+notification browser cases, full components and broad gates pass. No unrelated open finding changes.
+See [executed evidence](../plans/migration/evidence/07.1-notification-ui.md).

@@ -57,6 +57,8 @@ const rpcNames = z.enum([
   "fn_session_bootstrap",
   "fn_budgets_read",
   "fn_home_dashboard_read",
+  "fn_notifications_read",
+  "fn_invitation_blocks_read",
   "fn_timezone_mutate",
   "fn_budget_navigation_read",
   "fn_changes_read",

@@ -1,5 +1,18 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [retained notification UI dependency](evidence/07.1-notification-ui.md) now provides the shared
+page, bell and Home card, all fifteen stored content kinds in English/Spanish, captured read actions,
+ordered partial results and original recovery. Current invitation consent survives notification
+refreshes; synthesized PWA updates stay unread until explicitly applied. **Twelve notification browser
+cases**, **18 grid/toolbar regressions**, **38 backup/export regressions**, **223 components/31 files**, **78 SQL cases/three files**,
+**2,565 platform cases/181 files**, **3,929 units/294 files** and **320 pure files at per-file four-metric
+100%** pass, alongside seventeen static/build tasks and twenty mutation smoke cases. D1793-D1813 close
+with original failures and controls retained. Frontend advances to **0.0.144**; schemas **0188** and
+backup content 3 remain unchanged. **07.1 remains active** for invitation delivery, copied single-use
+joins, Personal/Shared transitions and remaining identity lifecycle. Diagnostics remain in 12.3 and
+broader notification delivery/preferences remain in 12.1/12.2. No whole acceptance row advances.
+Website/PWA retains priority; GCP/deferred desktop remain nonblocking.
+
 The [notification browser composition dependency](evidence/07.1-notification-browser-session.md)
 now binds lazy personal history and durable recovery to the authenticated browser lifetime. Observed
 history follows the existing personal convergence path without blocking independent sharing refreshes.
@@ -371,19 +384,14 @@ pass. D1694-D1696 close with failed controls retained. Versions are **0.0.141 /
 scoped durable mutation ownership, invitations, personal/shared transitions and
 retained sharing UI. No whole acceptance row advances; GCP/desktop remain nonblocking.
 
-Status: In progress for website/PWA **07.1 sharing and identity lifecycle**, after
-the [local 06.5 closure review](evidence/06.5-settings-closure.md). The accepted-member
-core/SQL read, scoped read owner and transactional member command dependency are
-verified. Platform transport, scoped journal, current-revision reads and durable
-mutation state ownership, recipient invitation SQL reads and scoped invitation
-transport/state, pending cancellation and budget sharing-list core/SQL are also
-verified, as are list/cancellation transport and the isolated cancellation journal.
-Scoped state owners, issuance/responses, durable reconciliation,
-personal/shared transitions and retained UI composition are next. Existing identity, first-owner and membership
-guards remain the foundation.
-Broader phases 02-06 acceptance, native provisioning and later hosted/release gates
-retain their explicit pending scopes; GCP/deferred desktop do not block website
-continuation. No complete Phase 07 or sharing-UI pass is claimed here.
+Status: In progress for website/PWA **07.1 sharing and identity lifecycle**. Accepted-member
+reads/commands, pending invitation issuance/role/binding/cancellation, recipient consent/private
+blocking, durable recovery, browser composition and retained sharing/notification UI are verified
+within their individual evidence scopes. Invitation delivery, copied expiring single-use joins,
+Personal/Shared transitions and reset/recovery remain. Existing identity, first-owner and membership
+guards are the foundation. Broader phases 02-06 acceptance, native provisioning and later hosted/release
+gates retain their pending scopes. GCP/deferred desktop do not block website continuation. No complete
+Phase 07 or sharing/identity acceptance pass is claimed.
 
 Decisions: L1, L5, L8, L13, L23, L37-L38, L47-L48. Evidence: R1, R3-R4, R8, R33-R35; X6, X14-X15.
 

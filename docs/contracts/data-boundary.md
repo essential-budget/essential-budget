@@ -1,5 +1,13 @@
 # Database and platform data boundary
 
+## Mounted notification boundary in 07.1
+
+The [mounted presentation](notification-inbox.md#mounted-browser-presentation) uses only the existing
+browser notification, invitation, budget and page-wide PWA owners. Historical content never authorizes
+invitation responses or financial access. Captured original reads, uncertain retry, current authority
+loss and scope retirement retain their platform contracts. No schema, provider or backup format changes.
+See [executed evidence](../plans/migration/evidence/07.1-notification-ui.md).
+
 ## Browser notification ownership in 07.1
 
 The [browser ownership contract](notification-inbox.md#browser-notification-ownership) composes the

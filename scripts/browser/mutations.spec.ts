@@ -60,6 +60,7 @@ async function rpc(
     | "fn_budget_navigation_read"
     | "fn_budget_ownership_read"
     | "fn_budget_deletion_read"
+    | "fn_notifications_read"
     | "fn_budget_mutate"
     | "fn_changes_read",
   request: unknown = {},
@@ -165,6 +166,7 @@ async function connect(page: Page, actor = 1) {
         "fn_budget_navigation_read",
         "fn_budget_ownership_read",
         "fn_budget_deletion_read",
+        "fn_notifications_read",
         "fn_budget_mutate",
         "fn_changes_read",
       ].includes(name) ||
@@ -192,6 +194,7 @@ async function connect(page: Page, actor = 1) {
         | "fn_budget_navigation_read"
         | "fn_budget_ownership_read"
         | "fn_budget_deletion_read"
+        | "fn_notifications_read"
         | "fn_budget_mutate"
         | "fn_changes_read",
       request,

@@ -2,6 +2,114 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  notificationsTitle: "Notifications",
+  notificationsUnavailable: "Notifications are not available in this group.",
+  notificationsEmpty: "No notifications yet.",
+  notificationsEmptyHelp: "New notifications will appear here.",
+  notificationsUnread_one: "{{count}} unread notification",
+  notificationsUnread_other: "{{count}} unread notifications",
+  notificationsUnread: "Unread",
+  notificationsEarlier: "Earlier",
+  notificationsOpenPage: "View all notifications",
+  notificationsSelect: "Select a notification to see its details.",
+  notificationsMarkRead: "Mark as read",
+  notificationsMarkAllRead: "Mark all read",
+  notificationsLoadMore: "Load more notifications",
+  notificationsPreparing: "Loading the remaining notifications…",
+  notificationsSaved: "Read state confirmed.",
+  notificationsResults: "Read results",
+  notificationsResultCounts:
+    "Confirmed: {{succeeded}}. Failed: {{failed}}. Unconfirmed: {{uncertain}}.",
+  notificationsResultItem: "{{count}} notifications: {{status}}",
+  notificationsPending_one:
+    "The result of marking {{count}} notification as read is not confirmed.",
+  notificationsPending_other:
+    "The result of marking {{count}} notifications as read is not confirmed.",
+  notificationsReadAction_one: "Mark {{count}} selected notification as read.",
+  notificationsReadAction_other:
+    "Mark {{count}} selected notifications as read.",
+  notificationsRecoveryError:
+    "Saved notification actions could not be read. Check saved actions before making another change.",
+  notificationsCheckSaved: "Check saved actions",
+  notificationsRetryOriginal: "Check original result",
+  notificationsRefreshRequired:
+    "Refresh notifications to see their current state.",
+  notificationsReadConflict:
+    "A selected notification changed. Refresh and review it before making another choice.",
+  notificationsReadPending: "Saving read state…",
+  notificationBudgetInviteTitle: "Budget invitation",
+  notificationInstanceInviteTitle: "Group invitation",
+  notificationBudgetUpdatedTitle: "Budget updated",
+  notificationAccessChangedTitle: "Access changed",
+  notificationAccessRevokedTitle: "Access removed",
+  notificationBudgetDeletedTitle: "Budget deleted",
+  notificationUserLeftTitle: "Member left budget",
+  notificationOwnerDemotedTitle: "Owner access ended",
+  notificationBankReauthTitle: "Bank connection needs attention",
+  notificationBankRestoredTitle: "Bank connection restored",
+  notificationPriceLowTitle: "Lower receipt price",
+  notificationAnnualRecapTitle: "Annual receipt recap",
+  notificationAccountRemovalTitle: "Account removal notice",
+  notificationDigestTitle: "Bills due",
+  notificationSystemTitle: "Announcement",
+  notificationSystemMessage: "You have a new notification.",
+  notificationBudgetInviteMessage: "{{actor}} invited you to {{budget}}.",
+  notificationInstanceInviteMessage:
+    "{{actor}} invited you to the group {{group}}.",
+  notificationHistoricalRole: "Permission in this notice: {{role}}.",
+  notificationPreviousRole: "Previous permission: {{role}}.",
+  notificationCurrentConsent:
+    "Review the current invitation before responding.",
+  notificationInvitationUnavailable:
+    "This invitation is no longer pending or available to this account.",
+  notificationAdministrator: "Administrator",
+  notificationMember: "Member",
+  notificationBudgetUpdatedMessage: "{{actor}} updated {{budget}}.",
+  notificationAccessChangedMessage:
+    "{{actor}} changed your access to {{budget}}.",
+  notificationAccessRevokedMessage:
+    "{{actor}} removed your access to {{budget}}.",
+  notificationBudgetDeletedMessage: "{{actor}} deleted {{budget}}.",
+  notificationUserLeftMessage: "{{actor}} left {{budget}}.",
+  notificationOwnerDemotedMessage: "Your owner access to {{budget}} ended.",
+  notificationChangedBy: "Changed by {{actor}}.",
+  notificationBankLogin: "Sign in again to reconnect {{institution}}.",
+  notificationBankPermission: "Permission for {{institution}} was revoked.",
+  notificationBankEnded: "The connection to {{institution}} ended.",
+  notificationBankRestoredMessage:
+    "The connection to {{institution}} was restored.",
+  notificationPriceLowMessage: "{{product}} was found for {{amount}}.",
+  notificationStore: "Store: {{store}}",
+  notificationBudget: "Budget: {{budget}}",
+  notificationAnnualRecapMessage: "Your receipt recap for {{year}} is ready.",
+  notificationReceiptsScanned_one: "{{count}} receipt scanned.",
+  notificationReceiptsScanned_other: "{{count}} receipts scanned.",
+  notificationAccountRemovalMessage_one:
+    "This account is scheduled for removal after a {{count}}-day grace period.",
+  notificationAccountRemovalMessage_other:
+    "This account is scheduled for removal after a {{count}}-day grace period.",
+  notificationDigestDate: "Prepared for {{date}}",
+  notificationDigestWindow_one: "Includes bills due within {{count}} day.",
+  notificationDigestWindow_other: "Includes bills due within {{count}} days.",
+  notificationBillDue: "Due {{date}}",
+  notificationTotals: "Totals by currency",
+  notificationBillName: "{{budget}}: {{flow}}",
+  notificationNoBills: "No bills in this notice.",
+  notificationAccepted: "Accepted",
+  notificationDeclined: "Declined",
+  notificationDeclinedBlocked: "Declined and inviter blocked",
+  notificationResponded: "Responded",
+  notificationOpenBudget: "Open budget",
+  notificationHistoricalBudget:
+    "This notice does not provide current access to the budget.",
+  notificationUpdateTitle: "Application update ready",
+  notificationUpdateHelp:
+    "Save your changes before applying the update. This notice stays unread until the update is applied.",
+  notificationApplyUpdate: "Apply update",
+  notificationApplyingUpdate: "Applying update…",
+  notificationShowBills: "Show bills",
+  notificationHideBills: "Hide bills",
+
   budgetSharingTitle: "Budget sharing",
   budgetSharingOpen: "Sharing",
   budgetSharingBudgetUnavailable: "Budget no longer available",
@@ -1543,6 +1651,117 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  notificationsTitle: "Notificaciones",
+  notificationsUnavailable:
+    "Las notificaciones no están disponibles en este grupo.",
+  notificationsEmpty: "Aún no hay notificaciones.",
+  notificationsEmptyHelp: "Las nuevas notificaciones aparecerán aquí.",
+  notificationsUnread_one: "{{count}} notificación sin leer",
+  notificationsUnread_other: "{{count}} notificaciones sin leer",
+  notificationsUnread: "Sin leer",
+  notificationsEarlier: "Anteriores",
+  notificationsOpenPage: "Ver todas las notificaciones",
+  notificationsSelect: "Selecciona una notificación para ver sus detalles.",
+  notificationsMarkRead: "Marcar como leída",
+  notificationsMarkAllRead: "Marcar todas como leídas",
+  notificationsLoadMore: "Cargar más notificaciones",
+  notificationsPreparing: "Cargando las notificaciones restantes…",
+  notificationsSaved: "Estado de lectura confirmado.",
+  notificationsResults: "Resultados de lectura",
+  notificationsResultCounts:
+    "Confirmadas: {{succeeded}}. Fallidas: {{failed}}. Sin confirmar: {{uncertain}}.",
+  notificationsResultItem: "{{count}} notificaciones: {{status}}",
+  notificationsPending_one:
+    "No se ha confirmado el resultado de marcar {{count}} notificación como leída.",
+  notificationsPending_other:
+    "No se ha confirmado el resultado de marcar {{count}} notificaciones como leídas.",
+  notificationsReadAction_one:
+    "Marcar {{count}} notificación seleccionada como leída.",
+  notificationsReadAction_other:
+    "Marcar {{count}} notificaciones seleccionadas como leídas.",
+  notificationsRecoveryError:
+    "No se pudieron leer las acciones guardadas de notificaciones. Revísalas antes de hacer otro cambio.",
+  notificationsCheckSaved: "Revisar acciones guardadas",
+  notificationsRetryOriginal: "Comprobar resultado original",
+  notificationsRefreshRequired:
+    "Actualiza las notificaciones para ver su estado actual.",
+  notificationsReadConflict:
+    "Una notificación seleccionada cambió. Actualízala y revísala antes de elegir otra acción.",
+  notificationsReadPending: "Guardando estado de lectura…",
+  notificationBudgetInviteTitle: "Invitación a un presupuesto",
+  notificationInstanceInviteTitle: "Invitación a un grupo",
+  notificationBudgetUpdatedTitle: "Presupuesto actualizado",
+  notificationAccessChangedTitle: "Acceso modificado",
+  notificationAccessRevokedTitle: "Acceso eliminado",
+  notificationBudgetDeletedTitle: "Presupuesto eliminado",
+  notificationUserLeftTitle: "Un miembro dejó el presupuesto",
+  notificationOwnerDemotedTitle: "Terminó el acceso de propietario",
+  notificationBankReauthTitle: "La conexión bancaria requiere atención",
+  notificationBankRestoredTitle: "Conexión bancaria restablecida",
+  notificationPriceLowTitle: "Precio más bajo en un recibo",
+  notificationAnnualRecapTitle: "Resumen anual de recibos",
+  notificationAccountRemovalTitle: "Aviso de eliminación de cuenta",
+  notificationDigestTitle: "Facturas por vencer",
+  notificationSystemTitle: "Anuncio",
+  notificationSystemMessage: "Tienes una nueva notificación.",
+  notificationBudgetInviteMessage: "{{actor}} te invitó a {{budget}}.",
+  notificationInstanceInviteMessage: "{{actor}} te invitó al grupo {{group}}.",
+  notificationHistoricalRole: "Permiso indicado en este aviso: {{role}}.",
+  notificationPreviousRole: "Permiso anterior: {{role}}.",
+  notificationCurrentConsent: "Revisa la invitación actual antes de responder.",
+  notificationInvitationUnavailable:
+    "Esta invitación ya no está pendiente o no está disponible para esta cuenta.",
+  notificationAdministrator: "Administrador",
+  notificationMember: "Miembro",
+  notificationBudgetUpdatedMessage: "{{actor}} actualizó {{budget}}.",
+  notificationAccessChangedMessage: "{{actor}} cambió tu acceso a {{budget}}.",
+  notificationAccessRevokedMessage: "{{actor}} eliminó tu acceso a {{budget}}.",
+  notificationBudgetDeletedMessage: "{{actor}} eliminó {{budget}}.",
+  notificationUserLeftMessage: "{{actor}} dejó {{budget}}.",
+  notificationOwnerDemotedMessage:
+    "Terminó tu acceso de propietario a {{budget}}.",
+  notificationChangedBy: "Modificado por {{actor}}.",
+  notificationBankLogin:
+    "Vuelve a iniciar sesión para reconectar {{institution}}.",
+  notificationBankPermission: "Se revocó el permiso para {{institution}}.",
+  notificationBankEnded: "Terminó la conexión con {{institution}}.",
+  notificationBankRestoredMessage:
+    "Se restableció la conexión con {{institution}}.",
+  notificationPriceLowMessage: "Se encontró {{product}} por {{amount}}.",
+  notificationStore: "Tienda: {{store}}",
+  notificationBudget: "Presupuesto: {{budget}}",
+  notificationAnnualRecapMessage:
+    "Tu resumen de recibos de {{year}} está listo.",
+  notificationReceiptsScanned_one: "{{count}} recibo analizado.",
+  notificationReceiptsScanned_other: "{{count}} recibos analizados.",
+  notificationAccountRemovalMessage_one:
+    "Esta cuenta está programada para eliminarse después de un período de gracia de {{count}} día.",
+  notificationAccountRemovalMessage_other:
+    "Esta cuenta está programada para eliminarse después de un período de gracia de {{count}} días.",
+  notificationDigestDate: "Preparado para {{date}}",
+  notificationDigestWindow_one:
+    "Incluye facturas que vencen dentro de {{count}} día.",
+  notificationDigestWindow_other:
+    "Incluye facturas que vencen dentro de {{count}} días.",
+  notificationBillDue: "Vence el {{date}}",
+  notificationTotals: "Totales por moneda",
+  notificationBillName: "{{budget}}: {{flow}}",
+  notificationNoBills: "Este aviso no incluye facturas.",
+  notificationAccepted: "Aceptada",
+  notificationDeclined: "Rechazada",
+  notificationDeclinedBlocked: "Rechazada y remitente bloqueado",
+  notificationResponded: "Respondida",
+  notificationOpenBudget: "Abrir presupuesto",
+  notificationHistoricalBudget:
+    "Este aviso no proporciona acceso actual al presupuesto.",
+  notificationUpdateTitle: "Actualización de la aplicación disponible",
+  notificationUpdateHelp:
+    "Guarda tus cambios antes de aplicar la actualización. Este aviso seguirá sin leerse hasta que se aplique la actualización.",
+  notificationApplyUpdate: "Aplicar actualización",
+  notificationApplyingUpdate: "Aplicando actualización…",
+  notificationShowBills: "Mostrar facturas",
+  notificationHideBills: "Ocultar facturas",
+
   budgetSharingTitle: "Compartir presupuesto",
   budgetSharingOpen: "Compartir",
   budgetSharingBudgetUnavailable: "Presupuesto no disponible",

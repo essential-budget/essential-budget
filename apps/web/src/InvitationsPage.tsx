@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import { IonButton, IonContent, IonPage } from "@ionic/react";
 import { useTranslation } from "react-i18next";
 import {
@@ -34,10 +40,29 @@ type Choice = {
 
 export function InvitationsPanel({
   owner,
+  invitationId,
+  afterResponse,
+  renderPanel,
 }: {
   owner: PersonalSharingSession["invitations"];
+  invitationId?: string;
+  afterResponse?: () => Promise<void>;
+  renderPanel?: (panel: ReactNode) => ReactNode;
 }) {
   const state = useSyncExternalStore(owner.subscribe, owner.getSnapshot);
+  const rows = invitationId
+    ? state.rows.filter((row) => row.id === invitationId)
+    : state.rows;
+  const pending = invitationId
+    ? state.pending.filter(
+        (entry) => entry.command.invitationId === invitationId,
+      )
+    : state.pending;
+  const conflicts = invitationId
+    ? state.conflicts.filter(
+        (entry) => entry.command.invitationId === invitationId,
+      )
+    : state.conflicts;
   const { t } = useTranslation();
   const { request } = useApiRequest();
   const mounted = useRef(true),
@@ -158,6 +183,9 @@ export function InvitationsPanel({
         });
       }
     } finally {
+      void Promise.resolve()
+        .then(() => afterResponse?.())
+        .catch(() => {});
       operation.current = false;
       if (mounted.current && !owner.getSnapshot().closed) {
         setBusy(false);
@@ -195,28 +223,35 @@ export function InvitationsPanel({
         onError: (error) => setFailure(error),
       });
     } finally {
+      void Promise.resolve()
+        .then(() => afterResponse?.())
+        .catch(() => {});
       operation.current = false;
       if (mounted.current && !owner.getSnapshot().closed) setBusy(false);
     }
   }
-  return (
+  const panel = (
     <section className="sharing-shell" aria-label={t("invitationsTitle")}>
       <p>{t("invitationsHelp")}</p>
       <div className="sharing-actions">
-        <IonButton
-          disabled={!canWrite || state.rows.length === 0}
-          onClick={() => choose(state.rows, "accept", false, true)}
-        >
-          {t("invitationsAcceptAll")}
-        </IonButton>
-        <IonButton
-          fill="outline"
-          color="medium"
-          disabled={!canWrite || state.rows.length === 0}
-          onClick={() => choose(state.rows, "decline", false, true)}
-        >
-          {t("invitationsDeclineAll")}
-        </IonButton>
+        {!invitationId && (
+          <>
+            <IonButton
+              disabled={!canWrite || rows.length === 0}
+              onClick={() => choose(rows, "accept", false, true)}
+            >
+              {t("invitationsAcceptAll")}
+            </IonButton>
+            <IonButton
+              fill="outline"
+              color="medium"
+              disabled={!canWrite || rows.length === 0}
+              onClick={() => choose(rows, "decline", false, true)}
+            >
+              {t("invitationsDeclineAll")}
+            </IonButton>
+          </>
+        )}
         <IonButton
           fill="clear"
           disabled={waiting || state.refreshing}
@@ -248,13 +283,13 @@ export function InvitationsPanel({
           void retry(id);
         }}
         dismiss={owner.dismissConflict}
-        pending={state.pending.map((entry) => ({
+        pending={pending.map((entry) => ({
           requestId: entry.command.requestId,
           status: entry.status,
           description: describe(entry.command),
           ...(entry.retryError ? { retryError: entry.retryError } : {}),
         }))}
-        conflicts={state.conflicts.map((entry) => ({
+        conflicts={conflicts.map((entry) => ({
           requestId: entry.command.requestId,
           description: describe(entry.command),
           error: entry.error,
@@ -296,10 +331,18 @@ export function InvitationsPanel({
         </section>
       )}
       {state.status === "ready" &&
-        state.rows.length === 0 &&
-        state.pending.length === 0 && <p>{t("invitationsEmpty")}</p>}
+        rows.length === 0 &&
+        pending.length === 0 && (
+          <p>
+            {t(
+              invitationId
+                ? "notificationInvitationUnavailable"
+                : "invitationsEmpty",
+            )}
+          </p>
+        )}
       <div className="sharing-invitations">
-        {state.rows.map((row) => (
+        {rows.map((row) => (
           <article
             className="sharing-invitation"
             key={row.id}
@@ -340,6 +383,11 @@ export function InvitationsPanel({
           </article>
         ))}
       </div>
+    </section>
+  );
+  return (
+    <>
+      {renderPanel ? renderPanel(panel) : panel}
       <StandardModalLayout
         isOpen={choice !== null}
         onClose={() => setChoice(null)}
@@ -365,7 +413,7 @@ export function InvitationsPanel({
         ))}
         {changed && <p role="alert">{t("sharingOfferChanged")}</p>}
       </StandardModalLayout>
-    </section>
+    </>
   );
 }
 

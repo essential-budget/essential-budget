@@ -149,7 +149,14 @@ it("mounts seven retained cards with one aggregate read, current budget labels a
   expect(receipts).toBeDisabled();
   expect(
     screen.getAllByText("This feature will be available in a future update."),
-  ).toHaveLength(6);
+  ).toHaveLength(5);
+  const notifications = screen.getByRole("button", {
+    name: "Notifications",
+  });
+  expect(notifications).toBeDisabled();
+  expect(notifications.closest(".home-card")).toHaveTextContent(
+    "Notifications are not available in this group.",
+  );
 });
 it("opens the saved supported destination and falls back without overwriting a later-feature preference", async () => {
   const f = await setup();

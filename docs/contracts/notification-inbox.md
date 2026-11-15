@@ -7,8 +7,9 @@ serves immutable pages through the authenticated DataAdapter. See [reader eviden
 [Read-command SQL evidence](../plans/migration/evidence/07.1-notification-read-commands.md) covers
 exact personal acknowledgements. [Command platform evidence](../plans/migration/evidence/07.1-notification-read-platform.md)
 covers authenticated mutations and durable recovery. [Scoped action evidence](../plans/migration/evidence/07.1-notification-read-state.md)
-adds exact optimistic display and current reconciliation. Captured bulk actions, retained full
-notification UI/composition and outbound delivery remain the next dependencies.
+adds exact optimistic display and current reconciliation. Captured bulk actions, browser composition
+and retained mounted UI are verified below. Outbound delivery and diagnostics remain separate later
+requirements; full notification acceptance is not claimed.
 
 ## History and authority
 
@@ -73,8 +74,7 @@ no stored-data shape or recovery format changes in this dependency.
 
 The existing realtime delivery dispatcher publishes change hints. User notification
 delivery remains separate and must recheck live authority, recipient preferences,
-private blocking and optional channel configuration before sending. Captured bulk actions,
-retained UI, and outbound delivery remain required
+private blocking and optional channel configuration before sending. Captured bulk actions and retained UI are verified below. Outbound delivery remains required
 before complete notification acceptance.
 
 ## Platform read boundary
@@ -94,7 +94,7 @@ old read and release admission and timers. A retry must be explicit.
 Local adapter dispatch and both deferred native transports return capability unavailable before
 credential retrieval or IPC. Shared local SQL validation is separate from packaged native
 integration. Current pages do not mark anything read, authorize invitation responses or grant
-access to historical budgets. Read state, authenticated commands and scoped writes are verified; captured bulk actions and UI remain subsequent dependencies.
+access to historical budgets. Read state, authenticated commands and scoped writes are verified; captured bulk actions and mounted UI are verified below.
 
 ## Scoped private history
 
@@ -152,7 +152,7 @@ that request ID are refused. Current authority is checked before replay. Receipt
 after row cleanup and never restore later-removed access. Account deletion removes personal history,
 retains committed mutation receipts and denies subsequent replay by the deleted identity.
 
-The platform mutation, durable journal and scoped action owner are verified below; captured bulk actions are verified below and mounted UI integration remains pending.
+The platform mutation, durable journal and scoped action owner are verified below; captured bulk actions and mounted UI are verified below.
 The SQL command changes no stored row shape or backup format; backup content remains version 3.
 
 ## Read-command transport and recovery journal
@@ -182,7 +182,7 @@ accepts only a validated request ID and is explicit after a trusted acknowledgem
 
 Actual SQL recovery leaves later content versions and newly arrived unread notices intact. Current
 session, membership and identity checks still precede replay; an inaccessible historical receipt
-does not justify deleting uncertain intent. The scoped owner is verified below; captured bulk actions are verified below and browser composition is verified below; mounted UI remains the next dependency.
+does not justify deleting uncertain intent. The scoped owner is verified below; captured bulk actions are verified below and browser composition is verified below; mounted UI is verified below.
 
 ## Scoped read actions
 
@@ -213,7 +213,7 @@ Clearing a ready inbox enters loading, including between queued writes. Parent a
 retires effects, clears private memory and leaves uncertain durable records intact. Reentrant ready
 subscribers, abort callbacks and journal callbacks cannot overwrite closed or newer state.
 
-Captured bulk orchestration is verified below; browser composition is verified below and retained UI remains required. Synthesized update
+Captured bulk orchestration is verified below; browser composition is verified below and retained UI is verified below. Synthesized update
 notices do not participate in persisted read commands; they remain unread until the update applies.
 
 ## Captured read batches
@@ -266,5 +266,42 @@ alongside independent sharing work. Notification errors cannot prevent that shar
 starting. All outcomes settle before the convergence clock advances or reports failure.
 
 Acknowledging history does not respond to invitations, grant budget access or change navigation.
-Current invitation consent and financial readers remain independent. Mounted translated notification
-surfaces, synthesized PWA updates and delivery remain subsequent work.
+Current invitation consent and financial readers remain independent. Mounted translated surfaces and synthesized PWA updates are verified below; outbound delivery remains required.
+
+## Mounted browser presentation
+
+The authenticated `NotificationCenter` observes the existing optional owner after the current
+application host commits. Its global bell dialog uses `StandardModalLayout`; queued destinations
+navigate only after dismissal. Context and selection are scoped to connection, generation, instance
+and user. Sign-out/current authority loss retires mounted private history while durable unknown
+requests remain recoverable only in their original scope. The browser capability itself remains lazy.
+
+The page, bell and Home share validated content and current counts. The bell counts unread notices;
+Home counts all retained notices and previews at most five stored rows, with the full page reachable.
+The preview bound does not cap history. Default wide selection and Home navigation do not acknowledge
+a notice. Explicit list selection can mark the current unread version. Compact layouts expand inline;
+wide layouts use list/detail columns after measuring the mounted container. English/Spanish copy,
+locale dates and exact minor-unit currency formatting cover all fifteen stored kinds. Stored text is
+rendered as plain text. Bill digests keep currencies separate and provide accessible disclosure.
+
+Mark-all first completes one consistent traversal and captures original unread IDs/versions. Surface
+retirement or a superseding refresh cancels capture before admission. Admitted batches remain owned by
+the browser session and retain ordered committed, failed and uncertain target counts across page
+restarts. Later arrivals are excluded. Recovery retries only the stored original command; no read,
+reload or UI remount automatically replays an uncertain write. Errors and denied state are distinct
+from authorized empty history, with explicit bounded refresh paths.
+
+Invitation actions use the current invitation owner and exact consent independently of historical
+notification payloads. Its controller/dialog stays mounted outside transient row presentation, so
+read acknowledgement, regrouping or a history refresh cannot erase an open confirmation. Current offer
+changes still invalidate consent. Historical budget links show navigation only when the current budget
+reader supplies access; stored IDs and read receipts never grant financial rights.
+
+The existing page-wide PWA owner supplies one synthesized update notice. It remains unread until
+explicit application, is excluded from every persisted read command and adds one to both visible
+counts. This UI creates no second service-worker owner and no implicit reload. The actual built worker
+serves the notification shell offline without retaining financial history in its cache.
+
+Phase 12.3 still owns the redacted diagnostics/error-log surface. Full notification preferences,
+production and outbound delivery retain their 12.1/12.2 requirements; this UI does not complete them.
+See [executed UI evidence](../plans/migration/evidence/07.1-notification-ui.md).

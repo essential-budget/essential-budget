@@ -1,3 +1,4 @@
+import { NotificationHomeCard } from "./NotificationHomeCard.js";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -10,7 +11,6 @@ import {
   restaurantOutline,
   colorPaletteOutline,
   brushOutline,
-  notificationsOutline,
 } from "ionicons/icons";
 import {
   errorTranslationKey,
@@ -223,17 +223,7 @@ export function ReadyHome({
         disabledMessage={later}
         {...error}
       />
-      <HomeCard
-        title={t("homeNotifications")}
-        icon={notificationsOutline}
-        items={[]}
-        emptyTitle={t("homeNotifications")}
-        emptyMessage={t("homeNotificationsHelp")}
-        ariaLabel={t("homeNotifications")}
-        onItemClick={noAction}
-        onHeaderClick={noAction}
-        disabledMessage={later}
-      />
+      <NotificationHomeCard />
       {active && settings && (
         <BudgetClickSettingsModal onClose={() => setSettings(false)} />
       )}

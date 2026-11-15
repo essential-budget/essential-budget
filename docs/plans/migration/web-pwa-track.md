@@ -1,5 +1,18 @@
 # Website and PWA execution track
 
+The [retained notification UI dependency](evidence/07.1-notification-ui.md) now provides the shared
+page, bell and Home card, all fifteen stored content kinds in English/Spanish, captured read actions,
+ordered partial results and original recovery. Current invitation consent survives notification
+refreshes; synthesized PWA updates stay unread until explicitly applied. **Twelve notification browser
+cases**, **18 grid/toolbar regressions**, **38 backup/export regressions**, **223 components/31 files**, **78 SQL cases/three files**,
+**2,565 platform cases/181 files**, **3,929 units/294 files** and **320 pure files at per-file four-metric
+100%** pass, alongside seventeen static/build tasks and twenty mutation smoke cases. D1793-D1813 close
+with original failures and controls retained. Frontend advances to **0.0.144**; schemas **0188** and
+backup content 3 remain unchanged. **07.1 remains active** for invitation delivery, copied single-use
+joins, Personal/Shared transitions and remaining identity lifecycle. Diagnostics remain in 12.3 and
+broader notification delivery/preferences remain in 12.1/12.2. No whole acceptance row advances.
+Website/PWA retains priority; GCP/deferred desktop remain nonblocking.
+
 The [notification browser composition dependency](evidence/07.1-notification-browser-session.md)
 now binds lazy personal history and durable recovery to the authenticated browser lifetime. Observed
 history follows the existing personal convergence path without blocking independent sharing refreshes.

@@ -52,6 +52,7 @@ const publicNames = z.enum([
   "fn_onboarding_complete",
   "fn_budgets_read",
   "fn_home_dashboard_read",
+  "fn_notifications_read",
   "fn_budget_deletion_read",
   "fn_budget_mutate",
   "fn_retained_budgets_read",
