@@ -362,3 +362,4 @@ export * from "./budget-invitation-bind.js";
 export * from "./budget-invitation-response.js";
 export * from "./budget-invitation-response-state.js";
 export * from "./budget-invitation-response-batch.js";
+export * from "./notification-inbox.js";

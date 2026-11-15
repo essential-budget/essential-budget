@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## 07.1 notification inbox reader verified; platform integration next (2026-11-15)
+
+Based on `4f19c6cd`, branch `feature/schedule-timing`. The reader now supplies strict personal
+history/page contracts, shared authenticated SQL and existing payload validators on both database
+runtimes. Frontend **0.0.143**, both generated schemas **0187**, backup content 3 unchanged.
+[Executed evidence](evidence/07.1-notification-inbox-read.md) records **167 SQL cases/seven files**,
+3,824 units/290 files, 316 pure TypeScript files at four-metric 100%, 2,386 platform cases/173 files,
+162 components/28 files, seventeen static/build tasks and twenty mutation smoke cases.
+D1775-D1778 close with original findings, failed graphs and baseline/current probes preserved.
+The developer approved D1777's test-only correction; the exact-outcome assertion passes under
+both isolation levels. Do not ask again for that authorization. Next unused defect: **D1779**.
+
+**Exact next action:** add a notification inbox read operation to the core data-operation contract,
+the browser hosted RPC policy and shared DataAdapter. Bind each response to the original cursor,
+expected personal revision and current authenticated actor. Verify malformed/cross-account replies,
+revoked or replaced sessions, aborts and transport failures through the existing boundaries.
+Keep deferred native protocols explicitly unavailable; local SQL evidence does not authorize a
+claim of packaged desktop integration. Add actual disposable SQL coverage through the adapter.
+After its verified slice, implement the scoped notification owner, idempotent read-state commands
+and retained full notification UI. Existing pending-offer identity/role/version consent remains
+authoritative. Continue delivery, Personal/Shared transitions, copied expiring joins and separate
+reset/recovery in dependency order, preserving website/PWA priority.
+
+Current reads derive the actor, require active instance membership, validate every retained
+content kind and separate historical identities from current access. Continuation requires the
+same personal revision and an owned exact cursor. Indexed pages bound bytes without limiting total
+history. Reading creates no grant, delivery or read-state mutation. Local SQL and synthetic hosted
+Auth fixtures do not establish packaged desktop or managed-service acceptance. No whole acceptance
+row advances. Retain encrypted backups after live budget deletion; GCP/deferred desktop remain
+nonblocking. Private evidence: `.local/notification-inbox-read/`. Bind exact reviewed source and
+retire completed one-shot controllers after the local commit, then proceed directly to the next
+slice without renewed authorization.
+
 ## 07.1 budget sharing controls verified; sharing lifecycle continues (2026-11-15)
 
 Based on **aaf0282b**, branch **feature/schedule-timing**. Active phase remains **07.1 sharing

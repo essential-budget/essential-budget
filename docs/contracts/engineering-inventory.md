@@ -1,5 +1,15 @@
 # Engineering inventory
 
+## Notification inbox reader in 07.1
+
+Four classified additions bring the inventory to 2,005 entries: one pure contract module, its
+unit suite, the SQL migration and its database suite. All prior classifications remain intact.
+The pure scope grows to 316 files, each at 100% statements, branches, functions and lines from
+3,824 unit cases. Shared 0187 reuses existing payload validators and adds authenticated bounded
+history reads; generated local/hosted catalogs reflect the actual schemas. No dependency, UI
+version or backup-format change is introduced. D1777 now checks exact recorded race outcomes,
+with the original failure retained. All 167 SQL regression cases pass. See [executed evidence](../plans/migration/evidence/07.1-notification-inbox-read.md).
+
 ## Budget sharing controls and recovery in 07.1
 
 Thirteen classified source/test additions bring the inventory to 2,001 entries. Six React

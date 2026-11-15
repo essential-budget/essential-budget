@@ -1,5 +1,14 @@
 # Database and platform data boundary
 
+## Notification history reader in 07.1
+
+The [notification inbox contract](notification-inbox.md) adds a strict personal history/page schema
+and shared authenticated SQL reader. Actor/cursor/revision binding rejects cross-account or mixed
+pages; validated historical snapshots never authorize current resource navigation or invitations.
+The reader is not yet exposed through DataAdapter or mounted in the UI. Transport and scoped-state
+integration are the next dependency. All 167 SQL regression cases now pass with D1777 resolved; see
+[actual evidence](../plans/migration/evidence/07.1-notification-inbox-read.md).
+
 ## Mounted budget sharing and recovery in 07.1
 
 Sharing routes use the optional durable browser capability through platform exports. Independent

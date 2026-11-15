@@ -654,11 +654,13 @@ describe.each(["READ COMMITTED", "REPEATABLE READ"] as const)(
         (SELECT count(*) FROM public.access_audit WHERE action='decline'));`),
         );
         if (kind === "account") {
-          expect([
-            [0, 0, 0, 0, 0],
-            [0, 0, 0, 1, 0],
-            [1, 1, 1, 1, 0],
-          ]).toContainEqual(state);
+          const accepted = results[0] === "committed";
+          const deleted = results[1] === "committed";
+          expect(state).toEqual(
+            accepted
+              ? [deleted ? 0 : 1, deleted ? 0 : 1, 1, 1, 0]
+              : [0, 0, 0, 0, 0],
+          );
         } else if (kind === "block") {
           expect([
             [0, 0, 1, 0, 1],

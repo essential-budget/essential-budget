@@ -3283,6 +3283,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_notifications_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_occurrence_batch: {
         Args: {
           request: DatabaseJson | null;

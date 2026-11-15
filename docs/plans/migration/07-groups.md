@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [notification inbox reader dependency](evidence/07.1-notification-inbox-read.md) now
+provides strict personal history and authenticated bounded SQL pages. **167 SQL cases across
+seven files**, **3,824 units**, **316 pure TypeScript files at per-file four-metric 100%**,
+**2,386 platform cases**, **162 components**, seventeen static/build tasks and twenty mutation
+smoke cases pass. D1775-D1778 close with original failures retained. D1777's pre-existing race
+assertion now binds exact recorded outcomes, preserving committed receipts after account deletion.
+Frontend remains **0.0.143**, both generated schemas are **0187**, backup content 3 unchanged.
+**07.1 remains active** for notification transport/state, read commands, retained UI, delivery and
+the remaining sharing/identity lifecycle. No whole acceptance row advances; website/PWA retains
+priority and GCP/deferred desktop remain nonblocking.
+
 The [budget sharing UI dependency](evidence/07.1-budget-sharing-ui.md) now provides
 translated member controls, named invitations, explicit linking, cancellation, visibility and
 recovery for budgets no longer accessible. Exact consent and current owner protections remain

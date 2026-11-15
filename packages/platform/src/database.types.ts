@@ -495,6 +495,25 @@ export type Database = {
         Args: Record<string, never>;
         Returns: string | null;
       };
+      fn_notification_digest_valid: {
+        Args: {
+          value: DatabaseJson | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_notification_notice_valid: {
+        Args: {
+          kind: string | null;
+          value: DatabaseJson | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_notification_system_valid: {
+        Args: {
+          value: DatabaseJson | null;
+        };
+        Returns: boolean | null;
+      };
       fn_occurrence_batch_input: {
         Args: {
           request: DatabaseJson | null;
@@ -2002,6 +2021,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_job_yield: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_notifications_read: {
         Args: {
           request: DatabaseJson | null;
         };

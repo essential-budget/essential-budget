@@ -8002,5 +8002,21 @@
   "apps/web/tests/budget-sharing-lifetimes.component.test.tsx": {
     "kind": "test",
     "reason": "Actual browser lifetime retires private sharing forms and preserves original durable recovery"
+  },
+  "packages/core/src/notification-inbox.ts": {
+    "kind": "pure",
+    "reason": "Strict recipient notification history, content validation and revision-bound page progress"
+  },
+  "packages/core/tests/notification-inbox.unit.test.ts": {
+    "kind": "test",
+    "reason": "Notification content, privacy, pagination and exact progress boundary verification"
+  },
+  "scripts/tests/notification-inbox.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable SQL notification history privacy, pagination, validation and local/hosted boundary verification"
+  },
+  "supabase/migrations/0187_notification_inbox.sql": {
+    "kind": "effect",
+    "reason": "Authenticated SQL notification history reads and shared payload validator installation with restricted grants"
   }
 }

@@ -1,0 +1,75 @@
+# Personal notification history
+
+Status: the 07.1 reader dependency is verified. The strict contract passes 31 focused units;
+34 reader SQL cases and the complete 167-case/seven-file SQL regression graph pass. Full unit
+coverage, platform/components, static/build and mutation smoke checks pass. D1777's approved
+test-only correction preserves exact receipt-retention outcomes and its original failure.
+See [executed evidence](../plans/migration/evidence/07.1-notification-inbox-read.md). Transport,
+state, read actions and retained full notification UI remain the next dependencies.
+
+## History and authority
+
+`notificationInboxItemSchema` exposes versioned personal history using the existing
+notice, bill-due digest and system-text contracts. Digest validation preserves exact
+integer minor units and separate totals for each currency. Unknown fields, unsupported
+payload versions and malformed content are rejected. System text stays literal text.
+
+Live and historical budget IDs are mutually exclusive, as are live and historical
+invitation IDs. Historical actor and resource snapshots convey no current access.
+Personal history remains readable after budget access is removed; the reader never
+fetches current financial rows to enrich those facts. Invitation responses remain
+private historical metadata, including accepted, declined and declined-and-blocked
+outcomes. A response requires an action timestamp and an invitation notice kind.
+
+Neither history nor an invitation ID authorizes a response or financial navigation.
+The existing pending-offer capability still supplies current identity, role and version
+for explicit invitation consent. Current budget access must authorize navigation.
+Private blocking and delivery suppression do not erase retained personal history.
+
+## Authenticated pages
+
+`fn_notifications_read` derives the recipient from the current identity and requires
+current instance membership. It accepts only `after` and `expectedScopeRevision`.
+Clients cannot select another recipient, expand the projection or choose a resource
+quota. The shared implementation uses the implicit local identity or hosted Auth
+boundary already selected by the installation.
+
+The response carries the actor, personal revision, echoed cursor, next cursor, total
+and unread counts, and validated items. Ordering is creation time descending, then
+ID ascending, matching the existing inbox index. A continuation requires the observed
+personal revision and a cursor that identifies an existing row owned by the actor at
+that exact timestamp. Revision drift returns a conflict before cursor lookup. A
+missing or foreign cursor is denied without disclosing another recipient's metadata.
+
+Pages contain at most 100 items and target 1 MiB of actual UTF-8 JSON, including the
+envelope and a complete next cursor. One larger valid notice may occupy a page up to
+8 MiB. An oversized single notice produces an error, never a successful truncation.
+These operational bounds do not cap retained notification counts. Invalid own content
+fails the read; invalid content belonging to another recipient is not inspected.
+
+The strict page schema rejects duplicate IDs, incorrect ordering, contradictory counts
+and mismatched next cursors. `matchesNotificationInboxPage` also binds actor, original
+cursor and expected revision. `advanceNotificationInboxPage` reuses shared exact
+page-progress accounting to reject incomplete or mixed traversals without introducing
+a total resource quota. It does not mutate the supplied request or page.
+
+## SQL boundary and remaining work
+
+Shared migration 0187 adds the reader and installs the same three existing payload
+validators on both runtimes. Earlier restore migrations installed those validators
+only for hosted databases; their validation behavior is retained. The reader is stable,
+uses a hardened definer search path, and grants execution only to the authenticated or
+restricted local application role. Direct validator execution and notification table
+reads/writes remain unavailable to those clients. Reading never changes read state,
+creates deliveries, grants access or increments personal revisions.
+
+Database catalog generation and regression checks must cover both migration selections.
+Synthetic hosted-schema SQL does not establish managed-service acceptance, and local
+SQL does not establish packaged desktop acceptance. Backup content remains version 3;
+no stored-data shape or recovery format changes in this dependency.
+
+The existing realtime delivery dispatcher publishes change hints. User notification
+delivery remains separate and must recheck live authority, recipient preferences,
+private blocking and optional channel configuration before sending. Scoped transport
+and state, idempotent read actions, retained UI, and outbound delivery remain required
+before complete notification acceptance.

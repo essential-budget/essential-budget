@@ -24543,3 +24543,41 @@ Found and resolved 2026-11-15 during budget sharing UI verification.
 The first mutation smoke run after sharing controls fails the create/rename/delete journey because its row-wide button locator now matches both the budget-name selection button and the new Sharing button. The strict-mode error identifies both controls. The same broad locator also exists in the renamed-row, competing-writer and remote-writer selections. Select each budget-name button by its exact accessible name, preserving all selection, committed SQL, conflict, reload and deletion assertions.
 
 Resolution: The initial smoke graph passes eighteen cases and fails two strict selectors; its second failure also records an undiagnosed disposable-database docker-exec error, retained without a claimed cause or independent runtime fix. Use each budget-name selection button’s exact accessible name in the four affected selectors. All twenty mutation smoke cases pass, preserving the original SQL, conflict, reload, role and deletion assertions; the initial failure remains recorded. Original graphs, traces and review controls remain in `.local/budget-sharing-ui/`; see the [executed evidence](../plans/migration/evidence/07.1-budget-sharing-ui.md).
+
+## D1775: large-notice SQL fixture exceeded harness stdout
+
+Found and resolved 2026-11-15 during notification reader verification.
+
+The first notification inbox database graph passes 31 cases but the UTF-8 page and larger single-notice test fails with the disposable docker-exec wrapper error. The shared harness limits stdout to 1 MiB; this fixture attempts to return a valid 2 MiB notice. Preserve the production reader limits and check large content inside SQL instead of expanding the shared harness buffer.
+
+Resolution: Measure the entire 2 MiB result and its exact content inside SQL, returning only bounded measurements. Keep the shared stdout limit and production page limits intact. Both large/oversized notice assertions and all 34 reader cases pass. See [executed evidence](../plans/migration/evidence/07.1-notification-inbox-read.md).
+
+## D1776: local inbox reader lacked hosted-only validators
+
+Found and resolved 2026-11-15 during notification reader verification.
+
+The same notification inbox database graph fails the local implicit-identity reader scenario with a disposable docker-exec wrapper error. The actual SQL cause is not yet established. Preserve the original failure and isolate initialization and the restricted-role read before changing implementation or assertions.
+
+Resolution: The isolated local probe reports SQLSTATE 42883 for the missing validator after successful initialization. Shared 0187 installs the exact existing digest/notice/system validator bodies on both runtimes and denies direct client execution. All content kinds now pass in local and hosted-schema tests; packaged desktop acceptance is not claimed. See [executed evidence](../plans/migration/evidence/07.1-notification-inbox-read.md).
+
+## D1778: new SQL sources were unclassified
+
+Found and resolved 2026-11-15 during notification reader verification.
+
+The first independent static graph stops at check:source with zero successful tasks because the new SQL migration and database test were omitted from the source inventory. The new pure module and unit suite were classified, but scripts and migrations are also enforced source. Add both precise classifications without changing any existing classification or the pure-file scope; preserve this actual negative gate result.
+
+Resolution: Classify the migration as the SQL effect boundary and its test as verification, preserving all earlier classifications and the 316-file pure scope. The corrected graph passes all seventeen static/build tasks and full per-file coverage. The original source-gate rejection remains preserved. See [executed evidence](../plans/migration/evidence/07.1-notification-inbox-read.md).
+
+## D1777: account-deletion race omitted retained committed receipts
+
+Found and resolved 2026-11-15 during notification reader regression verification.
+
+The first seven-file notification reader regression graph passes 166 cases but the existing READ COMMITTED invitation-response/account-deletion race observes state [0,0,1,1,0]: no remaining grant or invitation, one committed receipt, one acceptance audit, and no decline audit. The test permits only [0,0,0,0,0], [0,0,0,1,0] or [1,1,1,1,0]. No causal relation to the new reader is established. Preserve the original graph and verify both serialized operation orders against the pre-reader and current schema before proposing a correction.
+
+Resolution: deterministic serialized-order probes on both the pre-reader and current schemas
+confirm a committed receipt and acceptance audit survive subsequent account deletion. Deletion
+before acceptance denies the response and leaves no receipt or audit. After explicit developer
+direction, replace the permissive state list with an exact assertion derived from the recorded
+acceptance/deletion outcomes. All 167 cases in the complete seven-file SQL graph pass, including
+both race isolation levels. Production behavior is unchanged; original failures and probes remain
+in `.local/notification-inbox-read/`. See [executed evidence](../plans/migration/evidence/07.1-notification-inbox-read.md).

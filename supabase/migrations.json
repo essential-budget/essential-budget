@@ -1117,6 +1117,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0186_budget_invitation_response.sql",
       "sha256": "551224c1040ecf8c57560d4b1b0768d49f630c7d2fd31b2ad988157359c29cf8"
+    },
+    {
+      "id": "0187_notification_inbox",
+      "scope": "shared",
+      "file": "supabase/migrations/0187_notification_inbox.sql",
+      "sha256": "2ccd5424ddf7de59a05699333bad49548788daedbec0f9ba4878c0caa052a240"
     }
   ]
 }
