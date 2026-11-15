@@ -1,5 +1,37 @@
 # Migration session checkpoint
 
+## 07.1 current administrator invitation reader verified; platform state next (2026-11-15)
+
+Based on `2f8a302d`, branch `feature/schedule-timing`. Hosted migration 0190 and strict portable
+contracts return safe lifecycle only to active instance administrators. Exact cursor/revision and
+actor/instance binding preserve bounded traversal without a total-history quota. Expired/terminal
+rows remain visible; each read shares one database statement snapshot, while final admission alone
+establishes current usability. [Executed evidence](evidence/07.1-instance-invitations-read.md) records
+62 focused units, 190 SQL cases/five files, 4,129 units/299 files, 325 pure files at four-metric per-file
+100%, 2,620 platform cases/184 files, 223 components, seventeen static/build tasks and twenty mutation
+smoke cases. No new defect; next unused: D1820. Frontend 0.0.144, hosted schema 0190, local 0188,
+backup content 3. No mounted UI or managed-service acceptance is claimed.
+
+**Exact next action:** finish final formatting/root checks, review/privacy/source/artifact bindings
+and the verified local commit. Then expose the current reader through the hosted DataAdapter and
+implement scoped immutable current-invitation ownership using the existing paginated reader patterns.
+Capture context/effect ports, validate actor/instance/cursor/revision, preserve exact progress and a
+monotonic personal revision, withdraw private state on retirement/authority loss and keep explicit
+refresh/load-more bounded. Verify actual SQL traversal and changed-authority behavior. Local/deferred
+native-hosted paths must refuse before credentials/IPC. No browser UI bypasses the platform boundary.
+
+Continue scoped issue/revoke command ownership and browser composition. Persist the original digest
+intent before dispatch; retain raw token only in the active lifetime. Distinguish current lifecycle
+from historical receipts. A lost raw token requires original-result reconciliation followed by
+explicit revocation/reissue, never automatic replacement. Future admission/lifecycle writes must
+preserve administrator personal-revision invalidation for this reader.
+
+Then implement protected single-use admission/password setup, mounted group consent/fragment clearing,
+optional email under the same authority, member reset, management-authority owner recovery and
+Personal/Shared transitions. Keep website/PWA priority, retained encrypted backups after live budget
+deletion and nonblocking GCP/deferred desktop. Private evidence: `.local/instance-invitations-read/`;
+retire completed one-shot controllers after commit.
+
 ## 07.1 transient invitation tokens verified; current administrator discovery next (2026-11-15)
 
 Based on `91c10fd6`, branch `feature/schedule-timing`. Canonical token validation is shared by copied

@@ -2,8 +2,9 @@
 
 Status: the portable link and transactional issuance/revocation contracts are verified in 07.1.
 Transport, original-intent journaling and transient token generation/digests are also verified.
-Current discovery, scoped command ownership, single-use redemption, Auth password setup, mounted join
-UI and hosted acceptance remain required. Named budget invitations are separate; a budget owner cannot
+Current administrator discovery is verified. Scoped command ownership, single-use redemption,
+Auth password setup, mounted join UI and hosted acceptance remain required. Named budget invitations
+are separate; a budget owner cannot
 administer unrelated instance identities.
 
 ## Transient link material
@@ -73,7 +74,7 @@ Any invitation, notice or revision failure rolls back all effects and the receip
 receipts are historical confirmation, not proof of current permission or a currently usable link.
 
 The command layer does not generate randomness, persist raw tokens, create Auth accounts or redeem
-links. Platform recovery and the protected admission coordinator remain required. See
+links. Scoped platform recovery and the protected admission coordinator remain required. See
 [executed command evidence](../plans/migration/evidence/07.1-instance-invitation-commands.md).
 
 ## Platform transport and original intent
@@ -104,7 +105,8 @@ Actual SQL/adapter/journal verification confirms lost issue and revoke receipts 
 wrong-instance response rejection and current role/membership/session/soft-delete refusal. A later
 revocation does not prevent a current administrator from retrieving the original historical issue
 receipt, and that replay does not restore the link. A confirmed historical result must be presented
-separately from current usability. Scoped command ownership and current-state discovery remain required.
+separately from current usability. Scoped command ownership and integration with current-state
+discovery remain required.
 See [executed platform evidence](../plans/migration/evidence/07.1-instance-invitation-platform.md).
 
 ## Token generation and digest protocol
@@ -136,3 +138,38 @@ existing command journal still accepts only the digest/request identity for issu
 composition verifies generated digest storage and copied-link round trip without raw-token content
 in invitation rows, mutation receipts or that journal. This proves no redemption or mounted join.
 See [executed token evidence](../plans/migration/evidence/07.1-instance-invitation-token.md).
+
+## Current administrator lifecycle reader
+
+Hosted migration 0190 exposes `fn_instance_invitations_read(jsonb)` only to authenticated callers.
+It requires an active Auth session, instance membership and instance administration before validating
+or revealing cursor/revision state. Budget ownership is insufficient. The hardened definer uses a
+fixed search path and explicit safe fields, with no new direct table read or write grant. Local
+schema remains 0188; no persisted column or backup-content format changes.
+
+The strict request contains only `after` and `expectedScopeRevision`. Initial reads may omit a
+revision by using null; continuation requires the observed revision. Cursors bind exact canonical UTC
+milliseconds and a current instance join-link row ID. Missing, changed, budget-scoped and named
+cursors are denied. Revision changes conflict before stale cursor lookup. Responses bind the current
+actor and instance, personal revision, original cursor, total count and next cursor.
+
+Each page contains at most 100 rows in descending creation-time and ascending ID order. Safe rows
+contain only ID, creator ID, creation/expiry timestamps, accepted/revoked/declined timestamps and
+version. Token, digest, email, recipient authority and arbitrary metadata are excluded. Expired and
+terminal rows remain visible; wall-clock expiry does not silently change membership of a page.
+There is no total retained-invitation quota. Portable schemas reject malformed/expanded responses,
+contradictory terminal states, unsafe values, duplicates and incorrect ordering. The matcher binds
+actor/instance/request; the existing exact progress helper detects changed totals and incomplete
+terminal traversal. Parsed rows are detached from caller input.
+
+The stable function reads authorization, revision, count and lifecycle in one statement snapshot.
+A concurrent mutation can leave a response describing the earlier snapshot; future RPC requests must
+recheck current authority. An explicitly repeatable-read transaction retains its established snapshot.
+This is not a guarantee to revoke already returned data. Issue/revoke commands invalidate current
+administrator personal revisions atomically. Future admission/lifecycle commands must preserve that
+fanout. Issuer role changes do not turn these raw stored rows into proof of usable invitations; final
+admission must independently check current issuer authority, expiry, revocation, scope and single use.
+
+Transport, scoped immutable state, command recovery reconciliation and mounted management remain the
+next integration work. No account or membership grant is performed here. See
+[executed reader evidence](../plans/migration/evidence/07.1-instance-invitations-read.md).

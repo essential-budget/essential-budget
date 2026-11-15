@@ -114,6 +114,7 @@ material; connection-only storage rejects invitation fields. This performs no ac
 membership grant or redemption. The [instance command transaction](instance-invitations.md#transactional-issuance-and-revocation)
 now enforces current administration for issuance and revocation, including retries. The hosted
 platform transport, digest-only original-intent journal and transient CSPRNG/digest boundary are
-verified. Current discovery, scoped command ownership, exact single-use admission, protected Auth
-password setup and reset/recovery remain required.
+verified. The [current administrator reader](instance-invitations.md#current-administrator-lifecycle-reader)
+now returns safe lifecycle pages. Reader transport/state, scoped command ownership, exact single-use
+admission, protected Auth password setup and reset/recovery remain required.
 See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-link.md).

@@ -1,5 +1,14 @@
 # Engineering inventory
 
+## Current instance invitation reader in 07.1
+
+One pure core module owns strict lifecycle/cursor/page schemas, actor/instance matching and exact
+traversal through the existing progress utility. Hosted SQL owns active-session administration and
+safe bounded reads. Four appended classifications advance the inventory from 2,064 to 2,068; all
+325 pure modules meet per-file 100% statements/branches/functions/lines. The generated hosted catalog
+adds only the new reader RPC. No dependency, UI or backup-content change is introduced. See
+[executed evidence](../plans/migration/evidence/07.1-instance-invitations-read.md).
+
 ## Invitation token cryptography in 07.1
 
 Six append-only classifications bring the inventory to 2,064 entries: two pure token/schema and

@@ -8254,5 +8254,21 @@
   "packages/platform/tests/browser-instance-invitation-tokens.integration.test.ts": {
     "kind": "test",
     "reason": "Actual CSPRNG and injected random failure, cancellation, captured-port and buffer cleanup cases."
+  },
+  "packages/core/src/instance-invitations.ts": {
+    "kind": "pure",
+    "reason": "Strict current invitation lifecycle pages, authenticated response correlation and exact traversal; per-file unit coverage."
+  },
+  "packages/core/tests/instance-invitations.unit.test.ts": {
+    "kind": "test",
+    "reason": "Current invitation shape, privacy, page ordering, identity binding and traversal boundaries."
+  },
+  "scripts/tests/instance-invitations-read.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable hosted current invitation authorization, pagination, revision and concurrent snapshot checks."
+  },
+  "supabase/migrations/0190_instance_invitations_read.sql": {
+    "kind": "effect",
+    "reason": "Hosted administrator invitation reader with active session authorization and bounded lifecycle pages."
   }
 }

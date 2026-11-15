@@ -1,5 +1,15 @@
 # Database and platform data boundary
 
+## Current instance invitation reads in 07.1
+
+`fn_instance_invitations_read` requires current instance administration and exposes only bounded
+stored lifecycle. Strict portable pages bind actor/instance, cursor and personal revision; exact
+progress detects incomplete traversal. Tokens/digests stay private, and lifecycle never establishes
+current admission authority. One statement snapshot supplies permission, revision and rows. Hosted
+schema is 0190, local 0188; platform transport/state remains next. See
+[the reader contract](instance-invitations.md#current-administrator-lifecycle-reader) and
+[executed evidence](../plans/migration/evidence/07.1-instance-invitations-read.md).
+
 ## Transient invitation token boundary in 07.1
 
 Strict copied-link validation reuses the canonical token schema. The shared digest is standard

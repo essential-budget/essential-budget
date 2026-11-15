@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [current instance invitation reader](evidence/07.1-instance-invitations-read.md) now returns
+bounded administrator-only lifecycle pages, bound to actor, instance, cursor and personal revision.
+Expired and terminal links remain history; no token or digest is exposed. **62 focused units**,
+**190 SQL cases/five files**, **4,129 units/299 files**, **325 pure files at per-file four-metric 100%**,
+**2,620 platform cases/184 files**, **223 components/31 files**, seventeen static/build tasks and twenty
+mutation smoke cases pass. Hosted schema advances to **0190**; local schema **0188**, frontend
+**0.0.144** and backup content 3 remain unchanged. No new defect is recorded; older open findings
+remain unchanged. **07.1 stays active** for reader transport/state, scoped command ownership,
+protected single-use admission/password setup, mounted consent, optional email, reset/recovery and
+Personal/Shared work. Website/PWA retains priority; GCP/deferred desktop remain nonblocking.
+
 The [transient invitation token dependency](evidence/07.1-instance-invitation-token.md) now shares
 canonical validation and the exact standard SHA-256 digest boundary with copied links and browser
 CSPRNG generation. Each explicit generation uses 32 fresh random bytes, clears owned temporary
