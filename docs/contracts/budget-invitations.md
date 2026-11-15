@@ -3,8 +3,9 @@
 Status: verified 07.1 recipient and sharing reads, owner issuance/role/binding and
 cancellation, private blocks, and their transport/scoped state dependencies. Recipient
 accept/decline with optional private blocking now has verified core, hosted SQL, transport
-and a personal durable journal with scoped response state and partial bulk outcomes. Delivery, actual lifetime/
-realtime composition, retained UI and remaining sharing/identity workflows stay pending.
+and a personal durable journal with scoped response state, partial bulk outcomes and actual
+browser personal lifetime/realtime composition. Retained UI, budget sharing composition,
+delivery and remaining sharing/identity workflows stay pending.
 See [response evidence](../plans/migration/evidence/07.1-invitation-response.md).
 
 `public.fn_pending_budget_invitations_read({})` derives the recipient from the
@@ -813,7 +814,52 @@ retrying only that original request adds no grant, receipt or audit; the stale-r
 remains current. This verifies per-item state/SQL, not mounted bulk UI or hosted HTTP. See
 [executed evidence](../plans/migration/evidence/07.1-invitation-response-bulk.md).
 
-Next compose actual browser-session lifetime and personal/budget invalidation, then retained
-translated sharing and recipient UI. Delivery, Personal/Shared, copied single-use joins and
+Actual personal browser lifetime and invalidation are verified below. Retained translated
+recipient UI and budget-scoped sharing composition/UI remain next. Delivery, Personal/Shared, copied single-use joins and
 reset/recovery remain required. Retained encrypted backups survive live deletion; private
 blocks stay destination policy outside portable recovery.
+
+## Browser-owned personal sharing
+
+`createPersonalSharingSession` captures detached context, parent lifetime, data methods,
+scheduler and reconciliation callbacks. It constructs fixed private response/block journals
+and immutable owner options. The new boundary cannot be redirected through later caller
+option replacement; the unchanged general block-owner candidate D1736 remains separately
+open. `BrowserSession.ready()` exposes optional `personalSharing` only when durable storage
+is available. It does not use a volatile persistence fallback or add bootstrap prerequisites.
+Construction performs no network reads; each feature becomes observed when explicitly used.
+
+Public invitation and block capabilities retain exact scalar/bulk consent, recovery and
+current-policy behavior. Same in-flight writes share their post-write reconciliation. Empty
+bulk results add no access read. Responses, including uncertain outcomes, refresh current
+budget access and observed block policy; block mutations refresh an observed inbox. Exact
+receipts and current personal snapshots raise the related read's revision floor. Known bulk
+receipts still establish that floor if fresh inbox reconciliation fails. Related errors do
+not replace a known receipt or original unknown outcome. Only explicit original requests
+can retry durable uncertainty.
+
+Observed private reads start concurrently within one shared scheduling slot and drain before
+it releases. Child owners do not recursively schedule behind that slot. Personal convergence
+first completes its existing cursor/budget/navigation batch, then refreshes observed sharing
+at the current personal revision. Settings hints preserve prerequisite ordering and stable
+owners; periodic empty windows still reconcile observed sharing. Personal revisions are
+never interpreted as budget revisions.
+
+Transient optional read failures retain the ready browser and clear only affected private
+snapshots. Personal unauthenticated, membership-required or denied states retire both owners
+and all browser data through the existing authority-loss path. Sign-out, group/project switch,
+bootstrap loss and disposal fence old reads/writes, clear private memory and retain durable
+intent. Fresh sign-in constructs new owners that recover without automatically dispatching.
+Fixed composition options preserve the existing child lifecycle guards.
+
+Actual Auth-client/private-realtime integration verifies construction, storage absence,
+acceptance access refresh, lost response/block replies across sign-out/sign-in, late-read
+fencing, membership loss, transient failure and concurrent personal/settings convergence.
+Separate actual SQL verifies current grants after mixed responses, replacement-owner replay,
+private block add/remove and matching inbox revisions. Neither establishes actual hosted
+HTTP service validation or mounted recipient UI. See
+[executed evidence](../plans/migration/evidence/07.1-personal-sharing-session.md).
+
+Next ship translated recipient invitations and private blocking settings, then budget-scoped
+member/invitation composition and sharing controls. Delivery, Personal/Shared, copied
+single-use joins, stale notice dismissal and reset/recovery remain required.

@@ -1,5 +1,56 @@
 # Migration session checkpoint
 
+## 07.1 personal sharing composition verified; recipient UI next (2026-11-14)
+
+Based on **69188153**, branch **feature/schedule-timing**. Active phase remains
+**07.1 sharing and identity lifecycle**. Versions **0.0.141 / 0185 / 0186**, backup
+content version 3 unchanged. [Executed evidence](evidence/07.1-personal-sharing-session.md)
+records 97 SQL cases, 2,347 platform cases, 3,786 units, 315 pure files at four-metric 100%,
+125 components, seventeen static/build tasks and twenty mutation smoke cases. D1737-D1739
+close; D1736, D1684, D1672 and D1605/D1437 remain open. Next unused ID is **D1740**.
+No whole acceptance row advances.
+
+**Exact next action:** implement retained translated recipient invitation UI using
+`BrowserSession.ready().personalSharing`. Add an accessible invitation entry and page or
+shared modal without representing invitation-only data as a complete notification inbox.
+Show current budget, inviter email fallback and offered role. Capture exact role/version
+consent once for individual accept/decline and optional private block; confirm decline-all
+without a bulk block option. Show ordered partial results and explicit original-request
+recovery for unknown outcomes. Preserve conflicts and cleanup/read errors without undoing
+known commits. Replace the deferred privacy/blocking settings card with the actual personal
+block list and exact unblock action. Use StandardModalLayout, complete typed English/Spanish
+catalogs, existing request/lifecycle utilities and the established frontend version bump.
+Verify component behavior and actual browser/SQL journeys, including role drift, partial
+bulk outcomes, lost replies/reload, denial and account/group retirement. Then continue
+budget-scoped member/invitation composition and retained sharing controls.
+
+The new coordinator captures context, parent lifetime, data/scheduler/callback ports and
+private journal objects. Its fixed options protect the new composition boundary while the
+unchanged general block-owner candidate D1736 remains open. Constructing sharing adds no
+bootstrap read or prerequisite; durable storage absence leaves an explicit optional capability.
+Observed inbox/block reads share one concurrent batch. Existing personal convergence drains
+its cursor/budget/navigation slot before scheduling sharing, including settings hints and
+empty periodic windows. Transient optional failures keep the browser ready; personal
+authority loss disposes all current capabilities. Sign-out, project switch and fresh sign-in
+fence late results while durable original requests remain recoverable.
+
+Scalar and bulk response completion, including uncertainty, refresh current budget access
+and observed block policy. Block completion refreshes an observed inbox. Known receipts and
+current personal snapshots supply related read floors; bulk known receipts still supply a
+floor after inbox refresh failure. Related read/cleanup failure cannot turn a known commit
+into uncertainty. Duplicate in-flight calls share one reconciliation; empty batches add no
+access read. Actual SQL verifies current accepted access, historical replay and add/remove
+policy with exact inbox revisions. Synthetic Auth/private-realtime integration is separate
+from actual disposable SQL; no hosted-service or mounted recipient UI pass is claimed.
+
+Continue recipient UI, budget sharing composition/UI, delivery, Personal/Shared transitions,
+copied expiring single-use joins, optional email and separate reset/recovery. Stale notice
+dismissal remains separate. Retain encrypted backups after live deletion; private blocks
+stay destination policy. Continue website/PWA without renewed approval. Docker capacity
+remains restored; GCP/deferred desktop are nonblocking. Private evidence uses
+`.local/personal-sharing-session/`. Serialize changes and graphs, inspect exact exits/counts,
+bind coverage immediately and retire completed one-shot controllers before continuing.
+
 ## 07.1 partial bulk responses verified; actual sharing composition next (2026-11-14)
 
 Based on **85a9dd5b**, branch **feature/schedule-timing**. Active phase remains

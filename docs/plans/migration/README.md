@@ -1,5 +1,16 @@
 # Migration execution guide
 
+The [personal sharing composition dependency](evidence/07.1-personal-sharing-session.md)
+now connects recipient responses and private blocks to the actual browser lifetime and
+personal convergence. Observed reads run concurrently without nested scheduling, response
+writes refresh current access, and retirement preserves durable recovery. **97 SQL cases/two
+files**, **2,347 platform cases**, **3,786 units**, **315 pure files at four-metric 100%**,
+125 components, seventeen static/build tasks and twenty mutation smoke cases pass. D1737-D1739
+close with original findings retained. Versions remain **0.0.141 / 0185 / 0186**, backup
+content version 3 unchanged. **07.1 remains active** for translated recipient UI, budget
+sharing composition/UI, delivery and remaining identity lifecycle. No whole acceptance row
+advances; GCP/deferred desktop remain nonblocking.
+
 The [partial bulk response dependency](evidence/07.1-invitation-response-bulk.md)
 now validates exact consent before dispatch, processes bounded groups through the existing
 response owner and reports ordered committed, failed and uncertain results. Real SQL mixed

@@ -1,3 +1,5 @@
+import { createPersonalSharingSession } from "../../packages/platform/src/personal-sharing-session.js";
+import { createReadBatches } from "../../packages/platform/src/read-batches.js";
 import {
   budgetInvitationResponseCommandSchema,
   budgetInvitationResponseReceiptSchema,
@@ -4250,16 +4252,31 @@ it("runs every shared data method against actual committed SQL and independent f
       session,
     );
     let lifetime = new AbortController();
+    const accessSnapshots: Array<
+      Awaited<ReturnType<typeof adapter.listBudgets>>
+    > = [];
+    const invalidations: unknown[] = [],
+      readBatches = createReadBatches();
     const createOwner = () =>
-      createBudgetInvitationResponseSession({
+      createPersonalSharingSession({
         context: session,
         lifetime: lifetime.signal,
         data: adapter,
-        journal,
+        projectReference: reference,
+        storage,
+        readBatches,
+        async refreshAccess() {
+          accessSnapshots.push(await adapter.listBudgets(session));
+        },
+        invalidated(error) {
+          invalidations.push(error);
+        },
       });
-    let owner = createOwner();
+    let sharing = createOwner(),
+      owner = sharing.invitations;
     try {
       await owner.refresh();
+      await sharing.blocks.refresh();
       await database.sql(
         `BEGIN;${claims(4)}SELECT public.fn_budget_invitation_cancel(${json({ command: "budget-invitation.cancel", requestId: id(29400), budgetId: cancelled.budgetId, invitationId: cancelled.invitationId, expectedVersion: 1 })});COMMIT;`,
       );
@@ -4281,6 +4298,26 @@ it("runs every shared data method against actual committed SQL and independent f
         command: cancelled,
         error: { code: "denied" },
       });
+      expect(accessSnapshots).toHaveLength(1);
+      const currentAccess = accessSnapshots.at(-1);
+      if (!currentAccess)
+        throw new Error("Synthetic current access refresh missing");
+      expect(
+        Object.fromEntries(
+          currentAccess.budgets
+            .filter((row) =>
+              commands.some((command) => command.budgetId === row.id),
+            )
+            .map((row) => [row.id, row.permission]),
+        ),
+      ).toEqual({
+        [first.budgetId]: "view",
+        [unknown.budgetId]: "edit",
+        [fourth.budgetId]: "view",
+      });
+      expect(sharing.blocks.getSnapshot().listing?.scopeRevision).toBe(
+        currentAccess.scopeRevision,
+      );
       expect(journal.read()).toEqual([unknown]);
       expect(
         owner
@@ -4302,10 +4339,11 @@ it("runs every shared data method against actual committed SQL and independent f
         receipts: 3,
         audits: 3,
       });
-      owner.dispose();
+      sharing.dispose();
       lifetime.abort();
       lifetime = new AbortController();
-      owner = createOwner();
+      sharing = createOwner();
+      owner = sharing.invitations;
       expect(owner.getSnapshot().pending).toMatchObject([
         { command: unknown, status: "uncertain" },
       ]);
@@ -4337,8 +4375,47 @@ it("runs every shared data method against actual committed SQL and independent f
         ),
       ).toBe("3");
       expect(result.items[2]?.status).toBe("uncertain");
+      expect(accessSnapshots).toHaveLength(2);
+      await sharing.blocks.refresh();
+      const added = await sharing.blocks.mutate({
+        command: "invitation-block.add",
+        requestId: id(29500),
+        blockedUserId: id(4),
+        reason: "manual",
+      });
+      expect(owner.getSnapshot().inbox?.scopeRevision).toBe(
+        added.scopeRevision,
+      );
+      const block = sharing.blocks
+        .getSnapshot()
+        .rows.find((row) => row.blockedUserId === id(4));
+      if (!block) throw new Error("Synthetic coordinated block missing");
+      const removed = await sharing.blocks.mutate({
+        command: "invitation-block.remove",
+        requestId: id(29501),
+        blockedUserId: id(4),
+        blockId: block.id,
+        expectedVersion: block.version,
+      });
+      expect(owner.getSnapshot().inbox?.scopeRevision).toBe(
+        removed.scopeRevision,
+      );
+      expect(
+        owner
+          .getSnapshot()
+          .rows.filter((row) =>
+            commands.some((command) => command.budgetId === row.budgetId),
+          ),
+      ).toMatchObject([{ id: stale.invitationId, role: "edit", version: 1 }]);
+      expect(
+        sharing.blocks
+          .getSnapshot()
+          .rows.some((row) => row.blockedUserId === id(4)),
+      ).toBe(false);
+      expect(accessSnapshots).toHaveLength(2);
+      expect(invalidations).toEqual([]);
     } finally {
-      owner.dispose();
+      sharing.dispose();
       lifetime.abort();
     }
   }

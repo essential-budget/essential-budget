@@ -7870,5 +7870,25 @@
   "packages/platform/tests/budget-invitation-response-batch.integration.test.ts": {
     "kind": "test",
     "reason": "Bounded bulk response groups, partial outcomes, explicit recovery, concurrent submission and lifetime retirement."
+  },
+  "packages/platform/src/personal-sharing-session.ts": {
+    "kind": "effect",
+    "reason": "Actual personal sharing lifetime, captured durable owners, observed concurrent reads and post-write access reconciliation."
+  },
+  "packages/platform/tests/personal-sharing-session-fixture.ts": {
+    "kind": "test",
+    "reason": "Synthetic personal sharing ports, receipts, durable storage and shared revision state."
+  },
+  "packages/platform/tests/personal-sharing-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Personal sharing scheduling, current revisions, cross-capability reconciliation, recovery, retirement and captured effect boundaries."
+  },
+  "packages/platform/tests/browser-personal-sharing-fixture.ts": {
+    "kind": "test",
+    "reason": "Synthetic Auth, private realtime and hosted RPC responses for actual browser sharing composition."
+  },
+  "packages/platform/tests/browser-personal-sharing.integration.test.ts": {
+    "kind": "test",
+    "reason": "Actual browser sharing capability lifetime, sign-in recovery, optional storage, authority loss and private convergence verification."
   }
 }

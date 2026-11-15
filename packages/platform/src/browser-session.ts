@@ -1,4 +1,8 @@
 import {
+  createPersonalSharingSession,
+  type PersonalSharingSession,
+} from "./personal-sharing-session.js";
+import {
   createHomeDashboardSession,
   type HomeDashboardSession,
 } from "./home-dashboard-session.js";
@@ -183,6 +187,7 @@ export function createBrowserSession(
     ReturnType<typeof createPersonalExportSession> | undefined;
   let budgets: BudgetCollection | undefined;
   let home: HomeDashboardSession | undefined;
+  let personalSharing: PersonalSharingSession | undefined;
   let budgetNavigation: BudgetNavigationSession | undefined;
   let timezone: TimezoneSession | undefined;
   let budgetEntry: BudgetEntrySession | undefined;
@@ -211,6 +216,8 @@ export function createBrowserSession(
     events.dispatchEvent(new Event("change"));
   }
   function clearData() {
+    personalSharing?.dispose();
+    personalSharing = undefined;
     unsubscribeHome();
     unsubscribeHome = () => {};
     home?.dispose();
@@ -527,6 +534,38 @@ export function createBrowserSession(
         if (
           snapshot.status === "ready" &&
           data &&
+          budgets &&
+          budgetNavigation &&
+          effects.mutationStorage &&
+          !personalSharing
+        ) {
+          const collection = budgets,
+            navigation = budgetNavigation;
+          personalSharing = createPersonalSharingSession({
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            projectReference: connection.projectReference,
+            storage: effects.mutationStorage,
+            data,
+            readBatches,
+            async refreshAccess() {
+              await Promise.all([
+                collection.refresh(),
+                ...(navigation.getSnapshot().confirmed
+                  ? [navigation.refresh()]
+                  : []),
+              ]);
+            },
+            invalidated(error) {
+              if (closed || bootstrap !== currentBootstrap) return;
+              clearData();
+              publish({ status: "auth-error", connection, error });
+            },
+          });
+        }
+        if (
+          snapshot.status === "ready" &&
+          data &&
           portableRestore &&
           budgets &&
           effects.mutationStorage &&
@@ -664,6 +703,7 @@ export function createBrowserSession(
         ) {
           const collection = budgets;
           const navigation = budgetNavigation;
+          const sharing = personalSharing;
           const activeData = data;
           const lifetime = scope.captureSession(snapshot.context).signal;
           subscriptions = createHostedSubscriptions({
@@ -686,8 +726,8 @@ export function createBrowserSession(
             scope: { kind: "personal", id: snapshot.context.userId },
             revision: snapshot.bootstrap.scopeRevision,
             subscriptions,
-            refresh: (signal) =>
-              readBatches.run(async () => {
+            refresh: async (signal) => {
+              const revision = await readBatches.run(async () => {
                 const cursor = await activeData.readChanges(
                   snapshot.context,
                   {
@@ -747,7 +787,13 @@ export function createBrowserSession(
                     : []),
                 ]);
                 return collection.getSnapshot().scopeRevision;
-              }, signal),
+              }, signal);
+              if (closed || bootstrap !== currentBootstrap)
+                throw platformError("cancelled");
+              // Sharing schedules its own concurrent read batch after this slot drains.
+              await sharing?.refreshObserved(revision);
+              return revision;
+            },
             invalidated: (error) => {
               if (bootstrap !== currentBootstrap || closed) return;
               clearData();
@@ -1056,6 +1102,7 @@ export function createBrowserSession(
         personalArchive,
         budgets,
         home,
+        ...(personalSharing ? { personalSharing } : {}),
         budgetNavigation,
         timezone,
         budgetEntry,

@@ -1,5 +1,18 @@
 # Database and platform data boundary
 
+## Browser-owned personal sharing in 07.1
+
+`createPersonalSharingSession` composes the verified personal owners, captured ports and
+isolated durable journals. Browser ready state exposes it only with durable mutation storage;
+construction adds no prerequisite reads. Personal convergence refreshes observed features
+after the existing read-batch slot drains. Independent private reads start together, and
+related writes propagate known personal revision floors. Access refresh, current policy,
+historical acknowledgement and durable uncertainty remain distinct. Global authority loss
+and account/project retirement close every affected owner; transient optional errors do not
+retire the browser. See the [contract](budget-invitations.md#browser-owned-personal-sharing)
+and [evidence](../plans/migration/evidence/07.1-personal-sharing-session.md). Recipient UI and
+budget-scoped sharing composition remain next.
+
 ## Partial bulk recipient outcomes in 07.1
 
 The response owner's `respondMany` uses individual authenticated transactions through the

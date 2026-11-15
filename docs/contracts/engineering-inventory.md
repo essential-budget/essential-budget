@@ -1,5 +1,17 @@
 # Engineering inventory
 
+## Actual personal sharing composition in 07.1
+
+A platform effect coordinator owns recipient responses and private blocks within the actual
+browser session. Five classified source/test additions cover fixed effect ports, durable
+journals, concurrent observed reads, post-write access reconciliation and authority teardown.
+Thirty-two new cases include actual Auth client and private-realtime composition; all 159
+focused platform cases and 97 SQL cases pass after D1737-D1739 corrections. The broad gate
+passes 2,347 platform cases, 3,786 units, 315 pure files at four-metric 100%, 125 components,
+seventeen static/build tasks and twenty mutation smoke cases. No schema/catalog, backup,
+dependency or frontend version changes. See
+[executed evidence](../plans/migration/evidence/07.1-personal-sharing-session.md).
+
 ## Partial bulk response ownership in 07.1
 
 One pure module validates immutable exact batch consent and produces ordered individual

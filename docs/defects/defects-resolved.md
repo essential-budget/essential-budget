@@ -24265,3 +24265,43 @@ and review verifies both executed file names and all 45 cases. All five build/ty
 and runtime behavior remain unchanged by this selector correction. The original controller
 and incomplete green output are retained in `.local/invitation-response-bulk/`; broad and
 final verification remain required before commit.
+
+## D1737: personal sharing reconciliation omits cross-capability receipt floors
+
+Found 2026-11-14 during review after the first 155-case personal sharing graph passes.
+The new coordinator refreshes related private state after writes with the default revision
+floor of zero. A response receipt or freshly reconciled inbox can prove a later personal
+revision than the block owner knows; a block receipt can likewise prove a later revision
+than the inbox owner knows. The related read could therefore publish an older snapshot.
+Preserve the original compiled first-run implementation in `.local/personal-sharing-session/`.
+Carry the maximum relevant known receipt/current personal revision into related reads,
+including partial bulk results when the response owner's fresh read fails. Add stale-read
+regressions for confirmed and uncertain outcomes without turning known commits into errors.
+This is a source-review finding; the initial focused graph did not exercise these stale
+cross-capability replies and is not evidence that this boundary was correct.
+
+Resolution, 2026-11-14: The coordinator now passes the greatest relevant exact receipt or current personal read revision to related private reads. Four new regressions cover confirmed response, uncertain response, bulk success with failed inbox refresh and block-receipt propagation. All pass while known commits retain success and stale related snapshots clear with retry errors. The validated graph passes all five build/type tasks, 159 focused platform cases and 97 actual SQL cases. Original findings and available first-run sources/compiled output remain in `.local/personal-sharing-session/`; broad and final checks remain required before commit.
+
+## D1738: sharing browser fixture leaves an unused schema import
+
+Found 2026-11-14 in the reviewed personal-sharing type graph after three of five tasks
+complete. The fixture import adds a schema wrapper, but the intended selector replacement
+misses the already formatted multiline expressions. The original extraction remains and
+strict type checking rejects the unused import before platform or SQL checks run. Preserve
+the original fixture and failed output in `.local/personal-sharing-session/`; apply the
+explicit request-envelope parsing at all three fixture boundaries without suppressing the
+unused-symbol check or changing production behavior.
+
+Resolution, 2026-11-14: All three synthetic HTTP request envelopes now use the explicit schema wrapper. The import is used, all five build/type tasks pass, and no unused-symbol rule or production type is weakened. The validated graph passes all five build/type tasks, 159 focused platform cases and 97 actual SQL cases. Original findings and available first-run sources/compiled output remain in `.local/personal-sharing-session/`; broad and final checks remain required before commit.
+
+## D1739: coordinated SQL fixture mutates a cold replacement block owner
+
+Found 2026-11-14 during review while the type graph has stopped at D1738. The extended SQL
+scenario replaces its personal coordinator and refreshes recipient state, then attempts a
+new block without first loading the replacement block list. The existing block owner requires
+an authorized current listing before new writes. Add that explicit fixture read before the
+mutation, preserving the cold-write refusal. The SQL path has not run in this graph; this is
+a source-review fixture finding rather than an observed SQL failure. Preserve its original
+source in `.local/personal-sharing-session/`.
+
+Resolution, 2026-11-14: The replacement coordinator explicitly loads its current private block list before adding a new block. The actual SQL scenario then adds/removes policy, refreshes the observed inbox at each committed revision and preserves the current stale-role offer. Existing cold-write guards remain unchanged. The validated graph passes all five build/type tasks, 159 focused platform cases and 97 actual SQL cases. Original findings and available first-run sources/compiled output remain in `.local/personal-sharing-session/`; broad and final checks remain required before commit.
