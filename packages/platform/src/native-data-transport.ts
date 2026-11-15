@@ -21,6 +21,7 @@ export function createNativeDataTransport(effects: {
           "budget.list",
           "home-dashboard.read",
           "budget-members.read",
+          "notifications.read",
           "pending-budget-invitations.read",
           "invitation-blocks.read",
           "invitation-block.mutate",

@@ -1,11 +1,9 @@
 # Personal notification history
 
-Status: the 07.1 reader dependency is verified. The strict contract passes 31 focused units;
-34 reader SQL cases and the complete 167-case/seven-file SQL regression graph pass. Full unit
-coverage, platform/components, static/build and mutation smoke checks pass. D1777's approved
-test-only correction preserves exact receipt-retention outcomes and its original failure.
-See [executed evidence](../plans/migration/evidence/07.1-notification-inbox-read.md). Transport,
-state, read actions and retained full notification UI remain the next dependencies.
+Status: the 07.1 reader and platform dependencies are verified. DataAdapter exposes authenticated
+browser reads with actor/cursor/revision binding. See [reader evidence](../plans/migration/evidence/07.1-notification-inbox-read.md)
+and [platform evidence](../plans/migration/evidence/07.1-notification-inbox-platform.md). Scoped state,
+read actions, retained full notification UI and outbound delivery remain the next dependencies.
 
 ## History and authority
 
@@ -73,3 +71,22 @@ delivery remains separate and must recheck live authority, recipient preferences
 private blocking and optional channel configuration before sending. Scoped transport
 and state, idempotent read actions, retained UI, and outbound delivery remain required
 before complete notification acceptance.
+
+## Platform read boundary
+
+`DataAdapter.readNotificationInbox(context, request, options)` validates a strict request and
+captures detached context and cursor values before dispatch. The named `notifications.read`
+operation maps to the existing authenticated `fn_notifications_read` endpoint. The shared hosted
+transport uses the selected person's credential, prevents redirects, bounds JSON bytes and keeps
+credentials out of cached requests. This operation is read-only.
+
+The adapter revalidates the returned page and binds its actor, cursor and expected personal
+revision to the original request. Malformed or mismatched replies produce a retryable error;
+they never become an empty successful history. SQL denial, membership/session loss and revision
+conflict retain their typed outcomes. Cancellation, session replacement and timeout abort the
+old read and release admission and timers. A retry must be explicit.
+
+Local adapter dispatch and both deferred native transports return capability unavailable before
+credential retrieval or IPC. Shared local SQL validation is separate from packaged native
+integration. Current pages do not mark anything read, authorize invitation responses or grant
+access to historical budgets. The scoped owner and UI are separate subsequent dependencies.

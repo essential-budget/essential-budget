@@ -24581,3 +24581,19 @@ direction, replace the permissive state list with an exact assertion derived fro
 acceptance/deletion outcomes. All 167 cases in the complete seven-file SQL graph pass, including
 both race isolation levels. Production behavior is unchanged; original failures and probes remain
 in `.local/notification-inbox-read/`. See [executed evidence](../plans/migration/evidence/07.1-notification-inbox-read.md).
+
+## D1779: notification operation missing from SQL adapter fixture
+
+Found and resolved 2026-11-15 during notification platform integration.
+
+The first notification platform type graph passes four tasks and fails the root script type check because the exhaustive disposable data-adapter RPC fixture omits the newly declared notifications.read operation. The error is TS7053 at its operation-to-function lookup. Platform and core type checks pass; focused transport and SQL tests have not run. Preserve the failed graph and add the actual reader mapping to this existing integration fixture.
+
+Resolution: Add the actual RPC mapping and a successful authorized empty-inbox read to the existing committed SQL adapter conformance test. Root/core/platform type checks and all 44 SQL cases pass. The original four-success/one-failure graph remains retained. See [executed evidence](../plans/migration/evidence/07.1-notification-inbox-platform.md).
+
+## D1780: replacement fixture did not assert scope refusal
+
+Found and resolved 2026-11-15 during notification platform integration.
+
+The corrected type graph passes, but the first focused notification adapter run passes 20 cases and fails its identity-replacement case. The fixture directly rebinds another user in an established connection and does not assert the existing scope rejection. That bind invalidates the old lease and throws unauthenticated before the pending cancellation assertion can be awaited. Preserve the failed run and assert both the synchronous replacement refusal and the old read cancellation.
+
+Resolution: Assert that rebinding a different user refuses synchronously with unauthenticated, then await cancellation of the original pending read. All 21 focused adapter cases and the full 2,407-case platform graph pass. Production scope authorization is unchanged and the original failed run is retained. See [executed evidence](../plans/migration/evidence/07.1-notification-inbox-platform.md).

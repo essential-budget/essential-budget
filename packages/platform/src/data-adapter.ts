@@ -23,6 +23,9 @@ import {
   budgetInvitationCancelCommandSchema,
   budgetInvitationCancelReceiptSchema,
   matchesBudgetInvitationCancelReceipt,
+  notificationInboxRequestSchema,
+  notificationInboxPageSchema,
+  matchesNotificationInboxPage,
   pendingBudgetInvitationsRequestSchema,
   pendingBudgetInvitationsResultSchema,
   matchesPendingBudgetInvitationsRequest,
@@ -309,6 +312,7 @@ export function createDataAdapter(input: {
           operation === "budget-ownership.read" ||
           operation === "home-dashboard.read" ||
           operation === "budget-members.read" ||
+          operation === "notifications.read" ||
           operation === "pending-budget-invitations.read" ||
           operation === "invitation-blocks.read" ||
           operation === "invitation-block.mutate" ||
@@ -386,6 +390,15 @@ export function createDataAdapter(input: {
       if (
         operation === "invitation-blocks.read" &&
         !matchesInvitationBlocksRequest(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "notifications.read" &&
+        !matchesNotificationInboxPage(
           request,
           result.data,
           sessionContextSchema.parse(context).userId,
@@ -1264,6 +1277,22 @@ export function createDataAdapter(input: {
         "invitation-blocks.read",
         parsed.data,
         invitationBlocksResultSchema,
+        options,
+      );
+    },
+    readNotificationInbox(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = notificationInboxRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "notifications.read",
+        parsed.data,
+        notificationInboxPageSchema,
         options,
       );
     },

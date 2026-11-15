@@ -129,6 +129,10 @@ it("separates read outcomes from uncertain mutation outcomes", () => {
   expect(isDataMutation("bootstrap")).toBe(false);
   expect(isDataMutation("budget.list")).toBe(false);
   expect(isDataMutation("home-dashboard.read")).toBe(false);
+  expect(dataOperationSchema.parse("notifications.read")).toBe(
+    "notifications.read",
+  );
+  expect(isDataMutation("notifications.read")).toBe(false);
   expect(isDataMutation("budget.mutate")).toBe(true);
 });
 

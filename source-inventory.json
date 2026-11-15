@@ -8018,5 +8018,13 @@
   "supabase/migrations/0187_notification_inbox.sql": {
     "kind": "effect",
     "reason": "Authenticated SQL notification history reads and shared payload validator installation with restricted grants"
+  },
+  "packages/platform/tests/notification-inbox-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic notification pages and scoped adapter fixtures for boundary verification."
+  },
+  "packages/platform/tests/notification-inbox-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Notification inbox request/reply binding, transport, cancellation and deferred native capability verification."
   }
 }

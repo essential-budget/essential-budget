@@ -1,5 +1,16 @@
 # Engineering inventory
 
+## Notification platform integration in 07.1
+
+Two classified verification additions bring the inventory to 2,007 entries, preserving every
+existing classification. The named operation, existing hosted RPC policy and shared adapter
+expose the verified personal reader. Both native transports retain explicit capability refusal.
+No dependency, schema, frontend version or backup-format change is introduced. The unchanged
+316-file pure scope passes all four per-file 100% metrics from 3,824 unit cases. The new adapter
+suite adds 21 cases, bringing platform coverage to 2,407 cases across 174 files. Nine added SQL
+boundaries and existing conformance/reader assertions pass 44 cases. See
+[executed evidence](../plans/migration/evidence/07.1-notification-inbox-platform.md).
+
 ## Notification inbox reader in 07.1
 
 Four classified additions bring the inventory to 2,005 entries: one pure contract module, its

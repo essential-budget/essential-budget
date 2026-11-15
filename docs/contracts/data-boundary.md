@@ -1,12 +1,21 @@
 # Database and platform data boundary
 
+## Notification platform read boundary in 07.1
+
+The [personal history contract](notification-inbox.md#platform-read-boundary) now has a named
+DataAdapter read and browser hosted RPC. Request and reply validation bind the original actor,
+cursor and personal revision without exposing recipient selection. Scope retirement invalidates
+pending work, typed failures remain distinct from an empty page, and native protocols refuse
+before effects. Nine new actual SQL boundary cases plus the existing adapter conformance test
+pass with the 34 reader cases. See [executed evidence](../plans/migration/evidence/07.1-notification-inbox-platform.md).
+
 ## Notification history reader in 07.1
 
 The [notification inbox contract](notification-inbox.md) adds a strict personal history/page schema
 and shared authenticated SQL reader. Actor/cursor/revision binding rejects cross-account or mixed
 pages; validated historical snapshots never authorize current resource navigation or invitations.
-The reader is not yet exposed through DataAdapter or mounted in the UI. Transport and scoped-state
-integration are the next dependency. All 167 SQL regression cases now pass with D1777 resolved; see
+The following platform dependency exposes this reader through DataAdapter; scoped state and UI
+remain pending. All 167 SQL regression cases now pass with D1777 resolved; see
 [actual evidence](../plans/migration/evidence/07.1-notification-inbox-read.md).
 
 ## Mounted budget sharing and recovery in 07.1

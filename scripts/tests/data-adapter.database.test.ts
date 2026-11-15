@@ -191,6 +191,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "budget.list": "fn_budgets_read",
           "home-dashboard.read": "fn_home_dashboard_read",
           "budget-members.read": "fn_budget_members_read",
+          "notifications.read": "fn_notifications_read",
           "pending-budget-invitations.read":
             "fn_pending_budget_invitations_read",
           "budget-sharing-invitations.read":
@@ -304,6 +305,19 @@ it("runs every shared data method against actual committed SQL and independent f
     },
   });
   const session = scope.bind(connection, await adapter.bootstrap(connection));
+  await expect(
+    adapter.readNotificationInbox(session, {
+      after: null,
+      expectedScopeRevision: null,
+    }),
+  ).resolves.toMatchObject({
+    actorId: session.userId,
+    after: null,
+    nextAfter: null,
+    items: [],
+    totalCount: 0,
+    unreadCount: 0,
+  });
   await expect(
     adapter.readPendingBudgetInvitations(session, {}),
   ).resolves.toMatchObject({

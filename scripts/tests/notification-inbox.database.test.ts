@@ -11,6 +11,9 @@ import { notificationNoticeFixtures } from "../../packages/core/tests/notificati
 import { notificationDigestFixture } from "../../packages/core/tests/notification-digest-fixture.js";
 import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
+import { createAdapterScope } from "../../packages/platform/src/adapter-scope.js";
+import { createDataAdapter } from "../../packages/platform/src/data-adapter.js";
+import { databaseFailure } from "../../packages/platform/src/database-errors.js";
 import { budget, claims, fixture, id, json } from "./mutation-fixture.js";
 
 const stamp = "2026-11-15T00:00:00.000Z";
@@ -56,6 +59,154 @@ describe("authenticated notification history reader", () => {
       SELECT current_setting('synthetic.result');ROLLBACK;`);
     return captured.parse(JSON.parse(output.split("\n").at(-2) ?? ""));
   }
+  it.each([
+    [
+      "budget access removal",
+      `DELETE FROM public.budget_access WHERE user_id='${id(2)}';`,
+      null,
+      request,
+      claims(2),
+    ],
+    [
+      "empty personal history",
+      `DELETE FROM public.notifications WHERE recipient_id='${id(2)}';`,
+      null,
+      request,
+      claims(2),
+    ],
+    [
+      "owned continuation",
+      "",
+      null,
+      { after: cursor(501), expectedScopeRevision: 17 },
+      claims(2),
+    ],
+    [
+      "instance membership removal",
+      `DELETE FROM public.instance_members WHERE user_id='${id(2)}';`,
+      "membership_required",
+      request,
+      claims(2),
+    ],
+    [
+      "session loss",
+      `DELETE FROM auth.sessions WHERE user_id='${id(2)}';`,
+      "unauthenticated",
+      request,
+      claims(2),
+    ],
+    [
+      "identity retirement",
+      `UPDATE public.users SET disabled_at=CURRENT_TIMESTAMP WHERE id='${id(2)}';`,
+      "unauthenticated",
+      request,
+      claims(2),
+    ],
+    [
+      "personal revision drift",
+      `UPDATE public.scope_revisions SET revision=18 WHERE kind='personal' AND id='${id(2)}';`,
+      "version_conflict",
+      { after: cursor(501), expectedScopeRevision: 17 },
+      claims(2),
+    ],
+    [
+      "another recipient's cursor",
+      "",
+      "denied",
+      { after: cursor(599), expectedScopeRevision: 17 },
+      claims(2),
+    ],
+    ["transport identity replacement", "", "retry_later", request, claims(6)],
+  ] as const)(
+    "preserves actual SQL adapter boundaries after %s",
+    async (name, setup, code, nextRequest, identity) => {
+      const scope = createAdapterScope();
+      const connection = scope.select({
+        connectionId: id(901),
+        mode: "hosted",
+      });
+      const calls: string[] = [];
+      let changed = false;
+      const data = createDataAdapter({
+        connection,
+        scope,
+        transport: {
+          async execute(input) {
+            input.signal.throwIfAborted();
+            expect(["bootstrap", "notifications.read"]).toContain(
+              input.operation,
+            );
+            input.dispatched();
+            calls.push(input.operation);
+            const output =
+              input.operation === "bootstrap"
+                ? captured.parse(
+                    JSON.parse(
+                      (
+                        await database.sql(
+                          `BEGIN;${fixture}${seed}${claims(2)}SELECT jsonb_build_object('data',public.fn_session_bootstrap());ROLLBACK;`,
+                        )
+                      )
+                        .split("\n")
+                        .at(-2) ?? "",
+                    ),
+                  )
+                : await call(
+                    input.request,
+                    changed ? setup : "",
+                    changed ? identity : claims(2),
+                  );
+            if (output.error)
+              throw databaseFailure(output.error, {
+                authority: "user",
+                operation: "read",
+              });
+            return output.data;
+          },
+        },
+      });
+      try {
+        const context = scope.bind(
+          connection,
+          await data.bootstrap(connection),
+        );
+        await expect(
+          data.readNotificationInbox(context, request),
+        ).resolves.toMatchObject({
+          actorId: id(2),
+          scopeRevision: 17,
+          totalCount: 3,
+          unreadCount: 2,
+        });
+        changed = true;
+        if (code === null) {
+          const result = await data.readNotificationInbox(context, nextRequest);
+          expect(result.actorId).toBe(id(2));
+          const expectedIds =
+            name === "empty personal history"
+              ? []
+              : name === "owned continuation"
+                ? [id(502), id(503)]
+                : [id(501), id(502), id(503)];
+          expect(result.items.map((row) => row.id)).toEqual(expectedIds);
+          expect(result.totalCount).toBe(
+            name === "empty personal history" ? 0 : 3,
+          );
+        } else {
+          await expect(
+            data.readNotificationInbox(context, nextRequest),
+          ).rejects.toMatchObject({ code });
+        }
+        expect(calls).toEqual([
+          "bootstrap",
+          "notifications.read",
+          "notifications.read",
+        ]);
+      } finally {
+        scope.clear();
+      }
+    },
+  );
   it("returns only the current recipient, exact counts, current and inert references", async () => {
     const result = await call();
     expect(result.error).toBeUndefined();

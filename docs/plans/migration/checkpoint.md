@@ -1,5 +1,34 @@
 # Migration session checkpoint
 
+## 07.1 notification platform verified; scoped inbox state next (2026-11-15)
+
+Based on `d8df962a`, branch `feature/schedule-timing`. DataAdapter now validates and detaches the
+request before dispatch and binds returned personal pages to the original actor, cursor and
+expected revision. The browser uses the authenticated `fn_notifications_read` RPC. Both deferred
+native paths refuse before credentials or IPC. [Executed evidence](evidence/07.1-notification-inbox-platform.md)
+records 44 SQL cases/two files, 2,407 platform cases/174 files, 3,824 units/290 files, 316 pure
+files at all four metrics 100%, 162 components/28 files, seventeen static/build tasks and twenty
+mutation smoke cases. D1779-D1780 close with original findings/failures retained. Next unused
+ID: **D1781**. Frontend 0.0.143, both schemas 0187 and backup content 3 remain unchanged.
+
+**Exact next action:** implement the scoped hosted notification inbox read owner. Capture its
+context, data method, parent lifetime and optional read scheduler at construction. Preserve a
+monotonic minimum personal revision, immutable private snapshots, exact page progress and
+bounded explicit load-more. Refresh starts over; no pages from different revisions may merge.
+Exercise late replies, close/dispose, reentrant subscribers, malformed pages, cross-account
+replies, revision drift and replacement of caller-owned ports. Add actual disposable SQL owner
+coverage. Then implement idempotent read-state commands, retained full notification UI and
+browser composition, followed by delivery and remaining sharing/identity dependencies.
+
+History never grants current resource access or invitation consent. Existing current pending
+identity/role/version checks remain authoritative. No automatic retry loop, total history quota
+or new transport is needed. Local SQL and synthetic hosted transport tests do not establish
+managed-service or packaged desktop acceptance. No whole acceptance row advances. Retain
+encrypted backups after live budget deletion; website/PWA work stays first and GCP/deferred
+desktop remain nonblocking. Private evidence: `.local/notification-inbox-platform/`. Complete
+final binding and the local commit, retire completed controllers and continue without renewed
+authorization.
+
 ## 07.1 notification inbox reader verified; platform integration next (2026-11-15)
 
 Based on `4f19c6cd`, branch `feature/schedule-timing`. The reader now supplies strict personal

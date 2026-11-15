@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [notification platform dependency](evidence/07.1-notification-inbox-platform.md) now
+exposes authenticated personal history through DataAdapter and the browser hosted RPC. Replies
+must match the original actor, cursor and personal revision. **44 SQL cases/two files**,
+**2,407 platform cases/174 files**, **3,824 units**, **316 pure files at per-file four-metric
+100%**, **162 components**, seventeen static/build tasks and twenty mutation smoke cases pass.
+D1779-D1780 close with original failed graphs retained. Frontend **0.0.143**, both schemas **0187**
+and backup content 3 remain unchanged. **07.1 stays active** for scoped notification state,
+read commands, retained UI, delivery and remaining sharing/identity lifecycle. No whole acceptance
+row advances. Website/PWA retains priority; GCP and deferred desktop remain nonblocking.
+
 The [notification inbox reader dependency](evidence/07.1-notification-inbox-read.md) now
 provides strict personal history and authenticated bounded SQL pages. **167 SQL cases across
 seven files**, **3,824 units**, **316 pure TypeScript files at per-file four-metric 100%**,
