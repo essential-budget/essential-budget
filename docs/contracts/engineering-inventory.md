@@ -1,5 +1,15 @@
 # Engineering inventory
 
+## Notification browser composition in 07.1
+
+Four classified additions bring the inventory to 2,032 entries: one effectful composition owner,
+one synthetic browser fixture and two platform lifecycle suites. Existing order and classifications
+remain intact. Nineteen owner and ten browser composition cases bring platform verification to 2,565
+cases/181 files. Four actual SQL composition cases extend the existing suite; 78 relevant SQL cases
+pass. The unchanged 320-file pure scope reaches all four per-file 100% metrics from 3,929 units/294
+files. No schema, frontend, dependency or backup-format change occurs. See
+[executed evidence](../plans/migration/evidence/07.1-notification-browser-session.md).
+
 ## Captured notification read batches in 07.1
 
 Three classified additions bring the inventory to 2,028 entries: one pure batch contract, its unit

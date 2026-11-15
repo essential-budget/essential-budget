@@ -1001,3 +1001,7 @@ export {
   NOTIFICATION_READ_BATCH_LIMIT,
   type NotificationReadBatchResult,
 } from "@essential-budget/core";
+export {
+  createPersonalNotificationsSession,
+  type PersonalNotificationsSession,
+} from "./personal-notifications-session.js";

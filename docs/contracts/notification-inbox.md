@@ -152,7 +152,7 @@ that request ID are refused. Current authority is checked before replay. Receipt
 after row cleanup and never restore later-removed access. Account deletion removes personal history,
 retains committed mutation receipts and denies subsequent replay by the deleted identity.
 
-The platform mutation, durable journal and scoped action owner are verified below; captured bulk actions are verified below and UI integration remains pending.
+The platform mutation, durable journal and scoped action owner are verified below; captured bulk actions are verified below and mounted UI integration remains pending.
 The SQL command changes no stored row shape or backup format; backup content remains version 3.
 
 ## Read-command transport and recovery journal
@@ -182,7 +182,7 @@ accepts only a validated request ID and is explicit after a trusted acknowledgem
 
 Actual SQL recovery leaves later content versions and newly arrived unread notices intact. Current
 session, membership and identity checks still precede replay; an inaccessible historical receipt
-does not justify deleting uncertain intent. The scoped owner is verified below; captured bulk actions are verified below and browser/UI composition remains the next dependency.
+does not justify deleting uncertain intent. The scoped owner is verified below; captured bulk actions are verified below and browser composition is verified below; mounted UI remains the next dependency.
 
 ## Scoped read actions
 
@@ -213,7 +213,7 @@ Clearing a ready inbox enters loading, including between queued writes. Parent a
 retires effects, clears private memory and leaves uncertain durable records intact. Reentrant ready
 subscribers, abort callbacks and journal callbacks cannot overwrite closed or newer state.
 
-Captured bulk orchestration is verified below; retained browser/UI composition remains required. Synthesized update
+Captured bulk orchestration is verified below; browser composition is verified below and retained UI remains required. Synthesized update
 notices do not participate in persisted read commands; they remain unread until the update applies.
 
 ## Captured read batches
@@ -242,3 +242,29 @@ current reads and cleanup failures never rewrite a trusted committed outcome.
 Progress exposes total/completed command counts and selected-target count. Reentrant subscribers
 cannot replace another admitted batch or bypass target reservations. Current page reads, historical
 receipts, invitation consent and current financial access remain separate contracts.
+
+## Browser notification ownership
+
+`createPersonalNotificationsSession` captures the authenticated context, parent lifetime, invalidation
+callback, data methods, shared scheduler and project/instance/user journal namespace. Construction
+recovers strict durable intent without a data read or mutation. Explicit refresh begins observation;
+personal hints refresh only observed history at a monotonic revision. Closing withdraws observation,
+and refused continuation cannot reopen it. Existing read/write/recovery methods preserve their exact
+contracts, including original batch admission and explicit uncertain-request retry.
+
+Current authentication, membership or ownership refusal disposes private notification state and reports
+one typed invalidation to the browser. An ordinary read error stays separately retryable. Known read
+authority failures retain their original typed outcome after invalidation. Parent retirement cancels
+late effects and removes subscriptions without deleting uncertain durable commands. Replacement owners
+recover only the same project/instance/user namespace; no automatic write occurs.
+
+`BrowserSession.ready().notifications` is available when durable mutation storage is available. It adds
+no bootstrap prerequisite or eager history request and remains stable across ordinary bootstrap refresh.
+Sign-out, connection/group replacement, invalidation and disposal retire it with the existing private
+state. The existing personal convergence path refreshes it after the cursor scheduler slot drains,
+alongside independent sharing work. Notification errors cannot prevent that sharing refresh from
+starting. All outcomes settle before the convergence clock advances or reports failure.
+
+Acknowledging history does not respond to invitations, grant budget access or change navigation.
+Current invitation consent and financial readers remain independent. Mounted translated notification
+surfaces, synthesized PWA updates and delivery remain subsequent work.

@@ -1,5 +1,14 @@
 # Database and platform data boundary
 
+## Browser notification ownership in 07.1
+
+The [browser ownership contract](notification-inbox.md#browser-notification-ownership) composes the
+existing read owner and personal recovery journal into an optional authenticated browser capability.
+Lazy observation adds no bootstrap request. Personal convergence schedules observed notifications and
+sharing independently after its cursor slot drains. Current authority refusal retires private state;
+normal failures remain retryable. Original uncertainty survives replacement without replay. Existing
+invitation consent and budget navigation remain independent. See [executed evidence](../plans/migration/evidence/07.1-notification-browser-session.md).
+
 ## Captured notification read batches in 07.1
 
 The [captured batch contract](notification-inbox.md#captured-read-batches) validates a complete original

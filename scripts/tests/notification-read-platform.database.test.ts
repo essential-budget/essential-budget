@@ -1,11 +1,14 @@
 import { readFileSync } from "node:fs";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { z } from "zod";
 import {
   notificationReadCommandSchema,
   notificationReadReceiptSchema,
 } from "../../packages/core/src/notification-read.js";
 import { notificationReadBatchCommands } from "../../packages/core/src/notification-read-batch.js";
+import type { PlatformError } from "../../packages/core/src/errors.js";
+import { createPersonalNotificationsSession } from "../../packages/platform/src/personal-notifications-session.js";
+import { createReadBatches } from "../../packages/platform/src/read-batches.js";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { createAdapterScope } from "../../packages/platform/src/adapter-scope.js";
 import { createNotificationReadSession } from "../../packages/platform/src/notification-read-session.js";
@@ -118,6 +121,16 @@ async function setup() {
         data,
         context,
         journal,
+        personal: (invalidated: (error: PlatformError) => void) =>
+          createPersonalNotificationsSession({
+            context,
+            data,
+            lifetime: lifetime.signal,
+            storage,
+            projectReference: "a".repeat(20),
+            readBatches: createReadBatches(),
+            invalidated,
+          }),
         owner: () =>
           createNotificationReadSession({
             context,
@@ -655,6 +668,137 @@ it("stops undispatched original batches after current authentication is lost", a
       (SELECT count(*) FROM public.mutation_receipts));`),
       ),
     ).toEqual([100, 1]);
+  } finally {
+    await f.dispose();
+  }
+});
+
+it("composes lazy personal notification reads and exact acknowledgements through actual SQL", async () => {
+  const f = await setup();
+  try {
+    const current = await f.connect(),
+      invalidated = vi.fn(),
+      owner = current.personal(invalidated);
+    expect(owner.getSnapshot().status).toBe("idle");
+    await owner.refreshObserved();
+    expect(owner.getSnapshot().status).toBe("idle");
+    await owner.refresh();
+    expect(owner.getSnapshot()).toMatchObject({
+      inbox: { totalCount: 2, unreadCount: 1 },
+    });
+    const receipt = await owner.markRead(command);
+    expect(receipt.changedCount).toBe(1);
+    expect(owner.getSnapshot()).toMatchObject({
+      status: "ready",
+      inbox: {
+        totalCount: 2,
+        unreadCount: 0,
+        scopeRevision: receipt.scopeRevision,
+      },
+    });
+    expect(f.calls).toEqual([command]);
+    expect(current.journal.read()).toEqual([]);
+    expect(invalidated).not.toHaveBeenCalled();
+  } finally {
+    await f.dispose();
+  }
+});
+it("recovers original personal intent after actual SQL reply loss, replacement and a later arrival", async () => {
+  const f = await setup();
+  try {
+    const first = await f.connect(),
+      invalidated = vi.fn(),
+      owner = first.personal(invalidated);
+    await owner.refresh();
+    f.setReply("lost");
+    await expect(owner.markRead(command)).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    first.close();
+    expect(owner.getSnapshot().closed).toBe(true);
+    await f.database
+      .sql(`UPDATE public.notifications SET version=version+1 WHERE id='${id(501)}';
+      INSERT INTO public.notifications(id,recipient_id,kind,parameters) VALUES('${id(503)}','${id(1)}','system','{"version":1}');
+      SELECT eb_private.fn_invitation_preferences_changed('${id(1)}','${id(2999)}');`);
+    const current = await f.connect(),
+      replacement = current.personal(invalidated),
+      before = await f.state();
+    expect(replacement.getSnapshot().pending).toMatchObject([
+      { command, status: "uncertain" },
+    ]);
+    await replacement.refresh();
+    expect(f.calls).toEqual([command]);
+    const receipt = await replacement.retry(command.requestId);
+    expect(receipt).toMatchObject({ changedCount: 1, scopeRevision: 1 });
+    expect(await f.state()).toEqual(before);
+    expect(f.calls).toEqual([command, command]);
+    expect(replacement.getSnapshot()).toMatchObject({
+      inbox: { totalCount: 3, unreadCount: 1, scopeRevision: 2 },
+      pending: [],
+    });
+    expect(current.journal.read()).toEqual([]);
+    expect(invalidated).not.toHaveBeenCalled();
+  } finally {
+    await f.dispose();
+  }
+});
+it("invalidates personal composition on real membership loss while retaining unknown original recovery", async () => {
+  const f = await setup();
+  try {
+    const current = await f.connect(),
+      invalidated = vi.fn(),
+      owner = current.personal(invalidated);
+    await owner.refresh();
+    f.setReply("lost");
+    await expect(owner.markRead(command)).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    await f.database.sql(
+      `DELETE FROM public.instance_members WHERE user_id='${id(1)}';`,
+    );
+    const before = await f.state();
+    await expect(owner.retry(command.requestId)).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    expect(owner.getSnapshot()).toMatchObject({
+      closed: true,
+      inbox: null,
+      rows: [],
+      pending: [],
+    });
+    expect(invalidated).toHaveBeenCalledTimes(1);
+    expect(invalidated.mock.calls[0]![0]).toMatchObject({
+      code: "membership_required",
+    });
+    expect(current.journal.read()).toEqual([command]);
+    expect(await f.state()).toEqual(before);
+  } finally {
+    await f.dispose();
+  }
+});
+it("dispatches complete captured batches through personal composition without changing original targets", async () => {
+  const f = await setup();
+  try {
+    const { current, commands } = await completeBulkSelection(f),
+      invalidated = vi.fn(),
+      owner = current.personal(invalidated);
+    await owner.refresh();
+    await owner.loadMore();
+    await owner.loadMore();
+    const result = await owner.markMany(commands);
+    expect(result).toMatchObject({
+      succeeded: 220,
+      changed: 220,
+      failed: 0,
+      uncertain: 0,
+    });
+    expect(f.calls).toEqual(commands);
+    expect(current.journal.read()).toEqual([]);
+    expect(owner.getSnapshot()).toMatchObject({
+      inbox: { totalCount: 220, unreadCount: 0, scopeRevision: 3 },
+      bulk: null,
+    });
+    expect(invalidated).not.toHaveBeenCalled();
   } finally {
     await f.dispose();
   }

@@ -1,4 +1,8 @@
 import {
+  createPersonalNotificationsSession,
+  type PersonalNotificationsSession,
+} from "./personal-notifications-session.js";
+import {
   createBudgetSharingSession,
   type BudgetSharingSession,
 } from "./budget-sharing-session.js";
@@ -192,6 +196,7 @@ export function createBrowserSession(
   let budgets: BudgetCollection | undefined;
   let home: HomeDashboardSession | undefined;
   let personalSharing: PersonalSharingSession | undefined;
+  let notifications: PersonalNotificationsSession | undefined;
   let budgetSharing: BudgetSharingSession | undefined;
   let budgetNavigation: BudgetNavigationSession | undefined;
   let timezone: TimezoneSession | undefined;
@@ -221,6 +226,8 @@ export function createBrowserSession(
     events.dispatchEvent(new Event("change"));
   }
   function clearData() {
+    notifications?.dispose();
+    notifications = undefined;
     budgetSharing?.dispose();
     budgetSharing = undefined;
     personalSharing?.dispose();
@@ -541,6 +548,26 @@ export function createBrowserSession(
         if (
           snapshot.status === "ready" &&
           data &&
+          effects.mutationStorage &&
+          !notifications
+        ) {
+          notifications = createPersonalNotificationsSession({
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            projectReference: connection.projectReference,
+            storage: effects.mutationStorage,
+            data,
+            readBatches,
+            invalidated(error) {
+              if (closed || bootstrap !== currentBootstrap) return;
+              clearData();
+              publish({ status: "auth-error", connection, error });
+            },
+          });
+        }
+        if (
+          snapshot.status === "ready" &&
+          data &&
           budgets &&
           budgetNavigation &&
           effects.mutationStorage &&
@@ -711,6 +738,7 @@ export function createBrowserSession(
           const collection = budgets;
           const navigation = budgetNavigation;
           const sharing = personalSharing;
+          const personalNotifications = notifications;
           const activeData = data;
           const lifetime = scope.captureSession(snapshot.context).signal;
           subscriptions = createHostedSubscriptions({
@@ -797,9 +825,18 @@ export function createBrowserSession(
               }, signal);
               if (closed || bootstrap !== currentBootstrap)
                 throw platformError("cancelled");
-              // Sharing schedules its own concurrent read batch after this slot drains.
-              await sharing?.refreshObserved(revision);
-              await budgetSharing?.refreshObserved();
+              // Independent personal owners schedule after the cursor slot drains.
+              const observed = await Promise.allSettled([
+                personalNotifications?.refreshObserved(revision),
+                (async () => {
+                  await sharing?.refreshObserved(revision);
+                  await budgetSharing?.refreshObserved();
+                })(),
+              ]);
+              const failure = observed.find(
+                (result) => result.status === "rejected",
+              );
+              if (failure?.status === "rejected") throw failure.reason;
               return revision;
             },
             invalidated: (error) => {
@@ -1137,6 +1174,7 @@ export function createBrowserSession(
         budgets,
         home,
         ...(personalSharing ? { personalSharing } : {}),
+        ...(notifications ? { notifications } : {}),
         ...(budgetSharing ? { budgetSharing } : {}),
         budgetNavigation,
         timezone,

@@ -24683,3 +24683,24 @@ accessor reads state after synchronous recovery subscribers may admit a newer ba
 non-null assertions or removed reentrancy checks are used. Strict types, all 58 focused owner cases,
 74 SQL cases and the full platform/coverage gate pass. The original owner and failed type graph remain
 under `.local/notification-read-bulk/`. See [executed evidence](../plans/migration/evidence/07.1-notification-read-bulk.md).
+
+## D1790: notification browser tests reference the wrong socket field
+
+The first notification browser composition graph passes formatting, then strict TypeScript fails because three realtime fixture checks reference a nonexistent SyntheticSocket.sent property and leave their frame callbacks untyped. No platform test runs. Preserve the original test and type failure; use the existing typed frames collection without changing the subscription-readiness assertion or runtime.
+
+## D1791: composition inventory update reorders unrelated entries
+
+Diff review finds that the new composition inventory update sorted every preexisting entry, creating over eleven thousand changed lines for four additions. Existing classifications are unchanged, but unrelated ordering obscures review. Preserve the reordered inventory, reconstruct the original insertion order from the current committed inventory and append only the four new classifications.
+
+## D1792: notification composition fixtures violate existing boundary contracts
+
+The corrected-type focused composition graph passes 41 cases and fails nine new cases. Four direct-owner assertions expect cancellation although the existing read owner preserves the original authority error after publishing denial. The browser membership fixture supplies P0001 rather than the mapped 42501 refusal. Three realtime fixtures jump from revision 4 to 6 while providing only one retained change, violating the complete cursor window contract. The late-connection fixture supplies an extra connectionId field rather than the connection schema id, so selection fails before awaiting its cancellation assertion. Preserve all original failures and sources; correct these fixture/expectation contracts without changing runtime behavior, privacy assertions, subscription or mutation guarantees.
+
+Resolved D1790-D1792 on 2026-11-15. The incorrect socket inspection is replaced by checks of
+established convergence readiness. Synthetic cursor history advances one complete revision; membership
+refusal uses SQLSTATE 42501/HTTP 403, connection selection uses the validated id field, and known read
+authority errors retain their original typed result. Privacy, cancellation, original-intent and
+current-state assertions remain. Runtime hashes are unchanged across these test corrections. All 50
+focused cases, 78 SQL cases and the full gate pass. Inventory retains every prior entry/order and adds
+only four new classifications. Original source copies, type failure, nine-failure graph and reordered
+inventory remain under `.local/notification-browser-session/`. See [executed evidence](../plans/migration/evidence/07.1-notification-browser-session.md).

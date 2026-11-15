@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [notification browser composition dependency](evidence/07.1-notification-browser-session.md)
+now binds lazy personal history and durable recovery to the authenticated browser lifetime. Observed
+history follows the existing personal convergence path without blocking independent sharing refreshes.
+**78 SQL cases/three files**, **2,565 platform cases/181 files**, **3,929 units/294 files**, **320 pure
+files at per-file four-metric 100%**, **162 components**, seventeen static/build tasks and twenty
+mutation smoke cases pass. D1790-D1792 close with the original fixture/type failures and inventory
+reorder retained. Frontend **0.0.143**, both schemas **0188** and backup content 3 remain unchanged.
+**07.1 remains active** for retained notification UI, delivery and remaining identity lifecycle.
+No whole acceptance row advances; website/PWA retains priority and GCP/deferred desktop remain
+nonblocking.
+
 The [captured notification batch dependency](evidence/07.1-notification-read-bulk.md) now preserves
 original unread ID/version selections across bounded sequential commands and current-page restarts.
 Ordered results distinguish committed, failed and uncertain targets; explicit recovery never adds

@@ -8110,5 +8110,21 @@
   "packages/platform/tests/notification-read-batch.integration.test.ts": {
     "kind": "test",
     "reason": "Captured notification bulk admission, bounded dispatch, ordered partial outcomes and lifetime/recovery boundaries."
+  },
+  "packages/platform/src/personal-notifications-session.ts": {
+    "kind": "effect",
+    "reason": "Captures authenticated browser lifetime, durable personal recovery, lazy observation and current authority invalidation for notification history."
+  },
+  "packages/platform/tests/browser-notifications-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic authenticated RPC, notification receipt and personal revision fixture."
+  },
+  "packages/platform/tests/browser-notifications.integration.test.ts": {
+    "kind": "test",
+    "reason": "Actual browser-session composition through hosted RPC transport with sign-out, replacement, realtime and current authority failures."
+  },
+  "packages/platform/tests/personal-notifications-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Captured notification composition, lazy observation, current authority, durable recovery and retired-lifetime integration boundaries."
   }
 }

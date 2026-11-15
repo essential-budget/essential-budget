@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## 07.1 notification browser composition verified; retained UI next (2026-11-15)
+
+Based on `3b08bb92`, branch `feature/schedule-timing`. The optional browser notification capability
+owns lazy current history and exact durable recovery across authentication lifetimes. Current personal
+convergence refreshes observed history after its cursor batch drains; notification failure does not
+prevent independent sharing refreshes. [Executed evidence](evidence/07.1-notification-browser-session.md)
+records **78 SQL cases/three files**, 2,565 platform cases/181 files, 3,929 units/294 files, 320 pure files
+at four-metric per-file 100%, 162 components/28 files, seventeen static/build tasks and twenty mutation
+smoke cases. D1790-D1792 close with original failures retained. Next unused defect: **D1793**.
+Frontend **0.0.143**, both schemas **0188** and backup content 3 remain unchanged.
+
+**Exact next action:** mount retained notification UI through `BrowserSession.ready().notifications`.
+Inspect retained page/bell behavior read-only, then provide complete English/Spanish presentation for
+all validated stored kinds, current pagination, mark-one, captured mark-all and ordered partial
+results with explicit original recovery. Use compact inline details and the wider list/detail layout,
+shared notification content, the existing header geometry and StandardModalLayout for the bell dialog.
+Reuse the existing invitation response owner and exact current consent; notification history never
+grants current financial access. Integrate the existing page-wide PWA owner as the synthesized update
+notice, keeping it unread until the update applies and outside persisted commands. Avoid duplicate
+worker ownership or implicit reloads. Advance the frontend version for shipped UI. Verify translated
+components, actual SQL/browser journeys, both viewport layouts, stale results, current access, recovery
+and update behavior before the next commit. Then continue delivery and remaining identity lifecycle.
+
+Composition adds no bootstrap read or new financial selection. It captures context, data, scheduler,
+callback and journal scope. Normal refresh preserves its owner; sign-out, group/connection replacement,
+current authority refusal and disposal retire private state without deleting unknown intent. Known
+read authority errors remain typed; they are not rewritten as ordinary cancellation. Confirmed writes
+never respond to invitations or alter budget navigation. Observed current revisions remain monotonic.
+
+Private evidence: `.local/notification-browser-session/`. Complete final binding and local commit,
+retire completed controllers and continue directly. Preserve website/PWA priority, retained encrypted
+backups after live deletion and nonblocking GCP/deferred desktop status. No whole acceptance row advances.
+
 ## 07.1 captured notification read batches verified; browser composition next (2026-11-15)
 
 Based on `6497e005`, branch `feature/schedule-timing`. Exact original selections span bounded atomic
