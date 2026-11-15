@@ -1,5 +1,53 @@
 # Migration session checkpoint
 
+## 07.1 budget sharing composition verified; retained sharing UI next (2026-11-15)
+
+Based on **9c7d571c**, branch **feature/schedule-timing**. Active phase remains **07.1 sharing
+and identity lifecycle**. Versions **0.0.142 / 0185 / 0186**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-budget-sharing-session.md) records 64 actual SQL cases, 2,375
+platform cases, 3,786 units, 315 pure files at four-metric 100%, 144 components, seventeen
+static/build tasks and twenty mutation smoke cases. D1754-D1759 close with original findings
+and failed graphs retained. D1749 remains cause-unconfirmed; unrelated D1736, D1684, D1672 and
+D1605/D1437 remain open. Next unused ID: **D1760**. No whole acceptance row advances.
+
+**Exact next action:** inspect the retained budget-sharing UI read-only, then implement
+translated controls using `BrowserSession.ready().budgetSharing.forBudget(budgetId)`.
+Retrieving an owner starts no reads or subscription; explicit refresh observes the needed
+capability. Sharing must not change selected budget or financial navigation. Keep stable
+session owners across route/modal closure and retire private forms by connection, generation,
+instance, user and budget. Use StandardModalLayout with dismissal owned by onClose. Advance
+frontend 0.0.142 for the next shipped UI slice.
+
+Provide member email/fallback rows, owner role changes and removal, nonowner leave, co-owner
+and last-owner protections, named issuance, pending-role review, explicit recipient binding
+and cancellation. Keep accepted membership distinct from pending intent. Capture exact
+identity/version/role for confirmation, preserve original conflicts and retry unknown requests
+without changing their commands. Known receipts remain distinct from failed current reads.
+Show complete typed English/Spanish copy and actual narrow/desktop browser/SQL evidence.
+
+Recovery entry must also work after an uncertain leave or self-demotion removes a budget
+from the visible list. The composition recovers a known budget ID after removal, but does not
+yet discover journals or supply a user-facing entry for a missing budget. Implement retained
+sharing routing or a scoped recovery list with validated durable identities and safe missing-
+budget labels; do not claim complete user-facing recovery before that entry is available.
+
+The coordinator captures ports, context, parent lifetime and durable storage methods. Member
+reads accept monotonic budget floors and explicit invalidation. Independent parent/roster/
+invitation reads start together inside one scheduled batch, drain fully, and make at most two
+cross-view reconciliation attempts. Private invitation results wait for matching current
+parent authority. Self uncertainty and access loss clear details while preserving journals.
+Hidden shared details do not remove nonowner leave. Budget convergence drains cursor work
+before dependent reads; personal and budget revision clocks remain separate. Global identity
+loss retires all owners; a revoked budget does not retire unrelated access or rejoin its channel.
+
+Continue retained budget sharing UI, delivery/full notifications, Personal/Shared transitions,
+copied expiring single-use joins, optional email and separate reset/recovery. Retain encrypted
+backups after live deletion; private blocks remain destination policy. Continue website/PWA
+without renewed approval. Docker capacity remains restored; GCP/deferred desktop are
+nonblocking. Private evidence: `.local/budget-sharing-session/`. Serialize runtime changes and
+verification, inspect actual exits, bind exact sources/coverage, and retire completed one-shot
+controllers before continuing.
+
 ## 07.1 recipient UI verified; budget sharing composition next (2026-11-14)
 
 Based on **855368ce**, branch **feature/schedule-timing**. Active phase remains

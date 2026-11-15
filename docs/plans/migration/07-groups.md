@@ -1,5 +1,17 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [budget sharing composition dependency](evidence/07.1-budget-sharing-session.md)
+now connects stable per-budget member and invitation owners to the actual browser lifetime.
+Private details require current authority; exact recovery survives access loss and sign-out.
+Budget subscriptions start only when observed and remain independent of financial navigation.
+**64 actual SQL cases**, **2,375 platform cases**, **3,786 units**, **315 pure files at
+four-metric 100%**, **144 components**, seventeen static/build tasks and twenty mutation smoke
+cases pass. D1754-D1759 close with original failures retained. Versions remain **0.0.142 /
+0185 / 0186**, backup content version 3 unchanged. **07.1 remains active** for translated
+budget sharing controls and the remaining sharing/identity lifecycle. D1749 remains an
+unconfirmed WebKit click candidate. No whole acceptance row advances; GCP/deferred desktop
+remain nonblocking.
+
 The [recipient invitation UI dependency](evidence/07.1-invitation-recipient-ui.md)
 now provides a translated invitation page and private blocking settings. Exact role/version
 confirmation, ordered partial results and original-request recovery use the verified personal

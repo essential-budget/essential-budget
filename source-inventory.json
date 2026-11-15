@@ -7922,5 +7922,33 @@
   "apps/web/tests/sharing-fixture.ts": {
     "kind": "fixture",
     "reason": "Synthetic personal sharing and browser authentication fixture using public platform contracts."
+  },
+  "packages/platform/src/budget-sharing-owner.ts": {
+    "kind": "effect",
+    "reason": "Captured budget sharing ports and durable member/invitation owners with authority and revision reconciliation."
+  },
+  "packages/platform/src/budget-sharing-session.ts": {
+    "kind": "effect",
+    "reason": "Lazy budget sharing lifetimes, budget convergence and authenticated browser retirement."
+  },
+  "packages/platform/tests/budget-sharing-session-fixture.ts": {
+    "kind": "test",
+    "reason": "Synthetic budget authority, pending invitations and durable sharing recovery fixtures."
+  },
+  "packages/platform/tests/budget-sharing-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Budget sharing lifetime, authority, concurrent reads, cross-owner revisions and durable recovery regressions."
+  },
+  "packages/platform/tests/browser-budget-sharing-fixture.ts": {
+    "kind": "test",
+    "reason": "Synthetic browser Auth, budget sharing RPC and Realtime fixtures."
+  },
+  "packages/platform/tests/browser-budget-sharing.integration.test.ts": {
+    "kind": "test",
+    "reason": "Actual browser sharing composition, navigation isolation, Realtime and identity lifetime regressions."
+  },
+  "scripts/tests/budget-sharing-session.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable SQL proof for composed sharing, exact recovery, permission loss and last-owner protection."
   }
 }

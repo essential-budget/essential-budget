@@ -1,4 +1,8 @@
 import {
+  createBudgetSharingSession,
+  type BudgetSharingSession,
+} from "./budget-sharing-session.js";
+import {
   createPersonalSharingSession,
   type PersonalSharingSession,
 } from "./personal-sharing-session.js";
@@ -188,6 +192,7 @@ export function createBrowserSession(
   let budgets: BudgetCollection | undefined;
   let home: HomeDashboardSession | undefined;
   let personalSharing: PersonalSharingSession | undefined;
+  let budgetSharing: BudgetSharingSession | undefined;
   let budgetNavigation: BudgetNavigationSession | undefined;
   let timezone: TimezoneSession | undefined;
   let budgetEntry: BudgetEntrySession | undefined;
@@ -216,6 +221,8 @@ export function createBrowserSession(
     events.dispatchEvent(new Event("change"));
   }
   function clearData() {
+    budgetSharing?.dispose();
+    budgetSharing = undefined;
     personalSharing?.dispose();
     personalSharing = undefined;
     unsubscribeHome();
@@ -792,6 +799,7 @@ export function createBrowserSession(
                 throw platformError("cancelled");
               // Sharing schedules its own concurrent read batch after this slot drains.
               await sharing?.refreshObserved(revision);
+              await budgetSharing?.refreshObserved();
               return revision;
             },
             invalidated: (error) => {
@@ -802,6 +810,32 @@ export function createBrowserSession(
             ...(effects.realtime.foreground
               ? { foreground: effects.realtime.foreground }
               : {}),
+          });
+        }
+        if (
+          snapshot.status === "ready" &&
+          data &&
+          budgets &&
+          effects.mutationStorage &&
+          !budgetSharing
+        ) {
+          budgetSharing = createBudgetSharingSession({
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            projectReference: connection.projectReference,
+            storage: effects.mutationStorage,
+            data,
+            budgets,
+            readBatches,
+            ...(subscriptions ? { subscriptions } : {}),
+            ...(effects.realtime?.foreground
+              ? { foreground: effects.realtime.foreground }
+              : {}),
+            invalidated(error) {
+              if (closed || bootstrap !== currentBootstrap) return;
+              clearData();
+              publish({ status: "auth-error", connection, error });
+            },
           });
         }
         if (
@@ -1103,6 +1137,7 @@ export function createBrowserSession(
         budgets,
         home,
         ...(personalSharing ? { personalSharing } : {}),
+        ...(budgetSharing ? { budgetSharing } : {}),
         budgetNavigation,
         timezone,
         budgetEntry,

@@ -1,5 +1,6 @@
 import {
   budgetMemberCommandSchema,
+  countSchema,
   budgetMemberReceiptSchema,
   budgetMemberSubject,
   matchesBudgetMemberReceipt,
@@ -221,9 +222,17 @@ export function createBudgetMemberMutationSession(input: {
   input.lifetime.addEventListener("abort", dispose, { once: true });
   if (input.lifetime.aborted) dispose();
 
-  function refresh(): Promise<void> {
+  function refresh(revision = 0): Promise<void> {
     try {
       active();
+      const parsed = countSchema.safeParse(revision);
+      if (!parsed.success) throw platformError("invalid_input");
+      minimumRevision = Math.max(minimumRevision, parsed.data);
+      if (confirmed && confirmed.scopeRevision < minimumRevision) {
+        confirmed = null;
+        refreshRequired = true;
+        publish();
+      }
     } catch (failure) {
       return Promise.reject(failure);
     }
@@ -275,6 +284,7 @@ export function createBudgetMemberMutationSession(input: {
           }
           const current = memberRead.value;
           if (
+            current.scopeRevision < minimumRevision ||
             current.members.find((member) => member.userId === context.userId)
               ?.role !== permission ||
             parent.details[budgetId]?.version !== current.budgetVersion ||
@@ -506,6 +516,23 @@ export function createBudgetMemberMutationSession(input: {
       const parsed = uuidSchema.safeParse(requestId);
       if (!parsed.success) throw platformError("invalid_input");
       conflicts.delete(parsed.data);
+      publish();
+    },
+    invalidate(failure: unknown) {
+      if (closed) return;
+      epoch = Symbol();
+      clear();
+      const parsed = platformErrorSchema.safeParse(failure);
+      refreshError = parsed.success
+        ? parsed.data
+        : platformError("retry_later");
+      permission = parentPermission();
+      status = ["denied", "unauthenticated", "membership_required"].includes(
+        refreshError.code,
+      )
+        ? "denied"
+        : "error";
+      refreshRequired = true;
       publish();
     },
     dispose,

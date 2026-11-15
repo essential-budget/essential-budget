@@ -895,3 +895,38 @@ Auth/Realtime peers; they do not establish managed-service authorization. Budget
 composition/controls, complete notifications/delivery, Personal/Shared transitions, copied joins
 and remaining identity recovery remain outstanding. See
 [executed evidence](../plans/migration/evidence/07.1-invitation-recipient-ui.md).
+
+## Browser-owned budget sharing
+
+`BrowserSession.ready().budgetSharing` is optional and requires durable browser mutation
+storage. `forBudget(budgetId)` returns the stable sharing owner for that authenticated scope;
+it does not select or open a financial budget, start reads, or subscribe. Explicit refresh,
+mutation or retry admits observed sharing and its budget channel. Missing storage provides no
+volatile fallback. Route/modal closure must not dispose the shared owner. Global scope changes
+retire every owner and private snapshot while preserving exact durable recovery commands.
+
+The member, invitation-write and cancellation owners keep their existing journals and
+transactional RPCs. Composition captures context, parent lifetime, storage methods, data ports
+and callbacks. Independent reads start concurrently within one batch; children do not queue a
+nested batch. Invitation rows wait for matching current parent permission, budget version and
+shared-detail visibility. Parent authority changes and uncertain self changes clear private
+rows promptly. Hidden shared details remain distinct from a nonowner's allowed leave action.
+
+Member refresh now accepts a monotonic budget revision floor and explicit invalidation.
+Known receipt/current snapshot floors flow to related observed owners. If concurrent snapshots
+differ, the coordinator permits at most two reconciliation attempts before visible retry.
+A confirmed write stays confirmed when cleanup or current reads fail. Unknown outcomes retain
+the original command and require explicit retry; a historical receipt never recreates current
+membership or a replaced invitation. The separate journals cannot overwrite each other's intent.
+
+Budget Realtime cursors release their scheduled batch before dependent sharing reads. Personal
+access convergence refreshes observed budget owners without passing its unrelated personal
+revision number. Budget denial clears only that budget's private details; instance membership
+or authentication failure retires the browser session. A revoked budget is not resubscribed
+while absent from current access. Transient optional failures stay on their sharing owner.
+
+The current composition can recover a known budget ID after access removal. Journal discovery
+and a user-facing recovery entry for a budget absent from the current list remain part of the
+retained UI slice, along with member controls, issuance, pending-role changes, explicit binding
+and cancellation. No complete sharing acceptance is claimed. See
+[executed evidence](../plans/migration/evidence/07.1-budget-sharing-session.md).

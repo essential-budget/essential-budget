@@ -1,5 +1,18 @@
 # Database and platform data boundary
 
+## Browser-owned budget sharing in 07.1
+
+The optional durable `budgetSharing` capability exposes stable per-budget owners without
+changing financial navigation. Fixed ports, context and journal namespaces isolate current
+reads and original recovery. Reading a private pending list also checks current parent
+permission, version and visibility before publishing. A pending self change hides related
+private details. Current authority, original receipts and journal cleanup remain separate.
+Lazy budget subscriptions and personal access convergence refresh observed sharing through
+bounded batches with distinct revision clocks. See the
+[composition contract](budget-invitations.md#browser-owned-budget-sharing) and
+[evidence](../plans/migration/evidence/07.1-budget-sharing-session.md). Retained UI and recovery
+entry for budgets absent from the current list remain the next slice.
+
 ## Mounted personal invitation controls in 07.1
 
 The invitation page and privacy settings use only the optional durable personal-sharing

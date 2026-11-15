@@ -968,3 +968,9 @@ export {
   type InvitationBlockCommand,
   type InvitationBlock,
 } from "@essential-budget/core";
+
+export {
+  createBudgetSharingSession,
+  type BudgetSharingSession,
+} from "./budget-sharing-session.js";
+export type { BudgetSharingOwner } from "./budget-sharing-owner.js";

@@ -1,5 +1,16 @@
 # Engineering inventory
 
+## Budget sharing composition in 07.1
+
+Two effect modules compose captured per-budget owners and the lazy browser registry. Four
+platform fixture/test files and one SQL test file bring the source inventory to 1,988 entries;
+the pure scope remains 315 files. Twenty-eight new platform cases cover coordination and
+actual browser Auth/Realtime lifetimes. Five new disposable SQL cases supplement the 59
+unchanged member command cases. The broad gate passes 2,375 platform cases, 3,786 units,
+144 components, seventeen static/build tasks and twenty mutation smoke cases. No frontend,
+schema/catalog, backup-content or dependency version changes. See
+[executed evidence](../plans/migration/evidence/07.1-budget-sharing-session.md).
+
 ## Recipient invitation UI in 07.1
 
 Four mounted components isolate session scope, invitations, private blocks and shared recovery

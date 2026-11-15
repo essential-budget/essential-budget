@@ -24383,3 +24383,51 @@ Resolution, 2026-11-14: The fixture declares only the HTMLElement dataset, docum
 After all seventeen static/build tasks and 144 components passed, the isolated browser runner rejected the fixture's ambient HTMLElement class during its TypeScript transform. No browser cases executed. Preserve the source and transform error. Use an erased constructor declaration with the same narrow dataset shape, retaining runtime instanceof validation and existing runner/compiler configuration.
 
 Resolution, 2026-11-14: An erased constructor declaration replaces the ambient class while preserving the same dataset shape and runtime instanceof guard. Root type/lint checks, three isolated WebKit repetitions and twelve browser cases pass with runner configuration unchanged. Original sources, traces or failing graphs remain under `.local/invitation-recipient-ui/`. The final dependency evidence records 144 components, twelve browser/SQL journeys, 2,347 platform cases, 3,786 units and twenty mutation smoke cases.
+
+## D1754: optional convergence retirement violated exact property typing
+
+Found and resolved 2026-11-15 during budget sharing composition.
+
+The first budget-sharing composition type graph fails after one of two tasks because the convergence invalidation callback assigns undefined to an optional property under exactOptionalPropertyTypes. No focused cases execute. Remove the property when the budget subscription retires; preserve the compiler contract and original failed graph.
+
+Delete the retired optional property; exactOptionalPropertyTypes remains enabled. Both source and fixture types and the final static graph pass. Original logs and source bindings remain in `.local/budget-sharing-session/`; see the [executed evidence](../plans/migration/evidence/07.1-budget-sharing-session.md).
+
+## D1755: sharing fixtures bypassed two explicit type boundaries
+
+Found and resolved 2026-11-15 during budget sharing composition.
+
+The corrected type graph passes source checking but fails the new fixture project at two boundaries: spreading an unknown change-read request and assigning a union receipt implementation to separately typed issue/bind ports. No focused cases execute. Parse the request through the existing subscription schema and narrow each mock port explicitly; preserve strict types and the original graph.
+
+Parse the unknown change-read request through the existing schema and narrow issue/bind mock ports explicitly. Strict compilation remains unchanged; all focused and broad cases pass. Original logs and source bindings remain in `.local/budget-sharing-session/`; see the [executed evidence](../plans/migration/evidence/07.1-budget-sharing-session.md).
+
+## D1756: synthetic role receipt included an unexpected command field
+
+Found and resolved 2026-11-15 during budget sharing composition.
+
+The first browser composition graph passes 90 cases and fails historical sharing retry because the synthetic role RPC spreads expectedVersion from its command into a strict receipt schema. The apparent lost reply never reached a synthetic committed receipt. Build only receipt fields and assert that a receipt exists before sign-out; retain the original failure.
+
+Construct only receipt fields and require the stored receipt before sign-out. The first attempted text replacement did not match formatted source; its next graph passes 91 cases and fails the new receipt-count assertion, preserving proof that no synthetic commit occurred. An exact patch then corrects the fixture. Original retry preserves the one receipt after later invitation removal. Original logs and source bindings remain in `.local/budget-sharing-session/`; see the [executed evidence](../plans/migration/evidence/07.1-budget-sharing-session.md).
+
+## D1757: sharing cursor fixtures omitted intermediate revisions
+
+Found and resolved 2026-11-15 during budget sharing composition.
+
+The same browser graph fails the personal/budget clock case because its synthetic cursor jumps from personal revision 4 to 100 with only one change. The cursor contract requires every revision in a changes response; budget cursor replies also omitted changes. Populate contiguous synthetic changes and wait for startup convergence before asserting the budget-channel path. Keep validation, timeouts and the separate-clock assertion unchanged.
+
+Return every synthetic cursor revision and wait for startup convergence before testing the private budget channel. Separate personal revision 100 and budget revision 2 reconcile without weakening the schema, assertions or deadlines. Original logs and source bindings remain in `.local/budget-sharing-session/`; see the [executed evidence](../plans/migration/evidence/07.1-budget-sharing-session.md).
+
+## D1758: retrieving a sharing owner eagerly subscribed
+
+Found and resolved 2026-11-15 during budget sharing composition.
+
+Source review finds that requesting a lazy sharing owner immediately starts its budget subscription and initial cursor read before any sharing capability is observed. Move subscription admission to explicit refresh/write/retry observation; retrieving a stable owner must not start background work. Add actual browser channel and read assertions.
+
+Observation now admits the budget subscription. Retrieving a stable owner and cold personal convergence cause no private read/channel. Explicit member observation starts the channel without invitation reads. Current access loss prevents later channel readmission. Actual browser lifecycle and full platform checks pass. Original logs and source bindings remain in `.local/budget-sharing-session/`; see the [executed evidence](../plans/migration/evidence/07.1-budget-sharing-session.md).
+
+## D1759: last-owner fixture attempted protected co-owner removal
+
+Found and resolved 2026-11-15 during budget sharing composition.
+
+The first disposable SQL graph passes 63 cases and fails the new last-owner setup because it attempts to remove another co-owner, which the locked member contract correctly denies. Assert that refusal, then let the other co-owner demote their own role before testing last-owner protection. Preserve all server protections, the original failing command and the 59 unchanged member regression cases.
+
+Assert the protected co-owner refusal, then have that co-owner demote their own role through its authenticated RPC before attempting the last-owner change. All 64 actual SQL cases pass, including the unchanged 59-case security/concurrency suite. Original logs and source bindings remain in `.local/budget-sharing-session/`; see the [executed evidence](../plans/migration/evidence/07.1-budget-sharing-session.md).
