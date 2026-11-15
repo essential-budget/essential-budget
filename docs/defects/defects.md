@@ -1,5 +1,17 @@
 # Open defects
 
+## D1856: Legacy browser Auth regressions fail against the committed Home UI
+
+The current branch and a clean isolated checkout of committed base `57f94b63` each pass five of ten
+unchanged browser-auth cases and fail the identical five. Four failures stop at legacy Home budget
+labels with currency suffixes; the repeated-cursor case finds multiple retry controls because its
+fixture does not supply the newer Home reads. No new join source is present in the baseline
+checkout. Preserve both logs, error contexts, exact failure comparison and clean/offline baseline
+evidence under `.local/instance-admission-ui/`. This predates the mounted join dependency. Leave the
+unrelated legacy fixture migration open; do not alter Home behavior or silently claim a passing
+suite. Add current disposable-SQL coverage for the touched connection, reload and cross-tab sign-out
+path.
+
 ## D1833: Stored hosted Management API credential is rejected before admission validation
 
 The explicit managed admission attempt stops on the initial authorized-project

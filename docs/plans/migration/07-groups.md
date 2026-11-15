@@ -1,5 +1,20 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [mounted group-joining dependency](evidence/07.1-instance-admission-ui.md) now accepts copied
+invitation links with early fragment clearing, explicit group consent, English/Spanish account setup,
+existing-account acceptance and original-request recovery. Fresh membership is confirmed before entry;
+passwords and raw tokens stay transient. **18 Chromium/WebKit journeys**, **236 components**,
+**2,946 platform cases/196 files**, **4,397 units/306 files** and
+**332 pure files at per-file four-metric 100%** pass, with seventeen static/build tasks and twenty
+mutation smoke cases. Frontend advances to **0.0.145**; hosted **0191**, local **0188** and backup content
+3 remain unchanged. D1841-D1855 close with original findings and failures retained; D1845's original
+control did not reproduce its candidate and is recorded separately from the ownership hardening.
+**07.1 remains active** for administration UI, optional email, member reset, management-authority owner
+recovery and Personal/Shared. Managed proof remains pending under D1833; D1822 is unchanged. D1856
+preserves five legacy Auth-browser
+failures also reproduced on the clean committed baseline; their fixture migration remains pending. No whole
+acceptance row advances. Website/PWA retains priority; GCP/deferred desktop remain nonblocking.
+
 The [browser admission composition](evidence/07.1-instance-admission-composition.md) now binds joining
 to the selected project and live Auth user/session. Saved receipts survive sign-in and reload, then
 clear only after a new bootstrap read confirms the matching membership. Receipts saved after that
@@ -532,9 +547,9 @@ retained sharing UI. No whole acceptance row advances; GCP/desktop remain nonblo
 
 Status: In progress for website/PWA **07.1 sharing and identity lifecycle**. Accepted-member
 reads/commands, pending invitation issuance/role/binding/cancellation, recipient consent/private
-blocking, durable recovery, browser composition and retained sharing/notification UI are verified
-within their individual evidence scopes. Invitation delivery, copied expiring single-use joins,
-Personal/Shared transitions and reset/recovery remain. Existing identity, first-owner and membership
+blocking, durable recovery, browser composition and retained sharing/notification/join UI are verified
+within their individual local evidence scopes. Administrator invitation delivery, optional email,
+Personal/Shared transitions, reset/recovery and managed join proof remain. Existing identity, first-owner and membership
 guards are the foundation. Broader phases 02-06 acceptance, native provisioning and later hosted/release
 gates retain their pending scopes. GCP/deferred desktop do not block website continuation. No complete
 Phase 07 or sharing/identity acceptance pass is claimed.

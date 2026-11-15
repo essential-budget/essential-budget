@@ -1,5 +1,221 @@
 # Resolved defects
 
+## D1841: Transient link capture references unavailable browser-global types
+
+The first UI dependency graph stops in the platform build because its deliberately
+restricted library types do not define Location or History. The new capture port
+used Pick on those ambient names despite needing only href, hash and replaceState.
+Preserve the original source, hashes and failed type graph under
+`.local/instance-admission-ui/`. Declare the small structural effect contract
+explicitly; do not broaden the package's environment types to make the gate pass.
+
+Resolution: Resolved with explicit structural location/history ports. Reviewed types and the full
+static graph pass without broadening platform libraries.
+
+Evidence: [mounted joining verification](../plans/migration/evidence/07.1-instance-admission-ui.md).
+
+## D1842: Draft join completion can hide a receipt-cleanup failure
+
+Source review finds that the mounted join draft navigates immediately after matching
+ready membership, even if the admission coordinator reports failed receipt cleanup.
+Ordinary access should remain available, but the recovery failure would disappear
+before the user can acknowledge or retry it. Preserve the draft and reproduce the
+navigation with a failing removal effect before changing completion presentation.
+Keep membership independent from local recovery and retain the saved receipt.
+
+Resolution: Resolved by retaining confirmed access on screen when cleanup fails, with retry and
+explicit entry. The unchanged-source navigation control failed before the fix; component regression
+passes.
+
+Evidence: [mounted joining verification](../plans/migration/evidence/07.1-instance-admission-ui.md).
+
+## D1843: Draft join flow retains its capability after selection is disconnected
+
+The draft join screen clears transient invitation material for a different selected
+connection, but does not handle the unselected state. An external disconnect can
+therefore leave that capability in the in-memory holder while no group is selected.
+Preserve the draft and add an unchanged-source disconnect control. This concerns
+transient UI ownership; the underlying admission owner already retires old work.
+
+Resolution: Resolved by retiring transient flow when selection becomes unselected. The
+unchanged-source disconnect control failed before the fix; component regression passes.
+
+Evidence: [mounted joining verification](../plans/migration/evidence/07.1-instance-admission-ui.md).
+
+## D1844: Draft join form reads email without narrowing the recovery summary
+
+The first web type check rejects six direct email reads because existing-account
+recovery summaries contain a user ID rather than an email property. Optional access
+does not narrow that union. Preserve the original draft and failed web-type graph
+under `.local/instance-admission-ui/`. Narrow by property presence before rendering
+or choosing form email; do not change the established recovery contract or use casts.
+
+Resolution: Resolved by narrowing the recovery union through email property presence. Reviewed type
+and component gates pass without casts or contract changes.
+
+Evidence: [mounted joining verification](../plans/migration/evidence/07.1-instance-admission-ui.md).
+
+## D1845: Draft join form keys admission ownership only by Auth identity
+
+Review finds that the join form reacquires its controller-owned admission session
+only when user/session identity changes. Selecting the same group can replace that
+owner while restoring the same signed-out or authenticated identity, leaving the
+form bound to a retired owner if intermediate renders are batched. Preserve the
+draft and test a same-group replacement before correcting the selection dependency.
+
+Resolution: The unchanged-source same-selection control passed, so the proposed failure was not
+reproduced. Close as a reviewed candidate, with explicit selected-connection and effect revision
+dependencies added as ownership hardening. The retained regression passes; no failing control is
+claimed.
+
+Evidence: [mounted joining verification](../plans/migration/evidence/07.1-instance-admission-ui.md).
+
+## D1846: Receipt storage failure disables the draft's local recovery action
+
+The expanded component graph passes ten cases and fails the known-receipt storage
+recovery case. A failed receipt write sets the owner's recovery-error flag, which
+the draft uses to disable all form actions, including the exact local retry it
+instructs the user to choose. The committed receipt remains available in memory;
+no second admission request is needed. Preserve the source and graph under
+`.local/instance-admission-ui/`. Allow known-receipt local recovery while keeping
+fresh and unknown admission blocked until recovery reads succeed. Ordinary sign-in
+remains independent from admission journal availability.
+
+Resolution: Resolved by allowing known-receipt local persistence recovery and ordinary sign-in while
+preserving blocks on fresh or unknown admission. The original failing control and source remain;
+current components prove one HTTP admission and successful local retry.
+
+Evidence: [mounted joining verification](../plans/migration/evidence/07.1-instance-admission-ui.md).
+
+## D1847: New join selector violates the required class naming rule
+
+The first static/browser graph stops at Stylelint because the new choices selector
+uses a double underscore, while new application selectors require kebab-case.
+Retained login selectors do not authorize new exceptions. Preserve the stylesheet,
+component, exact hashes and failed graph under `.local/instance-admission-ui/`.
+Rename both new references without weakening the existing style rule.
+
+Resolution: Resolved by using the required kebab-case selector. Style rules are unchanged and the
+full static graph passes.
+
+Evidence: [mounted joining verification](../plans/migration/evidence/07.1-instance-admission-ui.md).
+
+## D1848: Browser admission fixture exports an unused internal invitation ID
+
+The style-corrected static/browser graph passes eleven tasks before the unused-source
+check rejects admissionInvitationId, which only the new fixture itself consumes.
+The browser stage does not run. Preserve the fixture and failed graph under
+`.local/instance-admission-ui/`; keep that constant internal without adding an
+exception or weakening the unused-source check.
+
+Resolution: Resolved by keeping the fixture-only constant internal. The unused-source gate passes
+without exceptions.
+
+Evidence: [mounted joining verification](../plans/migration/evidence/07.1-instance-admission-ui.md).
+
+## D1849: Draft account handoff does not recheck the flow after receipt publication
+
+Review finds that new-account completion publishes its accepted receipt and then
+starts sign-in without rechecking the transient flow. A receipt observer can retire
+the flow synchronously during publication, after the earlier active check. Preserve
+the draft and add an unchanged-source retirement observer control before changing
+the Auth handoff. Durable accepted recovery must survive cancellation.
+
+Resolution: Resolved with an active-flow check after accepted receipt publication. The
+unchanged-source observer control failed before the fix; current components prove no later sign-in
+and durable receipt retention.
+
+Evidence: [mounted joining verification](../plans/migration/evidence/07.1-instance-admission-ui.md).
+
+## D1850: First managed-shape browser fixture returns an unexplained admission 503
+
+All seventeen static/build tasks and 235 component cases pass, but the first
+Chromium creation journey receives HTTP 503 from the isolated admission gateway
+and remains on the join screen with its original request retained. No sign-in
+request follows. The initial browser trace does not establish the internal cause.
+Preserve the exact fixture, source hashes, screenshot and trace under
+`.local/instance-admission-ui/`. Add sanitized fixture diagnostics and investigate
+its SQL/Auth reply shapes without changing application deadlines or expectations.
+This is an isolated synthetic-service failure, not managed Supabase evidence.
+
+Resolution: Resolved in the synthetic fixture: privileged database RPCs use secret apikey without a
+Bearer header, nullable reads return JSON null, EXISTS returns JSON booleans, and the SDK empty
+security-metadata object is validated. Successive diagnostic failures remain retained, including the
+intentionally interrupted graph. Complete browser/SQL verification now passes; no application
+timeout or managed-service claim changed.
+
+Evidence: [mounted joining verification](../plans/migration/evidence/07.1-instance-admission-ui.md).
+
+## D1851: Draft existing-account join starts before initial bootstrap settles
+
+The first browser run with corrected synthetic Auth passes new-account creation in both languages,
+then the existing-member case dispatches admission before initial bootstrap completes. Ready-state
+remount aborts that request and leaves recovery unavailable in the replacement view. Preserve the
+trace and sources; add a held-bootstrap control before gating authenticated admission on settled
+ready or required state.
+
+Resolution: Resolved by offering authenticated admission only after bootstrap reaches ready or
+required. The held-bootstrap control failed on unchanged source; thirteen join components and both
+engines now pass, including existing-member remount and fresh post-admission membership.
+
+Evidence: [mounted joining verification](../plans/migration/evidence/07.1-instance-admission-ui.md).
+
+## D1852: Remembered group list is stale after cancelling the draft join
+
+Source review finds that the group page reads remembered connections only on mount. It now stays
+mounted after invitation consent, so cancelling a join can hide the public connection just saved.
+Preserve the source and prove the missing row before updating local state from the successful
+remember result.
+
+Resolution: Resolved by updating the visible list from the successful remember result. The
+unchanged-source expired-link cancel control found no saved row; the complete browser suite confirms
+it is immediately available.
+
+Evidence: [mounted joining verification](../plans/migration/evidence/07.1-instance-admission-ui.md).
+
+## D1853: Cached group input can retain an unsubmitted invitation after route departure
+
+The route-level holder clears its transient material, but the cached group page copied the incoming
+link into local input state. Review suspects that leaving before consent and returning can reveal
+that capability again. Preserve the original and add an unchanged-source navigation control;
+distinguish a nonreproduced candidate from a proven defect.
+
+Resolution: Resolved by clearing local input, candidate consent and pending selection on route
+departure. The first control failed on a duplicated locator; the corrected unchanged-source control
+proved retained text. Both engines now pass the original empty-input assertion after returning.
+
+Evidence: [mounted joining verification](../plans/migration/evidence/07.1-instance-admission-ui.md).
+
+## D1854: Retained login card grid stretches the draft join choices on wide screens
+
+Visual inspection of the passing English 1440-pixel browser screenshot shows account-choice buttons
+stretched into tall grid cells and Cancel pushed below the viewport. The reused login card expects a
+header/form pair, while the join card has different children. Preserve screenshots and add a
+geometry control; scope the layout correction to joining without changing the ordinary sign-in page.
+
+Resolution: Resolved with a join-scoped single-column card and aligned choices. The unchanged-source
+geometry control measured a 338-pixel button against an 80-pixel upper bound. Both engines pass, and
+reviewed English/Spanish screenshots show ordinary button size and reachable cancellation. Ordinary
+sign-in styling remains unchanged.
+
+Evidence: [mounted joining verification](../plans/migration/evidence/07.1-instance-admission-ui.md).
+
+## D1855: Browser Auth fixture hides the API-version header across origins
+
+The reviewed graph passes all seventeen static tasks and 236 components, then three browser
+journeys. Lost-response recovery reaches the unchanged reserved account, but its deliberately wrong
+password renders the generic capability error instead of the expected authentication error. The
+synthetic response sends the API-version header without CORS exposure, so the SDK cannot read the
+structured error code. The existing connection-only browser fixture exposes this header explicitly.
+Preserve the source and trace; correct the synthetic CORS contract without changing application
+error mapping or the password-preservation assertion.
+
+Resolution: Resolved by exposing the synthetic Auth API-version response header through CORS,
+matching the existing sign-in fixture. The unchanged authentication message and
+password-preservation assertions pass in both engines; application error mapping is unchanged.
+
+Evidence: [mounted joining verification](../plans/migration/evidence/07.1-instance-admission-ui.md).
+
 ## D1838: An already-cancelled join stages a durable original before refusing
 
 Review of the draft admission owner finds that a caller signal already aborted

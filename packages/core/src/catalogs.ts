@@ -1565,7 +1565,31 @@ export const commonEn = {
   groups: "Groups",
   chooseGroup: "Choose a group",
   groupLink: "Group connection link",
-  groupLinkHelp: "Paste the connection link shared by your group owner.",
+  groupLinkHelp:
+    "Paste the connection or invitation link shared by your group owner.",
+  groupJoinConfirm:
+    "Join this group only if you recognize its owner. Your account and group data will be stored at the address below.",
+  joinGroup: "Join {{name}}",
+  groupJoinCreateAccount: "Set up an account",
+  groupJoinExistingAccount: "I already have an account",
+  groupJoinAccept: "Join group",
+  groupJoinRecover: "Continue this attempt",
+  groupJoinWorking: "Joining…",
+  groupJoinAttempt: "Attempt {{number}}",
+  groupJoinCurrentAccount:
+    "Join with your signed-in account. Your password will stay the same.",
+  groupJoinRecoverOriginal:
+    "An earlier attempt is saved. Continue that attempt to check its result safely.",
+  groupJoinRecoveryFailed:
+    "Saved joining attempts could not be read or cleared. Check that browser storage is available and retry.",
+  groupJoinSaveReceipt:
+    "Your account was accepted, but the result could not be saved on this device. Continue this attempt to save it before signing in.",
+  groupJoinSignInToFinish:
+    "Your account was accepted. Sign in to confirm access to the group.",
+  groupJoinCheckingMembership: "Checking your access to the group…",
+  groupJoinAccessConfirmed: "Your access to the group is confirmed.",
+  groupJoinWrongAccount:
+    "This invitation was accepted by a different account. Sign out and use the account from that attempt.",
   groupLinkInvalid:
     "This group link is invalid. Ask your group owner for a new link.",
   openGroup: "Open a group",
@@ -3249,7 +3273,30 @@ export const commonEs = {
   chooseGroup: "Elige un grupo",
   groupLink: "Enlace de conexión al grupo",
   groupLinkHelp:
-    "Pega el enlace de conexión que compartió la persona propietaria del grupo.",
+    "Pega el enlace de conexión o invitación que compartió la persona propietaria del grupo.",
+  groupJoinConfirm:
+    "Únete a este grupo solo si reconoces a su propietario. Tu cuenta y los datos del grupo se guardarán en la dirección que aparece a continuación.",
+  joinGroup: "Unirse a {{name}}",
+  groupJoinCreateAccount: "Configurar una cuenta",
+  groupJoinExistingAccount: "Ya tengo una cuenta",
+  groupJoinAccept: "Unirse al grupo",
+  groupJoinRecover: "Continuar este intento",
+  groupJoinWorking: "Uniéndose…",
+  groupJoinAttempt: "Intento {{number}}",
+  groupJoinCurrentAccount:
+    "Únete con tu cuenta actual. Tu contraseña seguirá siendo la misma.",
+  groupJoinRecoverOriginal:
+    "Hay un intento anterior guardado. Continúa ese intento para comprobar su resultado de forma segura.",
+  groupJoinRecoveryFailed:
+    "No se pudieron leer o borrar los intentos guardados. Comprueba que el almacenamiento del navegador esté disponible y reintenta.",
+  groupJoinSaveReceipt:
+    "Se aceptó tu cuenta, pero no se pudo guardar el resultado en este dispositivo. Continúa este intento para guardarlo antes de iniciar sesión.",
+  groupJoinSignInToFinish:
+    "Se aceptó tu cuenta. Inicia sesión para confirmar el acceso al grupo.",
+  groupJoinCheckingMembership: "Comprobando tu acceso al grupo…",
+  groupJoinAccessConfirmed: "Se confirmó tu acceso al grupo.",
+  groupJoinWrongAccount:
+    "Otra cuenta aceptó esta invitación. Cierra sesión y usa la cuenta de ese intento.",
   groupLinkInvalid:
     "Este enlace de grupo no es válido. Solicita un enlace nuevo a la persona propietaria del grupo.",
   openGroup: "Abrir un grupo",

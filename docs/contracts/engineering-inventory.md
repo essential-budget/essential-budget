@@ -1,5 +1,15 @@
 # Engineering inventory
 
+## Mounted group joining in 07.1
+
+Eight appended classifications advance the source inventory from 2,109 to 2,117: transient browser
+link effects and integration tests, two mounted components, a component fixture/suite, and a disposable
+SQL browser fixture/suite. No pure module is added; all 332 pure files retain per-file 100% statements,
+branches, functions and lines across 4,397 unit cases. Shared schemas, admission owners, currency/date
+utilities and mutation boundaries remain authoritative. Frontend advances to 0.0.145; database schemas
+and backup content stay unchanged. See [executed
+evidence](../plans/migration/evidence/07.1-instance-admission-ui.md).
+
 ## Browser admission composition in 07.1
 
 Five append-only classifications advance the inventory from 2,104 to 2,109. The pure

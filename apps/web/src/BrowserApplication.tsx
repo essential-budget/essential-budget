@@ -8,6 +8,7 @@ import {
   type BrowserConnections,
   type BrowserSession,
   type BrowserStorage,
+  type BrowserGroupLinks,
 } from "@essential-budget/platform";
 import {
   BrowserSessionProvider,
@@ -21,7 +22,7 @@ export function BrowserApplication({
   connections,
   storage,
   guestSession,
-  incomingLink,
+  groupLinks,
   pwa,
   maintenance,
 }: {
@@ -29,7 +30,7 @@ export function BrowserApplication({
   connections: BrowserConnections;
   storage: BrowserStorage;
   guestSession: LocaleSession;
-  incomingLink: string | null;
+  groupLinks: BrowserGroupLinks;
   pwa?: PwaSession | undefined;
   maintenance?: BrowserArchiveMaintenance | undefined;
 }) {
@@ -112,7 +113,7 @@ export function BrowserApplication({
     <BrowserSessionProvider
       controller={controller}
       connections={connections}
-      incomingLink={incomingLink}
+      groupLinks={groupLinks}
       localeReady={
         ready
           ? scoped?.key === localeKey

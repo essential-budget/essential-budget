@@ -1,4 +1,9 @@
 export {
+  createBrowserGroupLinks,
+  captureBrowserGroupLinks,
+  type BrowserGroupLinks,
+} from "./browser-group-links.js";
+export {
   occurrenceBatchCommandSchema,
   occurrenceBatchResultSchema,
   matchesOccurrenceBatchReceipt,
@@ -1070,3 +1075,4 @@ export {
   createInstanceAdmissionSession,
   type InstanceAdmissionSession,
 } from "./instance-admission-session.js";
+export { parseInstanceAdmissionRequest } from "@essential-budget/core";

@@ -26,6 +26,7 @@ import { CategoriesPage } from "./CategoriesPage.js";
 import { AccountsPage } from "./AccountsPage.js";
 import { BudgetsPage } from "./BudgetsPage.js";
 import { GroupPage } from "./GroupPage.js";
+import { GroupLinkLifetime } from "./GroupLinkLifetime.js";
 import { InvitationsPage } from "./InvitationsPage.js";
 import { BudgetSharingPage } from "./BudgetSharingPage.js";
 import { BudgetSharingRequestsPage } from "./BudgetSharingRequestsPage.js";
@@ -68,6 +69,7 @@ export function App({
         {pwa && <PwaStatus session={pwa} />}
         {maintenance && <ArchiveMaintenanceStatus controller={maintenance} />}
         <IonReactRouter>
+          <GroupLinkLifetime />
           <NotificationCenter pwa={pwa}>
             <BalanceChangeToastMount />
             <IonRouterOutlet>

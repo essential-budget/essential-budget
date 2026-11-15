@@ -7,12 +7,13 @@ import {
 import type {
   BrowserConnections,
   BrowserSession,
+  BrowserGroupLinks,
 } from "@essential-budget/platform";
 
 const context = createContext<{
   controller: BrowserSession;
   connections: BrowserConnections;
-  incomingLink: string | null;
+  groupLinks: BrowserGroupLinks;
   localeReady: boolean;
 } | null>(null);
 export function BrowserSessionProvider({
@@ -22,7 +23,7 @@ export function BrowserSessionProvider({
   children: ReactNode;
   controller: BrowserSession;
   connections: BrowserConnections;
-  incomingLink: string | null;
+  groupLinks: BrowserGroupLinks;
   localeReady: boolean;
 }) {
   return <context.Provider value={value}>{children}</context.Provider>;

@@ -8434,5 +8434,37 @@
   "packages/platform/tests/browser-session-admission.integration.test.ts": {
     "kind": "test",
     "reason": "Nonproduction admission Auth and bootstrap lifecycle regression coverage"
+  },
+  "packages/platform/src/browser-group-links.ts": {
+    "kind": "effect",
+    "reason": "Transient invitation ownership, observer lifetime and early browser fragment replacement without durable storage"
+  },
+  "packages/platform/tests/browser-group-links.integration.test.ts": {
+    "kind": "test",
+    "reason": "Transient invitation intake, correlation, disposal and sanitization regressions"
+  },
+  "apps/web/src/GroupJoinPanel.tsx": {
+    "kind": "component",
+    "reason": "Retained Ionic admission forms, original recovery and current Auth/bootstrap handoff"
+  },
+  "apps/web/src/GroupLinkLifetime.tsx": {
+    "kind": "component",
+    "reason": "Route lifecycle drops transient invitation material outside cached group screens"
+  },
+  "apps/web/tests/group-join-fixture.ts": {
+    "kind": "test",
+    "reason": "Mounted admission lifecycle and original recovery with production browser composition and synthetic network responses"
+  },
+  "apps/web/tests/group-join.component.test.tsx": {
+    "kind": "test",
+    "reason": "Mounted admission lifecycle and original recovery with production browser composition and synthetic network responses"
+  },
+  "scripts/browser/instance-admission-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Owned disposable SQL and production protected admission behind isolated synthetic Auth and loopback browser gateway"
+  },
+  "scripts/browser/instance-admission.spec.ts": {
+    "kind": "test",
+    "reason": "Chromium and WebKit admission consent, secret exclusion, current access, original retry and unusable-link browser regressions"
   }
 }

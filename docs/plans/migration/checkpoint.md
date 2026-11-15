@@ -1,5 +1,42 @@
 # Migration session checkpoint
 
+## 07.1 mounted joining verified; administration UI next (2026-11-15)
+
+Based on `57f94b63`, branch `feature/schedule-timing`. The mounted join dependency passes
+[executed evidence](evidence/07.1-instance-admission-ui.md): eighteen real-browser journeys across
+Chromium/WebKit with disposable SQL and synthetic Auth, 236
+components, 2,946 platform cases/196 files, 4,397 units/306 files, 332 pure files at per-file four-metric
+100%, seventeen static/build tasks and twenty mutation round-trip smoke cases. Inventory advances to
+2,117. Frontend is 0.0.145; hosted 0191, local 0188 and backup content 3 remain unchanged. D1841-D1855
+close with original evidence preserved; D1845 was a nonreproduced candidate followed by explicit
+ownership hardening. D1833 and D1822 remain open. D1856 records five legacy Auth-browser failures
+reproduced on the clean
+committed baseline; the unrelated fixture migration remains pending. Next unused: D1857.
+
+**Exact next action:** finish final documentation/source/privacy/link/artifact binding and commit this
+verified local dependency, then mount retained administrator invitation controls around the existing
+`BrowserSession.ready().instanceInvitations` capability. Read `docs/contracts/instance-invitations.md`, the
+current state/reader owners and retained menu/settings patterns first. Provide current pending/history
+views, explicit issue/revoke consent, transient copy delivery, original recovery, current authority
+checks and English/Spanish copy. Use StandardModalLayout and advance the frontend version for that
+separate UI dependency. Continue directly after this commit; a verified checkpoint is not a stop.
+
+Joining now clears #join/#connect before asynchronous startup, retains only public remembered
+connections, and keeps invitation state outside keyed Auth screen remounts. Initial authenticated
+bootstrap must settle before admission is offered. New-account sign-in and existing-account reconnect
+confirm a fresh membership read; cached retry does not replace that proof. Unknown originals survive
+reload without token/password storage or automatic replay. Known receipts retry local storage only.
+Cleanup failure stays visible while valid membership remains usable. Route departure clears both the
+holder and cached input/consent; cancel returns the newly remembered group. Keep these boundaries when
+adding administration and copied delivery.
+
+Follow administration with optional email, member reset, management-authority owner recovery and
+Personal/Shared transitions. Preserve encrypted backups after live budget deletion. Managed validation
+remains pending under D1833; the secure credential-refresh request is already pending. Preserve the
+first failed attempt and use new evidence destinations for any later isolated hosted retry. No whole
+acceptance row or Phase 07.1 completion advances. Website/PWA retains priority; GCP/deferred desktop
+remain nonblocking.
+
 ## 07.1 browser admission composition verified; mounted UI next (2026-11-15)
 
 Based on `03414acb`, branch `feature/schedule-timing`. The selected-project/Auth coordinator and actual

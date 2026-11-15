@@ -13,6 +13,8 @@ import {
   createBrowserSession,
   createBrowserArchiveDelivery,
   createBrowserConnections,
+  captureBrowserGroupLinks,
+  createBrowserGroupLinks,
   previewLocale,
   runtimeSchema,
 } from "@essential-budget/platform";
@@ -39,6 +41,10 @@ setupIonicReact({
   animated: !matchMedia("(prefers-reduced-motion: reduce)").matches,
 });
 const runtime = runtimeSchema.parse(import.meta.env.VITE_APP_RUNTIME);
+const groupLinks =
+  runtime === "web"
+    ? captureBrowserGroupLinks({ location, history })
+    : createBrowserGroupLinks();
 const container = document.getElementById("root");
 if (!container) throw new Error("Application mount is missing");
 document.documentElement.dataset.version = import.meta.env.VITE_APP_VERSION;
@@ -129,6 +135,7 @@ const maintenance =
       })
     : undefined;
 const pauseMaintenance = () => {
+  groupLinks.clear();
   maintenance?.cancel();
   // Page navigation does not unmount React; cancel owned reads before unloading.
   browser?.disconnect();
@@ -156,15 +163,8 @@ function restoreRememberedConnection() {
     // The group screen exposes corrupt or inaccessible browser storage.
   }
 }
-let incomingLink: string | null = null;
-if (browser) {
-  if (location.hash.startsWith("#connect=")) {
-    incomingLink = location.href;
-    history.replaceState(null, "", "/groups");
-  } else {
-    restoreRememberedConnection();
-  }
-}
+if (browser && groupLinks.getSnapshot().incoming === null)
+  restoreRememberedConnection();
 createRoot(container).render(
   <StrictMode>
     {browser ? (
@@ -173,7 +173,7 @@ createRoot(container).render(
         connections={connections}
         storage={storage}
         guestSession={session}
-        incomingLink={incomingLink}
+        groupLinks={groupLinks}
         pwa={pwa}
         maintenance={maintenance}
       />
@@ -184,6 +184,7 @@ createRoot(container).render(
 );
 if (import.meta.hot)
   import.meta.hot.dispose(() => {
+    groupLinks.dispose();
     window.removeEventListener("beforeunload", pauseMaintenance);
     window.removeEventListener("pagehide", pauseMaintenance);
     window.removeEventListener("pageshow", resumeMaintenance);

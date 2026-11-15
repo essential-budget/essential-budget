@@ -1,5 +1,20 @@
 # Acceptance and evidence matrix
 
+The [mounted group-joining dependency](evidence/07.1-instance-admission-ui.md) now accepts copied
+invitation links with early fragment clearing, explicit group consent, English/Spanish account setup,
+existing-account acceptance and original-request recovery. Fresh membership is confirmed before entry;
+passwords and raw tokens stay transient. **18 Chromium/WebKit journeys**, **236 components**,
+**2,946 platform cases/196 files**, **4,397 units/306 files** and
+**332 pure files at per-file four-metric 100%** pass, with seventeen static/build tasks and twenty
+mutation smoke cases. Frontend advances to **0.0.145**; hosted **0191**, local **0188** and backup content
+3 remain unchanged. D1841-D1855 close with original findings and failures retained; D1845's original
+control did not reproduce its candidate and is recorded separately from the ownership hardening.
+**07.1 remains active** for administration UI, optional email, member reset, management-authority owner
+recovery and Personal/Shared. Managed proof remains pending under D1833; D1822 is unchanged. D1856
+preserves five legacy Auth-browser
+failures also reproduced on the clean committed baseline; their fixture migration remains pending. No whole
+acceptance row advances. Website/PWA retains priority; GCP/deferred desktop remain nonblocking.
+
 The [browser admission composition](evidence/07.1-instance-admission-composition.md) now binds joining
 to the selected project and live Auth user/session. Saved receipts survive sign-in and reload, then
 clear only after a new bootstrap read confirms the matching membership. Receipts saved after that

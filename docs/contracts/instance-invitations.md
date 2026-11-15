@@ -2,8 +2,9 @@
 
 Status: portable links, transactional issuance/revocation, administrator discovery, scoped command
 ownership, protected single-use admission and durable recovery are locally verified in 07.1. Browser
-composition now binds admission to current Auth and fresh membership reads. Mounted administration/join
-UI and managed Auth/deployment acceptance remain pending. Named budget invitations are separate;
+composition binds admission to current Auth and fresh membership reads. Mounted joining now provides
+consent, account setup and recovery; administrator UI and managed Auth/deployment acceptance remain
+pending. Named budget invitations are separate;
 a budget owner cannot administer unrelated instance identities.
 
 ## Transient link material
@@ -31,9 +32,9 @@ and persisted-connection schema reject invitation payloads; callers must explici
 public connection from the transient capability.
 
 This pure contract has no clock, network, storage, credential retrieval, account creation or grant
-effect. The current mounted group flow still handles connection-only links. A later join owner must
-clear incoming sensitive fragments before rendering, show the intended group/project and require
-explicit consent. Possession of a link must never overwrite an existing account's credentials.
+effect. The mounted group flow clears incoming sensitive fragments before asynchronous startup,
+shows the intended group/project and requires explicit consent. Possession of a link must never
+overwrite an existing account's credentials.
 
 See [identity/bootstrap rules](identity-bootstrap.md), [budget invitations](budget-invitations.md) and
 [executed evidence](../plans/migration/evidence/07.1-instance-invitation-link.md).
@@ -434,3 +435,31 @@ Read/removal failures preserve recovery and remain local to admission, exposed s
 membership. Retry the known receipt's local persistence first when the state owner reports an unsaved
 receipt; reconnect requires the durable result. Mounted join/admin UI, deliberate consent and early
 fragment clearing remain the next dependency.
+
+## Mounted joining and transient lifetime
+
+`captureBrowserGroupLinks` removes supported fragments, including malformed payloads, before locale
+startup or remembered-group restoration. Public connection consent and invitation consent share
+StandardModalLayout; only the validated public connection is remembered. Consent dismissal completes
+before selection starts. No admission request occurs before the deliberate Join group action.
+
+The transient holder lives outside the Auth-keyed application tree, so sign-in does not discard a
+pending invitation. `GroupJoinPanel` reacquires the current admission owner after Auth or connection
+replacement. Authenticated acceptance is offered only after initial bootstrap settles ready or required,
+preventing its remount from interrupting a new request. Existing-account acceptance starts fresh
+reconnection before publishing its receipt; new-account acceptance rechecks its flow after publication
+before starting sign-in. Wrong-account completion requires switching to the accepted identity.
+
+Recovery selects the exact original request. Unknown creation requires re-entering the original
+password; the server never resets a previously created account to a retry password. A known receipt
+retries only local persistence. The UI clears submitted passwords and retains neither password nor raw
+token in the recovery journal. Cleanup failure remains visible with explicit Retry and Open a group
+choices, independently of confirmed access. Cancel, disconnect, route departure and page lifecycle
+retirement discard transient flow material; route departure also clears cached input and consent.
+A cancelled join leaves its public connection immediately available in the remembered list.
+
+English/Spanish controls reuse Ionic, shared input/error contracts and retained card styling. Joining
+uses a scoped single-column card so account choices do not inherit the ordinary sign-in header grid.
+See [joining instructions](../user-documentation/joining-a-group.md) and
+[executed evidence](../plans/migration/evidence/07.1-instance-admission-ui.md). These local browser/SQL
+checks use synthetic Auth and do not establish managed Auth/deployment acceptance.
