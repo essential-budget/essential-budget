@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [copied invitation-link contract](evidence/07.1-instance-invitation-link.md) now validates
+transient fragment material separately from remembered public connections. It reuses current secure
+origin rules, rejects malformed or authority-bearing payloads, and returns errors without link secrets.
+**57 focused cases**, **3,982 units/295 files**, **321 pure files at per-file four-metric 100%**,
+**2,565 platform cases/181 files**, **223 components/31 files**, seventeen static/build tasks and twenty
+mutation smoke cases pass. D1814 preserves an initial zero-task command, which is not test evidence.
+Frontend **0.0.144**, schemas **0188** and backup content 3 remain unchanged. **07.1 remains active**:
+issuance/revocation, single-use redemption/password setup, mounted join UX, optional email,
+reset/recovery and Personal/Shared transitions remain. This dependency performs no join or grant.
+Website/PWA retains priority; GCP/deferred desktop remain nonblocking.
+
 The [retained notification UI dependency](evidence/07.1-notification-ui.md) now provides the shared
 page, bell and Home card, all fifteen stored content kinds in English/Spanish, captured read actions,
 ordered partial results and original recovery. Current invitation consent survives notification

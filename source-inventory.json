@@ -8186,5 +8186,13 @@
   "scripts/browser/notifications.spec.ts": {
     "kind": "test",
     "reason": "Built bilingual responsive notification UI with disposable SQL, original bulk recovery, current invitation consent and explicit PWA application."
+  },
+  "packages/core/src/hosted-invitation-link.ts": {
+    "kind": "pure",
+    "reason": "Strict transient invitation-link schema and fragment-only creation/parsing reuse public connection origin validation, with bounded input and secret-free errors."
+  },
+  "packages/core/tests/hosted-invitation-link.unit.test.ts": {
+    "kind": "test",
+    "reason": "Copied invitation link round trips, hostile URLs/payloads, public connection separation and secret-free failures."
   }
 }

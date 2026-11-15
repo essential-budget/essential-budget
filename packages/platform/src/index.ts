@@ -1013,3 +1013,10 @@ export {
   type NotificationReadCommand,
   type NotificationReadReceipt,
 } from "@essential-budget/core";
+
+export {
+  hostedInvitationLinkSchema,
+  parseHostedInvitationLink,
+  hostedInvitationLink,
+  type HostedInvitationLink,
+} from "@essential-budget/core";

@@ -1,5 +1,13 @@
 # Database and platform data boundary
 
+## Copied invitation link validation in 07.1
+
+The [transient link contract](instance-invitations.md) is exposed through core and platform without a
+new data operation. It validates public connection metadata plus an invitation capability, supplies
+no role or lifecycle authority, and performs no network/storage effect. The future hosted issuance and
+redemption boundaries must independently enforce current instance administration, scope, expiry,
+revocation and single use. See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-link.md).
+
 ## Mounted notification boundary in 07.1
 
 The [mounted presentation](notification-inbox.md#mounted-browser-presentation) uses only the existing

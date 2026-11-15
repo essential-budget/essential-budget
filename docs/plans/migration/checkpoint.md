@@ -1,5 +1,37 @@
 # Migration session checkpoint
 
+## 07.1 copied invitation link contract verified; issuance next (2026-11-15)
+
+Based on `244b3421`, branch `feature/schedule-timing`. The strict transient `#join` contract uses the
+existing public connection/origin validator and contains no password, role or expiry authority.
+[Executed evidence](evidence/07.1-instance-invitation-link.md) records 57 focused cases, 3,982 units/295
+files, all 321 pure files at four-metric per-file 100%, 2,565 platform cases/181 files, 223 components,
+seventeen static/build tasks and twenty mutation smoke cases. D1814 closes with the original zero-task
+unit command retained; it is never counted as a passing test. Next unused defect: **D1815**.
+Frontend **0.0.144**, schemas **0188**, backup content 3. No mounted join or hosted acceptance is claimed.
+
+**Exact next action:** finish final formatting/root/source/privacy/link bindings and the verified local
+commit, then implement authenticated instance invitation issuance and revocation. The existing
+`public.invitations` join-link kind already requires a digest and expiry and supports null-budget
+instance scope. Inspect its lifecycle constraints, identity serialization and current receipt helpers
+before adding the transaction. Require current instance administration; budget ownership is not a
+bypass. Generate 32 cryptographically random bytes at the effect boundary, keep the raw capability
+transient, and persist only its digest with exact request identity and current lifecycle metadata.
+Replays must not create another invitation or silently replace a lost token. Explicit reissue/revocation and
+bounded operational expiry remain separate from commercial resource quotas.
+
+Continue protected single-use redemption and password setup after issuance. Reconcile uncertain
+privileged Auth effects without overwriting an existing account's credentials; recheck current
+revocation, expiry, instance scope and issuer authority before the final membership transaction.
+Test used/expired/revoked links, concurrent redemption, deleted accounts and lost sessions. Then mount
+validated-fragment capture/clearing and explicit group confirmation through the existing browser
+boundary. Optional email must share authorization; owner-assisted member reset, management-authority
+owner recovery and Personal/Shared transitions remain required. Do not conflate realtime hints with
+user notification delivery. Preserve website/PWA priority, retained encrypted backups after live
+deletion and nonblocking GCP/deferred desktop status.
+
+Private evidence: `.local/instance-invitation-link/`. Retire completed one-shot controllers after commit.
+
 ## 07.1 retained notification UI verified; copied joins and identity next (2026-11-15)
 
 Based on `5751cd57`, branch `feature/schedule-timing`. The shared page/bell/Home presentation now

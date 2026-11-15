@@ -1,5 +1,13 @@
 # Engineering inventory
 
+## Copied invitation link contract in 07.1
+
+Two append-only classifications bring the inventory to 2,049 entries: one pure core module and its
+unit suite. Public core/platform exports reuse the existing connection validator. Fifty-three new
+cases plus four connection regressions pass; 3,982 units/295 files cover all 321 pure files at per-file
+100% statements, branches, functions and lines. No dependency, schema, frontend or backup format
+changes. See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-link.md).
+
 ## Retained notification UI in 07.1
 
 Fifteen append-only classifications bring the source inventory to 2,047 entries: shared presentation,

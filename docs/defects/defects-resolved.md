@@ -24811,3 +24811,13 @@ export fixture failures and source-history proof of its pre-existing settings-re
 that authenticated fixture allowlist changes. Both corrected suites pass. All twelve
 notification browser cases, full components and broad gates pass. No unrelated open finding changes.
 See [executed evidence](../plans/migration/evidence/07.1-notification-ui.md).
+
+## D1814: Copied-link unit command executes no tests
+
+The first copied invitation-link graph passes formatting and strict types, but its unit stage selects test:unit in a workspace that has no such script. Turborepo exits zero with zero executed tasks; no unit pass is established. Preserve the original controller and log. Use the existing root check:unit task with repository-relative test paths, require actual test counts, and verify unchanged runtime hashes before treating the dependency as tested.
+
+Resolved D1814 on 2026-11-15. The corrected command selects root `check:unit` with repository-relative
+paths and executes all 57 intended cases. The original zero-exit/zero-task log remains preserved and
+is not counted as a test pass. Runtime hashes remain unchanged across this command correction. Full
+3,982-unit coverage, static/build/component, platform and mutation smoke gates pass. See
+[executed evidence](../plans/migration/evidence/07.1-instance-invitation-link.md).

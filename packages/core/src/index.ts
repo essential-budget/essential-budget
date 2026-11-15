@@ -367,3 +367,10 @@ export * from "./notification-inbox-snapshot.js";
 export * from "./notification-read.js";
 export * from "./notification-read-state.js";
 export * from "./notification-read-batch.js";
+
+export {
+  hostedInvitationLinkSchema,
+  parseHostedInvitationLink,
+  hostedInvitationLink,
+  type HostedInvitationLink,
+} from "./hosted-invitation-link.js";

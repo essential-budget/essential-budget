@@ -105,3 +105,12 @@ Local bootstrap currently always requires recovery setup. Phase 05 supplies the
 verified state transition before financial entry. Session generation, sign-out
 and group-switch invalidation, adapter mapping, retries and UI hydration remain
 phases 03/04; a database bootstrap response does not prove those client lifecycles.
+
+## Copied invitation link boundary in 07.1
+
+The [portable copied-link contract](instance-invitations.md) now validates transient fragment data
+using current public connection metadata and origin rules. Generic failures omit raw capability
+material; connection-only storage rejects invitation fields. This performs no account creation,
+membership grant or redemption. Issuance/revocation, exact single-use state, protected Auth password
+setup and reset/recovery still require their current transactional authority and reconciliation paths.
+See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-link.md).
