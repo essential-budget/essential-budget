@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [scoped notification read-action dependency](evidence/07.1-notification-read-state.md) now owns exact-version
+optimistic display, durable original recovery and current paginated reconciliation. **71 SQL
+cases/three files**, **2,518 platform cases/178 files**, **3,892 units/293 files**, **319 pure files
+at per-file four-metric 100%**, **162 components**, seventeen static/build tasks and twenty mutation
+smoke cases pass. D1786-D1788 close with the preparation failure and unchanged-source transition
+controls retained. Frontend **0.0.143**, both schemas **0188** and backup content 3 remain unchanged.
+**07.1 remains active** for captured bulk selections, ordered partial outcomes, retained notification
+UI/composition, delivery and remaining identity lifecycle. No whole acceptance row advances;
+website/PWA retains priority and GCP/deferred desktop remain nonblocking.
+
 The [notification read-command platform dependency](evidence/07.1-notification-read-platform.md) now carries exact
 personal acknowledgements through the authenticated DataAdapter and preserves original selections
 in a separate durable recovery journal. **64 SQL cases/three files**, **2,478 platform cases/177

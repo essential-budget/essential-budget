@@ -8078,5 +8078,25 @@
   "scripts/tests/notification-read-platform.database.test.ts": {
     "kind": "test",
     "reason": "Nonproduction notification read-state transport, journal or actual SQL regression coverage."
+  },
+  "packages/core/src/notification-read-state.ts": {
+    "kind": "pure",
+    "reason": "Exact-version notification selection and immutable optimistic read presentation without committed-state fabrication."
+  },
+  "packages/core/tests/notification-read-state.unit.test.ts": {
+    "kind": "test",
+    "reason": "Notification selection, optimistic counts, detached snapshots and input failure boundaries."
+  },
+  "packages/platform/src/notification-read-session.ts": {
+    "kind": "effect",
+    "reason": "Hosted notification read-state lifecycle, captured effect ports, optimistic presentation and exact durable recovery."
+  },
+  "packages/platform/tests/notification-read-session-fixture.ts": {
+    "kind": "test",
+    "reason": "Synthetic notification read-state owner fixture with controlled data, journal and lifetime effects."
+  },
+  "packages/platform/tests/notification-read-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Notification read-state owner admission, recovery, pagination and reentrant lifecycle boundaries."
   }
 }

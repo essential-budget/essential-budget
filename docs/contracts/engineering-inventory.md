@@ -1,5 +1,14 @@
 # Engineering inventory
 
+## Scoped notification read actions in 07.1
+
+Five classified additions bring the inventory to 2,025 entries: a pure selection/presentation module,
+its unit suite, the platform owner, one fixture and its lifecycle suite. Existing classifications remain
+unchanged. Sixteen new units bring the total to 3,892 across 293 files; all 319 pure files meet four-metric
+per-file 100%. Forty owner cases bring platform verification to 2,518 cases/178 files. Seven actual SQL
+owner cases extend the existing integration suite; 71 relevant SQL cases pass. No schema, frontend,
+dependency or backup-format change occurs. See [executed evidence](../plans/migration/evidence/07.1-notification-read-state.md).
+
 ## Notification read-command platform in 07.1
 
 Five classified additions bring the inventory to 2,020 entries: one effectful durable journal,

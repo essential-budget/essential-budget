@@ -1,5 +1,35 @@
 # Migration session checkpoint
 
+## 07.1 scoped notification read actions verified; captured bulk selections next (2026-11-15)
+
+Based on `4e044262`, branch `feature/schedule-timing`. The owner captures effects/lifetime and
+combines exact optimistic display, durable original recovery and paginated current reads.
+[Executed evidence](evidence/07.1-notification-read-state.md) records **71 SQL cases/three files**, 2,518 platform cases/178 files,
+3,892 units/293 files, 319 pure files at four-metric 100%, 162 components/28 files, seventeen
+static/build tasks and twenty mutation smoke cases. D1786-D1788 close with original setup failure,
+owner/test sources and both unchanged-source transition controls retained. Next unused defect:
+**D1789**. Frontend **0.0.143**, both schemas **0188**, backup content 3 unchanged.
+
+**Exact next action:** implement captured original bulk read selections and ordered partial outcomes
+through the existing scoped owner. Inspect retained mark-all behavior already bound in the command
+slice; preserve synthesized update notices until the update is applied. Capture only observed unread
+persisted IDs/versions, partition into at most 100 targets per atomic command and never include new
+arrivals silently. Bind each result to its original request/targets and retain committed, failed and
+uncertain outcomes in original order. Do not add a total history quota or automatically replay an
+unknown write. Decide how later-page captured targets remain eligible after each committed batch
+restarts current pagination, with explicit current-version checks rather than bypassing owner admission.
+Test mixed results, late arrivals, changed versions, closure and exact recovery with actual SQL.
+Then mount retained notification UI/browser composition and continue delivery and remaining identity
+lifecycle. Keep current invitation consent and budget navigation independent of notification history.
+
+Only explicit refresh opens a closed view. Refused continuation cannot reopen it when a write settles.
+Clearing a ready inbox enters loading, including between queued disjoint writes. Read counts and
+optimistic flags never fabricate committed timestamps or versions. Journal callbacks cannot recursively
+admit writes; close preserves intent and disposal retires effects without deleting uncertain recovery.
+Private evidence: `.local/notification-read-state/`. Complete final binding and the local commit, retire
+finished controllers and continue directly. Preserve website/PWA priority, retained encrypted backups
+after live deletion and nonblocking GCP/deferred desktop status. No whole acceptance row advances.
+
 ## 07.1 notification read-command platform verified; scoped writes next (2026-11-15)
 
 Based on `a1865794`, branch `feature/schedule-timing`. The authenticated DataAdapter validates

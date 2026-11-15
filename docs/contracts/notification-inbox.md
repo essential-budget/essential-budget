@@ -1,12 +1,13 @@
 # Personal notification history
 
-Status: the 07.1 reader, platform, scoped-state, read-command SQL and command-platform dependencies are verified. The hosted owner
+Status: the 07.1 reader, platform, scoped-state, read-command SQL, command-platform and scoped-action dependencies are verified. The hosted owner
 serves immutable pages through the authenticated DataAdapter. See [reader evidence](../plans/migration/evidence/07.1-notification-inbox-read.md),
 [platform evidence](../plans/migration/evidence/07.1-notification-inbox-platform.md) and
 [state evidence](../plans/migration/evidence/07.1-notification-inbox-state.md).
 [Read-command SQL evidence](../plans/migration/evidence/07.1-notification-read-commands.md) covers
 exact personal acknowledgements. [Command platform evidence](../plans/migration/evidence/07.1-notification-read-platform.md)
-covers authenticated mutations and durable recovery. Scoped optimistic/bulk actions, retained full
+covers authenticated mutations and durable recovery. [Scoped action evidence](../plans/migration/evidence/07.1-notification-read-state.md)
+adds exact optimistic display and current reconciliation. Captured bulk actions, retained full
 notification UI/composition and outbound delivery remain the next dependencies.
 
 ## History and authority
@@ -72,8 +73,8 @@ no stored-data shape or recovery format changes in this dependency.
 
 The existing realtime delivery dispatcher publishes change hints. User notification
 delivery remains separate and must recheck live authority, recipient preferences,
-private blocking and optional channel configuration before sending. Scoped read-action/bulk
-integration, retained UI, and outbound delivery remain required
+private blocking and optional channel configuration before sending. Captured bulk actions,
+retained UI, and outbound delivery remain required
 before complete notification acceptance.
 
 ## Platform read boundary
@@ -93,7 +94,7 @@ old read and release admission and timers. A retry must be explicit.
 Local adapter dispatch and both deferred native transports return capability unavailable before
 credential retrieval or IPC. Shared local SQL validation is separate from packaged native
 integration. Current pages do not mark anything read, authorize invitation responses or grant
-access to historical budgets. Read state and authenticated commands are verified; scoped writes and UI remain subsequent dependencies.
+access to historical budgets. Read state, authenticated commands and scoped writes are verified; captured bulk actions and UI remain subsequent dependencies.
 
 ## Scoped private history
 
@@ -151,7 +152,7 @@ that request ID are refused. Current authority is checked before replay. Receipt
 after row cleanup and never restore later-removed access. Account deletion removes personal history,
 retains committed mutation receipts and denies subsequent replay by the deleted identity.
 
-The platform mutation and durable journal are verified below; scoped optimistic/bulk owners and UI integration remain pending.
+The platform mutation, durable journal and scoped action owner are verified below; captured bulk actions and UI integration remain pending.
 The SQL command changes no stored row shape or backup format; backup content remains version 3.
 
 ## Read-command transport and recovery journal
@@ -181,5 +182,37 @@ accepts only a validated request ID and is explicit after a trusted acknowledgem
 
 Actual SQL recovery leaves later content versions and newly arrived unread notices intact. Current
 session, membership and identity checks still precede replay; an inaccessible historical receipt
-does not justify deleting uncertain intent. Scoped optimistic/bulk ownership and browser/UI
+does not justify deleting uncertain intent. The scoped owner is verified below; captured bulk actions and browser/UI
 composition remain the next dependencies.
+
+## Scoped read actions
+
+`createNotificationReadSession` captures its hosted context, data/journal methods, scheduler and
+parent lifetime. It composes the existing paginated inbox, shared mutation pipeline and durable
+journal. Initial recovery loads strict original intent without sending a mutation or optimistically
+changing history. `refresh(minimumRevision)` and `loadMore()` retain the reader's exact page/revision
+contract. Failed reads withdraw history, distinguishing denied/error states from authorized empty data.
+
+New `markRead` calls require every selected ID and observed version in the current inbox. A missing
+row is denied; a changed version conflicts. Pending selections cannot overlap. Identical active
+requests coalesce, while disjoint commands serialize through the personal mutation pipeline.
+`optimisticNotificationReads` projects read/pending flags and decrements only exact matching unread
+rows, once each. It preserves unseen counts, copies/freezes output and never fabricates read timestamps,
+versions, revisions, invitation actions or financial access. Stored commands and nested target lists
+remain immutable. Synchronous journal callbacks cannot recursively admit another write.
+
+Committed receipts must match the original actor, request and ordered targets. They retire confirmed
+intent and raise the minimum personal revision; fresh inbox reads determine current state. Later
+content and arrivals remain intact on original retry. A committed result stays successful if current
+reads or journal cleanup fail; those failures remain separately visible and retryable. Confirmed
+version conflicts retain original intent for review. Uncertain results remain durable and require
+explicit `retry(requestId)`; a current authorization refusal does not prove the original write failed.
+
+`close()` cancels reads and clears private view data while preserving pending write/recovery state.
+Only an explicit refresh reopens the view; refused continuation cannot reopen it after a late receipt.
+Clearing a ready inbox enters loading, including between queued writes. Parent abort or disposal
+retires effects, clears private memory and leaves uncertain durable records intact. Reentrant ready
+subscribers, abort callbacks and journal callbacks cannot overwrite closed or newer state.
+
+Captured bulk orchestration and retained browser/UI composition remain required. Synthesized update
+notices do not participate in persisted read commands; they remain unread until the update applies.

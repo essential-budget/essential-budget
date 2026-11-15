@@ -991,3 +991,8 @@ export {
   createBrowserNotificationReadJournal,
   type NotificationReadJournal,
 } from "./notification-read-journal.js";
+
+export {
+  createNotificationReadSession,
+  type NotificationReadSession,
+} from "./notification-read-session.js";

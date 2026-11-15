@@ -1,5 +1,13 @@
 # Database and platform data boundary
 
+## Scoped notification read actions in 07.1
+
+The [scoped action contract](notification-inbox.md#scoped-read-actions) composes captured data/journal
+ports with the existing mutation pipeline and paginated reader. New commands require current observed
+versions; historical receipts reconcile through fresh reads at a monotonic revision. Unknown outcomes
+remain durable. Close/disposal, callback reentrancy and queued writes preserve private state without
+fabricating committed timestamps or current access. See [executed evidence](../plans/migration/evidence/07.1-notification-read-state.md).
+
 ## Notification read-command platform in 07.1
 
 The [transport/journal contract](notification-inbox.md#read-command-transport-and-recovery-journal)

@@ -7,6 +7,7 @@ import {
 } from "../../packages/core/src/notification-read.js";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { createAdapterScope } from "../../packages/platform/src/adapter-scope.js";
+import { createNotificationReadSession } from "../../packages/platform/src/notification-read-session.js";
 import { createDataAdapter } from "../../packages/platform/src/data-adapter.js";
 import { createBrowserNotificationReadJournal } from "../../packages/platform/src/notification-read-journal.js";
 import { databaseFailure } from "../../packages/platform/src/database-errors.js";
@@ -30,6 +31,7 @@ const captured = z.strictObject({
 async function setup() {
   const database = await DisposableDatabase.create();
   const scopes: ReturnType<typeof createAdapterScope>[] = [];
+  const lifetimes: AbortController[] = [];
   try {
     await database.sql(
       readFileSync("scripts/tests/hosted-auth-fixture.sql", "utf8"),
@@ -47,6 +49,8 @@ async function setup() {
     const calls: unknown[] = [];
     let reply: "normal" | "lost" | "reordered" = "normal";
     async function connect() {
+      const lifetime = new AbortController();
+      lifetimes.push(lifetime);
       const scope = createAdapterScope();
       scopes.push(scope);
       const connection = scope.select({
@@ -60,15 +64,19 @@ async function setup() {
         transport: {
           async execute(input) {
             input.signal.throwIfAborted();
-            expect(["bootstrap", "notification-read.mutate"]).toContain(
-              input.operation,
-            );
+            expect([
+              "bootstrap",
+              "notification-read.mutate",
+              "notifications.read",
+            ]).toContain(input.operation);
             input.dispatched();
             const mutation = input.operation === "notification-read.mutate";
             if (mutation) calls.push(input.request);
             const expression = mutation
               ? `public.fn_notifications_mark_read(${json(input.request)})`
-              : "public.fn_session_bootstrap()";
+              : input.operation === "notifications.read"
+                ? `public.fn_notifications_read(${json(input.request)})`
+                : "public.fn_session_bootstrap()";
             const output =
               await database.sql(`\\set QUIET on\nBEGIN;${claims(1)}
             DO $capture$ DECLARE result jsonb; BEGIN
@@ -103,7 +111,22 @@ async function setup() {
         "a".repeat(20),
         context,
       );
-      return { data, context, journal, close: () => scope.clear() };
+      return {
+        data,
+        context,
+        journal,
+        owner: () =>
+          createNotificationReadSession({
+            context,
+            data,
+            journal,
+            lifetime: lifetime.signal,
+          }),
+        close() {
+          lifetime.abort();
+          scope.clear();
+        },
+      };
     }
     return {
       database,
@@ -122,11 +145,13 @@ async function setup() {
         );
       },
       async dispose() {
+        for (const lifetime of lifetimes) lifetime.abort();
         for (const scope of scopes) scope.clear();
         await database.dispose();
       },
     };
   } catch (error) {
+    for (const lifetime of lifetimes) lifetime.abort();
     for (const scope of scopes) scope.clear();
     await database.dispose();
     throw error;
@@ -272,6 +297,194 @@ it("keeps a reordered committed wire reply uncertain until the original receipt 
       command.targets.map((row) => row.notificationId),
     );
     expect(await f.state()).toEqual(before);
+  } finally {
+    await f.dispose();
+  }
+});
+
+it("reconciles scoped optimistic acknowledgement from current committed SQL history", async () => {
+  const f = await setup();
+  try {
+    const current = await f.connect(),
+      owner = current.owner();
+    await owner.refresh();
+    expect(owner.getSnapshot()).toMatchObject({ unreadCount: 1, pending: [] });
+    const pending = owner.markRead(command);
+    expect(owner.getSnapshot()).toMatchObject({
+      unreadCount: 0,
+      pending: [{ status: "saving" }],
+    });
+    const receipt = await pending;
+    expect(receipt.changedCount).toBe(1);
+    expect(owner.getSnapshot()).toMatchObject({
+      status: "ready",
+      inbox: { scopeRevision: receipt.scopeRevision },
+      unreadCount: 0,
+      pending: [],
+    });
+    expect(
+      owner.getSnapshot().rows.every((row) => row.isRead && !row.readPending),
+    ).toBe(true);
+    expect(current.journal.read()).toEqual([]);
+  } finally {
+    await f.dispose();
+  }
+});
+it("recovers a scoped lost reply after replacement without acknowledging later arrivals or versions", async () => {
+  const f = await setup();
+  try {
+    const first = await f.connect(),
+      owner = first.owner();
+    await owner.refresh();
+    f.setReply("lost");
+    await expect(owner.markRead(command)).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    expect(owner.getSnapshot()).toMatchObject({
+      unreadCount: 0,
+      pending: [{ command, status: "uncertain" }],
+    });
+    first.close();
+    await f.database
+      .sql(`UPDATE public.notifications SET version=3,parameters='{"version":1,"title":"Synthetic later content"}' WHERE id='${id(501)}';
+      INSERT INTO public.notifications(id,recipient_id,kind,parameters) VALUES('${id(503)}','${id(1)}','system','{"version":1}');
+      SELECT eb_private.fn_invitation_preferences_changed('${id(1)}','${id(2999)}');`);
+    const before = await f.state(),
+      current = await f.connect(),
+      replacement = current.owner();
+    await replacement.refresh();
+    const receipt = await replacement.retry(command.requestId);
+    expect(receipt.results[0]!.version).toBe(2);
+    expect(await f.state()).toEqual(before);
+    expect(replacement.getSnapshot()).toMatchObject({
+      status: "ready",
+      unreadCount: 1,
+      pending: [],
+    });
+    expect(
+      replacement
+        .getSnapshot()
+        .rows.find((row) => row.notification.id === id(501))!.notification
+        .version,
+    ).toBe(3);
+    expect(
+      replacement
+        .getSnapshot()
+        .rows.find((row) => row.notification.id === id(503))!.isRead,
+    ).toBe(false);
+    expect(current.journal.read()).toEqual([]);
+  } finally {
+    await f.dispose();
+  }
+});
+it("preserves a stale selection conflict and refreshes the changed current row", async () => {
+  const f = await setup();
+  try {
+    const current = await f.connect(),
+      owner = current.owner();
+    await owner.refresh();
+    await f.database.sql(
+      `UPDATE public.notifications SET version=2 WHERE id='${id(501)}';SELECT eb_private.fn_invitation_preferences_changed('${id(1)}','${id(2999)}');`,
+    );
+    await expect(owner.markRead(command)).rejects.toMatchObject({
+      code: "version_conflict",
+    });
+    expect(owner.getSnapshot()).toMatchObject({
+      status: "ready",
+      unreadCount: 1,
+      pending: [],
+      conflicts: [{ command, error: { code: "version_conflict" } }],
+    });
+    expect(
+      owner.getSnapshot().rows.find((row) => row.notification.id === id(501)),
+    ).toMatchObject({
+      isRead: false,
+      notification: { version: 2, readAt: null },
+    });
+    expect(current.journal.read()).toEqual([]);
+  } finally {
+    await f.dispose();
+  }
+});
+it.each(["session", "membership", "account"] as const)(
+  "keeps scoped recovery after %s loss while withdrawing private history",
+  async (kind) => {
+    const f = await setup();
+    try {
+      const current = await f.connect(),
+        owner = current.owner();
+      await owner.refresh();
+      f.setReply("lost");
+      await expect(owner.markRead(command)).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+      });
+      await f.database.sql(
+        kind === "session"
+          ? `DELETE FROM auth.sessions WHERE user_id='${id(1)}';`
+          : kind === "membership"
+            ? `DELETE FROM public.instance_members WHERE user_id='${id(1)}';`
+            : `DELETE FROM auth.users WHERE id='${id(1)}';`,
+      );
+      const before = await f.state();
+      await expect(owner.retry(command.requestId)).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+      });
+      expect(owner.getSnapshot()).toMatchObject({
+        status: "denied",
+        inbox: null,
+        rows: [],
+        pending: [
+          {
+            command,
+            status: "uncertain",
+            retryError: {
+              code:
+                kind === "membership"
+                  ? "membership_required"
+                  : "unauthenticated",
+            },
+          },
+        ],
+      });
+      expect(current.journal.read()).toEqual([command]);
+      expect(await f.state()).toEqual(before);
+    } finally {
+      await f.dispose();
+    }
+  },
+);
+it("acknowledges a selected later page and restarts pagination at the committed revision", async () => {
+  const f = await setup();
+  try {
+    await f.database
+      .sql(`DELETE FROM public.notifications WHERE recipient_id='${id(1)}';
+      INSERT INTO public.notifications(id,recipient_id,kind,parameters,created_at) SELECT ('00000000-0000-4000-8000-'||lpad(n::text,12,'0'))::uuid,'${id(1)}','system','{"version":1}','2026-11-15T00:00:00.000Z' FROM generate_series(1000,1219)n;`);
+    const current = await f.connect(),
+      owner = current.owner();
+    await owner.refresh();
+    expect(owner.getSnapshot().rows).toHaveLength(100);
+    await owner.loadMore();
+    expect(owner.getSnapshot().rows).toHaveLength(200);
+    const target = owner.getSnapshot().rows[150]!.notification;
+    const receipt = await owner.markRead({
+      ...command,
+      targets: [{ notificationId: target.id, expectedVersion: target.version }],
+    });
+    expect(owner.getSnapshot()).toMatchObject({
+      inbox: { scopeRevision: receipt.scopeRevision, totalCount: 220 },
+      unreadCount: 219,
+    });
+    expect(owner.getSnapshot().rows).toHaveLength(100);
+    await owner.loadMore();
+    expect(
+      owner.getSnapshot().rows.find((row) => row.notification.id === target.id),
+    ).toMatchObject({
+      isRead: true,
+      readPending: false,
+      notification: { version: 2 },
+    });
+    await owner.loadMore();
+    expect(owner.getSnapshot().rows).toHaveLength(220);
   } finally {
     await f.dispose();
   }

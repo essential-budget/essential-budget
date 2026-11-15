@@ -24644,3 +24644,32 @@ Found 2026-11-15 during final notification platform evidence binding.
 The final evidence binding stops because the current slice has no cleanup.json report. All cleanup commands exited zero and logged empty resource lists, but the copied private controller still writes its report into the preceding slice’s evidence folder. No commit is created. Preserve the controller and binding refusal, make the report destination relative to the running controller and repeat cleanup/final evidence binding without claiming a runtime defect.
 
 Resolved 2026-11-15. The private controller now derives its report URL from its own module location. Repeated cleanup exits zero and creates the current report with no owned containers or temporary browser profiles. The preceding report still equals its original bound value. Application source and runtime checks are unchanged. Preserve the original controller and refusal under `.local/notification-read-platform/`, then complete fresh formatting/root checks and exact binding.
+
+## D1786: notification owner SQL controller preparation stopped before verification
+
+Found 2026-11-15 during scoped notification verification setup.
+
+Preparation of the scoped notification SQL verification controller stops with a missing Python json import after writing the test source. The subsequent controller invocation cannot start because the controller file was not created. No SQL test has run, and no SQL result is claimed. Preserve the failed preparation, resume only the remaining metadata/controller work, and run the intended SQL suite without appending the source changes twice.
+
+## D1787: queued notification acknowledgement may leave ready state without history
+
+Found 2026-11-15 during scoped notification review; focused reproduction pending.
+
+Review identifies a possible ready state with no current inbox after one of two queued disjoint read commands commits. The receipt clears private history, but reconciliation is refused while the second command is still saving; status may remain ready until that command settles. Preserve the original owner and reproduce the intermediate transition with two controlled replies. A missing current snapshot must not be presented as authorized empty ready history.
+
+D1787 follow-up: the unchanged-owner control passes 38 cases and fails the queued intermediate-state assertion, receiving ready instead of loading with no inbox. Its failed assertion also exposes an unobserved second test promise during cleanup. Preserve that original graph; observe cleanup cancellation without changing the assertion before the expanded control.
+
+## D1788: refused notification continuation may reopen a closed view
+
+Found 2026-11-15 during scoped notification review; focused reproduction pending.
+
+Further review identifies that loadMore marks the notification view open before it checks whether a current page exists or a write prevents reading. A refused load-more after close can therefore authorize automatic reconciliation when an already-running write later settles, reopening private history without a successful read action. Preserve the unchanged owner and reproduce close, refused continuation and late acknowledgement; only an explicit refresh should reopen a closed view.
+
+D1787-D1788 expanded control: the production owner remains byte-for-byte identical to the retained original. The expanded suite passes 38 cases and fails both the queued ready/null transition and the closed-view reopening assertion. Observing the second test promise removes the cleanup-only unhandled rejection while preserving its original assertion. No unhandled error remains in the expanded control. Preserve both failed graphs before correcting either runtime transition.
+
+Resolved D1786-D1788 on 2026-11-15. Complete the missing private controller preparation without
+reappending source; the first SQL graph passes all 71 cases. The unchanged-owner controls reproduce
+both runtime findings. Clearing a ready inbox now enters loading, and only explicit refresh marks
+the view open. All 40 owner cases and the repeated 71 SQL cases pass, followed by the full gate.
+Original preparation evidence, owner/test sources, first failed graph and expanded two-failure graph
+remain under `.local/notification-read-state/`. See [executed evidence](../plans/migration/evidence/07.1-notification-read-state.md).
