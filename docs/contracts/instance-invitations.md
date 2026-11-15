@@ -347,3 +347,34 @@ planned [server-only exact-ID lookup](https://supabase.com/docs/reference/javasc
 [injected modern keys](https://supabase.com/docs/guides/functions/secrets); documentation is not managed
 execution evidence. See [executed evidence](../plans/migration/evidence/07.1-instance-admission.md).
 Browser transport/recovery, mounted administration/join controls and release acceptance remain pending.
+
+## Browser transport and original recovery
+
+`createHostedInstanceAdmission` binds a selected public connection, lifetime and optional Auth
+identity. Its sole destination is the selected project's `functions/v1/instance-admission` endpoint.
+New-account calls require the unauthenticated mode and send only the publishable key. Existing-account
+calls require a matching current subject/project/session token; no membership prerequisite is assumed.
+The boundary captures effect methods, validates transient input, observes dispatch before network IO,
+uses one bounded request and validates the exact final URL, JSON/no-store headers and complete receipt.
+A request/recipient mismatch, malformed body, lost response or cancellation after dispatch cannot be
+reported as successful. The transport never retries or generates a replacement request.
+
+The strict version-1 recovery intent retains connection ID, project reference, original request and
+invitation IDs, token digest and either canonical new-account email or existing-account user ID. It
+never contains a raw invitation token, password or JWT. Recovery deliberately omits the current Auth
+session ID so a new valid session can reconcile the same original domain intent. Re-entry must match
+the original token digest and account mode. A supplied retry password does not reset a previously
+created account; the original successful creation password is still required to sign in.
+
+`createBrowserInstanceAdmissionJournal` isolates these records by project, connection, account scope
+and request ID. It rejects wrong-scope, malformed, oversized or secret-bearing stored records without
+silently removing them. A request cannot replace different intent under its ID; separate keys retain
+concurrent-tab attempts. Removal addresses only an explicit validated request ID. Storage failures
+remain failures, never proof of dispatch or cleanup. Raw link loss requires deliberate re-entry.
+
+The scoped state owner, browser lifecycle composition and mounted join controls remain pending. They
+must persist original intent before dispatch, surface explicit recovery and preserve unknown outcomes
+through retirement. Successful receipt delivery must not expose current membership: fresh Auth and
+bootstrap establish access, including after membership was removed after a historical admission. Keep
+original recovery available until that handoff is confirmed. Managed execution remains pending under
+D1833; local transport/SQL tests do not establish actual hosted Auth behavior.

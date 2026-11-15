@@ -1,5 +1,19 @@
 # Database and platform data boundary
 
+## Browser admission transport and original recovery in 07.1
+
+Feature consumers receive a pre-membership platform capability; they do not make their own Auth or
+Edge requests. The selected project determines one fixed HTTPS admission destination. Requests omit
+cookies and referrers, reject redirects and disable caching; responses require the exact destination,
+JSON/no-store headers, a 16 KiB limit and strict receipt correlation. A ten-second total deadline and
+captured lifetime/caller cancellation govern credential lookup and response consumption. No automatic
+replay occurs. Lost or cancelled replies after dispatch report uncertainty, and portable endpoint errors never
+expose provider diagnostics. Raw token/password input is transient; owned response buffers are cleared
+without claiming JavaScript strings can be securely erased. The digest-only recovery journal uses
+separate request keys and never overwrites a different original intent. See
+[the contract](instance-invitations.md#browser-transport-and-original-recovery) and
+[executed evidence](../plans/migration/evidence/07.1-instance-admission-browser.md).
+
 ## Protected instance admission in 07.1
 
 A service-only enrollment/finalization boundary complements an authenticated self-identity read that

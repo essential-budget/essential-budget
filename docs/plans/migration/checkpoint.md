@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## 07.1 browser admission boundary verified; scoped join owner next (2026-11-15)
+
+Based on `cd0db514`, branch `feature/schedule-timing`. The selected-project HTTP boundary and original
+recovery contract are verified in [executed evidence](evidence/07.1-instance-admission-browser.md):
+48 focused units, 65 focused platform cases, 4,342 units/304 files, 330 pure files at per-file four-metric
+100%, 2,852 platform cases/192 files, 223 components, seventeen static/build tasks, twenty mutation
+smoke cases and 141 actual SQL regressions/three files. Seven appended source/test classifications
+advance the inventory to 2,100. Frontend 0.0.144, hosted 0191, local 0188 and backup content 3 are
+unchanged. D1835-D1836 close with original source/type failure and two failing replacement controls
+preserved. D1833, D1822 and older open findings remain unchanged. D1837 closes a private documentation-scan false positive with the original
+text and failed binding retained. Next unused: D1838.
+
+**Exact next action:** finish documentation checks and source/privacy/link/artifact binding, record the
+verified local dependency commit, then implement the scoped join state owner and browser composition.
+The new journal and transport do not yet own UI recovery or mount a join. Capture all effect methods;
+persist exact original intent before dispatch; block fresh attempts while relevant recovery remains;
+retain uncertain intent on retirement and require explicit token/password re-entry. Never persist raw
+capabilities or passwords, generate replacement request IDs on uncertainty, or treat a changed retry
+password as an account reset. A fresh Auth session may reconcile the same existing-account intent.
+
+Keep historical admission receipts separate from current membership. Preserve recovery until the
+caller has established current membership through fresh Auth/bootstrap, and fence completion on
+selected project/account changes. Follow with English/Spanish retained administration/join UI,
+StandardModalLayout consent and early fragment clearing, optional email, member reset, management-
+authority owner recovery and Personal/Shared transitions. Retain encrypted backups after live deletion.
+
+Managed validation remains pending because the stored Management API credential returned 401 before
+resource creation. The secure refresh question is already pending; do not request the same permission
+again or infer refresh from elapsed time. Keep the original private managed attempt and source/bundle
+bindings. A later opt-in retry needs new result/log destinations, isolated free capacity, positively
+identified resources and verified cleanup. Local work continues. No Phase 07.1 completion or whole
+acceptance row advances. Website/PWA retains priority; GCP and deferred desktop remain nonblocking.
+
 ## 07.1 local protected admission verified; browser transport next (2026-11-15)
 
 Based on `83e73ab5`, branch `feature/schedule-timing`. Protected enrollment, exact-ID Auth orchestration

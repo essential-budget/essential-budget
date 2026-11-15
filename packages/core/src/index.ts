@@ -383,3 +383,4 @@ export * from "./instance-invitations-snapshot.js";
 export * from "./instance-invitation-state.js";
 
 export * from "./instance-admission.js";
+export * from "./instance-admission-recovery.js";

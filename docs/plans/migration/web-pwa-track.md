@@ -1,5 +1,18 @@
 # Website and PWA execution track
 
+The [browser admission transport and recovery contract](evidence/07.1-instance-admission-browser.md)
+now binds new/existing joins to the selected project and current Auth lifetime. Exact original intent
+survives reload without tokens or passwords; separate request keys preserve concurrent-tab recovery.
+Malformed, lost and cancelled replies never trigger an automatic replacement request. **48 focused
+units**, **65 focused platform cases**, **4,342 units/304 files**, **330 pure files at per-file
+four-metric 100%**, **2,852 platform cases/192 files**, **223 components**, seventeen static/build tasks,
+twenty mutation smoke cases and **141 SQL regressions** pass. D1835-D1836 close with original type
+failure and unchanged-source method-replacement controls retained. Frontend **0.0.144**, hosted
+**0191**, local **0188** and backup content 3 remain unchanged. **07.1 remains active** for the join
+state owner, browser composition, mounted administration/join UI, optional email, reset/recovery and
+Personal/Shared. Managed admission validation remains pending under D1833. No whole acceptance row
+advances; website/PWA retains priority and GCP/deferred desktop remain nonblocking.
+
 The [protected instance admission dependency](evidence/07.1-instance-admission.md) now reserves one
 server-owned account identity, reconciles Auth creation by that exact ID and grants membership only
 through a current, single-use SQL transaction. Existing signed-in accounts use live session proof;

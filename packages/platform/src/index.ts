@@ -1058,3 +1058,11 @@ export {
   createInstanceInvitationSession,
   type InstanceInvitationSession,
 } from "./instance-invitation-session.js";
+export {
+  createHostedInstanceAdmission,
+  type InstanceAdmissionTransport,
+} from "./hosted-instance-admission.js";
+export {
+  createBrowserInstanceAdmissionJournal,
+  type InstanceAdmissionJournal,
+} from "./instance-admission-journal.js";

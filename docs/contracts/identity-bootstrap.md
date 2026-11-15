@@ -1,5 +1,15 @@
 # Identity, ownership and bootstrap
 
+## Browser admission boundary in 07.1
+
+The pre-membership transport binds a public connection and optional current Auth user/session before
+work begins. New-account joins send no user credential; existing-account joins acquire a current token
+and reject a different subject, project or session before dispatch. Credentials remain transient and
+the gateway/SQL establish authenticity. Request and receipt identities are strictly correlated.
+A receipt describes a historical committed admission, not current membership: fresh Auth/bootstrap
+must establish current access before the client exposes it. Scoped join ownership, bootstrap handoff
+and mounted UI remain the next dependency. See [admission recovery](instance-invitations.md#browser-transport-and-original-recovery).
+
 ## Instance admission in 07.1
 
 Protected admission now has locally verified enrollment, exact-ID Auth orchestration and atomic

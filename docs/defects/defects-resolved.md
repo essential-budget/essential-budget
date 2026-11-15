@@ -1,5 +1,47 @@
 # Resolved defects
 
+## D1837: Private review scan flags ordinary runtime behavior wording
+
+The first final binding passes source, coverage and failure-history checks but
+its broad attribution marker flags a passive sentence describing the transport's
+runtime behavior. The sentence contains no development provenance. Preserve the
+original contract text and failed binding under `.local/instance-admission-browser/`.
+Rewrite that sentence with the transport as the active subject, retain the privacy
+scan unchanged and repeat documentation checks and final binding. Runtime and
+verification source are unchanged.
+
+Resolved D1837 on 2026-11-15. Active wording preserves the exact behavior contract and passes the
+unchanged private privacy scan. The original text and failed binding remain preserved. Documentation
+formatting/root checks and final binding are repeated; runtime, tests and public privacy gates do not
+change. This was a private review false positive, not an attribution disclosure.
+
+## D1835: Browser admission response inference remains optional after bounded fetch
+
+The first browser admission graph passes formatting but platform compilation
+rejects response access because generic interruptible inference includes the
+optional cleanup slot. No unit or integration cases run. Preserve the original
+transport and failed type graph under `.local/instance-admission-browser/`.
+Specify the actual Response result at that effect boundary, retaining the optional
+cleanup slot and strict null checks, then rerun types and focused tests.
+
+## D1836: Browser admission retains replaceable dispatch and enumeration methods
+
+Review of the draft browser transport and recovery journal finds two remaining
+caller-owned method lookups: the dispatch callback after awaiting credentials and
+the journal key enumerator during recovery. Replacing either method could bypass
+the original dispatch observation or hide a saved original intent. This is a local
+lifetime candidate, not evidence of a server authorization bypass. Preserve the
+draft sources and add unchanged-source replacement controls before correcting the
+captured effect boundaries.
+
+Resolved D1835-D1836 on 2026-11-15. An explicit Response result fixes generic inference without
+relaxing null checks. Both original-source replacement controls fail, then pass after the transport
+captures its dispatch callback and the journal captures key enumeration. The focused graph passes
+48 units and 65 integration cases; full coverage, platform, static/build/component, smoke and 141 SQL
+regressions pass. Original sources, hashes, failed graphs and follow-ups remain under
+`.local/instance-admission-browser/`. No authorization, rejection, deadline or coverage rule changed.
+See [executed evidence](../plans/migration/evidence/07.1-instance-admission-browser.md).
+
 ## D1826: Resource inventory omits four existing notification and invitation functions
 
 Found 2026-11-15 during protected admission catalog review. Migrations 0187 through

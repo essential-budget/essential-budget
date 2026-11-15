@@ -1,5 +1,17 @@
 # Engineering inventory
 
+## Browser admission transport and recovery contract in 07.1
+
+Seven append-only classifications advance 2,093 to 2,100. The new pure
+`packages/core/src/instance-admission-recovery.ts` validates digest-only original intent, canonical
+email and connection/account binding, reconstructs exact requests from transient re-entry and
+correlates historical receipts. All 330 pure files pass per-file 100% statements/branches/functions/
+lines across 4,342 unit cases. `packages/platform/src/hosted-instance-admission.ts` owns fixed-origin
+HTTP, current Auth session checks, bounded reads and cancellation; `instance-admission-journal.ts`
+owns separate project/connection/account/request storage keys. Test fixtures and unit/integration
+suites are classified explicitly. No dependencies, database contracts, frontend version or UI change.
+See [executed evidence](../plans/migration/evidence/07.1-instance-admission-browser.md).
+
 ## Protected instance admission in 07.1
 
 Ten appended source/test classifications advance 2,083 to 2,093. Two new pure modules bring the full

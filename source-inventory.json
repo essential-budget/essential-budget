@@ -8370,5 +8370,33 @@
   "scripts/tests/instance-admission-handler.database.test.ts": {
     "kind": "test",
     "reason": "Protected service orchestration over real disposable admission transactions with synthetic Auth effects, lost replies and intervening authority changes."
+  },
+  "packages/core/src/instance-admission-recovery.ts": {
+    "kind": "pure",
+    "reason": "Strict nonsecret original admission intent, transient request reconstruction and historical receipt correlation."
+  },
+  "packages/core/tests/instance-admission-recovery.unit.test.ts": {
+    "kind": "test",
+    "reason": "Original admission identity, scoped immutable recovery and malformed secret-bearing material unit assertions."
+  },
+  "packages/platform/src/hosted-instance-admission.ts": {
+    "kind": "effect",
+    "reason": "Selected-project pre-membership admission HTTP transport, current Auth-session fencing, bounded responses and cleanup."
+  },
+  "packages/platform/src/instance-admission-journal.ts": {
+    "kind": "effect",
+    "reason": "Project and identity scoped original-request persistence without raw invitation tokens or passwords."
+  },
+  "packages/platform/tests/instance-admission-browser-fixture.ts": {
+    "kind": "test",
+    "reason": "Synthetic browser admission connections, credentials, receipts and storage effects."
+  },
+  "packages/platform/tests/hosted-instance-admission.integration.test.ts": {
+    "kind": "test",
+    "reason": "Admission HTTP credential confinement, original correlation, uncertain outcomes and cancellation integration."
+  },
+  "packages/platform/tests/instance-admission-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Original admission persistence, reload, concurrent request retention and identity partition isolation."
   }
 }
