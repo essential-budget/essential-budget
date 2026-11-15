@@ -7890,5 +7890,37 @@
   "packages/platform/tests/browser-personal-sharing.integration.test.ts": {
     "kind": "test",
     "reason": "Actual browser sharing capability lifetime, sign-in recovery, optional storage, authority loss and private convergence verification."
+  },
+  "apps/web/src/PersonalSharingBoundary.tsx": {
+    "kind": "component",
+    "reason": "Translated personal sharing controls, scoped lifecycle subscriptions and explicit request recovery."
+  },
+  "apps/web/src/SharingRecovery.tsx": {
+    "kind": "component",
+    "reason": "Translated personal sharing controls, scoped lifecycle subscriptions and explicit request recovery."
+  },
+  "apps/web/src/InvitationsPage.tsx": {
+    "kind": "component",
+    "reason": "Translated personal sharing controls, scoped lifecycle subscriptions and explicit request recovery."
+  },
+  "apps/web/src/InvitationBlockSettings.tsx": {
+    "kind": "component",
+    "reason": "Translated personal sharing controls, scoped lifecycle subscriptions and explicit request recovery."
+  },
+  "apps/web/tests/invitation-recipient.component.test.tsx": {
+    "kind": "test",
+    "reason": "Recipient consent, partial outcomes, private blocking and durable recovery component regressions."
+  },
+  "scripts/browser/invitation-recipient.spec.ts": {
+    "kind": "test",
+    "reason": "Real browser recipient consent, private blocking and lost-response recovery against disposable SQL."
+  },
+  "apps/web/tests/sharing-lifetimes.component.test.tsx": {
+    "kind": "test",
+    "reason": "Actual browser session retirement and durable personal invitation recovery across sign-out and sign-in."
+  },
+  "apps/web/tests/sharing-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic personal sharing and browser authentication fixture using public platform contracts."
   }
 }

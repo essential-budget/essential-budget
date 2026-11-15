@@ -45,6 +45,10 @@ const names = z.enum([
   "fn_budget_mutate",
   "fn_onboarding_complete",
   "fn_timezone_mutate",
+  "fn_pending_budget_invitations_read",
+  "fn_budget_invitation_respond",
+  "fn_invitation_blocks_read",
+  "fn_invitation_block_mutate",
 ]);
 const reply = z.discriminatedUnion("ok", [
   z.object({ ok: z.literal(true), value: z.unknown() }),
@@ -81,6 +85,9 @@ export async function createOnboardingFixture(
   const requests: Array<{ name: z.infer<typeof names>; request?: unknown }> =
     [];
   const failures: unknown[] = [];
+  let before:
+    { name: z.infer<typeof names>; run: () => Promise<void> } | undefined;
+  let beforeWork: Promise<void> | undefined;
   let lose: z.infer<typeof names> | undefined;
   let loseBefore: z.infer<typeof names> | undefined;
   let lostRepliesRemaining = 0;
@@ -97,6 +104,11 @@ export async function createOnboardingFixture(
   return {
     requests,
     failures,
+    beforeNext(name: z.infer<typeof names>, run: () => Promise<void>) {
+      if (before || beforeWork)
+        throw new Error("Synthetic before-request step already pending");
+      before = { name, run };
+    },
     query,
     dispose: () => database.dispose(),
     loseNext: (name: z.infer<typeof names>, count: 1 | 2 = 1) => {
@@ -155,6 +167,15 @@ export async function createOnboardingFixture(
             .strict()
             .parse(await request.json());
           requests.push({ name, ...body });
+          if (before?.name === name) {
+            const run = before.run;
+            before = undefined;
+            beforeWork = run();
+          }
+          if (beforeWork) {
+            await beforeWork;
+            beforeWork = undefined;
+          }
           if (name === loseBefore) {
             loseBefore = undefined;
             return Response.json(

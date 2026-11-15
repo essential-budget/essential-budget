@@ -44,6 +44,7 @@ import { AppHeader } from "./components/AppHeader.js";
 import { Icon } from "./components/Icon.js";
 import { TimezoneSettingsMount } from "./TimezoneSettingsCard.js";
 import { DeferredSettingsCard } from "./DeferredSettingsCard.js";
+import { InvitationBlockSettings } from "./InvitationBlockSettings.js";
 import { DevicePreferencesResetCard } from "./DevicePreferencesResetCard.js";
 import "./PreferencesPage.scss";
 import "./components/Toggle.scss";
@@ -546,7 +547,7 @@ export function PreferencesPage() {
                 </p>
               </IonCardContent>
             </IonCard>
-            <DeferredSettingsCard kind="privacy" />
+            <InvitationBlockSettings />
             <DeferredSettingsCard kind="banks" />
             <DeferredSettingsCard kind="support" />
             <DevicePreferencesResetCard />

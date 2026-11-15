@@ -1,5 +1,11 @@
 # Open defects
 
+## D1749: WebKit invitation confirmation click produced no response request
+
+The offline-corrected browser graph passed eleven cases and failed the Spanish WebKit acceptance journey because its dialog remained after a completed Confirm click. Trace inspection shows no response RPC, so no committed write or dismissal failure is established. Earlier captures forced finite animation completion. Preserve the exact scenario, trace and captures. Wait for actual modal presentation before capture/actions, retain the original click and deadline, and investigate with an isolated repetition. Do not claim a proven application cause from a passing repeat.
+
+Follow-up, 2026-11-14: Three isolated presentation-aware WebKit repetitions and the complete twelve-case browser graph pass after capture waits for the actual presentation event. No click is retried and no deadline is enlarged. This does not establish the original application cause or a runtime fix. D1750 is separately reproduced by two source controls and corrected; the no-RPC trace does not connect the two findings. Preserve this candidate and its trace under `.local/invitation-recipient-ui/`; do not silently classify nonreproduction as a fix.
+
 ## D1736: private block owner rereads caller-owned effect options
 
 Found 2026-11-14 during source review for actual sharing-session composition.

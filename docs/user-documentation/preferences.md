@@ -67,7 +67,7 @@ confirmation to cancel; if saving fails, your previous preferences remain and
 you can retry. Future encrypted personal exports can include the reset preferences;
 existing backup copies retain their earlier choices.
 
-**Notifications**, **Privacy & Blocking**, **Linked Accounts**, and
+**Notifications**, **Linked Accounts**, and
 **Support & Feedback** show when their settings are unavailable in this version.
 
 On **Budgets** or **Accounts**, open **Grid Settings** to show or hide columns, change their order,
@@ -133,6 +133,21 @@ las preferencias anteriores y puedes volver a intentarlo. Las futuras exportacio
 personales cifradas pueden incluir las preferencias restablecidas; las copias
 existentes conservan sus elecciones anteriores.
 
-**Notificaciones**, **Privacidad y bloqueo**, **Cuentas vinculadas** y
+**Notificaciones**, **Cuentas vinculadas** y
 **Ayuda y comentarios** indican cuándo sus ajustes no están disponibles en esta
 versión.
+
+## Privacy and invitation blocking
+
+**Privacy & Blocking** lists the accounts you have blocked. Select **Unblock**, review the
+account, and confirm to allow its pending invitation notifications again. Blocking does not
+hide pending offers or change existing budget access. See [Budget invitations](invitations.md)
+for individual responses, private blocking and recovery of an unknown outcome.
+
+## Privacidad y bloqueo de invitaciones
+
+**Privacidad y bloqueo** muestra las cuentas bloqueadas. Selecciona **Desbloquear**, revisa la
+cuenta y confirma para permitir de nuevo sus notificaciones de invitaciones pendientes. El
+bloqueo no oculta ofertas pendientes ni cambia el acceso existente. Consulta
+[Invitaciones](invitations.md#invitaciones-y-bloqueo-privado) para responder y recuperar
+resultados desconocidos.

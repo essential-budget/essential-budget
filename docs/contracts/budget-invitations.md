@@ -863,3 +863,35 @@ HTTP service validation or mounted recipient UI. See
 Next ship translated recipient invitations and private blocking settings, then budget-scoped
 member/invitation composition and sharing controls. Delivery, Personal/Shared, copied
 single-use joins, stale notice dismissal and reset/recovery remain required.
+
+## Recipient controls and private settings
+
+`/invitations` is a dedicated pending-offer page, linked from Menu when the personal sharing
+capability is available. It is not the complete notification inbox. The page shows budget,
+inviter email or an unavailable-account fallback, and offered View/Edit/Owner permission.
+Individual accept/decline and explicit decline-and-block capture request ID, budget/invitation
+identity, offered role and version before confirmation. Refreshed drift disables the staged
+choice; server conflicts preserve the old consent and require explicit review. No new role is
+accepted implicitly. Bulk accept/decline captures each offer, confirms the selected responses,
+never includes blocking, and reports ordered committed, failed and uncertain items. Explicit
+recovery updates only the matching result; it never retries the entire partially committed set.
+
+Recovery rows survive a missing old offer and use safe available consent without adding PII to
+the durable journal. Conflicts remain until explicitly reviewed and dismissed. Known commit,
+unknown outcome, persistence cleanup and current-read failure remain separate. All dialogs use
+StandardModalLayout and all visible copy uses complete typed English/Spanish catalogs.
+
+The existing Privacy & Blocking settings anchor now mounts the private block list. Exact block
+ID, blocked account and version are captured for confirmed unblock; changed/recreated policy
+requires a new review. Blocking suppresses invitation delivery, not pending-offer visibility or
+existing budget access. Private policy is never exposed to budget owners. Browser lifetime owns
+both capabilities; route exit retires forms only. Account/project/generation replacement removes
+private forms/results and prevents late request publication. Missing durability is explicit.
+
+The service-worker allowlist supports direct invitation navigation. Without authenticated
+bootstrap, an offline reload shows the existing guest presentation and no private invitation
+rows or acceptance controls. Browser tests use actual disposable PostgreSQL and synthetic
+Auth/Realtime peers; they do not establish managed-service authorization. Budget-scoped sharing
+composition/controls, complete notifications/delivery, Personal/Shared transitions, copied joins
+and remaining identity recovery remain outstanding. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-recipient-ui.md).

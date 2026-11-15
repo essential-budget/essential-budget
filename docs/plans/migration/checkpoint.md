@@ -1,5 +1,55 @@
 # Migration session checkpoint
 
+## 07.1 recipient UI verified; budget sharing composition next (2026-11-14)
+
+Based on **855368ce**, branch **feature/schedule-timing**. Active phase remains
+**07.1 sharing and identity lifecycle**. Versions **0.0.142 / 0185 / 0186**, backup content
+version 3 unchanged. [Executed evidence](evidence/07.1-invitation-recipient-ui.md) records
+144 component cases, twelve actual browser/disposable-SQL journeys across Chromium/WebKit,
+2,347 platform cases, 3,786 units, 315 pure files at four-metric 100%, seventeen static/build
+tasks and twenty mutation smoke cases. D1740-D1748 and D1750-D1753 close; D1749 remains unconfirmed. Existing unrelated candidates,
+including D1736, D1684, D1672 and D1605/D1437, remain open. Next unused ID: **D1754**.
+No whole acceptance row advances.
+
+**Exact next action:** inspect the existing member mutation, invitation write and invitation
+cancel owners together with BrowserSession, budget collection/entry and subscription lifetimes.
+Implement a budget-scoped sharing composition that exposes current accepted members and pending
+invitations through captured platform ports and durable per-budget journals. Coordinate current
+budget authority, owner-only versus shared-detail visibility, exact original retries, related
+revision floors and cross-owner refreshes without nested read-batch scheduling. Observe only
+needed capabilities; retire private details on access/identity loss and preserve durable intent.
+Confirm the integration pattern before wiring retained budget sharing controls. Then implement
+translated member roles/removal/leave, named issuance, pending-role changes, explicit recipient
+binding and cancellation, with exact consent and actual browser/SQL recovery journeys. Advance
+the frontend again for further shipped UI changes.
+
+The invitation page is separately named and does not claim to be the complete Notifications
+inbox. Its menu entry requires the durable personal capability. All confirmations use
+StandardModalLayout. Refreshed role/version drift disables a staged response; a server race
+keeps the original consent and exposes its conflict. Individual decline alone can privately
+block the inviter. Bulk responses have no blocking option and report each committed, failed
+or uncertain result. Unknown outcomes retry the original request even when its offer no
+longer exists. Cleanup/read errors remain distinct from known success. The privacy settings
+card displays nullable email fallbacks and confirms exact block identity/version for unblock.
+Blocking suppresses delivery while current offers remain visible and existing access remains
+unchanged. Forms/results retire with actual instance/user/generation; route exit does not
+retire the shared personal owner.
+
+Direct invitation navigation is registered in the service worker. Offline startup loads the
+cached route using the existing guest locale and exposes no private invitation rows or accept
+controls without authenticated bootstrap. Actual SQL confirms grants, private block policy,
+partial bulk outcomes and historical retry after later access removal. Auth/Realtime peers
+remain synthetic; no managed-service or packaged-desktop acceptance is claimed. Reviewed
+English desktop and Spanish narrow captures contain only synthetic identities. Findings preserve original failing or source-review evidence; tests and boundaries were not weakened.
+
+Continue budget sharing composition/UI, delivery, Personal/Shared transitions, copied expiring
+single-use joins, optional email and separate reset/recovery. Stale notice dismissal remains
+separate. Retain encrypted backups after live deletion; private blocks stay destination policy.
+Continue website/PWA without renewed approval. Docker capacity remains restored; GCP/deferred
+desktop remain nonblocking. Private evidence: `.local/invitation-recipient-ui/`. Serialize
+runtime changes and verification graphs, inspect actual exits, bind exact sources/coverage,
+and retire completed one-shot controllers before continuing.
+
 ## 07.1 personal sharing composition verified; recipient UI next (2026-11-14)
 
 Based on **69188153**, branch **feature/schedule-timing**. Active phase remains

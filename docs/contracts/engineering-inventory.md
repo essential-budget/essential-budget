@@ -1,5 +1,16 @@
 # Engineering inventory
 
+## Recipient invitation UI in 07.1
+
+Four mounted components isolate session scope, invitations, private blocks and shared recovery
+feedback. Typed English/Spanish catalogs, retained Ionic actions/settings layout, scoped SASS
+and service-worker navigation expose the existing platform contracts without new SQL or business
+logic. Eight new inventory entries classify components, synthetic public-boundary fixtures and
+component/browser tests. The per-file pure scope stays at 315 files. Nineteen new component cases
+bring the total to 144; twelve Chromium/WebKit journeys use actual disposable SQL. Versions
+are 0.0.142 / 0185 / 0186. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-recipient-ui.md).
+
 ## Actual personal sharing composition in 07.1
 
 A platform effect coordinator owns recipient responses and private blocks within the actual

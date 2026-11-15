@@ -38,7 +38,7 @@ clientsClaim();
 registerRoute(
   new NavigationRoute(createHandlerBoundToURL("index.html"), {
     allowlist: [
-      /^\/(?:groups|budgets|preferences|user\/settings)?(?:\?.*)?$/,
+      /^\/(?:groups|invitations|budgets|preferences|user\/settings)?(?:\?.*)?$/,
       plannerNavigationPattern,
       reportNavigationPattern,
       /^\/budgets\/[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\/history(?:\?[^#]*)?$/,

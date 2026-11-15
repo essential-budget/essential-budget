@@ -24,6 +24,7 @@ import { CategoriesPage } from "./CategoriesPage.js";
 import { AccountsPage } from "./AccountsPage.js";
 import { BudgetsPage } from "./BudgetsPage.js";
 import { GroupPage } from "./GroupPage.js";
+import { InvitationsPage } from "./InvitationsPage.js";
 
 function HomePage() {
   const { t } = useTranslation();
@@ -67,6 +68,7 @@ export function App({
           <IonRouterOutlet>
             <Route exact path="/" component={HomePage} />
             <Route exact path="/groups" component={GroupPage} />
+            <Route exact path="/invitations" component={InvitationsPage} />
             <Route
               exact
               path="/budgets/:budgetId/accounts"

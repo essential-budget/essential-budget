@@ -2,6 +2,68 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  sharingResultItem: "{{name}}: {{status}}",
+  invitationsTitle: "Budget Invitations",
+  invitationsHelp:
+    "Review each offered role before responding. Your budget list refreshes after a response.",
+  invitationsAcceptAll: "Accept all",
+  invitationsDeclineAll: "Decline all",
+  invitationsAccept: "Accept",
+  invitationsDecline: "Decline",
+  invitationsDeclineBlock: "Decline and block inviter",
+  invitationsEmpty: "No pending invitations.",
+  sharingUnavailable:
+    "Sharing requires an online group, a signed-in account, and available browser storage for recovery.",
+  sharingRoleView: "View",
+  sharingRoleEdit: "Edit",
+  sharingRoleOwner: "Owner",
+  sharingInvitedBy: "Invited by {{name}}",
+  sharingOfferedRole: "Offered permission: {{role}}",
+  sharingAccountUnavailable: "Account details unavailable",
+  sharingConfirmResponse: "Confirm invitation response",
+  sharingConfirm: "Confirm response",
+  sharingBulkConfirm:
+    "Confirm these individual responses. Each invitation can have a different result. This action does not block anyone.",
+  sharingRecoverAccept: "Accept the invitation with {{role}} permission.",
+  sharingRecoverDecline: "Decline the invitation offering {{role}} permission.",
+  sharingRecoverDeclineBlock:
+    "Decline the invitation offering {{role}} permission and privately block its inviter.",
+  sharingOfferChanged:
+    "This offer changed or is no longer pending. Close this dialog and review the current invitations before responding.",
+  sharingResponseSaved:
+    "Your response was confirmed. Current access comes from the refreshed budget list.",
+  sharingBlockHelp:
+    "Blocking is private. It stops invitation notifications from that account. Pending offers remain visible, and existing budget access does not change.",
+  sharingBlocksEmpty: "You have not blocked anyone.",
+  sharingUnblock: "Unblock",
+  sharingUnblockConfirm:
+    "Unblock {{name}}? Pending invitation notifications from this account can appear again.",
+  sharingBlockChanged:
+    "This block changed or was removed. Close this dialog and review the current list.",
+  sharingBlockSaved: "Your privacy change was confirmed.",
+  sharingRecoverUnblock: "Recover a previous unblock request.",
+  sharingRecoverBlock: "Recover a previous private block request.",
+  sharingRecoveryError:
+    "Pending requests could not be read or cleared from browser storage. Check recovery before making another change.",
+  sharingRecover: "Check pending requests",
+  sharingRefreshRequired:
+    "Current information could not be refreshed. A confirmed change remains confirmed.",
+  sharingRefresh: "Refresh",
+  sharingSaving: "Waiting for confirmation…",
+  sharingUncertain:
+    "The outcome is unknown. Retry the original request to recover its result. Closing this page keeps the recovery request.",
+  sharingRetryOriginal: "Retry original request",
+  sharingReviewConflict: "Review unsuccessful response",
+  sharingConflictHelp:
+    "This request was not confirmed. Review the current list before starting a new change. Dismissing this notice does not send a request.",
+  sharingDismissConflict: "Dismiss reviewed notice",
+  sharingResults: "Response results",
+  sharingResultCounts:
+    "Confirmed: {{succeeded}}. Unsuccessful: {{failed}}. Unknown: {{uncertain}}.",
+  sharingPreviousInvitation: "Previous invitation",
+  sharingCommitted: "Confirmed",
+  sharingUnknown: "Unknown outcome",
+  sharingFailed: "Not completed",
   balanceChanged: "{{account}}: {{before}} to {{after}}",
   homeBudgetSettings: "Budget Click Destination",
   homeBudgetPrompt: "When clicking a budget, navigate to:",
@@ -1403,6 +1465,68 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  sharingResultItem: "{{name}}: {{status}}",
+  invitationsTitle: "Invitaciones a presupuestos",
+  invitationsHelp:
+    "Revisa el permiso ofrecido antes de responder. Tu lista de presupuestos se actualiza después de responder.",
+  invitationsAcceptAll: "Aceptar todas",
+  invitationsDeclineAll: "Rechazar todas",
+  invitationsAccept: "Aceptar",
+  invitationsDecline: "Rechazar",
+  invitationsDeclineBlock: "Rechazar y bloquear a quien invita",
+  invitationsEmpty: "No hay invitaciones pendientes.",
+  sharingUnavailable:
+    "Para compartir, necesitas un grupo en línea, una sesión iniciada y almacenamiento del navegador disponible para la recuperación.",
+  sharingRoleView: "Ver",
+  sharingRoleEdit: "Editar",
+  sharingRoleOwner: "Propietario",
+  sharingInvitedBy: "Invitación de {{name}}",
+  sharingOfferedRole: "Permiso ofrecido: {{role}}",
+  sharingAccountUnavailable: "Datos de la cuenta no disponibles",
+  sharingConfirmResponse: "Confirmar respuesta a la invitación",
+  sharingConfirm: "Confirmar respuesta",
+  sharingBulkConfirm:
+    "Confirma estas respuestas individuales. Cada invitación puede tener un resultado distinto. Esta acción no bloquea a nadie.",
+  sharingRecoverAccept: "Aceptar la invitación con permiso de {{role}}.",
+  sharingRecoverDecline: "Rechazar la invitación con permiso de {{role}}.",
+  sharingRecoverDeclineBlock:
+    "Rechazar la invitación con permiso de {{role}} y bloquear en privado a quien invita.",
+  sharingOfferChanged:
+    "Esta oferta cambió o ya no está pendiente. Cierra este diálogo y revisa las invitaciones actuales antes de responder.",
+  sharingResponseSaved:
+    "Tu respuesta se confirmó. El acceso actual se muestra en la lista de presupuestos actualizada.",
+  sharingBlockHelp:
+    "El bloqueo es privado. Detiene las notificaciones de invitaciones de esa cuenta. Las ofertas pendientes siguen visibles y el acceso existente a presupuestos no cambia.",
+  sharingBlocksEmpty: "No has bloqueado a nadie.",
+  sharingUnblock: "Desbloquear",
+  sharingUnblockConfirm:
+    "¿Desbloquear a {{name}}? Las notificaciones de invitaciones pendientes de esta cuenta pueden volver a aparecer.",
+  sharingBlockChanged:
+    "Este bloqueo cambió o se eliminó. Cierra este diálogo y revisa la lista actual.",
+  sharingBlockSaved: "Tu cambio de privacidad se confirmó.",
+  sharingRecoverUnblock: "Recuperar una solicitud anterior de desbloqueo.",
+  sharingRecoverBlock: "Recuperar una solicitud anterior de bloqueo privado.",
+  sharingRecoveryError:
+    "No se pudieron leer o borrar las solicitudes pendientes del almacenamiento del navegador. Comprueba la recuperación antes de hacer otro cambio.",
+  sharingRecover: "Comprobar solicitudes pendientes",
+  sharingRefreshRequired:
+    "No se pudo actualizar la información. Un cambio confirmado sigue confirmado.",
+  sharingRefresh: "Actualizar",
+  sharingSaving: "Esperando confirmación…",
+  sharingUncertain:
+    "El resultado es desconocido. Reintenta la solicitud original para recuperar su resultado. Cerrar esta página conserva la solicitud de recuperación.",
+  sharingRetryOriginal: "Reintentar solicitud original",
+  sharingReviewConflict: "Revisar respuesta no realizada",
+  sharingConflictHelp:
+    "Esta solicitud no se confirmó. Revisa la lista actual antes de iniciar otro cambio. Descartar este aviso no envía ninguna solicitud.",
+  sharingDismissConflict: "Descartar aviso revisado",
+  sharingResults: "Resultados de las respuestas",
+  sharingResultCounts:
+    "Confirmadas: {{succeeded}}. No realizadas: {{failed}}. Desconocidas: {{uncertain}}.",
+  sharingPreviousInvitation: "Invitación anterior",
+  sharingCommitted: "Confirmada",
+  sharingUnknown: "Resultado desconocido",
+  sharingFailed: "No realizada",
   balanceChanged: "{{account}}: de {{before}} a {{after}}",
   homeBudgetSettings: "Destino al pulsar un presupuesto",
   homeBudgetPrompt: "Al pulsar un presupuesto, ir a:",

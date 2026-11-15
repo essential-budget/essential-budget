@@ -1,5 +1,16 @@
 # Database and platform data boundary
 
+## Mounted personal invitation controls in 07.1
+
+The invitation page and privacy settings use only the optional durable personal-sharing
+capability. They subscribe to immutable snapshots, capture displayed consent and retry original
+uncertainty through existing request handling. Local forms/results are keyed to connection,
+generation, instance and user. Navigation does not dispose the session-owned capability. Current
+read/cleanup errors do not replace committed acknowledgements. Offline cached navigation does
+not expose private rows without authenticated bootstrap. See the
+[recipient UI contract](budget-invitations.md#recipient-controls-and-private-settings) and
+[evidence](../plans/migration/evidence/07.1-invitation-recipient-ui.md).
+
 ## Browser-owned personal sharing in 07.1
 
 `createPersonalSharingSession` composes the verified personal owners, captured ports and

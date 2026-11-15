@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [recipient invitation UI dependency](evidence/07.1-invitation-recipient-ui.md)
+now provides a translated invitation page and private blocking settings. Exact role/version
+confirmation, ordered partial results and original-request recovery use the verified personal
+session. **Twelve Chromium/WebKit journeys with actual disposable SQL**, **144 components**,
+**2,347 platform cases**, **3,786 units**, **315 pure files at four-metric 100%**, seventeen
+static/build tasks and twenty mutation smoke cases pass. D1740-D1748 and D1750-D1753 close with original
+findings and failed graphs retained; D1749 remains an unconfirmed WebKit click candidate. Versions are **0.0.142 / 0185 / 0186**, backup content
+version 3 unchanged. **07.1 remains active** for budget sharing composition/UI, delivery and
+remaining identity lifecycle. No whole acceptance row advances; GCP/deferred desktop remain
+nonblocking.
+
 The [personal sharing composition dependency](evidence/07.1-personal-sharing-session.md)
 now connects recipient responses and private blocks to the actual browser lifetime and
 personal convergence. Observed reads run concurrently without nested scheduling, response

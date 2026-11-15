@@ -24305,3 +24305,81 @@ a source-review fixture finding rather than an observed SQL failure. Preserve it
 source in `.local/personal-sharing-session/`.
 
 Resolution, 2026-11-14: The replacement coordinator explicitly loads its current private block list before adding a new block. The actual SQL scenario then adds/removes policy, refreshes the observed inbox at each committed revision and preserves the current stale-role offer. Existing cold-write guards remain unchanged. The validated graph passes all five build/type tasks, 159 focused platform cases and 97 actual SQL cases. Original findings and available first-run sources/compiled output remain in `.local/personal-sharing-session/`; broad and final checks remain required before commit.
+
+## D1740: invitation route omitted from PWA navigation
+
+Source review after the initial six type tasks and sixteen component cases passed found that the new invitations route had not yet been added to the service worker navigation allowlist or the isolated PWA fixture. App routing alone did not establish offline navigation or a direct fixture load. No browser failure had been run. Preserve the original service worker and fixture before adding the route and verify a direct load/reload in real browser journeys.
+
+Resolution, 2026-11-14: The application service worker and isolated PWA fixture now recognize the route. Both engines load it directly, reload it and load the cached shell offline without private rows. Original sources, traces or failing graphs remain under `.local/invitation-recipient-ui/`. The final dependency evidence records 144 components, twelve browser/SQL journeys, 2,347 platform cases, 3,786 units and twenty mutation smoke cases.
+
+## D1741: browser race used an incorrect role command name
+
+Source review of the new browser role-drift scenario found a guessed RPC name and command literal that did not match the existing hosted transport and role schema. No browser graph had yet run. Preserve the draft and bind the scenario to fn_budget_invitation_role_set and budget-invitation.role.set before execution.
+
+Resolution, 2026-11-14: The competing role command uses the existing schema literal and hosted RPC. Both engines preserve the original role/version when the server rejects a raced response. Original sources, traces or failing graphs remain under `.local/invitation-recipient-ui/`. The final dependency evidence records 144 components, twelve browser/SQL journeys, 2,347 platform cases, 3,786 units and twenty mutation smoke cases.
+
+## D1742: component tests imported private workspace fixtures
+
+The reviewed static graph stopped with five private cross-workspace test imports, zero completed tasks out of six started. The first focused component graph passed, but those tests imported private platform fixtures. Preserve both files and the failed graph. Replace these imports with a local synthetic fixture that uses only the public platform boundary; keep the boundary policy unchanged. Browser checks did not run.
+
+Resolution, 2026-11-14: Local synthetic fixtures now import only public platform contracts. Workspace boundary checks pass unchanged; all seventeen new component cases pass. Original sources, traces or failing graphs remain under `.local/invitation-recipient-ui/`. The final dependency evidence records 144 components, twelve browser/SQL journeys, 2,347 platform cases, 3,786 units and twenty mutation smoke cases.
+
+## D1743: result separator bypassed the typed catalogs
+
+The validated static graph passed the workspace boundary, then localization rejected the literal colon separating a result name and status. One of six started tasks completed; browser checks did not run. Preserve the original component and graph, move the whole name/status sentence into both typed catalogs, and keep literal enforcement unchanged.
+
+Resolution, 2026-11-14: A complete name/status sentence now belongs to both typed catalogs. Literal enforcement passes unchanged. Original sources, traces or failing graphs remain under `.local/invitation-recipient-ui/`. The final dependency evidence records 144 components, twelve browser/SQL journeys, 2,347 platform cases, 3,786 units and twenty mutation smoke cases.
+
+## D1744: browser seed returned SQL NULL to a JSON helper
+
+The first browser graph failed all ten Chromium/WebKit scenarios during seed setup, before recipient UI actions. The seed ended with SQL NULL, which emits an empty field; the JSON query helper could not parse it. Preserve the original browser fixture and graph. Return explicit JSON null from the seed without changing application behavior or expected journey assertions.
+
+Resolution, 2026-11-14: The disposable seed explicitly returns JSON null. All twelve actual browser/SQL cases pass without changing expected financial outcomes. Original sources, traces or failing graphs remain under `.local/invitation-recipient-ui/`. The final dependency evidence records 144 components, twelve browser/SQL journeys, 2,347 platform cases, 3,786 units and twenty mutation smoke cases.
+
+## D1745: browser races tried to confirm already-refreshed stale offers
+
+The JSON-corrected browser graph passed six journeys and timed out in four role-drift/bulk-race scenarios. Traces and screenshots show that convergence refreshed the changed or canceled offers before the test clicked Confirm; the application correctly disabled stale consent. Preserve the failed scenarios and traces. Add an explicit pre-confirmation refusal journey, and synchronize competing SQL after dispatch for the separate server-conflict and partial-bulk scenarios. Keep the existing 45-second bounds and all role/result assertions.
+
+Resolution, 2026-11-14: A one-shot fixture barrier runs competing SQL after dispatch for server-race scenarios. A separate refreshed-role journey verifies disabled stale confirmation and explicit new-role consent. Both engines pass without enlarged deadlines. Original sources, traces or failing graphs remain under `.local/invitation-recipient-ui/`. The final dependency evidence records 144 components, twelve browser/SQL journeys, 2,347 platform cases, 3,786 units and twenty mutation smoke cases.
+
+## D1746: recipient modal content lacked edge spacing
+
+Visual review of passing English desktop and Spanish narrow-screen consent captures found modal text flush against the sheet edge. Preserve the original styles and captures; add scoped content spacing and long-text wrapping to recipient, unblock and conflict dialogs without altering shared modal layout. Verify the same journeys and new captures.
+
+Resolution, 2026-11-14: Scoped recipient/unblock/conflict fieldsets now have spacing and long-text wrapping. Reviewed desktop and narrow-screen captures show the offered role and controls within the sheet. Original sources, traces or failing graphs remain under `.local/invitation-recipient-ui/`. The final dependency evidence records 144 components, twelve browser/SQL journeys, 2,347 platform cases, 3,786 units and twenty mutation smoke cases.
+
+## D1747: consent screenshots ran before full presentation
+
+The twelve-case browser graph passed, but visual review found that the English consent capture was taken during sheet presentation and clipped the body. Preserve that capture and the original browser source. Require the exact offered-role sentence to be fully in the viewport before a screenshot, finish finite screenshot animations, and recapture both sizes and engines. This is an evidence timing defect, not a demonstrated persistent layout failure.
+
+Resolution, 2026-11-14: Capture waits for the exact offered-role sentence to be fully in the viewport and completes finite animations. Both viewport sizes and engines are recaptured; original incomplete evidence remains preserved. Original sources, traces or failing graphs remain under `.local/invitation-recipient-ui/`. The final dependency evidence records 144 components, twelve browser/SQL journeys, 2,347 platform cases, 3,786 units and twenty mutation smoke cases.
+
+## D1748: offline assertion expected an unavailable authenticated locale
+
+The extended browser graph passed ten cases and failed both Spanish offline header assertions. The cached route loaded, but the existing startup intentionally retired authenticated locale state when bootstrap was unavailable and used the fixture's English browser/guest locale. Preserve the original assertion, both failures and BrowserApplication source binding. Correct the fixture expectation to the existing guest contract, retain signed-in Spanish assertions, and additionally require no private invitation rows or acceptance controls offline. Do not change unrelated locale ownership or weaken offline privacy.
+
+Resolution, 2026-11-14: Offline expectations now follow the unchanged guest-locale contract. Signed-in Spanish assertions remain, and both engines additionally assert absent private rows and acceptance controls offline. Original sources, traces or failing graphs remain under `.local/invitation-recipient-ui/`. The final dependency evidence records 144 components, twelve browser/SQL journeys, 2,347 platform cases, 3,786 units and twenty mutation smoke cases.
+
+## D1750: recipient forms cleared before shared modal dismissal
+
+Source review after D1749 found that both new forms clear their controlled open state inside the save promise's finally block, before StandardModalLayout completes its own dismissal. That can race the modal's abort-on-close cleanup. This is a separate source-review lifecycle candidate; D1749 had no response RPC and does not reproduce it. Preserve both forms and the component fixture, leave dismissal to the modal's onClose callback, and test that the form remains mounted through save completion.
+
+Resolution, 2026-11-14: Both forms remain mounted through save completion and clear only through the shared modal onClose callback. Two new regressions fail against the preserved original forms and pass in the full corrected 144-case component graph. The control restores corrected files byte-for-byte; no claim ties this boundary to D1749, which produced no response RPC. Original sources, traces or failing graphs remain under `.local/invitation-recipient-ui/`. The final dependency evidence records 144 components, twelve browser/SQL journeys, 2,347 platform cases, 3,786 units and twenty mutation smoke cases.
+
+## D1751: conflict fixture skipped prior dialog dismissal
+
+The lifecycle static graph passed 143 component cases and failed one conflict-review fixture after thirteen of seventeen tasks completed. The improved delayed-dismissal mock exposed a test that clicked the background conflict action before the first dialog closed, then found two Close buttons. Preserve the exact fixture and graph. Wait for the original dialog's dismissal before reviewing the conflict, and fence mock completion after unmount; keep conflict retention, explicit dismissal and one-write assertions unchanged.
+
+Resolution, 2026-11-14: The component fixture awaits dismissal before opening conflict review and ignores completion after unmount. All 144 component cases pass with conflict retention, explicit dismissal and exact one-write checks unchanged. Original sources, traces or failing graphs remain under `.local/invitation-recipient-ui/`. The final dependency evidence records 144 components, twelve browser/SQL journeys, 2,347 platform cases, 3,786 units and twenty mutation smoke cases.
+
+## D1752: browser fixture omitted evaluated DOM API types
+
+The settled graph passed all 144 components but root type checking rejected browser-only globals introduced by modal-event and offline checks. The Node-oriented scripts project lacks document, HTMLElement and the service-worker Navigator shape, producing seven type errors after fifteen of seventeen tasks completed. Preserve the source and graph. Declare only the browser APIs used inside evaluated browser callbacks, following the existing PWA fixture pattern, without changing root compiler libraries or suppressing checks.
+
+Resolution, 2026-11-14: The fixture declares only the HTMLElement dataset, document event listener and service-worker controller APIs used in evaluated callbacks. Root type checking and the seventeen-task graph pass with existing compiler libraries and strict checks unchanged. Original sources, traces or failing graphs remain under `.local/invitation-recipient-ui/`. The final dependency evidence records 144 components, twelve browser/SQL journeys, 2,347 platform cases, 3,786 units and twenty mutation smoke cases.
+
+## D1753: browser transform rejected an ambient class declaration
+
+After all seventeen static/build tasks and 144 components passed, the isolated browser runner rejected the fixture's ambient HTMLElement class during its TypeScript transform. No browser cases executed. Preserve the source and transform error. Use an erased constructor declaration with the same narrow dataset shape, retaining runtime instanceof validation and existing runner/compiler configuration.
+
+Resolution, 2026-11-14: An erased constructor declaration replaces the ambient class while preserving the same dataset shape and runtime instanceof guard. Root type/lint checks, three isolated WebKit repetitions and twelve browser cases pass with runner configuration unchanged. Original sources, traces or failing graphs remain under `.local/invitation-recipient-ui/`. The final dependency evidence records 144 components, twelve browser/SQL journeys, 2,347 platform cases, 3,786 units and twenty mutation smoke cases.

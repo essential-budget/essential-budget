@@ -1,0 +1,62 @@
+.sharing-shell {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.sharing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+
+  ion-button {
+    --padding-start: 20px;
+    --padding-end: 20px;
+    --border-radius: 6px;
+
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+.sharing-invitations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.sharing-invitation,
+.sharing-notice {
+  padding: 1rem;
+  border: 1px solid var(--ion-color-light-shade);
+  border-radius: 8px;
+  background: var(--ion-card-background, var(--ion-background-color));
+  overflow-wrap: anywhere;
+
+  h2 {
+    margin-top: 0;
+    font-size: 1.125rem;
+  }
+}
+
+.sharing-notice {
+  margin-top: 1rem;
+}
+
+.blocked-users-list .blocked-user-info {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.sharing-modal .modal-content fieldset {
+  padding: 1rem;
+  overflow-wrap: anywhere;
+
+  h2 {
+    margin-top: 0;
+    font-size: 1.125rem;
+  }
+}
