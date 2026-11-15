@@ -1,5 +1,17 @@
 # Acceptance and evidence matrix
 
+The [instance invitation browser dependency](evidence/07.1-instance-invitation-browser-session.md)
+now composes lazy administration, digest recovery and transient tokens with the authenticated lifetime.
+Current role loss retires administration while preserving ordinary member access; sign-out or context
+replacement suppresses late state. Independent personal refreshes include observed invitation history,
+including history loaded by explicit recovery. **88 focused platform cases/five files**, **157 SQL
+cases/three files**, **4,181 units/301 files**, **327 pure files at per-file four-metric 100%**, **2,738
+platform cases/189 files**, **223 components/31 files**, seventeen static/build tasks and twenty mutation
+smoke cases pass. D1824-D1825 close with the original failure and observation control retained. Frontend
+**0.0.144**, hosted **0190**, local **0188** and backup content 3 remain unchanged. **07.1 stays active**
+for protected single-use admission/password setup, retained administration/join UI, consent/fragment
+clearing, optional email, reset/recovery and Personal/Shared. Website/PWA retains priority.
+
 The [scoped instance command dependency](evidence/07.1-instance-invitation-state.md) now preserves
 exact issue/revoke intent, transient token ownership and explicit original-result recovery. Historical
 receipts remain separate from current lifecycle; retirement drops raw material while durable unknown

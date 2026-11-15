@@ -1,5 +1,15 @@
 # Database and platform data boundary
 
+## Instance invitation browser ownership in 07.1
+
+The authenticated browser composes invitation administration only for current administrators with
+durable storage. Role loss withdraws administration separately from ordinary membership; session or
+context retirement drops all private capability state. Observed current history joins independent
+personal convergence after its cursor slot drains. Explicit recovery also enables current observation,
+without regenerating tokens or retrying commands automatically. See
+[the browser contract](instance-invitations.md#authenticated-browser-administration) and
+[executed evidence](../plans/migration/evidence/07.1-instance-invitation-browser-session.md).
+
 ## Scoped instance invitation commands in 07.1
 
 The hosted issue/revoke owner persists exact digest or ID/version intent before dispatch and keeps

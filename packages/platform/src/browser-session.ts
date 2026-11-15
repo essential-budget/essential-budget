@@ -1,4 +1,8 @@
 import {
+  createBrowserInstanceInvitationSession,
+  type BrowserInstanceInvitationSession,
+} from "./browser-instance-invitation-session.js";
+import {
   createPersonalNotificationsSession,
   type PersonalNotificationsSession,
 } from "./personal-notifications-session.js";
@@ -197,6 +201,7 @@ export function createBrowserSession(
   let home: HomeDashboardSession | undefined;
   let personalSharing: PersonalSharingSession | undefined;
   let notifications: PersonalNotificationsSession | undefined;
+  let instanceInvitations: BrowserInstanceInvitationSession | undefined;
   let budgetSharing: BudgetSharingSession | undefined;
   let budgetNavigation: BudgetNavigationSession | undefined;
   let timezone: TimezoneSession | undefined;
@@ -226,6 +231,8 @@ export function createBrowserSession(
     events.dispatchEvent(new Event("change"));
   }
   function clearData() {
+    instanceInvitations?.dispose();
+    instanceInvitations = undefined;
     notifications?.dispose();
     notifications = undefined;
     budgetSharing?.dispose();
@@ -445,6 +452,14 @@ export function createBrowserSession(
         if (bootstrap !== currentBootstrap || closed) return;
         const snapshot = currentBootstrap.getSnapshot();
         if (
+          snapshot.status === "ready" &&
+          snapshot.bootstrap.instanceRole !== "administrator"
+        ) {
+          const previous = instanceInvitations;
+          instanceInvitations = undefined;
+          previous?.dispose();
+        }
+        if (
           budgets &&
           snapshot.status !== "ready" &&
           snapshot.status !== "checking"
@@ -544,6 +559,40 @@ export function createBrowserSession(
                 }
               : {}),
           });
+        }
+        if (
+          snapshot.status === "ready" &&
+          snapshot.bootstrap.instanceRole === "administrator" &&
+          data &&
+          effects.mutationStorage &&
+          !instanceInvitations
+        ) {
+          const administration: BrowserInstanceInvitationSession =
+            createBrowserInstanceInvitationSession({
+              context: snapshot.context,
+              lifetime: scope.captureSession(snapshot.context).signal,
+              projectReference: connection.projectReference,
+              storage: effects.mutationStorage,
+              data,
+              readBatches,
+              invalidated(error) {
+                if (
+                  closed ||
+                  bootstrap !== currentBootstrap ||
+                  instanceInvitations !== administration
+                )
+                  return;
+                instanceInvitations = undefined;
+                if (error.code === "denied") {
+                  // Losing administration does not revoke ordinary membership.
+                  void currentBootstrap.refresh().catch(() => {});
+                } else {
+                  clearData();
+                  publish({ status: "auth-error", connection, error });
+                }
+              },
+            });
+          instanceInvitations = administration;
         }
         if (
           snapshot.status === "ready" &&
@@ -828,6 +877,16 @@ export function createBrowserSession(
               // Independent personal owners schedule after the cursor slot drains.
               const observed = await Promise.allSettled([
                 personalNotifications?.refreshObserved(revision),
+                (async () => {
+                  // Role changes can replace this owner within the same session.
+                  const administration = instanceInvitations;
+                  try {
+                    await administration?.refreshObserved(revision);
+                  } catch (error) {
+                    if (administration !== instanceInvitations) return;
+                    throw error;
+                  }
+                })(),
                 (async () => {
                   await sharing?.refreshObserved(revision);
                   await budgetSharing?.refreshObserved();
@@ -1175,6 +1234,7 @@ export function createBrowserSession(
         home,
         ...(personalSharing ? { personalSharing } : {}),
         ...(notifications ? { notifications } : {}),
+        ...(instanceInvitations ? { instanceInvitations } : {}),
         ...(budgetSharing ? { budgetSharing } : {}),
         budgetNavigation,
         timezone,

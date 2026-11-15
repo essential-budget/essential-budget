@@ -1,5 +1,38 @@
 # Resolved defects
 
+## D1824: Browser role-loss SQL assertion passes a session to the connection bootstrap boundary
+
+The first browser composition conformance graph passes formatting/types and 156 SQL
+cases, then fails its new ordinary-membership assertion with invalid_input. The
+fixture calls data.bootstrap with a SessionContext, whose instance/user fields the
+strict connection boundary rejects before SQL admission. Use the existing session
+refreshBootstrap operation and admit that named operation in the synthetic SQL
+transport. Keep the original membership/budget assertions, source and failed graph
+under `.local/instance-invitation-browser-session/`. This is a test boundary error,
+not evidence that administration withdrawal removed ordinary membership. Rerun the
+corrected graph before claiming the dependency verified.
+
+Resolution, 2026-11-15: Corrected in the browser invitation dependency. The reviewed graph passes 88 focused platform and 157 SQL cases, followed by 4,181 units, 2,738 platform cases and all required gates. Original findings, failed graph/source control and hashes remain under `.local/instance-invitation-browser-session/`. See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-browser-session.md).
+
+## D1825: Browser invitation recovery can leave current lifecycle unobserved
+
+Found 2026-11-15 during source review of the new browser invitation facade. Its
+observation flag is set only by explicit refresh. A reloaded original can be
+explicitly retried before that call; the command owner then reconciles its committed
+receipt with a current read, but refreshObserved still skips later personal hints.
+That ready history can become stale despite being displayed after recovery. Preserve
+the original facade under `.local/instance-invitation-browser-session/`. Add a
+recovery-before-refresh control and observe successfully reconciled current state
+without reopening closed or retired views. No executed failure has yet been established.
+
+Follow-up, 2026-11-15: The targeted original-source control fails because only one
+read occurs after a higher personal revision is observed. Preserve its source hash
+and failed log. A ready current view now enables observation, including reconciliation
+initiated by an explicit original retry. Keep the same regression assertion and run
+the corrected platform and SQL graphs before resolving this finding.
+
+Resolution, 2026-11-15: Corrected in the browser invitation dependency. The reviewed graph passes 88 focused platform and 157 SQL cases, followed by 4,181 units, 2,738 platform cases and all required gates. Original findings, failed graph/source control and hashes remain under `.local/instance-invitation-browser-session/`. See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-browser-session.md).
+
 ## D1820: Draft invitation command preparation can survive a reentrant view retirement
 
 Found 2026-11-15 during source review of the new instance invitation owner. Its

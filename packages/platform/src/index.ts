@@ -1006,6 +1006,10 @@ export {
   type PersonalNotificationsSession,
 } from "./personal-notifications-session.js";
 export {
+  createBrowserInstanceInvitationSession,
+  type BrowserInstanceInvitationSession,
+} from "./browser-instance-invitation-session.js";
+export {
   notificationInboxRequestSchema,
   notificationReadCommandSchema,
   notificationReadBatchResult,

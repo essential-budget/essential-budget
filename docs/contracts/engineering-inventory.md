@@ -1,5 +1,14 @@
 # Engineering inventory
 
+## Instance invitation browser composition in 07.1
+
+One effect facade composes scoped recovery, transient generation and lazy administration with browser
+role/lifetime transitions. Four append-only source/test/fixture classifications advance 2,079 to 2,083.
+The unchanged 327 pure modules meet per-file 100% statements/branches/functions/lines. Browser/session
+and actual SQL regressions cover authority, recovery and independent convergence. No dependency, schema,
+mounted UI or backup format changes. See
+[executed evidence](../plans/migration/evidence/07.1-instance-invitation-browser-session.md).
+
 ## Scoped instance invitation commands in 07.1
 
 One new pure module validates safe observable intent, exact command identity and current issue status.

@@ -1,5 +1,41 @@
 # Migration session checkpoint
 
+## 07.1 instance invitation browser composition verified; protected admission next (2026-11-15)
+
+Based on `63c9d3bc`, branch `feature/schedule-timing`. The browser exposes lazy invitation management
+only for current instance administrators with durable mutation storage. Role loss retires the owner
+without revoking ordinary membership; later elevation gets a fresh owner. Personal convergence uses
+the current role owner and observes successful recovery reconciliation. [Executed evidence](evidence/07.1-instance-invitation-browser-session.md)
+records 88 focused platform cases, 157 SQL cases/three files, 4,181 units/301 files, 327 pure files at
+per-file four-metric 100%, 2,738 platform cases/189 files, 223 components, seventeen static/build tasks
+and twenty mutation smoke cases. D1824-D1825 close with original failures retained; D1822 and older
+open findings remain unchanged. Next unused: D1826. Frontend 0.0.144, hosted 0190, local 0188 and backup
+content 3 remain unchanged. Administration controls and invitation joins remain unmounted.
+
+**Exact next action:** finish final formatting/root checks, source/privacy/link/artifact bindings and
+the verified local commit, then implement protected single-use instance admission/password setup.
+This dependency precedes mounting new copy/join controls because a copied invitation must have a
+working, authorized redemption path. Inspect identity/bootstrap contracts, existing identity locks,
+invitation storage/receipts, hosted Auth/Edge boundaries and current official Auth administration
+contracts. Use the existing digest protocol; never put raw tokens or passwords into ordinary journals,
+receipts, logs or remembered connections. Keep service credentials behind the protected server boundary.
+
+Design durable reconciliation around privileged Auth effects: exact request identity, no replacement
+account on an uncertain response, current issuer/expiry/revocation/scope checks and atomic single-use
+membership finalization. Account provisioning is not itself an instance membership grant. Possession
+of a link must never reset an existing account's credentials. Existing signed-in members require an
+explicit consent path. Preserve administrator personal-revision invalidation when lifecycle changes.
+Verify hostile input, concurrent acceptance, revoked/expired/used links, role/session loss and uncertain
+Auth/database outcomes with synthetic local tests; distinguish managed-service evidence from fixtures.
+Use the local-only hosted handoff only for separately opt-in authorized hosted validation.
+
+Then mount retained administration and join UI with English/Spanish copy, StandardModalLayout, explicit
+group consent and early fragment clearing. Keep exact-version revocation, historical/current status
+and lost-material recovery distinct. Continue optional email under the same authority, member reset,
+management-authority owner recovery and Personal/Shared transitions. Keep retained encrypted backups
+after live deletion, website/PWA priority and nonblocking GCP/deferred desktop work. Private evidence:
+`.local/instance-invitation-browser-session/`; retire completed one-shot controllers after commit.
+
 ## 07.1 scoped instance commands verified; browser composition next (2026-11-15)
 
 Based on `e247bf37`, branch `feature/schedule-timing`. The issue/revoke owner captures effects/context,

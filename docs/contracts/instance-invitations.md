@@ -3,7 +3,7 @@
 Status: the portable link and transactional issuance/revocation contracts are verified in 07.1.
 Transport, original-intent journaling and transient token generation/digests are also verified.
 Current administrator discovery, hosted read transport, scoped state and exact command ownership are
-verified. Browser composition, single-use redemption,
+verified. Browser composition is also verified. Single-use redemption,
 Auth password setup, mounted join UI and hosted acceptance remain required. Named budget invitations
 are separate; a budget owner cannot
 administer unrelated instance identities.
@@ -107,7 +107,7 @@ wrong-instance response rejection and current role/membership/session/soft-delet
 revocation does not prevent a current administrator from retrieving the original historical issue
 receipt, and that replay does not restore the link. A confirmed historical result must be presented
 separately from current usability. Scoped command ownership now integrates current-state discovery;
-browser composition and mounted management remain required.
+mounted management and protected admission remain required.
 See [executed platform evidence](../plans/migration/evidence/07.1-instance-invitation-platform.md).
 
 ## Token generation and digest protocol
@@ -171,8 +171,8 @@ administrator personal revisions atomically. Future admission/lifecycle commands
 fanout. Issuer role changes do not turn these raw stored rows into proof of usable invitations; final
 admission must independently check current issuer authority, expiry, revocation, scope and single use.
 
-Hosted transport, scoped immutable state and command recovery reconciliation are verified. Browser
-composition and mounted management remain the next integration work. No account or membership grant is performed here. See
+Hosted transport, scoped immutable state, command recovery reconciliation and browser composition are
+verified. Protected admission and mounted management remain the next integration work. No account or membership grant is performed here. See
 [executed reader evidence](../plans/migration/evidence/07.1-instance-invitations-read.md).
 
 ## Hosted read transport and scoped current state
@@ -249,5 +249,38 @@ cannot be securely erased; dropping owner references does not erase copies alrea
 
 Actual database/adapter/journal/owner tests cover issue/copy, lost issue and revoke responses, reload,
 co-administrator revocation and role/membership/session/soft-delete loss. Public snapshots, SQL rows and
-receipts omit raw material. Browser composition and administration controls remain unmounted. See
+receipts omit raw material. Browser composition is verified; administration controls remain unmounted. See
 [executed evidence](../plans/migration/evidence/07.1-instance-invitation-state.md).
+
+## Authenticated browser administration
+
+`createBrowserInstanceInvitationSession` captures the scoped digest journal, token capability, parent
+lifetime, data/scheduler ports and invalidation callback. Construction recovers original intent without
+reading invitation history, generating material or dispatching commands. An already-retired parent
+cannot read journal storage. Local mode is refused before durable storage. Explicit refresh/load-more
+and original retry remain the only paths to their respective effects; no automatic command retry is
+introduced. Project/instance/user journal isolation survives connection-generation replacement.
+
+History becomes observed after explicit refresh or any successfully reconciled ready view, including
+an original retry before the first refresh. Personal hints refresh only observed history at a monotonic
+revision floor. Invalid revision input does not start observation. Close stops observation and drops raw
+material; later hints cannot reopen it. Parent retirement or current authority refusal permanently
+retires the facade, drops private state and listeners, and retains unknown durable intent.
+
+`createBrowserSession` exposes `ready().instanceInvitations` only for a ready administrator with durable
+mutation storage. An unchanged bootstrap preserves the owner. A member role retires it immediately;
+later elevation creates a fresh owner without reconstructing raw tokens. An administration-only denial
+withdraws that capability and refreshes the existing bootstrap to distinguish role loss from broader
+session loss. Ordinary member budget access remains available when bootstrap confirms membership.
+Unauthenticated or membership-required refusals dispose all private browser capabilities.
+
+Personal convergence obtains the current role-dependent owner after its cursor/prerequisite batch
+drains, alongside independent notification and sharing refreshes. One optional failure cannot prevent
+those reads from starting. A retired administration owner's refusal is not promoted into a whole-session
+denial. Other transient read failures retain existing bounded convergence recovery. Sign-out, group/user
+replacement and parent retirement suppress delayed responses. Bootstrap display state never grants
+server authority; every read and write retains its current SQL checks.
+
+This dependency mounts no new controls and performs no Auth account creation, password reset, redemption
+or membership grant. Protected admission must be verified before presenting a working copied join flow.
+See [executed browser evidence](../plans/migration/evidence/07.1-instance-invitation-browser-session.md).

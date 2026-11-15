@@ -116,7 +116,7 @@ now enforces current administration for issuance and revocation, including retri
 platform transport, digest-only original-intent journal and transient CSPRNG/digest boundary are
 verified. The [current administrator reader](instance-invitations.md#current-administrator-lifecycle-reader)
 now returns safe lifecycle pages through the hosted adapter and immutable scoped state. Scoped command
-ownership preserves exact recovery and transient material. Browser composition, exact single-use
-admission, protected Auth password setup and
+ownership preserves exact recovery and transient material. Browser composition now follows current
+administration and authenticated lifetimes. Exact single-use admission, protected Auth password setup and
 reset/recovery remain required.
 See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-link.md).

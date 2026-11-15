@@ -8314,5 +8314,21 @@
   "packages/platform/tests/instance-invitation-session.integration.test.ts": {
     "kind": "test",
     "reason": "Scoped issue/revoke recovery, transient material, original journal intent, preparation reentrancy and retirement boundaries."
+  },
+  "packages/platform/src/browser-instance-invitation-session.ts": {
+    "kind": "effect",
+    "reason": "Captures administrator lifetime, digest recovery, transient token generation and lazy current invitation observation."
+  },
+  "packages/platform/tests/browser-instance-invitation-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Lazy administrator composition, captured effects, recovery isolation and lifetime retirement boundaries."
+  },
+  "packages/platform/tests/browser-instance-invitations-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic authenticated administration RPC, lifecycle receipt, role and personal revision fixture."
+  },
+  "packages/platform/tests/browser-instance-invitations.integration.test.ts": {
+    "kind": "test",
+    "reason": "Browser administrator role transitions, recovery, independent convergence and late-reply retirement integration."
   }
 }
