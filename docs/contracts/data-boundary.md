@@ -1,5 +1,12 @@
 # Database and platform data boundary
 
+## Scoped notification history in 07.1
+
+The scoped owner composes immutable pages at one personal revision.
+See the [history owner contract](notification-inbox.md#scoped-private-history) and
+[executed SQL/lifecycle evidence](../plans/migration/evidence/07.1-notification-inbox-state.md).
+The captured owner adds no transport or current-resource authority.
+
 ## Notification platform read boundary in 07.1
 
 The [personal history contract](notification-inbox.md#platform-read-boundary) now has a named
@@ -14,7 +21,7 @@ pass with the 34 reader cases. See [executed evidence](../plans/migration/eviden
 The [notification inbox contract](notification-inbox.md) adds a strict personal history/page schema
 and shared authenticated SQL reader. Actor/cursor/revision binding rejects cross-account or mixed
 pages; validated historical snapshots never authorize current resource navigation or invitations.
-The following platform dependency exposes this reader through DataAdapter; scoped state and UI
+DataAdapter and the scoped inbox owner now expose this reader; read-state actions and retained UI
 remain pending. All 167 SQL regression cases now pass with D1777 resolved; see
 [actual evidence](../plans/migration/evidence/07.1-notification-inbox-read.md).
 

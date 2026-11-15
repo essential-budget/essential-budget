@@ -974,6 +974,11 @@ export {
   type BudgetSharingSession,
 } from "./budget-sharing-session.js";
 export type { BudgetSharingOwner } from "./budget-sharing-owner.js";
+export {
+  createNotificationInboxSession,
+  type NotificationInboxSession,
+} from "./notification-inbox-session.js";
+export type { NotificationInboxSnapshot } from "@essential-budget/core";
 
 export {
   budgetMemberActions,

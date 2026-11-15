@@ -13,6 +13,7 @@ import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
 import { createAdapterScope } from "../../packages/platform/src/adapter-scope.js";
 import { createDataAdapter } from "../../packages/platform/src/data-adapter.js";
+import { createNotificationInboxSession } from "../../packages/platform/src/notification-inbox-session.js";
 import { databaseFailure } from "../../packages/platform/src/database-errors.js";
 import { budget, claims, fixture, id, json } from "./mutation-fixture.js";
 
@@ -31,6 +32,9 @@ const captured = z.strictObject({
   data: z.unknown().optional(),
   error: z.strictObject({ code: z.string(), message: z.string() }).optional(),
 });
+const pagedSeed = `DELETE FROM public.notifications WHERE recipient_id='${id(2)}';
+  INSERT INTO public.notifications(id,recipient_id,kind,parameters,created_at,updated_at)
+  SELECT ('00000000-0000-4000-8000-'||lpad(n::text,12,'0'))::uuid,'${id(2)}','system','{"version":1}','${stamp}','${stamp}' FROM generate_series(1000,1219) n;`;
 
 describe("authenticated notification history reader", () => {
   let database: DisposableDatabase;
@@ -59,6 +63,166 @@ describe("authenticated notification history reader", () => {
       SELECT current_setting('synthetic.result');ROLLBACK;`);
     return captured.parse(JSON.parse(output.split("\n").at(-2) ?? ""));
   }
+  async function historyOwner(setup: () => string = () => "") {
+    const scope = createAdapterScope();
+    const connection = scope.select({ connectionId: id(901), mode: "hosted" });
+    const lifetime = new AbortController();
+    const reads: unknown[] = [];
+    const data = createDataAdapter({
+      connection,
+      scope,
+      transport: {
+        async execute(input) {
+          input.signal.throwIfAborted();
+          expect(["bootstrap", "notifications.read"]).toContain(
+            input.operation,
+          );
+          input.dispatched();
+          if (input.operation === "bootstrap") {
+            const output = await database.sql(
+              `BEGIN;${fixture}${seed}${claims(2)}SELECT jsonb_build_object('data',public.fn_session_bootstrap());ROLLBACK;`,
+            );
+            return captured.parse(JSON.parse(output.split("\n").at(-2) ?? ""))
+              .data;
+          }
+          reads.push(input.request);
+          const output = await call(input.request, pagedSeed + setup());
+          if (output.error)
+            throw databaseFailure(output.error, {
+              authority: "user",
+              operation: "read",
+            });
+          return output.data;
+        },
+      },
+    });
+    try {
+      const context = scope.bind(connection, await data.bootstrap(connection));
+      const owner = createNotificationInboxSession({
+        context,
+        lifetime: lifetime.signal,
+        data,
+      });
+      return {
+        owner,
+        reads,
+        dispose() {
+          lifetime.abort();
+          owner.dispose();
+          scope.clear();
+        },
+      };
+    } catch (error) {
+      lifetime.abort();
+      scope.clear();
+      throw error;
+    }
+  }
+  it("assembles 220 actual SQL notices in explicit immutable owner pages", async () => {
+    const f = await historyOwner();
+    try {
+      const first = await f.owner.refresh();
+      expect(first).toMatchObject({
+        actorId: id(2),
+        totalCount: 220,
+        unreadCount: 220,
+        scopeRevision: 17,
+        nextAfter: cursor(1099),
+      });
+      expect(first.items).toHaveLength(100);
+      const second = await f.owner.loadMore();
+      expect(second.items).toHaveLength(200);
+      expect(second.nextAfter).toEqual(cursor(1199));
+      const complete = await f.owner.loadMore();
+      expect(complete.items.map((row) => row.id)).toEqual(
+        Array.from({ length: 220 }, (_, n) => id(1000 + n)),
+      );
+      expect(complete.nextAfter).toBeNull();
+      expect(Object.isFrozen(complete.items[0]!.content.parameters)).toBe(true);
+      expect(await f.owner.loadMore()).toBe(complete);
+      expect(f.reads).toHaveLength(3);
+      f.owner.close();
+      expect(f.owner.getSnapshot()).toEqual({
+        status: "idle",
+        inbox: null,
+        error: null,
+      });
+      expect((await f.owner.refresh()).items).toHaveLength(100);
+    } finally {
+      f.dispose();
+    }
+  });
+  it("withdraws actual SQL pages on revision conflict and restarts above the monotonic floor", async () => {
+    let revision = 17;
+    const f = await historyOwner(
+      () =>
+        `UPDATE public.scope_revisions SET revision=${revision} WHERE kind='personal' AND id='${id(2)}';`,
+    );
+    try {
+      await f.owner.refresh();
+      revision = 18;
+      await expect(f.owner.loadMore()).rejects.toMatchObject({
+        code: "version_conflict",
+      });
+      expect(f.owner.getSnapshot()).toMatchObject({
+        status: "error",
+        inbox: null,
+        error: { code: "version_conflict" },
+      });
+      expect((await f.owner.refresh(18)).scopeRevision).toBe(18);
+      await expect(f.owner.refresh(19)).rejects.toMatchObject({
+        code: "retry_later",
+      });
+      expect(f.owner.getSnapshot().inbox).toBeNull();
+      revision = 19;
+      const current = await f.owner.refresh();
+      expect(current.scopeRevision).toBe(19);
+      expect(current.items).toHaveLength(100);
+      expect(f.reads[1]).toEqual({
+        after: cursor(1099),
+        expectedScopeRevision: 17,
+      });
+      expect(f.reads.slice(2)).toEqual(Array(3).fill(request));
+    } finally {
+      f.dispose();
+    }
+  });
+  it.each([
+    [
+      "membership removal",
+      `DELETE FROM public.instance_members WHERE user_id='${id(2)}';`,
+      "membership_required",
+    ],
+    [
+      "session loss",
+      `DELETE FROM auth.sessions WHERE user_id='${id(2)}';`,
+      "unauthenticated",
+    ],
+    [
+      "identity retirement",
+      `UPDATE public.users SET disabled_at=CURRENT_TIMESTAMP WHERE id='${id(2)}';`,
+      "unauthenticated",
+    ],
+  ] as const)(
+    "withdraws the actual SQL owner history after %s",
+    async (_name, change, code) => {
+      let changed = false;
+      const f = await historyOwner(() => (changed ? change : ""));
+      try {
+        expect((await f.owner.refresh()).items).toHaveLength(100);
+        changed = true;
+        await expect(f.owner.loadMore()).rejects.toMatchObject({ code });
+        expect(f.owner.getSnapshot()).toMatchObject({
+          status: "denied",
+          inbox: null,
+          error: { code },
+        });
+        expect(f.reads).toHaveLength(2);
+      } finally {
+        f.dispose();
+      }
+    },
+  );
   it.each([
     [
       "budget access removal",

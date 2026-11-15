@@ -24597,3 +24597,19 @@ Found and resolved 2026-11-15 during notification platform integration.
 The corrected type graph passes, but the first focused notification adapter run passes 20 cases and fails its identity-replacement case. The fixture directly rebinds another user in an established connection and does not assert the existing scope rejection. That bind invalidates the old lease and throws unauthenticated before the pending cancellation assertion can be awaited. Preserve the failed run and assert both the synchronous replacement refusal and the old read cancellation.
 
 Resolution: Assert that rebinding a different user refuses synchronously with unauthenticated, then await cancellation of the original pending read. All 21 focused adapter cases and the full 2,407-case platform graph pass. Production scope authorization is unchanged and the original failed run is retained. See [executed evidence](../plans/migration/evidence/07.1-notification-inbox-platform.md).
+
+## D1781: abort callback resurrected a retired notification owner
+
+Found and resolved 2026-11-15 during scoped notification state verification.
+
+The first notification owner graph passes formatting, types and all focused snapshot units, then passes 24 owner cases and fails the synchronous abort-callback disposal case. Replacing a held continuation aborts it before installing the new operation. The abort listener disposes the owner, but begin then publishes loading over the closed state. Both promises cancel; the retained lifecycle status is nevertheless resurrected. Preserve the original failing test and bind replacement admission before aborting prior work, with a current-operation check before publication.
+
+Resolution: An expanded unchanged-source control reproduces the same closed-state overwrite for replacement, close and invalidate: 24 cases pass and three fail. Install replacement admission before aborting prior work, check current ownership before publication, and preserve state changed by abort callbacks in close/invalidate. All 29 owner cases pass, including disposal and newer-refresh reentrancy. Preserve both original failed graphs and source copies. See [executed evidence](../plans/migration/evidence/07.1-notification-inbox-state.md).
+
+## D1782: assembled notification unread counts were unchecked
+
+Found and resolved 2026-11-15 during scoped notification state verification.
+
+Review identifies that the new history assembler validates unread counts within each page and checks count equality between pages, but never compares the assembled unread rows against that count. Two focused controls reproduce acceptance of contradictory history: partial pages with more combined unread rows than advertised, and a complete all-read history advertising unread rows. The control run passes the original 18 cases and fails both added assertions. Preserve those failures and enforce the aggregate bound and exact equality on completion.
+
+Resolution: Enforce aggregate bounds for both read and unread rows. Together with exact traversal completion, these bounds require exact complete-history counts and reject impossible partial histories. The two original failed controls and added mixed/read-bound assertions pass in the 21-case focused unit suite and full four-metric pure coverage gate. See [executed evidence](../plans/migration/evidence/07.1-notification-inbox-state.md).

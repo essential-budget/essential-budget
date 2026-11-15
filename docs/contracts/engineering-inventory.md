@@ -1,5 +1,15 @@
 # Engineering inventory
 
+## Scoped notification inbox in 07.1
+
+Four classified additions bring the inventory to 2,011 entries: a pure page assembler, its unit
+suite, a platform lifecycle owner and its integration suite. All earlier classifications remain
+intact. The assembler reuses existing strict pages, traversal accounting and recursive snapshot
+freezing. The 317-file pure scope reaches all four per-file 100% metrics from 3,845 unit cases.
+Twenty-nine owner cases bring the platform total to 2,436 across 175 files; five actual SQL owner
+scenarios bring the reader suite to 48 cases. No dependency, schema, frontend version or backup
+format changes. See [executed evidence](../plans/migration/evidence/07.1-notification-inbox-state.md).
+
 ## Notification platform integration in 07.1
 
 Two classified verification additions bring the inventory to 2,007 entries, preserving every

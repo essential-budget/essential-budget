@@ -1,9 +1,10 @@
 # Personal notification history
 
-Status: the 07.1 reader and platform dependencies are verified. DataAdapter exposes authenticated
-browser reads with actor/cursor/revision binding. See [reader evidence](../plans/migration/evidence/07.1-notification-inbox-read.md)
-and [platform evidence](../plans/migration/evidence/07.1-notification-inbox-platform.md). Scoped state,
-read actions, retained full notification UI and outbound delivery remain the next dependencies.
+Status: the 07.1 reader, platform and scoped-state dependencies are verified. The hosted owner
+serves immutable pages through the authenticated DataAdapter. See [reader evidence](../plans/migration/evidence/07.1-notification-inbox-read.md),
+[platform evidence](../plans/migration/evidence/07.1-notification-inbox-platform.md) and
+[state evidence](../plans/migration/evidence/07.1-notification-inbox-state.md). Read actions,
+retained full notification UI/composition and outbound delivery remain the next dependencies.
 
 ## History and authority
 
@@ -89,4 +90,31 @@ old read and release admission and timers. A retry must be explicit.
 Local adapter dispatch and both deferred native transports return capability unavailable before
 credential retrieval or IPC. Shared local SQL validation is separate from packaged native
 integration. Current pages do not mark anything read, authorize invitation responses or grant
-access to historical budgets. The scoped owner and UI are separate subsequent dependencies.
+access to historical budgets. The scoped owner is now verified; read actions and UI remain subsequent dependencies.
+
+## Scoped private history
+
+`createNotificationInboxSession` captures the hosted context, data method, optional read scheduler
+and parent lifetime. Its initial idle state contains no history. `refresh(minimumRevision)` reads
+the first page and replaces any prior traversal. `loadMore()` explicitly reads the next owned
+cursor at the same revision. Active work coalesces; a refresh supersedes a continuation. A complete
+history returns its current immutable snapshot without another read. There is no automatic retry
+loop or total history quota.
+
+`assembleNotificationInboxPages` reuses existing strict pages, exact traversal accounting and
+recursive snapshot freezing. Every page has the same actor, revision, total and unread counts.
+Repeated identities, mixed cursors and incomplete completion are rejected. Combined read and
+unread rows cannot exceed the declared totals, so a complete history has exact unread counts.
+Caller-owned replies remain unchanged and cannot later mutate retained snapshots.
+
+The owner's minimum revision never moves backward, including after close or failure. A stale,
+malformed, mismatched or conflicted continuation clears all private pages. Authorization failures
+produce denied state; other failures produce error state. Both differ from empty authorized
+history. Recovery is an explicit refresh. Published snapshots are checked again after reentrant
+subscribers run, so newer revisions or closure cannot leave a stale successful result.
+
+`close()` cancels work and clears the view while allowing a later refresh. `invalidate()` clears
+private state with a typed failure. Parent abort or `dispose()` permanently closes the lifetime,
+removes listeners and prevents later effects. Replacement is installed before aborting old work;
+publication checks preserve disposal or a newer transition triggered by abort callbacks. The
+owner does not mark notifications read or authorize any action on historical resource IDs.

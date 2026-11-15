@@ -1,5 +1,16 @@
 # Website and PWA execution track
 
+The [scoped notification inbox dependency](evidence/07.1-notification-inbox-state.md) now owns
+immutable personal pages, explicit refresh/load-more and a monotonic personal revision. Captured
+effect ports and reentrant cancellation protect the instance/user lifetime. **48 SQL cases**,
+**2,436 platform cases/175 files**, **3,845 units**, **317 pure files at per-file four-metric
+100%**, **162 components**, seventeen static/build tasks and twenty mutation smoke cases pass.
+D1781-D1782 close with original failures and negative controls retained. Frontend **0.0.143**,
+both schemas **0187** and backup content 3 remain unchanged. **07.1 remains active** for
+read-state commands, retained full notification UI/composition, delivery and remaining identity
+lifecycle. No whole acceptance row advances; website/PWA keeps priority and GCP/deferred desktop
+remain nonblocking.
+
 The [notification platform dependency](evidence/07.1-notification-inbox-platform.md) now
 exposes authenticated personal history through DataAdapter and the browser hosted RPC. Replies
 must match the original actor, cursor and personal revision. **44 SQL cases/two files**,

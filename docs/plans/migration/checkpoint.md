@@ -1,5 +1,35 @@
 # Migration session checkpoint
 
+## 07.1 scoped notification inbox verified; read-state commands next (2026-11-15)
+
+Based on `670d9db4`, branch `feature/schedule-timing`. The hosted owner captures context and
+all effect ports, retains immutable paginated history and a monotonic personal revision, and
+clears private data on failures or closure. [Executed evidence](evidence/07.1-notification-inbox-state.md)
+records 48 SQL cases including five actual owner scenarios, 2,436 platform cases/175 files,
+3,845 units/291 files, 317 pure files at all four metrics 100%, 162 components/28 files,
+seventeen static/build tasks and twenty mutation smoke cases. D1781-D1782 close with original
+findings, source copies and failed controls retained. Next unused defect: **D1783**. Frontend
+0.0.143, both schemas 0187 and backup content 3 remain unchanged.
+
+**Exact next action:** inspect retained mark-one/mark-all notification behavior and the existing
+personal mutation receipt, revision and locking contracts. Implement strict personal read-state
+commands and idempotent shared SQL using those boundaries. Derive the recipient from current
+authority, preserve response/action metadata, reject foreign targets and prevent a stale bulk
+command from silently acknowledging newly arrived content. Test concurrent invitation responses,
+account/membership changes, stale revisions and lost-reply replay with actual disposable SQL.
+Then add the platform/journal owner integration, mount retained full notification UI and browser
+composition, and continue delivery and remaining sharing/identity dependencies.
+
+The read owner only exposes explicit pages. Refresh replaces the traversal; counts, IDs, cursor
+and revision cannot mix. A failed continuation withdraws history and requires explicit retry.
+Close clears view data while keeping the revision floor; disposal retires the lifetime. Abort
+callbacks cannot overwrite closed or newer state. Historical identities never authorize current
+budget access or invitation consent. No UI mounting, managed-service or packaged native acceptance
+is claimed. No whole acceptance row advances. Retain encrypted backups after live budget deletion;
+website/PWA stays first and GCP/deferred desktop remain nonblocking. Private evidence lives in
+`.local/notification-inbox-state/`. Finish exact binding and the local commit, retire completed
+controllers, then continue directly without renewed authorization.
+
 ## 07.1 notification platform verified; scoped inbox state next (2026-11-15)
 
 Based on `d8df962a`, branch `feature/schedule-timing`. DataAdapter now validates and detaches the

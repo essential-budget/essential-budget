@@ -8026,5 +8026,21 @@
   "packages/platform/tests/notification-inbox-adapter.integration.test.ts": {
     "kind": "test",
     "reason": "Notification inbox request/reply binding, transport, cancellation and deferred native capability verification."
+  },
+  "packages/core/src/notification-inbox-snapshot.ts": {
+    "kind": "pure",
+    "reason": "Immutable personal notification page assembly with exact revision, traversal and identity validation."
+  },
+  "packages/core/tests/notification-inbox-snapshot.unit.test.ts": {
+    "kind": "test",
+    "reason": "Unit verification of notification page assembly, immutable snapshots and cross-page failure boundaries."
+  },
+  "packages/platform/src/notification-inbox-session.ts": {
+    "kind": "effect",
+    "reason": "Scoped personal notification read lifecycle, captured effect ports, explicit page loading and cancellation."
+  },
+  "packages/platform/tests/notification-inbox-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Notification inbox owner lifecycle, revision, pagination, port capture and reentrant cancellation verification."
   }
 }
