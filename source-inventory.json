@@ -8414,5 +8414,25 @@
   "packages/platform/tests/instance-admission-session.integration.test.ts": {
     "kind": "test",
     "reason": "Original admission and receipt persistence, uncertain HTTP recovery, captured lifetimes, reentrancy and current-membership handoff integration."
+  },
+  "packages/platform/src/browser-instance-admission-policy.ts": {
+    "kind": "pure",
+    "reason": "Deterministic strict Auth identity validation for selected-project admission ownership"
+  },
+  "packages/platform/src/browser-instance-admission.ts": {
+    "kind": "effect",
+    "reason": "Selected-project Auth lifetime, durable admission recovery and fresh-bootstrap receipt cleanup orchestration"
+  },
+  "packages/platform/tests/browser-instance-admission-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction admission Auth and bootstrap lifecycle regression coverage"
+  },
+  "packages/platform/tests/browser-instance-admission.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction admission Auth and bootstrap lifecycle regression coverage"
+  },
+  "packages/platform/tests/browser-session-admission.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction admission Auth and bootstrap lifecycle regression coverage"
   }
 }

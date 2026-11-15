@@ -1,5 +1,23 @@
 # Identity, ownership and bootstrap
 
+## Fresh browser admission handoff in 07.1
+
+The selected browser project now owns a lazy admission coordinator for the current Auth user/session.
+Signed-out creation and authenticated existing-account joins use separate durable namespaces. Auth,
+selection or session replacement retires the old transient owner, while durable originals survive.
+Sign-out retires admission immediately before waiting for remote logout.
+
+Before each new bootstrap owner's initial read, composition captures saved receipts for the current
+actor from anonymous creation and that user's existing-account journals. Only that owner's actual ready
+context can clear unchanged captured receipts matching project, connection, instance and actor. A
+receipt saved after capture waits for a later generation. Unknown originals and other actors' receipts
+remain retained. Storage failure cannot invalidate otherwise valid ready membership.
+
+Existing-account acceptance uses `reconnectAfterAdmission(requestId)` to validate a saved receipt and
+start a fresh same-group generation. New-account sign-in creates that generation naturally. Cached
+bootstrap retry and already pending refreshes do not establish post-admission access. See
+[the admission contract](instance-invitations.md#browser-auth-and-fresh-bootstrap-composition).
+
 ## Admission receipt handoff in 07.1
 
 The scoped admission owner retains historical receipts until the caller supplies its actual current

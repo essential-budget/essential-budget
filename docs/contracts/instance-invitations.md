@@ -1,12 +1,10 @@
 # Copied instance invitations
 
-Status: the portable link and transactional issuance/revocation contracts are verified in 07.1.
-Transport, original-intent journaling and transient token generation/digests are also verified.
-Current administrator discovery, hosted read transport, scoped state and exact command ownership are
-verified. Browser composition is also verified. Single-use redemption,
-Auth password setup, mounted join UI and hosted acceptance remain required. Named budget invitations
-are separate; a budget owner cannot
-administer unrelated instance identities.
+Status: portable links, transactional issuance/revocation, administrator discovery, scoped command
+ownership, protected single-use admission and durable recovery are locally verified in 07.1. Browser
+composition now binds admission to current Auth and fresh membership reads. Mounted administration/join
+UI and managed Auth/deployment acceptance remain pending. Named budget invitations are separate;
+a budget owner cannot administer unrelated instance identities.
 
 ## Transient link material
 
@@ -408,3 +406,31 @@ Browser composition must supply its actual current bootstrap result and enforce 
 the owner does not establish freshness or membership from a receipt. Unknown originals and unrelated
 receipts cannot be retired through that action. Cleanup failures preserve recovery and remain visible.
 Browser composition, mounted consent and actual Auth/bootstrap handoff are the next dependency.
+
+## Browser Auth and fresh bootstrap composition
+
+The browser controller now exposes `admission()` independently of ready membership. The selected
+project owns lazy journals, transport and state for either signed-out account creation or the captured
+existing Auth user/session. Checking, failed or malformed Auth cannot own a join. Project/account/session
+replacement and sign-out retire transient work immediately; durable original requests remain available.
+Repeated events for the same Auth session keep its owner. Ordinary budget/admin role loss does not
+remove the still-authenticated account's ability to join.
+
+The coordinator captures saved receipts before a new bootstrap owner starts its initial read. It
+considers anonymous creation receipts for the current actor and that actor's existing-account records.
+After the actual ready result, it re-reads and compares each captured record and confirms matching
+project, selected connection, hosted instance and actor. It removes only that exact confirmed request.
+Unknown originals, another actor's records, changed receipts, and receipts saved after capture remain
+retained. Another tab's completed cleanup does not recreate recovery. Synchronous scope replacement
+during capture or cleanup prevents old bootstrap setup and publication.
+
+`reconnectAfterAdmission(requestId)` requires a saved accepted receipt for the current actor, rechecks
+the captured Auth/selection after storage reads, and starts a new same-group generation. It does not
+promise membership or replay admission. New-account sign-in naturally creates the fresh generation.
+A historical receipt cannot clear recovery when membership is now missing. Cached bootstrap retry or
+an already pending refresh cannot substitute for the post-admission read.
+
+Read/removal failures preserve recovery and remain local to admission, exposed separately from ready
+membership. Retry the known receipt's local persistence first when the state owner reports an unsaved
+receipt; reconnect requires the durable result. Mounted join/admin UI, deliberate consent and early
+fragment clearing remain the next dependency.

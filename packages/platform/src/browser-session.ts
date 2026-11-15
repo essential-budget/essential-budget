@@ -1,4 +1,8 @@
 import {
+  createBrowserInstanceAdmission,
+  type BrowserInstanceAdmission,
+} from "./browser-instance-admission.js";
+import {
   createBrowserInstanceInvitationSession,
   type BrowserInstanceInvitationSession,
 } from "./browser-instance-invitation-session.js";
@@ -202,6 +206,7 @@ export function createBrowserSession(
   let personalSharing: PersonalSharingSession | undefined;
   let notifications: PersonalNotificationsSession | undefined;
   let instanceInvitations: BrowserInstanceInvitationSession | undefined;
+  let instanceAdmission: BrowserInstanceAdmission | undefined;
   let budgetSharing: BudgetSharingSession | undefined;
   let budgetNavigation: BudgetNavigationSession | undefined;
   let timezone: TimezoneSession | undefined;
@@ -286,6 +291,7 @@ export function createBrowserSession(
     scope.clear();
   }
   function clearSelection() {
+    retireAdmission();
     unsubscribeAuth();
     unsubscribeAuth = () => {};
     auth?.dispose();
@@ -293,6 +299,11 @@ export function createBrowserSession(
     clearData();
     selection = null;
     signingOut = undefined;
+  }
+  function retireAdmission() {
+    const previous = instanceAdmission;
+    instanceAdmission = undefined;
+    previous?.dispose();
   }
   function activeAuth(): HostedAuth {
     if (closed || !auth || signingOut) throw platformError("cancelled");
@@ -311,6 +322,13 @@ export function createBrowserSession(
     publish({ status: "checking-auth", connection });
     const currentAuth = createHostedAuth(connection, effects);
     auth = currentAuth;
+    if (effects.mutationStorage)
+      instanceAdmission = createBrowserInstanceAdmission({
+        connection,
+        storage: effects.mutationStorage,
+        auth: currentAuth,
+        fetch: effects.fetch.bind(effects),
+      });
     const changed = () => {
       if (closed || auth !== currentAuth || selection !== connection) return;
       const next = currentAuth.getSnapshot();
@@ -448,9 +466,34 @@ export function createBrowserSession(
         data,
       });
       bootstrap = currentBootstrap;
+      const admission = instanceAdmission;
+      let confirmAdmission: ((context: unknown) => void) | undefined;
+      try {
+        confirmAdmission = admission?.prepareBootstrap(selectedIdentity);
+      } catch {
+        // Recovery failure cannot revoke otherwise valid group access.
+      }
+      if (
+        closed ||
+        bootstrap !== currentBootstrap ||
+        auth !== currentAuth ||
+        selection !== connection ||
+        instanceAdmission !== admission
+      )
+        return;
       const update = () => {
         if (bootstrap !== currentBootstrap || closed) return;
         const snapshot = currentBootstrap.getSnapshot();
+        if (snapshot.status === "ready") {
+          confirmAdmission?.(snapshot.context);
+          if (
+            closed ||
+            bootstrap !== currentBootstrap ||
+            auth !== currentAuth ||
+            selection !== connection
+          )
+            return;
+        }
         if (
           snapshot.status === "ready" &&
           snapshot.bootstrap.instanceRole !== "administrator"
@@ -1131,6 +1174,7 @@ export function createBrowserSession(
       return Promise.reject(error);
     }
     const connection = selection;
+    retireAdmission();
     clearData();
     let resolve!: () => void;
     let reject!: (error: unknown) => void;
@@ -1188,6 +1232,30 @@ export function createBrowserSession(
       await activeAuth().signIn(input);
     },
     signOut,
+    admission() {
+      activeAuth();
+      if (!instanceAdmission) throw platformError("retry_later");
+      return instanceAdmission.current();
+    },
+    admissionRecoveryError() {
+      return instanceAdmission?.getRecoveryError() ?? false;
+    },
+    reconnectAfterAdmission(requestId: unknown) {
+      const currentAuth = activeAuth(),
+        admission = instanceAdmission,
+        connection = selection;
+      if (!admission || !connection) throw platformError("retry_later");
+      admission.requireAccepted(requestId);
+      if (
+        closed ||
+        signingOut ||
+        auth !== currentAuth ||
+        selection !== connection ||
+        instanceAdmission !== admission
+      )
+        throw platformError("cancelled");
+      select(connection);
+    },
     async refresh(options: { signal?: AbortSignal } = {}) {
       if (closed || !bootstrap || state.status !== "ready")
         throw platformError("cancelled");

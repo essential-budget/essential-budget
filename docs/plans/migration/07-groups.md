@@ -1,5 +1,17 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [browser admission composition](evidence/07.1-instance-admission-composition.md) now binds joining
+to the selected project and live Auth user/session. Saved receipts survive sign-in and reload, then
+clear only after a new bootstrap read confirms the matching membership. Receipts saved after that
+read began, unknown originals and other accounts' recovery remain retained. **11 focused units**,
+**148 focused platform cases**, **4,397 units/306 files**, **332 pure files at per-file four-metric
+100%**, **2,935 platform cases/195 files**, **223 components**, seventeen static/build tasks and twenty
+mutation smoke cases pass. No new defect is recorded; D1833 and D1822 remain unchanged. Frontend
+**0.0.144**, hosted **0191**, local **0188** and backup content 3 remain unchanged. **07.1 remains active**
+for mounted administration/join UI, consent/fragment clearing, optional email, reset/recovery and
+Personal/Shared. Managed validation remains pending under D1833. No whole acceptance row advances;
+website/PWA retains priority and GCP/deferred desktop remain nonblocking.
+
 The [scoped admission state dependency](evidence/07.1-instance-admission-state.md) now persists exact
 original intent before dispatch and retains correlated admission receipts for recovery until current
 membership is confirmed. Older intent-only records remain readable. Explicit recovery never generates

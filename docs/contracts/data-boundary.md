@@ -1,5 +1,17 @@
 # Database and platform data boundary
 
+## Browser admission composition in 07.1
+
+`BrowserSession.admission()` provides the selected-project admission owner even before membership
+exists, using only the corresponding live Auth mode. Auth effect methods are captured; identity/session
+changes retire transient state while preserving original durable recovery. `reconnectAfterAdmission`
+requires a saved receipt for the current actor before selecting a fresh same-group generation. Actual
+bootstrap completion is separate from admission success. Only receipts saved before the new read and
+unchanged at cleanup can be retired; later receipts and unknown originals remain retained. Journal
+read/removal failure is available through `admissionRecoveryError()` without removing ordinary ready
+capabilities. See [the contract](instance-invitations.md#browser-auth-and-fresh-bootstrap-composition)
+and [executed evidence](../plans/migration/evidence/07.1-instance-admission-composition.md).
+
 ## Scoped admission state in 07.1
 
 `createInstanceAdmissionSession` captures its journal, transport and selected account lifetime. It

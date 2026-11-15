@@ -1,5 +1,39 @@
 # Migration session checkpoint
 
+## 07.1 browser admission composition verified; mounted UI next (2026-11-15)
+
+Based on `03414acb`, branch `feature/schedule-timing`. The selected-project/Auth coordinator and actual
+bootstrap handoff pass [executed evidence](evidence/07.1-instance-admission-composition.md): 11 focused
+units, 148 focused platform cases, 4,397 units/306 files, 332 pure files at per-file four-metric 100%,
+2,935 platform cases/195 files, 223 components, seventeen static/build tasks and twenty mutation smoke
+cases. Five appended classifications advance the inventory to 2,109. No database/server source changes;
+previous SQL evidence remains separate. Frontend 0.0.144, hosted 0191, local 0188 and backup content 3
+remain unchanged. No new defect is recorded. D1833 and D1822 remain open. Next unused: D1841.
+
+**Exact next action:** finish documentation/source/privacy/link/artifact binding, commit this verified
+local dependency, then mount the retained administration and join controls. Inspect `apps/web/src/main.tsx`,
+`GroupPage.tsx`, `BrowserSessionProvider.tsx`, instance invitation contracts and the approved read-only
+reference behavior before UI changes. Keep Ionic/SASS and StandardModalLayout, complete English/Spanish
+copy, explicit selected-group consent and early fragment clearing. Advance the frontend version when
+UI ships. Raw join tokens and passwords must remain transient and leave URLs promptly.
+
+`BrowserSession.admission()` exposes the correct signed-out creation or authenticated existing-account
+owner before membership is available. `reconnectAfterAdmission(requestId)` accepts only saved receipts
+for the current actor and starts a new same-group Auth/bootstrap generation. New-account sign-in naturally
+starts a fresh generation. Do not substitute cached `retry()` or an already pending refresh for this
+handoff. Capture saved receipts before the new owner's initial read, then clear only unchanged receipts
+matching the resulting project, connection, instance and actor. Later receipts require another fresh
+generation. Storage failures remain visible through admission state without revoking ordinary access.
+
+Keep explicit original recovery available through reload, sign-out and group changes. Retain unknown
+originals and unrelated accounts' records without automatic replay. Continue optional email, member
+reset, management-authority owner recovery and Personal/Shared transitions after mounted join/admin UI.
+Preserve encrypted backups after live budget deletion. Managed validation remains pending under D1833;
+the secure credential-refresh question is already pending. Preserve the first failed attempt and use
+new evidence destinations for a later authorized isolated hosted retry. No whole acceptance row or
+Phase 07.1 completion advances. Website/PWA retains priority; GCP/deferred desktop remain nonblocking.
+Passing checkpoints and commits remain continuation points.
+
 ## 07.1 scoped admission state verified; browser composition next (2026-11-15)
 
 Based on `fcfa5eb3`, branch `feature/schedule-timing`. The scoped admission owner and durable receipt

@@ -1,5 +1,16 @@
 # Engineering inventory
 
+## Browser admission composition in 07.1
+
+Five append-only classifications advance the inventory from 2,104 to 2,109. The pure
+`packages/platform/src/browser-instance-admission-policy.ts` validates stable signed-out or authenticated
+identity; all 332 pure files pass per-file 100% statements, branches, functions and lines across 4,397
+unit cases. `browser-instance-admission.ts` composes Auth lifetimes, journals, transport and receipt
+cleanup; `browser-session.ts` supplies the actual fresh bootstrap boundary. Three test classifications
+cover strict identity policy, coordinator effects and the production browser controller with synthetic
+network effects. No dependency, server/schema, UI or frontend version changes. See
+[executed evidence](../plans/migration/evidence/07.1-instance-admission-composition.md).
+
 ## Scoped admission state and durable receipts in 07.1
 
 Four append-only classifications advance 2,100 to 2,104. The new pure
