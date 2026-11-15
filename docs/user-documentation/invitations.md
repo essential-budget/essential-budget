@@ -1,5 +1,7 @@
 # Budget invitations and private blocking
 
+Budget owners can [manage members and pending offers](budget-sharing.md) from the budget sharing page.
+
 In an online group, open **Menu**, then **Budget Invitations**. Each pending offer shows its
 budget, inviter and offered permission. Choose **Accept**, **Decline**, or **Decline and block
 inviter**, review the permission in the dialog, then select **Confirm response**. Accepting

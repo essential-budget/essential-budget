@@ -1,0 +1,92 @@
+.budget-sharing-page h1 {
+  font-size: 1.5rem;
+}
+
+.budget-sharing-section {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--ion-color-light-shade);
+  border-radius: 8px;
+  background: var(--ion-card-background, var(--ion-background-color));
+
+  h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-weight: 600;
+  }
+
+  input[type="email"],
+  select {
+    min-height: 2.75rem;
+    padding: 0.5rem;
+    border: 1px solid var(--ion-color-medium);
+    border-radius: 6px;
+    color: var(--ion-text-color);
+    background: var(--ion-background-color);
+    font: inherit;
+  }
+}
+
+.budget-sharing-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--ion-color-light-shade);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  p {
+    margin: 0.4rem 0;
+  }
+
+  label {
+    min-width: 8rem;
+  }
+}
+
+.budget-sharing-person {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.budget-sharing-row-help {
+  flex-basis: 100%;
+}
+
+.budget-sharing-invite-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.budget-sharing-invite-form h3 {
+  flex-basis: 100%;
+  margin-bottom: 0;
+}
+
+.budget-sharing-invite-form label:first-of-type {
+  flex: 1 1 16rem;
+}
+
+.budget-sharing-section .budget-sharing-visibility-toggle {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+}

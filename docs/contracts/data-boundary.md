@@ -1,5 +1,18 @@
 # Database and platform data boundary
 
+## Mounted budget sharing and recovery in 07.1
+
+Sharing routes use the optional durable browser capability through platform exports. Independent
+current snapshots provide member, invitation and visibility controls; immutable original commands
+provide retry. Read-only discovery captures storage/context and validates existing journal key,
+command and scope contracts before exposing per-budget counts, including lost access. Corruption
+and storage failures stay distinct from an empty list. Discovery never exposes raw commands or
+private roster names and never sends a write. Its five member/invitation journals are separate
+from generic budget-setting recovery. Current authority and exact consent are rechecked before
+UI saves; transaction authorization remains in SQL. See the
+[UI contract](budget-invitations.md#budget-sharing-controls-and-recovery) and
+[executed evidence](../plans/migration/evidence/07.1-budget-sharing-ui.md).
+
 ## Browser-owned budget sharing in 07.1
 
 The optional durable `budgetSharing` capability exposes stable per-budget owners without
@@ -11,7 +24,7 @@ Lazy budget subscriptions and personal access convergence refresh observed shari
 bounded batches with distinct revision clocks. See the
 [composition contract](budget-invitations.md#browser-owned-budget-sharing) and
 [evidence](../plans/migration/evidence/07.1-budget-sharing-session.md). Retained UI and recovery
-entry for budgets absent from the current list remain the next slice.
+entry are now provided by the mounted controls described above.
 
 ## Mounted personal invitation controls in 07.1
 

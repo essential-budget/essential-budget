@@ -1,5 +1,17 @@
 # Engineering inventory
 
+## Budget sharing controls and recovery in 07.1
+
+Thirteen classified source/test additions bring the inventory to 2,001 entries. Six React
+components and one request-lifetime hook expose the stable budget-sharing owners, current
+member action policy and read-only recovery discovery. The existing pure member-state file
+adds immutable presentation controls without replacing SQL authority; 315 pure files retain
+per-file 100% across all four metrics. Eighteen new component cases bring the total to 162.
+Eleven new platform discovery cases bring the total to 2,386. Twelve new browser/SQL journeys
+and eighteen grid/toolbar journeys with original behavioral assertions pass. Typed English/Spanish catalogs and frontend
+0.0.143 accompany unchanged database catalogs and backup content. See
+[executed evidence](../plans/migration/evidence/07.1-budget-sharing-ui.md).
+
 ## Budget sharing composition in 07.1
 
 Two effect modules compose captured per-budget owners and the lazy browser registry. Four

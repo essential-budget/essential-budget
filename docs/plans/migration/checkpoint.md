@@ -1,5 +1,50 @@
 # Migration session checkpoint
 
+## 07.1 budget sharing controls verified; sharing lifecycle continues (2026-11-15)
+
+Based on **aaf0282b**, branch **feature/schedule-timing**. Active phase remains **07.1 sharing
+and identity lifecycle**. Versions **0.0.143 / 0185 / 0186**, backup content 3 unchanged.
+[Executed evidence](evidence/07.1-budget-sharing-ui.md) records twelve new browser/SQL journeys,
+eighteen budget grid/toolbar journeys with original behavioral assertions, 162 components/28 files, 2,386 platform cases,
+3,793 units, 315 pure files at per-file four-metric 100%, seventeen static/build tasks and twenty
+mutation smoke cases. D1760-D1772 and D1774 close with original failures and three reproduced UI/event
+controls retained. D1773 remains open after the recorded readiness correction; D1749, D1736, D1684, D1672 and D1605/D1437 remain open and unchanged.
+Next unused ID: **D1775**. No whole acceptance row advances.
+
+**Exact next action:** inspect the current notifications schema, notification/invitation delivery
+contracts, event outbox and retained notification UI read-only. Identify the smallest remaining
+delivery/full-notifications dependency, preserving private recipient blocking and the existing
+recipient response owner. Record the concrete numbered dependency before implementing its
+schemas, transactional SQL, platform boundary and retained UI as needed. Continue Personal/Shared
+transitions, copied expiring single-use joins, optional email and separate owner-assisted reset/
+recovery in dependency order. Existing group connection, budget ownership and instance administration
+must stay separate. Do not return to desktop work or wait for deferred GCP validation.
+
+Budget sharing now mounts at the durable budget route and is reachable from toolbar/grid controls.
+It does not select a financial budget; double-clicking the sharing control also cannot open one.
+Stable browser-owned members/invitations/cancellations survive route closure. Scope boundaries
+retire private local forms by connection/generation/instance/user/budget. Only StandardModalLayout
+onClose clears staged choices. Exact identity/version/role drift and current last-active-owner
+conditions disable stale consent. Other co-owners remain protected, inactive ordinary members
+can be removed, and nonowners can leave hidden details. Visibility is disabled during unresolved
+member authority changes. SQL independently enforces all writes.
+
+Read-only recovery discovery validates five existing member/invitation journal namespaces and
+exposes inaccessible-budget recovery with neutral labels. It never deletes or replays commands.
+Budget-setting uncertainty remains in the existing budget journal and is also reachable from
+Budgets; the new page explicitly describes that distinction. Error dialogs remain open until
+closed before page recovery actions. Historical acknowledgments never restore access removed
+later. Named issuance, binding and cancellation do not grant or remove accepted membership.
+Saved Personal/Shared grouping remains explicit and unchanged by these operations.
+
+English and Spanish copy, user guidance and desktop/narrow captures are included. Offline direct
+navigation opens the cached sharing shell without private rows or writes before authenticated
+bootstrap. Actual browser SQL uses synthetic Auth/Realtime peers, so managed-service and packaged
+desktop acceptance are not claimed. Retain encrypted backups after live budget deletion.
+Continuous website/PWA implementation remains authorized; proceed directly after the local commit.
+Private evidence: `.local/budget-sharing-ui/`. Serialize runtime changes and verification, inspect
+actual exits, bind exact sources/coverage and retire finished one-shot controllers before continuing.
+
 ## 07.1 budget sharing composition verified; retained sharing UI next (2026-11-15)
 
 Based on **9c7d571c**, branch **feature/schedule-timing**. Active phase remains **07.1 sharing

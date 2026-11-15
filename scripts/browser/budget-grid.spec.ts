@@ -394,11 +394,29 @@ test("native column widths, header dragging and settings ordering survive reload
             element.querySelector(".ag-header-cell-text")?.textContent,
         ),
     );
-  const from = await header.locator(".ag-header-cell-text").boundingBox();
-  const to = await grid
-    .getByRole("columnheader", { name: commonEn.gridSharing, exact: true })
-    .boundingBox();
-  if (!from || !to) throw new Error("Visible header drag targets required");
+  await expect(
+    grid.getByText(commonEn.gridPersonal, { exact: true }),
+  ).toBeVisible();
+  type Box = NonNullable<Awaited<ReturnType<typeof header.boundingBox>>>;
+  const targets: { value: { from: Box; to: Box } | null } = { value: null };
+  await expect
+    .poll(async () => {
+      const [from, to] = await Promise.all([
+        header.locator(".ag-header-cell-text").boundingBox(),
+        grid
+          .getByRole("columnheader", {
+            name: commonEn.gridSharing,
+            exact: true,
+          })
+          .boundingBox(),
+      ]);
+      if (!from || !to) return false;
+      targets.value = { from, to };
+      return true;
+    })
+    .toBe(true);
+  if (!targets.value) throw new Error("Visible header drag targets required");
+  const { from, to } = targets.value;
   await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
   await page.mouse.down();
   await page.mouse.move(to.x + to.width - 10, to.y + to.height / 2, {

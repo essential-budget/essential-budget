@@ -9,6 +9,7 @@ export default defineConfig({
     "date-format-settings.spec.ts",
     "timezone-settings.spec.ts",
     "invitation-recipient.spec.ts",
+    "budget-sharing.spec.ts",
     "device-settings.spec.ts",
     "budget-forms.spec.ts",
     "budget-disposal.spec.ts",

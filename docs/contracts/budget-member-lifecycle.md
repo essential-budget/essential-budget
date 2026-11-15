@@ -132,9 +132,12 @@ retains a separate cleanup obligation and never replays the confirmed command.
 Corrupt journals and storage failures remain visible. Malformed recovery identifiers
 return stable `invalid_input` errors. See [executed state evidence](../plans/migration/evidence/07.1-member-state.md).
 
-The owner is exported but not mounted. The retained UI must supply the actual
-lifetime and connect shared realtime/foreground refresh and parent list ownership.
-This dependency introduces no new subscription transport or complete sharing UI.
+The state dependency originally exported an unmounted owner. Browser sharing composition now
+owns its actual lifetime and realtime/foreground refresh, and the
+[sharing controls](budget-invitations.md#budget-sharing-controls-and-recovery) mount exact
+member consent, protected-owner explanations, nonowner leave and durable recovery. Current
+last-active-owner conditions are rechecked before a staged self-change can dispatch. No new
+subscription transport is introduced.
 
 ## Remaining sharing lifecycle
 

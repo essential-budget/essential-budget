@@ -37,6 +37,11 @@ export function BrowserMenuItems({
           <IonLabel>{t("invitationsTitle")}</IonLabel>
         </IonItem>
       )}
+      {state.status === "ready" && controller.ready().budgetSharing && (
+        <IonItem button onClick={() => open("/sharing-requests")}>
+          <IonLabel>{t("budgetSharingRecoveryTitle")}</IonLabel>
+        </IonItem>
+      )}
       {exportSetup && (
         <IonItem button onClick={() => setExporting(true)}>
           <IonLabel>{t("personalExportTitle")}</IonLabel>

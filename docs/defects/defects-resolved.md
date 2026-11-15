@@ -24431,3 +24431,115 @@ Found and resolved 2026-11-15 during budget sharing composition.
 The first disposable SQL graph passes 63 cases and fails the new last-owner setup because it attempts to remove another co-owner, which the locked member contract correctly denies. Assert that refusal, then let the other co-owner demote their own role before testing last-owner protection. Preserve all server protections, the original failing command and the 59 unchanged member regression cases.
 
 Assert the protected co-owner refusal, then have that co-owner demote their own role through its authenticated RPC before attempting the last-owner change. All 64 actual SQL cases pass, including the unchanged 59-case security/concurrency suite. Original logs and source bindings remain in `.local/budget-sharing-session/`; see the [executed evidence](../plans/migration/evidence/07.1-budget-sharing-session.md).
+
+## D1760: corrupt-journal discovery expectations
+
+Found and resolved 2026-11-15 during budget sharing UI verification.
+
+The first sharing recovery discovery graph passes type checking and 37 focused cases, but two malformed-key cases fail because they expect a valid sibling command count from a journal that correctly refuses the entire affected budget namespace. Keys with an invalid request or extra suffix still belong to that journal prefix; an invalid budget belongs outside it. Preserve existing journal validation and distinguish a damaged budget entry from an unrelated malformed key in the expectations. No keys may be deleted or automatically replayed.
+
+Resolution: Malformed request/suffix keys now preserve the existing whole-journal refusal; invalid budget prefixes remain separate. All 39 focused recovery/composition/browser cases pass without deleting keys. Original graphs, traces and review controls remain in `.local/budget-sharing-ui/`; see the [executed evidence](../plans/migration/evidence/07.1-budget-sharing-ui.md).
+
+## D1761: typed role translation lost required options
+
+Found and resolved 2026-11-15 during budget sharing UI verification.
+
+Initial UI type graph failed TS2769 in BudgetMembersPanel.describe. A conditional union of translation keys and conditional options did not prove that the role-interpolated key receives its required role. Corrected by narrowing the role command before translating and keeping noninterpolated keys separate. Original types-ui-initial.log retained; reviewed verification pending.
+
+Resolution: Narrow the role command before using its interpolated translation. Strict source/fixture types pass. Original graphs, traces and review controls remain in `.local/budget-sharing-ui/`; see the [executed evidence](../plans/migration/evidence/07.1-budget-sharing-ui.md).
+
+## D1762: synthetic partial update lacked entity validation
+
+Found and resolved 2026-11-15 during budget sharing UI verification.
+
+UI component graph stopped at TS2322 before tests because the synthetic budget update spread a partial validated patch into a required entity. Partial schema fields can contain undefined, so the result was not a proven BudgetEntity. Validate the constructed entity with budgetEntitySchema, matching the fixture's RPC boundary. Runtime unchanged; original graph retained.
+
+Resolution: Validate the constructed synthetic entity with the existing schema. Strict types and actual session component cases pass. Original graphs, traces and review controls remain in `.local/budget-sharing-ui/`; see the [executed evidence](../plans/migration/evidence/07.1-budget-sharing-ui.md).
+
+## D1763: staged self-removal ignored changed owner eligibility
+
+Found and resolved 2026-11-15 during budget sharing UI verification.
+
+Review candidate: a staged owner self-removal compares only the target version/role. If another owner becomes inactive after staging, the target is unchanged and the confirmation remains enabled even though current action policy now forbids removal. SQL still prevents removal of the last active owner. Add a control test, then re-evaluate current member action policy when presenting and saving consent.
+
+Resolution: Re-evaluate shared current action policy before enabling or dispatching staged consent. The original negative component assertion fails; all 162 corrected component cases pass. Original graphs, traces and review controls remain in `.local/budget-sharing-ui/`; see the [executed evidence](../plans/migration/evidence/07.1-budget-sharing-ui.md).
+
+## D1764: visibility remained enabled during self-authority mutation
+
+Found and resolved 2026-11-15 during budget sharing UI verification.
+
+Review candidate: sharing visibility checks parent budget authority but only checks whether the member owner is closed. While a self-authority mutation is in flight, stale parent ownership can leave a new visibility action enabled. Require current ready owner authority and no unresolved member request before offering the setting. Add an in-flight boundary test.
+
+Resolution: Require ready current owner authority and no pending member request before visibility changes. The original in-flight negative control fails and its corrected assertion passes. Original graphs, traces and review controls remain in `.local/budget-sharing-ui/`; see the [executed evidence](../plans/migration/evidence/07.1-budget-sharing-ui.md).
+
+## D1765: sharing stylesheet omitted rule spacing
+
+Found and resolved 2026-11-15 during budget sharing UI verification.
+
+First combined static/browser graph stopped before build/components/browser completion on five stylelint rule-empty-line-before errors in BudgetSharing.scss. Add required blank lines between top-level rules. No visual or behavioral change; original static-ui-browser.log retained.
+
+Resolution: Add required blank lines without changing presentation. All 17 final static/build tasks pass. Original graphs, traces and review controls remain in `.local/budget-sharing-ui/`; see the [executed evidence](../plans/migration/evidence/07.1-budget-sharing-ui.md).
+
+## D1766: visibility fixture expected an immediate unchecked-state change
+
+Found and resolved 2026-11-15 during budget sharing UI verification.
+
+First real browser graph uses checkbox.check for sharing visibility, but this controlled setting deliberately remains unchanged until its confirmation commits. Both Chromium language journeys fail at the immediate-state assertion. Use a click to stage consent, assert unchanged before confirmation, then assert the committed checked state and SQL value.
+
+Resolution: Stage the controlled setting by click, assert unchanged before consent, then verify committed UI and SQL state. Both languages and browsers pass. Original graphs, traces and review controls remain in `.local/budget-sharing-ui/`; see the [executed evidence](../plans/migration/evidence/07.1-budget-sharing-ui.md).
+
+## D1767: browser recovery queried inaccessible modal background
+
+Found and resolved 2026-11-15 during budget sharing UI verification.
+
+First real browser graph asks accessible page locators for recovery/conflict controls while a failed StandardModalLayout intentionally remains open. Ionic hides the background from accessibility correctly. Unknown self-removal and lost cancellation retain a visible error modal; tests must assert that modal error, close it explicitly, then exercise the visible original-request controls. No production dismissal change is warranted.
+
+Resolution: Assert the visible save error, close the dialog explicitly, then exercise page-level original retry/conflict controls. Keep production modal dismissal intact. Original graphs, traces and review controls remain in `.local/budget-sharing-ui/`; see the [executed evidence](../plans/migration/evidence/07.1-budget-sharing-ui.md).
+
+## D1768: stale-version fixture promoted a protected co-owner
+
+Found and resolved 2026-11-15 during budget sharing UI verification.
+
+The server drift fixture promotes the target to owner before replaying the staged member change. SQL correctly rejects editing another co-owner before checking versions, so the expected version-conflict control does not appear. Stage a different owner permission in the UI and concurrently change the ordinary member to edit, preserving current owner protections while exercising version conflict. Original SQL denial is retained.
+
+Resolution: Concurrently change the ordinary member to Edit while staging Owner in the UI, exercising exact version conflict without violating co-owner protection. SQL readbacks confirm the newer role persists. Original graphs, traces and review controls remain in `.local/budget-sharing-ui/`; see the [executed evidence](../plans/migration/evidence/07.1-budget-sharing-ui.md).
+
+## D1769: email locator matched two members
+
+Found and resolved 2026-11-15 during budget sharing UI verification.
+
+The browser last-owner assertion uses a substring email name locator. owner@example.invalid also matches coowner@example.invalid and produces a strict-mode violation. Use exact account labels to select the intended member. Original assertion remains retained.
+
+Resolution: Use an exact account label. Last-owner protection and nonowner hidden-list leave pass in both browsers. Original graphs, traces and review controls remain in `.local/budget-sharing-ui/`; see the [executed evidence](../plans/migration/evidence/07.1-budget-sharing-ui.md).
+
+## D1770: sharing double-click escaped into financial navigation
+
+Found and resolved 2026-11-15 during budget sharing UI verification.
+
+Review candidate: the new sharing chevron stops click propagation, but the existing grid double-click handler opens the financial budget without checking the clicked control. A double-click originating from the sharing button may escape into financial navigation. Add an actual grid event regression before deciding whether a runtime correction is needed.
+
+Resolution: Guard the row double-click handler specifically for the sharing chevron. An isolated Chromium control reproduces navigation into Accounts; the corrected full browser graph keeps financial navigation untouched. Original graphs, traces and review controls remain in `.local/budget-sharing-ui/`; see the [executed evidence](../plans/migration/evidence/07.1-budget-sharing-ui.md).
+
+## D1771: recovery discovery copy exceeded its journal scope
+
+Found and resolved 2026-11-15 during budget sharing UI verification.
+
+Final copy review found that the new discovery page describes all saved sharing requests although it discovers the five member/invitation journal types. Visibility settings use the existing budget mutation journal and remain recoverable from Budgets. Narrow both language catalogs to member/invitation requests and explicitly direct pending budget-setting recovery to Budgets; retain all existing journals and recovery paths.
+
+Resolution: Narrow both catalogs to member/invitation discovery and identify Budgets for budget-setting recovery. Existing journal ownership and recovery behavior remain unchanged. Original graphs, traces and review controls remain in `.local/budget-sharing-ui/`; see the [executed evidence](../plans/migration/evidence/07.1-budget-sharing-ui.md).
+
+## D1772: sharing action changed established toolbar focus
+
+Found and resolved 2026-11-15 during budget sharing UI verification.
+
+The first unchanged budget grid/toolbar regression run passes14 cases and fails four language/browser toolbar focus assertions. Adding Sharing as the first left action moves the established post-overflow focus target from Budget backups to Sharing. Preserve the existing accessibility assertions and retained action order by placing Sharing after backup/recovery actions, then repeat the full regression suite.
+
+Resolution: Move Sharing after the existing backup/recovery actions. All eighteen original grid/toolbar journeys pass with their accessibility assertions unchanged. Original graphs, traces and review controls remain in `.local/budget-sharing-ui/`; see the [executed evidence](../plans/migration/evidence/07.1-budget-sharing-ui.md).
+
+## D1774: mutation smoke selection became ambiguous with sharing controls
+
+Found and resolved 2026-11-15 during budget sharing UI verification.
+
+The first mutation smoke run after sharing controls fails the create/rename/delete journey because its row-wide button locator now matches both the budget-name selection button and the new Sharing button. The strict-mode error identifies both controls. The same broad locator also exists in the renamed-row, competing-writer and remote-writer selections. Select each budget-name button by its exact accessible name, preserving all selection, committed SQL, conflict, reload and deletion assertions.
+
+Resolution: The initial smoke graph passes eighteen cases and fails two strict selectors; its second failure also records an undiagnosed disposable-database docker-exec error, retained without a claimed cause or independent runtime fix. Use each budget-name selection button’s exact accessible name in the four affected selectors. All twenty mutation smoke cases pass, preserving the original SQL, conflict, reload, role and deletion assertions; the initial failure remains recorded. Original graphs, traces and review controls remain in `.local/budget-sharing-ui/`; see the [executed evidence](../plans/migration/evidence/07.1-budget-sharing-ui.md).

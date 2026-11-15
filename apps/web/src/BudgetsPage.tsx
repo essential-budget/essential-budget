@@ -18,6 +18,7 @@ import {
   walletOutline,
   folderOutline,
   trashOutline,
+  peopleOutline,
 } from "ionicons/icons";
 import { useTranslation } from "react-i18next";
 import {
@@ -90,8 +91,10 @@ function BudgetList({
   convergence,
   recoverySetup,
   budgetBackupSetup,
+  sharingAvailable,
 }: {
   controller: BrowserSession;
+  sharingAvailable: boolean;
   welcomeComplete: boolean;
   timezone: string;
   selectedBudgetId: string | null;
@@ -140,6 +143,11 @@ function BudgetList({
     nav.pending.length > 0 ||
     !nav.confirmed;
   const editable = row?.permission === "owner" && !row.pending && !blocked;
+  const openSharing = (id: string) => {
+    const current = store.getSnapshot().rows.find((value) => value.id === id);
+    if (sharingAvailable && current && !current.pending)
+      navigate(`/budgets/${id}/sharing`);
+  };
   const leftItems: ToolbarItem[] = [
     ...(budgetBackupSetup
       ? [
@@ -170,6 +178,19 @@ function BudgetList({
             disabled: !editable,
             onClick: () => {
               if (row) setDialog({ mode: "recovery", row });
+            },
+          },
+        ]
+      : []),
+    ...(sharingAvailable
+      ? [
+          {
+            id: "sharing",
+            ionIcon: peopleOutline,
+            label: t("budgetSharingOpen"),
+            disabled: !row || Boolean(row.pending),
+            onClick: () => {
+              if (row) openSharing(row.id);
             },
           },
         ]
@@ -365,6 +386,7 @@ function BudgetList({
                 setSelected((value) => (value === id ? null : id))
               }
               onOpen={openBudget}
+              {...(sharingAvailable ? { onSharing: openSharing } : {})}
               disabled={Boolean(reorderBlocked)}
               settingsOpen={settingsOpen}
               onSettingsClose={() => setSettingsOpen(false)}
@@ -475,6 +497,7 @@ function BudgetSession({ controller }: { controller: BrowserSession }) {
   return ready ? (
     <BudgetList
       controller={controller}
+      sharingAvailable={Boolean(ready.budgetSharing)}
       welcomeComplete={ready.bootstrap.welcomeComplete}
       timezone={ready.bootstrap.timezone}
       selectedBudgetId={ready.bootstrap.selectedBudgetId}

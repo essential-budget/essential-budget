@@ -1,5 +1,17 @@
 # Migration execution guide
 
+The [budget sharing UI dependency](evidence/07.1-budget-sharing-ui.md) now provides
+translated member controls, named invitations, explicit linking, cancellation, visibility and
+recovery for budgets no longer accessible. Exact consent and current owner protections remain
+independent of historical receipts. **Twelve new Chromium/WebKit journeys with actual disposable
+SQL**, **eighteen budget browser regressions**, **162 components**, **2,386 platform
+cases**, **3,793 units**, **315 pure files at four-metric 100%**, seventeen static/build tasks
+and twenty mutation smoke cases pass. D1760-D1772 and D1774 close with original findings and negative
+controls retained. Versions are **0.0.143 / 0185 / 0186**, backup content 3 unchanged.
+**07.1 remains active** for delivery/full notifications, Personal/Shared transitions, copied
+expiring single-use joins, optional email and separate reset/recovery. No whole acceptance row
+advances. D1749 and D1773 remain unconfirmed; GCP/deferred desktop remain nonblocking.
+
 The [budget sharing composition dependency](evidence/07.1-budget-sharing-session.md)
 now connects stable per-budget member and invitation owners to the actual browser lifetime.
 Private details require current authority; exact recovery survives access loss and sign-out.

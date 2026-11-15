@@ -116,7 +116,11 @@ function NameCell({
     </button>
   );
 }
-function SharingCell({ data, node }: ICellRendererParams<BudgetGridRow>) {
+function SharingCell({
+  data,
+  node,
+  onSharing,
+}: ICellRendererParams<BudgetGridRow> & { onSharing?: (id: string) => void }) {
   const { t } = useTranslation();
   if (!data || data.header) return null;
   if (data.group === "unconfirmed") return <span>{t("loading")}</span>;
@@ -144,13 +148,21 @@ function SharingCell({ data, node }: ICellRendererParams<BudgetGridRow>) {
           )}
         </span>
       </div>
-      {data.group === "shared" && (
+      {(onSharing || data.group === "shared") && (
         <button
           type="button"
           className="budget-sharing-chevron"
-          disabled
-          aria-label={t("budgetSharingUnavailable")}
-          title={t("budgetSharingUnavailable")}
+          disabled={!onSharing || Boolean(data.row.pending)}
+          aria-label={t(
+            onSharing ? "budgetSharingOpen" : "budgetSharingUnavailable",
+          )}
+          title={t(
+            onSharing ? "budgetSharingOpen" : "budgetSharingUnavailable",
+          )}
+          onClick={(event) => {
+            event.stopPropagation();
+            if (!data.row.pending) onSharing?.(data.id);
+          }}
         >
           <Icon ionIcon={chevronDown} size="1rem" style={{ opacity: 0.7 }} />
         </button>
@@ -167,6 +179,7 @@ export default function BudgetsGrid({
   onSelect,
   onReorder,
   onOpen,
+  onSharing,
   disabled,
   settingsOpen,
   onSettingsClose,
@@ -178,6 +191,7 @@ export default function BudgetsGrid({
   onSelect(id: string): void;
   onReorder(id: string, index: number): void;
   onOpen?(id: string): void;
+  onSharing?(id: string): void;
   disabled: boolean;
   settingsOpen: boolean;
   onSettingsClose(): void;
@@ -290,6 +304,7 @@ export default function BudgetsGrid({
       headerName: labels.sharing,
       initialFlex: 1.5,
       cellRenderer: SharingCell,
+      cellRendererParams: { onSharing },
     },
   ];
   return (
@@ -348,6 +363,11 @@ export default function BudgetsGrid({
               onSelect(event.data.id);
           }}
           onRowDoubleClicked={(event) => {
+            if (
+              event.event?.target instanceof Element &&
+              event.event.target.closest(".budget-sharing-chevron")
+            )
+              return;
             if (event.data && !event.data.header && !event.data.row.pending)
               onOpen?.(event.data.id);
           }}

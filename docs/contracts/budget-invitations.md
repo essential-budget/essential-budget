@@ -925,8 +925,42 @@ revision number. Budget denial clears only that budget's private details; instan
 or authentication failure retires the browser session. A revoked budget is not resubscribed
 while absent from current access. Transient optional failures stay on their sharing owner.
 
-The current composition can recover a known budget ID after access removal. Journal discovery
-and a user-facing recovery entry for a budget absent from the current list remain part of the
-retained UI slice, along with member controls, issuance, pending-role changes, explicit binding
-and cancellation. No complete sharing acceptance is claimed. See
-[executed evidence](../plans/migration/evidence/07.1-budget-sharing-session.md).
+The composition dependency originally recovered only a known budget ID after access removal.
+The mounted UI below adds scoped journal discovery and a reachable recovery entry. Complete
+sharing/identity acceptance still requires remaining delivery and join/reset workflows. See
+[composition evidence](../plans/migration/evidence/07.1-budget-sharing-session.md).
+
+## Budget-sharing controls and recovery
+
+The authenticated budget-sharing route renders accepted members separately from pending intent.
+Toolbar and grid actions do not select financial navigation, including double-clicks. Stable
+session owners remain alive across route closure; scope keys retire private forms and results.
+All dialogs use StandardModalLayout and clear only through onClose after dismissal. A failed save
+keeps the dialog open; users close it before reaching page-level retry/conflict controls.
+
+Member email/fallback rows use the shared immutable action policy. Other co-owners are protected,
+inactive ordinary members can be removed but cannot receive role changes, and self-demotion or
+self-removal requires another active owner. These conditions are rechecked after staging. Exact
+member/offer identity, version and role are captured; current drift requires new consent. Hidden
+sharing details retain allowed nonowner leave. Visibility uses the existing budget update journal
+and requires ready owner authority without unresolved member changes. SQL remains authoritative.
+
+Named offers normalize email and preserve the explicitly reviewed role. Linking an unbound named
+offer requires confirmation and current version; it grants no membership. Pending-role changes and
+cancellation also use exact versions and never alter accepted access. Personal/Shared grouping is
+not inferred from member counts or changed implicitly by issuance/acceptance. Complete typed
+English/Spanish catalogs and [user guidance](../user-documentation/budget-sharing.md) accompany
+these controls.
+
+Sharing requests discovers only the current project/instance/user's five existing member and
+invitation journals. Captured storage methods and validated key/command identities protect the
+boundary; corrupt namespaces are reported without deletion. No recovery command runs automatically.
+Missing-budget labels disclose no stale name. Explicit retry uses the original request even after
+access removal or signing out and back in. Known receipts remain distinct from failed current reads
+or cleanup. Budget-setting uncertainty remains recoverable from Budgets and the known sharing route.
+
+Direct sharing/recovery navigation is included in the service-worker allowlist. Offline startup
+cannot publish private rows or offer writes before authenticated bootstrap. Twelve actual browser/
+disposable SQL journeys and eighteen budget grid/toolbar journeys with original behavioral assertions pass across Chromium
+and WebKit. Auth/Realtime peers are synthetic; no managed-service or packaged-desktop acceptance
+is implied. See [executed evidence](../plans/migration/evidence/07.1-budget-sharing-ui.md).

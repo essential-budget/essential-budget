@@ -2,6 +2,84 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  budgetSharingTitle: "Budget sharing",
+  budgetSharingOpen: "Sharing",
+  budgetSharingBudgetUnavailable: "Budget no longer available",
+  budgetSharingMembers: "Members",
+  budgetSharingMembersHelp:
+    "Accepted members have the permissions shown below. Pending invitations are listed separately.",
+  budgetSharingSaved: "Sharing change confirmed.",
+  budgetSharingMemberUnavailable:
+    "This member is no longer available. Refresh to review current access.",
+  budgetSharingReadOnly: "Only a budget owner can manage sharing.",
+  budgetSharingCoOwner:
+    "Other owners manage their own access. You cannot change or remove this owner.",
+  budgetSharingLastOwner:
+    "You are the last active owner. Promote another active member before changing or removing your own access.",
+  budgetSharingInactive: "Account inactive or no longer in this group.",
+  budgetSharingDetailsHidden:
+    "The owner has hidden sharing details. You can still leave this budget.",
+  budgetSharingAccessRemoved:
+    "Current access to this budget is unavailable. Saved requests can still be reviewed below.",
+  budgetSharingYou: "You",
+  budgetSharingAccepted: "Accepted access",
+  budgetSharingPermission: "Permission",
+  budgetSharingPermissionFor: "Permission for {{name}}",
+  budgetSharingRemoveSelf: "Remove my access",
+  budgetSharingRemove: "Remove member",
+  budgetSharingLeave: "Leave budget",
+  budgetSharingConfirmMember: "Confirm member change",
+  budgetSharingConfirm: "Confirm change",
+  budgetSharingRecoverLeave: "Leave this budget.",
+  budgetSharingRecoverRemove: "Remove the selected member’s access.",
+  budgetSharingRecoverRole: "Set the selected member’s permission to {{role}}.",
+  budgetSharingPromoteHelp:
+    "An owner can manage access and delete this budget. You cannot later change or remove another owner’s access.",
+  budgetSharingSelfChangeHelp:
+    "You will lose owner controls. Another owner must restore your access if you need it again.",
+  budgetSharingRemoveHelp:
+    "This removes access without deleting the budget. Restoring access requires a new invitation.",
+  budgetSharingChanged:
+    "These details changed. Close this dialog and review the current details before making a new choice.",
+  budgetSharingInvitations: "Pending invitations",
+  budgetSharingInvitationsHelp:
+    "An invitation offers access. It does not add an accepted member until the recipient agrees.",
+  budgetSharingInvite: "Invite by email",
+  budgetSharingEmail: "Recipient email",
+  budgetSharingOfferRole: "Offered permission",
+  budgetSharingReviewInvite: "Review invitation",
+  budgetSharingConfirmInvitation: "Confirm invitation change",
+  budgetSharingRecoverIssue: "Invite {{email}} with {{role}} permission.",
+  budgetSharingRecoverInvitationRole:
+    "Change this invitation’s offered permission to {{role}}.",
+  budgetSharingRecoverBind:
+    "Link this invitation to the account currently using its saved recipient email.",
+  budgetSharingRecoverCancel: "Cancel this invitation.",
+  budgetSharingBind: "Link recipient account",
+  budgetSharingBindHelp:
+    "An invitation with no linked account stays unlinked until you confirm this action. Existing budget access does not change.",
+  budgetSharingCancelInvitation: "Cancel invitation",
+  budgetSharingCancelHelp:
+    "The recipient will no longer be able to accept this invitation. Existing accepted access is unchanged.",
+  budgetSharingRecipientLinked: "Recipient account linked",
+  budgetSharingRecipientUnlinked: "Recipient account not linked",
+  budgetSharingInvitationFrom: "Invited by {{name}}",
+  budgetSharingVisibility: "Sharing details",
+  budgetSharingVisibilityHelp:
+    "Choose whether other members can see the member list and pending invitations.",
+  budgetSharingShowDetails: "Show full sharing details",
+  budgetSharingHideDetails: "Hide sharing details from other members",
+  budgetSharingConfirmVisibility: "Confirm sharing visibility",
+  budgetSharingRecoverSettings:
+    "Check the original saved budget settings change.",
+  budgetSharingRecoveryTitle: "Sharing requests",
+  budgetSharingRecoveryHelp:
+    "Review saved member and invitation requests, including budgets no longer in your list. A retry checks the original request and does not restore access removed later. Pending budget setting changes can also be checked from Budgets.",
+  budgetSharingRecoveryEmpty: "No saved member or invitation requests.",
+  budgetSharingRecoveryCount: "Saved requests: {{count}}",
+  budgetSharingRecoveryOpen: "Review saved requests",
+  budgetSharingRecoveryMissing: "Unavailable budget {{number}}",
+  budgetSharingRecoveryCheck: "Check saved requests",
   sharingResultItem: "{{name}}: {{status}}",
   invitationsTitle: "Budget Invitations",
   invitationsHelp:
@@ -1465,6 +1543,87 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  budgetSharingTitle: "Compartir presupuesto",
+  budgetSharingOpen: "Compartir",
+  budgetSharingBudgetUnavailable: "Presupuesto no disponible",
+  budgetSharingMembers: "Miembros",
+  budgetSharingMembersHelp:
+    "Los miembros aceptados tienen los permisos que aparecen abajo. Las invitaciones pendientes se muestran por separado.",
+  budgetSharingSaved: "Cambio confirmado.",
+  budgetSharingMemberUnavailable:
+    "Este miembro ya no está disponible. Actualiza para revisar el acceso actual.",
+  budgetSharingReadOnly:
+    "Solo una persona propietaria del presupuesto puede administrar el acceso.",
+  budgetSharingCoOwner:
+    "Las demás personas propietarias administran su propio acceso. No puedes cambiar ni eliminar este acceso.",
+  budgetSharingLastOwner:
+    "Eres la última persona propietaria activa. Asigna la propiedad a otro miembro activo antes de cambiar o eliminar tu acceso.",
+  budgetSharingInactive: "Cuenta inactiva o que ya no pertenece a este grupo.",
+  budgetSharingDetailsHidden:
+    "La persona propietaria ha ocultado los detalles del acceso. Aún puedes salir de este presupuesto.",
+  budgetSharingAccessRemoved:
+    "El acceso actual a este presupuesto no está disponible. Puedes revisar las solicitudes guardadas abajo.",
+  budgetSharingYou: "Tú",
+  budgetSharingAccepted: "Acceso aceptado",
+  budgetSharingPermission: "Permiso",
+  budgetSharingPermissionFor: "Permiso de {{name}}",
+  budgetSharingRemoveSelf: "Eliminar mi acceso",
+  budgetSharingRemove: "Eliminar miembro",
+  budgetSharingLeave: "Salir del presupuesto",
+  budgetSharingConfirmMember: "Confirmar cambio de miembro",
+  budgetSharingConfirm: "Confirmar cambio",
+  budgetSharingRecoverLeave: "Salir de este presupuesto.",
+  budgetSharingRecoverRemove: "Eliminar el acceso del miembro seleccionado.",
+  budgetSharingRecoverRole:
+    "Cambiar el permiso del miembro seleccionado a {{role}}.",
+  budgetSharingPromoteHelp:
+    "Una persona propietaria puede administrar el acceso y eliminar este presupuesto. Después no podrás cambiar ni eliminar el acceso de otra persona propietaria.",
+  budgetSharingSelfChangeHelp:
+    "Perderás los controles de propiedad. Otra persona propietaria deberá restablecer tu acceso si lo necesitas de nuevo.",
+  budgetSharingRemoveHelp:
+    "Se elimina el acceso sin borrar el presupuesto. Para restablecerlo se necesita una nueva invitación.",
+  budgetSharingChanged:
+    "Estos datos han cambiado. Cierra este diálogo y revisa los datos actuales antes de elegir de nuevo.",
+  budgetSharingInvitations: "Invitaciones pendientes",
+  budgetSharingInvitationsHelp:
+    "Una invitación ofrece acceso. No añade un miembro aceptado hasta que la persona destinataria acepte.",
+  budgetSharingInvite: "Invitar por correo",
+  budgetSharingEmail: "Correo de la persona destinataria",
+  budgetSharingOfferRole: "Permiso ofrecido",
+  budgetSharingReviewInvite: "Revisar invitación",
+  budgetSharingConfirmInvitation: "Confirmar cambio de invitación",
+  budgetSharingRecoverIssue: "Invitar a {{email}} con permiso de {{role}}.",
+  budgetSharingRecoverInvitationRole:
+    "Cambiar el permiso ofrecido en esta invitación a {{role}}.",
+  budgetSharingRecoverBind:
+    "Vincular esta invitación con la cuenta que usa actualmente el correo guardado de la persona destinataria.",
+  budgetSharingRecoverCancel: "Cancelar esta invitación.",
+  budgetSharingBind: "Vincular cuenta destinataria",
+  budgetSharingBindHelp:
+    "Una invitación sin cuenta vinculada sigue así hasta que confirmes esta acción. El acceso existente al presupuesto no cambia.",
+  budgetSharingCancelInvitation: "Cancelar invitación",
+  budgetSharingCancelHelp:
+    "La persona destinataria ya no podrá aceptar esta invitación. El acceso ya aceptado no cambia.",
+  budgetSharingRecipientLinked: "Cuenta destinataria vinculada",
+  budgetSharingRecipientUnlinked: "Cuenta destinataria sin vincular",
+  budgetSharingInvitationFrom: "Invitación de {{name}}",
+  budgetSharingVisibility: "Detalles del acceso",
+  budgetSharingVisibilityHelp:
+    "Elige si los demás miembros pueden ver la lista de miembros y las invitaciones pendientes.",
+  budgetSharingShowDetails: "Mostrar todos los detalles del acceso",
+  budgetSharingHideDetails: "Ocultar los detalles del acceso a otros miembros",
+  budgetSharingConfirmVisibility: "Confirmar visibilidad del acceso",
+  budgetSharingRecoverSettings:
+    "Comprobar el cambio original guardado en los ajustes del presupuesto.",
+  budgetSharingRecoveryTitle: "Solicitudes de acceso",
+  budgetSharingRecoveryHelp:
+    "Revisa las solicitudes guardadas de miembros e invitaciones, incluidos los presupuestos que ya no están en tu lista. Un reintento comprueba la solicitud original y no restablece un acceso eliminado después. Los cambios pendientes en los ajustes del presupuesto también se pueden comprobar en Presupuestos.",
+  budgetSharingRecoveryEmpty:
+    "No hay solicitudes guardadas de miembros o invitaciones.",
+  budgetSharingRecoveryCount: "Solicitudes guardadas: {{count}}",
+  budgetSharingRecoveryOpen: "Revisar solicitudes guardadas",
+  budgetSharingRecoveryMissing: "Presupuesto no disponible {{number}}",
+  budgetSharingRecoveryCheck: "Comprobar solicitudes guardadas",
   sharingResultItem: "{{name}}: {{status}}",
   invitationsTitle: "Invitaciones a presupuestos",
   invitationsHelp:

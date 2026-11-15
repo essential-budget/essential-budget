@@ -66,7 +66,13 @@ it("restores original unknown sharing intent after actual sign-out and sign-in w
     sharing.invitations.mutate(invitationRoleCommand),
   ).rejects.toMatchObject({ code: "transport_outcome_unknown" });
   expect(f.receipts.size).toBe(1);
+  const registry = f.controller.ready().budgetSharing;
+  expect(registry?.readRecovery()).toEqual({
+    budgets: [{ budgetId: id(20), requests: 1, recoveryError: false }],
+    recoveryError: false,
+  });
   await f.controller.signOut();
+  expect(() => registry?.readRecovery()).toThrow();
   expect(sharing.invitations.getSnapshot()).toMatchObject({
     closed: true,
     rows: [],

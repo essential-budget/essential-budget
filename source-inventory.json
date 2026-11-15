@@ -7950,5 +7950,57 @@
   "scripts/tests/budget-sharing-session.database.test.ts": {
     "kind": "test",
     "reason": "Disposable SQL proof for composed sharing, exact recovery, permission loss and last-owner protection."
+  },
+  "packages/platform/src/budget-sharing-recovery.ts": {
+    "kind": "effect",
+    "reason": "Scoped discovery of existing durable sharing journals without requiring current budget access."
+  },
+  "packages/platform/tests/budget-sharing-recovery.integration.test.ts": {
+    "kind": "test",
+    "reason": "Sharing recovery discovery, namespace isolation, malformed storage and captured lifetime regressions."
+  },
+  "apps/web/src/BudgetSharingBoundary.tsx": {
+    "kind": "component",
+    "reason": "Ionic/React sharing controls; separate component and browser tests"
+  },
+  "apps/web/src/BudgetMembersPanel.tsx": {
+    "kind": "component",
+    "reason": "Ionic/React sharing controls; separate component and browser tests"
+  },
+  "apps/web/src/BudgetInvitationsPanel.tsx": {
+    "kind": "component",
+    "reason": "Ionic/React sharing controls; separate component and browser tests"
+  },
+  "apps/web/src/BudgetSharingVisibility.tsx": {
+    "kind": "component",
+    "reason": "Ionic/React sharing controls; separate component and browser tests"
+  },
+  "apps/web/src/BudgetSharingPage.tsx": {
+    "kind": "component",
+    "reason": "Ionic/React sharing controls; separate component and browser tests"
+  },
+  "apps/web/src/BudgetSharingRequestsPage.tsx": {
+    "kind": "component",
+    "reason": "Ionic/React sharing controls; separate component and browser tests"
+  },
+  "apps/web/src/useSharingWrite.ts": {
+    "kind": "effect",
+    "reason": "Scoped React request lifecycle and committed mutation feedback"
+  },
+  "apps/web/tests/budget-sharing-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic public browser session sharing boundary"
+  },
+  "apps/web/tests/budget-sharing.component.test.tsx": {
+    "kind": "test",
+    "reason": "Sharing consent, authority, uncertainty and recovery component behavior"
+  },
+  "scripts/browser/budget-sharing.spec.ts": {
+    "kind": "test",
+    "reason": "Actual browser and disposable SQL sharing consent, recovery, visibility and navigation journeys"
+  },
+  "apps/web/tests/budget-sharing-lifetimes.component.test.tsx": {
+    "kind": "test",
+    "reason": "Actual browser lifetime retires private sharing forms and preserves original durable recovery"
   }
 }

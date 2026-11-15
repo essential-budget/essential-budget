@@ -25,6 +25,8 @@ import { AccountsPage } from "./AccountsPage.js";
 import { BudgetsPage } from "./BudgetsPage.js";
 import { GroupPage } from "./GroupPage.js";
 import { InvitationsPage } from "./InvitationsPage.js";
+import { BudgetSharingPage } from "./BudgetSharingPage.js";
+import { BudgetSharingRequestsPage } from "./BudgetSharingRequestsPage.js";
 
 function HomePage() {
   const { t } = useTranslation();
@@ -69,6 +71,16 @@ export function App({
             <Route exact path="/" component={HomePage} />
             <Route exact path="/groups" component={GroupPage} />
             <Route exact path="/invitations" component={InvitationsPage} />
+            <Route
+              exact
+              path="/sharing-requests"
+              component={BudgetSharingRequestsPage}
+            />
+            <Route
+              exact
+              path="/budgets/:budgetId/sharing"
+              component={BudgetSharingPage}
+            />
             <Route
               exact
               path="/budgets/:budgetId/accounts"

@@ -43,3 +43,47 @@ export function optimisticBudgetMembers(
   }
   return Object.freeze(rows);
 }
+
+/** Explain current member controls; the database independently authorizes every write. */
+export function budgetMemberActions(input: unknown, targetId: unknown) {
+  const roster = budgetMembersSnapshot(input),
+    id = uuidSchema.parse(targetId);
+  const actor = roster.members.find(
+      (member) => member.userId === roster.actorId,
+    )!,
+    target = roster.members.find((member) => member.userId === id);
+  const roleOptions: BudgetMember["role"][] = [];
+  let canRemove = false;
+  let reason:
+    | "unavailable"
+    | "not-owner"
+    | "co-owner"
+    | "last-owner"
+    | "inactive"
+    | null = null;
+  if (!target) reason = "unavailable";
+  else if (actor.role !== "owner") reason = "not-owner";
+  else if (target.role === "owner" && target.userId !== actor.userId)
+    reason = "co-owner";
+  else if (
+    target.role === "owner" &&
+    !roster.members.some(
+      (member) =>
+        member.userId !== target.userId &&
+        member.role === "owner" &&
+        member.active,
+    )
+  ) {
+    roleOptions.push("owner");
+    reason = "last-owner";
+  } else {
+    canRemove = true;
+    if (target.active) roleOptions.push("view", "edit", "owner");
+    else reason = "inactive";
+  }
+  return Object.freeze({
+    roleOptions: Object.freeze(roleOptions),
+    canRemove,
+    reason,
+  });
+}

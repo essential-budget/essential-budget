@@ -2253,3 +2253,13 @@ D1684 follow-up: the exact WebKit case passes twice in isolation in 11.7 seconds
 with unchanged runtime, assertions and deadlines. The original cause remains
 unconfirmed; retain the finding open. Evidence: `browser-home-isolated.log` and
 `second-verification.json` under `.local/device-settings/`.
+
+## D1773: WebKit header drag target lacks geometry during reload
+
+Found 2026-11-15 during budget sharing regression verification; cause unconfirmed.
+
+After all12 sharing journeys and17 static tasks pass, the repeated unchanged grid/toolbar suite passes17 cases but WebKit native header dragging stops because one measured target has no bounding box immediately after reload. The trace resolves both header locators as visible and the failure capture still shows Updating budgets. The same case passed the prior full run, and no link to the sharing change is established. Preserve the original trace and run unchanged isolated repetitions plus the complete regression suite; do not infer a runtime fix from nonreproduction.
+
+At that original failure, the fixture, deadlines and runtime were unchanged. Original evidence remains in `.local/budget-sharing-ui/budget-browser-regression-reviewed-results/`. Three unchanged isolated WebKit repetitions reproduce the same failure once, with two passes. After the bounded grid-readiness correction described below, three isolated repetitions and all eighteen regression cases pass. The original application cause remains unconfirmed; no runtime fix is claimed.
+
+Follow-up for D1773: Three unchanged isolated repetitions produce two passes and one identical failure. The fixture now waits for the loaded Personal group and both measured drag targets before its original mouse action. All width, ordering, reload and deadline assertions remain unchanged. This strengthens readiness for the modified grid; the underlying transient application/engine cause remains unconfirmed. Corrected verification passes all three isolated repetitions and all eighteen budget grid/toolbar cases. The original trace and failure remain retained.

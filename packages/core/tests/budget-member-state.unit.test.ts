@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   budgetMemberSubject,
+  budgetMemberActions,
   optimisticBudgetMembers,
 } from "../src/budget-member-state.js";
 import {
@@ -114,5 +115,82 @@ describe("member presentation and request resource policy", () => {
     expect(() =>
       optimisticBudgetMembers(input, [{ ...remove, requestId: "invalid" }]),
     ).toThrow();
+  });
+});
+
+describe("current member controls", () => {
+  it("allows an active ordinary member's roles and removal without modifying the input", () => {
+    const input = roster(),
+      before = structuredClone(input);
+    const result = budgetMemberActions(input, id(2));
+    expect(result).toEqual({
+      roleOptions: ["view", "edit", "owner"],
+      canRemove: true,
+      reason: null,
+    });
+    expect(input).toEqual(before);
+    expect(Object.isFrozen(input.members[0])).toBe(false);
+    expect(Object.isFrozen(result)).toBe(true);
+    expect(Object.isFrozen(result.roleOptions)).toBe(true);
+  });
+  it("protects another owner even when that account is inactive", () => {
+    const input = roster();
+    expect(budgetMemberActions(input, id(3))).toEqual({
+      roleOptions: [],
+      canRemove: false,
+      reason: "co-owner",
+    });
+    input.members[2]!.active = false;
+    expect(budgetMemberActions(input, id(3))).toEqual({
+      roleOptions: [],
+      canRemove: false,
+      reason: "co-owner",
+    });
+  });
+  it("allows self-demotion or self-removal while another active owner remains", () => {
+    expect(budgetMemberActions(roster(), id(1))).toEqual({
+      roleOptions: ["view", "edit", "owner"],
+      canRemove: true,
+      reason: null,
+    });
+  });
+  it("protects the last active owner without counting inactive owners or ordinary members", () => {
+    const input = roster();
+    input.members[2]!.active = false;
+    expect(budgetMemberActions(input, id(1))).toEqual({
+      roleOptions: ["owner"],
+      canRemove: false,
+      reason: "last-owner",
+    });
+    input.members = input.members.filter((member) => member.userId !== id(3));
+    expect(budgetMemberActions(input, id(1)).reason).toBe("last-owner");
+  });
+  it("permits removal but not role changes for an inactive ordinary member", () => {
+    const input = roster();
+    input.members[1]!.active = false;
+    expect(budgetMemberActions(input, id(2))).toEqual({
+      roleOptions: [],
+      canRemove: true,
+      reason: "inactive",
+    });
+  });
+  it("keeps a visible nonowner roster read-only", () => {
+    const input = roster();
+    input.actorId = id(2);
+    expect(budgetMemberActions(input, id(2))).toEqual({
+      roleOptions: [],
+      canRemove: false,
+      reason: "not-owner",
+    });
+    expect(budgetMemberActions(input, id(1)).reason).toBe("not-owner");
+  });
+  it("refuses missing targets and malformed snapshots or identities", () => {
+    expect(budgetMemberActions(roster(), id(9))).toEqual({
+      roleOptions: [],
+      canRemove: false,
+      reason: "unavailable",
+    });
+    expect(() => budgetMemberActions({}, id(1))).toThrow();
+    expect(() => budgetMemberActions(roster(), "invalid")).toThrow();
   });
 });

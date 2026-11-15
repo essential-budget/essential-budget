@@ -38,10 +38,10 @@ clientsClaim();
 registerRoute(
   new NavigationRoute(createHandlerBoundToURL("index.html"), {
     allowlist: [
-      /^\/(?:groups|invitations|budgets|preferences|user\/settings)?(?:\?.*)?$/,
+      /^\/(?:groups|invitations|sharing-requests|budgets|preferences|user\/settings)?(?:\?.*)?$/,
       plannerNavigationPattern,
       reportNavigationPattern,
-      /^\/budgets\/[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\/history(?:\?[^#]*)?$/,
+      /^\/budgets\/[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\/(?:history|sharing)(?:\?[^#]*)?$/,
     ],
   }),
 );

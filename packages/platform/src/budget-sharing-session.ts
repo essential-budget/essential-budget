@@ -1,3 +1,4 @@
+import { createBrowserBudgetSharingRecovery } from "./budget-sharing-recovery.js";
 import {
   sessionContextSchema,
   uuidSchema,
@@ -79,6 +80,11 @@ export function createBudgetSharingSession(input: {
       removeItem: source.removeItem.bind(source),
       clear: source.clear.bind(source),
     });
+  const recovery = createBrowserBudgetSharingRecovery(
+    storage,
+    projectReference,
+    context,
+  );
   const owners = new Map<
     string,
     {
@@ -161,6 +167,10 @@ export function createBudgetSharingSession(input: {
   parentLifetime.addEventListener("abort", dispose, { once: true });
   if (parentLifetime.aborted) dispose();
   return Object.freeze({
+    readRecovery() {
+      if (closed) throw platformError("cancelled");
+      return recovery.read();
+    },
     forBudget(raw: string) {
       if (closed) throw platformError("cancelled");
       const budgetId = uuidSchema.parse(raw);
