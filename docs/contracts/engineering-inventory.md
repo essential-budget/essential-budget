@@ -1,5 +1,17 @@
 # Engineering inventory
 
+## Partial bulk response ownership in 07.1
+
+One pure module validates immutable exact batch consent and produces ordered individual
+outcomes. The existing personal response owner runs groups of two through its scalar path,
+with active-batch deduplication, explicit unknown recovery and lifetime retirement. Thirty-four
+new pure units, nineteen bulk integrations and actual SQL mixed outcomes verify partial
+success without bulk blocking. The broad gate passes 2,315 platform cases, 3,786 units,
+315 pure files at four-metric 100%, 125 components, seventeen static/build tasks and twenty
+mutation smoke cases. D1735 corrects an omitted focused regression selector; original output
+is retained. SQL schema/catalogs, backup format, dependencies and frontend version are
+unchanged. See [executed evidence](../plans/migration/evidence/07.1-invitation-response-bulk.md).
+
 ## Scoped recipient response state in 07.1
 
 A pure exact-match removal helper joins the per-file coverage inventory. A personal effect

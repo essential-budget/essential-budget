@@ -1,4 +1,7 @@
 import {
+  budgetInvitationResponseBatchSchema,
+  budgetInvitationResponseBatchResult,
+  type BudgetInvitationResponseBatchResult,
   budgetInvitationResponseCommandSchema,
   budgetInvitationResponseReceiptSchema,
   matchesBudgetInvitationResponseReceipt,
@@ -85,6 +88,9 @@ export function createBudgetInvitationResponseSession(input: {
   let minimumRevision = 0,
     epoch = Symbol();
   let reading: Reading | undefined;
+  let batch:
+    | { key: string; promise: Promise<BudgetInvitationResponseBatchResult> }
+    | undefined;
   function active() {
     if (closed) throw platformError("cancelled");
   }
@@ -349,6 +355,7 @@ export function createBudgetInvitationResponseSession(input: {
     cleanup.clear();
     conflicts.clear();
     reading = undefined;
+    batch = undefined;
     error = null;
     refreshError = null;
     recoveryError = false;
@@ -357,6 +364,50 @@ export function createBudgetInvitationResponseSession(input: {
     for (const listener of listeners)
       events.removeEventListener("change", listener);
     listeners.clear();
+  }
+  function respond(raw: unknown): Promise<BudgetInvitationResponseReceipt> {
+    try {
+      recoverBeforeWrite();
+      const parsed = budgetInvitationResponseCommandSchema.safeParse(raw);
+      if (!parsed.success) throw platformError("invalid_input");
+      const command = Object.freeze(parsed.data),
+        previous = pending.get(command.requestId);
+      if (previous) {
+        if (JSON.stringify(previous.command) !== JSON.stringify(command))
+          throw platformError("invalid_input");
+        return (
+          previous.promise ??
+          Promise.reject(
+            platformError("transport_outcome_unknown", command.requestId),
+          )
+        );
+      }
+      if (
+        !inbox?.invitations.some(
+          (row) =>
+            row.budgetId === command.budgetId &&
+            row.id === command.invitationId,
+        )
+      )
+        throw platformError("denied");
+      if (
+        [...pending.values()].some(
+          (entry) => entry.command.invitationId === command.invitationId,
+        )
+      )
+        throw platformError("retry_later");
+      try {
+        journal.put(command);
+      } catch {
+        recoveryError = true;
+        publish();
+        throw platformError("retry_later");
+      }
+      conflicts.delete(command.requestId);
+      return dispatch({ command, status: "saving", optimistic: true });
+    } catch (failure) {
+      return Promise.reject(failure);
+    }
   }
   parentLifetime.addEventListener("abort", dispose, { once: true });
   if (parentLifetime.aborted) dispose();
@@ -377,46 +428,42 @@ export function createBudgetInvitationResponseSession(input: {
       recover();
       publish();
     },
-    respond(raw: unknown): Promise<BudgetInvitationResponseReceipt> {
+    respond,
+    respondMany(raw: unknown): Promise<BudgetInvitationResponseBatchResult> {
       try {
-        recoverBeforeWrite();
-        const parsed = budgetInvitationResponseCommandSchema.safeParse(raw);
+        active();
+        const parsed = budgetInvitationResponseBatchSchema.safeParse(raw);
         if (!parsed.success) throw platformError("invalid_input");
-        const command = Object.freeze(parsed.data),
-          previous = pending.get(command.requestId);
-        if (previous) {
-          if (JSON.stringify(previous.command) !== JSON.stringify(command))
-            throw platformError("invalid_input");
-          return (
-            previous.promise ??
-            Promise.reject(
-              platformError("transport_outcome_unknown", command.requestId),
-            )
-          );
+        const commands = parsed.data,
+          key = JSON.stringify(commands);
+        if (batch) {
+          if (batch.key !== key) throw platformError("retry_later");
+          return batch.promise;
         }
-        if (
-          !inbox?.invitations.some(
-            (row) =>
-              row.budgetId === command.budgetId &&
-              row.id === command.invitationId,
-          )
-        )
-          throw platformError("denied");
-        if (
-          [...pending.values()].some(
-            (entry) => entry.command.invitationId === command.invitationId,
-          )
-        )
-          throw platformError("retry_later");
-        try {
-          journal.put(command);
-        } catch {
-          recoveryError = true;
-          publish();
-          throw platformError("retry_later");
-        }
-        conflicts.delete(command.requestId);
-        return dispatch({ command, status: "saving", optimistic: true });
+        const promise = Promise.resolve()
+          .then(async () => {
+            const settlements: PromiseSettledResult<unknown>[] = [];
+            // Reconcile each bounded group before admitting the next current offer.
+            for (let offset = 0; offset < commands.length; offset += 2) {
+              const group = commands.slice(offset, offset + 2);
+              settlements.push(
+                ...(await Promise.allSettled(
+                  group.map((command) => respond(command)),
+                )),
+              );
+            }
+            return budgetInvitationResponseBatchResult(
+              commands,
+              settlements,
+              context.userId,
+            );
+          })
+          .finally(() => {
+            if (batch === operation) batch = undefined;
+          });
+        const operation = { key, promise };
+        batch = operation;
+        return promise;
       } catch (failure) {
         return Promise.reject(failure);
       }

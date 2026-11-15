@@ -1,5 +1,19 @@
 # Open defects
 
+## D1736: private block owner rereads caller-owned effect options
+
+Found 2026-11-14 during source review for actual sharing-session composition.
+`packages/platform/src/invitation-block-mutation-session.ts` captures detached context,
+but recovery, persistence and cleanup later access `input.journal` again. Replacing that
+caller-owned property or its methods after construction could redirect an existing owner's
+recovery or cleanup to different durable intent. The source also retains caller-owned data
+and parent-lifetime options rather than the captured-method pattern used by the newer
+recipient response owner. This is an unchanged boundary candidate, not a reproduced failure
+or an established unauthorized database write. Preserve the original source under
+`.local/invitation-response-bulk/`; investigate captured effect ports and lifetime with
+mutation/reentrancy tests under a separately scoped fix. Do not change this owner as part
+of bulk responses or treat the candidate as a website/PWA blocker.
+
 ## D1672: WebKit recovery does not reopen its dialog after a lost receipt
 
 The third encrypted recovery graph has seven passes and one WebKit English timeout.

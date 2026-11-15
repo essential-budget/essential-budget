@@ -7854,5 +7854,21 @@
   "packages/platform/tests/budget-invitation-response-session.integration.test.ts": {
     "kind": "test",
     "reason": "Personal response ownership, consent, persistence, uncertainty, cleanup, revisions, reentrancy and lifecycle verification."
+  },
+  "packages/core/src/budget-invitation-response-batch.ts": {
+    "kind": "pure",
+    "reason": "Exact immutable bulk response consent and ordered committed, failed and uncertain outcomes."
+  },
+  "packages/core/tests/budget-invitation-response-batch.unit.test.ts": {
+    "kind": "test",
+    "reason": "Batch consent boundaries, exact acknowledgement, uncertainty, cardinality and immutable partial results."
+  },
+  "packages/platform/tests/budget-invitation-response-batch-fixture.ts": {
+    "kind": "test",
+    "reason": "Synthetic independent pending offers and per-item committed response outcomes."
+  },
+  "packages/platform/tests/budget-invitation-response-batch.integration.test.ts": {
+    "kind": "test",
+    "reason": "Bounded bulk response groups, partial outcomes, explicit recovery, concurrent submission and lifetime retirement."
   }
 }

@@ -3,7 +3,7 @@
 Status: verified 07.1 recipient and sharing reads, owner issuance/role/binding and
 cancellation, private blocks, and their transport/scoped state dependencies. Recipient
 accept/decline with optional private blocking now has verified core, hosted SQL, transport
-and a personal durable journal with scoped response state. Bulk partial outcomes, delivery, actual lifetime/
+and a personal durable journal with scoped response state and partial bulk outcomes. Delivery, actual lifetime/
 realtime composition, retained UI and remaining sharing/identity workflows stay pending.
 See [response evidence](../plans/migration/evidence/07.1-invitation-response.md).
 
@@ -701,7 +701,7 @@ block policy remains untouched. These checks establish current migrated-schema b
 not compatibility with older schemas that reject newly permitted text values.
 
 Response transport, a personal durable journal and scoped write state are verified below.
-Retained translated UI and per-item partial bulk responses remain next. The retained bulk action has no block
+Per-item partial bulk responses are verified below; retained translated UI remains next. The retained bulk action has no block
 option. Invalid or expired notice dismissal requires its own authorized inbox behavior;
 this response command cannot mutate arbitrary notifications. No whole sharing acceptance
 row advances. See [executed evidence](../plans/migration/evidence/07.1-invitation-response.md).
@@ -736,8 +736,7 @@ survive. This establishes transport and durable intent, not a mounted response w
 See [executed evidence](../plans/migration/evidence/07.1-invitation-response-platform.md).
 
 The personal reader, mutation pipeline and journal are now composed by the scoped owner
-below. Retained bulk actions still require individual commands and partial results, without
-bulk blocking. Actual translated UI, delivery and remaining 07.1 lifecycle stay pending.
+below. Bulk actions use individual commands and partial results, without bulk blocking. Actual translated UI, delivery and remaining 07.1 lifecycle stay pending.
 
 ## Scoped recipient response state
 
@@ -776,7 +775,45 @@ recreated, and recipient history stays intact. These checks do not claim mounted
 lifecycle/realtime behavior or actual hosted HTTP. See
 [executed evidence](../plans/migration/evidence/07.1-invitation-response-state.md).
 
-Next implement per-item partial bulk outcomes without bulk blocking, then actual translated
-UI and lifetime/invalidation wiring. Delivery, Personal/Shared, copied single-use joins and
+Per-item partial bulk outcomes are verified below. Actual translated UI and lifetime/
+invalidation wiring remain next. Delivery, Personal/Shared, copied single-use joins and
 reset/recovery remain required. Existing encrypted backups stay available after live deletion;
 private blocks remain live destination policy outside portable recovery.
+
+## Partial bulk recipient responses
+
+The retained bulk choices are accept all and decline all, with confirmation before declining.
+They have no bulk block option. `budgetInvitationResponseBatchSchema` parses, detaches and
+freezes the entire ordered command list before effects. It requires one action, no blocking,
+unique request IDs and unique invitation IDs, retaining each offered role/version and budget.
+Empty lists return empty results; there is no commercial item quota. Input never includes
+notification selectors. Stale notice dismissal remains a separate authorized concern.
+
+The personal owner's `respondMany` installs batch ownership before dispatch or reentrant
+observation. Identical active batches share their promise; different active batches refuse.
+Groups of two call the existing scalar response path and settle before the next group, so
+current authorized reads can reconcile between groups. This bounds concurrent effects without
+inventing a second SQL implementation, journal or all-or-nothing batch transaction. Each item
+retains the same durable-before-dispatch, collision, current-inbox and exact-consent rules.
+
+`budgetInvitationResponseBatchResult` preserves input order and independently binds each
+successful receipt to the original command and current actor. It returns immutable items and
+separate succeeded, failed and uncertain counts. Malformed/inexact acknowledgements and
+untrusted thrown diagnostics remain uncertain with sanitized request-correlated errors.
+Known successes stay successful if another item fails or later read/cleanup/lifetime work
+fails. Only queued undispatched work is cancelled on retirement; dispatched uncertainty keeps
+its durable original intent. No failed or uncertain item is marked accepted/declined because
+another item succeeds. Repeating a batch with recovered uncertainty does not dispatch it;
+explicit single-item retry reconciles the original request.
+
+Actual SQL mixed-outcome verification returns two known successes, two failures and one
+uncertainty across five offers. The third acceptance committed but its reply was lost, so the
+database correctly contains three grants, receipts and audits. Replacing the owner and
+retrying only that original request adds no grant, receipt or audit; the stale-role offer
+remains current. This verifies per-item state/SQL, not mounted bulk UI or hosted HTTP. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-response-bulk.md).
+
+Next compose actual browser-session lifetime and personal/budget invalidation, then retained
+translated sharing and recipient UI. Delivery, Personal/Shared, copied single-use joins and
+reset/recovery remain required. Retained encrypted backups survive live deletion; private
+blocks stay destination policy outside portable recovery.

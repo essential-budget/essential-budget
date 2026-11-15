@@ -24247,3 +24247,21 @@ assertions. Original fixture and failed root type output remain in
 `.local/invitation-response-platform/`. No passing SQL recovery evidence is claimed yet.
 
 Resolution, 2026-11-14: The SQL fixture now explicitly requires each recovered command before the typed replay call; an empty journal fails with a synthetic fixture error, without a non-null assertion or weakened recovery expectation. The corrected graph passes all five build/type tasks, 57 focused units, 45 adapter/journal cases and 97 actual SQL cases, including the lost-reply recovery scenarios. No runtime implementation is changed to make these fixture checks pass. Original sources and failed logs remain in `.local/invitation-response-platform/`; broad and final verification remain required before commit.
+
+## D1735: bulk focused graph omits its existing optimism regression file
+
+Found 2026-11-14 while reviewing the first bulk response graph's actual test counts.
+All commands exit successfully, but the unit run reports only 34 new cases in one file.
+A broad controller-path replacement also changed the existing optimism test selector to
+a nonexistent filename, and the runner accepts the remaining matching file. The intended
+eleven existing optimism cases did not execute in this focused run. Preserve the original
+controller and outputs in `.local/invitation-response-bulk/`; correct the exact selector
+and verify both file names and the 45-case total before claiming that focused scope.
+No runtime defect or two-file focused pass is inferred from the original green exit.
+
+Resolution, 2026-11-14: the corrected controller names the real existing optimism test,
+and review verifies both executed file names and all 45 cases. All five build/type tasks,
+75 focused platform cases and 97 SQL cases also pass. Production assertions, test discovery
+and runtime behavior remain unchanged by this selector correction. The original controller
+and incomplete green output are retained in `.local/invitation-response-bulk/`; broad and
+final verification remain required before commit.

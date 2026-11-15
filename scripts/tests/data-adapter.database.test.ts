@@ -1,6 +1,7 @@
 import {
   budgetInvitationResponseCommandSchema,
   budgetInvitationResponseReceiptSchema,
+  type BudgetInvitationResponseCommand,
 } from "../../packages/core/src/budget-invitation-response.js";
 import { budgetInvitationIssueReceiptSchema } from "../../packages/core/src/budget-invitation-issue.js";
 import { createBudgetInvitationResponseSession } from "../../packages/platform/src/budget-invitation-response-session.js";
@@ -4204,6 +4205,138 @@ it("runs every shared data method against actual committed SQL and independent f
         receipts: 2,
         audits: ["accept", "decline"],
       });
+    } finally {
+      owner.dispose();
+      lifetime.abort();
+    }
+  }
+  {
+    const commands: BudgetInvitationResponseCommand[] = [];
+    for (let index = 0; index < 5; index += 1) {
+      const budgetId = id(29000 + index);
+      await database.sql(`INSERT INTO public.budgets(id,name,currency) VALUES('${budgetId}','Synthetic bulk response ${index}','USD');
+        INSERT INTO public.scope_revisions(kind,id) VALUES('budget','${budgetId}');
+        INSERT INTO public.budget_access(budget_id,user_id,role) VALUES('${budgetId}','${id(4)}','owner');`);
+      const output = await database.sql(`\\set QUIET on
+        BEGIN;${claims(4)}SELECT public.fn_budget_invitation_issue(${json({ command: "budget-invitation.issue", requestId: id(29200 + index), budgetId, email: "recipient-response@example.invalid", role: index === 1 || index === 2 ? "edit" : "view" })});COMMIT;`);
+      const issued = budgetInvitationIssueReceiptSchema.parse(
+        JSON.parse(output.split("\n").at(-1) ?? ""),
+      );
+      commands.push(
+        budgetInvitationResponseCommandSchema.parse({
+          command: "budget-invitation.respond",
+          requestId: id(29300 + index),
+          budgetId,
+          invitationId: issued.invitationId,
+          expectedVersion: 1,
+          expectedRole: index === 2 ? "edit" : "view",
+          action: "accept",
+          blockInviter: false,
+        }),
+      );
+    }
+    const first = commands[0],
+      stale = commands[1],
+      unknown = commands[2],
+      fourth = commands[3],
+      cancelled = commands[4];
+    if (!first || !stale || !unknown || !fourth || !cancelled)
+      throw new Error("Synthetic bulk command missing");
+    const storage = memoryStorage(),
+      reference = "a".repeat(20);
+    const journal = createBrowserBudgetInvitationResponseJournal(
+      storage,
+      reference,
+      session,
+    );
+    let lifetime = new AbortController();
+    const createOwner = () =>
+      createBudgetInvitationResponseSession({
+        context: session,
+        lifetime: lifetime.signal,
+        data: adapter,
+        journal,
+      });
+    let owner = createOwner();
+    try {
+      await owner.refresh();
+      await database.sql(
+        `BEGIN;${claims(4)}SELECT public.fn_budget_invitation_cancel(${json({ command: "budget-invitation.cancel", requestId: id(29400), budgetId: cancelled.budgetId, invitationId: cancelled.invitationId, expectedVersion: 1 })});COMMIT;`,
+      );
+      lostInvitationReplies.add(unknown.requestId);
+      const result = await owner.respondMany(commands);
+      expect(result).toMatchObject({ succeeded: 2, failed: 2, uncertain: 1 });
+      expect(result.items.map((item) => item.status)).toEqual([
+        "committed",
+        "failed",
+        "uncertain",
+        "committed",
+        "failed",
+      ]);
+      expect(result.items[1]).toMatchObject({
+        command: stale,
+        error: { code: "version_conflict" },
+      });
+      expect(result.items[4]).toMatchObject({
+        command: cancelled,
+        error: { code: "denied" },
+      });
+      expect(journal.read()).toEqual([unknown]);
+      expect(
+        owner
+          .getSnapshot()
+          .rows.filter((row) =>
+            commands.some((command) => command.budgetId === row.budgetId),
+          ),
+      ).toMatchObject([{ id: stale.invitationId, role: "edit", version: 1 }]);
+      const before = await database.sql(`SELECT jsonb_build_object(
+        'grants',(SELECT jsonb_agg(jsonb_build_array(budget_id,role,version) ORDER BY budget_id) FROM public.budget_access WHERE user_id='${id(1)}' AND budget_id IN (${commands.map((command) => `'${command.budgetId}'`).join(",")})),
+        'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE actor_id='${id(1)}' AND request_id IN (${commands.map((command) => `'${command.requestId}'`).join(",")})),
+        'audits',(SELECT count(*) FROM public.access_audit WHERE action='accept' AND budget_id IN (${commands.map((command) => `'${command.budgetId}'`).join(",")})));`);
+      expect(JSON.parse(before)).toEqual({
+        grants: [
+          [first.budgetId, "view", 1],
+          [unknown.budgetId, "edit", 1],
+          [fourth.budgetId, "view", 1],
+        ],
+        receipts: 3,
+        audits: 3,
+      });
+      owner.dispose();
+      lifetime.abort();
+      lifetime = new AbortController();
+      owner = createOwner();
+      expect(owner.getSnapshot().pending).toMatchObject([
+        { command: unknown, status: "uncertain" },
+      ]);
+      await owner.refresh();
+      const recovered = await owner.retry(unknown.requestId);
+      expect(recovered).toMatchObject({
+        requestId: unknown.requestId,
+        invitationId: unknown.invitationId,
+        action: "accept",
+        role: "edit",
+        memberVersion: 1,
+      });
+      expect(journal.read()).toEqual([]);
+      expect(
+        owner
+          .getSnapshot()
+          .rows.filter((row) =>
+            commands.some((command) => command.budgetId === row.budgetId),
+          ),
+      ).toMatchObject([{ id: stale.invitationId, role: "edit", version: 1 }]);
+      expect(
+        await database.sql(
+          `SELECT count(*) FROM public.mutation_receipts WHERE actor_id='${id(1)}' AND request_id IN (${commands.map((command) => `'${command.requestId}'`).join(",")});`,
+        ),
+      ).toBe("3");
+      expect(
+        await database.sql(
+          `SELECT count(*) FROM public.access_audit WHERE action='accept' AND budget_id IN (${commands.map((command) => `'${command.budgetId}'`).join(",")});`,
+        ),
+      ).toBe("3");
+      expect(result.items[2]?.status).toBe("uncertain");
     } finally {
       owner.dispose();
       lifetime.abort();

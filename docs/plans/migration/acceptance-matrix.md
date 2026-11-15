@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [partial bulk response dependency](evidence/07.1-invitation-response-bulk.md)
+now validates exact consent before dispatch, processes bounded groups through the existing
+response owner and reports ordered committed, failed and uncertain results. Real SQL mixed
+outcomes preserve current offers and recover only the original lost reply. **97 SQL cases/two
+files**, **2,315 platform cases**, **3,786 units**, **315 pure files at four-metric 100%**,
+125 components, seventeen static/build tasks and twenty mutation smoke cases pass. D1735
+closes with its original omitted test selector retained. Versions remain **0.0.141 / 0185 /
+0186**, backup content version 3 unchanged. **07.1 remains active** for actual application
+lifetime/invalidation wiring, retained UI, delivery and remaining identity lifecycle.
+No whole acceptance row advances; GCP/deferred desktop remain nonblocking.
+
 The [scoped recipient response dependency](evidence/07.1-invitation-response-state.md)
 now owns exact optimistic removal, durable personal recovery and current-inbox reconciliation.
 Real SQL replaces the owner after lost replies, preserves uncertainty through session expiry,

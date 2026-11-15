@@ -1,5 +1,18 @@
 # Database and platform data boundary
 
+## Partial bulk recipient outcomes in 07.1
+
+The response owner's `respondMany` uses individual authenticated transactions through the
+same scalar mutation path. All original consent is validated and frozen before effects;
+blocking, duplicate requests/targets and mixed actions refuse. Bounded groups reconcile
+before admitting later offers. Ordered results bind exact receipts and distinguish known
+success, confirmed refusal and uncertainty. Durable unknown requests need explicit original
+single-item retry. Lifetime retirement cancels queued items while preserving known commits
+and dispatched uncertainty. No batch SQL, second journal or whole-batch atomicity is added.
+See the [contract](budget-invitations.md#partial-bulk-recipient-responses) and
+[evidence](../plans/migration/evidence/07.1-invitation-response-bulk.md).
+Actual application lifetime/invalidation and retained translated UI remain pending.
+
 ## Scoped recipient response state in 07.1
 
 `createBudgetInvitationResponseSession` captures personal context, lifetime and effect ports;

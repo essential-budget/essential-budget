@@ -1,5 +1,52 @@
 # Migration session checkpoint
 
+## 07.1 partial bulk responses verified; actual sharing composition next (2026-11-14)
+
+Based on **85a9dd5b**, branch **feature/schedule-timing**. Active phase remains
+**07.1 sharing and identity lifecycle**. Versions **0.0.141 / 0185 / 0186**, backup
+content version 3 unchanged. [Executed evidence](evidence/07.1-invitation-response-bulk.md)
+records 97 SQL cases/two files, 2,315 platform cases, 3,786 units, 315 pure files at
+four-metric 100%, 125 components, seventeen static/build tasks and twenty mutation smoke
+cases. D1735 closes after correcting and verifying the omitted regression selector; its
+original green-but-incomplete focused output remains retained. D1736 records an unchanged private-block effect-option capture candidate; D1684, D1672 and
+D1605/D1437 remain open. Next unused ID is **D1737**. No whole acceptance row advances.
+
+**Exact next action:** compose the verified sharing capabilities into the actual browser
+session. Inspect `browser-session.ts`, personal/budget convergence, teardown and existing
+browser-session integration fixtures before editing. Add owned recipient responses and
+private blocks plus budget-scoped member/invitation management behind the platform boundary.
+Reuse shared read batching, captured context/lifetime, storage journals and current capability
+checks. Personal revision changes refresh inbox/block state; budget changes refresh current
+members/invitations and permission. Account, group, bootstrap authority loss and budget
+revocation must dispose or invalidate every affected owner without erasing durable recovery.
+Do not weaken ready-session prerequisites or confuse optional read errors with permission
+loss. Verify mounted lifetime/invalidation behavior, then add retained translated sharing
+and pending-invitation UI with StandardModalLayout and advance the frontend version.
+
+`respondMany` validates and freezes all original commands before effects, requires one action,
+refuses blocking and duplicate request/target IDs, and has no commercial item quota. Groups
+of two use the unchanged scalar response path and reconcile before the next group. Same
+active batch shares its promise; different simultaneous batches refuse. Results preserve
+input order and exact receipt/current-actor binding, with separate committed/failed/uncertain
+counts and safe per-item request-correlated errors. Known commits survive later cleanup,
+read or lifetime failure. Queued retirement is cancelled; dispatched uncertainty stays durable.
+Neither repeated bulk submission nor reconstruction automatically resends unknown intent;
+explicit original single-item retry remains the recovery path.
+
+Actual SQL creates five independent offers, changes one role consent, cancels another and
+loses one committed reply. It reports two known successes, two failures and one uncertainty,
+while SQL has exactly three grants, receipts and audits. A replacement owner recovers only
+the uncertain original request without another receipt/audit or changing the remaining offer.
+This is disposable SQL/state evidence, not actual hosted HTTP or mounted bulk UI.
+
+Continue actual lifetime/realtime wiring, retained UI, delivery, Personal/Shared transitions,
+copied expiring single-use joins, optional email and separate reset/recovery. Stale notice
+dismissal stays a separate authorized inbox concern. Retain encrypted backups after live
+deletion; private blocks stay destination identity policy. Continue website/PWA without
+renewed approval. Docker capacity is restored; GCP/deferred desktop are nonblocking. Private
+evidence uses `.local/invitation-response-bulk/`. Serialize edits and graphs, verify actual
+file counts and exits, bind coverage immediately and retire one-shot controllers after commit.
+
 ## 07.1 recipient response state verified; partial bulk outcomes next (2026-11-14)
 
 Based on **a567824d**, branch **feature/schedule-timing**. Active phase remains
