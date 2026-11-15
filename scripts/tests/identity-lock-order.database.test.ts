@@ -45,7 +45,9 @@ describe.each(["local", "hosted"] as const)(
           const expectedLocks = [
             "public.budget_access.tr_budget_access_00_lock",
             "public.instance_members.tr_instance_members_00_lock",
+            "public.invitation_blocks.tr_invitation_blocks_00_lock",
             "public.users.tr_users_00_lock",
+            "public.users.tr_users_01_email_lock",
             "public.budgets.tr_budgets_00_lock",
             "public.file_objects.tr_file_objects_00_lock",
             ...[
@@ -69,6 +71,7 @@ describe.each(["local", "hosted"] as const)(
             ...(mode === "hosted"
               ? [
                   "auth.users.tr_auth_users_00_lock",
+                  "auth.users.tr_auth_users_01_email_lock",
                   "auth.sessions.tr_auth_sessions_00_lock",
                   "public.user_settings.tr_user_settings_00_lock",
                   "public.notification_preferences.tr_notification_preferences_00_lock",

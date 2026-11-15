@@ -54,6 +54,14 @@ describe("budget-scoped pending sharing invitation contracts", () => {
         }).role,
       ).toBe(role);
   });
+  it("accepts explicit nonexpiring named intent without inventing a deadline", () => {
+    expect(
+      budgetSharingInvitationSchema.parse({
+        ...result().invitations[0],
+        expiresAt: null,
+      }).expiresAt,
+    ).toBeNull();
+  });
   it.each(["view", "edit"])(
     "requires saved full visibility for %s readers",
     (permission) => {

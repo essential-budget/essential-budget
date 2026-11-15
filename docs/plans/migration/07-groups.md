@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [named invitation issuance dependency](evidence/07.1-invitation-issue.md) now
+separates named intent from expiring join links, preserves explicit recipient identity
+and accepted grants, and commits private notice suppression with exact receipts.
+**474 SQL cases/sixteen files**, **2,020 platform cases**, **3,632 units**, **310 pure
+files at four-metric 100%**, 125 components, seventeen static/build tasks and twenty
+mutation smoke cases pass. D1724-D1725 close with original findings retained.
+Versions are **0.0.141 / 0182 / 0183**, backup content version 3 unchanged.
+**07.1 remains active** for command transport/state/UI, explicit recipient binding,
+responses, delivery and remaining sharing/identity lifecycle. No whole acceptance row
+advances; GCP/deferred desktop remain nonblocking.
+
 The [pending invitation role dependency](evidence/07.1-invitation-role.md) now
 records exact versioned role intent with current owner authorization, private delivery
 suppression and accepted-grant separation. **266 SQL cases/seven files**, **2,020

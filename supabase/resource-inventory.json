@@ -2135,6 +2135,11 @@
       "name": "public.fn_budget_invitation_role_set",
       "test": "scripts/tests/budget-invitation-role.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_budget_invitation_issue",
+      "test": "scripts/tests/budget-invitation-issue.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

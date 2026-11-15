@@ -1097,12 +1097,12 @@ export type Database = {
       };
       invitations: {
         id: string;
-        token_digest: string;
+        token_digest: string | null;
         budget_id: string | null;
         budget_role: string | null;
         created_by: string;
         accepted_by: string | null;
-        expires_at: string;
+        expires_at: string | null;
         accepted_at: string | null;
         revoked_at: string | null;
         created_at: string;
@@ -1110,6 +1110,7 @@ export type Database = {
         recipient_id: string | null;
         recipient_email: string | null;
         declined_at: string | null;
+        invitation_kind: string;
       };
       job_attempts: {
         job_id: string;

@@ -426,3 +426,70 @@ intent, but must never reset independent accepted grants. New issuance must hand
 duplicate email ambiguity without arbitrary identity selection or automatic email
 rebinding, and must not provision Auth or instance membership under budget-owner
 authority. The issuance contract/storage implementation is the next dependency.
+
+## Named invitation issuance
+
+`public.fn_budget_invitation_issue` accepts `budget-invitation.issue`, request ID,
+budget ID, email and view/edit/owner role. Email is trimmed, case-folded and validated
+within the existing 254-character input boundary. Current active Auth/session,
+instance membership and budget ownership are required inside identity serialization,
+including for exact historical replay. Instance administration gives no owner bypass.
+The caller cannot supply recipient identity, actor, token, expiry or block status.
+
+Shared 0182 adds explicit `invitation_kind`. Existing rows remain `join-link` and
+require a token digest and expiry. `named` rows require budget/target email and have
+no token digest. New issuance sets no expiry; a retained explicit named expiry remains
+valid only after creation. No fixed TTL or expiry on issuer ownership loss is inferred.
+Both core read rows now accept nullable expiry. Recipient eligibility and unblock
+recovery include null or future expiry; owner management still includes expired
+pending rows. Copied expiring single-use joins remain a distinct subsequent flow.
+
+Public identity insertion/email updates and Auth email updates acquire the shared
+identity lock before row locks. A nonunique case-folded email index supports a lookup
+bounded to two matches. No match creates explicit unbound intent; multiple matches
+and self-invitation are refused. No Auth account or instance membership is provisioned.
+An already accepted member must use the separate member-role workflow. Financial data,
+accepted grants, budget version, explicit Personal/Shared state, selection and sorting
+are unchanged.
+
+A same-email, same-role named pending invitation returns its existing identity,
+version, creation time, expiry, original issuer and recipient binding as duplicate
+success, without another notice or audit. A different role conflicts and requires the
+current expected-version role command. Email ownership changes never move a bound
+invitation to another account; an existing bound target under a different pending
+email also conflicts. An unbound invitation remains unbound if a matching account
+appears later. Explicit authorized recipient binding remains required before that
+identity can receive or respond to the invitation; group joining and signup authority
+stay separate.
+
+Declined/revoked history remains intact; later issuance creates a new invitation ID.
+Accepted history never resets a current grant. Partial uniqueness guards apply to
+active named budget/email and budget/bound-recipient pairs. Exact same-request replay
+returns the original receipt without recreating prior intent, even after re-invitation
+or target deletion, but current owner/session/instance authority remains mandatory.
+Every fresh request, including duplicate success, records a positive budget revision
+and a personal invalidation for the retained recipient or acting owner when unbound.
+
+Only newly created intent receives an invite audit and at most one typed in-app notice
+with permanent dedup. A recipient block against the issuer suppresses that notice;
+response shape and revision behavior reveal no block status. Recipient reads retain
+pending intent, consistent with the retained reference. Unblock can recover a never-
+created notice for a nonexpiring invitation. Duplicate issuance never recreates deleted
+notices or bypasses dedup. Outbound email/push delivery remains a separate worker
+integration that must recheck live authority; this function dispatches no delivery.
+
+Strict core receipts bind actor/request/budget/email/role and distinguish new identity
+from existing pending intent. New receipts require invitation version one and null
+expiry. All validation, uniqueness, overflow and authorization failures roll back
+invitation, notice, audit, hint and receipt together. Direct client DML and anonymous/
+service execution stay closed. Hosted 0183 updates the exact complete-schema guard;
+portable inventory still excludes invitations as access grants, with all changed
+columns explicit. Backup content version 3 and portable row serializers are unchanged.
+Actual capture excludes named intent, and restore publication preserves destination
+invitations without granting access to restored budgets. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-issue.md).
+
+Issuance and pending-role transport, durable state and retained UI remain subsequent.
+Explicit unbound-recipient binding, acceptance/decline with private blocking, bulk
+responses, delivery, Personal/Shared transitions and closed no-email join/reset/recovery
+flows remain required before 07.1 completion.

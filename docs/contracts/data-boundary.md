@@ -1,5 +1,19 @@
 # Database and platform data boundary
 
+## Named invitation identity in 07.1
+
+`fn_budget_invitation_issue` creates pending intent only. Current owner authorization,
+explicit unique recipient lookup, private notice suppression, audit, invalidation and
+receipt commit together. Indexed lookup reads at most two matching identities;
+ambiguity never chooses an account. Public/Auth email writes take the shared identity
+lock before row locks. Same-role duplicate intent preserves its original binding;
+changed roles require a versioned edit. Unknown identities remain explicitly unbound
+and do not authorize signup, instance membership or accepted access. Named expiry is
+nullable; token joins retain required expiry. Portable recovery excludes both kinds
+and preserves existing destination invitation identity. See
+[contract](budget-invitations.md#named-invitation-issuance) and
+[evidence](../plans/migration/evidence/07.1-invitation-issue.md).
+
 ## Pending invitation role commands in 07.1
 
 `fn_budget_invitation_role_set` updates pending intent independently of accepted

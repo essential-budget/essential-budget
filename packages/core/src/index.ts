@@ -340,3 +340,11 @@ export {
   type BudgetInvitationRoleCommand,
   type BudgetInvitationRoleReceipt,
 } from "./budget-invitation-role.js";
+
+export {
+  budgetInvitationIssueCommandSchema,
+  budgetInvitationIssueReceiptSchema,
+  matchesBudgetInvitationIssueReceipt,
+  type BudgetInvitationIssueCommand,
+  type BudgetInvitationIssueReceipt,
+} from "./budget-invitation-issue.js";

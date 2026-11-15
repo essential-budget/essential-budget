@@ -46,6 +46,14 @@ describe("recipient pending budget invitation contracts", () => {
         }).role,
       ).toBe(role);
   });
+  it("accepts explicit nonexpiring named intent without inventing a deadline", () => {
+    expect(
+      pendingBudgetInvitationSchema.parse({
+        ...result().invitations[0],
+        expiresAt: null,
+      }).expiresAt,
+    ).toBeNull();
+  });
   it.each([
     null,
     [],

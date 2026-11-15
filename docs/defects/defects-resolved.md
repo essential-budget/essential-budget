@@ -24102,3 +24102,31 @@ behavior defect is indicated; unchanged local and additive hosted output must be
 
 Resolution (2026-11-14): The final controller regenerates actual local and hosted catalogs before the seven-file SQL gate. The new hosted function is the only generated addition; the local catalog is unchanged. All 266 cases then pass. Original evidence remains under
 `.local/invitation-role/`. See [executed evidence](../plans/migration/evidence/07.1-invitation-role.md).
+
+## D1724: Lock-order expectation omits the installed invitation-block guard
+
+Found 2026-11-14 in the expanded named-issuance SQL gate. Fifteen files and 466 cases
+pass; all eight cases in the identity lock-order file fail its exact trigger-list
+assertion before reaching their synchronization barriers. The only unexpected row is
+`public.invitation_blocks.tr_invitation_blocks_00_lock`, installed by migration 0179
+before this dependency. The newly added email guards are already expected. Preserve
+the failed log and original test, include the missing installed guard in the exact
+list, and rerun all eight real lock-order cases without weakening their assertions.
+No runtime SQL change is indicated.
+
+Resolution (2026-11-14): The exact lock inventory now includes the previously installed invitation-block guard. All eight real barrier cases pass with unchanged synchronization assertions, and the final sixteen-file SQL gate passes. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-issue.md); private records
+use `.local/invitation-issue/`.
+
+## D1725: New recipient lookup aggregates every ambiguous email match
+
+Found 2026-11-14 while reviewing named issuance. The initial lookup counts and
+aggregates every matching user ID even though the decision needs only zero, one,
+or more than one match, and no case-folded email index exists. Retain the original
+migration sources. Bound the lookup to two matches and add a nonunique expression
+index; preserve ambiguity refusal and identity serialization. This is a proactive
+bounded-work review finding, not an observed incorrect recipient binding.
+
+Resolution (2026-11-14): The recipient lookup now considers at most two matching IDs and uses a nonunique lower-email index. Ambiguity still fails before any binding. The final 474-case SQL gate passes on the bounded implementation; original migration sources and manifest remain retained. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-issue.md); private records
+use `.local/invitation-issue/`.

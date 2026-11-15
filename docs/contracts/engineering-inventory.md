@@ -1,5 +1,19 @@
 # Engineering inventory
 
+## Phase 07.1 named invitation issuance
+
+Shared 0182 distinguishes named and join-link storage, adds pending identity/email
+uniqueness and serializes indexed email lookup with public identity writes. Hosted
+0183 serializes Auth email changes, updates null-expiry read/unblock eligibility,
+binds the complete recovery schema and adds strict current-owner issuance. Both actual
+catalogs are regenerated. Five classified additions bring the inventory to **1,935
+files**, with **310 pure files** at per-file four-metric 100% across **3,632 units**.
+**474 SQL cases/sixteen files**, 2,020 platform cases, 125 components, seventeen
+static/build tasks and twenty mutation smoke cases pass. Excluded invitation columns
+change without changing portable row serializers or backup content version 3.
+Frontend version stays 0.0.141; no UI or dependency change occurs. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-issue.md).
+
 ## Phase 07.1 pending invitation role intent
 
 Strict core role commands and receipts bind actor, request, budget, invitation,

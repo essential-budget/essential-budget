@@ -7718,5 +7718,25 @@
   "supabase/migrations/0181_budget_invitation_role.sql": {
     "kind": "effect",
     "reason": "Current-owner pending invitation pending role intent with atomic audit, notification retirement and exact receipt replay."
+  },
+  "packages/core/src/budget-invitation-issue.ts": {
+    "kind": "pure",
+    "reason": "Strict pending invitation named issuance command, historical receipt and exact acknowledgement binding."
+  },
+  "packages/core/tests/budget-invitation-issue.unit.test.ts": {
+    "kind": "test",
+    "reason": "Cancellation trust-boundary validation and exact identity/version receipt matching."
+  },
+  "scripts/tests/budget-invitation-issue.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual SQL named issuance isolation, lifecycle, replay, rollback and synchronized concurrency verification."
+  },
+  "supabase/migrations/0182_named_invitations.sql": {
+    "kind": "effect",
+    "reason": "Append-only SQL invitation storage or authenticated recipient read boundary"
+  },
+  "supabase/migrations/0183_named_invitation_commands.sql": {
+    "kind": "effect",
+    "reason": "Current-owner pending invitation named issuance with atomic audit, notification retirement and exact receipt replay."
   }
 }

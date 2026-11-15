@@ -813,19 +813,20 @@
       "scope": "excluded",
       "columns": {
         "id": "uuid",
-        "token_digest": "text",
+        "token_digest": "text?",
         "budget_id": "uuid?",
         "budget_role": "text?",
         "created_by": "uuid",
         "accepted_by": "uuid?",
-        "expires_at": "timestamptz",
+        "expires_at": "timestamptz?",
         "accepted_at": "timestamptz?",
         "revoked_at": "timestamptz?",
         "created_at": "timestamptz",
         "version": "int8",
         "recipient_id": "uuid?",
         "recipient_email": "text?",
-        "declined_at": "timestamptz?"
+        "declined_at": "timestamptz?",
+        "invitation_kind": "text"
       },
       "reason": "access-grants"
     },

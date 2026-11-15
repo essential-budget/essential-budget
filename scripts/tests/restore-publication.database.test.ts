@@ -50,6 +50,17 @@ describe("atomic private restore publication", () => {
     ).toBe("t|2|1");
   });
 
+  it("preserves destination named invitation intent without importing grants into the restored budget", async () => {
+    expect(
+      await last(`INSERT INTO public.invitations(id,invitation_kind,budget_id,budget_role,created_by,recipient_id,recipient_email,expires_at)
+      VALUES('${id(41903)}','named','${id(20)}','view','${id(2)}','${id(1)}','private-invite@example.invalid',NULL);
+      SELECT set_config('synthetic.invitation',(SELECT to_jsonb(i)::text FROM public.invitations i WHERE id='${id(41903)}'),true);
+      ${setup()}SELECT ${publish};
+      SELECT (SELECT to_jsonb(i) FROM public.invitations i WHERE id='${id(41903)}')=current_setting('synthetic.invitation')::jsonb,
+        (SELECT count(*) FROM public.invitations),(SELECT count(*) FROM public.invitations WHERE budget_id=${destination});`),
+    ).toBe("t|1|0");
+  });
+
   it("commits the selected graph, sole new owner, explicit preferences and inactive inbox together", async () => {
     expect(
       await last(`${setup()}SELECT ${publish};

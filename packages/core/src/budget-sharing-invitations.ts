@@ -19,10 +19,12 @@ export const budgetSharingInvitationSchema = z
     inviterEmail: z.email().nullable(),
     role: budgetPermissionSchema,
     createdAt: instantSchema,
-    expiresAt: instantSchema,
+    expiresAt: instantSchema.nullable(),
     version: versionSchema,
   })
-  .refine(({ createdAt, expiresAt }) => expiresAt > createdAt);
+  .refine(
+    ({ createdAt, expiresAt }) => expiresAt === null || expiresAt > createdAt,
+  );
 
 /** Pending sharing intent is not accepted membership, including when expired. */
 export const budgetSharingInvitationsResultSchema = z

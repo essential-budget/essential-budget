@@ -1,5 +1,47 @@
 # Migration session checkpoint
 
+## 07.1 named issuance verified; invitation command transport next (2026-11-14)
+
+Based on **c809039e**, branch **feature/schedule-timing**. **07.1 remains active**.
+Versions **0.0.141 / 0182 / 0183**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-invitation-issue.md) records 474 SQL cases/sixteen
+files, 2,020 platform cases, 3,632 units, 310 pure files at four-metric 100%, 125
+components, seventeen static/build tasks and twenty mutation smoke cases. D1724-D1725
+close with original findings retained. D1684, D1672, D1605/D1437 remain open. Next unused
+defect is **D1726**. No whole acceptance row advances.
+
+**Exact next action:** connect named issuance and pending-role commands to the shared
+DataAdapter/RPC boundary, early native refusal and isolated durable journals, then
+scoped ownership using current sharing reads and the common mutation pipeline. Confirm
+exact committed receipts, preserve uncertain retries through reload/authority loss,
+keep scope floors monotonic and use fresh reads after historical success. Never invent
+server identity for an unconfirmed new invitation or let a duplicate receipt overwrite
+newer roles/terminal intent. Preserve all default mutation round-trip smoke tests.
+
+Named issuance now uses explicit named versus token join storage, nullable named
+expiry, indexed two-match lookup and identity-serialized public/Auth email changes.
+Self/ambiguous email and existing accepted membership are refused; unknown email stays
+unbound. Same-role duplicates preserve original identity/time/binding without another
+notice/audit; role differences need a versioned role command. Terminal history survives
+new re-invitation. Private blocks suppress notices without exposing status. Accepted
+grants, financial state and grouping stay independent. Core read contracts and unblock
+support null expiry; both actual catalogs and the complete recovery guard are current.
+Portable capture excludes invitations and restore preserves destination intent.
+
+Explicit authorized binding of previously unbound recipients is still required;
+account appearance or changed email never binds old intent automatically. Remaining
+work includes recipient accept/decline/private block and bulk partial responses,
+delivery workers, actual invalidation/translated UI, Personal/Shared transitions,
+copied expiring single-use joins, optional email and reset/recovery. Keep public signup
+closed and budget/instance/management authority separate. Retain encrypted backups
+after live-budget deletion. Blocks remain live identity policy under the stated
+recommendation, with destination policy preserved by recovery.
+
+Continue website/PWA without renewed approval. GCP/deferred desktop are nonblocking.
+Private records use `.local/invitation-issue/`. Serialize edits and gates, observe
+exits, bind coverage immediately, validate requested paths and retire completed
+one-shot controllers before starting the next dependency.
+
 ## 07.1 pending role commands verified; named issuance next (2026-11-14)
 
 Based on **f23988ed**, branch **feature/schedule-timing**. Active phase remains

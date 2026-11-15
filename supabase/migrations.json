@@ -1087,6 +1087,18 @@
       "scope": "hosted",
       "file": "supabase/migrations/0181_budget_invitation_role.sql",
       "sha256": "74a2cd4b17d974a4197a06b757d2eacf8c48f3756ca2517ff2e61d10e8412f4e"
+    },
+    {
+      "id": "0182_named_invitations",
+      "scope": "shared",
+      "file": "supabase/migrations/0182_named_invitations.sql",
+      "sha256": "31a45d9e66a801d352427ad211765ba1154d559f71c27e948808705e06712685"
+    },
+    {
+      "id": "0183_named_invitation_commands",
+      "scope": "hosted",
+      "file": "supabase/migrations/0183_named_invitation_commands.sql",
+      "sha256": "9b76027910c749c4a2d86e9f5581f42291400cfa4eea77038befb95e22af5b0e"
     }
   ]
 }

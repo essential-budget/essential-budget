@@ -46,6 +46,13 @@ describe("closed personal export source and explicit device choices", () => {
       ),
     ).toBe("0");
   });
+  it("excludes named nonexpiring invitation identity and target email from personal recovery", async () => {
+    expect(
+      await last(`${seed}INSERT INTO public.invitations(id,invitation_kind,budget_id,budget_role,created_by,recipient_id,recipient_email,expires_at)
+      VALUES('${id(50040)}','named','${id(20)}','view','${id(2)}','${id(1)}','private-invite@example.invalid',NULL);
+      SELECT count(*) FROM ${rows()} WHERE entity LIKE '%invitation%' OR payload LIKE '%private-invite@example.invalid%' OR payload LIKE '%${id(50040)}%';`),
+    ).toBe("0");
+  });
   it("binds every retained personal field to its explicit fixed serializer", async () => {
     const catalog: unknown = JSON.parse(
       await database.sql(readFileSync("supabase/catalog.sql", "utf8")),
