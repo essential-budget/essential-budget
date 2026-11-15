@@ -1,5 +1,14 @@
 # Engineering inventory
 
+## Personal notification read-state commands in 07.1
+
+Four classified additions bring the inventory to 2,015 entries: one pure command/receipt module,
+its unit suite, shared migration 0188 and its SQL suite. All earlier classifications remain intact.
+The 318-file pure scope meets all four per-file 100% metrics from 3,876 unit cases. Fifty-six new
+SQL cases and existing relevant regressions pass 272 cases across seven files. Generated catalogs
+reflect only the installed RPC and the reused local private helper. No dependency, frontend UI or
+backup-format change occurs. See [executed evidence](../plans/migration/evidence/07.1-notification-read-commands.md).
+
 ## Scoped notification inbox in 07.1
 
 Four classified additions bring the inventory to 2,011 entries: a pure page assembler, its unit

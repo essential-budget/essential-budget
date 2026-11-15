@@ -3283,6 +3283,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_notifications_mark_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_notifications_read: {
         Args: {
           request: DatabaseJson | null;

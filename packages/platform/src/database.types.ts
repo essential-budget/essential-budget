@@ -397,6 +397,13 @@ export type Database = {
         };
         Returns: boolean | null;
       };
+      fn_invitation_preferences_changed: {
+        Args: {
+          actor: string | null;
+          request_id: string | null;
+        };
+        Returns: string | null;
+      };
       fn_job_json: {
         Args: {
           target_job_id: string | null;
@@ -2021,6 +2028,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_job_yield: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_notifications_mark_read: {
         Args: {
           request: DatabaseJson | null;
         };

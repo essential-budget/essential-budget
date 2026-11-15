@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [personal notification read-state dependency](evidence/07.1-notification-read-commands.md) now commits exact owned
+ID/version selections with idempotent receipts, preserved timestamps and personal invalidation.
+**272 SQL cases/seven files**, **3,876 units/292 files**, **318 pure files at per-file four-metric
+100%**, **2,436 platform cases/175 files**, **162 components**, seventeen static/build tasks and
+twenty mutation smoke cases pass. D1783-D1784 close with the original fixture failure, isolated
+constraint probe and staged whitespace refusal retained. Frontend **0.0.143** and backup content 3 remain unchanged; both generated
+schemas are **0188**. **07.1 remains active** for read-command platform/recovery integration,
+scoped writes/bulk actions, retained notification UI/composition, delivery and remaining identity
+lifecycle. No whole acceptance row advances; website/PWA retains priority and GCP/deferred desktop
+remain nonblocking.
+
 The [scoped notification inbox dependency](evidence/07.1-notification-inbox-state.md) now owns
 immutable personal pages, explicit refresh/load-more and a monotonic personal revision. Captured
 effect ports and reentrant cancellation protect the instance/user lifetime. **48 SQL cases**,

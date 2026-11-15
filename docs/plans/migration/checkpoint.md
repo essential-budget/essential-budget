@@ -1,5 +1,35 @@
 # Migration session checkpoint
 
+## 07.1 notification read-state commands verified; platform recovery next (2026-11-15)
+
+Based on `e9d93d6c`, branch `feature/schedule-timing`. Shared 0188 commits exact personal
+ID/version selections under existing identity locking, preserving response metadata and
+already-read timestamps. [Executed evidence](evidence/07.1-notification-read-commands.md) records **272 SQL cases/seven files**,
+3,876 units/292 files, 318 pure files at four-metric 100%, 2,436 platform cases/175 files,
+162 components/28 files, seventeen static/build tasks and twenty mutation smoke cases.
+D1783-D1784 close with the original named-invitation fixture failure, isolated constraint probe
+and staged whitespace refusal preserved. Five migration cases pass again after removing one SQL
+trailing newline and refreshing its checksum. Next unused defect: **D1785**. Frontend **0.0.143**, both catalogs **0188**, backup
+content 3 unchanged. No whole acceptance row advances.
+
+**Exact next action:** add a named notification read-state mutation operation, the authenticated
+hosted RPC mapping and DataAdapter method with exact actor/request/ordered-target receipt binding.
+Keep native local/hosted protocols explicitly unavailable before effects. Add a separate personal
+durable journal for original ID/version selections, scoped by project/instance/user, without
+notification payloads or credentials. Validate all stored records and preserve corrupt or uncertain
+intent. Update exhaustive operation fixtures and test malformed/mismatched replies, lost replies,
+current authority, lifetime cancellation and explicit exact replay through actual disposable SQL.
+Then implement scoped optimistic writes and ordered partial bulk outcomes, retained notification
+UI/browser composition, delivery and the remaining sharing/identity dependencies.
+
+One command accepts at most 100 exact targets; this bounds an atomic request, never retained
+history. Bulk processing must capture the original selection and exclude synthetic update notices.
+New arrivals cannot be silently acknowledged. Historical receipts never establish current access.
+The existing local recovery prerequisite remains enforced. Preserve website/PWA priority, retained
+encrypted backups after live budget deletion and nonblocking GCP/deferred desktop status.
+Private evidence: `.local/notification-read-commands/`. Complete exact binding and the local commit,
+retire completed controllers, then continue directly without renewed authorization.
+
 ## 07.1 scoped notification inbox verified; read-state commands next (2026-11-15)
 
 Based on `670d9db4`, branch `feature/schedule-timing`. The hosted owner captures context and

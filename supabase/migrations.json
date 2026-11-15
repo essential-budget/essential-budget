@@ -1123,6 +1123,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0187_notification_inbox.sql",
       "sha256": "2ccd5424ddf7de59a05699333bad49548788daedbec0f9ba4878c0caa052a240"
+    },
+    {
+      "id": "0188_notification_read_commands",
+      "scope": "shared",
+      "file": "supabase/migrations/0188_notification_read_commands.sql",
+      "sha256": "efd720b3994e2277b417a94b7a840eec8f634124fbf03f0b9fd9efb5d24206fd"
     }
   ]
 }

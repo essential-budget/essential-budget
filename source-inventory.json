@@ -8042,5 +8042,21 @@
   "packages/platform/tests/notification-inbox-session.integration.test.ts": {
     "kind": "test",
     "reason": "Notification inbox owner lifecycle, revision, pagination, port capture and reentrant cancellation verification."
+  },
+  "packages/core/src/notification-read.ts": {
+    "kind": "pure",
+    "reason": "Strict exact-target personal read-state commands and committed receipt matching."
+  },
+  "packages/core/tests/notification-read.unit.test.ts": {
+    "kind": "test",
+    "reason": "Read-state command, batch bound, receipt binding and malformed input verification."
+  },
+  "supabase/migrations/0188_notification_read_commands.sql": {
+    "kind": "effect",
+    "reason": "Transactional owned notification read-state commands, committed receipts, personal invalidation and restricted execution."
+  },
+  "scripts/tests/notification-read.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual SQL read-state ownership, replay, concurrency, overflow, atomicity and local prerequisite verification."
   }
 }

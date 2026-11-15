@@ -1,5 +1,14 @@
 # Database and platform data boundary
 
+## Personal notification read-state SQL in 07.1
+
+The [exact command contract](notification-inbox.md#exact-personal-read-state-commands) adds a shared
+transactional RPC with current identity/membership, owned targets, exact observed versions and
+idempotent historical receipts. Ordered target locking and pre-write validation preserve atomicity;
+notification metadata and financial access remain separate. The existing private invalidation helper
+is installed unchanged on both targets. Local recovery policy remains enforced. Platform mutation,
+journal and UI integration are next. See [executed evidence](../plans/migration/evidence/07.1-notification-read-commands.md).
+
 ## Scoped notification history in 07.1
 
 The scoped owner composes immutable pages at one personal revision.

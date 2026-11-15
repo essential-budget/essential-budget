@@ -24613,3 +24613,26 @@ Found and resolved 2026-11-15 during scoped notification state verification.
 Review identifies that the new history assembler validates unread counts within each page and checks count equality between pages, but never compares the assembled unread rows against that count. Two focused controls reproduce acceptance of contradictory history: partial pages with more combined unread rows than advertised, and a complete all-read history advertising unread rows. The control run passes the original 18 cases and fails both added assertions. Preserve those failures and enforce the aggregate bound and exact equality on completion.
 
 Resolution: Enforce aggregate bounds for both read and unread rows. Together with exact traversal completion, these bounds require exact complete-history counts and reject impossible partial histories. The two original failed controls and added mixed/read-bound assertions pass in the 21-case focused unit suite and full four-metric pure coverage gate. See [executed evidence](../plans/migration/evidence/07.1-notification-inbox-state.md).
+
+## D1783: hosted notification read-state fixture setup failed
+
+Found 2026-11-15 during notification command verification.
+
+The first notification read-state SQL graph passes formatting and strict types, then reports 12 failed race cases, one passing local prerequisite case and 42 skipped hosted assertions. The hosted suite fails its initialization hook; the race participants fail during setup with the disposable docker-exec wrapper error. The shared migration applies for the local prerequisite test. The underlying hosted SQL failure is not yet isolated. Preserve the original graph and identify the failing setup statement before changing implementation or expectations.
+
+D1783 follow-up: the isolated probe applies hosted migrations and the shared fixture successfully. The added seed then fails SQLSTATE 23514 at `ck_invitations_delivery_identity`: named invitations require a normalized recipient email. Add a synthetic matching recipient email to the seed without changing the command implementation or assertions; preserve the original source and probe.
+
+Resolved 2026-11-15. The seed now supplies the matching synthetic Auth email and normalized
+recipient email required by the existing named-invitation constraint. The command implementation
+and original assertions are unchanged. The corrected focused suite passes all 55 cases; an added
+administrator ownership assertion brings the final suite to 56, and all 272 SQL regressions pass.
+The original failed graph, source copies and isolated probe remain in
+`.local/notification-read-commands/`. See [executed evidence](../plans/migration/evidence/07.1-notification-read-commands.md).
+
+## D1784: staged SQL whitespace blocks the verified command commit
+
+Found 2026-11-15 during notification command final review.
+
+The final staged whitespace check refuses the commit because the newly added shared SQL 0188 file has an extra blank line at EOF. Earlier worktree diff checks did not include that untracked file, and the configured formatter does not normalize SQL. All runtime checks pass, but no commit is created. Preserve the refused staged check, remove only the extra trailing newline, refresh the manifest checksum and repeat migration/final verification before committing.
+
+Resolved 2026-11-15. Remove exactly one trailing newline and refresh only the new manifest entry’s checksum. All five real migration cases pass again. The corrected final review includes new-file whitespace in the staged gate. The original staged refusal remains in `.local/notification-read-commands/commit-whitespace-control.log`; no SQL behavior or runtime assertion changed.

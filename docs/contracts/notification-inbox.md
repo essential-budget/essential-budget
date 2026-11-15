@@ -1,10 +1,12 @@
 # Personal notification history
 
-Status: the 07.1 reader, platform and scoped-state dependencies are verified. The hosted owner
+Status: the 07.1 reader, platform, scoped-state and read-command SQL dependencies are verified. The hosted owner
 serves immutable pages through the authenticated DataAdapter. See [reader evidence](../plans/migration/evidence/07.1-notification-inbox-read.md),
 [platform evidence](../plans/migration/evidence/07.1-notification-inbox-platform.md) and
-[state evidence](../plans/migration/evidence/07.1-notification-inbox-state.md). Read actions,
-retained full notification UI/composition and outbound delivery remain the next dependencies.
+[state evidence](../plans/migration/evidence/07.1-notification-inbox-state.md).
+[Read-command SQL evidence](../plans/migration/evidence/07.1-notification-read-commands.md) covers
+exact personal acknowledgements. Command platform/recovery integration, retained full notification
+UI/composition and outbound delivery remain the next dependencies.
 
 ## History and authority
 
@@ -69,8 +71,8 @@ no stored-data shape or recovery format changes in this dependency.
 
 The existing realtime delivery dispatcher publishes change hints. User notification
 delivery remains separate and must recheck live authority, recipient preferences,
-private blocking and optional channel configuration before sending. Scoped transport
-and state, idempotent read actions, retained UI, and outbound delivery remain required
+private blocking and optional channel configuration before sending. Read-action platform/recovery
+integration, retained UI, and outbound delivery remain required
 before complete notification acceptance.
 
 ## Platform read boundary
@@ -90,7 +92,7 @@ old read and release admission and timers. A retry must be explicit.
 Local adapter dispatch and both deferred native transports return capability unavailable before
 credential retrieval or IPC. Shared local SQL validation is separate from packaged native
 integration. Current pages do not mark anything read, authorize invitation responses or grant
-access to historical budgets. The scoped owner is now verified; read actions and UI remain subsequent dependencies.
+access to historical budgets. The scoped owner and SQL commands are verified; command integration and UI remain subsequent dependencies.
 
 ## Scoped private history
 
@@ -118,3 +120,35 @@ private state with a typed failure. Parent abort or `dispose()` permanently clos
 removes listeners and prevents later effects. Replacement is installed before aborting old work;
 publication checks preserve disposal or a newer transition triggered by abort callbacks. The
 owner does not mark notifications read or authorize any action on historical resource IDs.
+
+## Exact personal read-state commands
+
+`notification.mark-read` carries a request ID and one to 100 unique notification ID/version
+pairs. The bound limits one atomic request, not total history. Single-row and selected-all actions
+use the same contract. Bulk processing captures the original unread selection, excludes synthesized
+update notices and reports ordered partial outcomes across batches. No predicate-based server action
+silently includes notices that arrived later.
+
+Shared 0188 adds `fn_notifications_mark_read`. It derives current identity and instance membership
+through the existing mutation actor and identity lock. All selected rows must belong to that actor;
+instance administration grants no authority over another person's notifications. Every expected
+version is checked before writing. Foreign/missing targets, stale versions and exhausted version or
+revision capacity roll back the entire request. Budget access removal does not erase personal history
+or prevent acknowledging it. Local SQL retains the existing recovery prerequisite.
+
+Only selected unread rows receive a read timestamp, updated timestamp and one version increment.
+Already-read timestamps and versions remain unchanged. Invitation action/response metadata, payloads
+and resource grants stay intact. A changing request commits one personal revision and private
+invalidation with its receipt. A pure no-op adds no invalidation unless a zero personal cursor needs
+its first positive receipt revision. The same existing private invalidation helper is installed on
+both schema targets with unchanged behavior and restricted execution.
+
+Strict receipts bind actor, request ID, ordered target identities, exact changed/no-op version deltas
+and changed count. Integral numeric versions are normalized before request fingerprinting. The same
+actor/request/body replays the original committed receipt; changed selection, order or versions under
+that request ID are refused. Current authority is checked before replay. Receipts remain historical
+after row cleanup and never restore later-removed access. Account deletion removes personal history,
+retains committed mutation receipts and denies subsequent replay by the deleted identity.
+
+Platform mutation, durable recovery, scoped optimistic/bulk owners and UI integration remain pending.
+The SQL command changes no stored row shape or backup format; backup content remains version 3.
