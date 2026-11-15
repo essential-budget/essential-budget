@@ -1,5 +1,47 @@
 # Migration session checkpoint
 
+## 07.1 binding transport/state verified; recipient responses next (2026-11-14)
+
+Based on **41ad8823**, branch **feature/schedule-timing**. Active phase remains
+**07.1 sharing and identity lifecycle**. Versions **0.0.141 / 0182 / 0184**, backup content
+version 3 unchanged. [Executed evidence](evidence/07.1-invitation-bind-platform.md) records
+219 SQL cases/four files, 2,195 platform cases, 3,689 units, 312 pure files at four-metric
+100%, 125 components, seventeen static/build tasks and twenty mutation smoke cases.
+No new defect is observed. D1684, D1672, D1605/D1437 remain open; next unused ID is
+**D1733**. No whole acceptance row advances.
+
+**Exact next action:** implement recipient accept/decline with optional private inviter
+blocking through a strict core and transactional hosted SQL command. Reconcile retained
+response/bulk behavior with existing accepted-grant, audit, notification action/response,
+block and personal/budget revision contracts before choosing exact schemas. Derive actor
+from current identity/session and require explicit recipient binding plus current instance
+membership; no email-based ownership, signup or implicit instance admission. Bind response
+to exact pending version and live eligibility. Acceptance must preserve independent
+accepted grants and co-owner/last-owner invariants. Decline and decline-with-block must
+have identical owner-visible invitation/audit behavior. Keep private block and recipient
+notice changes atomic, historical replay personal to the actor and current state separate
+from old receipts. Verify races, duplicate/replayed responses, role/cancel/deleted-account
+boundaries, rollback and privileges before platform/state and retained UI integration.
+
+Binding now uses the existing DataAdapter/hosted mapping with exact actor/intent/version
+matching; native/local calls refuse before credentials or IPC. A specific binding journal
+persists only request/budget/invitation/version in its captured kind/project/instance/user/
+budget namespace. The common scoped owner captures three journal kinds, validates recovered
+kind/budget, protects overlapping targets and never optimistically assigns a recipient.
+Cleanup cannot erase another kind's request. Revision floors, earlier-read drain, reentrant
+publication, actual lifetime retirement and explicit uncertain retry preserve current reads.
+Actual SQL loses the committed binding response, expires the session, replaces the scoped
+owner, changes role, cancels and re-invites; replay preserves the replacement and grants.
+
+Continue recipient responses/private blocking, bulk partial results, delivery, actual
+account/group lifetime and invalidation wiring, retained translated UI, Personal/Shared
+transitions, copied expiring single-use joins, optional email and separate reset/recovery.
+Existing encrypted backups remain after live-budget deletion; private blocks remain live
+destination identity policy. Continue website/PWA without renewed approval. Docker capacity
+remains restored; GCP/deferred desktop are nonblocking. Private evidence uses
+`.local/invitation-bind-platform/`. Serialize source changes and verification, observe exits,
+bind coverage immediately and retire completed one-shot controllers before continuing.
+
 ## 07.1 explicit recipient binding verified; transport and state next (2026-11-14)
 
 Based on **ecac0633**, branch **feature/schedule-timing**. Active phase remains

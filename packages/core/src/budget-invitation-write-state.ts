@@ -8,7 +8,13 @@ import {
   budgetInvitationRoleCommandSchema,
   budgetInvitationRoleReceiptSchema,
   matchesBudgetInvitationRoleReceipt,
+  type BudgetInvitationRoleCommand,
 } from "./budget-invitation-role.js";
+import {
+  budgetInvitationBindCommandSchema,
+  budgetInvitationBindReceiptSchema,
+  matchesBudgetInvitationBindReceipt,
+} from "./budget-invitation-bind.js";
 import {
   budgetSharingInvitationsSnapshot,
   type BudgetSharingInvitation,
@@ -16,11 +22,19 @@ import {
 
 export const budgetInvitationWriteCommandSchema = z.discriminatedUnion(
   "command",
-  [budgetInvitationIssueCommandSchema, budgetInvitationRoleCommandSchema],
+  [
+    budgetInvitationIssueCommandSchema,
+    budgetInvitationRoleCommandSchema,
+    budgetInvitationBindCommandSchema,
+  ],
 );
 export const budgetInvitationWriteReceiptSchema = z.discriminatedUnion(
   "command",
-  [budgetInvitationIssueReceiptSchema, budgetInvitationRoleReceiptSchema],
+  [
+    budgetInvitationIssueReceiptSchema,
+    budgetInvitationRoleReceiptSchema,
+    budgetInvitationBindReceiptSchema,
+  ],
 );
 export type BudgetInvitationWriteCommand = z.infer<
   typeof budgetInvitationWriteCommandSchema
@@ -38,7 +52,9 @@ export function matchesBudgetInvitationWriteReceipt(
   if (!parsed.success) return false;
   return parsed.data.command === "budget-invitation.issue"
     ? matchesBudgetInvitationIssueReceipt(parsed.data, output, actorId)
-    : matchesBudgetInvitationRoleReceipt(parsed.data, output, actorId);
+    : parsed.data.command === "budget-invitation.role.set"
+      ? matchesBudgetInvitationRoleReceipt(parsed.data, output, actorId)
+      : matchesBudgetInvitationBindReceipt(parsed.data, output, actorId);
 }
 
 /** Local admission only; current SQL identity/version checks remain authoritative. */
@@ -61,7 +77,7 @@ export function budgetInvitationWritesOverlap(
         row.recipientEmail?.toLowerCase() === left.email,
     );
   }
-  if (right.command === "budget-invitation.role.set")
+  if (right.command !== "budget-invitation.issue")
     return left.invitationId === right.invitationId;
   return sharing.invitations.some(
     (row) =>
@@ -83,7 +99,7 @@ export function optimisticBudgetInvitationWrites(
   return Object.freeze(
     sharing.invitations.map((invitation) => {
       const command = commands.find(
-        (candidate) =>
+        (candidate): candidate is BudgetInvitationRoleCommand =>
           candidate.command === "budget-invitation.role.set" &&
           candidate.budgetId === sharing.budgetId &&
           candidate.invitationId === invitation.id &&

@@ -7794,5 +7794,9 @@
   "supabase/migrations/0184_budget_invitation_binding.sql": {
     "kind": "effect",
     "reason": "Hosted transactional explicit recipient binding with current owner authority, atomic private notices, audit, invalidation and exact receipts."
+  },
+  "packages/platform/tests/budget-invitation-bind-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Binding transport capability refusal, exact acknowledgement, scoped authorization and dispatched uncertainty verification."
   }
 }

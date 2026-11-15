@@ -14,6 +14,10 @@ import {
   budgetInvitationRoleCommandSchema,
   budgetInvitationRoleReceiptSchema,
 } from "../src/budget-invitation-role.js";
+import {
+  budgetInvitationBindCommandSchema,
+  budgetInvitationBindReceiptSchema,
+} from "../src/budget-invitation-bind.js";
 import { budgetSharingInvitationsResultSchema } from "../src/budget-sharing-invitations.js";
 import { id } from "./fixtures.js";
 const issue = budgetInvitationIssueCommandSchema.parse({
@@ -51,6 +55,24 @@ const changed = budgetInvitationRoleReceiptSchema.parse({
   actorId: id(1),
   invitationVersion: 2,
   changedAt: "2026-11-14T12:00:00.000Z",
+  scopeRevision: 2,
+});
+const bind = budgetInvitationBindCommandSchema.parse({
+  command: "budget-invitation.bind",
+  requestId: id(1004),
+  budgetId: id(20),
+  invitationId: id(30),
+  expectedVersion: 1,
+});
+const bound = budgetInvitationBindReceiptSchema.parse({
+  command: bind.command,
+  requestId: bind.requestId,
+  budgetId: bind.budgetId,
+  invitationId: bind.invitationId,
+  actorId: id(1),
+  recipientId: id(2),
+  invitationVersion: 2,
+  boundAt: "2026-11-14T12:00:00.000Z",
   scopeRevision: 2,
 });
 function sharingInvitationsFixture() {
@@ -104,6 +126,7 @@ describe("strict invitation write unions", () => {
   it.each([
     [issue, issued],
     [role, changed],
+    [bind, bound],
   ])(
     "confirms only the correct command, receipt and actor",
     (command, receipt) => {
@@ -260,6 +283,7 @@ describe("exact pending-role optimism", () => {
     { ...role, invitationId: id(31) },
     { ...role, expectedVersion: 2 },
     issue,
+    bind,
   ])("does not invent or alter a row for unmatched intent", (command) => {
     const current = sharingInvitationsFixture();
     expect(optimisticBudgetInvitationWrites(current, [command])).toEqual(
@@ -292,4 +316,56 @@ describe("exact pending-role optimism", () => {
       ]),
     ).toThrow();
   });
+});
+
+it("validates minimal binding intent without allowing a chosen identity or private receipt fields", () => {
+  expect(budgetInvitationWriteCommandSchema.parse(bind)).toEqual(bind);
+  expect(budgetInvitationWriteReceiptSchema.parse(bound)).toEqual(bound);
+  expect(
+    budgetInvitationWriteCommandSchema.safeParse({
+      ...bind,
+      recipientId: id(2),
+    }).success,
+  ).toBe(false);
+  expect(
+    budgetInvitationWriteReceiptSchema.safeParse({ ...bound, blocked: false })
+      .success,
+  ).toBe(false);
+  expect(matchesBudgetInvitationWriteReceipt(bind, changed, id(1))).toBe(false);
+  expect(matchesBudgetInvitationWriteReceipt(role, bound, id(1))).toBe(false);
+});
+it.each([issue, role, bind])(
+  "overlaps binding symmetrically with the same unresolved target %#",
+  (other) => {
+    const current = sharingInvitationsFixture();
+    for (const [left, right] of [
+      [bind, other],
+      [other, bind],
+    ]) {
+      expect(budgetInvitationWritesOverlap(left, right, current)).toBe(true);
+      expect(
+        budgetInvitationWritesOverlap(
+          left,
+          { ...right, budgetId: id(21) },
+          current,
+        ),
+      ).toBe(false);
+    }
+    expect(
+      budgetInvitationWritesOverlap(
+        bind,
+        { ...bind, invitationId: id(31) },
+        current,
+      ),
+    ).toBe(false);
+  },
+);
+it("never invents recipient identity while binding is pending", () => {
+  const current = sharingInvitationsFixture();
+  current.invitations[0]!.recipientId = null;
+  const rows = optimisticBudgetInvitationWrites(current, [bind]);
+  expect(rows).toEqual(current.invitations);
+  expect(rows[0]!.recipientId).toBeNull();
+  expect(rows[0]).not.toBe(current.invitations[0]);
+  expect(Object.isFrozen(rows[0])).toBe(true);
 });

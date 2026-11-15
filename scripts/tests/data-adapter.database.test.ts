@@ -1,9 +1,11 @@
 import { createBudgetInvitationWriteSession } from "../../packages/platform/src/budget-invitation-write-session.js";
 import { budgetInvitationIssueCommandSchema } from "../../packages/core/src/budget-invitation-issue.js";
 import { budgetInvitationRoleCommandSchema } from "../../packages/core/src/budget-invitation-role.js";
+import { budgetInvitationBindCommandSchema } from "../../packages/core/src/budget-invitation-bind.js";
 import {
   createBrowserBudgetInvitationIssueJournal,
   createBrowserBudgetInvitationRoleJournal,
+  createBrowserBudgetInvitationBindJournal,
 } from "../../packages/platform/src/budget-invitation-write-journals.js";
 import { createInvitationBlockMutationSession } from "../../packages/platform/src/invitation-block-mutation-session.js";
 import { invitationBlockCommandSchema } from "../../packages/core/src/invitation-blocks.js";
@@ -186,6 +188,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "budget-invitation-cancel.mutate": "fn_budget_invitation_cancel",
           "budget-invitation-issue.mutate": "fn_budget_invitation_issue",
           "budget-invitation-role.mutate": "fn_budget_invitation_role_set",
+          "budget-invitation-bind.mutate": "fn_budget_invitation_bind",
           "invitation-blocks.read": "fn_invitation_blocks_read",
           "invitation-block.mutate": "fn_invitation_block_mutate",
           "budget-member.mutate": "fn_budget_member_mutate",
@@ -270,11 +273,14 @@ it("runs every shared data method against actual committed SQL and independent f
           throw new Error("Synthetic committed block reply lost");
         if (
           (call.operation === "budget-invitation-issue.mutate" ||
-            call.operation === "budget-invitation-role.mutate") &&
+            call.operation === "budget-invitation-role.mutate" ||
+            call.operation === "budget-invitation-bind.mutate") &&
           lostInvitationReplies.delete(
             (call.operation === "budget-invitation-issue.mutate"
               ? budgetInvitationIssueCommandSchema.parse(call.request)
-              : budgetInvitationRoleCommandSchema.parse(call.request)
+              : call.operation === "budget-invitation-role.mutate"
+                ? budgetInvitationRoleCommandSchema.parse(call.request)
+                : budgetInvitationBindCommandSchema.parse(call.request)
             ).requestId,
           )
         )
@@ -3580,6 +3586,12 @@ it("runs every shared data method against actual committed SQL and independent f
         session,
         budgetId,
       ),
+      bind: createBrowserBudgetInvitationBindJournal(
+        storage,
+        reference,
+        session,
+        budgetId,
+      ),
     };
     let lifetime = new AbortController();
     const createOwner = () =>
@@ -3743,6 +3755,214 @@ it("runs every shared data method against actual committed SQL and independent f
           [id(4), "owner", 1],
         ],
         old: ["owner", 4, true],
+        rows: 2,
+        notices: 2,
+      });
+    } finally {
+      owner.dispose();
+      lifetime.abort();
+    }
+  }
+  {
+    const budgetId = id(26000),
+      email = "named-binding@example.invalid";
+    await database.sql(`INSERT INTO public.budgets(id,name,currency) VALUES('${budgetId}','Synthetic binding recovery','USD');
+      INSERT INTO public.scope_revisions(kind,id) VALUES('budget','${budgetId}');
+      INSERT INTO public.budget_access(budget_id,user_id,role) VALUES('${budgetId}','${id(1)}','owner'),('${budgetId}','${id(4)}','owner'),('${budgetId}','${id(2)}','edit');`);
+    const issue = budgetInvitationIssueCommandSchema.parse({
+      command: "budget-invitation.issue",
+      requestId: id(26001),
+      budgetId,
+      email,
+      role: "view",
+    });
+    const original = await adapter.issueBudgetInvitation(session, issue);
+    expect(original).toMatchObject({
+      recipientId: null,
+      invitationVersion: 1,
+      scopeRevision: 1,
+    });
+    await database.sql(
+      `UPDATE auth.users SET email='${email}' WHERE id='${id(6)}';`,
+    );
+    const storage = memoryStorage(),
+      reference = "a".repeat(20);
+    const journals = {
+      issue: createBrowserBudgetInvitationIssueJournal(
+        storage,
+        reference,
+        session,
+        budgetId,
+      ),
+      role: createBrowserBudgetInvitationRoleJournal(
+        storage,
+        reference,
+        session,
+        budgetId,
+      ),
+      bind: createBrowserBudgetInvitationBindJournal(
+        storage,
+        reference,
+        session,
+        budgetId,
+      ),
+    };
+    let lifetime = new AbortController();
+    const createOwner = () =>
+      createBudgetInvitationWriteSession({
+        context: session,
+        lifetime: lifetime.signal,
+        budgetId,
+        data: adapter,
+        journals,
+      });
+    let owner = createOwner();
+    try {
+      await owner.refresh(1);
+      expect(owner.getSnapshot().rows).toMatchObject([
+        {
+          id: original.invitationId,
+          recipientId: null,
+          role: "view",
+          version: 1,
+        },
+      ]);
+      const bind = budgetInvitationBindCommandSchema.parse({
+        command: "budget-invitation.bind",
+        requestId: id(26002),
+        budgetId,
+        invitationId: original.invitationId,
+        expectedVersion: 1,
+      });
+      lostInvitationReplies.add(bind.requestId);
+      const pending = owner.mutate(bind);
+      expect(owner.getSnapshot().rows).toMatchObject([
+        {
+          id: original.invitationId,
+          recipientId: null,
+          role: "view",
+          version: 1,
+        },
+      ]);
+      await expect(pending).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+      });
+      expect(journals.bind.read()).toEqual([bind]);
+      expect(owner.getSnapshot()).toMatchObject({
+        status: "ready",
+        sharing: { scopeRevision: 2 },
+        rows: [
+          {
+            id: original.invitationId,
+            recipientId: id(6),
+            role: "view",
+            version: 2,
+          },
+        ],
+        pending: [{ command: bind, status: "uncertain" }],
+      });
+      await database.sql(
+        `UPDATE auth.sessions SET not_after=CURRENT_TIMESTAMP-interval '1 day' WHERE id='${id(101)}';`,
+      );
+      await expect(owner.retry(bind.requestId)).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+      });
+      expect(owner.getSnapshot()).toMatchObject({
+        status: "denied",
+        sharing: null,
+        rows: [],
+        pending: [
+          {
+            command: bind,
+            status: "uncertain",
+            retryError: { code: "unauthenticated" },
+          },
+        ],
+      });
+      expect(journals.bind.read()).toEqual([bind]);
+      await database.sql(
+        `UPDATE auth.sessions SET not_after=NULL WHERE id='${id(101)}';`,
+      );
+      const role = budgetInvitationRoleCommandSchema.parse({
+        command: "budget-invitation.role.set",
+        requestId: id(26003),
+        budgetId,
+        invitationId: original.invitationId,
+        expectedVersion: 2,
+        role: "edit",
+      });
+      await database.sql(
+        `BEGIN;${claims(4)}SELECT public.fn_budget_invitation_role_set(${json(role)});COMMIT;`,
+      );
+      owner.dispose();
+      lifetime.abort();
+      lifetime = new AbortController();
+      owner = createOwner();
+      expect(owner.getSnapshot().pending).toEqual([
+        { command: bind, status: "uncertain" },
+      ]);
+      await owner.refresh(3);
+      expect(owner.getSnapshot().rows).toMatchObject([
+        {
+          id: original.invitationId,
+          recipientId: id(6),
+          role: "edit",
+          version: 3,
+        },
+      ]);
+      const cancel = {
+        command: "budget-invitation.cancel",
+        requestId: id(26004),
+        budgetId,
+        invitationId: original.invitationId,
+        expectedVersion: 3,
+      };
+      await database.sql(
+        `BEGIN;${claims(4)}SELECT public.fn_budget_invitation_cancel(${json(cancel)});COMMIT;`,
+      );
+      const replacement = await adapter.issueBudgetInvitation(session, {
+        ...issue,
+        requestId: id(26005),
+      });
+      expect(replacement.invitationId).not.toBe(original.invitationId);
+      await owner.refresh(replacement.scopeRevision);
+      await expect(owner.retry(bind.requestId)).resolves.toMatchObject({
+        command: bind.command,
+        recipientId: id(6),
+        invitationId: original.invitationId,
+        invitationVersion: 2,
+        scopeRevision: 2,
+      });
+      expect(owner.getSnapshot()).toMatchObject({
+        status: "ready",
+        sharing: { scopeRevision: replacement.scopeRevision },
+        rows: [
+          {
+            id: replacement.invitationId,
+            recipientId: id(6),
+            role: "view",
+            version: 1,
+          },
+        ],
+        pending: [],
+        refreshRequired: false,
+      });
+      expect(journals.bind.read()).toEqual([]);
+      expect(
+        JSON.parse(
+          await database.sql(`SELECT jsonb_build_object(
+        'accepted',(SELECT jsonb_agg(jsonb_build_array(user_id,role,version) ORDER BY user_id) FROM public.budget_access WHERE budget_id='${budgetId}'),
+        'old',(SELECT jsonb_build_array(recipient_id,budget_role,version,revoked_at IS NOT NULL) FROM public.invitations WHERE id='${original.invitationId}'),
+        'rows',(SELECT count(*) FROM public.invitations WHERE budget_id='${budgetId}'),
+        'notices',(SELECT count(*) FROM public.notifications WHERE invitation_id IN ('${original.invitationId}','${replacement.invitationId}')));`),
+        ),
+      ).toEqual({
+        accepted: [
+          [id(1), "owner", 1],
+          [id(2), "edit", 1],
+          [id(4), "owner", 1],
+        ],
+        old: [id(6), "edit", 4, true],
         rows: 2,
         notices: 2,
       });

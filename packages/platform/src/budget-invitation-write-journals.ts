@@ -1,11 +1,13 @@
 import {
   budgetInvitationIssueCommandSchema,
   budgetInvitationRoleCommandSchema,
+  budgetInvitationBindCommandSchema,
   hostedPreferenceScope,
   preferenceKey,
   uuidSchema,
   type BudgetInvitationIssueCommand,
   type BudgetInvitationRoleCommand,
+  type BudgetInvitationBindCommand,
   type SessionContext,
 } from "@essential-budget/core";
 import { platformError } from "@essential-budget/core/errors";
@@ -18,13 +20,14 @@ interface Journal<C> {
 export type BudgetInvitationIssueJournal =
   Journal<BudgetInvitationIssueCommand>;
 export type BudgetInvitationRoleJournal = Journal<BudgetInvitationRoleCommand>;
+export type BudgetInvitationBindJournal = Journal<BudgetInvitationBindCommand>;
 
 function createJournal<C extends { budgetId: string; requestId: string }>(
   storage: Storage,
   projectReference: string,
   context: SessionContext,
   target: string,
-  kind: "issue" | "role",
+  kind: "issue" | "role" | "bind",
   parse: (raw: unknown) => C,
 ): Journal<C> {
   const budgetId = uuidSchema.parse(target);
@@ -99,5 +102,22 @@ export function createBrowserBudgetInvitationRoleJournal(
     budgetId,
     "role",
     (raw) => budgetInvitationRoleCommandSchema.parse(raw),
+  );
+}
+
+/** Retain the original expected invitation version for explicit identity binding and conflict review. */
+export function createBrowserBudgetInvitationBindJournal(
+  storage: Storage,
+  projectReference: string,
+  context: SessionContext,
+  budgetId: string,
+): BudgetInvitationBindJournal {
+  return createJournal(
+    storage,
+    projectReference,
+    context,
+    budgetId,
+    "bind",
+    (raw) => budgetInvitationBindCommandSchema.parse(raw),
   );
 }

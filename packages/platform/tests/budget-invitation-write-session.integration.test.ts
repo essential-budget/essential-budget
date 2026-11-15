@@ -9,6 +9,8 @@ import {
   invitationIssueReceipt as issued,
   invitationRoleCommand as role,
   invitationRoleReceipt as changed,
+  invitationBindCommand as bind,
+  invitationBindReceipt as bound,
 } from "./budget-invitation-writes-fixture.js";
 import {
   invitationWriteCases,
@@ -25,6 +27,85 @@ function setup(...args: Parameters<typeof fixture>) {
   cleanups.push(f.dispose);
   return f;
 }
+
+it.each(["role", "bind"] as const)(
+  "refuses binding/role overlap while %s is unresolved",
+  async (kind) => {
+    const command = kind === "bind" ? bind : role;
+    const f = setup(kind, [command]);
+    await f.owner.refresh();
+    await expect(
+      f.owner.mutate(kind === "bind" ? role : bind),
+    ).rejects.toMatchObject({ code: "retry_later" });
+    expect(f.journal.read()).toEqual([command]);
+    expect(f.transport.execute).toHaveBeenCalledTimes(1);
+  },
+);
+it("retains binding and issuance records when their request IDs conflict", async () => {
+  const other = { ...issue, requestId: bind.requestId };
+  const f = setup("bind", [bind, other]);
+  expect(f.owner.getSnapshot().recoveryError).toBe(true);
+  await f.owner.refresh();
+  await expect(f.owner.retry(bind.requestId)).rejects.toMatchObject({
+    code: "retry_later",
+  });
+  expect(f.journals.bind.read()).toEqual([bind]);
+  expect(f.journals.issue.read()).toEqual([other]);
+  expect(f.transport.execute).toHaveBeenCalledTimes(1);
+});
+it("retries binding cleanup without erasing another kind's pending request", async () => {
+  const f = setup("bind");
+  await f.owner.refresh();
+  const remove = vi
+    .spyOn(f.journals.bind, "remove")
+    .mockImplementationOnce(() => {
+      throw new Error("Synthetic cleanup failure");
+    });
+  await expect(f.owner.mutate(bind)).resolves.toEqual(bound);
+  expect(f.owner.getSnapshot().recoveryError).toBe(true);
+  const other = { ...role, requestId: bind.requestId };
+  f.journals.role.put(other);
+  remove.mockRestore();
+  f.owner.recover();
+  expect(f.journals.bind.read()).toEqual([]);
+  expect(f.journals.role.read()).toEqual([other]);
+  expect(f.owner.getSnapshot().pending).toEqual([
+    { command: other, status: "uncertain" },
+  ]);
+});
+it("refuses another command kind injected through binding recovery without deleting it", async () => {
+  const f = setup("bind");
+  f.owner.dispose();
+  const remove = vi.spyOn(f.journals.bind, "remove");
+  Object.defineProperty(f.journals.bind, "read", { value: () => [role] });
+  const owner = createBudgetInvitationWriteSession({
+    context: f.context,
+    lifetime: f.lifetime.signal,
+    budgetId: id(20),
+    data: f.data,
+    journals: f.journals,
+  });
+  cleanups.push(owner.dispose);
+  expect(owner.getSnapshot()).toMatchObject({
+    recoveryError: true,
+    pending: [],
+  });
+  await owner.refresh();
+  await expect(owner.mutate(bind)).rejects.toMatchObject({
+    code: "retry_later",
+  });
+  expect(remove).not.toHaveBeenCalled();
+});
+it("captures the binding journal port before a caller replaces it", async () => {
+  const f = setup("bind"),
+    replacement = { read: vi.fn(() => []), put: vi.fn(), remove: vi.fn() };
+  f.journals.bind = replacement;
+  await f.owner.refresh();
+  await expect(f.owner.mutate(bind)).resolves.toEqual(bound);
+  for (const method of [replacement.read, replacement.put, replacement.remove])
+    expect(method).not.toHaveBeenCalled();
+  expect(f.journal.read()).toEqual([]);
+});
 
 describe.each(invitationWriteCases)(
   "scoped invitation $kind ownership",
@@ -49,7 +130,9 @@ describe.each(invitationWriteCases)(
       expect(f.owner.getSnapshot().rows).toEqual(
         kind === "issue"
           ? []
-          : [{ ...before.invitations[0]!, role: command.role }],
+          : kind === "role"
+            ? [{ ...before.invitations[0]!, role: command.role }]
+            : before.invitations,
       );
       await vi.waitFor(() =>
         expect(f.transport.execute).toHaveBeenCalledTimes(2),
@@ -449,7 +532,9 @@ describe.each(invitationWriteCases)(
       );
       const mutable = { ...command };
       const pending = f.owner.mutate(mutable);
-      mutable.role = "owner";
+      if (mutable.command === "budget-invitation.bind")
+        mutable.expectedVersion = 2;
+      else mutable.role = "owner";
       f.context.userId = id(2);
       f.context.instanceId = id(92);
       await vi.waitFor(() =>
@@ -489,10 +574,10 @@ describe.each(invitationWriteCases)(
   },
 );
 
-it.each(["issue", "role"] as const)(
+it.each(["issue", "role", "bind"] as const)(
   "refuses overlapping cross-kind targets while %s intent is unresolved",
   async (kind) => {
-    const command = kind === "issue" ? issue : role;
+    const command = kind === "issue" ? issue : kind === "role" ? role : bind;
     const f = setup(kind, [command]);
     f.setCurrent({ ...sharingInvitationsFixture(), scopeRevision: 0 });
     await f.owner.refresh();
@@ -603,7 +688,7 @@ it("refuses unsupported mode before journal effects and honors already retired l
   await expect(owner.refresh()).rejects.toMatchObject({ code: "cancelled" });
   owner.dispose();
 });
-it.each(["issue", "role"] as const)(
+it.each(["issue", "role", "bind"] as const)(
   "rechecks exact %s receipts from an injected data port",
   async (kind) => {
     const f = setup(kind);
@@ -617,18 +702,19 @@ it.each(["issue", "role"] as const)(
         readBudgetSharingInvitations: async () => f.getCurrent(),
         issueBudgetInvitation: async () => ({ ...issued, actorId: id(2) }),
         setBudgetInvitationRole: async () => ({ ...changed, actorId: id(2) }),
+        bindBudgetInvitation: async () => ({ ...bound, actorId: id(4) }),
       },
     });
     cleanups.push(owner.dispose);
     await owner.refresh();
     await expect(
-      owner.mutate(kind === "issue" ? issue : role),
+      owner.mutate(kind === "issue" ? issue : kind === "role" ? role : bind),
     ).rejects.toMatchObject({ code: "transport_outcome_unknown" });
     expect(owner.getSnapshot().pending[0]?.status).toBe("uncertain");
   },
 );
 
-it.each(["issue", "role"] as const)(
+it.each(["issue", "role", "bind"] as const)(
   "recovers a real %s journal after a lost response and owner replacement",
   async (kind) => {
     const f = setup(kind);

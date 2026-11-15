@@ -8,6 +8,7 @@ import { createBudgetInvitationWriteSession } from "../src/budget-invitation-wri
 import {
   createBrowserBudgetInvitationIssueJournal,
   createBrowserBudgetInvitationRoleJournal,
+  createBrowserBudgetInvitationBindJournal,
 } from "../src/budget-invitation-write-journals.js";
 import type { DataTransport } from "../src/data-adapter.js";
 import { memberAdapter, memberId as id } from "./budget-members-fixture.js";
@@ -18,6 +19,8 @@ import {
   invitationIssueReceipt,
   invitationRoleCommand,
   invitationRoleReceipt,
+  invitationBindCommand,
+  invitationBindReceipt,
 } from "./budget-invitation-writes-fixture.js";
 
 export const invitationWriteCases = [
@@ -33,16 +36,31 @@ export const invitationWriteCases = [
     receipt: invitationRoleReceipt,
     operation: "budget-invitation-role.mutate",
   },
+  {
+    kind: "bind" as const,
+    command: invitationBindCommand,
+    receipt: invitationBindReceipt,
+    operation: "budget-invitation-bind.mutate",
+  },
 ];
 export function invitationWriteSessionFixture(
-  kind: "issue" | "role",
+  kind: "issue" | "role" | "bind",
   recovered: readonly BudgetInvitationWriteCommand[] = [],
 ) {
   const selected = invitationWriteCases.find((row) => row.kind === kind)!;
   let current: BudgetSharingInvitationsResult = {
     ...sharingInvitationsFixture(),
     scopeRevision: 0,
-    ...(kind === "issue" ? { invitations: [] } : {}),
+    ...(kind === "issue"
+      ? { invitations: [] }
+      : kind === "bind"
+        ? {
+            invitations: sharingInvitationsFixture().invitations.map((row) => ({
+              ...row,
+              expiresAt: null,
+            })),
+          }
+        : {}),
   };
   function after(
     receipt: BudgetInvitationWriteReceipt,
@@ -50,7 +68,13 @@ export function invitationWriteSessionFixture(
     const row = {
       ...sharingInvitationsFixture().invitations[0]!,
       id: receipt.invitationId,
-      role: receipt.role,
+      role:
+        receipt.command === "budget-invitation.bind"
+          ? sharingInvitationsFixture().invitations[0]!.role
+          : receipt.role,
+      ...(receipt.command === "budget-invitation.bind"
+        ? { recipientId: receipt.recipientId, expiresAt: null }
+        : {}),
       version: receipt.invitationVersion,
       ...(receipt.command === "budget-invitation.issue"
         ? {
@@ -89,11 +113,19 @@ export function invitationWriteSessionFixture(
       context,
       id(20),
     ),
+    bind: createBrowserBudgetInvitationBindJournal(
+      storage,
+      "a".repeat(20),
+      context,
+      id(20),
+    ),
   };
   for (const command of recovered) {
     if (command.command === "budget-invitation.issue")
       journals.issue.put(command);
-    else journals.role.put(command);
+    else if (command.command === "budget-invitation.role.set")
+      journals.role.put(command);
+    else journals.bind.put(command);
   }
   const owner = createBudgetInvitationWriteSession({
     context,
@@ -102,7 +134,7 @@ export function invitationWriteSessionFixture(
     data: f.data,
     journals,
   });
-  const journal = kind === "issue" ? journals.issue : journals.role;
+  const journal = journals[kind];
   return {
     ...f,
     ...selected,

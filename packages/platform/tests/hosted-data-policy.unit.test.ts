@@ -53,6 +53,7 @@ describe("hosted data destination, identity and failure policies", () => {
       ["budget-invitation-cancel.mutate", "fn_budget_invitation_cancel"],
       ["budget-invitation-issue.mutate", "fn_budget_invitation_issue"],
       ["budget-invitation-role.mutate", "fn_budget_invitation_role_set"],
+      ["budget-invitation-bind.mutate", "fn_budget_invitation_bind"],
       ["account.list", "fn_accounts_read"],
       ["account-deletion.read", "fn_account_deletion_read"],
       ["category-deletion.read", "fn_category_deletion_read"],

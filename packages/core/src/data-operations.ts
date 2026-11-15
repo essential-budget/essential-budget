@@ -14,6 +14,7 @@ export const dataOperationSchema = z.enum([
   "budget-invitation-cancel.mutate",
   "budget-invitation-issue.mutate",
   "budget-invitation-role.mutate",
+  "budget-invitation-bind.mutate",
   "budget-member.mutate",
   "account.list",
   "account-deletion.read",

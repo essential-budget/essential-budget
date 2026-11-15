@@ -3,6 +3,8 @@ import {
   budgetInvitationIssueReceiptSchema,
   budgetInvitationRoleCommandSchema,
   budgetInvitationRoleReceiptSchema,
+  budgetInvitationBindCommandSchema,
+  budgetInvitationBindReceiptSchema,
 } from "@essential-budget/core";
 import { memberId as id } from "./budget-members-fixture.js";
 export const invitationIssueCommand = budgetInvitationIssueCommandSchema.parse({
@@ -40,5 +42,24 @@ export const invitationRoleReceipt = budgetInvitationRoleReceiptSchema.parse({
   actorId: id(1),
   invitationVersion: 2,
   changedAt: "2026-11-14T12:00:00.000Z",
+  scopeRevision: 2,
+});
+
+export const invitationBindCommand = budgetInvitationBindCommandSchema.parse({
+  command: "budget-invitation.bind",
+  requestId: id(1004),
+  budgetId: id(20),
+  invitationId: id(30),
+  expectedVersion: 1,
+});
+export const invitationBindReceipt = budgetInvitationBindReceiptSchema.parse({
+  command: invitationBindCommand.command,
+  requestId: invitationBindCommand.requestId,
+  budgetId: invitationBindCommand.budgetId,
+  invitationId: invitationBindCommand.invitationId,
+  actorId: id(1),
+  recipientId: id(2),
+  invitationVersion: 2,
+  boundAt: "2026-11-14T12:00:00.000Z",
   scopeRevision: 2,
 });

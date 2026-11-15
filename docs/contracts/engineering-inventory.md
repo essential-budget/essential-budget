@@ -1,5 +1,18 @@
 # Engineering inventory
 
+## Phase 07.1 binding transport and scoped ownership
+
+The existing operation mapping, DataAdapter, native refusals, journal module and common
+invitation write owner now include binding. Core write unions, matching and overlap remain
+measured; binding creates no optimistic identity. One classified adapter test addition
+brings the inventory to **1,950 files**, with **312 pure files** at per-file four-metric
+100% across **3,689 units**. Focused platform passes **144 cases**, full platform **2,195
+cases/164 files**, and SQL **219 cases/four files** including actual lost-reply/session/
+owner/re-invitation reconciliation. Seventeen static/build tasks, 125 components and twenty
+mutation smoke cases pass. No migration, catalog, dependency, portable content or UI
+version change occurs. Actual invalidation/lifetime wiring and retained UI remain pending.
+See [executed evidence](../plans/migration/evidence/07.1-invitation-bind-platform.md).
+
 ## Phase 07.1 explicit invitation recipient binding
 
 One measured core module owns the strict minimal binding command, historical receipt

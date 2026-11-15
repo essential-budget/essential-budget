@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [binding transport and scoped-state dependency](evidence/07.1-invitation-bind-platform.md)
+now carries exact binding receipts through the shared data boundary and a separate durable
+journal. The common write owner coordinates issuance, role and binding without inventing
+recipient identity. Lost replies, expired sessions, later roles and replacement invitations
+preserve current state on historical retry. **219 SQL cases/four files**, **2,195 platform
+cases**, **3,689 units**, **312 pure files at four-metric 100%**, 125 components, seventeen
+static/build tasks and twenty mutation smoke cases pass. Versions remain **0.0.141 / 0182 /
+0184**, backup content version 3 unchanged. **07.1 remains active** for responses, delivery,
+actual invalidation/retained UI and remaining identity lifecycle. No whole acceptance row
+advances; GCP/deferred desktop remain nonblocking.
+
 The [explicit recipient-binding dependency](evidence/07.1-invitation-bind.md) now
 links only unbound named intent through a current-owner, exact-version command.
 Original issuer, role and accepted grants remain separate; account appearance and email

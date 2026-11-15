@@ -20,6 +20,7 @@ import {
 import type {
   BudgetInvitationIssueJournal,
   BudgetInvitationRoleJournal,
+  BudgetInvitationBindJournal,
 } from "./budget-invitation-write-journals.js";
 import { createBudgetSharingInvitationsSession } from "./budget-sharing-invitations-session.js";
 import type { DataAdapter } from "./data-adapter.js";
@@ -49,10 +50,12 @@ export function createBudgetInvitationWriteSession(input: {
     | "readBudgetSharingInvitations"
     | "issueBudgetInvitation"
     | "setBudgetInvitationRole"
+    | "bindBudgetInvitation"
   >;
   journals: {
     issue: BudgetInvitationIssueJournal;
     role: BudgetInvitationRoleJournal;
+    bind: BudgetInvitationBindJournal;
   };
   readBatches?: ReadBatches;
 }) {
@@ -62,16 +65,21 @@ export function createBudgetInvitationWriteSession(input: {
   const journals = Object.freeze({
     issue: input.journals.issue,
     role: input.journals.role,
+    bind: input.journals.bind,
   });
   function removeIntent(command: Readonly<BudgetInvitationWriteCommand>) {
     if (command.command === "budget-invitation.issue")
       journals.issue.remove(command.requestId);
-    else journals.role.remove(command.requestId);
+    else if (command.command === "budget-invitation.role.set")
+      journals.role.remove(command.requestId);
+    else journals.bind.remove(command.requestId);
   }
   function putIntent(command: Readonly<BudgetInvitationWriteCommand>) {
     if (command.command === "budget-invitation.issue")
       journals.issue.put(command);
-    else journals.role.put(command);
+    else if (command.command === "budget-invitation.role.set")
+      journals.role.put(command);
+    else journals.bind.put(command);
   }
   const lifetime = new AbortController();
   const pipeline = createMutationPipeline(lifetime.signal);
@@ -111,6 +119,7 @@ export function createBudgetInvitationWriteSession(input: {
       const sources = [
         ["budget-invitation.issue", journals.issue],
         ["budget-invitation.role.set", journals.role],
+        ["budget-invitation.bind", journals.bind],
       ] as const;
       for (const [kind, journal] of sources)
         for (const raw of journal.read()) {
@@ -292,9 +301,13 @@ export function createBudgetInvitationWriteSession(input: {
             apiCall: ({ signal }) =>
               command.command === "budget-invitation.issue"
                 ? input.data.issueBudgetInvitation(context, command, { signal })
-                : input.data.setBudgetInvitationRole(context, command, {
-                    signal,
-                  }),
+                : command.command === "budget-invitation.role.set"
+                  ? input.data.setBudgetInvitationRole(context, command, {
+                      signal,
+                    })
+                  : input.data.bindBudgetInvitation(context, command, {
+                      signal,
+                    }),
           },
         );
       })

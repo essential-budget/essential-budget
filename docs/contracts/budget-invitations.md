@@ -613,3 +613,38 @@ unchanged. Existing encrypted backups remain after live-budget deletion. See
 [executed evidence](../plans/migration/evidence/07.1-invitation-bind.md). Binding transport,
 durable journal, scoped state and retained UI are next; recipient responses/private block,
 bulk partial results, delivery and remaining identity lifecycle still prevent 07.1 completion.
+
+## Binding transport and scoped ownership
+
+`budget-invitation-bind.mutate` uses the existing hosted operation policy and
+`DataAdapter.bindBudgetInvitation`. Strict command parsing runs before dispatch; the
+complete receipt must match current actor, command/request, budget, invitation and exact
+next version. A malformed or mismatched dispatched reply stays uncertain. Native local
+and native hosted transports refuse before credentials, call IDs or IPC.
+
+`createBrowserBudgetInvitationBindJournal` stores only the original minimal command.
+Its kind/project/instance/user/budget namespace is distinct from issuance and role, even
+for reused request IDs. It captures context, validates every recovered record, retains
+corrupt/foreign bytes on refusal and keeps storage errors visible. It never stores chosen
+recipient identity, token, receipt or private block state.
+
+The existing `createBudgetInvitationWriteSession` now captures three journal ports and
+routes exact persistence/cleanup by command kind. New binding requires a current owner
+read and durable persistence before dispatch. Binding overlaps role intent by invitation
+ID and issuance by the current retained email; independent targets can still proceed.
+Recovered commands never dispatch automatically, and binding creates no optimistic
+recipient, role or version. Historical success is rechecked through the exact core matcher
+and cannot replace current rows. Existing monotonic read floors, earlier-read drain,
+reentrancy, explicit retry, original uncertainty plus retry error, retirement and known
+success despite cleanup/read failure remain unchanged.
+
+Actual SQL verification loses a committed binding response, expires the session, replaces
+the scoped owner, changes role and cancels/re-invites. The old receipt retires only its
+binding intent while current sharing retains the replacement identity, role/version and
+accepted grants. Other journal kinds survive binding cleanup. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-bind-platform.md).
+Actual application lifetime/realtime/foreground wiring and retained translated UI remain
+required. Recipient responses/private blocking, bulk partial results, delivery,
+Personal/Shared transitions and closed join/reset/recovery still prevent 07.1 completion.
+Existing encrypted backups remain available after live-budget deletion; private blocks
+remain live destination policy outside portable content.

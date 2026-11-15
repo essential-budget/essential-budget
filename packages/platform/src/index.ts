@@ -934,8 +934,10 @@ export {
 export {
   createBrowserBudgetInvitationIssueJournal,
   createBrowserBudgetInvitationRoleJournal,
+  createBrowserBudgetInvitationBindJournal,
   type BudgetInvitationIssueJournal,
   type BudgetInvitationRoleJournal,
+  type BudgetInvitationBindJournal,
 } from "./budget-invitation-write-journals.js";
 
 export {

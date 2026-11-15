@@ -1,5 +1,18 @@
 # Database and platform data boundary
 
+## Binding transport and scoped ownership in 07.1
+
+`budget-invitation-bind.mutate` maps only to `fn_budget_invitation_bind` through the shared
+DataAdapter. Strict schemas and exact actor/request/budget/invitation/version matching
+preserve dispatched uncertainty; native/local calls refuse before credentials or IPC.
+A separate captured-scope journal stores minimal original intent. The common invitation
+write owner coordinates all three kinds, protects overlaps and recovered request identity,
+and derives current state from fresh authorized reads. Binding never predicts a recipient.
+Cleanup stays within the confirmed command kind. See the
+[contract](budget-invitations.md#binding-transport-and-scoped-ownership) and
+[evidence](../plans/migration/evidence/07.1-invitation-bind-platform.md). Actual application
+lifetime/invalidation wiring and retained translated UI remain required.
+
 ## Explicit unbound invitation binding in 07.1
 
 `fn_budget_invitation_bind` resolves the retained email only during a current owner's

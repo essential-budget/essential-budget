@@ -3,12 +3,14 @@ import type { SessionContext } from "@essential-budget/core";
 import {
   createBrowserBudgetInvitationIssueJournal,
   createBrowserBudgetInvitationRoleJournal,
+  createBrowserBudgetInvitationBindJournal,
 } from "../src/budget-invitation-write-journals.js";
 import { memoryStorage } from "./restore-setup-fixture.js";
 import { memberId as id } from "./budget-members-fixture.js";
 import {
   invitationIssueCommand,
   invitationRoleCommand,
+  invitationBindCommand,
 } from "./budget-invitation-writes-fixture.js";
 const context: SessionContext = {
   connectionId: id(90),
@@ -55,6 +57,24 @@ const cases = [
     ) =>
       untrusted(
         createBrowserBudgetInvitationRoleJournal(
+          storage,
+          project,
+          scope,
+          budget,
+        ),
+      ),
+  },
+  {
+    kind: "bind",
+    command: invitationBindCommand,
+    create: (
+      storage: Storage,
+      project = reference,
+      scope = context,
+      budget = id(20),
+    ) =>
+      untrusted(
+        createBrowserBudgetInvitationBindJournal(
           storage,
           project,
           scope,
@@ -196,7 +216,7 @@ describe.each(cases)(
     });
   },
 );
-it("keeps issuance and role namespaces independent and normalizes only issuance email", () => {
+it("keeps issuance, role and binding namespaces independent and normalizes only issuance email", () => {
   const storage = memoryStorage(),
     issue = createBrowserBudgetInvitationIssueJournal(
       storage,
@@ -209,7 +229,17 @@ it("keeps issuance and role namespaces independent and normalizes only issuance 
       reference,
       context,
       id(20),
+    ),
+    bind = createBrowserBudgetInvitationBindJournal(
+      storage,
+      reference,
+      context,
+      id(20),
     );
+  bind.put({
+    ...invitationBindCommand,
+    requestId: invitationIssueCommand.requestId,
+  });
   issue.put({
     ...invitationIssueCommand,
     email: " RECIPIENT@EXAMPLE.INVALID ",
@@ -231,5 +261,10 @@ it("keeps issuance and role namespaces independent and normalizes only issuance 
     }),
   ).toThrow();
   issue.remove(invitationIssueCommand.requestId);
+  expect(role.read()).toHaveLength(1);
+  expect(bind.read()).toEqual([
+    { ...invitationBindCommand, requestId: invitationIssueCommand.requestId },
+  ]);
+  bind.remove(invitationIssueCommand.requestId);
   expect(role.read()).toHaveLength(1);
 });
