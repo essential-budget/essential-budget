@@ -1,5 +1,18 @@
 # Resolved defects
 
+## D1727: Scoped invitation test expects a message from a structured refusal
+
+The first scoped issuance/role graph passes all 100 focused unit cases and 53 of
+54 platform cases. Its unsupported-mode assertion expects the thrown value to have
+a `capability_unavailable` message, but the shared platform error contract returns
+a strict object with `code`, `parameters` and `retryable`, not an Error message.
+The constructor already refuses local mode before journal reads. Preserve the original
+test and failed log under `.local/invitation-write-state/`. Assert the exact structured
+refusal and retain the no-journal-effect and already-retired-lifetime checks. Do not
+alter runtime error behavior or weaken the unsupported-mode requirement.
+
+Resolved 2026-11-14: The assertion now checks the complete structured `capability_unavailable` envelope through a rejected promise. Runtime behavior is unchanged; no-journal-effect and already-retired-lifetime checks remain. All 60 expanded focused platform cases and workspace type checks pass, followed by 2,136 full platform cases, 144 SQL cases, 3,647 units with 311 pure files at four-metric 100%, 125 components, seventeen static/build tasks and twenty mutation smoke cases. The original test and 53-pass/one-failure graph remain preserved.
+
 ## D1726: Host disk exhaustion interrupts required mutation smoke
 
 The first issuance/role platform smoke graph passes thirteen cases, fails two and

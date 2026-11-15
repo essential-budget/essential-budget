@@ -1,5 +1,49 @@
 # Migration session checkpoint
 
+## 07.1 scoped invitation writes verified; explicit recipient binding next (2026-11-14)
+
+Based on **1dc4e427**, branch **feature/schedule-timing**. Active phase remains
+**07.1 sharing and identity lifecycle**. Versions **0.0.141 / 0182 / 0183**, backup
+content version 3 unchanged. [Executed evidence](evidence/07.1-invitation-write-state.md)
+records 144 SQL cases/three files, 2,136 platform cases, 3,647 units, 311 pure files at
+four-metric 100%, 125 components, seventeen static/build tasks and twenty mutation
+smoke cases. D1727 closes with the original 53-pass/one-failure platform graph and
+assertion retained. D1684, D1672, D1605/D1437 remain open; next unused defect is
+**D1728**. No whole acceptance row advances.
+
+**Exact next action:** inspect the supplied reference's join/provisioning and recipient
+response flows read-only to establish the explicit authorized action that binds an
+unbound named invitation. Implement the corresponding strict core/SQL boundary with
+current identity/authority, expected pending version, unique normalized email matching,
+private notification policy and exact receipts. Account appearance or changed email
+must not automatically assign old intent or reassign a bound recipient. Preserve
+accepted grants, existing unbound duplicate semantics, closed signup, separate budget/
+instance/management authority and no implicit Auth or instance-membership provisioning.
+Verify current reads, identity races, rollback and portable recovery boundaries before
+transport, scoped state and retained UI composition.
+
+Scoped issuance/role ownership now captures actual hosted context and journal ports,
+persists before dispatch, validates recovery kind/budget and keeps cleanup within the
+confirmed kind. Exact same requests deduplicate; overlapping unresolved targets are
+refused while independent targets may proceed. Recovered uncertainty has no automatic
+retry or optimism. Role presentation requires exact pending identity/version and issuance
+invents no row. Requested/observed/committed revision floors, earlier-read drain and
+reentrant/lifetime checks preserve current authority. Known commit survives cleanup or
+read failure. Actual SQL tests lose both write responses, expire the session, replace
+the owner, change role and cancel/re-invite; old retries preserve the new row and grants.
+
+Actual account/group lifetime and budget invalidation wiring, retained translated UI,
+recipient accept/decline/private block, bulk partial results, delivery workers,
+Personal/Shared transitions, copied expiring single-use joins, optional email and
+reset/recovery remain required. Retain encrypted backups after live deletion; blocks
+remain live identity policy with destination policy preserved by recovery.
+
+Continue website/PWA without renewed approval. Docker capacity was restored under
+explicit developer authorization in the prior dependency; GCP/deferred desktop remain
+nonblocking. Private evidence uses `.local/invitation-write-state/`. Serialize edits and
+gates, observe exits, bind coverage immediately and retire completed one-shot controllers
+before proceeding to the next dependency.
+
 ## 07.1 issuance/role platform verified; scoped ownership next (2026-11-14)
 
 Based on **f02aafee**, branch **feature/schedule-timing**. Active phase remains

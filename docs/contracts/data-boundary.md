@@ -1,5 +1,17 @@
 # Database and platform data boundary
 
+## Scoped named invitation writes in 07.1
+
+One scoped owner now composes current sharing reads, exact issuance/role journals and
+the common mutation pipeline. New intent persists before dispatch; retries retain
+original uncertainty and historical success never replaces a newer read. Revision
+floors, earlier-read drain, reentrant publication checks and supplied lifetime retirement
+preserve current authority. Optimism changes only a matching pending role; issuance
+invents no identity. Cleanup stays within the confirmed command's journal. Actual
+account/group wiring, invalidation and retained UI remain required. See the
+[contract](budget-invitations.md#scoped-issuance-and-pending-role-state) and
+[evidence](../plans/migration/evidence/07.1-invitation-write-state.md).
+
 ## Named issuance and pending-role transport in 07.1
 
 `budget-invitation-issue.mutate` and `budget-invitation-role.mutate` now use the shared
@@ -8,8 +20,8 @@ matching and the existing mutation pipeline preserve uncertain writes, deadlines
 retirement. Native/local capability refusal occurs before credentials or IPC. Separate
 minimal journals capture origin/instance/user/budget and operation kind; reload preserves
 original intent and corrupt storage remains visible. Historical success does not replace
-current sharing reads. Scoped mutation ownership and actual UI/invalidation composition
-remain required. See [contract](budget-invitations.md#named-issuance-and-pending-role-platform-boundary)
+current sharing reads. Scoped mutation ownership is described above; actual
+UI/invalidation composition remains required. See [contract](budget-invitations.md#named-issuance-and-pending-role-platform-boundary)
 and [evidence](../plans/migration/evidence/07.1-invitation-write-platform.md).
 
 ## Named invitation identity in 07.1
@@ -36,7 +48,7 @@ notice metadata, private delivery suppression, hints and receipt commit atomical
 No accepted access-change notification or new delivery is created. Strict core
 matching confirms only the requested role and exact next version; current reads
 remain authoritative after a historical receipt. Transport is connected as described
-above; scoped state and retained UI composition remain pending. See [contract](budget-invitations.md#pending-invitation-role-intent)
+above, and scoped state is now implemented; retained UI composition remains pending. See [contract](budget-invitations.md#pending-invitation-role-intent)
 and [executed evidence](../plans/migration/evidence/07.1-invitation-role.md).
 
 ## Scoped private invitation policy in 07.1

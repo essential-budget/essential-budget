@@ -7758,5 +7758,25 @@
   "packages/platform/tests/budget-invitation-write-journals.integration.test.ts": {
     "kind": "test",
     "reason": "Storage isolation, exact intent, corruption retention and failure behavior for issuance and role journals."
+  },
+  "packages/core/src/budget-invitation-write-state.ts": {
+    "kind": "pure",
+    "reason": "Strict write unions, exact receipt dispatch, unresolved target overlap and exact pending-role optimism without fabricated issuance identity."
+  },
+  "packages/core/tests/budget-invitation-write-state.unit.test.ts": {
+    "kind": "test",
+    "reason": "Pure issuance/role union, matching, overlap and immutable exact optimistic presentation tests."
+  },
+  "packages/platform/src/budget-invitation-write-session.ts": {
+    "kind": "effect",
+    "reason": "Scoped sharing reader and durable issuance/role orchestration with exact cleanup, current read reconciliation and actual lifetime retirement."
+  },
+  "packages/platform/tests/budget-invitation-write-session-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic scoped write sessions using actual DataAdapter, browser journals and controlled committed readback."
+  },
+  "packages/platform/tests/budget-invitation-write-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Issuance/role recovery, conflict, storage, concurrent targets, reentrancy, monotonic revisions and retired lifetime verification."
   }
 }

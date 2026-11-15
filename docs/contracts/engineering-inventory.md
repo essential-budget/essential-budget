@@ -1,5 +1,19 @@
 # Engineering inventory
 
+## Phase 07.1 scoped issuance and pending-role state
+
+The core write-state module owns strict command/receipt unions, exact matching,
+unresolved-target overlap and immutable exact role optimism. The scoped platform owner
+composes the existing sharing reader, common mutation pipeline and separate journals;
+it captures lifetime/context/ports and reconciles from fresh reads after old work drains.
+Five classified additions bring the inventory to **1,945 files**, including **311 pure
+files** at per-file four-metric 100% across **3,647 units**. **2,136 platform cases**,
+**144 SQL cases/three files**, 125 components, seventeen static/build tasks and twenty
+mutation smoke cases pass. D1727 corrects only a structured-error assertion; original
+failure evidence remains. No migration, catalog, portable format/profile, dependency or
+frontend version changes occur. Actual invalidation/lifetime wiring and retained UI
+remain required. See [executed evidence](../plans/migration/evidence/07.1-invitation-write-state.md).
+
 ## Phase 07.1 issuance and pending-role platform boundary
 
 Both commands use existing operation routing, strict core receipt matching and shared

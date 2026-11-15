@@ -55,8 +55,8 @@ moderation and commercial branches stay excluded. Plain decline and decline with
 blocking must remain indistinguishable to the inviter.
 
 Recipient and budget sharing reads, durable cancellation/private-block state and
-issuance/pending-role SQL and transport are verified below. Next complete scoped
-issuance/role ownership, explicit recipient binding, responses and delivery integration,
+issuance/pending-role SQL, transport and scoped ownership are verified below. Next
+complete explicit recipient binding, responses and delivery integration,
 Personal/Shared transitions and retained UI. Copied expiring single-use joins, optional email, bulk responses, reset/recovery,
 closed signup and separate budget/instance/management authority remain required.
 
@@ -523,9 +523,52 @@ the new role or replacement identity. Independent SQL checks preserve accepted g
 terminal history and one notice per newly issued invitation. See
 [executed evidence](../plans/migration/evidence/07.1-invitation-write-platform.md).
 
-These boundaries remain unmounted. Scoped command ownership, monotonic revision
-floors, actual lifetime/realtime wiring and retained translated UI remain required.
+These boundaries remain unmounted. Scoped command ownership and monotonic revision
+behavior are described below. Actual lifetime/realtime wiring and retained translated
+UI remain required.
 Explicit recipient binding, accept/decline/private blocking, bulk partial responses,
 delivery, Personal/Shared transitions and closed join/reset/recovery workflows remain
 separate required work. Live deletion retains encrypted backups; private blocks stay
 live identity policy excluded from portable recovery.
+
+## Scoped issuance and pending-role state
+
+`createBudgetInvitationWriteSession` owns one hosted instance/user/budget lifetime
+and composes the existing sharing reader, shared mutation pipeline and separate issue/
+role journals. Context and journal ports are captured before recovery. New commands
+require a current owner list and durable persistence before dispatch. Exact repeated
+calls share one in-flight promise; changed request reuse and unresolved overlapping
+targets are refused. Independent targets can proceed concurrently.
+
+The measured core write contract owns strict command/receipt unions, exact matching,
+local target overlap and immutable presentation. Issuance never creates a local row
+or server identifier. A saving role change affects presentation only for the same
+budget, invitation and expected version; all committed identity/version/time metadata
+stays intact. Recovered uncertain commands are not optimistic. Read-visible current
+state alone does not confirm which request committed or retire its uncertain journal.
+
+Recovery validates each journal's command kind and budget. Conflicting reused request
+IDs, foreign data and corruption stop writes without silent deletion. Cleanup retains
+command kind and removes only the confirmed journal intent. Explicit retries preserve
+original uncertainty through denied authority and keep the separate retry refusal.
+Confirmed conflicts retain exact original intent for review. Storage cleanup and read
+failure cannot replace a known successful committed receipt.
+
+Requested, observed and committed revisions raise one monotonic floor. Reads started
+before writes drain before fresh post-write reads; old receipts cannot replace newer
+roles, permissions or invitation identity. Reentrant publication cannot acknowledge a
+stale floor or reopen retired state. Actual supplied lifetime retirement clears private
+rows, pending/conflict memory and listeners, while unresolved durable intent survives.
+No automatic write retry is introduced.
+
+The actual SQL owner scenario loses issuance and role replies, expires the caller's
+Auth session, replaces the scoped owner and changes role from a second owner. Later
+cancellation and re-invitation create another ID. Exact old retries leave current
+sharing, accepted grants, terminal history and notice counts intact. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-write-state.md).
+
+The owner remains unmounted. Its caller must connect actual account/group lifetime,
+budget invalidation and retained translated UI. Explicit recipient binding, responses/
+private blocking, bulk partial responses, delivery, Personal/Shared transitions and
+closed join/reset/recovery remain required. Encrypted backups remain available after
+live-budget deletion; private blocks remain live identity policy outside portable recovery.

@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [scoped issuance and pending-role dependency](evidence/07.1-invitation-write-state.md)
+now owns durable write intent, exact role optimism and fresh authorized reconciliation.
+Historical retries preserve newer roles and replacement invitation identity. **144 SQL
+cases/three files**, **2,136 platform cases**, **3,647 units**, **311 pure files at
+four-metric 100%**, 125 components, seventeen static/build tasks and twenty mutation
+smoke cases pass. D1727 closes with its original failed assertion retained. Versions
+remain **0.0.141 / 0182 / 0183**, backup content version 3 unchanged. **07.1 remains
+active** for explicit recipient binding, responses, delivery, retained UI and remaining
+sharing/identity lifecycle. No whole acceptance row advances; GCP/deferred desktop are
+nonblocking.
+
 The [issuance and pending-role platform dependency](evidence/07.1-invitation-write-platform.md)
 now binds exact authenticated receipts and isolated durable journals through the shared
 DataAdapter. Lost committed replies, session expiry, later roles and replacement
