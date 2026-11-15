@@ -62,6 +62,7 @@ export function createNativeHostedDataTransport(
         call.operation === "budget-invitation-issue.mutate" ||
         call.operation === "budget-invitation-role.mutate" ||
         call.operation === "budget-invitation-bind.mutate" ||
+        call.operation === "budget-invitation-response.mutate" ||
         call.operation === "budget-member.mutate" ||
         call.operation === "occurrence-save.mutate" ||
         call.operation === "occurrence-move.mutate" ||

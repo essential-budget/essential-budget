@@ -1,5 +1,49 @@
 # Migration session checkpoint
 
+## 07.1 recipient response transport verified; scoped write ownership next (2026-11-14)
+
+Based on **acb1e9b0**, branch **feature/schedule-timing**. Active phase remains
+**07.1 sharing and identity lifecycle**. Versions **0.0.141 / 0185 / 0186**, backup
+content version 3 unchanged. [Executed evidence](evidence/07.1-invitation-response-platform.md)
+records 97 SQL cases/two files, 2,240 platform cases, 3,741 units, 313 pure files at
+four-metric 100%, 125 components, seventeen static/build tasks and twenty mutation smoke
+cases. D1733-D1734 close with original type failures and fixtures retained. D1684, D1672,
+D1605/D1437 remain open; next unused ID is **D1735**. No whole acceptance row advances.
+
+**Exact next action:** implement a personal recipient response write owner around
+`createPendingBudgetInvitationsSession`, `respondBudgetInvitation` and the new durable
+response journal, using the existing mutation pipeline. Capture journal/data ports and
+detached context. Keep one active/uncertain response per target and protect request reuse.
+Optimistic removal requires exact budget, invitation, expected version and offered role;
+never invent access, blocks or identities. Persist before dispatch, recover without automatic
+retry, distinguish known commits from cleanup/read failures and retain uncertain intent after
+session/account/group retirement. Use personal revision floors, drain old reads, protect
+reentrant publication and reconcile historical receipts through current authorized reads.
+Extend actual SQL recovery to replace the scoped owner, preserving newer offers, removed
+access and unblocked policy. Then support retained per-item bulk partial outcomes with no
+bulk block option, and integrate translated UI plus actual lifetime/invalidation behavior.
+
+`budget-invitation-response.mutate` now routes through the existing shared mutation path
+to `fn_budget_invitation_respond`. Exact receipt matching binds authenticated actor and all
+consent fields. Dispatched invalid/mismatched/late replies stay uncertain; native/local
+capabilities refuse before credentials or IPC. The journal captures project/instance/user
+namespace and minimal request/budget/invitation/version/role/action/block intent. Corrupt
+bytes survive refusal, conflicting reused IDs cannot overwrite consent, and another scope
+or journal kind cannot remove it. It stores no issuer identity/email, token, receipt or block
+row. Real SQL loses acceptance and private-decline replies, expires the session, reloads the
+journal, changes/removes access, unblocks and reissues. Old acknowledgements preserve current
+offers and private history without regranting or reblocking. No scoped response write owner
+or actual response UI is claimed yet.
+
+Continue scoped recipient writes, per-item bulk outcomes, delivery, actual lifetime/realtime
+wiring, retained UI, Personal/Shared transitions, copied expiring single-use joins, optional
+email and separate reset/recovery. Stale notice dismissal stays a separate authorized inbox
+concern. Retain existing encrypted backups after live deletion; private blocks stay destination
+identity policy. Continue website/PWA without renewed approval. Docker capacity remains
+restored; GCP/deferred desktop are nonblocking. Private evidence uses
+`.local/invitation-response-platform/`. Serialize source changes and graphs, observe exits,
+bind coverage immediately and retire completed one-shot controllers before continuing.
+
 ## 07.1 recipient response transaction verified; transport and state next (2026-11-14)
 
 Based on **9a415a97**, branch **feature/schedule-timing**. Active phase remains

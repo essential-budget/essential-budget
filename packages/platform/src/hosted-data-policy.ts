@@ -41,6 +41,7 @@ const rpcNames = {
   "budget-invitation-issue.mutate": "fn_budget_invitation_issue",
   "budget-invitation-role.mutate": "fn_budget_invitation_role_set",
   "budget-invitation-bind.mutate": "fn_budget_invitation_bind",
+  "budget-invitation-response.mutate": "fn_budget_invitation_respond",
   "budget-member.mutate": "fn_budget_member_mutate",
   "account.list": "fn_accounts_read",
   "account-deletion.read": "fn_account_deletion_read",

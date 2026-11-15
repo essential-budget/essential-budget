@@ -5,6 +5,9 @@ import {
   budgetInvitationRoleCommandSchema,
   budgetInvitationRoleReceiptSchema,
   matchesBudgetInvitationRoleReceipt,
+  budgetInvitationResponseCommandSchema,
+  budgetInvitationResponseReceiptSchema,
+  matchesBudgetInvitationResponseReceipt,
   budgetInvitationBindCommandSchema,
   budgetInvitationBindReceiptSchema,
   matchesBudgetInvitationBindReceipt,
@@ -314,6 +317,7 @@ export function createDataAdapter(input: {
           operation === "budget-invitation-issue.mutate" ||
           operation === "budget-invitation-role.mutate" ||
           operation === "budget-invitation-bind.mutate" ||
+          operation === "budget-invitation-response.mutate" ||
           operation === "budget-member.mutate" ||
           operation === "budget-deletion.read" ||
           operation === "account-deletion.read" ||
@@ -527,6 +531,15 @@ export function createDataAdapter(input: {
       if (
         operation === "budget-invitation-bind.mutate" &&
         !matchesBudgetInvitationBindReceipt(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "budget-invitation-response.mutate" &&
+        !matchesBudgetInvitationResponseReceipt(
           request,
           result.data,
           sessionContextSchema.parse(context).userId,
@@ -1379,6 +1392,11 @@ export function createDataAdapter(input: {
       "budget-invitation-bind.mutate",
       budgetInvitationBindCommandSchema,
       budgetInvitationBindReceiptSchema,
+    ),
+    respondBudgetInvitation: mutation(
+      "budget-invitation-response.mutate",
+      budgetInvitationResponseCommandSchema,
+      budgetInvitationResponseReceiptSchema,
     ),
     mutateBudgetMember: mutation(
       "budget-member.mutate",

@@ -24222,3 +24222,28 @@ Resolution, 2026-11-14: the sentence now states directly that binding grants no 
 budget access. The unchanged hygiene and license checks pass. No exception, scan rule,
 runtime behavior or security assertion changes. Final formatter/root/cleanup verification
 and exact artifact binding remain required before commit. See [binding evidence](../plans/migration/evidence/07.1-invitation-bind.md).
+
+## D1733: response negative fixture violates the typed application boundary
+
+Found 2026-11-14 in the first recipient transport type graph after three of five tasks
+complete. The intentionally malformed acceptance/blocking and role fixtures are passed
+directly to a method whose inferred discriminated command type correctly excludes those
+values. Type checking rejects the test before focused units, integration or SQL run.
+Exercise the runtime validation boundary explicitly without loosening the production type,
+casting away the error or removing malformed-input assertions. Original source and the
+failed graph remain in `.local/invitation-response-platform/`. No runtime defect or passing
+transport evidence is inferred from this failed test setup.
+
+Resolution, 2026-11-14: The negative test now invokes the runtime boundary explicitly and stores its result as unknown; strict inferred production types and every malformed-input refusal assertion remain unchanged. The corrected graph passes all five build/type tasks, 57 focused units, 45 adapter/journal cases and 97 actual SQL cases, including the lost-reply recovery scenarios. No runtime implementation is changed to make these fixture checks pass. Original sources and failed logs remain in `.local/invitation-response-platform/`; broad and final verification remain required before commit.
+
+## D1734: response SQL recovery fixture does not narrow an absent journal entry
+
+Found 2026-11-14 in the reviewed recipient transport type graph after four of five tasks
+complete. Two SQL replay assertions index the first recovered journal record without
+handling an empty result. Strict indexed-access typing correctly keeps undefined in that
+value, despite the preceding equality assertion. Require an explicitly present recovered
+command before invoking the typed API; preserve the exact recovery and current-state
+assertions. Original fixture and failed root type output remain in
+`.local/invitation-response-platform/`. No passing SQL recovery evidence is claimed yet.
+
+Resolution, 2026-11-14: The SQL fixture now explicitly requires each recovered command before the typed replay call; an empty journal fails with a synthetic fixture error, without a non-null assertion or weakened recovery expectation. The corrected graph passes all five build/type tasks, 57 focused units, 45 adapter/journal cases and 97 actual SQL cases, including the lost-reply recovery scenarios. No runtime implementation is changed to make these fixture checks pass. Original sources and failed logs remain in `.local/invitation-response-platform/`; broad and final verification remain required before commit.

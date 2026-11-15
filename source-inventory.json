@@ -7818,5 +7818,21 @@
   "supabase/migrations/0186_budget_invitation_response.sql": {
     "kind": "effect",
     "reason": "Transactional recipient responses and shared private blocking effects with exact personal replay."
+  },
+  "packages/platform/src/budget-invitation-response-journal.ts": {
+    "kind": "effect",
+    "reason": "Personal response intent persistence with captured namespace, strict consent and durable corruption boundaries."
+  },
+  "packages/platform/tests/budget-invitation-response-fixture.ts": {
+    "kind": "test",
+    "reason": "Specifically parsed synthetic recipient response intent and receipt fixtures."
+  },
+  "packages/platform/tests/budget-invitation-response-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Exact recipient response transport receipts, authenticated capability boundaries and dispatched uncertainty."
+  },
+  "packages/platform/tests/budget-invitation-response-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Personal response journal reload, consent collision, corruption, cleanup and scope isolation verification."
   }
 }

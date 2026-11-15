@@ -1,5 +1,18 @@
 # Engineering inventory
 
+## Recipient response transport and durable intent in 07.1
+
+The existing operation enum, DataAdapter and hosted map now carry exact authenticated
+response receipts; both native paths refuse before credentials or IPC. A personal durable
+journal retains minimal consent with isolated namespaces, exact request identity and
+preserved corrupt bytes. Specific acceptance/private-decline fixtures, 45 focused adapter/
+journal cases and real SQL lost-reply recovery verify the boundary. The broad gate passes
+2,240 platform cases, 3,741 units, 313 pure files at four-metric 100%, 125 components,
+seventeen static/build tasks and twenty mutation smoke cases. D1733-D1734 retain and resolve
+typed test setup failures. SQL/catalogs, portable content, dependencies and frontend version
+stay unchanged. Scoped writes and UI remain next. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-response-platform.md).
+
 ## Recipient response transaction dependency in 07.1
 
 Strict core response intent and personal receipt matching accompany shared 0185 history

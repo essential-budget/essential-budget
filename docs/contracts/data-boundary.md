@@ -1,5 +1,18 @@
 # Database and platform data boundary
 
+## Recipient response transport and durable intent in 07.1
+
+`respondBudgetInvitation` uses the shared mutation path and
+`budget-invitation-response.mutate` hosted mapping. Strict schemas and exact actor/consent/
+version acknowledgement prevent applying another action's receipt. Dispatched uncertainty
+survives timeouts, malformed replies and session retirement. A separate personal journal
+captures minimal intent before dispatch, preserves corrupt bytes and isolates cleanup by
+project/instance/user and command kind. Its receipt revision is personal, not a budget
+revision. Actual SQL replay preserves later access removal, unblock and replacement offers.
+See the [contract](budget-invitations.md#recipient-response-transport-and-durable-intent)
+and [evidence](../plans/migration/evidence/07.1-invitation-response-platform.md).
+Scoped response ownership, bulk partial handling and actual UI remain pending.
+
 ## Recipient response transaction in 07.1
 
 `fn_budget_invitation_respond` requires the current active session, current instance

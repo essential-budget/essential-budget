@@ -2,8 +2,8 @@
 
 Status: verified 07.1 recipient and sharing reads, owner issuance/role/binding and
 cancellation, private blocks, and their transport/scoped state dependencies. Recipient
-accept/decline with optional private blocking now has verified core and hosted SQL.
-Recipient response transport/state, bulk partial outcomes, delivery, actual lifetime/
+accept/decline with optional private blocking now has verified core, hosted SQL, transport
+and a personal durable journal. Scoped recipient writes, bulk partial outcomes, delivery, actual lifetime/
 realtime composition, retained UI and remaining sharing/identity workflows stay pending.
 See [response evidence](../plans/migration/evidence/07.1-invitation-response.md).
 
@@ -48,8 +48,8 @@ after live-budget deletion under the recorded product decision.
 The retained invitation audit also establishes private decline-and-block, personal
 block-list management, notification suppression and pending notification recovery
 on unblock. A030-A032, T0083 and the observed block storage/predicate now retain these
-requirements explicitly. The private core/storage/command boundary is described
-below; its platform ownership, issuer/response integration and UI remain pending. Public-profile,
+requirements explicitly. The private core/storage/command boundary, platform ownership and issuer/response SQL
+integration are verified below; actual application wiring and retained UI remain pending. Public-profile,
 moderation and commercial branches stay excluded. Plain decline and decline with
 blocking must remain indistinguishable to the inviter.
 
@@ -705,3 +705,39 @@ and per-item partial bulk responses remain next. The retained bulk action has no
 option. Invalid or expired notice dismissal requires its own authorized inbox behavior;
 this response command cannot mutate arbitrary notifications. No whole sharing acceptance
 row advances. See [executed evidence](../plans/migration/evidence/07.1-invitation-response.md).
+
+## Recipient response transport and durable intent
+
+`budget-invitation-response.mutate` routes through the existing DataAdapter method
+`respondBudgetInvitation` and hosted RPC `fn_budget_invitation_respond`. The strict input
+and receipt schemas preserve action, block choice and offered-role consent. The exact
+matcher binds current authenticated actor, command/request, budget, invitation, role, action,
+block choice and precisely one invitation-version increment. Dispatched malformed or
+mismatched replies remain unknown. Confirmed SQL errors preserve their safe code/request
+identity. Local adapter and both deferred native transports refuse before credentials,
+call IDs, IPC or dispatch. The personal receipt revision is never a budget revision.
+
+`createBrowserBudgetInvitationResponseJournal` persists only exact response intent in a
+captured kind/project/instance/user namespace. Browser origin encloses the storage. Request
+ID keys must match parsed values. Identical writes are idempotent; changed budget, invitation,
+version, offered role, action or block choice under the same ID cannot overwrite consent.
+It stores no issuer identity/email, token, receipt or private block row. Scope mutation,
+other users/instances/projects and other journal kinds cannot redirect cleanup. Read records
+are detached; oversized, malformed or foreign records fail without erasing bytes. Storage
+errors stay visible, and records never dispatch automatically. Generation/connection changes
+and reloads for the same authenticated identity retain explicit recovery intent.
+
+Actual SQL verification loses a committed acceptance reply, expires the current session,
+reloads the journal, changes/removes accepted access and reissues the invitation. Retrying
+returns the original acknowledgement while current reads retain the replacement offer and
+removed access. Another lost decline-with-block reply is retried after unblock and another
+offer; no block is recreated, private notice history remains correct, and current role/ID
+survive. This establishes transport and durable intent, not a mounted response write owner.
+See [executed evidence](../plans/migration/evidence/07.1-invitation-response-platform.md).
+
+Next compose the existing personal pending-invitation reader, mutation pipeline and journal
+into scoped response ownership. Exact optimistic removal may hide only the current matching
+offer; it must not invent access or block policy. Preserve unknown outcomes, known commits,
+revision floors, stale-read drain, cleanup and account/group lifetime invalidation. Retained
+bulk actions require individual commands and partial results, without bulk blocking. Actual
+translated UI, delivery and remaining 07.1 lifecycle stay pending.

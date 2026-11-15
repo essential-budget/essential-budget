@@ -1,5 +1,17 @@
 # Website and PWA execution track
 
+The [recipient response transport and journal](evidence/07.1-invitation-response-platform.md)
+now binds authenticated historical acknowledgements through the shared DataAdapter and
+stores exact personal consent for explicit recovery. Real SQL lost replies, session expiry,
+later access removal, unblock and replacement offers preserve current state on retry.
+**97 SQL cases/two files**, **2,240 platform cases**, **3,741 units**, **313 pure files at
+four-metric 100%**, 125 components, seventeen static/build tasks and twenty mutation smoke
+cases pass. D1733-D1734 close with original type failures retained. Versions remain
+**0.0.141 / 0185 / 0186**, backup content version 3 unchanged. **07.1 remains active**
+for scoped recipient writes, partial bulk results, delivery, actual invalidation and retained
+UI, and remaining identity lifecycle. No whole acceptance row advances; GCP/deferred
+desktop remain nonblocking.
+
 The [recipient response dependency](evidence/07.1-invitation-response.md) now
 commits acceptance or decline with exact offered-role consent, private notice history and
 optional inviter blocking. Historical personal receipts never restore later-removed access
