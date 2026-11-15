@@ -1,4 +1,5 @@
 import { createBrowserInstanceInvitationTokens } from "../../packages/platform/src/browser-instance-invitation-tokens.js";
+import { createInstanceInvitationSession } from "../../packages/platform/src/instance-invitation-session.js";
 import { instanceInvitationTokenDigest } from "../../packages/platform/src/instance-invitation-digest.js";
 import {
   hostedInvitationLink,
@@ -37,7 +38,8 @@ const capture = z.strictObject({
 });
 async function setup() {
   const database = await DisposableDatabase.create(),
-    scopes: ReturnType<typeof createAdapterScope>[] = [];
+    scopes: ReturnType<typeof createAdapterScope>[] = [],
+    owners: ReturnType<typeof createInstanceInvitationSession>[] = [];
   try {
     await database.sql(
       readFileSync("scripts/tests/hosted-auth-fixture.sql", "utf8"),
@@ -62,15 +64,19 @@ async function setup() {
         transport: {
           async execute(call) {
             call.signal.throwIfAborted();
-            expect(["bootstrap", "instance-invitation.mutate"]).toContain(
-              call.operation,
-            );
+            expect([
+              "bootstrap",
+              "instance-invitation.mutate",
+              "instance-invitations.read",
+            ]).toContain(call.operation);
             const mutation = call.operation === "instance-invitation.mutate";
             if (mutation) calls.push(call.request);
             call.dispatched();
             const expression = mutation
               ? `public.fn_instance_invitation_mutate(${json(call.request)})`
-              : "public.fn_session_bootstrap()";
+              : call.operation === "instance-invitations.read"
+                ? `public.fn_instance_invitations_read(${json(call.request)})`
+                : "public.fn_session_bootstrap()";
             const output = await database.sql(`\\set QUIET on\nBEGIN;${claims()}
      DO $capture$ DECLARE result jsonb;BEGIN
      BEGIN result:=jsonb_build_object('data',${expression});EXCEPTION WHEN OTHERS THEN result:=jsonb_build_object('error',jsonb_build_object('code',SQLSTATE,'message',SQLERRM));END;
@@ -109,6 +115,35 @@ async function setup() {
     return {
       database,
       connect,
+      async connectOwner() {
+        const session = await connect();
+        const lifetime = new AbortController();
+        const tokens = createBrowserInstanceInvitationTokens();
+        let generated = 0;
+        const owner = createInstanceInvitationSession({
+          context: session.context,
+          lifetime: lifetime.signal,
+          data: session.data,
+          journal: session.journal,
+          tokens: {
+            generate(signal) {
+              generated++;
+              return tokens.generate(signal);
+            },
+          },
+        });
+        owners.push(owner);
+        return {
+          ...session,
+          owner,
+          generated: () => generated,
+          close() {
+            lifetime.abort();
+            owner.dispose();
+            session.close();
+          },
+        };
+      },
       calls,
       storage,
       setReply(value: typeof reply) {
@@ -135,16 +170,191 @@ async function setup() {
         );
       },
       async dispose() {
+        for (const owner of owners) owner.dispose();
         for (const scope of scopes) scope.clear();
         await database.dispose();
       },
     };
   } catch (error) {
+    for (const owner of owners) owner.dispose();
     for (const scope of scopes) scope.clear();
     await database.dispose();
     throw error;
   }
 }
+it("owns real token issuance, current discovery and explicit copying without persisting raw capability", async () => {
+  const f = await setup();
+  try {
+    const session = await f.connectOwner();
+    await session.owner.refresh();
+    const receipt = await session.owner.issue(issue.requestId);
+    const link = session.owner.linkMaterial(
+      issue.requestId,
+      new Date().toISOString(),
+    );
+    expect(link.invitationId).toBe(receipt.invitationId);
+    expect(session.generated()).toBe(1);
+    expect(session.journal.read()).toEqual([]);
+    expect(session.owner.getSnapshot()).toMatchObject({
+      status: "ready",
+      pending: [],
+      outcomes: [{ receipt, hasToken: true }],
+    });
+    const stored = await f.database.sql(
+      `SELECT jsonb_build_array((SELECT jsonb_agg(to_jsonb(i)) FROM public.invitations i),(SELECT jsonb_agg(to_jsonb(r)) FROM public.mutation_receipts r));`,
+    );
+    expect(stored).not.toContain(link.token);
+    expect(JSON.stringify(session.owner.getSnapshot())).not.toContain(
+      link.token,
+    );
+    expect(
+      await f.database.sql(
+        `SELECT token_digest FROM public.invitations WHERE id='${receipt.invitationId}';`,
+      ),
+    ).toBe(instanceInvitationTokenDigest(link.token));
+    expect(await f.counts()).toEqual([1, 1, 1, 2]);
+  } finally {
+    await f.dispose();
+  }
+});
+it("retries a real lost issue response without generating another token or invitation", async () => {
+  const f = await setup();
+  try {
+    const session = await f.connectOwner();
+    await session.owner.refresh();
+    f.setReply("lost");
+    await expect(session.owner.issue(issue.requestId)).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    const command = session.journal.read()[0];
+    expect(command?.command).toBe("instance-invitation.issue");
+    const receipt = await session.owner.retry(issue.requestId);
+    expect(receipt).toEqual(await f.committed(issue.requestId));
+    expect(session.generated()).toBe(1);
+    expect(f.calls).toEqual([command, command]);
+    expect(await f.counts()).toEqual([1, 1, 1, 2]);
+    const link = session.owner.linkMaterial(
+      issue.requestId,
+      new Date().toISOString(),
+    );
+    expect(
+      await f.database.sql(`SELECT token_digest FROM public.invitations;`),
+    ).toBe(instanceInvitationTokenDigest(link.token));
+  } finally {
+    await f.dispose();
+  }
+});
+it("recovers a reloaded issue after co-administrator revocation as historical confirmation without a copyable token", async () => {
+  const f = await setup();
+  try {
+    const first = await f.connectOwner();
+    await first.owner.refresh();
+    f.setReply("lost");
+    await expect(first.owner.issue(issue.requestId)).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    const command = first.journal.read()[0],
+      receipt = await f.committed(issue.requestId);
+    first.close();
+    await f.database.sql(
+      `BEGIN;${claims(5)}SELECT public.fn_instance_invitation_mutate(${json({ ...revoke, invitationId: receipt.invitationId })});COMMIT;`,
+    );
+    const second = await f.connectOwner();
+    expect(second.owner.getSnapshot().pending).toMatchObject([
+      { requestId: issue.requestId, status: "uncertain" },
+    ]);
+    expect(await second.owner.retry(issue.requestId)).toEqual(receipt);
+    expect(second.generated()).toBe(0);
+    expect(second.owner.getSnapshot().invitations?.items[0]).toMatchObject({
+      id: receipt.invitationId,
+      version: 2,
+      revokedAt: expect.any(String),
+    });
+    expect(() =>
+      second.owner.linkMaterial(issue.requestId, new Date().toISOString()),
+    ).toThrow(expect.objectContaining({ code: "not_found" }));
+    expect(second.journal.read()).toEqual([]);
+    expect(f.calls).toEqual([command, command]);
+    expect(await f.counts()).toEqual([1, 2, 2, 4]);
+  } finally {
+    await f.dispose();
+  }
+});
+it("recovers a lost real revocation after reload without changing its original version", async () => {
+  const f = await setup();
+  try {
+    await f.seed();
+    const first = await f.connectOwner();
+    await first.owner.refresh();
+    f.setReply("lost");
+    await expect(first.owner.revoke(revoke)).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    first.close();
+    const second = await f.connectOwner();
+    expect(await second.owner.retry(revoke.requestId)).toEqual(
+      await f.committed(revoke.requestId),
+    );
+    expect(f.calls).toEqual([revoke, revoke]);
+    expect(second.generated()).toBe(0);
+    expect(second.journal.read()).toEqual([]);
+    expect(await f.counts()).toEqual([1, 1, 1, 2]);
+  } finally {
+    await f.dispose();
+  }
+});
+it.each([
+  [
+    "role",
+    `UPDATE public.instance_members SET role='member' WHERE user_id='${id(1)}';`,
+    "denied",
+  ],
+  [
+    "membership",
+    `DELETE FROM public.instance_members WHERE user_id='${id(1)}';`,
+    "membership_required",
+  ],
+  [
+    "session",
+    `DELETE FROM auth.sessions WHERE user_id='${id(1)}';`,
+    "unauthenticated",
+  ],
+  [
+    "soft deletion",
+    `UPDATE auth.users SET deleted_at=CURRENT_TIMESTAMP WHERE id='${id(1)}';`,
+    "unauthenticated",
+  ],
+] as const)(
+  "retains unknown original recovery and withdraws current rows after actual %s loss",
+  async (_label, change, code) => {
+    const f = await setup();
+    try {
+      const session = await f.connectOwner();
+      await session.owner.refresh();
+      f.setReply("lost");
+      await expect(session.owner.issue(issue.requestId)).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+      });
+      const original = session.journal.read()[0];
+      await f.database.sql(change);
+      await expect(session.owner.retry(issue.requestId)).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+      });
+      expect(session.owner.getSnapshot()).toMatchObject({
+        status: "denied",
+        invitations: null,
+        pending: [
+          { requestId: issue.requestId, status: "uncertain", error: { code } },
+        ],
+      });
+      expect(session.journal.read()).toEqual([original]);
+      expect(session.generated()).toBe(1);
+      expect(await f.counts()).toEqual([1, 1, 1, 2]);
+    } finally {
+      await f.dispose();
+    }
+  },
+);
 it("recovers a lost issuance receipt after reload without refreshing a subsequently revoked link", async () => {
   const f = await setup();
   try {

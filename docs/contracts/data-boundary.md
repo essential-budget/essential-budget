@@ -1,5 +1,15 @@
 # Database and platform data boundary
 
+## Scoped instance invitation commands in 07.1
+
+The hosted issue/revoke owner persists exact digest or ID/version intent before dispatch and keeps
+raw token material in private lifetime state. Strict receipt correlation, current paginated lifecycle,
+monotonic revision floors and explicit recovery distinguish historical success from current copy
+eligibility. Retirement suppresses late success and drops raw material while durable unknown outcomes
+survive. Browser composition remains next. See
+[the owner contract](instance-invitations.md#scoped-issue-and-revoke-ownership) and
+[executed evidence](../plans/migration/evidence/07.1-instance-invitation-state.md).
+
 ## Current invitation transport/state in 07.1
 
 The hosted `instance-invitations.read` operation validates and correlates current lifecycle through

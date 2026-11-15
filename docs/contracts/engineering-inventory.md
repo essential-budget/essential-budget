@@ -1,5 +1,13 @@
 # Engineering inventory
 
+## Scoped instance invitation commands in 07.1
+
+One new pure module validates safe observable intent, exact command identity and current issue status.
+One effect owner composes captured data/journal/token ports with the existing reader and mutation
+pipeline. Five append-only classifications advance 2,074 to 2,079. All 327 pure modules meet per-file
+100% statements/branches/functions/lines. No dependency, SQL schema, UI or backup format changes. See
+[executed evidence](../plans/migration/evidence/07.1-instance-invitation-state.md).
+
 ## Current invitation platform/state in 07.1
 
 One new pure module freezes and assembles current invitation pages using shared exact progress; one

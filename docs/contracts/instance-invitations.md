@@ -2,8 +2,8 @@
 
 Status: the portable link and transactional issuance/revocation contracts are verified in 07.1.
 Transport, original-intent journaling and transient token generation/digests are also verified.
-Current administrator discovery, hosted read transport and scoped state are verified. Scoped command
-ownership, single-use redemption,
+Current administrator discovery, hosted read transport, scoped state and exact command ownership are
+verified. Browser composition, single-use redemption,
 Auth password setup, mounted join UI and hosted acceptance remain required. Named budget invitations
 are separate; a budget owner cannot
 administer unrelated instance identities.
@@ -106,8 +106,8 @@ Actual SQL/adapter/journal verification confirms lost issue and revoke receipts 
 wrong-instance response rejection and current role/membership/session/soft-delete refusal. A later
 revocation does not prevent a current administrator from retrieving the original historical issue
 receipt, and that replay does not restore the link. A confirmed historical result must be presented
-separately from current usability. Scoped command ownership and integration with current-state
-discovery remain required.
+separately from current usability. Scoped command ownership now integrates current-state discovery;
+browser composition and mounted management remain required.
 See [executed platform evidence](../plans/migration/evidence/07.1-instance-invitation-platform.md).
 
 ## Token generation and digest protocol
@@ -171,7 +171,7 @@ administrator personal revisions atomically. Future admission/lifecycle commands
 fanout. Issuer role changes do not turn these raw stored rows into proof of usable invitations; final
 admission must independently check current issuer authority, expiry, revocation, scope and single use.
 
-Hosted transport and scoped immutable state are verified. Command recovery reconciliation, browser
+Hosted transport, scoped immutable state and command recovery reconciliation are verified. Browser
 composition and mounted management remain the next integration work. No account or membership grant is performed here. See
 [executed reader evidence](../plans/migration/evidence/07.1-instance-invitations-read.md).
 
@@ -208,3 +208,46 @@ the owner; this unmounted dependency does not claim automatic live synchronizati
 Actual SQL/adapter/owner tests traverse 220 rows, reject stale continuation after committed revocation,
 respect higher revision floors, withdraw on role/membership/session/soft-delete loss and reject a
 wrong-instance envelope. See [executed evidence](../plans/migration/evidence/07.1-instance-invitations-platform.md).
+
+## Scoped issue and revoke ownership
+
+`createInstanceInvitationSession` captures the hosted context, parent lifetime and data, journal and
+token methods. It owns the current paginated reader and shared mutation pipeline. New commands require
+a ready authorized read; new revocation also requires the observed pending row and exact version.
+The server remains authoritative. A local owner is refused before effect admission.
+
+A new issue reserves preparation before the token capability runs, validates both strict material and
+exact digest correspondence, and persists original digest intent before dispatch. Repeated IDs cannot
+generate new material, including originals discovered by a later journal read. Recovery validates all
+originals before merging; corrupt or changed records remain stored with a generic recovery error.
+Storage failure may occur after persistence: the prepared original remains available for explicit
+retry, which persists the same body and never generates another token. Original revoke ID/version
+intent is equally fixed. One active write is admitted; unresolved same-row revocations cannot overlap.
+
+Observable snapshots are frozen and omit both raw tokens and digests. Pure helpers expose only safe
+intent, compare exact original bodies and classify an issued receipt against an explicit current row
+and clock. A missing row in an incomplete page is unknown. Terminal rows, changed receipt metadata,
+changed version, expiry or complete absence prevent copying. `linkMaterial` returns retained raw
+material only for an explicit action with a ready current pending row. This is a display/copy guard,
+not admission authority. Issuer authority and single use must still be checked by final admission.
+
+A valid committed receipt establishes historical outcome, advances the minimum personal revision and
+retires durable intent; a bounded current refresh then reconciles lifecycle. Failure to refresh does
+not undo the receipt or prove current usability. Journal removal failure leaves a visible recovery
+error; later recovery retries cleanup without dispatching another command. Unknown responses preserve
+the exact durable original. Retrying an already uncertain command stays uncertain even when authority
+is later denied or observers retire the view; a current denial cannot prove the earlier transaction
+never committed. Definitive first failures retire the original and discard its raw material.
+
+Close/invalidation advances the view epoch, cancels active work and drops raw material. Observed
+authority denial also drops it. Disposal or parent retirement permanently removes private state and
+listeners. Reentrant generators, storage callbacks and observers cannot admit work for a retired view,
+return retired success or leave busy state stuck. Durable unknown outcomes survive disposal. Reload
+recovery has no raw token and requires original-result reconciliation followed by explicit revocation/
+reissue if a replacement is wanted. No automatic retry or replacement is performed. Immutable strings
+cannot be securely erased; dropping owner references does not erase copies already held by callers.
+
+Actual database/adapter/journal/owner tests cover issue/copy, lost issue and revoke responses, reload,
+co-administrator revocation and role/membership/session/soft-delete loss. Public snapshots, SQL rows and
+receipts omit raw material. Browser composition and administration controls remain unmounted. See
+[executed evidence](../plans/migration/evidence/07.1-instance-invitation-state.md).

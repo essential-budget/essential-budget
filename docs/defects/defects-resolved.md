@@ -1,5 +1,65 @@
 # Resolved defects
 
+## D1820: Draft invitation command preparation can survive a reentrant view retirement
+
+Found 2026-11-15 during source review of the new instance invitation owner. Its
+initial generator/persistence path checks permanent disposal but does not bind
+preparation to the view epoch. A synchronous generator or journal callback can
+close/invalidate the view and return, allowing later preparation or dispatch to
+continue in that retired view. The initial persistence failure also publishes
+while the preparing flag remains set, without publishing its final cleared busy
+state. Preserve the draft under `.local/instance-invitation-state/`. Add targeted
+reentrant retirement and failed-storage state tests, establish the original
+behavior with a source control, and correct reservation/epoch checks before
+claiming this dependency verified. No executed failure or database grant has yet
+been established.
+
+Follow-up, 2026-11-15: The first focused graph passes formatting, strict types and
+78 pure cases, then records 51 platform passes and one failure: generator-triggered
+close rejects the action and prevents dispatch, but its observable busy flag stays
+true after preparation ends. Preserve `platform-focused.log` and the first tested
+source. Publish the completed reservation cleanup without restoring retired state;
+keep the original-source controls and complete dependency gate pending.
+
+Resolution, 2026-11-15: Corrected in the scoped instance command dependency. The complete conformance graph passes 111 platform and 152 SQL cases, followed by 4,181 units at per-file four-metric 100% across 327 pure files, 2,706 platform cases and all required gates. Original source, failed graphs and targeted controls remain in `.local/instance-invitation-state/`. See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-state.md).
+
+## D1821: Draft invitation issuance does not recheck intent discovered during recovery
+
+Found 2026-11-15 during source review of the new instance invitation owner. The
+initial issue/revoke paths check a request ID before reading durable recovery,
+but do not check it again after that read. An original command added to the
+journal after construction can therefore be discovered and then replaced in
+memory by newly prepared intent for the same request. The browser journal's
+existing exact-body check should reject a changed digest before dispatch, but
+regenerating material and replacing the in-memory original is still incorrect.
+Preserve the draft under `.local/instance-invitation-state/`. Add a late-journal
+source control and exact-original assertions before resolving this candidate.
+No executed failure or database grant has yet been established.
+
+Follow-up, 2026-11-15: Seven targeted cases fail against the preserved initial
+owner and all seven pass after restoring the corrected source. The selected cases
+cover late issue/revoke intent, changed late revoke intent, generator/journal
+retirement and storage failures before/after persistence. Source hashes and both
+logs remain under `.local/instance-invitation-state/`. The first corrected full
+owner/journal graph passes 52 cases. Complete SQL and broad verification remain
+pending before resolving D1820-D1821.
+
+Resolution, 2026-11-15: Corrected in the scoped instance command dependency. The complete conformance graph passes 111 platform and 152 SQL cases, followed by 4,181 units at per-file four-metric 100% across 327 pure files, 2,706 platform cases and all required gates. Original source, failed graphs and targeted controls remain in `.local/instance-invitation-state/`. See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-state.md).
+
+## D1823: Uncertain invitation retry classification changes after observer retirement
+
+The expanded command-owner graph passes formatting/types, then records 62 platform
+passes and one failure. A retry of an already uncertain original is denied; its
+observer closes the view during publication. The catch path then consults the
+changed view epoch when choosing the rejection and returns denied instead of
+transport-outcome-unknown. The durable original remains stored, but the returned
+classification no longer preserves its unresolved outcome. Preserve the failed
+graph and source under `.local/instance-invitation-state/`. Capture the uncertainty
+classification before notifying observers, retain the same regression assertion,
+and rerun the expanded platform and actual SQL graph. No SQL test ran in this graph.
+
+Resolution, 2026-11-15: Corrected in the scoped instance command dependency. The complete conformance graph passes 111 platform and 152 SQL cases, followed by 4,181 units at per-file four-metric 100% across 327 pure files, 2,706 platform cases and all required gates. Original source, failed graphs and targeted controls remain in `.local/instance-invitation-state/`. See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-state.md).
+
 ## D1727: Scoped invitation test expects a message from a structured refusal
 
 The first scoped issuance/role graph passes all 100 focused unit cases and 53 of

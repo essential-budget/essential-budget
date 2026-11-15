@@ -8294,5 +8294,25 @@
   "packages/platform/tests/instance-invitations-session.integration.test.ts": {
     "kind": "test",
     "reason": "Scoped immutable invitation pages, revision floors, stale replies, captured ports and reentrant lifecycle checks."
+  },
+  "packages/core/src/instance-invitation-state.ts": {
+    "kind": "pure",
+    "reason": "Safe observable invitation intent, exact original-command matching and explicit current-lifecycle copy status; per-file unit coverage."
+  },
+  "packages/core/tests/instance-invitation-state.unit.test.ts": {
+    "kind": "test",
+    "reason": "Redacted immutable command summaries, exact recovery matching and explicit current invitation lifecycle boundaries."
+  },
+  "packages/platform/src/instance-invitation-session.ts": {
+    "kind": "effect",
+    "reason": "Scoped instance invitation command preparation, transient material, original journal recovery and mutation/read orchestration."
+  },
+  "packages/platform/tests/instance-invitation-session-fixture.ts": {
+    "kind": "test",
+    "reason": "Synthetic real-adapter, browser-journal and current-lifecycle fixture for scoped instance invitation commands."
+  },
+  "packages/platform/tests/instance-invitation-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Scoped issue/revoke recovery, transient material, original journal intent, preparation reentrancy and retirement boundaries."
   }
 }

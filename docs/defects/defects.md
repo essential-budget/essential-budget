@@ -1,5 +1,19 @@
 # Open defects
 
+## D1822: Existing budget invitation write owner retains caller-owned effect references
+
+Found 2026-11-15 while inspecting the existing budget invitation write owner as a
+behavioral reference for scoped instance commands. The unchanged
+`packages/platform/src/budget-invitation-write-session.ts` later reads mutation
+methods through `input.data`, invokes journal methods through retained objects,
+and removes its parent listener through `input.lifetime`. Replacing those
+caller-owned references or methods after construction could redirect work or
+listener cleanup. This is a source-review candidate, not a reproduced failure
+or an established unauthorized write. Preserve the unchanged reference under
+`.local/instance-invitation-state/`; investigate captured ports and parent
+lifetime under a separately scoped fix. Do not change this existing owner or
+treat the candidate as a website/PWA blocker in the current dependency.
+
 ## D1749: WebKit invitation confirmation click produced no response request
 
 The offline-corrected browser graph passed eleven cases and failed the Spanish WebKit acceptance journey because its dialog remained after a completed Confirm click. Trace inspection shows no response RPC, so no committed write or dismissal failure is established. Earlier captures forced finite animation completion. Preserve the exact scenario, trace and captures. Wait for actual modal presentation before capture/actions, retain the original click and deadline, and investigate with an isolated repetition. Do not claim a proven application cause from a passing repeat.

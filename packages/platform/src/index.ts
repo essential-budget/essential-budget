@@ -1050,3 +1050,7 @@ export {
   createInstanceInvitationsSession,
   type InstanceInvitationsSession,
 } from "./instance-invitations-session.js";
+export {
+  createInstanceInvitationSession,
+  type InstanceInvitationSession,
+} from "./instance-invitation-session.js";

@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## 07.1 scoped instance commands verified; browser composition next (2026-11-15)
+
+Based on `e247bf37`, branch `feature/schedule-timing`. The issue/revoke owner captures effects/context,
+persists exact original intent before dispatch and keeps raw tokens only in the active lifetime.
+Current lifecycle and historical receipts remain distinct. Reload recovery never generates replacement
+material. [Executed evidence](evidence/07.1-instance-invitation-state.md) records 78 focused units,
+111 focused platform cases, 152 SQL cases/three files, 4,181 units/301 files, 327 pure files at per-file
+four-metric 100%, 2,706 platform cases/187 files, 223 components, seventeen static/build tasks and twenty
+mutation smoke cases. D1820, D1821 and D1823 close with original failures/source controls retained.
+D1822 stays open for a separately scoped unchanged budget-owner fix; older findings remain unchanged.
+Next unused: D1824. Frontend 0.0.144, hosted 0190, local 0188 and backup content 3 remain unchanged.
+
+**Exact next action:** finish final formatting/root checks, source/privacy/link/artifact bindings and
+the verified local commit, then compose the invitation owner into the authenticated browser lifetime.
+Inspect `browser-session.ts`, personal sharing/notification composition and existing personal revision
+convergence before adding a sibling capability. Capture scoped journal/token/read effects, create the
+owner only for the authorized hosted lifetime, retire it on sign-out/context replacement or observed
+authority loss, and route personal invalidations without blocking independent reads. Keep current
+history lazy, explicit and bounded; do not start command retries automatically. Preserve uncertain
+original intent across retirement while dropping raw material. Test replacement, delayed replies,
+authority changes, independent refresh failures and actual SQL composition before mounting controls.
+
+Then implement retained instance-administration UI through the platform boundary, with English/Spanish
+copy, exact-version revocation and separate historical/current/recovery states. Copy only material
+still held by the active owner and validated against current lifecycle. Lost raw material requires
+explicit revocation/reissue after resolving original intent. Do not advertise a working join until
+protected single-use Auth admission/password setup and explicit group consent/fragment clearing are
+implemented. Link possession cannot reset existing account credentials. Preserve administrator revision
+invalidation for future lifecycle writes. Continue optional email under the same authority, member
+reset, management-authority owner recovery and Personal/Shared transitions. Keep encrypted backups
+after live budget deletion, website/PWA priority and nonblocking GCP/deferred desktop work.
+Private evidence: `.local/instance-invitation-state/`; retire completed one-shot controllers after commit.
+
 ## 07.1 current invitation platform/state verified; command ownership next (2026-11-15)
 
 Based on `8e087b38`, branch `feature/schedule-timing`. Strict hosted transport and the immutable scoped

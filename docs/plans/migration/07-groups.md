@@ -1,5 +1,17 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [scoped instance command dependency](evidence/07.1-instance-invitation-state.md) now preserves
+exact issue/revoke intent, transient token ownership and explicit original-result recovery. Historical
+receipts remain separate from current lifecycle; retirement drops raw material while durable unknown
+outcomes survive. **78 focused units**, **111 focused platform cases**, **152 SQL cases/three files**,
+**4,181 units/301 files**, **327 pure files at per-file four-metric 100%**, **2,706 platform cases/187
+files**, **223 components/31 files**, seventeen static/build tasks and twenty mutation smoke cases
+pass. D1820, D1821 and D1823 close with failed graphs and source controls retained; D1822 remains a
+separate unchanged-owner candidate. Frontend **0.0.144**, hosted **0190**, local **0188** and backup
+content 3 remain unchanged. **07.1 stays active** for browser composition, retained administration UI,
+protected single-use admission/password setup, mounted consent, optional email, reset/recovery and
+Personal/Shared. Website/PWA keeps priority; GCP/deferred desktop remain nonblocking.
+
 The [current invitation platform and state dependency](evidence/07.1-instance-invitations-platform.md)
 now carries administrator lifecycle through the authenticated hosted adapter into immutable scoped
 pages. Actor/instance/cursor/revision correlation, monotonic revision floors and retirement cleanup

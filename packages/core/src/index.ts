@@ -380,3 +380,4 @@ export * from "./instance-invitation-commands.js";
 export * from "./instance-invitation-token.js";
 export * from "./instance-invitations.js";
 export * from "./instance-invitations-snapshot.js";
+export * from "./instance-invitation-state.js";
