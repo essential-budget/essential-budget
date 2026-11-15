@@ -1,5 +1,16 @@
 # Database and platform data boundary
 
+## Protected instance admission in 07.1
+
+A service-only enrollment/finalization boundary complements an authenticated self-identity read that
+works before instance membership. Public input cannot supply actor, instance, role or proof. Atomic
+finalization rechecks either exact enrolled Auth correlation or a live authenticated session together
+with current invitation/issuer authority. Direct DML remains closed. The bounded Edge orchestration
+reserves before Auth creation and reconciles by one exact ID without credential updates or replacement
+accounts. Local SQL and handler coverage passes; actual managed acceptance remains pending after a
+credential rejection before resource creation. See the
+[admission contract](instance-invitations.md#protected-single-use-admission).
+
 ## Instance invitation browser ownership in 07.1
 
 The authenticated browser composes invitation administration only for current administrators with

@@ -1,5 +1,19 @@
 # Acceptance and evidence matrix
 
+The [protected instance admission dependency](evidence/07.1-instance-admission.md) now reserves one
+server-owned account identity, reconciles Auth creation by that exact ID and grants membership only
+through a current, single-use SQL transaction. Existing signed-in accounts use live session proof;
+link possession never changes their passwords. Historical retries do not restore removed membership.
+**284 SQL cases/six files**, **4,294 units/303 files**, **329 pure files at per-file four-metric 100%**,
+**2,787 platform cases/190 files**, **223 components**, seventeen static/build tasks, twenty mutation
+smoke cases and 65 artifact checks pass locally. D1826-D1832 close with original failures retained.
+**Managed validation remains pending under D1833:** the stored Management API credential returns 401
+before resource creation, and the CLI has no credential. A secure refresh is requested while local work
+continues. Hosted schema advances to **0191**; frontend **0.0.144**, local **0188** and backup content 3
+remain unchanged. **07.1 remains active** for browser admission/recovery, administration/join UI,
+consent/fragment clearing, managed proof, optional email, reset/recovery and Personal/Shared. No whole
+acceptance row advances; website/PWA retains priority and GCP/deferred desktop remain nonblocking.
+
 The [instance invitation browser dependency](evidence/07.1-instance-invitation-browser-session.md)
 now composes lazy administration, digest recovery and transient tokens with the authenticated lifetime.
 Current role loss retires administration while preserving ordinary member access; sign-out or context

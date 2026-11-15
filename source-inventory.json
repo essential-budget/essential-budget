@@ -8330,5 +8330,45 @@
   "packages/platform/tests/browser-instance-invitations.integration.test.ts": {
     "kind": "test",
     "reason": "Browser administrator role transitions, recovery, independent convergence and late-reply retirement integration."
+  },
+  "packages/core/src/instance-admission.ts": {
+    "kind": "pure",
+    "reason": "Strict transient admission, nonsecret enrollment, service-derived identity and committed receipt correlation contracts."
+  },
+  "packages/core/tests/instance-admission.unit.test.ts": {
+    "kind": "test",
+    "reason": "Admission trust-boundary, secret-safe parsing, exact original intent and foreign receipt unit assertions."
+  },
+  "supabase/migrations/0191_instance_invitation_admission.sql": {
+    "kind": "effect",
+    "reason": "Hosted service-only enrollment and atomic single-use instance admission with current Auth proof and identity serialization."
+  },
+  "scripts/tests/instance-admission.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL enrollment, Auth correlation, single-use grants, exact recovery, current authority and concurrent admission assertions."
+  },
+  "packages/platform/src/server/instance-admission-policy.ts": {
+    "kind": "pure",
+    "reason": "Strict privileged Auth correlation, transient creation mapping and secret-safe admission failure classification."
+  },
+  "packages/platform/src/server/instance-admission-handler.ts": {
+    "kind": "effect",
+    "reason": "Bounded captured-effect enrollment, exact-ID Auth creation reconciliation and protected transactional membership orchestration."
+  },
+  "packages/platform/src/server/edge/instance-admission.ts": {
+    "kind": "effect",
+    "reason": "Hosted admission composition from protected modern environment keys with fail-closed startup."
+  },
+  "packages/platform/tests/instance-admission-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Privileged Auth correlation, bounded failure classification and transient creation mapping unit assertions."
+  },
+  "packages/platform/tests/instance-admission-handler.integration.test.ts": {
+    "kind": "test",
+    "reason": "Protected enrollment/Auth/finalization order, exact recovery, credential confinement, malformed responses and cancellation integration."
+  },
+  "scripts/tests/instance-admission-handler.database.test.ts": {
+    "kind": "test",
+    "reason": "Protected service orchestration over real disposable admission transactions with synthetic Auth effects, lost replies and intervening authority changes."
   }
 }

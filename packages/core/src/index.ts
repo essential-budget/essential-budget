@@ -381,3 +381,5 @@ export * from "./instance-invitation-token.js";
 export * from "./instance-invitations.js";
 export * from "./instance-invitations-snapshot.js";
 export * from "./instance-invitation-state.js";
+
+export * from "./instance-admission.js";

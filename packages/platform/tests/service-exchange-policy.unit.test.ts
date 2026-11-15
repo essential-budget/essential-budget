@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   requireServiceDestination,
+  requireAdmissionAuthDestination,
   serviceResponsePlan,
   serviceResponsePolicySchema,
 } from "../src/server/service-exchange-policy.js";
@@ -39,6 +40,8 @@ describe("privileged service exchange boundaries", () => {
       { kind: "storage-read", maximum: 4195512 },
       { kind: "storage-write" },
       { kind: "user-authorization" },
+      { kind: "auth-administration" },
+      { kind: "admission-database" },
       { kind: "database-metrics" },
       { kind: "image-read", mimeType: "image/png" },
     ])
@@ -220,4 +223,45 @@ describe("privileged service exchange boundaries", () => {
       serviceResponsePlan({ kind: "user-authorization" }, 200, "text/html"),
     ).toThrow();
   });
+});
+
+describe("protected admission exchange modes", () => {
+  it("allows only reserved-ID reads and creation, never credential updates or account enumeration", () => {
+    const base = origin + "/auth/v1/admin/users",
+      id = "00000000-0000-4000-8000-000000000001";
+    expect(
+      requireAdmissionAuthDestination(reference, "POST", base),
+    ).toBeUndefined();
+    expect(
+      requireAdmissionAuthDestination(reference, "GET", base + "/" + id),
+    ).toBeUndefined();
+    for (const [method, url] of [
+      ["PUT", base + "/" + id],
+      ["DELETE", base + "/" + id],
+      ["POST", base + "/" + id],
+      ["GET", base],
+      ["GET", base + "/bad"],
+      ["GET", base + "/" + id + "?email=private"],
+      ["GET", origin + "/auth/v1/user"],
+      ["POST", origin + "/auth/v1/signup"],
+    ])
+      expect(() =>
+        requireAdmissionAuthDestination(reference, method!, url!),
+      ).toThrow("invalid_input");
+  });
+  it.each(["auth-administration", "admission-database"] as const)(
+    "bounds %s responses and preserves only known status envelopes",
+    (kind) => {
+      for (const status of [
+        200, 400, 401, 403, 404, 409, 422, 429, 500, 502, 503, 504,
+      ])
+        expect(
+          serviceResponsePlan({ kind }, status, "application/json"),
+        ).toEqual({ maximum: 16384, format: "json" });
+      expect(() =>
+        serviceResponsePlan({ kind }, 201, "application/json"),
+      ).toThrow("transport_outcome_unknown");
+      expect(() => serviceResponsePlan({ kind }, 200, "text/html")).toThrow();
+    },
+  );
 });

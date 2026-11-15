@@ -157,6 +157,15 @@ export type Database = {
         singleton: boolean;
         mode: string;
       };
+      instance_invitation_enrollments: {
+        request_id: string;
+        invitation_id: string;
+        instance_id: string;
+        user_id: string;
+        email: string;
+        input_sha256: string;
+        created_at: string;
+      };
       personal_export_receipts: {
         actor_id: string;
         instance_id: string;
@@ -1696,6 +1705,13 @@ export type Database = {
           target_budget: string | null;
         };
         Returns: string | null;
+      };
+      fn_require_instance_invitation: {
+        Args: {
+          target: string | null;
+          token_digest_value: string | null;
+        };
+        Returns: undefined | null;
       };
       fn_require_mutation_actor: {
         Args: Record<string, never>;
@@ -3240,6 +3256,24 @@ export type Database = {
       fn_initialize_local_identity: {
         Args: Record<string, never>;
         Returns: string | null;
+      };
+      fn_instance_admission_identity: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_invitation_admit: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_invitation_enroll: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
       };
       fn_instance_invitation_mutate: {
         Args: {

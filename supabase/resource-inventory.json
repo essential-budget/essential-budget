@@ -333,6 +333,13 @@
       "scopeRule": "personal-owner",
       "test": "scripts/tests/invitation-blocks.database.test.ts",
       "tables": ["invitation_blocks"]
+    },
+    {
+      "family": "instance-invitation-enrollment",
+      "schema": "eb_private",
+      "scopeRule": "private-service-reservation-before-auth-and-atomic-instance-admission",
+      "test": "scripts/tests/instance-admission.database.test.ts",
+      "tables": ["instance_invitation_enrollments"]
     }
   ],
   "functions": [
@@ -2155,6 +2162,46 @@
       "name": "public.fn_budget_invitation_respond",
       "test": "scripts/tests/budget-invitation-response.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_notifications_read",
+      "test": "scripts/tests/notification-inbox.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_notifications_mark_read",
+      "test": "scripts/tests/notification-read.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_instance_invitation_mutate",
+      "test": "scripts/tests/instance-invitation-commands.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_instance_invitations_read",
+      "test": "scripts/tests/instance-invitations-read.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_require_instance_invitation",
+      "test": "scripts/tests/instance-admission.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_instance_invitation_enroll",
+      "test": "scripts/tests/instance-admission.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_instance_admission_identity",
+      "test": "scripts/tests/instance-admission.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_instance_invitation_admit",
+      "test": "scripts/tests/instance-admission.database.test.ts",
+      "hostedExecute": ["service_role"]
     }
   ]
 }

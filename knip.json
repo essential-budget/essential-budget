@@ -35,7 +35,8 @@
         "src/server/edge/image-cleanup.ts",
         "src/server/edge/job-dispatch.ts",
         "src/server/edge/backup-download.ts",
-        "src/server/edge/restore-image.ts"
+        "src/server/edge/restore-image.ts",
+        "src/server/edge/instance-admission.ts"
       ],
       "project": [
         "src/**/*.ts",

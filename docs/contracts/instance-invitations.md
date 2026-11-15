@@ -284,3 +284,66 @@ server authority; every read and write retains its current SQL checks.
 This dependency mounts no new controls and performs no Auth account creation, password reset, redemption
 or membership grant. Protected admission must be verified before presenting a working copied join flow.
 See [executed browser evidence](../plans/migration/evidence/07.1-instance-invitation-browser-session.md).
+
+## Protected single-use admission
+
+The portable contract distinguishes transient `create-account` and `existing-account` requests. Both
+carry an original request ID, invitation ID and canonical raw token; only account creation carries
+normalized email and a password whose bytes are preserved. Public actor, instance, role, digest, expiry
+and proof fields are refused. The protected service computes the existing SHA-256 token digest. Raw
+tokens and passwords never enter ordinary journals, SQL enrollment, receipts or exception detail.
+
+Hosted migration 0191 adds a private enrollment table and three narrowly granted functions. Only the
+service role can reserve or finalize admission; only authenticated callers can read their own admission
+identity. Direct application-role table access and the private helper remain closed. The self-read
+obtains actor, live session and instance from gateway claims and managed state without requiring prior
+instance membership. Finalization independently repeats current identity/session checks under the
+shared identity serialization boundary. Auth confirmation and protected metadata updates participate in
+that boundary as well as existing session, email, membership and lifecycle mutations.
+
+Enrollment checks current instance-link scope, digest, issuer administration, expiry and terminal state
+before reserving one random UUID v4 and normalized email. The original request fingerprint excludes any
+password. Exact enrollment recovery preserves the reserved identity and creation time; changed original
+intent or another new-account reservation cannot replace it. Accepted history requires that exact prior
+enrollment, including after the accepted account has been deleted. Auth creation itself grants no
+membership, and user-editable metadata never supplies authority.
+
+The protected endpoint first reads Auth by the reserved UUID. Only an explicit missing-user response
+allows one account-create request with that ID, confirmed email and a server-owned correlation marker.
+The response must match the ID, email and exact request/invitation/instance marker. After an uncertain
+or conflicting create reply, one bounded read of that same UUID may reconcile success. It never selects
+another account by email, updates credentials, automatically repeats creation within the request, or
+silently deletes an unjoined account. A retry with different password input cannot change credentials
+of the already created account. Existing-email refusal allows the user to sign in and accept separately.
+
+Final admission rechecks live target identity and either the exact enrolled Auth record or the current
+authenticated session, then current issuer, instance scope, digest, expiry, revocation and single use.
+It preserves an existing member/administrator role without demotion, grants no budget access, accepts
+the invitation, writes audit history, retires only matching actionable notices/pending deliveries,
+invalidates affected personal scopes and stores a strict correlated receipt in one transaction. Overflow
+rolls back the whole grant. An existing authenticated acceptance can win independently of a pending new
+account enrollment; a late created account remains unjoined. Both supported isolation levels serialize
+competing acceptance, revocation, session/issuer loss and enrolled proof changes.
+
+Historical receipt recovery validates current identity/proof and issuer authority before returning the
+original result. It never recreates membership, refreshes expiry or changes credentials. A fresh live
+session for the same authenticated actor may reconcile the same original intent because session proof
+is checked afresh, separately from its canonical intent fingerprint. Clients must reconcile current
+membership after historical success instead of treating an old receipt as current access.
+
+The Edge endpoint uses bounded request/response bodies, captured effects, a total deadline, exact own-
+project HTTPS destinations and redirect refusal. Its privileged Auth mode permits only creation and an
+exact-ID read. Modern secret keys remain server-side. Deployment disables the platform JWT requirement
+for this function because new-account admission authenticates an invitation capability; existing-account
+acceptance still verifies a user JWT through the gateway self-read and rechecks its session in SQL.
+This requires no new application server or dependency. Narrow public core exports keep unused domain
+modules out of the service bundle, preserving the artifact privacy gate without stripping license text.
+
+Local SQL, orchestration and security evidence is complete for this dependency. Actual managed custom-ID
+creation, key/header compatibility, deployed acceptance and lost-response behavior remain pending after
+the initial Management API read returns 401. No test project was created. Official contracts support the
+planned [server-only exact-ID lookup](https://supabase.com/docs/reference/javascript/auth-admin-getuserbyid),
+[structured Auth error codes](https://supabase.com/docs/guides/auth/debugging/error-codes) and
+[injected modern keys](https://supabase.com/docs/guides/functions/secrets); documentation is not managed
+execution evidence. See [executed evidence](../plans/migration/evidence/07.1-instance-admission.md).
+Browser transport/recovery, mounted administration/join controls and release acceptance remain pending.

@@ -1,5 +1,115 @@
 # Resolved defects
 
+## D1826: Resource inventory omits four existing notification and invitation functions
+
+Found 2026-11-15 during protected admission catalog review. Migrations 0187 through
+0190 introduce fn_notifications_read, fn_notifications_mark_read,
+fn_instance_invitation_mutate and fn_instance_invitations_read, but the reviewed
+resource inventory contains none of those routines. The catalog/grant comparison
+requires every routine to have a test owner and explicit execution policy. This
+is an inventory discrepancy established by source comparison, not evidence of
+an unintended database grant. Preserve the original inventory under
+`.local/instance-invitation-admission/`; verify the pre-admission catalog and
+reconcile these existing entries alongside the new admission resources.
+
+D1826 follow-up: The unchanged pre-admission catalog independently reports exactly those
+four missing functions. The original inventory and bounded diagnostic result are retained.
+
+Resolution, 2026-11-15: The pre-admission catalog confirms four omitted entries; the corrected resource inventory and complete catalog/grant tests pass. Original sources, hashes and failed graphs remain under `.local/instance-invitation-admission/`. See [executed evidence](../plans/migration/evidence/07.1-instance-admission.md).
+
+## D1827: Initial admission SQL fixtures use invalid named scope and the wrong overflow error
+
+The first protected admission graph passes formatting/types and 87 of 91 SQL
+cases. The named-invitation refusal setup violates the existing requirement for
+a named budget invitation; three revision-overflow assertions expect
+EB_VERSION_OVERFLOW while the shared revision helper raises EB_REVISION_OVERFLOW.
+The disposable runner redacts SQL diagnostics, so preserve the failed graph and
+original test source and establish those causes with a bounded diagnostic probe.
+Correct fixture scope and the expected existing error without relaxing rollback
+or authority assertions, then rerun the full admission graph. No runtime defect
+is established by these four failures.
+
+D1827 follow-up: The isolated probe confirms SQLSTATE 23514 with
+ck_invitations_delivery_identity for the invalid named setup, and SQLSTATE 22003
+with EB_REVISION_OVERFLOW for the original revision case. Preserve these diagnostics
+alongside the original 87-pass/four-failure graph. Corrected and expanded assertions
+are awaiting execution.
+
+Resolution, 2026-11-15: Independent diagnostics confirm the invalid named scope and revision error. Corrected assertions preserve refusal and complete rollback, and the final SQL graph passes. Original sources, hashes and failed graphs remain under `.local/instance-invitation-admission/`. See [executed evidence](../plans/migration/evidence/07.1-instance-admission.md).
+
+## D1828: Draft enrollment can reserve a used link after its accepted account is deleted
+
+Found 2026-11-15 during protected admission source review. The enrollment check
+compares accepted_by with the prior enrollment user ID without first requiring
+that a prior enrollment exists. Deleting an accepted account clears accepted_by;
+when no enrollment exists, both values are null and the terminal check can allow
+a new reservation. Final admission still rejects accepted_at, so no repeated
+membership grant is established, but the reservation could permit an unnecessary
+Auth creation. Preserve the original migration/hash under
+`.local/instance-invitation-admission/`. Reproduce with accepted history followed
+by actual account deletion, then require an existing exact enrollment before
+reconciling accepted history. Keep ordinary exact completed recovery intact.
+
+D1828 follow-up: The unchanged migration fails the targeted regression (one failed,
+106 skipped). An independent disposable probe confirms the accepted account is
+absent, accepted history has no user ID, and one new reservation was incorrectly
+created. The terminal check now requires a prior exact enrollment. Preserve the
+original source/hash, failed regression and diagnostic; complete the corrected
+full admission graph before resolution.
+
+Resolution, 2026-11-15: The original targeted regression and independent reservation probe reproduce the defect. The exact prior enrollment requirement closes it; final admission and concurrency tests pass. Original sources, hashes and failed graphs remain under `.local/instance-invitation-admission/`. See [executed evidence](../plans/migration/evidence/07.1-instance-admission.md).
+
+## D1829: Admission service imports an unexposed core subpath
+
+The first admission service graph passes formatting but stops while building the
+platform package with two TS2307 errors. The new handler and policy import
+@essential-budget/core/instance-admission, which the core package does not expose;
+the committed package boundary exposes new contracts through its public root.
+Use that existing root export without introducing a new dependency or weakening
+the type gate. Preserve both original files/hashes and the failed graph under
+`.local/instance-invitation-admission/`. The focused service units/integration
+stages did not run in that graph; rerun them after correcting the imports.
+
+Resolution, 2026-11-15: The contracts are now explicitly exported through narrow public package boundaries and all type/build gates pass. The intermediate broad import was superseded by the D1832 correction. Original sources, hashes and failed graphs remain under `.local/instance-invitation-admission/`. See [executed evidence](../plans/migration/evidence/07.1-instance-admission.md).
+
+## D1830: New admission policy test leaves two unused destructuring bindings
+
+The broad graph passes 4,294 units/303 files, per-file four-metric 100% for all
+329 pure files, and 2,787 platform cases/190 files. Static verification then stops
+on two no-unused-vars errors in the new policy test's existing-account fixture.
+Construct the four shared public fields explicitly instead of binding discarded
+email/password variables. Preserve the original test/hash and failed static graph
+under `.local/instance-invitation-admission/`; rerun the affected test and remaining
+static/build/smoke gates. No runtime change or coverage-policy relaxation is needed.
+
+Resolution, 2026-11-15: The fixture explicitly constructs the shared fields; repeated full unit coverage and static lint checks pass without unused bindings. Original sources, hashes and failed graphs remain under `.local/instance-invitation-admission/`. See [executed evidence](../plans/migration/evidence/07.1-instance-admission.md).
+
+## D1831: New Edge bundle entry is absent from the unused-source entry list
+
+After the admission test lint correction passes its focused units, the reviewed
+static graph stops because the explicit unused-source configuration does not list
+src/server/edge/instance-admission.ts among the platform entry points. The build
+already includes and emits that function. Register the actual entry alongside the
+existing five services; do not exclude the file from analysis or relax the unused
+source check. Preserve the original configuration/hash and failed graph under
+`.local/instance-invitation-admission/`, then repeat static/build and smoke gates.
+
+Resolution, 2026-11-15: The sixth Edge entry is registered alongside its actual build entry. Unused-source and all static tasks pass. Original sources, hashes and failed graphs remain under `.local/instance-invitation-admission/`. See [executed evidence](../plans/migration/evidence/07.1-instance-admission.md).
+
+## D1832: Broad core imports pull an unused dependency URL into the admission bundle
+
+The third static graph passes 16 of 17 tasks, including 223 components, but artifact
+hygiene rejects one account URL in the new admission bundle. A bounded scan locates
+it in an unused Decimal.js comment introduced by broad core-root imports in the
+handler/policy and token digest dependency. Preserve the original bundle, imports,
+manifest and hashes under `.local/instance-invitation-admission/`. Add explicit
+public package exports for the cohesive admission contract and token schema, then
+use those narrow boundaries. Keep required license material and the artifact
+privacy rule intact; do not add an artifact exception or strip vendor comments.
+Rebuild and verify the resulting bundle and affected consumers before resolution.
+
+Resolution, 2026-11-15: Narrow public admission/token imports remove the unused dependency from the service bundle. All 65 artifact checks pass with the privacy rule and license text intact. Original sources, hashes and failed graphs remain under `.local/instance-invitation-admission/`. See [executed evidence](../plans/migration/evidence/07.1-instance-admission.md).
+
 ## D1824: Browser role-loss SQL assertion passes a session to the connection bootstrap boundary
 
 The first browser composition conformance graph passes formatting/types and 156 SQL
@@ -24980,3 +25090,18 @@ followed by full coverage, static/build/component, platform and smoke verificati
 randomness behavior, compiler library, dependency, refusal or deadline changed. The original source
 and failed graph remain under `.local/instance-invitation-token/`. See
 [executed evidence](../plans/migration/evidence/07.1-instance-invitation-token.md).
+
+## D1834: Private final-review path scan confuses Auth routes with local paths
+
+The first final binding rejects four legitimate Auth API routes because its
+case-insensitive path alternative matches the lowercase users segment anywhere
+inside a URL. The full local static/artifact gates already pass. Preserve the
+failed binding log and original controller under `.local/instance-invitation-admission/`.
+Require a path-start boundary while retaining case-insensitive local-path checks,
+then verify both valid service routes and synthetic private-path controls before
+rebinding the unchanged runtime and its existing verification evidence.
+
+Resolved D1834 on 2026-11-15. The corrected private check distinguishes complete local paths from
+service URL segments and retains refusal controls for synthetic local-path spellings and quote/code
+boundaries. Application source, tests and public privacy enforcement are unchanged. The original
+controller and failed log remain available; final documentation checks and source binding are rerun.

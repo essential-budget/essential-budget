@@ -1,5 +1,16 @@
 # Identity, ownership and bootstrap
 
+## Instance admission in 07.1
+
+Protected admission now has locally verified enrollment, exact-ID Auth orchestration and atomic
+membership finalization. Account creation grants only default personal rows; current SQL authority
+controls membership. Existing identities require current session proof and are never reset by link
+possession. Historical receipts do not restore removed membership. Managed execution remains pending
+because its initial authorized Management API read returns 401 before resource creation; the stored
+credential needs a secure refresh. Browser joins and the remaining reset/recovery lifecycle are still
+pending. See the [admission contract](instance-invitations.md#protected-single-use-admission) and
+[executed evidence](../plans/migration/evidence/07.1-instance-admission.md).
+
 Status: phase 02.2 database and hosted identity boundary complete. The shared identity
 migration and hosted Auth migration are separate manifest entries. The
 [executed evidence](../plans/migration/evidence/02.2-identity-bootstrap.md)

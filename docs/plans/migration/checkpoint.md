@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## 07.1 local protected admission verified; browser transport next (2026-11-15)
+
+Based on `83e73ab5`, branch `feature/schedule-timing`. Protected enrollment, exact-ID Auth orchestration
+and single-use membership finalization pass the local gates documented in
+[executed evidence](evidence/07.1-instance-admission.md): 284 SQL cases/six files, 4,294 units/303 files,
+329 pure files at per-file four-metric 100%, 2,787 platform cases/190 files, 223 components, seventeen
+static/build tasks, twenty mutation smoke cases and 65 artifact checks. Source inventory has 2,093
+entries. Hosted schema advances to 0191; frontend 0.0.144, local schema 0188 and backup content 3 remain
+unchanged. D1826-D1832 close with original failures/source controls; D1822 and older findings remain
+unchanged. D1834 closes the private review-path false positive with its failed controller retained.
+Next unused: D1835. No whole acceptance row or Phase 07.1 completion is claimed.
+
+**Managed validation remains pending (D1833).** The explicit private controller fails its first
+Management API read with HTTP 401, before resource creation. Cleanup is complete with no resource
+created; a read-only CLI fallback has no stored token. A secure credential refresh is requested through
+the pending user question. Do not ask again for existing hosted authorization or infer credential expiry
+without evidence. The local-only hosted handoff has been read and credentials were used only in memory.
+Preserve the sanitized failed log/result and private Git ledger. The prepared controller and runner stay
+under `.local/instance-invitation-admission/`; a future retry must use a new log/result destination and
+retain this attempt. Confirm current source/bundle hashes, guarded free capacity and old-target absence,
+then test actual custom IDs, Auth headers, deployed new/existing admission and lost-response recovery.
+Monitor cleanup and independently verify absence even if validation fails. Local evidence does not
+establish managed-service behavior.
+
+**Exact next action:** complete final documentation formatting/root checks, coverage/source/privacy/
+link/artifact bindings and the verified local implementation commit. Then continue browser admission
+transport and original-intent recovery while the credential prerequisite remains pending. Inspect the
+existing Auth/connection composition, raw invitation lifetime and scoped journals before adding the
+pre-session capability. Preserve exact original request identity, selected project/user/instance
+isolation, explicit retries and retirement; raw tokens/passwords stay transient. An interrupted create
+must never become a replacement account or password reset. Lost raw link material requires deliberate
+re-entry; a new live session may reconcile the same authenticated intent after fresh proof checks.
+
+Then mount English/Spanish administration and join UI with StandardModalLayout, explicit group consent
+and early fragment clearing. Fresh bootstrap must reconcile current membership after a historical
+receipt. Continue optional email, member reset, management-authority owner recovery and Personal/Shared
+transitions. Website/PWA retains priority; GCP/deferred desktop remain nonblocking. Retain encrypted
+backups after live budget deletion. Passing checkpoints and commits remain continuation points.
+
 ## 07.1 instance invitation browser composition verified; protected admission next (2026-11-15)
 
 Based on `63c9d3bc`, branch `feature/schedule-timing`. The browser exposes lazy invitation management

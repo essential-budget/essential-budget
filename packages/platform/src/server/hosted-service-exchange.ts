@@ -7,6 +7,7 @@ import { hostedServiceConfiguration } from "./hosted-service-policy.js";
 import { hostedCapacityUrl } from "./hosted-capacity-policy.js";
 import {
   requireServiceDestination,
+  requireAdmissionAuthDestination,
   serviceResponsePlan,
   serviceResponsePolicySchema,
   type ServiceResponsePolicy,
@@ -45,6 +46,19 @@ export function createHostedServiceExchange(
       const checked = serviceResponsePolicySchema.safeParse(request.response);
       if (!checked.success) throw new DomainError("invalid_input");
       const policy = checked.data;
+      if (policy.kind === "auth-administration") {
+        requireAdmissionAuthDestination(
+          config.projectReference,
+          request.method,
+          url,
+        );
+        if (
+          request.immutableUpload !== undefined ||
+          (request.method === "GET" &&
+            (request.body !== undefined || request.contentType !== undefined))
+        )
+          throw new DomainError("invalid_input");
+      }
       if (
         policy.kind === "database-metrics" &&
         (url !== hostedCapacityUrl(config.projectReference) ||
@@ -88,9 +102,11 @@ export function createHostedServiceExchange(
                         userToken === undefined
                           ? config.secretKey
                           : config.publishableKey,
-                      ...(userToken === undefined
-                        ? {}
-                        : { Authorization: `Bearer ${userToken}` }),
+                      ...(policy.kind === "auth-administration"
+                        ? { Authorization: `Bearer ${config.secretKey}` }
+                        : userToken === undefined
+                          ? {}
+                          : { Authorization: `Bearer ${userToken}` }),
                       ...(request.contentType === undefined
                         ? {}
                         : { "Content-Type": request.contentType }),

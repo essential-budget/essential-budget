@@ -407,6 +407,14 @@
     "./history-report-table": {
       "types": "./dist/history-report-table.d.ts",
       "default": "./dist/history-report-table.js"
+    },
+    "./instance-admission": {
+      "types": "./dist/instance-admission.d.ts",
+      "default": "./dist/instance-admission.js"
+    },
+    "./instance-invitation-token": {
+      "types": "./dist/instance-invitation-token.d.ts",
+      "default": "./dist/instance-invitation-token.js"
     }
   },
   "scripts": {

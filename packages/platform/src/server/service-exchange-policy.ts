@@ -3,7 +3,7 @@ import {
   IMAGE_MAX_BYTES,
 } from "@essential-budget/core/images";
 import { z } from "zod";
-import { DomainError } from "@essential-budget/core/primitives";
+import { DomainError, uuidSchema } from "@essential-budget/core/primitives";
 import { hostedFileOrigin } from "@essential-budget/core/file-access";
 import { requireServiceJson } from "./hosted-service-policy.js";
 
@@ -24,10 +24,29 @@ export const serviceResponsePolicySchema = z.discriminatedUnion("kind", [
   }),
   z.strictObject({ kind: z.literal("storage-write") }),
   z.strictObject({ kind: z.literal("user-authorization") }),
+  z.strictObject({ kind: z.literal("auth-administration") }),
+  z.strictObject({ kind: z.literal("admission-database") }),
   z.strictObject({ kind: z.literal("database-metrics") }),
   z.strictObject({ kind: z.literal("image-read"), mimeType: imageMimeSchema }),
 ]);
 export type ServiceResponsePolicy = z.infer<typeof serviceResponsePolicySchema>;
+
+/** Admission can create a reserved account or read it; it never updates credentials. */
+export function requireAdmissionAuthDestination(
+  reference: string,
+  method: string,
+  url: string,
+): void {
+  const base = hostedFileOrigin(reference) + "/auth/v1/admin/users";
+  if (method === "POST" && url === base) return;
+  if (
+    method === "GET" &&
+    url.startsWith(base + "/") &&
+    uuidSchema.safeParse(url.slice(base.length + 1)).success
+  )
+    return;
+  throw new DomainError("invalid_input");
+}
 
 /** Every privileged request stays on the configured project's canonical HTTPS origin. */
 export function requireServiceDestination(
@@ -57,6 +76,19 @@ export function serviceResponsePlan(
   status: number,
   contentType: string | null,
 ) {
+  if (
+    policy.kind === "auth-administration" ||
+    policy.kind === "admission-database"
+  ) {
+    if (
+      ![200, 400, 401, 403, 404, 409, 422, 429, 500, 502, 503, 504].includes(
+        status,
+      )
+    )
+      throw new DomainError("transport_outcome_unknown");
+    requireServiceJson(contentType);
+    return { maximum: 16384, format: "json" as const };
+  }
   if (policy.kind === "database-metrics") {
     if (
       status !== 200 ||

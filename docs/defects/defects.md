@@ -1,5 +1,18 @@
 # Open defects
 
+## D1833: Stored hosted Management API credential is rejected before admission validation
+
+The explicit managed admission attempt stops on the initial authorized-project
+read with HTTP 401. No project creation or service mutation runs, and the private
+controller records cleanup complete with no resource created. The credential's
+expiry or other rejection cause is not established. A read-only CLI fallback finds
+no stored access token. Preserve the sanitized failed attempt and private ledger
+under `.local/instance-invitation-admission/`. A secure credential refresh is
+requested; do not put credentials into chat, arguments or project artifacts.
+Managed custom-ID creation, exact-ID readback, deployed admission and uncertain
+response scenarios remain pending. Continue independent local website/PWA work;
+local substitutes do not establish managed Auth acceptance.
+
 ## D1822: Existing budget invitation write owner retains caller-owned effect references
 
 Found 2026-11-15 while inspecting the existing budget invitation write owner as a

@@ -1,5 +1,16 @@
 # Engineering inventory
 
+## Protected instance admission in 07.1
+
+Ten appended source/test classifications advance 2,083 to 2,093. Two new pure modules bring the full
+scope to 329 files at per-file 100% statements/branches/functions/lines. Hosted migration 0191 adds
+private enrollment, authenticated identity proof and service-only admission; local schema 0188 and
+backup content 3 remain unchanged. Generated hosted types and resource/grant inventory match the
+actual catalog. Explicit core exports and a sixth Edge entry are included in builds and unused-source
+checks. No dependency or mounted UI change is introduced. See
+[executed evidence](../plans/migration/evidence/07.1-instance-admission.md), including the outstanding
+managed credential prerequisite and preserved verification failures.
+
 ## Instance invitation browser composition in 07.1
 
 One effect facade composes scoped recovery, transient generation and lazy administration with browser

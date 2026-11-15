@@ -18,6 +18,7 @@ for (const name of [
   "job-dispatch",
   "backup-download",
   "restore-image",
+  "instance-admission",
 ]) {
   const build = spawnSync(
     "bun",

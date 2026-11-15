@@ -1141,6 +1141,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0190_instance_invitations_read.sql",
       "sha256": "17cd3d8cade11babac3e81987531c682d375ceeea47cc89dbc50c3042b8ffa99"
+    },
+    {
+      "id": "0191_instance_invitation_admission",
+      "scope": "hosted",
+      "file": "supabase/migrations/0191_instance_invitation_admission.sql",
+      "sha256": "574b7ca90a8dd6de3bb93197f81af0f36c16a5bcee4d2e3d2104ae97bff87ead"
     }
   ]
 }
