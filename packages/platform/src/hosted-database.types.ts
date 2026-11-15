@@ -356,6 +356,15 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_add_invitation_block: {
+        Args: {
+          actor: string | null;
+          target: string | null;
+          reason: string | null;
+          written_at: string | null;
+        };
+        Returns: boolean | null;
+      };
       fn_appearance_color_valid: {
         Args: {
           value: DatabaseJson | null;
@@ -2987,6 +2996,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_budget_invitation_issue: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_budget_invitation_respond: {
         Args: {
           request: DatabaseJson | null;
         };

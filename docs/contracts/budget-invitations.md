@@ -1,12 +1,11 @@
 # Budget invitations and pending sharing details
 
-Status: verified 07.1 recipient core, hosted SQL, transport and scoped personal
-read owner, pending cancellation and budget sharing-list core/SQL and transport,
-plus an isolated cancellation journal and scoped list/mutation owners. Other
-commands and actual lifetime/realtime/UI composition remain pending. Private block
-core and hosted storage/commands are verified in the
-[private-block evidence](../plans/migration/evidence/07.1-invitation-blocks.md).
-See [scoped state evidence](../plans/migration/evidence/07.1-invitation-state.md).
+Status: verified 07.1 recipient and sharing reads, owner issuance/role/binding and
+cancellation, private blocks, and their transport/scoped state dependencies. Recipient
+accept/decline with optional private blocking now has verified core and hosted SQL.
+Recipient response transport/state, bulk partial outcomes, delivery, actual lifetime/
+realtime composition, retained UI and remaining sharing/identity workflows stay pending.
+See [response evidence](../plans/migration/evidence/07.1-invitation-response.md).
 
 `public.fn_pending_budget_invitations_read({})` derives the recipient from the
 current active Auth session and requires current instance membership. Input has no
@@ -21,8 +20,8 @@ then invitation ID. Empty inboxes are valid. The read excludes instance invitati
 unbound recipients, accepted, declined, revoked and expired invitations. Expiration
 uses the SQL statement time. No commercial inbox cap is introduced.
 
-Invitation metadata establishes no budget authority. A later accept/decline command
-must recheck its own current authorization and lifecycle atomically. The read does
+Invitation metadata establishes no budget authority. The accept/decline command
+rechecks its own current authorization and lifecycle atomically. The read does
 not assert that the inviter still holds command authority. Raw tokens, token digests,
 other invitees, private blocking state, public usernames, Auth metadata and financial
 records never enter this response. The core contract rejects additional or malformed
@@ -56,7 +55,7 @@ blocking must remain indistinguishable to the inviter.
 
 Recipient and budget sharing reads, durable cancellation/private-block state and
 issuance/pending-role SQL, transport and scoped ownership are verified below. Next
-complete explicit recipient binding, responses and delivery integration,
+complete recipient response transport/state and delivery integration,
 Personal/Shared transitions and retained UI. Copied expiring single-use joins, optional email, bulk responses, reset/recovery,
 closed signup and separate budget/instance/management authority remain required.
 
@@ -648,3 +647,61 @@ required. Recipient responses/private blocking, bulk partial results, delivery,
 Personal/Shared transitions and closed join/reset/recovery still prevent 07.1 completion.
 Existing encrypted backups remain available after live-budget deletion; private blocks
 remain live destination policy outside portable content.
+
+## Recipient response transactions
+
+Shared 0185 permits the `decline` audit action and private `declined_blocked` notification
+history. Hosted 0186 adds `public.fn_budget_invitation_respond`. Its strict command is
+`budget-invitation.respond` with `requestId`, `budgetId`, `invitationId`, `expectedVersion`,
+`expectedRole`, `action` (`accept` or `decline`) and `blockInviter`. Acceptance requires
+`blockInviter=false`. Input cannot select an actor, recipient, notification or block target.
+The role field records consent to the current offer; SQL independently derives granted
+permission from the locked invitation.
+
+The identity lock precedes current active session and instance membership checks. New
+responses require an explicitly bound recipient, matching budget, live pending invitation,
+exact safe version and matching offered role. Email changes never transfer recipient
+identity. No Auth provisioning or instance admission occurs. Existing bound live join
+intent can respond, but token redemption, account setup and copied-link onboarding remain
+separate work. Owner-issued intent survives a later issuer role change unless explicitly
+changed or canceled. Terminal, expired, unbound and foreign intent is denied.
+
+Acceptance creates exactly one version-1 accepted grant and records accepting identity/time.
+An independent accepted grant causes refusal; it is never overwritten or reset. Decline
+records only terminal decline and preserves any independent grant. Each advances invitation
+version once. Saved Personal/Shared mode, selected budget and unrelated grants are preserved.
+Matching unactioned notices require the exact recipient, budget, invitation and budget-invite
+kind. Response sets action time, fills read time only when absent, advances notice version
+and preserves already actioned history. Pending matching deliveries retire; sent/uncertain
+history remains intact. Audit, grant/status, notice, delivery, optional block, invalidation
+and receipt form one transaction, including late-overflow rollback.
+
+Plain decline and decline with blocking have identical owner-visible invitation, audit and
+budget invalidation. Only the recipient's private notice stores `declined_blocked` instead
+of `declined`. Blocking targets the original issuer and shares the established private
+insertion/delivery-suppression helper; an existing block retains its ID, reason and version.
+Self-blocking is refused. A newly inserted block emits the existing personal settings hint.
+The helper has no application/service execution grant. Current public block add/remove
+receipt and unblock behavior remain unchanged.
+
+The strict receipt contains command/request/budget/invitation identity, actor, response and
+block intent, offered role, next invitation version, response time and **personal** revision.
+`memberVersion` is exactly 1 for acceptance and null for decline. No budget revision, block
+ID or foreign private policy is exposed. Exact receipt matching binds all consent fields
+and precisely one invitation-version increment. Current actor/session/membership checks
+precede personal historical replay. Later access/role changes, invitation/budget deletion
+or unblock do not prevent the same acknowledgement, and retry never restores removed
+access, intent or blocks. Changed input under a used request ID is refused.
+
+Portable columns, row profiles and content version 3 remain unchanged. Actual restore
+publication preserves accepted, declined and declined_blocked notice history as inert
+recipient history; it cannot create live invitations, blocks or delivery. Decline audits
+restore with inert actor/subject attribution and do not grant access. Existing destination
+block policy remains untouched. These checks establish current migrated-schema behavior,
+not compatibility with older schemas that reject newly permitted text values.
+
+Response transport, a personal durable journal, scoped write state, retained translated UI
+and per-item partial bulk responses remain next. The retained bulk action has no block
+option. Invalid or expired notice dismissal requires its own authorized inbox behavior;
+this response command cannot mutate arbitrary notifications. No whole sharing acceptance
+row advances. See [executed evidence](../plans/migration/evidence/07.1-invitation-response.md).

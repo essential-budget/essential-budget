@@ -7798,5 +7798,25 @@
   "packages/platform/tests/budget-invitation-bind-adapter.integration.test.ts": {
     "kind": "test",
     "reason": "Binding transport capability refusal, exact acknowledgement, scoped authorization and dispatched uncertainty verification."
+  },
+  "packages/core/src/budget-invitation-response.ts": {
+    "kind": "pure",
+    "reason": "Strict recipient response intent, personal historical receipts and exact acknowledgement matching."
+  },
+  "packages/core/tests/budget-invitation-response.unit.test.ts": {
+    "kind": "test",
+    "reason": "Response trust boundaries, consent, privacy and historical receipt matching."
+  },
+  "scripts/tests/budget-invitation-response.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual SQL recipient acceptance, decline, private block atomicity, recovery and synchronized lifecycle races."
+  },
+  "supabase/migrations/0185_invitation_response_history.sql": {
+    "kind": "effect",
+    "reason": "Retained decline audit and private recipient notification history constraints."
+  },
+  "supabase/migrations/0186_budget_invitation_response.sql": {
+    "kind": "effect",
+    "reason": "Transactional recipient responses and shared private blocking effects with exact personal replay."
   }
 }

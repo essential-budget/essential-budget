@@ -1,5 +1,17 @@
 # Engineering inventory
 
+## Recipient response transaction dependency in 07.1
+
+Strict core response intent and personal receipt matching accompany shared 0185 history
+checks and hosted 0186 recipient transactions. The existing private block insertion and
+pending-delivery suppression effect has one helper, with public mutation/replay semantics
+preserved. Both routine inventories, source classification and actual generated hosted
+catalog are updated. 584 SQL cases, 2,195 platform cases, 3,741 units, 313 pure files
+at four-metric 100%, 125 components, seventeen static/build tasks and twenty mutation
+smoke cases pass. Portable columns/profile/content, dependencies and frontend version stay
+unchanged. Recipient transport/state and retained UI remain required. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-response.md).
+
 ## Phase 07.1 binding transport and scoped ownership
 
 The existing operation mapping, DataAdapter, native refusals, journal module and common

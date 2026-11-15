@@ -1,5 +1,48 @@
 # Migration session checkpoint
 
+## 07.1 recipient response transaction verified; transport and state next (2026-11-14)
+
+Based on **9a415a97**, branch **feature/schedule-timing**. Active phase remains
+**07.1 sharing and identity lifecycle**. Versions **0.0.141 / 0185 / 0186**, backup
+content version 3 unchanged. [Executed evidence](evidence/07.1-invitation-response.md)
+records 584 SQL cases/thirteen files, 2,195 platform cases, 3,741 units, 313 pure
+files at four-metric 100%, 125 components, seventeen static/build tasks and twenty
+mutation smoke cases. No new defect is observed. D1684, D1672, D1605/D1437 remain open;
+next unused ID is **D1733**. No whole acceptance row advances.
+
+**Exact next action:** connect `budget-invitation.respond` through the existing operation
+routing/DataAdapter/hosted RPC policy with exact authenticated receipt matching. Add a
+minimal personal durable response journal isolated by origin/instance/user. Preserve
+explicit action, block choice, invitation/budget identity, expected version and offered-role
+consent; capture the journal and adapter ports. Then extend the current pending-invitation
+personal owner with durable writes, target overlap and request-ID protection, uncertain
+retry, fresh authorized reconciliation and actual lifecycle invalidation. A historical
+personal receipt confirms past intent only; it must not repopulate a removed invitation,
+grant, block or old role. Verify a real SQL lost-reply/session-expiry/replacement-owner
+scenario and per-item bulk partial outcomes before retained translated UI integration.
+
+The new transaction derives the active actor/current instance membership and requires
+explicit recipient binding, current live pending intent, exact version and offered role.
+Acceptance inserts one grant from database intent and refuses independent accepted access.
+Decline preserves existing grants. Optional private blocking shares the established block
+insertion and pending-delivery suppression effect. Notice action/read/response, audit,
+terminal invitation, grant/block, delivery retirement, invalidation and receipt commit
+atomically. Both decline forms have identical owner-visible audit and budget hints;
+recipient-only history retains `declined_blocked`. Personal replay survives later removal,
+role change, invitation/budget deletion or unblock without repeating effects. Twenty new
+synchronized races and early/late overflow rollback checks pass. Recovery retains private
+response and decline audit history without restoring invitations, blocks or delivery.
+
+Continue recipient transport/state, bulk partial results, delivery, actual account/group
+lifetime and invalidation wiring, retained translated UI, Personal/Shared transitions,
+copied expiring single-use joins, optional email and separate reset/recovery. Stale notice
+dismissal is a later inbox concern and cannot select arbitrary notifications through this
+response command. Existing encrypted backups remain after live-budget deletion; private
+blocks remain destination identity policy. Continue website/PWA without renewed approval.
+Docker capacity remains restored; GCP/deferred desktop are nonblocking. Private evidence
+uses `.local/invitation-response/`. Serialize edits and verification, observe exits, bind
+coverage immediately and retire completed one-shot controllers before continuing.
+
 ## 07.1 binding transport/state verified; recipient responses next (2026-11-14)
 
 Based on **41ad8823**, branch **feature/schedule-timing**. Active phase remains

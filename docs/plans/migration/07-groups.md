@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [recipient response dependency](evidence/07.1-invitation-response.md) now
+commits acceptance or decline with exact offered-role consent, private notice history and
+optional inviter blocking. Historical personal receipts never restore later-removed access
+or blocks. **584 SQL cases/thirteen files**, including twenty new synchronized races,
+**2,195 platform cases**, **3,741 units**, **313 pure files at four-metric 100%**, 125
+components, seventeen static/build tasks and twenty mutation smoke cases pass. Versions
+are **0.0.141 / 0185 / 0186**, backup content version 3 unchanged. **07.1 remains active**
+for recipient transport/state, bulk partial outcomes, delivery, actual invalidation and
+retained UI, and remaining identity lifecycle. No whole acceptance row advances;
+GCP/deferred desktop remain nonblocking.
+
 The [binding transport and scoped-state dependency](evidence/07.1-invitation-bind-platform.md)
 now carries exact binding receipts through the shared data boundary and a separate durable
 journal. The common write owner coordinates issuance, role and binding without inventing

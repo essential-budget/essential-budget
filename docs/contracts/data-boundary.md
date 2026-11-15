@@ -1,5 +1,19 @@
 # Database and platform data boundary
 
+## Recipient response transaction in 07.1
+
+`fn_budget_invitation_respond` requires the current active session, current instance
+membership and explicitly bound pending recipient. Exact version and offered-role consent
+precede atomic acceptance/decline, private notice and optional block effects. Acceptance
+derives its grant from stored intent and never overwrites existing accepted membership.
+Historical replay is personal to the current actor and cannot repeat a grant or block.
+Owner-visible decline audit and budget hints contain no private block distinction. The
+private block helper remains closed to application/service roles. See the
+[contract](budget-invitations.md#recipient-response-transactions) and
+[evidence](../plans/migration/evidence/07.1-invitation-response.md). Recipient command
+transport, durable personal write ownership, partial bulk outcomes and retained UI remain
+pending; current personal reads alone cannot confer response or budget authority.
+
 ## Binding transport and scoped ownership in 07.1
 
 `budget-invitation-bind.mutate` maps only to `fn_budget_invitation_bind` through the shared

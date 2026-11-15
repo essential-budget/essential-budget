@@ -50,6 +50,66 @@ describe("atomic private restore publication", () => {
     ).toBe("t|2|1");
   });
 
+  it.each(["accepted", "declined", "declined_blocked"])(
+    "restores private %s history without live invitation or block policy",
+    async (response) => {
+      const notice = {
+        id: id(41910),
+        recipient_id: id(1),
+        kind: "budget-invite",
+        budget_id: null,
+        invitation_id: null,
+        historical_budget_id: budget,
+        historical_invitation_id: id(41911),
+        parameters: JSON.stringify({
+          version: 1,
+          budgetName: "Synthetic prior budget",
+          permission: "view",
+          actor: {
+            kind: "historical-user",
+            id: id(2),
+            label: "prior@example.invalid",
+          },
+        }),
+        read_at: account.created_at,
+        actioned_at: account.created_at,
+        response,
+        created_at: account.created_at,
+        updated_at: account.updated_at,
+        version: "4",
+      };
+      expect(
+        await last(`${setup({ rows: { notification: [notice] } })}SELECT ${publish};
+      SELECT response,invitation_id IS NULL,historical_invitation_id='${id(41911)}',
+        (SELECT count(*) FROM public.invitations),(SELECT count(*) FROM public.invitation_blocks),
+        (SELECT count(*) FROM public.notification_deliveries) FROM public.notifications;`),
+      ).toBe(`${response}|t|t|0|0|0`);
+    },
+  );
+
+  it("restores a decline audit as inert attribution without granting or blocking its actors", async () => {
+    const audit = {
+      id: id(41912),
+      budget_id: budget,
+      actor_id: id(2),
+      subject_id: id(2),
+      actor_attribution_id: null,
+      subject_attribution_id: null,
+      action: "decline",
+      previous_role: "edit",
+      next_role: null,
+      created_at: account.created_at,
+    };
+    expect(
+      await last(`${setup({ budgetRows: { "access-history": [audit] }, budgetContentVersion: 3 })}SELECT ${publish};
+      SELECT action,previous_role,next_role IS NULL,actor_id IS NULL,subject_id IS NULL,
+        actor_attribution_id=subject_attribution_id,
+        (SELECT count(*) FROM public.budget_access WHERE budget_id=${destination}),
+        (SELECT count(*) FROM public.invitation_blocks),(SELECT count(*) FROM public.invitations)
+      FROM public.access_audit WHERE budget_id=${destination};`),
+    ).toBe("decline|edit|t|t|t|t|1|0|0");
+  });
+
   it("preserves destination named invitation intent without importing grants into the restored budget", async () => {
     expect(
       await last(`INSERT INTO public.invitations(id,invitation_kind,budget_id,budget_role,created_by,recipient_id,recipient_email,expires_at)

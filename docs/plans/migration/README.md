@@ -1,5 +1,16 @@
 # Migration execution guide
 
+The [recipient response dependency](evidence/07.1-invitation-response.md) now
+commits acceptance or decline with exact offered-role consent, private notice history and
+optional inviter blocking. Historical personal receipts never restore later-removed access
+or blocks. **584 SQL cases/thirteen files**, including twenty new synchronized races,
+**2,195 platform cases**, **3,741 units**, **313 pure files at four-metric 100%**, 125
+components, seventeen static/build tasks and twenty mutation smoke cases pass. Versions
+are **0.0.141 / 0185 / 0186**, backup content version 3 unchanged. **07.1 remains active**
+for recipient transport/state, bulk partial outcomes, delivery, actual invalidation and
+retained UI, and remaining identity lifecycle. No whole acceptance row advances;
+GCP/deferred desktop remain nonblocking.
+
 The [binding transport and scoped-state dependency](evidence/07.1-invitation-bind-platform.md)
 now carries exact binding receipts through the shared data boundary and a separate durable
 journal. The common write owner coordinates issuance, role and binding without inventing
@@ -3249,7 +3260,7 @@ before 03.4/03.5. See the [current checkpoint](checkpoint.md) and
 | 04    | [Mutations, realtime, and durable jobs](04-shared-runtime.md)        | 02; 03.1 shared/hosted boundary                            | In progress                      |
 | 05    | [Backups, encryption, and restore](05-data-protection.md)            | 02, 03, 04                                                 | In progress (website/PWA)        |
 | 06    | [Core budgeting](06-core-budgeting.md)                               | 02-05                                                      | In progress (website/PWA)        |
-| 07    | [Groups, sharing, and provisioning](07-groups.md)                    | 02-06; early setup proof in 00                             | Planned                          |
+| 07    | [Groups, sharing, and provisioning](07-groups.md)                    | 02-06; early setup proof in 00                             | In progress (website/PWA)        |
 | 08    | [Provider integrations](08-ai-integrations.md)                       | 01-04; settings shell in 06                                | Planned                          |
 | 09    | [Bank imports and matching](09-banking.md)                           | 04, 06                                                     | Planned                          |
 | 10    | [Receipts, shopping, and recipes](10-receipts-shopping.md)           | 05, 06, 08, 09 matching contract                           | Planned                          |

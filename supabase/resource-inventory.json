@@ -2145,6 +2145,16 @@
       "name": "public.fn_budget_invitation_bind",
       "test": "scripts/tests/budget-invitation-bind.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_add_invitation_block",
+      "test": "scripts/tests/budget-invitation-response.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_budget_invitation_respond",
+      "test": "scripts/tests/budget-invitation-response.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }
