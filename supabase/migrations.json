@@ -1129,6 +1129,12 @@
       "scope": "shared",
       "file": "supabase/migrations/0188_notification_read_commands.sql",
       "sha256": "efd720b3994e2277b417a94b7a840eec8f634124fbf03f0b9fd9efb5d24206fd"
+    },
+    {
+      "id": "0189_instance_invitation_commands",
+      "scope": "hosted",
+      "file": "supabase/migrations/0189_instance_invitation_commands.sql",
+      "sha256": "5aede884c10337655e7aec024c98638dd34ab1bca5b550a3e32fee13ca3c26e0"
     }
   ]
 }

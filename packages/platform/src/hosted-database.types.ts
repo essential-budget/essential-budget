@@ -3241,6 +3241,12 @@ export type Database = {
         Args: Record<string, never>;
         Returns: string | null;
       };
+      fn_instance_invitation_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_invitation_block_mutate: {
         Args: {
           request: DatabaseJson | null;

@@ -374,3 +374,5 @@ export {
   hostedInvitationLink,
   type HostedInvitationLink,
 } from "./hosted-invitation-link.js";
+
+export * from "./instance-invitation-commands.js";

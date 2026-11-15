@@ -111,6 +111,7 @@ phases 03/04; a database bootstrap response does not prove those client lifecycl
 The [portable copied-link contract](instance-invitations.md) now validates transient fragment data
 using current public connection metadata and origin rules. Generic failures omit raw capability
 material; connection-only storage rejects invitation fields. This performs no account creation,
-membership grant or redemption. Issuance/revocation, exact single-use state, protected Auth password
-setup and reset/recovery still require their current transactional authority and reconciliation paths.
+membership grant or redemption. The [instance command transaction](instance-invitations.md#transactional-issuance-and-revocation)
+now enforces current administration for issuance and revocation, including retries. Platform recovery,
+exact single-use admission, protected Auth password setup and reset/recovery remain required.
 See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-link.md).

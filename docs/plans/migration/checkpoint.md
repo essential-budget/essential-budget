@@ -1,5 +1,33 @@
 # Migration session checkpoint
 
+## 07.1 instance invitation commands verified; platform recovery next (2026-11-15)
+
+Based on `9d31bbee`, branch `feature/schedule-timing`. The strict portable issue/revoke contract
+and hosted migration 0189 require current instance administration before exact receipt replay.
+Issued null-budget links store only a digest, expire after 168 elapsed hours and grant no account
+or membership here. Revocation checks exact pending versions, preserves notice history and
+retires only unsent delivery. [Executed evidence](evidence/07.1-instance-invitation-commands.md)
+records 309 SQL cases/six files, 46 focused cases, 4,028 units/296 files, 322 pure files at per-file
+four-metric 100%, 2,565 platform cases/181 files, 223 components, seventeen static/build tasks and
+twenty mutation smoke cases. D1815-D1817 close with original evidence preserved. Next unused: D1818.
+Frontend 0.0.144, local schema 0188, hosted schema 0189, backup content 3.
+
+**Exact next action:** finish final formatting/root checks, source/privacy/link/artifact bindings
+and the verified local commit, then implement the hosted platform transport and durable original
+issue/revoke recovery. Capture current instance/user identity, correlate strict committed receipts,
+retain only the original digest in recovery, and never regenerate a different token during retry.
+Generate 32 cryptographically random bytes at the effect boundary; raw tokens remain transient.
+Lost raw material requires explicit revocation/reissue after resolving the original result.
+Current invitation discovery and administration UI must distinguish current state from receipts.
+
+Continue protected single-use redemption/password setup with durable reconciliation of privileged
+Auth effects. Recheck current expiry, revocation, scope and issuer authority before the final grant;
+link possession never authorizes changing an existing account's credentials. Mount fragment capture,
+clearing and explicit group confirmation only through the platform boundary. Optional email uses the
+same authorization. Member reset, management-authority owner recovery and Personal/Shared remain.
+Keep website/PWA priority, encrypted backups after live deletion and nonblocking GCP/deferred desktop.
+Private evidence: `.local/instance-invitation-commands/`; retire one-shot controllers after commit.
+
 ## 07.1 copied invitation link contract verified; issuance next (2026-11-15)
 
 Based on `244b3421`, branch `feature/schedule-timing`. The strict transient `#join` contract uses the

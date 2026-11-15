@@ -1,5 +1,14 @@
 # Engineering inventory
 
+## Instance invitation commands in 07.1
+
+Four append-only classifications bring the source inventory to 2,053 entries: the pure core
+command/receipt module, its unit suite, disposable SQL tests and the effectful migration. Public core exports expose strict
+issue/revoke schemas and actor/instance receipt correlation. All 4,028 units/296 files cover 322 pure
+files at per-file 100% statements, branches, functions and lines. Hosted migration 0189 adds one
+transactional API and its generated type; local catalog, frontend, dependencies and backup format
+remain unchanged. See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-commands.md).
+
 ## Copied invitation link contract in 07.1
 
 Two append-only classifications bring the inventory to 2,049 entries: one pure core module and its

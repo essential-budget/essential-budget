@@ -1,5 +1,18 @@
 # Migration execution guide
 
+The [instance invitation command dependency](evidence/07.1-instance-invitation-commands.md)
+now issues digest-only, seven-day links and revokes exact pending versions under current instance
+administration. Historical retries cannot refresh links or bypass lost authority. Audit, notice
+retirement and personal invalidation commit atomically. **309 SQL cases/six files**, **46 focused
+units**, **4,028 units/296 files**, **322 pure files at per-file four-metric 100%**, **2,565 platform
+cases/181 files**, **223 components/31 files**, seventeen static/build tasks and twenty mutation
+smoke cases pass. D1815-D1817 close with the original draft and failed expectations retained.
+Hosted schema advances to **0189**; local schema **0188**, frontend **0.0.144** and backup content 3
+remain unchanged. **07.1 remains active** for platform recovery, token generation, single-use
+redemption/password setup, mounted join UX, optional email, reset/recovery and Personal/Shared
+transitions. No account or membership grant is added. Website/PWA keeps priority; GCP/deferred
+desktop remain nonblocking.
+
 The [copied invitation-link contract](evidence/07.1-instance-invitation-link.md) now validates
 transient fragment material separately from remembered public connections. It reuses current secure
 origin rules, rejects malformed or authority-bearing payloads, and returns errors without link secrets.

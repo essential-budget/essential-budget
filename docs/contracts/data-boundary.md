@@ -1,5 +1,15 @@
 # Database and platform data boundary
 
+## Instance invitation commands in 07.1
+
+Hosted `fn_instance_invitation_mutate` serializes live session/administrator authorization, exact
+request receipts, digest-only issuance, pending-version revocation, audit, notice retirement and
+personal invalidation. A historical result never bypasses current authority or refreshes expiry.
+Co-administrators and affected notice owners receive deduplicated personal hints. Raw tokens and
+privileged Auth effects are absent from this transaction. Hosted schema advances to 0189; local
+remains 0188. See [the command contract](instance-invitations.md#transactional-issuance-and-revocation)
+and [executed evidence](../plans/migration/evidence/07.1-instance-invitation-commands.md).
+
 ## Copied invitation link validation in 07.1
 
 The [transient link contract](instance-invitations.md) is exposed through core and platform without a

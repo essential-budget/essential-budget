@@ -8194,5 +8194,21 @@
   "packages/core/tests/hosted-invitation-link.unit.test.ts": {
     "kind": "test",
     "reason": "Copied invitation link round trips, hostile URLs/payloads, public connection separation and secret-free failures."
+  },
+  "packages/core/src/instance-invitation-commands.ts": {
+    "kind": "pure",
+    "reason": "Strict instance invitation command/receipt schemas and explicit actor/instance correlation; unit-only per-file coverage."
+  },
+  "packages/core/tests/instance-invitation-commands.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction instance invitation contract boundary cases."
+  },
+  "scripts/tests/instance-invitation-commands.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL authorization, exact retry, rollback and concurrent instance invitation commands."
+  },
+  "supabase/migrations/0189_instance_invitation_commands.sql": {
+    "kind": "effect",
+    "reason": "Hosted transactional instance invitation authorization, issuance, revocation, audit and invalidation; disposable PostgreSQL verification."
   }
 }

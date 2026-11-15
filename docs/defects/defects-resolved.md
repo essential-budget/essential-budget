@@ -24821,3 +24821,37 @@ paths and executes all 57 intended cases. The original zero-exit/zero-task log r
 is not counted as a test pass. Runtime hashes remain unchanged across this command correction. Full
 3,982-unit coverage, static/build/component, platform and mutation smoke gates pass. See
 [executed evidence](../plans/migration/evidence/07.1-instance-invitation-link.md).
+
+## D1815: Initial instance invitation manifest entry uses an incomplete identity
+
+Pre-execution source review finds the draft 0189 entry contains only its numeric prefix.
+The existing manifest schema requires the complete filename stem. Preserve the draft
+under `.local/instance-invitation-commands/`, correct the identity, and verify migration
+selection plus disposable local/hosted catalog generation before closing. No migration
+or test was executed with the malformed entry.
+
+## D1816: Instance invitation tests expect a generic denial for missing membership
+
+The initial disposable SQL graph passes 67 cases and fails two missing-membership
+cases. Both fixtures expect EB_DENIED, but the existing shared mutation admission
+helper explicitly returns EB_MEMBERSHIP_REQUIRED before command-specific authority.
+Preserve the failed graph and original test source under
+`.local/instance-invitation-commands/`. Correct only those expectations, retain exact
+SQLSTATE checks and atomic-state assertions, and rerun on unchanged transaction code.
+
+## D1817: New instance invitation migration is absent from source classification
+
+The initial broad graph stops in check:source because the new 0189 SQL migration
+was not appended to source-inventory.json. The strict gate correctly rejects the
+unclassified source. Preserve the original inventory and failed graph under
+`.local/instance-invitation-commands/`, add the effectful SQL transaction classification
+without reordering existing entries, and rerun the unchanged build and verification
+graph. No static/build completion is claimed for that failed run.
+
+Resolved D1815-D1817 on 2026-11-15. The corrected complete migration identity passes both disposable
+catalog builds and the migration regression suite. The two missing-membership expectations now use
+the existing exact error; transaction source is unchanged across the 67/69 failure and corrected
+309-case SQL graph. Added soft-deleted-account/session-expiry cases also pass. Original drafts, source,
+logs and exact exits remain under `.local/instance-invitation-commands/`. No refusal, state assertion,
+deadline or authorization rule was weakened. D1817 closes after the missing SQL effect classification
+passes the complete source/static graph without changing the migration or previous inventory entries.

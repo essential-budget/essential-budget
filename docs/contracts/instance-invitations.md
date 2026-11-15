@@ -1,7 +1,8 @@
 # Copied instance invitations
 
-Status: the portable link contract is verified in 07.1. Issuance, revocation, single-use redemption,
-Auth password setup, mounted join UI and hosted acceptance remain required. Existing named budget
+Status: the portable link and transactional issuance/revocation contracts are verified in 07.1.
+Platform recovery, single-use redemption, Auth password setup, mounted join UI and hosted acceptance
+remain required. Existing named budget
 invitations are separate; a budget owner cannot administer unrelated instance identities.
 
 ## Transient link material
@@ -35,3 +36,41 @@ explicit consent. Possession of a link must never overwrite an existing account'
 
 See [identity/bootstrap rules](identity-bootstrap.md), [budget invitations](budget-invitations.md) and
 [executed evidence](../plans/migration/evidence/07.1-instance-invitation-link.md).
+
+## Transactional issuance and revocation
+
+Hosted migration 0189 exposes `fn_instance_invitation_mutate(jsonb)` only to authenticated callers.
+The existing identity serialization boundary checks the live session and instance membership. Current
+instance administration is required before historical receipt lookup; budget ownership is insufficient.
+No browser or service-role direct table write is introduced. The local schema remains 0188.
+
+`instanceInvitationCommandSchema` accepts only issue request identity plus a canonical token digest,
+or revoke request identity plus an invitation UUID and expected version. It rejects client-supplied
+actor, instance, role, expiration, password and raw token fields. `instanceInvitationReceiptSchema`
+requires explicit actor/instance identity, a positive personal revision and server lifecycle fields.
+`matchesInstanceInvitationReceipt` binds those identities and the original request, command and revoke
+ID/version. Issue receipts require initial version 1, member intent and exactly 604,800,000 milliseconds
+between creation and expiry. Strict UTC instants and integer bounds apply.
+
+Issuance creates existing `join-link` storage with no budget scope or recipient binding and a fixed
+168-hour lifetime. This is a security lifetime, not an invitation-count quota. The database stores the
+digest; its receipt contains neither digest nor raw token. Reusing a digest under a new request conflicts,
+even when the link is terminal. Exact original retries return the same historical receipt without
+creating a new row, extending expiry or restoring authority. A reused request with different input
+fails. Numeric revoke versions normalize before fingerprinting.
+
+Revocation accepts only a pending instance-scoped join link, including expired pending intent. Current
+co-administrators may revoke it. Missing, budget-scoped and terminal rows are denied; stale versions and
+safe-integer overflow fail explicitly. Accepted memberships remain intact. Audit roles stay null because
+pending intent is being retired. Matching instance-invite history keeps read timestamps and recipient
+responses; unacknowledged rows become actioned with incremented versions. Only pending deliveries are
+skipped. Sent, uncertain, failed and previously skipped deliveries retain their actual outcomes.
+
+The transaction emits existing personal invalidation for current active administrators and affected
+history owners, deduplicating overlapping audiences. It returns the acting administrator's revision.
+Any invitation, notice or revision failure rolls back all effects and the receipt together. Committed
+receipts are historical confirmation, not proof of current permission or a currently usable link.
+
+The command layer does not generate randomness, persist raw tokens, create Auth accounts or redeem
+links. Platform recovery and the protected admission coordinator remain required. See
+[executed command evidence](../plans/migration/evidence/07.1-instance-invitation-commands.md).
