@@ -24,6 +24,7 @@ export function createNativeDataTransport(effects: {
           "notifications.read",
           "notification-read.mutate",
           "instance-invitation.mutate",
+          "instance-invitations.read",
           "pending-budget-invitations.read",
           "invitation-blocks.read",
           "invitation-block.mutate",

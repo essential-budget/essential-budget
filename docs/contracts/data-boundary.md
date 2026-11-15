@@ -1,5 +1,15 @@
 # Database and platform data boundary
 
+## Current invitation transport/state in 07.1
+
+The hosted `instance-invitations.read` operation validates and correlates current lifecycle through
+DataAdapter. Its scoped owner captures context/ports, assembles immutable explicit pages and keeps
+a monotonic personal revision floor. Authority errors, context retirement and invalid continuation
+withdraw private history. Local/deferred native paths refuse before credentials/IPC. Command ownership
+and browser composition remain next; no UI or grant is added. See
+[the state contract](instance-invitations.md#hosted-read-transport-and-scoped-current-state) and
+[executed evidence](../plans/migration/evidence/07.1-instance-invitations-platform.md).
+
 ## Current instance invitation reads in 07.1
 
 `fn_instance_invitations_read` requires current instance administration and exposes only bounded

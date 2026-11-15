@@ -48,6 +48,7 @@ describe("hosted data destination, identity and failure policies", () => {
       ["budget-members.read", "fn_budget_members_read"],
       ["notifications.read", "fn_notifications_read"],
       ["instance-invitation.mutate", "fn_instance_invitation_mutate"],
+      ["instance-invitations.read", "fn_instance_invitations_read"],
       ["pending-budget-invitations.read", "fn_pending_budget_invitations_read"],
       ["invitation-blocks.read", "fn_invitation_blocks_read"],
       ["invitation-block.mutate", "fn_invitation_block_mutate"],

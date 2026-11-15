@@ -1,4 +1,7 @@
 import {
+  instanceInvitationsRequestSchema,
+  instanceInvitationsPageSchema,
+  matchesInstanceInvitationsPage,
   instanceInvitationCommandSchema,
   instanceInvitationReceiptSchema,
   matchesInstanceInvitationReceipt,
@@ -321,6 +324,7 @@ export function createDataAdapter(input: {
           operation === "notifications.read" ||
           operation === "notification-read.mutate" ||
           operation === "instance-invitation.mutate" ||
+          operation === "instance-invitations.read" ||
           operation === "pending-budget-invitations.read" ||
           operation === "invitation-blocks.read" ||
           operation === "invitation-block.mutate" ||
@@ -401,6 +405,16 @@ export function createDataAdapter(input: {
           request,
           result.data,
           sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "instance-invitations.read" &&
+        !matchesInstanceInvitationsPage(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+          sessionContextSchema.parse(context).instanceId,
         )
       )
         throw platformError("retry_later");
@@ -1304,6 +1318,22 @@ export function createDataAdapter(input: {
         "invitation-blocks.read",
         parsed.data,
         invitationBlocksResultSchema,
+        options,
+      );
+    },
+    readInstanceInvitations(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = instanceInvitationsRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "instance-invitations.read",
+        parsed.data,
+        instanceInvitationsPageSchema,
         options,
       );
     },

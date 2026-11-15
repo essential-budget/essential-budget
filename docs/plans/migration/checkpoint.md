@@ -1,5 +1,39 @@
 # Migration session checkpoint
 
+## 07.1 current invitation platform/state verified; command ownership next (2026-11-15)
+
+Based on `8e087b38`, branch `feature/schedule-timing`. Strict hosted transport and the immutable scoped
+reader bind current invitation lifecycle to actor/instance/cursor/revision. Captured effect ports,
+explicit bounded reads, monotonic revision floors and retirement/authorization cleanup preserve the
+instance/user lifetime. [Executed evidence](evidence/07.1-instance-invitations-platform.md) records
+87 focused units, 119 focused platform cases, 193 SQL cases/five files, 4,149 units/300 files, 326 pure
+files at four-metric per-file 100%, 2,671 platform cases/186 files, 223 components, seventeen static/build
+tasks and twenty mutation smoke cases. No new defect; next unused: D1820. Versions remain frontend
+0.0.144, hosted 0190, local 0188 and backup content 3. No UI or managed-service acceptance is claimed.
+
+**Exact next action:** finish final formatting/root checks, source/privacy/link/artifact binding and
+the verified local commit, then implement scoped instance invitation issue/revoke ownership. Use the
+verified token generator/digest, exact mutation transport, digest-only journal and current reader.
+Capture context, parent, data/journal/token methods and scheduler once. Validate arbitrary generated
+material and its digest correspondence. Persist original intent before dispatch and preserve exact
+explicit retry. A same-lifetime uncertain issue retains its original transient token; reload recovery
+has no raw token and must resolve the original receipt before explicit revocation/reissue. Never
+silently regenerate a token during retry or treat a historical receipt as a currently usable link.
+
+Keep immutable user-visible command status separate from raw material; expose transient link material
+only for an explicit current action, and drop all owner references on retirement or observed authority
+loss. JavaScript strings cannot be securely erased. Handle storage failure, uncertain dispatch,
+conflicts, reentrant cancellation, session/instance loss, co-administrator revocation and read failure.
+Reconcile committed receipts with current pages and the highest observed personal revision. Preserve
+the shared mutation pipeline and explicit original-result recovery; no automatic command retries.
+
+Then compose the browser lifetime and retained administration UI, protected single-use Auth admission/
+password setup, group consent/fragment clearing, optional email under the same authority, member reset,
+management-authority owner recovery and Personal/Shared transitions. Future lifecycle writes must keep
+administrator revision invalidation. Retain encrypted backups after live budget deletion; website/PWA
+keeps priority and GCP/deferred desktop remain nonblocking. Private evidence:
+`.local/instance-invitations-platform/`; retire completed one-shot controllers after commit.
+
 ## 07.1 current administrator invitation reader verified; platform state next (2026-11-15)
 
 Based on `2f8a302d`, branch `feature/schedule-timing`. Hosted migration 0190 and strict portable

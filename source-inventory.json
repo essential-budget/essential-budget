@@ -8270,5 +8270,29 @@
   "supabase/migrations/0190_instance_invitations_read.sql": {
     "kind": "effect",
     "reason": "Hosted administrator invitation reader with active session authorization and bounded lifecycle pages."
+  },
+  "packages/core/src/instance-invitations-snapshot.ts": {
+    "kind": "pure",
+    "reason": "Detached immutable invitation page assembly with exact authenticated identity and traversal; per-file unit coverage."
+  },
+  "packages/core/tests/instance-invitations-snapshot.unit.test.ts": {
+    "kind": "test",
+    "reason": "Immutable instance invitation snapshots, cross-page identity, duplicate and progress boundaries."
+  },
+  "packages/platform/src/instance-invitations-session.ts": {
+    "kind": "effect",
+    "reason": "Scoped administrator invitation reads with captured ports, cancellation, immutable state and explicit recovery."
+  },
+  "packages/platform/tests/instance-invitations-fixture.ts": {
+    "kind": "test",
+    "reason": "Synthetic administrator invitation pages and scoped adapter setup."
+  },
+  "packages/platform/tests/instance-invitations-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Hosted invitation read transport, identity/cursor correlation, failures, cancellation and deferred-native refusals."
+  },
+  "packages/platform/tests/instance-invitations-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Scoped immutable invitation pages, revision floors, stale replies, captured ports and reentrant lifecycle checks."
   }
 }

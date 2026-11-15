@@ -1,5 +1,14 @@
 # Engineering inventory
 
+## Current invitation platform/state in 07.1
+
+One new pure module freezes and assembles current invitation pages using shared exact progress; one
+scoped effect owner captures reads and lifetime cancellation. The hosted adapter/policy gains the
+named read operation with actor/instance/cursor/revision binding, and native paths explicitly refuse.
+Six append-only classifications advance 2,068 to 2,074. All 326 pure modules meet per-file 100%
+statements/branches/functions/lines. No dependency, SQL schema, UI or backup format changes. See
+[executed evidence](../plans/migration/evidence/07.1-instance-invitations-platform.md).
+
 ## Current instance invitation reader in 07.1
 
 One pure core module owns strict lifecycle/cursor/page schemas, actor/instance matching and exact

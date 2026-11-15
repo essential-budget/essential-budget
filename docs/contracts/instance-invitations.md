@@ -2,7 +2,8 @@
 
 Status: the portable link and transactional issuance/revocation contracts are verified in 07.1.
 Transport, original-intent journaling and transient token generation/digests are also verified.
-Current administrator discovery is verified. Scoped command ownership, single-use redemption,
+Current administrator discovery, hosted read transport and scoped state are verified. Scoped command
+ownership, single-use redemption,
 Auth password setup, mounted join UI and hosted acceptance remain required. Named budget invitations
 are separate; a budget owner cannot
 administer unrelated instance identities.
@@ -170,6 +171,40 @@ administrator personal revisions atomically. Future admission/lifecycle commands
 fanout. Issuer role changes do not turn these raw stored rows into proof of usable invitations; final
 admission must independently check current issuer authority, expiry, revocation, scope and single use.
 
-Transport, scoped immutable state, command recovery reconciliation and mounted management remain the
-next integration work. No account or membership grant is performed here. See
+Hosted transport and scoped immutable state are verified. Command recovery reconciliation, browser
+composition and mounted management remain the next integration work. No account or membership grant is performed here. See
 [executed reader evidence](../plans/migration/evidence/07.1-instance-invitations-read.md).
+
+## Hosted read transport and scoped current state
+
+`DataAdapter.readInstanceInvitations` exposes `instance-invitations.read` through the existing hosted
+transport and fixed reader RPC. Strict input validates before admission; response identity must match
+the captured actor and instance, original cursor and requested revision. Malformed, private or foreign
+responses are retryable read failures, never successful empty history. Existing bounded timeout,
+request slots, cancellation and cleanup remain in force. Local and deferred native-hosted paths
+refuse before credentials, call IDs or IPC. No native reader support is claimed.
+
+`assembleInstanceInvitationsPages` validates and freezes detached lifecycle rows/cursors, preserves one
+actor/instance/revision and applies exact progress to each page. It refuses mixed or incomplete
+traversal, extra pages after completion and repeated IDs even at different timestamps. The resulting
+partial or complete snapshot exposes safe lifecycle only, with the continuation needed for the next
+explicit request. It never derives current link usability from a receipt or stored timestamp alone.
+
+`createInstanceInvitationsSession` captures the session context, data method, optional read scheduler
+and parent signal. Reads begin only on explicit refresh/load-more. Active reads coalesce; refresh
+supersedes continuation and waits for cancellation cleanup before using the scheduler. Each successful
+page raises a monotonic personal revision floor. Explicit higher floors withdraw older state; a lower
+response fails with retry-later and never triggers an automatic retry loop. Close/invalidation retains
+the floor for that lifetime. New instance/user lifetimes receive new owners.
+
+Failures clear all accumulated private pages; denied, unauthenticated and membership-required results
+remain distinguishable from read errors. Close withdraws state and permits later explicit refresh.
+Disposal or parent retirement permanently cancels reads, drops pages and removes listeners. Reentrant
+callbacks cannot publish or return a retired success. Reply objects remain detached and immutable
+when callers change their original objects. No token, credential or durable command intent is added
+here. Browser composition must route personal invalidations and observed authority/context loss to
+the owner; this unmounted dependency does not claim automatic live synchronization.
+
+Actual SQL/adapter/owner tests traverse 220 rows, reject stale continuation after committed revocation,
+respect higher revision floors, withdraw on role/membership/session/soft-delete loss and reject a
+wrong-instance envelope. See [executed evidence](../plans/migration/evidence/07.1-instance-invitations-platform.md).

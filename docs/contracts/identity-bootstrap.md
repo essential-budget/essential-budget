@@ -115,6 +115,7 @@ membership grant or redemption. The [instance command transaction](instance-invi
 now enforces current administration for issuance and revocation, including retries. The hosted
 platform transport, digest-only original-intent journal and transient CSPRNG/digest boundary are
 verified. The [current administrator reader](instance-invitations.md#current-administrator-lifecycle-reader)
-now returns safe lifecycle pages. Reader transport/state, scoped command ownership, exact single-use
-admission, protected Auth password setup and reset/recovery remain required.
+now returns safe lifecycle pages through the hosted adapter and immutable scoped state. Scoped command
+ownership, browser composition, exact single-use admission, protected Auth password setup and
+reset/recovery remain required.
 See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-link.md).

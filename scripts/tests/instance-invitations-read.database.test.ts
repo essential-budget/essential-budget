@@ -8,6 +8,10 @@ import {
   type InstanceInvitationsRequest,
 } from "../../packages/core/src/instance-invitations.js";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
+import { createAdapterScope } from "../../packages/platform/src/adapter-scope.js";
+import { createDataAdapter } from "../../packages/platform/src/data-adapter.js";
+import { createInstanceInvitationsSession } from "../../packages/platform/src/instance-invitations-session.js";
+import { databaseFailure } from "../../packages/platform/src/database-errors.js";
 import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
 import { synchronizedSql } from "./database-race.js";
@@ -86,6 +90,192 @@ describe("current administrator instance invitation reader", () => {
  SELECT current_setting('synthetic.result');ROLLBACK;`);
     return captured.parse(JSON.parse(output.split("\n").at(-1) ?? ""));
   }
+  async function readerOwner(
+    setup: () => string = () => "",
+    wrongInstance: () => boolean = () => false,
+  ) {
+    const scope = createAdapterScope();
+    const connection = scope.select({ connectionId: id(5000), mode: "hosted" });
+    const lifetime = new AbortController();
+    const reads: unknown[] = [];
+    const data = createDataAdapter({
+      connection,
+      scope,
+      transport: {
+        async execute(input) {
+          input.signal.throwIfAborted();
+          expect(["bootstrap", "instance-invitations.read"]).toContain(
+            input.operation,
+          );
+          input.dispatched();
+          if (input.operation === "bootstrap") {
+            const output = await database.sql(
+              `BEGIN;${fixture}${seed}${claims()}SELECT public.fn_session_bootstrap();ROLLBACK;`,
+            );
+            return JSON.parse(output.split("\n").at(-2) ?? "");
+          }
+          reads.push(input.request);
+          const output = await call(input.request, pagedSeed + setup());
+          if (output.error)
+            throw databaseFailure(output.error, {
+              authority: "user",
+              operation: "read",
+            });
+          const page = instanceInvitationsPageSchema.parse(output.data);
+          return wrongInstance() ? { ...page, instanceId: id(5999) } : page;
+        },
+      },
+    });
+    try {
+      const context = scope.bind(connection, await data.bootstrap(connection));
+      const owner = createInstanceInvitationsSession({
+        context,
+        lifetime: lifetime.signal,
+        data,
+      });
+      return {
+        owner,
+        reads,
+        dispose() {
+          lifetime.abort();
+          owner.dispose();
+          scope.clear();
+        },
+      };
+    } catch (error) {
+      lifetime.abort();
+      scope.clear();
+      throw error;
+    }
+  }
+  it("assembles 220 actual SQL rows through the authenticated adapter and immutable owner", async () => {
+    const f = await readerOwner();
+    try {
+      const first = await f.owner.refresh();
+      expect(first).toMatchObject({
+        actorId: id(1),
+        instanceId: instance,
+        scopeRevision: 17,
+        totalCount: 220,
+      });
+      expect(first.items).toHaveLength(100);
+      expect((await f.owner.loadMore()).items).toHaveLength(200);
+      const complete = await f.owner.loadMore();
+      expect(complete.items.map((row) => row.id)).toEqual(
+        Array.from({ length: 220 }, (_, n) => id(1000 + n)),
+      );
+      expect(complete.nextAfter).toBeNull();
+      expect(Object.isFrozen(complete.items[0])).toBe(true);
+      expect(await f.owner.loadMore()).toBe(complete);
+      expect(f.reads).toHaveLength(3);
+      f.owner.close();
+      expect(f.owner.getSnapshot()).toEqual({
+        status: "idle",
+        invitations: null,
+        error: null,
+      });
+      expect((await f.owner.refresh()).items).toHaveLength(100);
+    } finally {
+      f.dispose();
+    }
+  });
+  it("withdraws stale continuation after actual revocation and refreshes above the observed revision", async () => {
+    let revoked = false;
+    const f = await readerOwner(() =>
+      revoked
+        ? `${claims(5)}SELECT public.fn_instance_invitation_mutate(${json({ ...revoke, invitationId: id(1000) })});RESET ROLE;`
+        : "",
+    );
+    try {
+      expect((await f.owner.refresh()).items[0]?.version).toBe(1);
+      revoked = true;
+      await expect(f.owner.loadMore()).rejects.toMatchObject({
+        code: "version_conflict",
+      });
+      expect(f.owner.getSnapshot()).toMatchObject({
+        status: "error",
+        invitations: null,
+      });
+      const current = await f.owner.refresh(18);
+      expect(current.scopeRevision).toBe(18);
+      expect(current.items[0]).toMatchObject({
+        version: 2,
+        revokedAt: expect.any(String),
+      });
+      await expect(f.owner.refresh(19)).rejects.toMatchObject({
+        code: "retry_later",
+      });
+      expect(f.owner.getSnapshot().invitations).toBeNull();
+      await expect(f.owner.refresh()).rejects.toMatchObject({
+        code: "retry_later",
+      });
+      expect(f.reads[1]).toEqual({
+        after: cursor(1099),
+        expectedScopeRevision: 17,
+      });
+      expect(f.reads.slice(2)).toEqual([request, request, request]);
+    } finally {
+      f.dispose();
+    }
+  });
+  it.each([
+    [
+      "role",
+      `UPDATE public.instance_members SET role='member' WHERE user_id='${id(1)}';`,
+      "denied",
+    ],
+    [
+      "membership",
+      `DELETE FROM public.instance_members WHERE user_id='${id(1)}';`,
+      "membership_required",
+    ],
+    [
+      "session",
+      `DELETE FROM auth.sessions WHERE user_id='${id(1)}';`,
+      "unauthenticated",
+    ],
+    [
+      "identity",
+      `UPDATE auth.users SET deleted_at=CURRENT_TIMESTAMP WHERE id='${id(1)}';`,
+      "unauthenticated",
+    ],
+  ] as const)(
+    "withdraws actual SQL private history on %s loss",
+    async (_label, change, code) => {
+      let changed = false;
+      const f = await readerOwner(() => (changed ? change : ""));
+      try {
+        await f.owner.refresh();
+        changed = true;
+        await expect(f.owner.loadMore()).rejects.toMatchObject({ code });
+        expect(f.owner.getSnapshot()).toMatchObject({
+          status: "denied",
+          invitations: null,
+          error: { code },
+        });
+        expect(f.reads).toHaveLength(2);
+      } finally {
+        f.dispose();
+      }
+    },
+  );
+  it("rejects an actual SQL page relabeled as a different instance and permits explicit recovery", async () => {
+    let corrupted = true;
+    const f = await readerOwner(
+      () => "",
+      () => corrupted,
+    );
+    try {
+      await expect(f.owner.refresh()).rejects.toMatchObject({
+        code: "retry_later",
+      });
+      expect(f.owner.getSnapshot().invitations).toBeNull();
+      corrupted = false;
+      expect((await f.owner.refresh()).instanceId).toBe(instance);
+    } finally {
+      f.dispose();
+    }
+  });
   it.each([1, 5])(
     "returns current lifecycle to administrator %s without requiring budget ownership",
     async (actor) => {

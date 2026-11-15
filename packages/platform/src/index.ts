@@ -1039,3 +1039,14 @@ export {
   instanceInvitationTokenMaterialSchema,
   type InstanceInvitationTokenMaterial,
 } from "@essential-budget/core";
+
+export {
+  instanceInvitationsRequestSchema,
+  type InstanceInvitationItem,
+  type InstanceInvitationsRequest,
+  type InstanceInvitationsSnapshot,
+} from "@essential-budget/core";
+export {
+  createInstanceInvitationsSession,
+  type InstanceInvitationsSession,
+} from "./instance-invitations-session.js";

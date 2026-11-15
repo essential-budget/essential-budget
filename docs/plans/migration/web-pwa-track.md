@@ -1,5 +1,16 @@
 # Website and PWA execution track
 
+The [current invitation platform and state dependency](evidence/07.1-instance-invitations-platform.md)
+now carries administrator lifecycle through the authenticated hosted adapter into immutable scoped
+pages. Actor/instance/cursor/revision correlation, monotonic revision floors and retirement cleanup
+prevent stale private history from returning. **87 focused units**, **119 focused platform cases**,
+**193 SQL cases/five files**, **4,149 units/300 files**, **326 pure files at per-file four-metric 100%**,
+**2,671 platform cases/186 files**, **223 components/31 files**, seventeen static/build tasks and twenty
+mutation smoke cases pass. No new defect is recorded. Frontend **0.0.144**, hosted schema **0190**,
+local **0188** and backup content 3 remain unchanged. **07.1 stays active** for scoped command ownership,
+browser composition, protected single-use admission/password setup, mounted consent, optional email,
+reset/recovery and Personal/Shared work. Website/PWA keeps priority; GCP/deferred desktop remain nonblocking.
+
 The [current instance invitation reader](evidence/07.1-instance-invitations-read.md) now returns
 bounded administrator-only lifecycle pages, bound to actor, instance, cursor and personal revision.
 Expired and terminal links remain history; no token or digest is exposed. **62 focused units**,

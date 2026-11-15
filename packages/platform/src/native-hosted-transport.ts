@@ -57,6 +57,7 @@ export function createNativeHostedDataTransport(
         call.operation === "notifications.read" ||
         call.operation === "notification-read.mutate" ||
         call.operation === "instance-invitation.mutate" ||
+        call.operation === "instance-invitations.read" ||
         call.operation === "pending-budget-invitations.read" ||
         call.operation === "invitation-blocks.read" ||
         call.operation === "invitation-block.mutate" ||
