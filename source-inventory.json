@@ -8466,5 +8466,41 @@
   "scripts/browser/instance-admission.spec.ts": {
     "kind": "test",
     "reason": "Chromium and WebKit admission consent, secret exclusion, current access, original retry and unusable-link browser regressions"
+  },
+  "packages/platform/src/browser-invitation-delivery.ts": {
+    "kind": "effect",
+    "reason": "Transient current-owner link delivery with captured clipboard effects and bounded lifetime; no secret persistence"
+  },
+  "packages/platform/tests/browser-invitation-delivery.integration.test.ts": {
+    "kind": "test",
+    "reason": "Clipboard effect and current invitation ownership integration cases"
+  },
+  "apps/web/src/GroupInvitationsPage.tsx": {
+    "kind": "component",
+    "reason": "Ionic/React invitation administration, confirmation and transient delivery lifecycle; component and browser tests"
+  },
+  "apps/web/src/GroupInvitationsPanel.tsx": {
+    "kind": "component",
+    "reason": "Ionic/React invitation administration, confirmation and transient delivery lifecycle; component and browser tests"
+  },
+  "apps/web/src/GroupInvitationLinkDialog.tsx": {
+    "kind": "component",
+    "reason": "Ionic/React invitation administration, confirmation and transient delivery lifecycle; component and browser tests"
+  },
+  "apps/web/tests/group-invitations-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic invitation administration component behavior through public platform owners and adapters"
+  },
+  "apps/web/tests/group-invitations.component.test.tsx": {
+    "kind": "fixture",
+    "reason": "Synthetic invitation administration component behavior through public platform owners and adapters"
+  },
+  "scripts/browser/instance-invitations.spec.ts": {
+    "kind": "fixture",
+    "reason": "Built-PWA administrator invitation journeys using disposable PostgreSQL and isolated synthetic Auth and clipboard effects"
+  },
+  "supabase/migrations/0192_instance_invitation_cursor.sql": {
+    "kind": "effect",
+    "reason": "Hosted reader and partial index align cursor validation, ordering and seeking to canonical millisecond timestamps without modifying invitation history"
   }
 }

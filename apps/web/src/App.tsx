@@ -27,6 +27,7 @@ import { AccountsPage } from "./AccountsPage.js";
 import { BudgetsPage } from "./BudgetsPage.js";
 import { GroupPage } from "./GroupPage.js";
 import { GroupLinkLifetime } from "./GroupLinkLifetime.js";
+import { GroupInvitationsPage } from "./GroupInvitationsPage.js";
 import { InvitationsPage } from "./InvitationsPage.js";
 import { BudgetSharingPage } from "./BudgetSharingPage.js";
 import { BudgetSharingRequestsPage } from "./BudgetSharingRequestsPage.js";
@@ -75,6 +76,11 @@ export function App({
             <IonRouterOutlet>
               <Route exact path="/" component={HomePage} />
               <Route exact path="/groups" component={GroupPage} />
+              <Route
+                exact
+                path="/group-invitations"
+                component={GroupInvitationsPage}
+              />
               <Route exact path="/invitations" component={InvitationsPage} />
               <Route
                 exact

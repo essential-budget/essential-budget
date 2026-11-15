@@ -54,6 +54,8 @@ const publicNames = z.enum([
   "fn_notifications_read",
   "fn_pending_budget_invitations_read",
   "fn_invitation_blocks_read",
+  "fn_instance_invitations_read",
+  "fn_instance_invitation_mutate",
 ]);
 type Identity = { userId: string; sessionId: string };
 function response(url: string, body: unknown, status = 200) {
@@ -96,17 +98,20 @@ export async function createAdmissionBrowserFixture() {
     return JSON.parse(output.split("\n").at(-1) ?? "null");
   };
   const passwords = new Map([
+    [id(1), "administrator password"],
     [id(2), "existing password"],
     [id(3), "existing password"],
   ]);
   const sessions = new Map<string, Identity>();
   const joins: ReturnType<typeof parseInstanceAdmissionRequest>[] = [];
   const results: Array<{ status: number; body: unknown }> = [];
+  const invitationCommands: unknown[] = [];
   const requests: string[] = [],
     failures: unknown[] = [];
   let creates = 0,
     lose = false,
     loseLogout = false,
+    loseInvitation = false,
     bootstrapReads = 0;
   const claims = (identity: Identity) =>
     `SET LOCAL ROLE authenticated;SELECT set_config('request.jwt.claims',${json(
@@ -211,6 +216,10 @@ export async function createAdmissionBrowserFixture() {
   return {
     joins,
     results,
+    invitationCommands,
+    loseNextInvitationReply() {
+      loseInvitation = true;
+    },
     requests,
     failures,
     query,
@@ -332,11 +341,25 @@ export async function createAdmissionBrowserFixture() {
             .strictObject({ request: z.unknown().optional() })
             .parse(await request.json());
           if (name === "fn_session_bootstrap") bootstrapReads += 1;
+          if (name === "fn_instance_invitation_mutate")
+            invitationCommands.push(body.request);
           const result = await rpc(
             name,
             body.request,
             identity(request.headers),
           );
+          if (
+            name === "fn_instance_invitation_mutate" &&
+            result.status === 200 &&
+            loseInvitation
+          ) {
+            loseInvitation = false;
+            return response(
+              request.url,
+              { message: "Synthetic lost invitation reply" },
+              503,
+            );
+          }
           return response(request.url, result.body, result.status);
         } catch (error) {
           failures.push(error);

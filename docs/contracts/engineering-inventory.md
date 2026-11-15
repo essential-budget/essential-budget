@@ -1,5 +1,16 @@
 # Engineering inventory
 
+## Administrator invitation UI in 07.1
+
+Nine append-only classifications advance source ownership from 2,117 to 2,126: the platform clipboard
+boundary and integration suite, three administrator UI components, component fixture/suite, SQL
+browser suite and the hosted precision-cursor correction migration. The existing pure invitation-state module now shares validated display lifecycle;
+all 332 pure files retain per-file 100% statements, branches, functions and lines across 4,402 unit
+cases. Browser close is idempotent after parent retirement. Current-role authorization, journals,
+receipt correlation and transient token generation remain with existing platform/SQL owners.
+Frontend advances to 0.0.146 and hosted schema to 0192; local schema, backup content and dependencies are unchanged.
+See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-ui.md).
+
 ## Mounted group joining in 07.1
 
 Eight appended classifications advance the source inventory from 2,109 to 2,117: transient browser

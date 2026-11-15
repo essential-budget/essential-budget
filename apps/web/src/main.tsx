@@ -174,6 +174,10 @@ createRoot(container).render(
         storage={storage}
         guestSession={session}
         groupLinks={groupLinks}
+        invitationDelivery={{
+          appOrigin: window.location.origin,
+          clipboard: navigator.clipboard,
+        }}
         pwa={pwa}
         maintenance={maintenance}
       />

@@ -9,6 +9,7 @@ import {
   type BrowserSession,
   type BrowserStorage,
   type BrowserGroupLinks,
+  type InvitationClipboard,
 } from "@essential-budget/platform";
 import {
   BrowserSessionProvider,
@@ -25,6 +26,7 @@ export function BrowserApplication({
   groupLinks,
   pwa,
   maintenance,
+  invitationDelivery,
 }: {
   controller: BrowserSession;
   connections: BrowserConnections;
@@ -33,6 +35,9 @@ export function BrowserApplication({
   groupLinks: BrowserGroupLinks;
   pwa?: PwaSession | undefined;
   maintenance?: BrowserArchiveMaintenance | undefined;
+  invitationDelivery?:
+    | { appOrigin: string; clipboard?: InvitationClipboard | undefined }
+    | undefined;
 }) {
   const snapshot = useBrowserSnapshot(controller);
   const ready = snapshot.status === "ready" ? snapshot : null;
@@ -114,6 +119,7 @@ export function BrowserApplication({
       controller={controller}
       connections={connections}
       groupLinks={groupLinks}
+      invitationDelivery={invitationDelivery}
       localeReady={
         ready
           ? scoped?.key === localeKey

@@ -10,6 +10,7 @@ export default defineConfig({
     "timezone-settings.spec.ts",
     "invitation-recipient.spec.ts",
     "instance-admission.spec.ts",
+    "instance-invitations.spec.ts",
     "budget-sharing.spec.ts",
     "notifications.spec.ts",
     "device-settings.spec.ts",

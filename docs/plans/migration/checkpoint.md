@@ -1,5 +1,39 @@
 # Migration session checkpoint
 
+## 07.1 administrator invitation UI verified; configured email delivery next (2026-11-15)
+
+Based on `068346c1`, branch `feature/schedule-timing`. The administrator dependency passes
+[executed evidence](evidence/07.1-instance-invitation-ui.md): 32 real-browser journeys across
+Chromium/WebKit with disposable SQL and synthetic Auth/clipboard effects, 250 components/33 files,
+2,966 platform cases/197 files, 4,402 units/306 files, 332 pure files at per-file four-metric 100%,
+seventeen static/build tasks and twenty mutation round-trip smoke cases. SQL precision, upgrade, privilege and admission regressions pass. Inventory is 2,126.
+Frontend is 0.0.146; hosted schema advances to 0192, while local 0188 and backup content 3 remain unchanged. D1857-D1868 close
+with original evidence retained; D1860 is source review only. D1822, D1833 and D1856 remain open.
+Next unused: D1869.
+
+**Exact next action:** finish final documentation/source/privacy/link/artifact binding and commit this
+verified local dependency, then implement the next 07.1 dependency for optional configured SMTP/Resend
+invitation delivery under product choice L13. Inspect existing secret/settings/outbound boundaries
+before adding contracts; verify current provider/runtime documentation as needed. Preserve current
+administrator authorization, the same seven-day single-use invitation contract, explicit delivery
+consent and original-result recovery. Never infer permission to send real email from implementation
+authorization. Local synthetic delivery tests require no real provider credentials or paid usage.
+After email delivery, continue member reset, management-authority owner recovery and Personal/Shared.
+A passing checkpoint/commit is a continuation point, not a reason to stop.
+
+The active `/group-invitations` route closes transient token ownership on departure. Parent disposal
+followed by route cleanup is safe. Issue and exact-version revoke require explicit shared-modal
+confirmation. Current lifecycle and receipt correlation control copy eligibility; clipboard calls
+are bounded and rechecked after completion. Recovery never regenerates an unavailable raw link.
+Distinct explicit invitations remain possible while unrelated unknown results are retained; failed
+recovery storage blocks changes until checked. Retain these boundaries through optional email work.
+
+Managed validation is still pending: the stored Management API credential returned HTTP 401 before
+resource creation, and no CLI credential was found. The secure refresh question remains pending;
+a generic acknowledgement is not evidence of a refreshed credential. Do not load this metadata in
+default tests. Website/PWA retains priority; GCP/deferred desktop remain nonblocking. Existing
+retained encrypted backups remain recoverable after deleting live budgets.
+
 ## 07.1 mounted joining verified; administration UI next (2026-11-15)
 
 Based on `57f94b63`, branch `feature/schedule-timing`. The mounted join dependency passes

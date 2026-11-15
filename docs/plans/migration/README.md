@@ -1,5 +1,17 @@
 # Migration execution guide
 
+The [administrator invitation UI](evidence/07.1-instance-invitation-ui.md) now provides current history,
+confirmed issuance/revocation, transient copy/manual delivery and exact original-result recovery.
+Route departure and authority loss retire link material; ordinary membership stays separate.
+**32 Chromium/WebKit journeys** cover fourteen administrator and eighteen joining cases with real
+disposable SQL and synthetic Auth/clipboard effects. **250 components/33 files**, **2,966 platform
+cases/197 files**, **4,402 units/306 files**, **332 pure files at per-file four-metric 100%**, seventeen
+static/build tasks and twenty mutation smoke cases pass. Frontend advances to **0.0.146** and hosted schema to **0192**; local **0188** and backup content 3 remain unchanged. D1857-D1868 close with original findings,
+failed controls and traces retained; D1860 was source review only. **07.1 remains active** for configured
+SMTP/Resend delivery, member reset, management-authority owner recovery and Personal/Shared work.
+D1822, D1833 and baseline-proven legacy Auth failures D1856 remain unchanged. No whole acceptance row
+advances. Website/PWA retains priority; GCP/deferred desktop remain nonblocking.
+
 The [mounted group-joining dependency](evidence/07.1-instance-admission-ui.md) now accepts copied
 invitation links with early fragment clearing, explicit group consent, English/Spanish account setup,
 existing-account acceptance and original-request recovery. Fresh membership is confirmed before entry;

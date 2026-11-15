@@ -294,3 +294,11 @@ it("observes current lifecycle after explicit recovery before the first refresh"
   expect(f.owner.getSnapshot().invitations?.scopeRevision).toBe(revision + 1);
   expect(f.generate).not.toHaveBeenCalled();
 });
+it("allows route cleanup after parent or administrator retirement", async () => {
+  const f = setup();
+  await f.owner.refresh();
+  f.lifetime.abort();
+  expect(f.owner.getSnapshot().status).toBe("closed");
+  expect(() => f.owner.close()).not.toThrow();
+  expect(() => f.owner.close()).not.toThrow();
+});

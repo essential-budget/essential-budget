@@ -32,6 +32,11 @@ export function BrowserMenuItems({
       <IonItem button onClick={() => open("/groups")}>
         <IonLabel>{t("groups")}</IonLabel>
       </IonItem>
+      {state.status === "ready" && controller.ready().instanceInvitations && (
+        <IonItem button onClick={() => open("/group-invitations")}>
+          <IonLabel>{t("groupInvitationsTitle")}</IonLabel>
+        </IonItem>
+      )}
       {state.status === "ready" && controller.ready().notifications && (
         <IonItem button onClick={() => open("/notifications")}>
           <IonLabel>{t("notificationsTitle")}</IonLabel>

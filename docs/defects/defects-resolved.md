@@ -1,5 +1,101 @@
 # Resolved defects
 
+## D1868: Administrator dialogs omit the retained sharing content spacing
+
+Correctly timed wide English and narrow Spanish screenshots show the new link text, field and copy button flush against modal edges. The existing sharing dialogs apply the sharing-modal class to provide retained fieldset padding; the new issue/revoke and link dialogs omit it. Preserve the screenshots and original components, reuse the existing sharing class, then verify inset field geometry and inspect both engines again without changing the shared modal layout.
+
+Resolution: The administrator invitation dependency retains the original finding and relevant failed
+source/control evidence. Corrected focused, full component/static and 32-case browser graphs pass;
+see [executed evidence](../plans/migration/evidence/07.1-instance-invitation-ui.md).
+
+## D1867: Upgrade preservation fixture attempts its raw-row snapshot under authenticated privileges
+
+The initial upgrade-preservation case fails while parsing absent result.data; its other 66 reader cases pass. Source review finds that the final raw-table snapshot is evaluated after switching to authenticated, which correctly lacks direct invitation-table reads. Preserve the original fixture and failed graph, expose the captured SQL error without changing its query, then take both raw snapshots in disposable setup before switching roles and validate the public reader under authenticated privileges.
+
+Resolution: The administrator invitation dependency retains the original finding and relevant failed
+source/control evidence. Corrected focused, full component/static and 32-case browser graphs pass;
+see [executed evidence](../plans/migration/evidence/07.1-instance-invitation-ui.md).
+
+## D1866: Invitation link screenshots precede modal presentation
+
+Visual inspection finds that the initial files named invitation-link show the invitation history because capture ran immediately after the open click, before Ionic presented the modal. Those images do not establish link-dialog visual evidence. Preserve them and the original test; wait for the visible labeled link field before capturing, then inspect the corrected wide English and narrow Spanish dialogs in both engines.
+
+Resolution: The administrator invitation dependency retains the original finding and relevant failed
+source/control evidence. Corrected focused, full component/static and 32-case browser graphs pass;
+see [executed evidence](../plans/migration/evidence/07.1-instance-invitation-ui.md).
+
+## D1865: Invitation history cursor rejects stored timestamps with submillisecond precision
+
+The 102-row real-SQL browser pagination control loads 100 rows, then its continuation receives HTTP 403 EB_DENIED and administrator refresh returns to the first page. The reader emits a millisecond cursor but compares it with the full-precision stored created_at. Rows sharing a displayed millisecond can also violate client ordering because SQL sorts by hidden microseconds before UUID. Preserve the failed browser trace and historical migration; add fractional and same-millisecond SQL controls, then append a migration that uses the same normalized timestamp and UUID order for cursor ownership, seeking and ordering without rewriting stored invitation history.
+
+Resolution: The administrator invitation dependency retains the original finding and relevant failed
+source/control evidence. Corrected focused, full component/static and 32-case browser graphs pass;
+see [executed evidence](../plans/migration/evidence/07.1-instance-invitation-ui.md).
+
+## D1864: WebKit invitation navigation locator runs during the cached-page transition
+
+The first browser graph passes ten administrator cases, then the WebKit route-departure case fails because the Menu locator matches both outgoing invitation and incoming Groups headers during Ionic navigation. The last role-loss case does not run. Preserve the trace, screenshots and original test. Wait for the intended single visible menu control before clicking, retaining the same route-retirement assertions and deadlines.
+
+Resolution: The administrator invitation dependency retains the original finding and relevant failed
+source/control evidence. Corrected focused, full component/static and 32-case browser graphs pass;
+see [executed evidence](../plans/migration/evidence/07.1-instance-invitation-ui.md).
+
+## D1863: Disabled invitation action can still stage consent through a synthetic click
+
+The saved-storage failure control confirms that a programmatically delivered click opens issue consent even while the rendered Ionic button is disabled. The save guard still refuses mutations, but the click handler lacks its own current readiness guard. Preserve the failing control and draft source; guard issue and revoke staging before creating request identities or opening consent.
+
+Resolution: The administrator invitation dependency retains the original finding and relevant failed
+source/control evidence. Corrected focused, full component/static and 32-case browser graphs pass;
+see [executed evidence](../plans/migration/evidence/07.1-instance-invitation-ui.md).
+
+## D1862: Reload component assertion races the ready-state render
+
+The full component graph fails a new reload assertion because the state owner is ready before the React button has rendered its enabled state. The focused run previously passed. Preserve both results and the original test; wait for the same enabled-button assertion rather than weakening it. The separate distinct-invitation test already confirms that an older uncertain request does not block a new explicit command.
+
+Resolution: The administrator invitation dependency retains the original finding and relevant failed
+source/control evidence. Corrected focused, full component/static and 32-case browser graphs pass;
+see [executed evidence](../plans/migration/evidence/07.1-instance-invitation-ui.md).
+
+## D1861: Clipboard fixtures fail the unused-parameter lint rule
+
+The first full administrator static graph stops at the platform clipboard fixture: its empty mock callback declares an unused _text parameter. Review finds the same draft pattern in the component clipboard fixture. Preserve the failed graph and both original files; give the mocks explicit callable types without unused runtime parameters. Browser execution does not run in this graph.
+
+Resolution: The administrator invitation dependency retains the original finding and relevant failed
+source/control evidence. Corrected focused, full component/static and 32-case browser graphs pass;
+see [executed evidence](../plans/migration/evidence/07.1-instance-invitation-ui.md).
+
+## D1860: Browser fixture preparation duplicates command capture inside the admission service transport
+
+Source review of the browser-fixture draft finds an invitation-command capture inserted into both transport handlers. The admission-service handler accepts only its protected admission RPCs and has already extracted an unknown request body, so the duplicate branch is unreachable and attempts an invalid property access. Preserve the draft before removing only that duplicate; the authenticated administrator transport retains command capture. This is a source-review finding, not a claimed executed failure.
+
+Resolution: The administrator invitation dependency retains the original finding and relevant failed
+source/control evidence. Corrected focused, full component/static and 32-case browser graphs pass;
+see [executed evidence](../plans/migration/evidence/07.1-instance-invitation-ui.md).
+
+## D1859: Invitation page cleanup throws after its administrator owner is disposed
+
+All eleven initial administrator component cases finish with a cancelled error. Source review identifies that page cleanup calls the browser invitation owner close method after parent disposal, which forwards to an already-disposed state owner and throws. This also applies to sign-out or role loss before route unmount. Preserve the failed component graph and current source; add an unchanged-source disposal-then-close integration control before making browser close idempotent.
+
+Resolution: The administrator invitation dependency retains the original finding and relevant failed
+source/control evidence. Corrected focused, full component/static and 32-case browser graphs pass;
+see [executed evidence](../plans/migration/evidence/07.1-instance-invitation-ui.md).
+
+## D1858: Administrator component fixture imports a scheduler outside the public package API
+
+The initial administrator component type graph fails because its fixture imports createReadBatches, which is not a public platform export. Component execution does not run. Preserve the failed graph and fixture source; inject the existing small read-scheduler contract in the synthetic fixture without adding a production export solely for testing.
+
+Resolution: The administrator invitation dependency retains the original finding and relevant failed
+source/control evidence. Corrected focused, full component/static and 32-case browser graphs pass;
+see [executed evidence](../plans/migration/evidence/07.1-instance-invitation-ui.md).
+
+## D1857: Draft invitation copy can confirm after current authority is lost
+
+Source review finds that the new transient delivery draft checks only its route lifetime after awaiting clipboard completion. Administrator authority or invitation lifecycle can change before the route unmounts, so a stale link could still be reported as successfully copied. Preserve the initial source and add an unchanged-source pending-clipboard control before revalidating current material after the await. A completed native clipboard write cannot be recalled; suppress stale success and never write again automatically.
+
+Resolution: The administrator invitation dependency retains the original finding and relevant failed
+source/control evidence. Corrected focused, full component/static and 32-case browser graphs pass;
+see [executed evidence](../plans/migration/evidence/07.1-instance-invitation-ui.md).
+
 ## D1841: Transient link capture references unavailable browser-global types
 
 The first UI dependency graph stops in the platform build because its deliberately

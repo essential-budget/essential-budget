@@ -2,6 +2,48 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  groupInvitationsRefresh: "Refresh invitations",
+  groupInvitationsTitle: "Group invitations",
+  groupInvitationsUnavailable:
+    "Group invitations require current administrator access.",
+  groupInvitationsHelp:
+    "Create a single-use link to invite someone to this group. Joining does not grant access to any budget.",
+  groupInvitationCreate: "Create invitation",
+  groupInvitationRevoke: "Revoke invitation",
+  groupInvitationConfirmIssue:
+    "This link expires after seven days and can be used once. Share it privately with the intended person. Copy it before leaving this page.",
+  groupInvitationConfirmRevoke:
+    "This invitation will stop working. Revoking a link does not remove someone who has already joined.",
+  groupInvitationChanged:
+    "This invitation has changed. Close this dialog and review its current status.",
+  groupInvitationSaved: "The change is confirmed.",
+  groupInvitationPending: "Ready to use",
+  groupInvitationAccepted: "Used",
+  groupInvitationRevoked: "Revoked",
+  groupInvitationDeclined: "Declined",
+  groupInvitationExpired: "Expired",
+  groupInvitationCreated: "Invitation created {{date}}",
+  groupInvitationExpires: "Expires {{date}}",
+  groupInvitationsEmpty: "No group invitations yet.",
+  groupInvitationsLoadMore: "Load more invitations",
+  groupInvitationViewLink: "View invitation link",
+  groupInvitationLinkUnavailable:
+    "This link is no longer available to copy. To send a new link, revoke this invitation and create another one.",
+  groupInvitationLinkHelp:
+    "Share this link privately. Select the text to copy it manually. The link will no longer be available here after you leave or reload this page.",
+  groupInvitationLinkLabel: "Invitation link",
+  groupInvitationCopy: "Copy link",
+  groupInvitationCopied: "Link copied.",
+  groupInvitationRecoveryTitle: "Unconfirmed invitations",
+  groupInvitationRecoveryHelp:
+    "Check the original result before repeating an action. Checking never creates a replacement link. A link from an earlier visit cannot be copied again.",
+  groupInvitationRecoverIssue: "Request {{number}}: create invitation",
+  groupInvitationRecoverRevoke: "Request {{number}}: revoke invitation",
+  groupInvitationRetryOriginal: "Check original result",
+  groupInvitationRecoveryError:
+    "Saved invitation actions could not be checked. Check saved actions before making another change.",
+  groupInvitationCheckSaved: "Check saved actions",
+
   notificationsTitle: "Notifications",
   notificationsUnavailable: "Notifications are not available in this group.",
   notificationsEmpty: "No notifications yet.",
@@ -1675,6 +1717,48 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  groupInvitationsRefresh: "Actualizar invitaciones",
+  groupInvitationsTitle: "Invitaciones al grupo",
+  groupInvitationsUnavailable:
+    "Las invitaciones al grupo requieren acceso de administrador vigente.",
+  groupInvitationsHelp:
+    "Crea un enlace de un solo uso para invitar a alguien a este grupo. Unirse no da acceso a ningún presupuesto.",
+  groupInvitationCreate: "Crear invitación",
+  groupInvitationRevoke: "Revocar invitación",
+  groupInvitationConfirmIssue:
+    "Este enlace caduca después de siete días y se puede usar una sola vez. Compártelo en privado con la persona indicada. Cópialo antes de salir de esta página.",
+  groupInvitationConfirmRevoke:
+    "Esta invitación dejará de funcionar. Revocar un enlace no elimina a quien ya se haya unido.",
+  groupInvitationChanged:
+    "Esta invitación ha cambiado. Cierra este diálogo y revisa su estado actual.",
+  groupInvitationSaved: "Se confirmó el cambio.",
+  groupInvitationPending: "Lista para usar",
+  groupInvitationAccepted: "Usada",
+  groupInvitationRevoked: "Revocada",
+  groupInvitationDeclined: "Rechazada",
+  groupInvitationExpired: "Caducada",
+  groupInvitationCreated: "Invitación creada el {{date}}",
+  groupInvitationExpires: "Caduca el {{date}}",
+  groupInvitationsEmpty: "Todavía no hay invitaciones al grupo.",
+  groupInvitationsLoadMore: "Cargar más invitaciones",
+  groupInvitationViewLink: "Ver enlace de invitación",
+  groupInvitationLinkUnavailable:
+    "Este enlace ya no está disponible para copiar. Para enviar un enlace nuevo, revoca esta invitación y crea otra.",
+  groupInvitationLinkHelp:
+    "Comparte este enlace en privado. Selecciona el texto para copiarlo manualmente. El enlace ya no estará disponible aquí después de salir o recargar esta página.",
+  groupInvitationLinkLabel: "Enlace de invitación",
+  groupInvitationCopy: "Copiar enlace",
+  groupInvitationCopied: "Enlace copiado.",
+  groupInvitationRecoveryTitle: "Invitaciones sin confirmar",
+  groupInvitationRecoveryHelp:
+    "Comprueba el resultado original antes de repetir una acción. Comprobarlo nunca crea un enlace de reemplazo. No se puede volver a copiar un enlace de una visita anterior.",
+  groupInvitationRecoverIssue: "Solicitud {{number}}: crear invitación",
+  groupInvitationRecoverRevoke: "Solicitud {{number}}: revocar invitación",
+  groupInvitationRetryOriginal: "Comprobar resultado original",
+  groupInvitationRecoveryError:
+    "No se pudieron comprobar las acciones de invitación guardadas. Compruébalas antes de hacer otro cambio.",
+  groupInvitationCheckSaved: "Comprobar acciones guardadas",
+
   notificationsTitle: "Notificaciones",
   notificationsUnavailable:
     "Las notificaciones no están disponibles en este grupo.",

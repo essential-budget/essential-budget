@@ -8,6 +8,7 @@ import type {
   BrowserConnections,
   BrowserSession,
   BrowserGroupLinks,
+  InvitationClipboard,
 } from "@essential-budget/platform";
 
 const context = createContext<{
@@ -15,6 +16,9 @@ const context = createContext<{
   connections: BrowserConnections;
   groupLinks: BrowserGroupLinks;
   localeReady: boolean;
+  invitationDelivery?:
+    | { appOrigin: string; clipboard?: InvitationClipboard | undefined }
+    | undefined;
 } | null>(null);
 export function BrowserSessionProvider({
   children,
@@ -25,6 +29,9 @@ export function BrowserSessionProvider({
   connections: BrowserConnections;
   groupLinks: BrowserGroupLinks;
   localeReady: boolean;
+  invitationDelivery?:
+    | { appOrigin: string; clipboard?: InvitationClipboard | undefined }
+    | undefined;
 }) {
   return <context.Provider value={value}>{children}</context.Provider>;
 }

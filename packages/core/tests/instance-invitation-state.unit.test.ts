@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import {
   instanceInvitationIntentSummary,
+  instanceInvitationLifecycle,
   instanceInvitationIssueStatus,
   sameInstanceInvitationCommand,
 } from "../src/instance-invitation-state.js";
@@ -40,6 +41,32 @@ const row = {
   version: 1,
 };
 const input = { receipt, row, complete: true, now: "2026-11-16T00:00:00.000Z" };
+
+it("classifies current rows without a historical issue receipt", () => {
+  expect(instanceInvitationLifecycle(row, input.now)).toBe("pending");
+  expect(instanceInvitationLifecycle(row, row.expiresAt)).toBe("expired");
+  for (const status of ["accepted", "revoked", "declined"] as const) {
+    expect(
+      instanceInvitationLifecycle(
+        { ...row, [status + "At"]: input.now, version: 2 },
+        row.expiresAt,
+      ),
+    ).toBe(status);
+  }
+});
+it.each([
+  [null, input.now],
+  [row, "not-an-instant"],
+  [{ ...row, token: "private" }, input.now],
+  [{ ...row, acceptedAt: input.now, revokedAt: input.now }, input.now],
+])(
+  "refuses malformed lifecycle rows and instants without retaining secrets %#",
+  (value, now) => {
+    expect(() => instanceInvitationLifecycle(value, now)).toThrow(
+      "invalid_input",
+    );
+  },
+);
 
 it("exposes only frozen safe original intent without digest or bearer material", () => {
   expect(instanceInvitationIntentSummary(issue)).toEqual({

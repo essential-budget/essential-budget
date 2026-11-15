@@ -3,8 +3,8 @@
 Status: portable links, transactional issuance/revocation, administrator discovery, scoped command
 ownership, protected single-use admission and durable recovery are locally verified in 07.1. Browser
 composition binds admission to current Auth and fresh membership reads. Mounted joining now provides
-consent, account setup and recovery; administrator UI and managed Auth/deployment acceptance remain
-pending. Named budget invitations are separate;
+consent, account setup and recovery. Administrator history, issuance/revocation and transient copied
+delivery are locally verified; optional email and managed Auth/deployment acceptance remain pending. Named budget invitations are separate;
 a budget owner cannot administer unrelated instance identities.
 
 ## Transient link material
@@ -463,3 +463,33 @@ uses a scoped single-column card so account choices do not inherit the ordinary 
 See [joining instructions](../user-documentation/joining-a-group.md) and
 [executed evidence](../plans/migration/evidence/07.1-instance-admission-ui.md). These local browser/SQL
 checks use synthetic Auth and do not establish managed Auth/deployment acceptance.
+
+## Administrator invitation UI and transient delivery
+
+The hosted ready session exposes `instanceInvitations` only under current administrator capability.
+`GroupInvitationsPage` mounts the active panel only on `/group-invitations`; leaving a cached Ionic
+route closes its owner and clears transient material. Parent disposal and later route cleanup are
+idempotent. Ordinary budget ownership does not expose this menu capability.
+
+Shared modal confirmation stages one issue or exact-version revoke request identity. Token generation
+starts only after explicit issuance confirmation. Committed receipts confirm writes; historical success
+never establishes current link eligibility. The shared lifecycle helper distinguishes pending,
+accepted, revoked, declined and expired rows. Current reads and exact receipt correlation determine
+whether transient material may be displayed. A changed revoke target requires fresh review.
+
+The delivery capability captures the public connection, owner methods, clipboard method and route
+lifetime. It constructs a link only on an explicit display or copy action. Clipboard calls are bounded
+to ten seconds, reject overlapping attempts and revalidate the exact current material after completion.
+Route retirement, lost authority, expiration or replacement suppress stale success. A native write
+already requested cannot be recalled; the application neither reads nor clears unrelated clipboard
+contents and never writes a replacement automatically. Manual copying remains available without the
+clipboard capability. Displayed text disappears on dialog closure, route departure or lost eligibility.
+
+Durable recovery stores original commands without raw tokens. An uncertain original remains available
+for explicit checking, including after reload. Historical receipt recovery cannot regenerate its raw
+link. A different explicitly confirmed invitation may proceed while older uncertainty remains;
+recovery storage failure blocks new changes until saved actions can be checked. Current administrator
+checks remain atomic with the server mutation. No email delivery, member reset, management-authority
+owner recovery, resource quota or new authorization grant is introduced by this UI dependency.
+
+See [executed administrator evidence](../plans/migration/evidence/07.1-instance-invitation-ui.md).

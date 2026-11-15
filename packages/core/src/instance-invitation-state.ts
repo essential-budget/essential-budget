@@ -45,6 +45,21 @@ const lifecycleInputSchema = z.strictObject({
   now: instantSchema,
 });
 
+/** Current display lifecycle; admission authority remains with the server. */
+export function instanceInvitationLifecycle(
+  rowInput: unknown,
+  nowInput: unknown,
+) {
+  const parsed = instanceInvitationItemSchema.safeParse(rowInput);
+  const now = instantSchema.safeParse(nowInput);
+  if (!parsed.success || !now.success) throw new DomainError("invalid_input");
+  const row = parsed.data;
+  if (row.acceptedAt !== null) return "accepted";
+  if (row.revokedAt !== null) return "revoked";
+  if (row.declinedAt !== null) return "declined";
+  return now.data >= row.expiresAt ? "expired" : "pending";
+}
+
 /** A display/copy decision from a validated current read, never admission authority. */
 export function instanceInvitationIssueStatus(input: unknown) {
   const parsed = lifecycleInputSchema.safeParse(input);
@@ -58,11 +73,10 @@ export function instanceInvitationIssueStatus(input: unknown) {
     row.expiresAt !== receipt.expiresAt
   )
     return "changed";
-  if (row.acceptedAt !== null) return "accepted";
-  if (row.revokedAt !== null) return "revoked";
-  if (row.declinedAt !== null) return "declined";
+  const status = instanceInvitationLifecycle(row, now);
+  if (status !== "pending" && status !== "expired") return status;
   if (row.version !== receipt.invitationVersion) return "changed";
-  return now >= row.expiresAt ? "expired" : "pending";
+  return status;
 }
 export type InstanceInvitationIssueStatus = ReturnType<
   typeof instanceInvitationIssueStatus

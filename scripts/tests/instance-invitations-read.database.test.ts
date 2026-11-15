@@ -148,6 +148,68 @@ describe("current administrator instance invitation reader", () => {
       throw error;
     }
   }
+  it.each([
+    {
+      name: "fractional cursors",
+      expression: "created_at + interval '123 microseconds'",
+    },
+    {
+      name: "same-millisecond UUID order",
+      expression:
+        "'2020-01-01T00:00:00.000Z'::timestamptz + (right(id::text,12)::integer-1000)*interval '1 microsecond'",
+    },
+  ])("preserves complete paging for $name", async ({ expression }) => {
+    const f = await readerOwner(
+      () => `UPDATE public.invitations SET created_at=${expression};`,
+    );
+    try {
+      expect((await f.owner.refresh()).items.map((row) => row.id)).toEqual(
+        Array.from({ length: 100 }, (_, n) => id(1000 + n)),
+      );
+      expect((await f.owner.loadMore()).items).toHaveLength(200);
+      const complete = await f.owner.loadMore();
+      expect(complete.items.map((row) => row.id)).toEqual(
+        Array.from({ length: 220 }, (_, n) => id(1000 + n)),
+      );
+      expect(complete.nextAfter).toBeNull();
+    } finally {
+      f.dispose();
+    }
+  });
+  it("replaces the historical reader without rewriting invitation rows", async () => {
+    const historical = readFileSync(
+      "supabase/migrations/0190_instance_invitations_read.sql",
+      "utf8",
+    ).replace("CREATE FUNCTION", "CREATE OR REPLACE FUNCTION");
+    const correction = readFileSync(
+      "supabase/migrations/0192_instance_invitation_cursor.sql",
+      "utf8",
+    );
+    const snapshot =
+      "(SELECT jsonb_agg(to_jsonb(i) ORDER BY i.id) FROM public.invitations i)";
+    const result = await call(
+      request,
+      `UPDATE public.invitations SET created_at=created_at+interval '123 microseconds';
+       ${historical} DROP INDEX public.idx_invitations_instance_cursor;
+       SELECT set_config('synthetic.before',${snapshot}::text,true);${correction}
+       SELECT set_config('synthetic.after',${snapshot}::text,true);`,
+      claims(),
+      `jsonb_build_object('before',current_setting('synthetic.before')::jsonb,'after',current_setting('synthetic.after')::jsonb,'page',${invoke()})`,
+    );
+    expect(result.error).toBeUndefined();
+    const observed = z
+      .strictObject({
+        before: z.array(z.record(z.string(), z.unknown())),
+        after: z.array(z.record(z.string(), z.unknown())),
+        page: instanceInvitationsPageSchema,
+      })
+      .parse(result.data);
+    expect(observed.after).toEqual(observed.before);
+    expect(observed.after.find((row) => row.id === id(900))?.created_at).toBe(
+      "2020-01-01T00:00:00.000123+00:00",
+    );
+    expect(observed.page.totalCount).toBe(5);
+  });
   it("assembles 220 actual SQL rows through the authenticated adapter and immutable owner", async () => {
     const f = await readerOwner();
     try {

@@ -95,6 +95,7 @@ export function createBrowserInstanceInvitationSession(input: {
         : Promise.resolve();
     },
     close() {
+      if (closed) return;
       observed = false;
       owner.close();
     },
