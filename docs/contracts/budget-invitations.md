@@ -54,10 +54,10 @@ below; its platform ownership, issuer/response integration and UI remain pending
 moderation and commercial branches stay excluded. Plain decline and decline with
 blocking must remain indistinguishable to the inviter.
 
-The recipient and budget sharing reads and durable cancellation state are verified
-below. Next implement issuance,
-responses, pending role changes, private blocking/notification effects, Personal/Shared
-transitions and retained UI. Copied expiring single-use joins, optional email, bulk responses, reset/recovery,
+Recipient and budget sharing reads, durable cancellation/private-block state and
+issuance/pending-role SQL and transport are verified below. Next complete scoped
+issuance/role ownership, explicit recipient binding, responses and delivery integration,
+Personal/Shared transitions and retained UI. Copied expiring single-use joins, optional email, bulk responses, reset/recovery,
 closed signup and separate budget/instance/management authority remain required.
 
 ## Scoped platform ownership
@@ -493,3 +493,39 @@ Issuance and pending-role transport, durable state and retained UI remain subseq
 Explicit unbound-recipient binding, acceptance/decline with private blocking, bulk
 responses, delivery, Personal/Shared transitions and closed no-email join/reset/recovery
 flows remain required before 07.1 completion.
+
+## Named issuance and pending-role platform boundary
+
+`issueBudgetInvitation` and `setBudgetInvitationRole` use the existing DataAdapter,
+mutation admission, cancellation and authenticated hosted RPC transport. Their
+`.mutate` operation suffixes preserve uncertain outcomes after dispatch. Core schemas
+normalize issuance email and reject extra identity/private fields before transport.
+Only detached strict receipts matching the authenticated actor and exact command can
+confirm success. Issuance validates the new server identity without inventing an ID
+before commit; a role change must match the existing invitation and exact next version.
+Local adapter and both native transports refuse these deferred capabilities before
+admission, credentials, call IDs or IPC.
+
+Separate browser journals retain minimum exact issuance and role intent by hosted
+origin, instance, user, budget and command kind. Issuance requires its normalized email
+and role; role intent retains the invitation ID and original expected version. Reloads,
+tabs and session generations share the intended durable namespace. Mutating caller
+context cannot redirect an existing journal. Changed intent, private fields, foreign
+keys, oversized records and corrupt JSON fail without silently deleting recovery data.
+Storage failures remain visible. These browser records are not encrypted backups and
+do not grant access; authenticated current-owner SQL remains authoritative on retry.
+
+The actual adapter recovery scenario loses committed issuance and role responses.
+Session expiry refuses issuance replay while retaining intent. A second owner changes
+the pending role; later cancellation and re-invitation establish a different row.
+Exact historical receipts confirm the old operations while fresh sharing reads retain
+the new role or replacement identity. Independent SQL checks preserve accepted grants,
+terminal history and one notice per newly issued invitation. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-write-platform.md).
+
+These boundaries remain unmounted. Scoped command ownership, monotonic revision
+floors, actual lifetime/realtime wiring and retained translated UI remain required.
+Explicit recipient binding, accept/decline/private blocking, bulk partial responses,
+delivery, Personal/Shared transitions and closed join/reset/recovery workflows remain
+separate required work. Live deletion retains encrypted backups; private blocks stay
+live identity policy excluded from portable recovery.

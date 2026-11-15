@@ -1,5 +1,51 @@
 # Migration session checkpoint
 
+## 07.1 issuance/role platform verified; scoped ownership next (2026-11-14)
+
+Based on **f02aafee**, branch **feature/schedule-timing**. Active phase remains
+**07.1 sharing and identity lifecycle**. Versions **0.0.141 / 0182 / 0183**, backup
+content version 3 unchanged. [Executed evidence](evidence/07.1-invitation-write-platform.md)
+records 144 SQL cases/three files, 2,076 platform cases, 3,632 units, 310 pure files at
+four-metric 100%, 125 components, seventeen static/build tasks and twenty traced
+mutation smoke cases. D1726 closes with the original failed graph, source hashes and
+normalized engine evidence retained. D1684, D1672, D1605/D1437 remain open. Next unused
+defect is **D1727**. No whole acceptance row advances.
+
+**Exact next action:** compose scoped named-issuance and pending-role ownership using
+current sharing reads, the isolated journals and common mutation pipeline. Persist
+before dispatch; recover uncertain intent without automatic writes. Preserve exact
+conflicts, monotonic requested/observed/committed revision floors, earlier-read drain
+and actual lifetime retirement. Optimistic role changes require a matching current
+pending identity/version; new issuance never invents server identity. A historical
+receipt confirms old intent and cannot replace a newer role or replacement invitation.
+Keep known success separate from cleanup/read failure. Test reentrancy, concurrent
+intent, reload, authority loss and actual SQL lost responses before UI composition.
+The private `next-design.md` records the reviewed state boundaries and cases.
+
+Transport strictly binds actor and command through the existing hosted RPC policy;
+native/local calls stop before credentials or IPC. Journals retain normalized issuance
+email/role or original role/version by origin/instance/user/budget and command kind.
+Actual SQL recovery preserves accepted grants, terminal history, replacement identity,
+notice counts and current revision after exact old receipt replay.
+
+The developer explicitly authorized Docker deletion and compaction to restore test
+capacity. Offline zero-range deallocation preserves captured-extent content hashes;
+unused images and build cache are pruned. All existing volumes and the required test
+image survive; one positively identified disposable leftover is removed. The disk then
+reports about 41.6 GiB available. The unchanged twenty-case traced smoke graph and
+owned-resource cleanup pass. No runtime assertion, timeout or retry changes are made.
+
+Continue explicit recipient binding, accept/decline/private block, bulk partial responses,
+delivery, actual invalidation/translated UI, Personal/Shared transitions, expiring
+single-use joins, optional email and reset/recovery. Keep signup closed and budget,
+instance and management authority separate. Retain encrypted backups after live deletion;
+blocks stay live identity policy and recovery preserves destination policy.
+
+Continuous website/PWA priority remains authorized; GCP/deferred desktop are nonblocking.
+Private evidence is under `.local/invitation-write-platform/`. Serialize edits and gates,
+observe actual exits, bind coverage immediately and retire completed one-shot controllers
+before starting the next dependency.
+
 ## 07.1 named issuance verified; invitation command transport next (2026-11-14)
 
 Based on **c809039e**, branch **feature/schedule-timing**. **07.1 remains active**.

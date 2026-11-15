@@ -59,6 +59,8 @@ export function createNativeHostedDataTransport(
         call.operation === "invitation-block.mutate" ||
         call.operation === "budget-sharing-invitations.read" ||
         call.operation === "budget-invitation-cancel.mutate" ||
+        call.operation === "budget-invitation-issue.mutate" ||
+        call.operation === "budget-invitation-role.mutate" ||
         call.operation === "budget-member.mutate" ||
         call.operation === "occurrence-save.mutate" ||
         call.operation === "occurrence-move.mutate" ||

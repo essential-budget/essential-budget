@@ -1,5 +1,19 @@
 # Engineering inventory
 
+## Phase 07.1 issuance and pending-role platform boundary
+
+Both commands use existing operation routing, strict core receipt matching and shared
+DataAdapter uncertainty handling. Native paths refuse before credentials or IPC. One
+browser-storage module exports separate issuance and role journals using measured core
+schemas and scope policy. Five classified effect/test/fixture additions bring the
+inventory to **1,940 files**, with **310 pure files** at per-file four-metric 100%
+across **3,632 units**. **144 SQL cases/three files**, **2,076 platform cases**, 125
+components, seventeen static/build tasks and twenty traced mutation smoke cases pass.
+D1726 preserves the first smoke interruption and closes after authorized Docker
+capacity recovery with unchanged assertions. No dependency, migration, catalog,
+backup format/profile or frontend version changes occur. Scoped ownership and retained
+UI remain required. See [executed evidence](../plans/migration/evidence/07.1-invitation-write-platform.md).
+
 ## Phase 07.1 named invitation issuance
 
 Shared 0182 distinguishes named and join-link storage, adds pending identity/email

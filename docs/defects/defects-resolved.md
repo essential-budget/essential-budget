@@ -1,5 +1,35 @@
 # Resolved defects
 
+## D1726: Host disk exhaustion interrupts required mutation smoke
+
+The first issuance/role platform smoke graph passes thirteen cases, fails two and
+leaves five unrun. The recovery save-reply-loss case fails before enrollment while
+waiting five seconds for the Budgets grid; its snapshot remains Loading with the
+offline-setup retry notice. Teardown reports `docker inspect failed`. The following
+recovery-read-denial worker fails in setup with `docker run failed`. No assertion
+about invitation issuance or role changes fails.
+
+Read-only engine/version and owned-container probes both time out at five seconds.
+The Docker backend records shutdown requested at 2026-11-15T00:35:08.921580Z because
+writing the VM init log failed with `no space left on device`. Its virtualization
+log records the same write failure for the console log, followed by VM shutdown.
+The host reports about 344 MiB available; disposable repository caches total about
+30 MiB. Preserve the original smoke log, both error contexts, observed exit records,
+exact source hashes and normalized engine evidence under
+`.local/invitation-write-platform/`. The original run did not enable browser traces.
+
+This is an observed test-environment failure, not an application fix. Required smoke
+and owned-resource cleanup remain pending until disk capacity and the engine recover.
+Do not delete retained recovery/native evidence, unrelated containers or user data.
+After capacity is available, verify engine health, inspect and clean only identified
+owned disposable resources, and rerun the unchanged twenty-case smoke graph with
+tracing. Preserve the failed run and do not increase timeouts, add retries or weaken
+assertions. All 144 selected SQL, 2,076 platform, 3,632 unit, 125 component and seventeen
+static/build checks preceding the interruption passed; those results remain distinct
+from the incomplete smoke gate.
+
+Resolved 2026-11-14: The developer authorized Docker deletion and compaction. Normal restart and pruning initially fail while disk pressure persists. With Docker stopped and no image handles open, aligned zero ranges are deallocated after a sentinel fixture and per-range byte checks; captured-extent hashes match before/after. Restart then succeeds. Unused images and build cache are pruned, preserving all volumes and the required database image. One isolated leftover is removed using the existing disposable-target guard. About 41.6 GiB becomes available. The unchanged twenty-case smoke graph passes with tracing, and owned-resource cleanup passes. Original failed logs/error contexts, source hashes and normalized engine evidence remain. This resolves the environment interruption without an application fix, altered assertions, increased timeouts or added retries.
+
 ## D1701: Initial member-state draft can confuse historical confirmation and current state
 
 Review of the unmounted mutation-owner draft finds four related state transitions

@@ -38,6 +38,8 @@ const rpcNames = {
   "invitation-block.mutate": "fn_invitation_block_mutate",
   "budget-sharing-invitations.read": "fn_budget_sharing_invitations_read",
   "budget-invitation-cancel.mutate": "fn_budget_invitation_cancel",
+  "budget-invitation-issue.mutate": "fn_budget_invitation_issue",
+  "budget-invitation-role.mutate": "fn_budget_invitation_role_set",
   "budget-member.mutate": "fn_budget_member_mutate",
   "account.list": "fn_accounts_read",
   "account-deletion.read": "fn_account_deletion_read",

@@ -1,4 +1,10 @@
 import {
+  budgetInvitationIssueCommandSchema,
+  budgetInvitationIssueReceiptSchema,
+  matchesBudgetInvitationIssueReceipt,
+  budgetInvitationRoleCommandSchema,
+  budgetInvitationRoleReceiptSchema,
+  matchesBudgetInvitationRoleReceipt,
   invitationBlocksRequestSchema,
   invitationBlocksResultSchema,
   matchesInvitationBlocksRequest,
@@ -302,6 +308,8 @@ export function createDataAdapter(input: {
           operation === "invitation-block.mutate" ||
           operation === "budget-sharing-invitations.read" ||
           operation === "budget-invitation-cancel.mutate" ||
+          operation === "budget-invitation-issue.mutate" ||
+          operation === "budget-invitation-role.mutate" ||
           operation === "budget-member.mutate" ||
           operation === "budget-deletion.read" ||
           operation === "account-deletion.read" ||
@@ -488,6 +496,24 @@ export function createDataAdapter(input: {
       if (
         operation === "budget-invitation-cancel.mutate" &&
         !matchesBudgetInvitationCancelReceipt(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "budget-invitation-issue.mutate" &&
+        !matchesBudgetInvitationIssueReceipt(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "budget-invitation-role.mutate" &&
+        !matchesBudgetInvitationRoleReceipt(
           request,
           result.data,
           sessionContextSchema.parse(context).userId,
@@ -1325,6 +1351,16 @@ export function createDataAdapter(input: {
       "budget-invitation-cancel.mutate",
       budgetInvitationCancelCommandSchema,
       budgetInvitationCancelReceiptSchema,
+    ),
+    issueBudgetInvitation: mutation(
+      "budget-invitation-issue.mutate",
+      budgetInvitationIssueCommandSchema,
+      budgetInvitationIssueReceiptSchema,
+    ),
+    setBudgetInvitationRole: mutation(
+      "budget-invitation-role.mutate",
+      budgetInvitationRoleCommandSchema,
+      budgetInvitationRoleReceiptSchema,
     ),
     mutateBudgetMember: mutation(
       "budget-member.mutate",

@@ -1,5 +1,17 @@
 # Acceptance and evidence matrix
 
+The [issuance and pending-role platform dependency](evidence/07.1-invitation-write-platform.md)
+now binds exact authenticated receipts and isolated durable journals through the shared
+DataAdapter. Lost committed replies, session expiry, later roles and replacement
+invitations preserve current state on historical retry. **144 SQL cases/three files**,
+**2,076 platform cases**, **3,632 units**, **310 pure files at four-metric 100%**, 125
+components, seventeen static/build tasks and twenty traced mutation smoke cases pass.
+**D1726** closes after authorized Docker capacity recovery and an unchanged smoke run;
+its original thirteen-pass/two-failure/five-unrun graph remains preserved. Versions
+remain **0.0.141 / 0182 / 0183**, backup content version 3 unchanged. **07.1 remains
+active** for scoped write ownership and remaining sharing/identity lifecycle. No whole
+acceptance row advances; GCP/deferred desktop remain nonblocking.
+
 The [named invitation issuance dependency](evidence/07.1-invitation-issue.md) now
 separates named intent from expiring join links, preserves explicit recipient identity
 and accepted grants, and commits private notice suppression with exact receipts.

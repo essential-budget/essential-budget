@@ -1,5 +1,17 @@
 # Database and platform data boundary
 
+## Named issuance and pending-role transport in 07.1
+
+`budget-invitation-issue.mutate` and `budget-invitation-role.mutate` now use the shared
+DataAdapter and exact hosted RPC mapping. Core command validation, actor-bound receipt
+matching and the existing mutation pipeline preserve uncertain writes, deadlines and
+retirement. Native/local capability refusal occurs before credentials or IPC. Separate
+minimal journals capture origin/instance/user/budget and operation kind; reload preserves
+original intent and corrupt storage remains visible. Historical success does not replace
+current sharing reads. Scoped mutation ownership and actual UI/invalidation composition
+remain required. See [contract](budget-invitations.md#named-issuance-and-pending-role-platform-boundary)
+and [evidence](../plans/migration/evidence/07.1-invitation-write-platform.md).
+
 ## Named invitation identity in 07.1
 
 `fn_budget_invitation_issue` creates pending intent only. Current owner authorization,
@@ -23,8 +35,8 @@ concurrent owner or cancellation from being overwritten. Invitation, audit, matc
 notice metadata, private delivery suppression, hints and receipt commit atomically.
 No accepted access-change notification or new delivery is created. Strict core
 matching confirms only the requested role and exact next version; current reads
-remain authoritative after a historical receipt. Transport/state/UI composition is
-still pending. See [contract](budget-invitations.md#pending-invitation-role-intent)
+remain authoritative after a historical receipt. Transport is connected as described
+above; scoped state and retained UI composition remain pending. See [contract](budget-invitations.md#pending-invitation-role-intent)
 and [executed evidence](../plans/migration/evidence/07.1-invitation-role.md).
 
 ## Scoped private invitation policy in 07.1

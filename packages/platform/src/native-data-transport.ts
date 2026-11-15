@@ -26,6 +26,8 @@ export function createNativeDataTransport(effects: {
           "invitation-block.mutate",
           "budget-sharing-invitations.read",
           "budget-invitation-cancel.mutate",
+          "budget-invitation-issue.mutate",
+          "budget-invitation-role.mutate",
           "budget-member.mutate",
           "account.list",
           "account-deletion.read",

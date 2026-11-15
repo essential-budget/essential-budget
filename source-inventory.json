@@ -7738,5 +7738,25 @@
   "supabase/migrations/0183_named_invitation_commands.sql": {
     "kind": "effect",
     "reason": "Current-owner pending invitation named issuance with atomic audit, notification retirement and exact receipt replay."
+  },
+  "packages/platform/src/budget-invitation-write-journals.ts": {
+    "kind": "effect",
+    "reason": "Browser storage orchestration for exact named issuance and pending-role intent, using measured core schemas and immutable hosted scope."
+  },
+  "packages/platform/tests/budget-invitation-writes-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic strictly typed issuance and pending-role commands and receipts."
+  },
+  "packages/platform/tests/budget-invitation-issue-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Named issuance transport, receipt binding, native refusal and uncertain response boundaries."
+  },
+  "packages/platform/tests/budget-invitation-role-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Pending-role transport, exact receipt binding, native refusal and uncertain response boundaries."
+  },
+  "packages/platform/tests/budget-invitation-write-journals.integration.test.ts": {
+    "kind": "test",
+    "reason": "Storage isolation, exact intent, corruption retention and failure behavior for issuance and role journals."
   }
 }
