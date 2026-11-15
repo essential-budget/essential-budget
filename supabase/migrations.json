@@ -1099,6 +1099,12 @@
       "scope": "hosted",
       "file": "supabase/migrations/0183_named_invitation_commands.sql",
       "sha256": "9b76027910c749c4a2d86e9f5581f42291400cfa4eea77038befb95e22af5b0e"
+    },
+    {
+      "id": "0184_budget_invitation_binding",
+      "scope": "hosted",
+      "file": "supabase/migrations/0184_budget_invitation_binding.sql",
+      "sha256": "74d385dedd18bd6c007a2707423493dd67037e3f1b72d26f3f5a8e99cdb0587b"
     }
   ]
 }

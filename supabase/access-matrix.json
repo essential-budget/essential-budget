@@ -3170,6 +3170,18 @@
         "owner",
         "instance-administrator"
       ]
+    },
+    {
+      "name": "public.fn_budget_invitation_bind",
+      "presentIn": ["hosted"],
+      "execute": [
+        "unapproved",
+        "unrelated",
+        "view",
+        "edit",
+        "owner",
+        "instance-administrator"
+      ]
     }
   ]
 }

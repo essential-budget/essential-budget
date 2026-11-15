@@ -1,5 +1,19 @@
 # Engineering inventory
 
+## Phase 07.1 explicit invitation recipient binding
+
+One measured core module owns the strict minimal binding command, historical receipt
+and exact actor/intent/version match. Hosted 0184 adds the transactional command and its
+explicit access-matrix entry. Actual raw catalogs are regenerated; only the hosted
+catalog changes. Four classified additions bring the inventory to **1,949 files**,
+including **312 pure files** at per-file four-metric 100% across **3,682 units**.
+**421 SQL cases/ten files**, 2,136 platform cases, 125 components, seventeen static/build
+tasks and twenty mutation smoke cases pass. D1728-D1732 preserve and correct the notice
+envelope assertion a race fixture that attempted protected co-owner demotion, and the missing reviewed routine inventory entry.
+No table shape, portable profile/content, dependency or frontend version changes occur.
+Binding transport/state and retained UI remain required. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-bind.md).
+
 ## Phase 07.1 scoped issuance and pending-role state
 
 The core write-state module owns strict command/receipt unions, exact matching,

@@ -572,3 +572,44 @@ budget invalidation and retained translated UI. Explicit recipient binding, resp
 private blocking, bulk partial responses, delivery, Personal/Shared transitions and
 closed join/reset/recovery remain required. Encrypted backups remain available after
 live-budget deletion; private blocks remain live identity policy outside portable recovery.
+
+## Explicit unbound recipient binding
+
+Hosted 0184 adds `public.fn_budget_invitation_bind` with only `command`, `requestId`,
+`budgetId`, `invitationId` and `expectedVersion`. The command is `budget-invitation.bind`.
+The core strict receipt binds command/request/budget/invitation, authenticated actor,
+nonself recipient, exact next invitation version, committed timestamp and budget scope
+revision. No caller-selected identity, email, role, token or private block state is accepted.
+
+The current budget owner explicitly resolves a previously unbound named invitation.
+The retained sharing action resolves identity during owner action; recipient responses
+already require linked identity. This new command adapts that behavior to fixed Auth
+identity and closed admission. It does not infer an automatic login/account-appearance
+hook, provide email-based reassignment or create Auth/instance membership. An existing
+nonmember or disabled identity may remain named intent; current active identity and
+instance membership are still required to receive/respond. Binding grants no accepted
+budget access.
+
+The existing identity lock precedes authority, budget and invitation checks. Only a
+pending unbound named invitation with the exact version is eligible. Copied join links,
+expired/terminal/missing intent, unknown or ambiguous email, self, already accepted
+members and overlapping pending named identities are refused. Lookup uses the existing
+lowercase email index and reads at most two matches. It binds the retained email's
+unique current identity without changing the email, original issuer, role, creation or
+expiry. Already-bound identity is immutable even after an email change. Safe version and
+cursor overflow roll the entire action back.
+
+One transaction commits the new identity/version, invite-classified audit, deduplicated
+notice, budget and recipient-personal invalidation, and exact historical receipt. Notices
+retain original inviter attribution; private blocks against the actor or original issuer
+suppress a new notice without changing the visible receipt. Existing actionable notices
+and permanent dedup history remain intact. No delivery job or accepted grant is created.
+Current owner/session authority precedes receipt replay; old success cannot overwrite
+later role/cancellation or resurrect a deleted recipient/invitation.
+
+Both raw catalogs are regenerated; only the hosted routine catalog changes. Table shapes,
+portable backup content version 3 and excluded destination invitation/block policy remain
+unchanged. Existing encrypted backups remain after live-budget deletion. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-bind.md). Binding transport,
+durable journal, scoped state and retained UI are next; recipient responses/private block,
+bulk partial results, delivery and remaining identity lifecycle still prevent 07.1 completion.

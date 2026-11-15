@@ -1,5 +1,17 @@
 # Website and PWA execution track
 
+The [explicit recipient-binding dependency](evidence/07.1-invitation-bind.md) now
+links only unbound named intent through a current-owner, exact-version command.
+Original issuer, role and accepted grants remain separate; account appearance and email
+changes cannot automatically assign or reassign an invitation. **421 SQL cases/ten
+files**, including sixteen new synchronized races, **2,136 platform cases**, **3,682
+units**, **312 pure files at four-metric 100%**, 125 components, seventeen static/build
+tasks and twenty mutation smoke cases pass. D1728-D1732 close with original failed
+assertions retained. Versions are **0.0.141 / 0182 / 0184**, backup content version 3
+unchanged. **07.1 remains active** for binding transport/state, responses, delivery,
+retained UI and remaining identity lifecycle. No whole acceptance row advances;
+GCP/deferred desktop remain nonblocking.
+
 The [scoped issuance and pending-role dependency](evidence/07.1-invitation-write-state.md)
 now owns durable write intent, exact role optimism and fresh authorized reconciliation.
 Historical retries preserve newer roles and replacement invitation identity. **144 SQL

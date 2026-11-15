@@ -7778,5 +7778,21 @@
   "packages/platform/tests/budget-invitation-write-session.integration.test.ts": {
     "kind": "test",
     "reason": "Issuance/role recovery, conflict, storage, concurrent targets, reentrancy, monotonic revisions and retired lifetime verification."
+  },
+  "packages/core/src/budget-invitation-bind.ts": {
+    "kind": "pure",
+    "reason": "Strict explicit recipient-binding command, historical receipt and exact acknowledgement matching."
+  },
+  "packages/core/tests/budget-invitation-bind.unit.test.ts": {
+    "kind": "test",
+    "reason": "Explicit binding trust-boundary validation and exact identity/version receipt matching."
+  },
+  "scripts/tests/budget-invitation-bind.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual SQL pending binding intent isolation, lifecycle, replay, rollback and synchronized concurrency verification."
+  },
+  "supabase/migrations/0184_budget_invitation_binding.sql": {
+    "kind": "effect",
+    "reason": "Hosted transactional explicit recipient binding with current owner authority, atomic private notices, audit, invalidation and exact receipts."
   }
 }

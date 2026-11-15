@@ -2974,6 +2974,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_budget_invitation_bind: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_budget_invitation_cancel: {
         Args: {
           request: DatabaseJson | null;

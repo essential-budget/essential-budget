@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## 07.1 explicit recipient binding verified; transport and state next (2026-11-14)
+
+Based on **ecac0633**, branch **feature/schedule-timing**. Active phase remains
+**07.1 sharing and identity lifecycle**. Versions **0.0.141 / 0182 / 0184**, backup
+content version 3 unchanged. [Executed evidence](evidence/07.1-invitation-bind.md)
+records 421 SQL cases/ten files, 2,136 platform cases, 3,682 units, 312 pure files at
+four-metric 100%, 125 components, seventeen static/build tasks and twenty mutation smoke
+cases. D1728-D1732 close with original tests and the 73-pass/two-failure run retained.
+D1684, D1672, D1605/D1437 remain open. Next unused defect is **D1733**.
+No whole acceptance row advances.
+
+**Exact next action:** connect `budget-invitation.bind` through the existing operation
+routing/DataAdapter/hosted RPC policy, add a specific durable binding journal, and extend
+the common scoped invitation write owner. Capture all three journal kinds; protect
+cross-kind request reuse/cleanup and overlapping targets. Binding never invents an
+optimistic recipient. Persist before dispatch, retain uncertain recovery without automatic
+retry, and reconcile historical receipts through fresh current sharing reads. Expand
+shared tests with specifically parsed binding fixtures and an actual SQL lost-reply,
+expired-session, owner-replacement and newer-role/cancellation recovery scenario before
+retained translated UI composition. The private `next-design.md` preserves these details.
+
+Read-only reference review establishes recipient resolution during the owner's sharing
+action and response authorization by linked identity. The new explicit versioned action
+adapts that behavior to closed admission and fixed Auth identity, excluding implicit
+account creation and email reassignment. Hosted 0184 binds an unbound named invitation
+only, resolves the retained email uniquely under the identity lock, preserves original
+issuer/role/history, suppresses private blocked notices and commits audit, invalidation
+and exact receipt atomically. It does not create Auth, instance membership or accepted
+budget access. Already-bound identity remains immutable even after an email change.
+
+Continue responses/private blocking, bulk partial outcomes, delivery, actual lifetime/
+invalidation wiring and retained UI, Personal/Shared transitions, copied expiring
+single-use joins, optional email and separate member reset/owner recovery. Retain encrypted
+backups after live-budget deletion; private blocks remain live destination identity policy.
+Continue website/PWA without renewed approval. Docker capacity remains restored under
+explicit authorization; GCP/deferred desktop are nonblocking. Private evidence uses
+`.local/invitation-bind/`. Serialize edits and graphs, observe exits, bind coverage
+immediately and retire completed one-shot controllers before continuing.
+
 ## 07.1 scoped invitation writes verified; explicit recipient binding next (2026-11-14)
 
 Based on **1dc4e427**, branch **feature/schedule-timing**. Active phase remains

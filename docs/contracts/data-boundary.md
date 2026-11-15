@@ -1,5 +1,18 @@
 # Database and platform data boundary
 
+## Explicit unbound invitation binding in 07.1
+
+`fn_budget_invitation_bind` resolves the retained email only during a current owner's
+explicit versioned action. Strict input excludes recipient/actor/email/role selectors;
+current authority precedes historical replay. The identity lock protects the bounded
+indexed lookup, budget/intent checks and all audit/notice/invalidation/receipt writes.
+Missing, ambiguous, self, already accepted and overlapping named identities are refused.
+An existing recipient can never be reassigned. Auth creation, instance admission and
+accepted access remain separate. See the
+[contract](budget-invitations.md#explicit-unbound-recipient-binding) and
+[evidence](../plans/migration/evidence/07.1-invitation-bind.md). The binding operation's
+platform routing, durable journal, scoped owner and retained UI remain pending.
+
 ## Scoped named invitation writes in 07.1
 
 One scoped owner now composes current sharing reads, exact issuance/role journals and

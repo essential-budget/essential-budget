@@ -2140,6 +2140,11 @@
       "name": "public.fn_budget_invitation_issue",
       "test": "scripts/tests/budget-invitation-issue.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_budget_invitation_bind",
+      "test": "scripts/tests/budget-invitation-bind.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

@@ -24173,3 +24173,52 @@ bounded-work review finding, not an observed incorrect recipient binding.
 Resolution (2026-11-14): The recipient lookup now considers at most two matching IDs and uses a nonunique lower-email index. Ambiguity still fails before any binding. The final 474-case SQL gate passes on the bounded implementation; original migration sources and manifest remain retained. See
 [executed evidence](../plans/migration/evidence/07.1-invitation-issue.md); private records
 use `.local/invitation-issue/`.
+
+## D1728: explicit-binding notice assertion omits the parsed envelope
+
+Found 2026-11-14 in the first explicit recipient-binding SQL run, with 73 of 75 cases passing. The canonical-notice assertion expects permission and actor at the parsed result's root, while the existing notice parser correctly returns kind plus parameters. The failure preserves the expected private recipient, original issuer and role, but the assertion targets the wrong level. The original test and failed log are retained in `.local/invitation-bind/`. No passing notice evidence or runtime defect is claimed from this failed assertion.
+
+Resolution, 2026-11-14: the corrected 75-case SQL suite passes all sixteen synchronized
+races, followed by 346 related SQL cases/nine files and the complete final verification
+graph. The test now asserts the parsed kind/parameters envelope and retains original issuer and recipient checks.
+No runtime security behavior is changed to make the test pass. Original source and failed
+output remain privately bound. See [binding evidence](../plans/migration/evidence/07.1-invitation-bind.md).
+
+## D1729: binding owner-loss race uses a protected co-owner change
+
+Found 2026-11-14 in the same 73/75 explicit-binding SQL run. The owner-loss participant authenticates a different co-owner while attempting to demote the issuing owner. Existing co-owner protection correctly denies this action, so the repeatable-read test does not establish the intended authority-loss race and its required serialization failure is absent. Use the issuing owner's authorized self-demotion while another accepted owner remains, preserving the protection rather than weakening the race expectation. Original test and failed output remain in `.local/invitation-bind/`.
+
+Resolution, 2026-11-14: the corrected 75-case SQL suite passes all sixteen synchronized
+races, followed by 346 related SQL cases/nine files and the complete final verification
+graph. The race now uses the issuing owner's permitted self-demotion while another owner remains. The existing co-owner protection and repeatable-read serialization assertion remain unchanged.
+No runtime security behavior is changed to make the test pass. Original source and failed
+output remain privately bound. See [binding evidence](../plans/migration/evidence/07.1-invitation-bind.md).
+
+## D1730: binding routine is missing from the reviewed resource inventory
+
+Found 2026-11-14 in the related SQL graph, which passes 344 of 346 cases across nine files. The access matrix and generated catalogs include the new binding routine, but the independent reviewed resource inventory omits its test owner and authenticated execution grant. Both baseline completeness/grant assertions correctly reject that omission. Add the exact hosted routine and its existing SQL test owner to the inventory; preserve installed-resource enumeration and privilege expectations. Original inventory and failed output remain in `.local/invitation-bind/`.
+
+Resolution, 2026-11-14: the corrected 75-case SQL suite passes all sixteen synchronized
+races, followed by 346 related SQL cases/nine files and the complete final verification
+graph. The reviewed resource inventory now records the exact hosted routine, authenticated grant and existing SQL test owner. All eight baseline cases pass on rerun; the other eight SQL files already passed and remain unchanged.
+No runtime security behavior is changed to make the test pass. Original source and failed
+output remain privately bound. See [binding evidence](../plans/migration/evidence/07.1-invitation-bind.md).
+
+## D1731: explicit-binding migration lacks source classification
+
+Found 2026-11-14 when the static graph stops at source inventory enforcement before any of its six started tasks completes. The strict core and two test files are classified, but the new hosted SQL migration is missing from `source-inventory.json`. The gate correctly reports the unclassified migration. Add its effectful transactional SQL classification without changing source discovery or pure-function coverage scope. Original inventory and stopped graph remain in `.local/invitation-bind/`.
+
+Resolution, 2026-11-14: the corrected 75-case SQL suite passes all sixteen synchronized
+races, followed by 346 related SQL cases/nine files and the complete final verification
+graph. The hosted migration now has an explicit effectful SQL classification. Source discovery and pure-file coverage rules stay unchanged; all 1,949 source entries reconcile and the complete static graph passes.
+No runtime security behavior is changed to make the test pass. Original source and failed
+output remain privately bound. See [binding evidence](../plans/migration/evidence/07.1-invitation-bind.md).
+
+## D1732: wrapped binding prose matches the provenance-marker guard
+
+Found 2026-11-14 in final root verification after four of eight started tasks complete. A contract sentence saying that binding creates no accepted access wraps its final three words onto a new line, where the provenance-marker pattern interprets them as an authorship statement. No identity or tool name occurs in that sentence. Rephrase the product behavior as a direct statement while preserving the privacy rule and its exceptions. Original contract and failed root output remain in `.local/invitation-bind/`; the final binder correctly refuses to proceed after the failed graph.
+
+Resolution, 2026-11-14: the sentence now states directly that binding grants no accepted
+budget access. The unchanged hygiene and license checks pass. No exception, scan rule,
+runtime behavior or security assertion changes. Final formatter/root/cleanup verification
+and exact artifact binding remain required before commit. See [binding evidence](../plans/migration/evidence/07.1-invitation-bind.md).
