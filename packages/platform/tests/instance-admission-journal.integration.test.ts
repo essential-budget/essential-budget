@@ -1,3 +1,7 @@
+import {
+  parseInstanceAdmissionRecord,
+  acceptedInstanceAdmissionRecord,
+} from "@essential-budget/core";
 import { describe, expect, it, vi } from "vitest";
 import { createBrowserInstanceAdmissionJournal } from "../src/instance-admission-journal.js";
 import {
@@ -7,11 +11,81 @@ import {
   intent,
   other,
   requestId,
+  receipt,
   storageFixture,
   userId,
 } from "./instance-admission-browser-fixture.js";
 
 describe("project and identity scoped admission recovery journal", () => {
+  it("reads a legacy original without rewriting it and preserves accepted receipts through reload and replay", () => {
+    const h = storageFixture(),
+      journal = createBrowserInstanceAdmissionJournal(
+        h.storage,
+        connection,
+        null,
+      );
+    journal.put(intent);
+    const key = [...h.values.keys()][0]!,
+      legacy = JSON.stringify(intent);
+    h.values.set(key, legacy);
+    expect(journal.read()).toEqual([parseInstanceAdmissionRecord(intent)]);
+    journal.put(intent);
+    expect(h.values.get(key)).toBe(legacy);
+    journal.accept(intent, receipt);
+    const confirmed = h.values.get(key);
+    expect(
+      createBrowserInstanceAdmissionJournal(h.storage, connection, null).read(),
+    ).toEqual([acceptedInstanceAdmissionRecord(intent, receipt)]);
+    journal.put(intent);
+    journal.accept(intent, receipt);
+    expect(h.values.get(key)).toBe(confirmed);
+  });
+  it("refuses receipt persistence without its exact original or over a different confirmed result", () => {
+    const h = storageFixture(),
+      journal = createBrowserInstanceAdmissionJournal(
+        h.storage,
+        connection,
+        null,
+      );
+    expect(() => journal.accept(intent, receipt)).toThrowError(
+      expect.objectContaining({ code: "duplicate_request_mismatch" }),
+    );
+    journal.put(intent);
+    expect(() =>
+      journal.accept({ ...intent, invitationId: other }, receipt),
+    ).toThrowError(
+      expect.objectContaining({ code: "duplicate_request_mismatch" }),
+    );
+    expect(() =>
+      journal.accept(intent, { ...receipt, requestId: other }),
+    ).toThrowError(expect.objectContaining({ code: "invalid_input" }));
+    journal.accept(intent, receipt);
+    expect(() =>
+      journal.accept(intent, { ...receipt, actorId: other }),
+    ).toThrowError(
+      expect.objectContaining({ code: "duplicate_request_mismatch" }),
+    );
+    expect(journal.read()).toEqual([
+      acceptedInstanceAdmissionRecord(intent, receipt),
+    ]);
+  });
+  it("retains the saved original when receipt persistence fails", () => {
+    const h = storageFixture(),
+      journal = createBrowserInstanceAdmissionJournal(
+        h.storage,
+        connection,
+        null,
+      );
+    journal.put(intent);
+    const before = [...h.values];
+    vi.mocked(h.storage.setItem).mockImplementation(() => {
+      throw new Error("synthetic write failure");
+    });
+    expect(() => journal.accept(intent, receipt)).toThrow(
+      "synthetic write failure",
+    );
+    expect([...h.values]).toEqual(before);
+  });
   it("captures storage enumeration before its caller replaces methods", () => {
     const h = storageFixture(),
       journal = createBrowserInstanceAdmissionJournal(
@@ -21,7 +95,7 @@ describe("project and identity scoped admission recovery journal", () => {
       );
     journal.put(intent);
     h.storage.key = vi.fn(() => null);
-    expect(journal.read()).toEqual([intent]);
+    expect(journal.read()).toEqual([parseInstanceAdmissionRecord(intent)]);
     expect(h.storage.key).not.toHaveBeenCalled();
   });
   it("keeps original digest intent across reload, excluding password and raw capability", () => {
@@ -36,7 +110,7 @@ describe("project and identity scoped admission recovery journal", () => {
     journal.put(intent);
     expect(
       createBrowserInstanceAdmissionJournal(h.storage, connection, null).read(),
-    ).toEqual([intent]);
+    ).toEqual([parseInstanceAdmissionRecord(intent)]);
     expect(JSON.stringify([...h.values])).not.toContain(create.password);
     expect(JSON.stringify([...h.values])).not.toContain(create.token);
     expect(Object.isFrozen(journal.read()[0])).toBe(true);
@@ -57,7 +131,9 @@ describe("project and identity scoped admission recovery journal", () => {
     second.put({ ...intent, requestId: other });
     expect(first.read()).toHaveLength(2);
     first.remove(requestId);
-    expect(second.read()).toEqual([{ ...intent, requestId: other }]);
+    expect(second.read()).toEqual([
+      parseInstanceAdmissionRecord({ ...intent, requestId: other }),
+    ]);
     first.remove(requestId);
     expect(second.read()).toHaveLength(1);
   });
@@ -84,7 +160,7 @@ describe("project and identity scoped admission recovery journal", () => {
         createBrowserInstanceAdmissionJournal(h.storage, selected, user).read(),
       ).toEqual([]);
     auth.remove(requestId);
-    expect(journal.read()).toEqual([intent]);
+    expect(journal.read()).toEqual([parseInstanceAdmissionRecord(intent)]);
   });
   it("refuses replacing an original request with changed intent", () => {
     const h = storageFixture(),
@@ -97,7 +173,7 @@ describe("project and identity scoped admission recovery journal", () => {
     expect(() => journal.put({ ...intent, invitationId: other })).toThrowError(
       expect.objectContaining({ code: "duplicate_request_mismatch" }),
     );
-    expect(journal.read()).toEqual([intent]);
+    expect(journal.read()).toEqual([parseInstanceAdmissionRecord(intent)]);
   });
   it.each([
     "syntax",

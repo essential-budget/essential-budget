@@ -1066,3 +1066,7 @@ export {
   createBrowserInstanceAdmissionJournal,
   type InstanceAdmissionJournal,
 } from "./instance-admission-journal.js";
+export {
+  createInstanceAdmissionSession,
+  type InstanceAdmissionSession,
+} from "./instance-admission-session.js";

@@ -1,5 +1,16 @@
 # Identity, ownership and bootstrap
 
+## Admission receipt handoff in 07.1
+
+The scoped admission owner retains historical receipts until the caller supplies its actual current
+bootstrap context. It requires matching project, selected connection, hosted mode, instance and actor
+before removing that recovery record. A lost membership, different account/project or intent-only
+record cannot pass that check. Browser composition still must obtain the fresh proof and fence its
+lifetime; this dependency does not perform bootstrap or expose group access itself. Durable receipts
+allow the new-account Auth handoff to retire the old owner without losing a confirmed result. Unknown
+originals remain available for deliberate replay. See
+[durable admission recovery](instance-invitations.md#scoped-admission-state-and-durable-receipts).
+
 ## Browser admission boundary in 07.1
 
 The pre-membership transport binds a public connection and optional current Auth user/session before

@@ -1,5 +1,17 @@
 # Engineering inventory
 
+## Scoped admission state and durable receipts in 07.1
+
+Four append-only classifications advance 2,100 to 2,104. The new pure
+`packages/core/src/instance-admission-record.ts` owns strict versioned records, immutable historical
+receipts, same-invitation recovery conflicts, nonsecret summaries and current-context correlation.
+All 331 pure files pass per-file 100% statements/branches/functions/lines across 4,386 units.
+`packages/platform/src/instance-admission-session.ts` owns captured effects, shared mutation execution,
+explicit retry, cancellation and local handoff cleanup. The existing journal reads version-1 originals
+without rewriting them and stores correlated receipts in version-2 envelopes. Test classifications
+cover both additions and the actual journal/HTTP boundary. No dependencies, schemas, frontend version
+or UI change. See [executed evidence](../plans/migration/evidence/07.1-instance-admission-state.md).
+
 ## Browser admission transport and recovery contract in 07.1
 
 Seven append-only classifications advance 2,093 to 2,100. The new pure

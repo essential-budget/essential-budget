@@ -8398,5 +8398,21 @@
   "packages/platform/tests/instance-admission-journal.integration.test.ts": {
     "kind": "test",
     "reason": "Original admission persistence, reload, concurrent request retention and identity partition isolation."
+  },
+  "packages/core/src/instance-admission-record.ts": {
+    "kind": "pure",
+    "reason": "Backward-readable original admission records, immutable historical receipts, private summaries and current membership correlation."
+  },
+  "packages/core/tests/instance-admission-record.unit.test.ts": {
+    "kind": "test",
+    "reason": "Legacy recovery, strict durable receipt correlation, immutable labels and current membership proof refusal unit assertions."
+  },
+  "packages/platform/src/instance-admission-session.ts": {
+    "kind": "effect",
+    "reason": "Scoped admission intent and confirmed receipt ownership, shared mutation execution, explicit recovery and bootstrap handoff cleanup."
+  },
+  "packages/platform/tests/instance-admission-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Original admission and receipt persistence, uncertain HTTP recovery, captured lifetimes, reentrancy and current-membership handoff integration."
   }
 }

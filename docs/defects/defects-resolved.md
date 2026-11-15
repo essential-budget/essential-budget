@@ -1,5 +1,45 @@
 # Resolved defects
 
+## D1838: An already-cancelled join stages a durable original before refusing
+
+Review of the draft admission owner finds that a caller signal already aborted
+at invocation is checked only after recovery reads and original-intent persistence.
+The unused original can then block a fresh join even though no dispatch occurred.
+Preserve the source under `.local/instance-admission-state/` and run an unchanged-
+source pre-cancelled control. Refuse before recovery effects and retain the
+separate original-preservation behavior for cancellation after work starts.
+
+## D1839: Late caller-cancelled admission can persist a receipt in an active owner
+
+The draft admission owner rechecks its lifetime after awaiting transport but does
+not recheck the individual mutation signal. A transport that settles after caller
+cancellation can therefore persist a late receipt while the owner remains active,
+after the visible operation already returned uncertainty. Preserve the original
+source and add an unchanged-source deferred-reply control before correcting the
+operation boundary. Lifetime retirement is already fenced; this finding concerns
+cancellation of one operation within a continuing owner.
+
+## D1840: Retained recovery blocks a separately supplied invitation
+
+Final owner review finds that the draft refuses every fresh request while any
+recovery entry exists in the selected project/account scope. An unusable old link
+can therefore prevent a separately supplied invitation from proceeding. Preserve
+the source and add an unchanged-source control under `.local/instance-admission-state/`.
+Narrow the conflict decision to the same scoped invitation while retaining every
+older original. A new invitation must be an explicit supplied request, never an
+automatic replacement for an uncertain result.
+
+Resolved D1838-D1840 on 2026-11-15. Both original-source cancellation controls fail, then pass after
+pre-cancelled actions refuse before recovery effects and awaited replies recheck the individual
+operation signal. A separate unchanged-source control reproduces the unrelated-invitation blockage.
+The pure scoped conflict decision now preserves the old original while allowing an explicitly supplied
+different invitation; fresh replacements for the same invitation remain refused. The final focused
+graph passes 92 units and 108 integration cases, followed by full coverage/platform/static/component/
+smoke checks. The unchanged protected SQL also passes 141 cases. Original sources, hashes, failed
+controls and all follow-ups remain under `.local/instance-admission-state/`. No original is discarded,
+no automatic retry is added, and no authorization, deadline or coverage rule is weakened. See
+[executed evidence](../plans/migration/evidence/07.1-instance-admission-state.md).
+
 ## D1837: Private review scan flags ordinary runtime behavior wording
 
 The first final binding passes source, coverage and failure-history checks but

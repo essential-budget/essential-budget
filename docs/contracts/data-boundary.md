@@ -1,5 +1,18 @@
 # Database and platform data boundary
 
+## Scoped admission state in 07.1
+
+`createInstanceAdmissionSession` captures its journal, transport and selected account lifetime. It
+writes original intent before entering the shared mutation pipeline, validates committed receipts and
+keeps permission changes out of optimistic state. Recovery reads perform no HTTP requests. Explicit
+retries preserve original identity; known receipts retry local persistence without another mutation.
+Already-cancelled actions perform no recovery effects, and cancellation fences late operation replies
+while the owner remains active. Retirement drops transient state but preserves durable recovery.
+Same-invitation recovery blocks a fresh replacement; separate supplied invitations retain old entries.
+Current membership confirmation validates the caller's actual bootstrap context before local cleanup.
+Browser composition remains pending. See [the contract](instance-invitations.md#scoped-admission-state-and-durable-receipts)
+and [executed evidence](../plans/migration/evidence/07.1-instance-admission-state.md).
+
 ## Browser admission transport and original recovery in 07.1
 
 Feature consumers receive a pre-membership platform capability; they do not make their own Auth or

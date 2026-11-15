@@ -1,5 +1,18 @@
 # Migration execution guide
 
+The [scoped admission state dependency](evidence/07.1-instance-admission-state.md) now persists exact
+original intent before dispatch and retains correlated admission receipts for recovery until current
+membership is confirmed. Older intent-only records remain readable. Explicit recovery never generates
+replacement requests or stores tokens/passwords, and a separate invitation can proceed while older
+recovery remains available. **92 focused units**, **108 focused platform cases**, **4,386 units/305
+files**, **331 pure files at per-file four-metric 100%**, **2,895 platform cases/193 files**, **223
+components**, seventeen static/build tasks, twenty mutation smoke cases and **141 unchanged SQL
+regressions** pass. D1838-D1840 close with original sources and failing controls retained. Frontend
+**0.0.144**, hosted **0191**, local **0188** and backup content 3 remain unchanged. **07.1 remains active**
+for browser composition and actual bootstrap handoff, mounted administration/join UI, optional email,
+reset/recovery and Personal/Shared. Managed admission validation remains pending under D1833. No whole
+acceptance row advances; website/PWA retains priority and GCP/deferred desktop remain nonblocking.
+
 The [browser admission transport and recovery contract](evidence/07.1-instance-admission-browser.md)
 now binds new/existing joins to the selected project and current Auth lifetime. Exact original intent
 survives reload without tokens or passwords; separate request keys preserve concurrent-tab recovery.

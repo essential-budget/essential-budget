@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## 07.1 scoped admission state verified; browser composition next (2026-11-15)
+
+Based on `fcfa5eb3`, branch `feature/schedule-timing`. The scoped admission owner and durable receipt
+record pass the local gates in [executed evidence](evidence/07.1-instance-admission-state.md): 92 focused
+units, 108 focused platform cases, 4,386 units/305 files, 331 pure files at per-file four-metric 100%,
+2,895 platform cases/193 files, 223 components, seventeen static/build tasks and twenty mutation smoke
+cases. The same dependency also passes 141 actual SQL regressions against unchanged server/database
+source. Four appended classifications advance the inventory to 2,104. Frontend 0.0.144, hosted 0191,
+local 0188 and backup content 3 remain unchanged. D1838-D1840 close with original source and failing
+controls retained; D1833, D1822 and older findings remain unchanged. Next unused: D1841.
+
+**Exact next action:** finish documentation checks and source/privacy/link/artifact binding, record the
+verified local dependency commit, then compose admission with the selected browser project and Auth
+lifetime. Inspect `browser-session.ts`, `hosted-auth.ts`, `session-bootstrap.ts`, the existing browser
+facades and incoming-link capture before changing composition. The owner is public platform behavior
+but is not yet returned by the browser controller or mounted by UI.
+
+Provide lazy new-account and existing-account admission only in the corresponding live Auth scope.
+Retire old work on project, user or session replacement; a new live session may recover the same original
+existing-account intent. Persisted version-2 receipts let a successful new-account join survive Auth
+handoff: after fresh bootstrap, clean up only receipts whose project, selected connection, instance and
+actor match the actual current context. Never clear an unknown original or unrelated user's receipt,
+and never let recovery failure revoke ordinary membership. A historical receipt alone is not access.
+The current owner validates correlation but relies on composition to supply the actual current proof.
+
+Keep raw tokens/passwords transient. Explicit retry must preserve request identity and digest; changed
+retry passwords never reset existing accounts. A same-invitation original blocks a fresh replacement,
+while a separately supplied invitation retains older recovery. Local receipt persistence can retry
+without another HTTP mutation when the committed receipt remains in memory. After reload without that
+saved receipt, uncertain recovery still requires deliberate original capability/password re-entry.
+
+Then mount retained English/Spanish administration/join UI with StandardModalLayout, explicit group
+consent and early fragment clearing. Continue optional email, member reset, management-authority owner
+recovery and Personal/Shared. Preserve encrypted backups after live budget deletion. Managed validation
+remains pending under D1833; the secure credential-refresh question is already pending. Keep the first
+failed attempt, use new destinations for a later authorized isolated hosted retry, and verify cleanup.
+No Phase 07.1 completion or whole acceptance row advances. Website/PWA retains priority; GCP/deferred
+desktop remain nonblocking. Passing checkpoints and commits remain continuation points.
+
 ## 07.1 browser admission boundary verified; scoped join owner next (2026-11-15)
 
 Based on `cd0db514`, branch `feature/schedule-timing`. The selected-project HTTP boundary and original

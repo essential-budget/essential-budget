@@ -1,15 +1,20 @@
 import {
   hostedConnectionSchema,
+  acceptedInstanceAdmissionRecord,
+  parseInstanceAdmissionRecord,
   parseInstanceAdmissionIntent,
+  sameInstanceAdmissionRecord,
   sameInstanceAdmissionIntent,
   uuidSchema,
   type InstanceAdmissionIntent,
+  type InstanceAdmissionRecord,
 } from "@essential-budget/core";
 import { platformError } from "@essential-budget/core/errors";
 
 export interface InstanceAdmissionJournal {
-  read(): Readonly<InstanceAdmissionIntent>[];
+  read(): unknown[];
   put(intent: InstanceAdmissionIntent): void;
+  accept(intent: InstanceAdmissionIntent, receipt: unknown): void;
   remove(requestId: string): void;
 }
 
@@ -55,21 +60,28 @@ export function createBrowserInstanceAdmissionJournal(
     } catch {
       throw platformError("invalid_input");
     }
-    const intent = validate(value);
-    if (key !== prefix + intent.requestId) throw platformError("invalid_input");
-    return intent;
+    let record: Readonly<InstanceAdmissionRecord>;
+    try {
+      record = parseInstanceAdmissionRecord(value);
+    } catch {
+      throw platformError("invalid_input");
+    }
+    validate(record.intent);
+    if (key !== prefix + record.intent.requestId)
+      throw platformError("invalid_input");
+    return record;
   }
   return {
     read() {
       const keys: string[] = [],
-        values: Readonly<InstanceAdmissionIntent>[] = [];
+        values: Readonly<InstanceAdmissionRecord>[] = [];
       for (let index = 0; index < storage.length; index += 1) {
         const key = enumerate(index);
         if (key?.startsWith(prefix)) keys.push(key);
       }
       for (const key of keys) {
-        const intent = readKey(key);
-        if (intent !== null) values.push(intent);
+        const record = readKey(key);
+        if (record !== null) values.push(record);
       }
       return values;
     },
@@ -77,9 +89,36 @@ export function createBrowserInstanceAdmissionJournal(
       const intent = validate(input),
         key = prefix + intent.requestId,
         existing = readKey(key);
-      if (existing !== null && !sameInstanceAdmissionIntent(intent, existing))
+      if (
+        existing !== null &&
+        !sameInstanceAdmissionIntent(intent, existing.intent)
+      )
         throw platformError("duplicate_request_mismatch");
-      set(key, JSON.stringify(intent));
+      // A replay must never erase a confirmed receipt or rewrite a legacy original.
+      if (existing === null)
+        set(key, JSON.stringify(parseInstanceAdmissionRecord(intent)));
+    },
+    accept(input, receipt) {
+      const intent = validate(input),
+        key = prefix + intent.requestId;
+      const existing = readKey(key);
+      if (
+        existing === null ||
+        !sameInstanceAdmissionIntent(intent, existing.intent)
+      )
+        throw platformError("duplicate_request_mismatch");
+      let accepted: Readonly<InstanceAdmissionRecord>;
+      try {
+        accepted = acceptedInstanceAdmissionRecord(intent, receipt);
+      } catch {
+        throw platformError("invalid_input");
+      }
+      if (
+        existing.receipt !== null &&
+        !sameInstanceAdmissionRecord(existing, accepted)
+      )
+        throw platformError("duplicate_request_mismatch");
+      if (existing.receipt === null) set(key, JSON.stringify(accepted));
     },
     remove(requestId) {
       const parsed = uuidSchema.safeParse(requestId);

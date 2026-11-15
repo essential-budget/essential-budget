@@ -378,3 +378,33 @@ through retirement. Successful receipt delivery must not expose current membersh
 bootstrap establish access, including after membership was removed after a historical admission. Keep
 original recovery available until that handoff is confirmed. Managed execution remains pending under
 D1833; local transport/SQL tests do not establish actual hosted Auth behavior.
+
+## Scoped admission state and durable receipts
+
+`createInstanceAdmissionSession` owns exact originals and committed receipts for one selected
+project/account lifetime. Recovery reads validate all records before merging and perform no HTTP work.
+Fresh requests persist their nonsecret intent before dispatch through the shared mutation pipeline.
+The owner captures effects, prevents overlapping/reentrant operations and fences caller cancellation
+as well as lifetime retirement. It never optimistically grants membership or generates a replacement
+request. The same scoped invitation requires original recovery; a separately supplied invitation may
+proceed while every older original remains available.
+
+The journal retains its existing scoped request keys. Version-1 intent-only records remain readable
+without rewriting them during recovery. New version-2 envelopes contain the exact version-1 intent
+and either no receipt or one strictly correlated historical receipt. Receipt persistence requires the
+original record; a different original or conflicting confirmed result is refused. Replaying a known
+original never clears an accepted receipt. Tokens, passwords and JWTs remain absent from both formats.
+
+An accepted HTTP result remains committed success if local receipt persistence fails. The observable
+entry retains the receipt and reports that storage still needs recovery. While that receipt remains
+in memory, explicit retry only writes the original/receipt locally. A saved receipt survives reload
+and needs no password or second HTTP mutation to recover. If receipt storage failed before reload,
+the original remains uncertain and requires deliberate token/password re-entry for server recovery.
+A changed retry password never resets the previously created account.
+
+Current-access confirmation is a separate action. The owner requires a historical receipt and a
+matching project, selected connection, hosted instance and actor in the supplied session context.
+Browser composition must supply its actual current bootstrap result and enforce scope replacement;
+the owner does not establish freshness or membership from a receipt. Unknown originals and unrelated
+receipts cannot be retired through that action. Cleanup failures preserve recovery and remain visible.
+Browser composition, mounted consent and actual Auth/bootstrap handoff are the next dependency.
