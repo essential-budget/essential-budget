@@ -8058,5 +8058,25 @@
   "scripts/tests/notification-read.database.test.ts": {
     "kind": "test",
     "reason": "Actual SQL read-state ownership, replay, concurrency, overflow, atomicity and local prerequisite verification."
+  },
+  "packages/platform/src/notification-read-journal.ts": {
+    "kind": "effect",
+    "reason": "Exact personal read-state recovery storage with validated original selections and scoped namespace."
+  },
+  "packages/platform/tests/notification-read-fixture.ts": {
+    "kind": "test",
+    "reason": "Nonproduction notification read-state transport, journal or actual SQL regression coverage."
+  },
+  "packages/platform/tests/notification-read-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction notification read-state transport, journal or actual SQL regression coverage."
+  },
+  "packages/platform/tests/notification-read-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction notification read-state transport, journal or actual SQL regression coverage."
+  },
+  "scripts/tests/notification-read-platform.database.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction notification read-state transport, journal or actual SQL regression coverage."
   }
 }

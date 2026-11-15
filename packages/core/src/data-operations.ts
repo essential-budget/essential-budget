@@ -8,6 +8,7 @@ export const dataOperationSchema = z.enum([
   "home-dashboard.read",
   "budget-members.read",
   "notifications.read",
+  "notification-read.mutate",
   "pending-budget-invitations.read",
   "invitation-blocks.read",
   "invitation-block.mutate",

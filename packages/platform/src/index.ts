@@ -986,3 +986,8 @@ export {
   type BudgetInvitationWriteCommand,
   type BudgetInvitationWriteReceipt,
 } from "@essential-budget/core";
+
+export {
+  createBrowserNotificationReadJournal,
+  type NotificationReadJournal,
+} from "./notification-read-journal.js";

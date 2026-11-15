@@ -192,6 +192,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "home-dashboard.read": "fn_home_dashboard_read",
           "budget-members.read": "fn_budget_members_read",
           "notifications.read": "fn_notifications_read",
+          "notification-read.mutate": "fn_notifications_mark_read",
           "pending-budget-invitations.read":
             "fn_pending_budget_invitations_read",
           "budget-sharing-invitations.read":

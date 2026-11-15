@@ -1,5 +1,14 @@
 # Database and platform data boundary
 
+## Notification read-command platform in 07.1
+
+The [transport/journal contract](notification-inbox.md#read-command-transport-and-recovery-journal)
+binds authenticated mutation receipts to original personal selections and preserves exact durable
+intent for explicit recovery. Malformed dispatched replies remain uncertain; current authority
+refusals remain typed. Native transports refuse before effects. The separate project/instance/user
+journal contains IDs and versions only. Actual SQL replacement/replay leaves later content and new
+arrivals intact. See [executed evidence](../plans/migration/evidence/07.1-notification-read-platform.md).
+
 ## Personal notification read-state SQL in 07.1
 
 The [exact command contract](notification-inbox.md#exact-personal-read-state-commands) adds a shared

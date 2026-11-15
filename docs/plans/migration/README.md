@@ -1,5 +1,16 @@
 # Migration execution guide
 
+The [notification read-command platform dependency](evidence/07.1-notification-read-platform.md) now carries exact
+personal acknowledgements through the authenticated DataAdapter and preserves original selections
+in a separate durable recovery journal. **64 SQL cases/three files**, **2,478 platform cases/177
+files**, **3,876 units**, **318 pure files at per-file four-metric 100%**, **162 components**,
+seventeen static/build tasks and twenty mutation smoke cases pass. D1785 closes after correcting
+the private cleanup-report destination, with its original evidence-binding refusal retained.
+Frontend **0.0.143**, both schemas **0188** and backup content 3 remain unchanged. **07.1 remains
+active** for scoped optimistic/bulk read actions, retained notification UI/composition, delivery
+and remaining identity lifecycle. No whole acceptance row advances; website/PWA retains priority
+and GCP/deferred desktop remain nonblocking.
+
 The [personal notification read-state dependency](evidence/07.1-notification-read-commands.md) now commits exact owned
 ID/version selections with idempotent receipts, preserved timestamps and personal invalidation.
 **272 SQL cases/seven files**, **3,876 units/292 files**, **318 pure files at per-file four-metric

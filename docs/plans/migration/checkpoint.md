@@ -1,5 +1,34 @@
 # Migration session checkpoint
 
+## 07.1 notification read-command platform verified; scoped writes next (2026-11-15)
+
+Based on `a1865794`, branch `feature/schedule-timing`. The authenticated DataAdapter validates
+exact personal receipts and the separate durable journal preserves original ordered targets.
+[Executed evidence](evidence/07.1-notification-read-platform.md) records **64 SQL cases/three files**, 2,478 platform cases/177 files,
+3,876 units/292 files, 318 pure files at four-metric 100%, 162 components/28 files, seventeen
+static/build tasks and twenty mutation smoke cases. D1785 closes after the private cleanup-report
+destination correction, with its original binding refusal retained. Older open findings remain
+unchanged. Next unused defect: **D1786**. Frontend **0.0.143**, both schemas
+**0188** and backup content 3 remain unchanged. No whole acceptance row advances.
+
+**Exact next action:** implement the hosted scoped notification read-state owner using the existing
+inbox owner, shared mutation wrapper and original-request journal. Capture all context/effect ports
+and lifetime. Optimistic acknowledgement must bind the selected IDs and observed versions without
+inventing current server authority; preserve exact receipts and uncertainty across close/disposal.
+Reconcile from current inbox pages at the acknowledged personal revision, never from historical
+receipts alone. Add meaningful stale/malformed/reentrant/recovery tests and actual disposable SQL
+owner coverage. Then implement captured original bulk selection with bounded batches and ordered
+partial outcomes, excluding synthesized update notices, followed by retained notification UI and
+browser composition, delivery and the remaining sharing/identity dependencies.
+
+The named `notification-read.mutate` operation uses the installed authenticated RPC. Native
+transports refuse before effects. Journal keys bind project/instance/user and preserve recovery
+across connection/generation changes. Corrupt or uncertain records remain intact; no automatic
+replay or total history quota is added. Current identity/membership is required before SQL replay.
+Private evidence: `.local/notification-read-platform/`. Complete final binding and the local commit,
+retire completed controllers, then continue directly. Preserve website/PWA priority, retained
+encrypted backups after live budget deletion and nonblocking GCP/deferred desktop status.
+
 ## 07.1 notification read-state commands verified; platform recovery next (2026-11-15)
 
 Based on `e9d93d6c`, branch `feature/schedule-timing`. Shared 0188 commits exact personal

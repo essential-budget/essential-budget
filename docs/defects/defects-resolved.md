@@ -24636,3 +24636,11 @@ Found 2026-11-15 during notification command final review.
 The final staged whitespace check refuses the commit because the newly added shared SQL 0188 file has an extra blank line at EOF. Earlier worktree diff checks did not include that untracked file, and the configured formatter does not normalize SQL. All runtime checks pass, but no commit is created. Preserve the refused staged check, remove only the extra trailing newline, refresh the manifest checksum and repeat migration/final verification before committing.
 
 Resolved 2026-11-15. Remove exactly one trailing newline and refresh only the new manifest entry’s checksum. All five real migration cases pass again. The corrected final review includes new-file whitespace in the staged gate. The original staged refusal remains in `.local/notification-read-commands/commit-whitespace-control.log`; no SQL behavior or runtime assertion changed.
+
+## D1785: notification platform cleanup report targets preceding evidence folder
+
+Found 2026-11-15 during final notification platform evidence binding.
+
+The final evidence binding stops because the current slice has no cleanup.json report. All cleanup commands exited zero and logged empty resource lists, but the copied private controller still writes its report into the preceding slice’s evidence folder. No commit is created. Preserve the controller and binding refusal, make the report destination relative to the running controller and repeat cleanup/final evidence binding without claiming a runtime defect.
+
+Resolved 2026-11-15. The private controller now derives its report URL from its own module location. Repeated cleanup exits zero and creates the current report with no owned containers or temporary browser profiles. The preceding report still equals its original bound value. Application source and runtime checks are unchanged. Preserve the original controller and refusal under `.local/notification-read-platform/`, then complete fresh formatting/root checks and exact binding.

@@ -1,5 +1,15 @@
 # Engineering inventory
 
+## Notification read-command platform in 07.1
+
+Five classified additions bring the inventory to 2,020 entries: one effectful durable journal,
+one synthetic fixture, two platform suites and one actual SQL suite. Existing classifications
+remain unchanged. Seventeen new adapter cases and 25 journal cases bring the platform total to
+2,478 across 177 files. Seven actual SQL boundary/recovery cases plus command and adapter
+regressions pass 64 cases. The unchanged 318-file pure scope reaches all four per-file 100% metrics
+from 3,876 units. No schema, frontend, dependency or backup-format change occurs. See
+[executed evidence](../plans/migration/evidence/07.1-notification-read-platform.md).
+
 ## Personal notification read-state commands in 07.1
 
 Four classified additions bring the inventory to 2,015 entries: one pure command/receipt module,

@@ -23,6 +23,9 @@ import {
   budgetInvitationCancelCommandSchema,
   budgetInvitationCancelReceiptSchema,
   matchesBudgetInvitationCancelReceipt,
+  notificationReadCommandSchema,
+  notificationReadReceiptSchema,
+  matchesNotificationReadReceipt,
   notificationInboxRequestSchema,
   notificationInboxPageSchema,
   matchesNotificationInboxPage,
@@ -313,6 +316,7 @@ export function createDataAdapter(input: {
           operation === "home-dashboard.read" ||
           operation === "budget-members.read" ||
           operation === "notifications.read" ||
+          operation === "notification-read.mutate" ||
           operation === "pending-budget-invitations.read" ||
           operation === "invitation-blocks.read" ||
           operation === "invitation-block.mutate" ||
@@ -544,6 +548,15 @@ export function createDataAdapter(input: {
       if (
         operation === "budget-invitation-bind.mutate" &&
         !matchesBudgetInvitationBindReceipt(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "notification-read.mutate" &&
+        !matchesNotificationReadReceipt(
           request,
           result.data,
           sessionContextSchema.parse(context).userId,
@@ -1421,6 +1434,11 @@ export function createDataAdapter(input: {
       "budget-invitation-bind.mutate",
       budgetInvitationBindCommandSchema,
       budgetInvitationBindReceiptSchema,
+    ),
+    markNotificationsRead: mutation(
+      "notification-read.mutate",
+      notificationReadCommandSchema,
+      notificationReadReceiptSchema,
     ),
     respondBudgetInvitation: mutation(
       "budget-invitation-response.mutate",

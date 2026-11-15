@@ -1,12 +1,13 @@
 # Personal notification history
 
-Status: the 07.1 reader, platform, scoped-state and read-command SQL dependencies are verified. The hosted owner
+Status: the 07.1 reader, platform, scoped-state, read-command SQL and command-platform dependencies are verified. The hosted owner
 serves immutable pages through the authenticated DataAdapter. See [reader evidence](../plans/migration/evidence/07.1-notification-inbox-read.md),
 [platform evidence](../plans/migration/evidence/07.1-notification-inbox-platform.md) and
 [state evidence](../plans/migration/evidence/07.1-notification-inbox-state.md).
 [Read-command SQL evidence](../plans/migration/evidence/07.1-notification-read-commands.md) covers
-exact personal acknowledgements. Command platform/recovery integration, retained full notification
-UI/composition and outbound delivery remain the next dependencies.
+exact personal acknowledgements. [Command platform evidence](../plans/migration/evidence/07.1-notification-read-platform.md)
+covers authenticated mutations and durable recovery. Scoped optimistic/bulk actions, retained full
+notification UI/composition and outbound delivery remain the next dependencies.
 
 ## History and authority
 
@@ -71,7 +72,7 @@ no stored-data shape or recovery format changes in this dependency.
 
 The existing realtime delivery dispatcher publishes change hints. User notification
 delivery remains separate and must recheck live authority, recipient preferences,
-private blocking and optional channel configuration before sending. Read-action platform/recovery
+private blocking and optional channel configuration before sending. Scoped read-action/bulk
 integration, retained UI, and outbound delivery remain required
 before complete notification acceptance.
 
@@ -92,7 +93,7 @@ old read and release admission and timers. A retry must be explicit.
 Local adapter dispatch and both deferred native transports return capability unavailable before
 credential retrieval or IPC. Shared local SQL validation is separate from packaged native
 integration. Current pages do not mark anything read, authorize invitation responses or grant
-access to historical budgets. The scoped owner and SQL commands are verified; command integration and UI remain subsequent dependencies.
+access to historical budgets. Read state and authenticated commands are verified; scoped writes and UI remain subsequent dependencies.
 
 ## Scoped private history
 
@@ -150,5 +151,35 @@ that request ID are refused. Current authority is checked before replay. Receipt
 after row cleanup and never restore later-removed access. Account deletion removes personal history,
 retains committed mutation receipts and denies subsequent replay by the deleted identity.
 
-Platform mutation, durable recovery, scoped optimistic/bulk owners and UI integration remain pending.
+The platform mutation and durable journal are verified below; scoped optimistic/bulk owners and UI integration remain pending.
 The SQL command changes no stored row shape or backup format; backup content remains version 3.
+
+## Read-command transport and recovery journal
+
+`DataAdapter.markNotificationsRead` accepts the strict command through the existing shared mutation
+boundary. The `notification-read.mutate` operation maps to authenticated `fn_notifications_mark_read`.
+Context and nested targets are validated and detached before dispatch. Returned receipts must match
+the original actor, request ID, ordered selection and exact changed/no-op version deltas. A malformed
+or mismatched reply after dispatch remains uncertain. Confirmed SQL refusal retains its typed error.
+Cancellation or scope retirement prevents a late result from publishing and releases admission/timers.
+An exact retry is explicit; no automatic replay is introduced.
+
+The hosted transport retains its existing credential, destination, redirect and bounded-response
+protections. The local adapter and both deferred native transports refuse before credentials or IPC.
+Shared local SQL evidence is independent of native command integration.
+
+`createBrowserNotificationReadJournal` stores only original request IDs and ordered notification
+ID/version selections. Its namespace binds project, instance and user, preserving recovery across
+connection/generation changes without crossing identities or other journal kinds. It captures that
+namespace before caller context mutation and detaches nested values on write and every read.
+
+Stored values require strict schema and key/request binding. Malformed, oversized, identity-bearing
+or expanded records produce an error without deletion or overwrite. Existing request IDs cannot
+acquire changed targets, order or versions. A 16 KiB serialized-input bound accommodates the full
+hundred-target maximum; there is no total record quota. Storage failures remain visible. Cleanup
+accepts only a validated request ID and is explicit after a trusted acknowledgement.
+
+Actual SQL recovery leaves later content versions and newly arrived unread notices intact. Current
+session, membership and identity checks still precede replay; an inaccessible historical receipt
+does not justify deleting uncertain intent. Scoped optimistic/bulk ownership and browser/UI
+composition remain the next dependencies.
