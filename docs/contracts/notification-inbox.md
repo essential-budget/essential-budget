@@ -152,7 +152,7 @@ that request ID are refused. Current authority is checked before replay. Receipt
 after row cleanup and never restore later-removed access. Account deletion removes personal history,
 retains committed mutation receipts and denies subsequent replay by the deleted identity.
 
-The platform mutation, durable journal and scoped action owner are verified below; captured bulk actions and UI integration remain pending.
+The platform mutation, durable journal and scoped action owner are verified below; captured bulk actions are verified below and UI integration remains pending.
 The SQL command changes no stored row shape or backup format; backup content remains version 3.
 
 ## Read-command transport and recovery journal
@@ -182,8 +182,7 @@ accepts only a validated request ID and is explicit after a trusted acknowledgem
 
 Actual SQL recovery leaves later content versions and newly arrived unread notices intact. Current
 session, membership and identity checks still precede replay; an inaccessible historical receipt
-does not justify deleting uncertain intent. The scoped owner is verified below; captured bulk actions and browser/UI
-composition remain the next dependencies.
+does not justify deleting uncertain intent. The scoped owner is verified below; captured bulk actions are verified below and browser/UI composition remains the next dependency.
 
 ## Scoped read actions
 
@@ -214,5 +213,32 @@ Clearing a ready inbox enters loading, including between queued writes. Parent a
 retires effects, clears private memory and leaves uncertain durable records intact. Reentrant ready
 subscribers, abort callbacks and journal callbacks cannot overwrite closed or newer state.
 
-Captured bulk orchestration and retained browser/UI composition remain required. Synthesized update
+Captured bulk orchestration is verified below; retained browser/UI composition remains required. Synthesized update
 notices do not participate in persisted read commands; they remain unread until the update applies.
+
+## Captured read batches
+
+`notificationReadBatchCommands` captures unread persisted IDs and observed versions from a complete,
+consistent inbox traversal. It requires exact total/unread counts, no next cursor and one unique
+request ID for every group of at most 100 targets. It preserves original order, deeply freezes each
+command and excludes read rows. Empty/all-read history creates no command. Repeated request IDs or
+targets, malformed values, inconsistent counts and unfinished traversal are refused. The per-command
+limit bounds atomic work; it does not cap history or the number of commands.
+
+`markMany` validates every command against the original observed inbox before any new persistence.
+It reserves all original request IDs and targets against competing actions, coalesces identical active
+selections and serializes individual commands through the existing journal and mutation pipeline.
+Admission remains bound to that original immutable selection when earlier receipts restart pagination.
+Every SQL call independently rechecks current identity, ownership and exact versions. New arrivals
+never join the batch, and changed targets are never silently rebased.
+
+`notificationReadBatchResult` preserves original command order and exact receipt binding. Its counts
+refer to selected notifications: succeeded, changed, failed and uncertain. Unbound/malformed receipts
+remain uncertain. Confirmed authentication or membership loss stops later dispatch. Closing the view
+preserves admitted work without reopening private history; disposal cancels unstarted requests and
+leaves only dispatched uncertainty durable. Unknown writes require explicit original-request retry;
+current reads and cleanup failures never rewrite a trusted committed outcome.
+
+Progress exposes total/completed command counts and selected-target count. Reentrant subscribers
+cannot replace another admitted batch or bypass target reservations. Current page reads, historical
+receipts, invitation consent and current financial access remain separate contracts.

@@ -5,6 +5,7 @@ import {
   notificationReadCommandSchema,
   notificationReadReceiptSchema,
 } from "../../packages/core/src/notification-read.js";
+import { notificationReadBatchCommands } from "../../packages/core/src/notification-read-batch.js";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { createAdapterScope } from "../../packages/platform/src/adapter-scope.js";
 import { createNotificationReadSession } from "../../packages/platform/src/notification-read-session.js";
@@ -48,6 +49,7 @@ async function setup() {
     const storage = memoryStorage();
     const calls: unknown[] = [];
     let reply: "normal" | "lost" | "reordered" = "normal";
+    let afterMutation: (() => Promise<void>) | undefined;
     async function connect() {
       const lifetime = new AbortController();
       lifetimes.push(lifetime);
@@ -92,6 +94,7 @@ async function setup() {
                 authority: "user",
                 operation: mutation ? "mutation" : "read",
               });
+            if (mutation) await afterMutation?.();
             if (mutation && reply === "lost") {
               reply = "normal";
               throw new Error("Synthetic committed reply loss");
@@ -132,6 +135,9 @@ async function setup() {
       database,
       connect,
       calls,
+      setAfterMutation(value: typeof afterMutation) {
+        afterMutation = value;
+      },
       setReply(value: typeof reply) {
         reply = value;
       },
@@ -485,6 +491,170 @@ it("acknowledges a selected later page and restarts pagination at the committed 
     });
     await owner.loadMore();
     expect(owner.getSnapshot().rows).toHaveLength(220);
+  } finally {
+    await f.dispose();
+  }
+});
+
+async function completeBulkSelection(f: Awaited<ReturnType<typeof setup>>) {
+  await f.database
+    .sql(`DELETE FROM public.notifications WHERE recipient_id='${id(1)}';
+    INSERT INTO public.notifications(id,recipient_id,kind,parameters,created_at)
+    SELECT ('00000000-0000-4000-8000-'||lpad(n::text,12,'0'))::uuid,'${id(1)}','system','{"version":1}','2026-11-15T00:00:00.000Z' FROM generate_series(1000,1219)n;`);
+  const current = await f.connect(),
+    owner = current.owner();
+  await owner.refresh();
+  await owner.loadMore();
+  const inbox = await owner.loadMore();
+  expect(inbox.items).toHaveLength(220);
+  expect(inbox.nextAfter).toBeNull();
+  const commands = notificationReadBatchCommands(inbox, [
+    id(2900),
+    id(2901),
+    id(2902),
+  ]);
+  expect(commands.map((value) => value.targets.length)).toEqual([100, 100, 20]);
+  return { current, owner, commands };
+}
+it("marks 220 originally observed notifications across current-page restarts", async () => {
+  const f = await setup();
+  try {
+    const { current, owner, commands } = await completeBulkSelection(f);
+    const result = await owner.markMany(commands);
+    expect(result).toMatchObject({
+      succeeded: 220,
+      changed: 220,
+      failed: 0,
+      uncertain: 0,
+    });
+    expect(result.items.map((item) => item.status)).toEqual([
+      "committed",
+      "committed",
+      "committed",
+    ]);
+    expect(f.calls).toEqual(commands);
+    expect(current.journal.read()).toEqual([]);
+    expect(owner.getSnapshot()).toMatchObject({
+      status: "ready",
+      inbox: { totalCount: 220, unreadCount: 0, scopeRevision: 3 },
+      unreadCount: 0,
+      bulk: null,
+    });
+    expect(owner.getSnapshot().rows).toHaveLength(100);
+    expect(
+      JSON.parse(
+        await f.database.sql(`SELECT jsonb_build_array(
+      (SELECT count(*) FROM public.notifications WHERE recipient_id='${id(1)}' AND read_at IS NOT NULL),
+      (SELECT count(*) FROM public.notifications WHERE recipient_id='${id(6)}' AND read_at IS NULL),
+      (SELECT count(*) FROM public.mutation_receipts));`),
+      ),
+    ).toEqual([220, 1, 3]);
+  } finally {
+    await f.dispose();
+  }
+});
+it("retains ordered uncertain, conflicting and committed original batches without acknowledging a later arrival", async () => {
+  const f = await setup();
+  try {
+    const { current, owner, commands } = await completeBulkSelection(f);
+    f.setReply("lost");
+    f.setAfterMutation(async () => {
+      f.setAfterMutation(undefined);
+      await f.database
+        .sql(`UPDATE public.notifications SET version=version+1 WHERE id='${id(1100)}';
+        INSERT INTO public.notifications(id,recipient_id,kind,parameters) VALUES('${id(9999)}','${id(1)}','system','{"version":1}');
+        SELECT eb_private.fn_invitation_preferences_changed('${id(1)}','${id(2999)}');`);
+    });
+    const result = await owner.markMany(commands);
+    expect(result).toMatchObject({
+      succeeded: 20,
+      changed: 20,
+      failed: 100,
+      uncertain: 100,
+    });
+    expect(result.items.map((item) => item.status)).toEqual([
+      "uncertain",
+      "failed",
+      "committed",
+    ]);
+    expect(result.items.map((item) => item.command)).toEqual(commands);
+    expect(f.calls).toEqual(commands);
+    expect(current.journal.read()).toEqual([commands[0]]);
+    expect(owner.getSnapshot()).toMatchObject({
+      status: "ready",
+      inbox: { totalCount: 221, unreadCount: 101, scopeRevision: 3 },
+      unreadCount: 101,
+      bulk: null,
+    });
+    expect(
+      JSON.parse(
+        await f.database.sql(`SELECT jsonb_build_array(
+      (SELECT count(*) FROM public.notifications WHERE recipient_id='${id(1)}' AND read_at IS NOT NULL),
+      (SELECT read_at FROM public.notifications WHERE id='${id(1100)}'),
+      (SELECT read_at FROM public.notifications WHERE id='${id(9999)}'),
+      (SELECT count(*) FROM public.mutation_receipts));`),
+      ),
+    ).toEqual([120, null, null, 2]);
+    const before = await f.state(),
+      original = notificationReadReceiptSchema.parse(
+        JSON.parse(
+          await f.database.sql(
+            `SELECT result FROM public.mutation_receipts WHERE request_id='${id(2900)}';`,
+          ),
+        ),
+      );
+    const replay = await owner.retry(id(2900));
+    expect(replay).toEqual(original);
+    expect(replay).toMatchObject({ changedCount: 100, scopeRevision: 1 });
+    expect(await f.state()).toEqual(before);
+    expect(f.calls).toEqual([...commands, commands[0]]);
+    expect(current.journal.read()).toEqual([]);
+    expect(owner.getSnapshot()).toMatchObject({
+      inbox: { totalCount: 221, unreadCount: 101, scopeRevision: 3 },
+      pending: [],
+    });
+  } finally {
+    await f.dispose();
+  }
+});
+it("stops undispatched original batches after current authentication is lost", async () => {
+  const f = await setup();
+  try {
+    const { current, owner, commands } = await completeBulkSelection(f);
+    f.setAfterMutation(async () => {
+      f.setAfterMutation(undefined);
+      await f.database.sql(
+        `DELETE FROM auth.sessions WHERE user_id='${id(1)}';`,
+      );
+    });
+    const result = await owner.markMany(commands);
+    expect(result).toMatchObject({
+      succeeded: 100,
+      changed: 100,
+      failed: 120,
+      uncertain: 0,
+    });
+    expect(result.items).toMatchObject([
+      { status: "committed" },
+      { status: "failed", error: { code: "unauthenticated" } },
+      { status: "failed", error: { code: "cancelled" } },
+    ]);
+    expect(f.calls).toEqual(commands.slice(0, 2));
+    expect(current.journal.read()).toEqual([]);
+    expect(owner.getSnapshot()).toMatchObject({
+      status: "denied",
+      inbox: null,
+      rows: [],
+      bulk: null,
+      pending: [],
+    });
+    expect(
+      JSON.parse(
+        await f.database.sql(`SELECT jsonb_build_array(
+      (SELECT count(*) FROM public.notifications WHERE recipient_id='${id(1)}' AND read_at IS NOT NULL),
+      (SELECT count(*) FROM public.mutation_receipts));`),
+      ),
+    ).toEqual([100, 1]);
   } finally {
     await f.dispose();
   }

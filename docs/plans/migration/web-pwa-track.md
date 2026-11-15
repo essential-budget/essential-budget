@@ -1,5 +1,16 @@
 # Website and PWA execution track
 
+The [captured notification batch dependency](evidence/07.1-notification-read-bulk.md) now preserves
+original unread ID/version selections across bounded sequential commands and current-page restarts.
+Ordered results distinguish committed, failed and uncertain targets; explicit recovery never adds
+later arrivals. **74 SQL cases/three files**, **2,536 platform cases/179 files**, **3,929 units/294
+files**, **320 pure files at per-file four-metric 100%**, **162 components**, seventeen static/build
+tasks and twenty mutation smoke cases pass. D1789 closes after explicit reservation narrowing,
+with the failed type graph retained. Frontend **0.0.143**, both schemas **0188** and backup content 3
+remain unchanged. **07.1 remains active** for retained notification UI/browser composition, delivery
+and remaining identity lifecycle. No whole acceptance row advances. Website/PWA retains priority;
+GCP and deferred desktop remain nonblocking.
+
 The [scoped notification read-action dependency](evidence/07.1-notification-read-state.md) now owns exact-version
 optimistic display, durable original recovery and current paginated reconciliation. **71 SQL
 cases/three files**, **2,518 platform cases/178 files**, **3,892 units/293 files**, **319 pure files

@@ -24673,3 +24673,13 @@ both runtime findings. Clearing a ready inbox now enters loading, and only expli
 the view open. All 40 owner cases and the repeated 71 SQL cases pass, followed by the full gate.
 Original preparation evidence, owner/test sources, first failed graph and expanded two-failure graph
 remain under `.local/notification-read-state/`. See [executed evidence](../plans/migration/evidence/07.1-notification-read-state.md).
+
+## D1789 — Notification batch reservation fails strict type narrowing
+
+The first captured notification batch owner graph passes formatting, then strict TypeScript checking reports four narrowing errors around the mutable batch reservation. Two target callbacks lose the batch presence refinement; the post-recovery reentrant reservation check is incorrectly narrowed to never. No platform test executes. Preserve the original owner and failed graph, then use explicit reservation snapshots and an accessor for the state that recovery subscribers may synchronously change; retain the reentrant admission check and its test.
+
+Resolved 2026-11-15. Explicit local reservation snapshots preserve callback refinements, and a typed
+accessor reads state after synchronous recovery subscribers may admit a newer batch. No casts,
+non-null assertions or removed reentrancy checks are used. Strict types, all 58 focused owner cases,
+74 SQL cases and the full platform/coverage gate pass. The original owner and failed type graph remain
+under `.local/notification-read-bulk/`. See [executed evidence](../plans/migration/evidence/07.1-notification-read-bulk.md).

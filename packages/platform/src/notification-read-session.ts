@@ -2,6 +2,8 @@ import {
   countSchema,
   notificationReadCommandSchema,
   notificationReadReceiptSchema,
+  notificationReadBatchSchema,
+  notificationReadBatchResult,
   matchesNotificationReadReceipt,
   notificationReadSelectionError,
   optimisticNotificationReads,
@@ -11,6 +13,8 @@ import {
   type NotificationInboxSnapshot,
   type NotificationReadCommand,
   type NotificationReadReceipt,
+  type NotificationReadBatch,
+  type NotificationReadBatchResult,
   type SessionContext,
 } from "@essential-budget/core";
 import {
@@ -39,6 +43,14 @@ type Reading = {
   kind: "refresh" | "more";
   epoch: symbol;
   promise: Promise<NotificationInboxSnapshot>;
+};
+type Batch = {
+  key: string;
+  commands: Readonly<NotificationReadBatch>;
+  targets: ReadonlySet<string>;
+  requestIds: ReadonlySet<string>;
+  completed: number;
+  promise: Promise<Readonly<NotificationReadBatchResult>>;
 };
 
 /** Original receipts acknowledge intent; fresh paginated reads establish current personal state. */
@@ -86,6 +98,10 @@ export function createNotificationReadSession(input: {
   let minimumRevision = 0,
     epoch = Symbol();
   let reading: Reading | undefined;
+  let batch: Batch | undefined;
+  function currentBatch() {
+    return batch;
+  }
   function active() {
     if (closed) throw platformError("cancelled");
   }
@@ -154,6 +170,13 @@ export function createNotificationReadSession(input: {
         ),
       ),
       conflicts: Object.freeze([...conflicts.values()]),
+      bulk: batch
+        ? Object.freeze({
+            totalBatches: batch.commands.length,
+            completedBatches: batch.completed,
+            targetCount: batch.targets.size,
+          })
+        : null,
       refreshing: reading !== undefined,
       refreshRequired,
       recoveryError,
@@ -376,7 +399,10 @@ export function createNotificationReadSession(input: {
     active();
     if (recoveryError) throw platformError("retry_later");
   }
-  function markRead(raw: unknown): Promise<NotificationReadReceipt> {
+  function submit(
+    raw: unknown,
+    admitted?: Batch,
+  ): Promise<NotificationReadReceipt> {
     try {
       recoverBeforeWrite();
       const parsed = notificationReadCommandSchema.safeParse(raw);
@@ -396,9 +422,32 @@ export function createNotificationReadSession(input: {
           )
         );
       }
-      const selectionError = notificationReadSelectionError(inbox, command);
-      if (selectionError)
-        throw platformError(selectionError, command.requestId);
+      if (admitted) {
+        const original = admitted.commands.find(
+          (value) => value.requestId === command.requestId,
+        );
+        if (
+          admitted !== batch ||
+          !original ||
+          JSON.stringify(original) !== JSON.stringify(command)
+        )
+          throw platformError("invalid_input");
+        // Admission binds the original observed selection. Each RPC independently
+        // checks current ownership and versions after earlier receipts restart pages.
+      } else {
+        const reserved = batch;
+        if (
+          reserved &&
+          (reserved.requestIds.has(command.requestId) ||
+            command.targets.some((target) =>
+              reserved.targets.has(target.notificationId),
+            ))
+        )
+          throw platformError("retry_later");
+        const selectionError = notificationReadSelectionError(inbox, command);
+        if (selectionError)
+          throw platformError(selectionError, command.requestId);
+      }
       if (
         [...pending.values()].some((entry) =>
           entry.command.targets.some((target) =>
@@ -428,6 +477,102 @@ export function createNotificationReadSession(input: {
       return Promise.reject(failure);
     }
   }
+  function markMany(
+    raw: unknown,
+  ): Promise<Readonly<NotificationReadBatchResult>> {
+    try {
+      active();
+      const parsed = notificationReadBatchSchema.safeParse(raw);
+      if (!parsed.success) throw platformError("invalid_input");
+      const commands = parseFrozenOccurrenceValue(
+          notificationReadBatchSchema,
+          parsed.data,
+        ),
+        key = JSON.stringify(commands);
+      if (batch) {
+        if (batch.key !== key) throw platformError("retry_later");
+        return batch.promise;
+      }
+      if (commands.length === 0)
+        return Promise.resolve(
+          notificationReadBatchResult([], [], context.userId),
+        );
+      recoverBeforeWrite();
+      const newer = currentBatch();
+      if (newer) {
+        if (newer.key !== key) throw platformError("retry_later");
+        return newer.promise;
+      }
+      const targets = new Set(
+        commands.flatMap((command) =>
+          command.targets.map((target) => target.notificationId),
+        ),
+      );
+      for (const command of commands) {
+        const selectionError = notificationReadSelectionError(inbox, command);
+        if (selectionError)
+          throw platformError(selectionError, command.requestId);
+        if (pending.has(command.requestId)) throw platformError("retry_later");
+      }
+      if (
+        [...pending.values()].some((entry) =>
+          entry.command.targets.some((target) =>
+            targets.has(target.notificationId),
+          ),
+        )
+      )
+        throw platformError("retry_later");
+      const promise = Promise.resolve()
+        .then(async () => {
+          const settlements: PromiseSettledResult<unknown>[] = [];
+          let stopped = false;
+          for (const command of commands) {
+            try {
+              if (stopped || closed)
+                throw platformError("cancelled", command.requestId);
+              const value = await submit(command, operation);
+              settlements.push({ status: "fulfilled", value });
+            } catch (reason) {
+              settlements.push({ status: "rejected", reason });
+              const error = platformErrorSchema.safeParse(reason);
+              if (
+                error.success &&
+                ["unauthenticated", "membership_required"].includes(
+                  error.data.code,
+                )
+              )
+                stopped = true;
+            }
+            operation.completed += 1;
+            if (!closed && batch === operation) publish();
+          }
+          return notificationReadBatchResult(
+            commands,
+            settlements,
+            context.userId,
+          );
+        })
+        .finally(() => {
+          if (batch === operation) {
+            batch = undefined;
+            if (!closed) publish();
+          }
+        });
+      const operation: Batch = {
+        key,
+        commands,
+        targets,
+        requestIds: new Set(commands.map((command) => command.requestId)),
+        completed: 0,
+        promise,
+      };
+      batch = operation;
+      publish();
+      return promise;
+    } catch (failure) {
+      return Promise.reject(failure);
+    }
+  }
   function close() {
     if (closed) return;
     viewing = false;
@@ -451,6 +596,7 @@ export function createNotificationReadSession(input: {
     cleanup.clear();
     conflicts.clear();
     reading = undefined;
+    batch = undefined;
     error = null;
     refreshError = null;
     recoveryError = false;
@@ -475,7 +621,8 @@ export function createNotificationReadSession(input: {
     },
     refresh: (revision = 0) => read("refresh", revision),
     loadMore: () => read("more"),
-    markRead,
+    markRead: (raw: unknown) => submit(raw),
+    markMany,
     recover() {
       active();
       recover();
@@ -488,7 +635,16 @@ export function createNotificationReadSession(input: {
         if (!parsed.success) throw platformError("invalid_input");
         const entry = pending.get(parsed.data);
         if (!entry) throw platformError("invalid_input");
-        return entry.promise ?? dispatch(entry);
+        if (entry.promise) return entry.promise;
+        const reserved = batch;
+        if (
+          reserved &&
+          entry.command.targets.some((target) =>
+            reserved.targets.has(target.notificationId),
+          )
+        )
+          throw platformError("retry_later");
+        return dispatch(entry);
       } catch (failure) {
         return Promise.reject(failure);
       }

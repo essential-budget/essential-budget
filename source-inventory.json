@@ -8098,5 +8098,17 @@
   "packages/platform/tests/notification-read-session.integration.test.ts": {
     "kind": "test",
     "reason": "Notification read-state owner admission, recovery, pagination and reentrant lifecycle boundaries."
+  },
+  "packages/core/src/notification-read-batch.ts": {
+    "kind": "pure",
+    "reason": "Complete original unread selection capture, bounded atomic batches and ordered exact partial outcome aggregation."
+  },
+  "packages/core/tests/notification-read-batch.unit.test.ts": {
+    "kind": "test",
+    "reason": "Notification bulk capture, immutable exact batches, receipt/error binding and aggregate failure boundaries."
+  },
+  "packages/platform/tests/notification-read-batch.integration.test.ts": {
+    "kind": "test",
+    "reason": "Captured notification bulk admission, bounded dispatch, ordered partial outcomes and lifetime/recovery boundaries."
   }
 }

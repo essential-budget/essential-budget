@@ -1,5 +1,14 @@
 # Database and platform data boundary
 
+## Captured notification read batches in 07.1
+
+The [captured batch contract](notification-inbox.md#captured-read-batches) validates a complete original
+selection and reserves its exact request IDs/targets before sequential atomic dispatch. Pagination
+restarts do not change original intent; each SQL call still checks current authority and versions.
+Ordered partial results preserve uncertainty and explicit recovery without acknowledging later
+arrivals. Closing and retiring the authenticated lifetime have distinct effects. See
+[executed evidence](../plans/migration/evidence/07.1-notification-read-bulk.md).
+
 ## Scoped notification read actions in 07.1
 
 The [scoped action contract](notification-inbox.md#scoped-read-actions) composes captured data/journal

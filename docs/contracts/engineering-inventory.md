@@ -1,5 +1,14 @@
 # Engineering inventory
 
+## Captured notification read batches in 07.1
+
+Three classified additions bring the inventory to 2,028 entries: one pure batch contract, its unit
+suite and a platform lifecycle suite. All existing classifications remain intact. Thirty-seven new
+units bring the total to 3,929 across 294 files; all 320 pure files meet four-metric per-file 100%.
+Eighteen new owner cases bring platform verification to 2,536 cases/179 files. Three actual SQL bulk
+scenarios extend the existing suite; 74 relevant SQL cases pass. No schema, dependency, frontend or
+backup-format change occurs. See [executed evidence](../plans/migration/evidence/07.1-notification-read-bulk.md).
+
 ## Scoped notification read actions in 07.1
 
 Five classified additions bring the inventory to 2,025 entries: a pure selection/presentation module,

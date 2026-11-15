@@ -1,5 +1,39 @@
 # Migration session checkpoint
 
+## 07.1 captured notification read batches verified; browser composition next (2026-11-15)
+
+Based on `6497e005`, branch `feature/schedule-timing`. Exact original selections span bounded atomic
+commands without a total history quota. The scoped owner reserves all original targets/request IDs,
+dispatches sequentially and preserves ordered committed, failed and uncertain outcomes despite current
+page restarts. [Executed evidence](evidence/07.1-notification-read-bulk.md) records **74 SQL cases/three
+files**, 2,536 platform cases/179 files, 3,929 units/294 files, 320 pure files at four-metric per-file
+100%, 162 components/28 files, seventeen static/build tasks and twenty mutation smoke cases.
+D1789 closes with the original type failure retained. Next unused defect: **D1790**.
+Frontend **0.0.143**, both schemas **0188** and backup content 3 remain unchanged.
+
+**Exact next action:** compose the existing notification read owner into the authenticated browser
+lifetime with durable project/instance/user recovery and observed personal revision refreshes.
+Preserve independent invitation consent and current budget access. Then mount the retained notification
+page and bell surface, with translated loading/error/empty states, current pagination, exact mark-one
+and captured mark-all actions, ordered partial results and explicit original recovery. Reuse the current
+invitation response owner for actions; notification history never grants current financial access.
+Inspect retained compact/expanded layouts and synthesized update behavior read-only. Update notices
+remain unread until application of the update and never enter persisted read batches. Verify browser
+lifetime, realtime/reconnect, navigation, failure and replacement recovery with relevant components,
+actual SQL and browser journeys. Advance the frontend version for shipped UI. Continue delivery and
+remaining identity lifecycle after each verified dependency; no renewed authorization is needed.
+
+The complete capture helper requires a consistent finished traversal. Later arrivals or changed
+versions cannot silently expand/rebase a command. At most 100 targets belong to one atomic request;
+there is no total history quota. Confirmed authority loss stops later dispatch, while close preserves
+admitted work without reopening history. Disposal cancels unstarted requests and preserves dispatched
+uncertainty. Current SQL ownership/version checks remain authoritative for every command.
+
+Private evidence: `.local/notification-read-bulk/`. Complete exact final binding and local commit,
+retire completed controllers and continue directly. Keep website/PWA priority, retained encrypted
+backups after live budget deletion and nonblocking GCP/deferred desktop status. No whole acceptance
+row advances.
+
 ## 07.1 scoped notification read actions verified; captured bulk selections next (2026-11-15)
 
 Based on `4e044262`, branch `feature/schedule-timing`. The owner captures effects/lifetime and

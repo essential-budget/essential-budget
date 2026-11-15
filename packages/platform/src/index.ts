@@ -996,3 +996,8 @@ export {
   createNotificationReadSession,
   type NotificationReadSession,
 } from "./notification-read-session.js";
+export {
+  notificationReadBatchCommands,
+  NOTIFICATION_READ_BATCH_LIMIT,
+  type NotificationReadBatchResult,
+} from "@essential-budget/core";
