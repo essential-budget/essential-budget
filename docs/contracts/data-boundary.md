@@ -1,5 +1,15 @@
 # Database and platform data boundary
 
+## Transient invitation token boundary in 07.1
+
+Strict copied-link validation reuses the canonical token schema. The shared digest is standard
+SHA-256 of canonical token text's UTF-8 bytes; the browser generator captures its CSPRNG and returns
+transient token/digest strings from 32 random bytes. Owned byte buffers are cleared, while immutable
+string lifetime remains the caller's responsibility. Existing SQL/receipt/journal boundaries receive
+only the digest command. No account or redemption effect is added. See
+[the token contract](instance-invitations.md#token-generation-and-digest-protocol) and
+[executed evidence](../plans/migration/evidence/07.1-instance-invitation-token.md).
+
 ## Instance invitation platform in 07.1
 
 The hosted `instance-invitation.mutate` operation uses the existing authenticated transport and strict

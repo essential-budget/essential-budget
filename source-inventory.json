@@ -8230,5 +8230,29 @@
   "scripts/tests/instance-invitation-platform.database.test.ts": {
     "kind": "test",
     "reason": "Real disposable SQL and shared adapter/journal replay, receipt loss and current-authority verification."
+  },
+  "packages/core/src/instance-invitation-token.ts": {
+    "kind": "pure",
+    "reason": "Canonical transient invitation token/material schemas; unit-only per-file coverage."
+  },
+  "packages/core/tests/instance-invitation-token.unit.test.ts": {
+    "kind": "test",
+    "reason": "Canonical invitation token and strict transient material shape cases."
+  },
+  "packages/platform/src/instance-invitation-digest.ts": {
+    "kind": "pure",
+    "reason": "Explicit canonical token validation and deterministic standard SHA-256 digest; unit-only per-file coverage."
+  },
+  "packages/platform/tests/instance-invitation-digest.unit.test.ts": {
+    "kind": "test",
+    "reason": "Independent fixed invitation token digest vectors and redacted invalid-input boundaries."
+  },
+  "packages/platform/src/browser-instance-invitation-tokens.ts": {
+    "kind": "effect",
+    "reason": "Captured browser CSPRNG with transient token material, cancellation and owned buffer cleanup."
+  },
+  "packages/platform/tests/browser-instance-invitation-tokens.integration.test.ts": {
+    "kind": "test",
+    "reason": "Actual CSPRNG and injected random failure, cancellation, captured-port and buffer cleanup cases."
   }
 }

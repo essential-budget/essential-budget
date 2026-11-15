@@ -376,3 +376,5 @@ export {
 } from "./hosted-invitation-link.js";
 
 export * from "./instance-invitation-commands.js";
+
+export * from "./instance-invitation-token.js";

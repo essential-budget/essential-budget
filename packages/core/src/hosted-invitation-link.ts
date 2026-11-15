@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { instanceInvitationTokenSchema } from "./instance-invitation-token.js";
 import { DomainError, uuidSchema } from "./primitives.js";
 import { connectionLink, hostedConnectionSchema } from "./hosted-connection.js";
 
@@ -7,7 +8,7 @@ export const hostedInvitationLinkSchema = z.strictObject({
   version: z.literal(1),
   connection: hostedConnectionSchema,
   invitationId: uuidSchema,
-  token: z.string().regex(/^[a-f0-9]{64}$/),
+  token: instanceInvitationTokenSchema,
 });
 export type HostedInvitationLink = z.infer<typeof hostedInvitationLinkSchema>;
 

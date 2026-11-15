@@ -1031,3 +1031,11 @@ export {
   createBrowserInstanceInvitationJournal,
   type InstanceInvitationJournal,
 } from "./instance-invitation-journal.js";
+
+export { instanceInvitationTokenDigest } from "./instance-invitation-digest.js";
+export { createBrowserInstanceInvitationTokens } from "./browser-instance-invitation-tokens.js";
+export {
+  instanceInvitationTokenSchema,
+  instanceInvitationTokenMaterialSchema,
+  type InstanceInvitationTokenMaterial,
+} from "@essential-budget/core";

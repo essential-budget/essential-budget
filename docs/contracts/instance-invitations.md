@@ -1,16 +1,16 @@
 # Copied instance invitations
 
 Status: the portable link and transactional issuance/revocation contracts are verified in 07.1.
-Transport and original-intent journaling are also verified. Scoped command ownership, transient token
-generation, single-use redemption, Auth password setup, mounted join UI and hosted acceptance remain
-required. Existing named budget
-invitations are separate; a budget owner cannot administer unrelated instance identities.
+Transport, original-intent journaling and transient token generation/digests are also verified.
+Current discovery, scoped command ownership, single-use redemption, Auth password setup, mounted join
+UI and hosted acceptance remain required. Named budget invitations are separate; a budget owner cannot
+administer unrelated instance identities.
 
 ## Transient link material
 
 `hostedInvitationLinkSchema` requires protocol version 1, the existing strict public connection
-metadata, an invitation UUID and a canonical 64-character lowercase hexadecimal token. The eventual
-issuer must generate the token from 32 cryptographically random bytes; validation of its shape does
+metadata, an invitation UUID and a canonical 64-character lowercase hexadecimal token. The browser token
+capability generates it from 32 cryptographically random bytes; validation of its shape alone does
 not establish entropy or authority. No password, email, requested role, client expiry or server key
 belongs in this payload. Server state must establish current expiry, single use, revocation and scope.
 
@@ -106,3 +106,33 @@ revocation does not prevent a current administrator from retrieving the original
 receipt, and that replay does not restore the link. A confirmed historical result must be presented
 separately from current usability. Scoped command ownership and current-state discovery remain required.
 See [executed platform evidence](../plans/migration/evidence/07.1-instance-invitation-platform.md).
+
+## Token generation and digest protocol
+
+`instanceInvitationTokenSchema` owns the canonical lowercase 64-character hexadecimal shape and is
+reused by copied-link validation. `instanceInvitationTokenMaterialSchema` validates only the strict
+transient `{ token, tokenDigest }` shape. It does not establish entropy, authority or correspondence
+between arbitrary externally supplied fields. Material belongs only in the active owner, never in
+remembered connections, durable command journals, logs or receipts.
+
+`instanceInvitationTokenDigest` validates the token and calculates lowercase hexadecimal SHA-256 of
+exactly its UTF-8 text. Protocol version 1 includes no prefix, JSON encoding, newline, normalization
+or hex decoding. Fixed independent vectors define this boundary for issuance and eventual redemption.
+The existing cryptographic dependency supplies SHA-256 and hex encoding; there is no new library or
+custom primitive. Invalid input returns a generic error with no source or cause. The helper clears
+its own temporary UTF-8 bytes after hashing.
+
+`createBrowserInstanceInvitationTokens` captures the browser CSPRNG method with its receiver and
+returns a synchronous `generate(signal)` capability. Each explicit call requests one fresh 32-byte
+buffer, formats the token and computes its digest. Pre-canceled work performs no random operation.
+Reentrant cancellation or provider failure returns only canceled/unavailable status and clears the
+owned random buffer. Success also clears that buffer before returning detached transient strings.
+Missing randomness fails closed; no fallback or automatic generation/reissue is added. The factory
+retains no token state between calls and performs no network, account or storage operation.
+
+Clearing owned buffers does not guarantee erasure of immutable JavaScript strings or runtime/provider
+internal copies. The future scoped owner must drop transient material when its lifetime ends. The
+existing command journal still accepts only the digest/request identity for issuance. Actual SQL
+composition verifies generated digest storage and copied-link round trip without raw-token content
+in invitation rows, mutation receipts or that journal. This proves no redemption or mounted join.
+See [executed token evidence](../plans/migration/evidence/07.1-instance-invitation-token.md).

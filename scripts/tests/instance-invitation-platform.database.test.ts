@@ -1,3 +1,9 @@
+import { createBrowserInstanceInvitationTokens } from "../../packages/platform/src/browser-instance-invitation-tokens.js";
+import { instanceInvitationTokenDigest } from "../../packages/platform/src/instance-invitation-digest.js";
+import {
+  hostedInvitationLink,
+  parseHostedInvitationLink,
+} from "../../packages/core/src/hosted-invitation-link.js";
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { z } from "zod";
@@ -298,6 +304,54 @@ it("retains the original digest when another body reuses an already committed re
       requestId: issue.requestId,
     });
     expect(c.journal.read()).toEqual([issue]);
+    expect(await f.counts()).toEqual([1, 1, 1, 2]);
+  } finally {
+    await f.dispose();
+  }
+});
+
+it("issues a generated capability while persisting only its digest and public link metadata", async () => {
+  const f = await setup();
+  try {
+    const c = await f.connect(),
+      material = createBrowserInstanceInvitationTokens().generate(
+        new AbortController().signal,
+      );
+    const command = instanceInvitationCommandSchema.parse({
+      ...issue,
+      tokenDigest: material.tokenDigest,
+    });
+    c.journal.put(command);
+    const receipt = await c.data.mutateInstanceInvitation(c.context, command);
+    const connection = {
+      id: id(7000),
+      name: "Synthetic group",
+      projectReference: "a".repeat(20),
+      publishableKey: "sb_publishable_" + "p".repeat(32),
+    };
+    const link = hostedInvitationLink(
+      {
+        version: 1,
+        connection,
+        invitationId: receipt.invitationId,
+        token: material.token,
+      },
+      "https://budget.example.invalid",
+    );
+    const parsed = parseHostedInvitationLink(link);
+    expect(instanceInvitationTokenDigest(parsed.token)).toBe(
+      material.tokenDigest,
+    );
+    expect(parsed.invitationId).toBe(receipt.invitationId);
+    expect(c.journal.read()).toEqual([command]);
+    expect(f.storage.getItem(f.storage.key(0)!)!).not.toContain(material.token);
+    expect(
+      await f.database.sql("SELECT token_digest FROM public.invitations;"),
+    ).toBe(material.tokenDigest);
+    const persisted = await f.database.sql(
+      "SELECT jsonb_build_array((SELECT jsonb_agg(to_jsonb(i)) FROM public.invitations i),(SELECT jsonb_agg(to_jsonb(r)) FROM public.mutation_receipts r))::text;",
+    );
+    expect(persisted).not.toContain(material.token);
     expect(await f.counts()).toEqual([1, 1, 1, 2]);
   } finally {
     await f.dispose();

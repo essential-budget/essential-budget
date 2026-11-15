@@ -1,5 +1,40 @@
 # Migration session checkpoint
 
+## 07.1 transient invitation tokens verified; current administrator discovery next (2026-11-15)
+
+Based on `91c10fd6`, branch `feature/schedule-timing`. Canonical token validation is shared by copied
+links and the standard SHA-256 helper. Protocol v1 hashes exactly the 64-character lowercase hex
+token's UTF-8 text, with no JSON, prefix, newline, trimming or hex decoding. The browser factory
+captures the CSPRNG method, requests 32 fresh bytes per explicit call, checks cancellation and clears
+owned temporary bytes on success/failure. Returned strings remain the caller's transient responsibility.
+[Executed evidence](evidence/07.1-instance-invitation-token.md) records 95 focused units, 37 focused
+platform cases, nine SQL recovery cases, 4,067 units/298 files, 324 pure files at four-metric per-file
+100%, 2,620 platform cases/184 files, 223 components, seventeen static/build tasks and twenty mutation
+smoke cases. D1819 closes with the original failed type graph. Next unused: D1820. Frontend 0.0.144,
+hosted schema 0189, local schema 0188, backup content 3.
+
+**Exact next action:** finish final formatting/root checks, source/privacy/link/artifact bindings and
+the verified local commit, then add the current administrator invitation reader. Current lifecycle
+state is required before command ownership can reconcile historical receipts and offer meaningful
+revocation/reissue. Inspect existing hosted paging, personal revision and identity-lock contracts;
+return no digest or raw capability. Require a current active instance administrator, bind replies to
+actor/instance and exact cursor/revision, use bounded pages without a total-history quota, and test
+revocation/session/role loss plus consistent traversal. Preserve expired and terminal history as data;
+current server admission remains authoritative for usability.
+
+Then compose scoped issue/revoke ownership using the verified generator, transport and digest-only
+journal. Capture effects and context; persist original digest intent before dispatch; preserve exact
+explicit recovery. A lost raw token requires resolving the original result followed by explicit
+revocation/reissue, never implicit replacement. Retire transient strings with the owning lifetime;
+buffer clearing does not promise to erase immutable strings or all runtime copies.
+
+Continue protected single-use Auth admission/password setup with durable reconciliation and current
+issuer/expiry/revocation/scope checks. Link possession cannot reset an existing account's credentials.
+Mount explicit group consent and fragment capture/clearing, optional email under the same authority,
+member reset, management-authority owner recovery and Personal/Shared transitions. Keep website/PWA
+priority, retained encrypted backups after live deletion and nonblocking GCP/deferred desktop.
+Private evidence: `.local/instance-invitation-token/`; retire one-shot controllers after commit.
+
 ## 07.1 instance invitation platform verified; transient issuance ownership next (2026-11-15)
 
 Based on `5ef1b357`, branch `feature/schedule-timing`. The hosted DataAdapter method correlates

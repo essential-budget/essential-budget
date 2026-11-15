@@ -113,6 +113,7 @@ using current public connection metadata and origin rules. Generic failures omit
 material; connection-only storage rejects invitation fields. This performs no account creation,
 membership grant or redemption. The [instance command transaction](instance-invitations.md#transactional-issuance-and-revocation)
 now enforces current administration for issuance and revocation, including retries. The hosted
-platform transport and digest-only original-intent journal are verified; scoped command ownership,
-exact single-use admission, protected Auth password setup and reset/recovery remain required.
+platform transport, digest-only original-intent journal and transient CSPRNG/digest boundary are
+verified. Current discovery, scoped command ownership, exact single-use admission, protected Auth
+password setup and reset/recovery remain required.
 See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-link.md).

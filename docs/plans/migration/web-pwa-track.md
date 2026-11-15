@@ -1,5 +1,17 @@
 # Website and PWA execution track
 
+The [transient invitation token dependency](evidence/07.1-instance-invitation-token.md) now shares
+canonical validation and the exact standard SHA-256 digest boundary with copied links and browser
+CSPRNG generation. Each explicit generation uses 32 fresh random bytes, clears owned temporary
+buffers and returns only transient material. **95 focused units**, **37 focused platform cases**,
+**nine SQL recovery cases**, **4,067 units/298 files**, **324 pure files at per-file four-metric 100%**,
+**2,620 platform cases/184 files**, **223 components/31 files**, seventeen static/build tasks and twenty
+mutation smoke cases pass. D1819 closes with the original type failure retained. Frontend **0.0.144**,
+hosted schema **0189**, local schema **0188** and backup content 3 remain unchanged. **07.1 stays
+active** for current invitation discovery, scoped command ownership/composition, protected single-use
+admission/password setup, mounted consent, optional email, reset/recovery and Personal/Shared work.
+Website/PWA keeps priority; GCP/deferred desktop remain nonblocking.
+
 The [instance invitation platform dependency](evidence/07.1-instance-invitation-platform.md)
 now exposes hosted issue/revoke transport with exact actor/instance receipt correlation and a scoped
 original-intent journal. Digest-only recovery survives reload without automatic retry or token

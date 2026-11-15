@@ -1,5 +1,16 @@
 # Engineering inventory
 
+## Invitation token cryptography in 07.1
+
+Six append-only classifications bring the inventory to 2,064 entries: two pure token/schema and
+digest modules, one effectful browser CSPRNG capability and three verification files. The existing
+reviewed cryptographic dependency supplies standard SHA-256 and hex encoding. Thirty-eight new units
+bring full verification to 4,067 cases/298 files and 324 pure TypeScript files at per-file 100%
+statements, branches, functions and lines. Nine new platform cases bring full verification to 2,620
+cases/184 files. The existing SQL recovery suite adds generated-token issuance. No dependency,
+frontend, schema or backup-format change occurs. See
+[executed evidence](../plans/migration/evidence/07.1-instance-invitation-token.md).
+
 ## Instance invitation platform in 07.1
 
 Five append-only classifications bring the source inventory to 2,058 entries: one effectful browser

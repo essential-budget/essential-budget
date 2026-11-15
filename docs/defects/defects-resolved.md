@@ -24871,3 +24871,19 @@ pass, followed by full coverage, static/build/component, platform and mutation s
 original missing-map fixture and failed type graph remain under `.local/instance-invitation-platform/`.
 No production behavior, refusal assertion, type rule or deadline was relaxed. See
 [executed evidence](../plans/migration/evidence/07.1-instance-invitation-platform.md).
+
+## D1819: Invitation token effect names an unavailable DOM-only Crypto type
+
+The first token graph passes formatting, then platform types reject the global
+Crypto interface, which is unavailable in the existing cross-runtime compilation
+environment. Preserve the original source and failed graph under
+`.local/instance-invitation-token/`. Type the narrow provider from the already
+supported globalThis.crypto value rather than broadening compiler libraries or
+adding a dependency, then rerun strict types and the focused tests. No tests ran.
+
+Resolved D1819 on 2026-11-15. The narrow provider type now derives from the existing global runtime
+crypto value. Strict types, 95 focused units, 37 platform cases and nine SQL recovery cases pass,
+followed by full coverage, static/build/component, platform and smoke verification. No runtime
+randomness behavior, compiler library, dependency, refusal or deadline changed. The original source
+and failed graph remain under `.local/instance-invitation-token/`. See
+[executed evidence](../plans/migration/evidence/07.1-instance-invitation-token.md).
