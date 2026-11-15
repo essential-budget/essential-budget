@@ -1,5 +1,15 @@
 # Engineering inventory
 
+## Instance invitation platform in 07.1
+
+Five append-only classifications bring the source inventory to 2,058 entries: one effectful browser
+journal, its synthetic fixture, two platform suites and an actual SQL composition suite. The existing
+pure operation/destination policies gain the explicit hosted RPC. All 4,029 units/296 files cover the
+unchanged 322-file pure scope at per-file 100% statements, branches, functions and lines. Eighteen
+adapter and 28 journal cases bring full platform verification to 2,611 cases/183 files. No dependency,
+frontend, SQL or backup-format change occurs. See
+[executed evidence](../plans/migration/evidence/07.1-instance-invitation-platform.md).
+
 ## Instance invitation commands in 07.1
 
 Four append-only classifications bring the source inventory to 2,053 entries: the pure core

@@ -142,3 +142,13 @@ it("classifies job reads separately from cancellable/replayable mutations", () =
   expect(isDataMutation("job.mutate")).toBe(true);
   expect(isDataMutation("search.mutate")).toBe(true);
 });
+
+it("classifies instance invitation commands as explicit mutations", () => {
+  expect(dataOperationSchema.parse("instance-invitation.mutate")).toBe(
+    "instance-invitation.mutate",
+  );
+  expect(isDataMutation("instance-invitation.mutate")).toBe(true);
+  expect(
+    dataOperationSchema.safeParse("fn_instance_invitation_mutate").success,
+  ).toBe(false);
+});

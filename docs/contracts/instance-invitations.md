@@ -1,8 +1,9 @@
 # Copied instance invitations
 
 Status: the portable link and transactional issuance/revocation contracts are verified in 07.1.
-Platform recovery, single-use redemption, Auth password setup, mounted join UI and hosted acceptance
-remain required. Existing named budget
+Transport and original-intent journaling are also verified. Scoped command ownership, transient token
+generation, single-use redemption, Auth password setup, mounted join UI and hosted acceptance remain
+required. Existing named budget
 invitations are separate; a budget owner cannot administer unrelated instance identities.
 
 ## Transient link material
@@ -74,3 +75,34 @@ receipts are historical confirmation, not proof of current permission or a curre
 The command layer does not generate randomness, persist raw tokens, create Auth accounts or redeem
 links. Platform recovery and the protected admission coordinator remain required. See
 [executed command evidence](../plans/migration/evidence/07.1-instance-invitation-commands.md).
+
+## Platform transport and original intent
+
+`DataAdapter.mutateInstanceInvitation` exposes the named `instance-invitation.mutate` operation through
+the existing authenticated hosted transport and fixed RPC mapping. Commands validate before dispatch;
+receipts validate and correlate to the selected actor and instance before confirmation. A malformed,
+private, wrong-instance or mismatched receipt after dispatch remains `transport_outcome_unknown` with
+the original request ID. Timeout or lifetime cancellation after dispatch also retains uncertainty.
+Pre-dispatch cancellation stays canceled. Existing timer, slot and abort cleanup remain in force.
+Database refusals preserve their specific error codes. Local and deferred native-hosted paths refuse
+this operation before credentials or IPC; this dependency adds no native runtime support.
+
+`createBrowserInstanceInvitationJournal` captures a validated project/instance/user namespace. It
+survives connection-generation changes and reloads while isolating other projects, instances, users
+and recovery kinds. Issue entries retain only command/request identity and the digest; revoke entries
+retain only command/request identity, invitation ID and expected version. Strict parsing refuses raw
+tokens, passwords, authority fields and receipt contents. JSON/schema failures become generic errors
+without the source or parser exception. Corrupt records stay available for explicit recovery review.
+A 4,096-character bound applies per entry, without a total-record quota.
+
+Exact duplicate persistence is idempotent. A changed body cannot replace existing intent under the
+same request. Reads return detached commands and key identity must match the command. Removal requires
+an explicit valid request ID. Storage failures propagate without deleting original intent. The journal
+performs no automatic retry, account grant, raw-token reconstruction or token replacement.
+
+Actual SQL/adapter/journal verification confirms lost issue and revoke receipts across reloads,
+wrong-instance response rejection and current role/membership/session/soft-delete refusal. A later
+revocation does not prevent a current administrator from retrieving the original historical issue
+receipt, and that replay does not restore the link. A confirmed historical result must be presented
+separately from current usability. Scoped command ownership and current-state discovery remain required.
+See [executed platform evidence](../plans/migration/evidence/07.1-instance-invitation-platform.md).

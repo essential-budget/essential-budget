@@ -24855,3 +24855,19 @@ the existing exact error; transaction source is unchanged across the 67/69 failu
 logs and exact exits remain under `.local/instance-invitation-commands/`. No refusal, state assertion,
 deadline or authorization rule was weakened. D1817 closes after the missing SQL effect classification
 passes the complete source/static graph without changing the migration or previous inventory entries.
+
+## D1818: Shared SQL adapter fixture omits the new instance invitation operation
+
+The first platform graph passes formatting and four type/build tasks, then root
+TypeScript rejects the exhaustive synthetic SQL RPC map because it omits the new
+instance-invitation.mutate operation. Preserve the failed graph and original fixture
+under `.local/instance-invitation-platform/`. Add the exact new RPC mapping, retain
+strict indexed operation typing, and rerun the focused graph including actual SQL
+conformance and the dedicated invitation recovery cases. No tests ran in that graph.
+
+Resolved D1818 on 2026-11-15. The fixture now maps the named operation to the existing authoritative
+RPC. Corrected strict types, thirteen focused units, 46 platform cases and eighty actual SQL cases
+pass, followed by full coverage, static/build/component, platform and mutation smoke gates. The
+original missing-map fixture and failed type graph remain under `.local/instance-invitation-platform/`.
+No production behavior, refusal assertion, type rule or deadline was relaxed. See
+[executed evidence](../plans/migration/evidence/07.1-instance-invitation-platform.md).

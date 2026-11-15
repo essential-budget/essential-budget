@@ -1,5 +1,15 @@
 # Database and platform data boundary
 
+## Instance invitation platform in 07.1
+
+The hosted `instance-invitation.mutate` operation uses the existing authenticated transport and strict
+DataAdapter admission, correlation and cleanup. Both actor and instance must match a committed reply;
+after-dispatch mismatches remain uncertain. The scoped browser journal retains only original digest
+or revoke ID/version intent across reloads. Current database authority still precedes receipt replay.
+Local and deferred native-hosted transports refuse before credentials/IPC. See
+[the platform contract](instance-invitations.md#platform-transport-and-original-intent) and
+[executed evidence](../plans/migration/evidence/07.1-instance-invitation-platform.md).
+
 ## Instance invitation commands in 07.1
 
 Hosted `fn_instance_invitation_mutate` serializes live session/administrator authorization, exact

@@ -1020,3 +1020,14 @@ export {
   hostedInvitationLink,
   type HostedInvitationLink,
 } from "@essential-budget/core";
+
+export {
+  instanceInvitationCommandSchema,
+  instanceInvitationReceiptSchema,
+  type InstanceInvitationCommand,
+  type InstanceInvitationReceipt,
+} from "@essential-budget/core";
+export {
+  createBrowserInstanceInvitationJournal,
+  type InstanceInvitationJournal,
+} from "./instance-invitation-journal.js";

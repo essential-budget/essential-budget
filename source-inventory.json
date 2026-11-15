@@ -8210,5 +8210,25 @@
   "supabase/migrations/0189_instance_invitation_commands.sql": {
     "kind": "effect",
     "reason": "Hosted transactional instance invitation authorization, issuance, revocation, audit and invalidation; disposable PostgreSQL verification."
+  },
+  "packages/platform/src/instance-invitation-journal.ts": {
+    "kind": "effect",
+    "reason": "Scoped browser storage for exact instance invitation intent; strict parsing excludes raw tokens and authority fields."
+  },
+  "packages/platform/tests/instance-invitation-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic strict instance invitation commands and receipts for platform tests."
+  },
+  "packages/platform/tests/instance-invitation-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Instance invitation transport, correlation, cancellation, uncertainty and unavailable-native boundaries."
+  },
+  "packages/platform/tests/instance-invitation-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Durable exact invitation intent isolation, corruption, storage failure and secret exclusion."
+  },
+  "scripts/tests/instance-invitation-platform.database.test.ts": {
+    "kind": "test",
+    "reason": "Real disposable SQL and shared adapter/journal replay, receipt loss and current-authority verification."
   }
 }

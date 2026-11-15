@@ -1,5 +1,36 @@
 # Migration session checkpoint
 
+## 07.1 instance invitation platform verified; transient issuance ownership next (2026-11-15)
+
+Based on `5ef1b357`, branch `feature/schedule-timing`. The hosted DataAdapter method correlates
+strict receipts to the original command and current actor/instance. A project/instance/user journal
+retains only original digest or revoke ID/version intent; generic parsing refusals preserve corrupt
+records without exposing input. [Executed evidence](evidence/07.1-instance-invitation-platform.md)
+records 80 SQL cases/three files, 46 focused platform cases, 13 focused units, 4,029 units/296 files,
+322 pure files at per-file four-metric 100%, 2,611 platform cases/183 files, 223 components,
+seventeen static/build tasks and twenty mutation smoke cases. D1818 closes with its failed fixture
+map type graph retained. Next unused: D1819. Frontend 0.0.144, hosted schema 0189, local schema 0188,
+backup content 3. Local/deferred native-hosted transports explicitly refuse this unmounted operation.
+
+**Exact next action:** finish final formatting/root checks, source/privacy/link/artifact bindings
+and the verified local commit, then implement transient invitation token generation and scoped
+issuance/revocation ownership. Use 32 cryptographically random bytes and a reviewed SHA-256 boundary;
+keep raw token material only in the active lifetime. Share strict digest semantics with eventual
+redemption. Capture effect ports and context, preserve current-generation cancellation, persist
+original digest intent before admission, and retain exact explicit recovery. A lost raw token needs
+original-result reconciliation followed by explicit revocation/reissue, never silent replacement.
+Inspect existing digest utilities before adding a capability-specific helper; do not couple identity
+to backup limits or create another cryptographic algorithm. Current administrator invitation discovery
+must distinguish live pending/expired/revoked state from historical receipts.
+
+Continue protected single-use admission and password setup with durable privileged Auth reconciliation.
+Recheck current scope, expiry, revocation and issuer authority before final membership; link possession
+never resets an existing account's credentials. Then mount fragment capture/clearing and explicit group
+consent, optional email under the same authority, member reset, management-authority owner recovery
+and Personal/Shared transitions. Keep website/PWA priority, retained encrypted backups after live
+budget deletion and nonblocking GCP/deferred desktop. Private evidence:
+`.local/instance-invitation-platform/`; retire completed one-shot controllers after commit.
+
 ## 07.1 instance invitation commands verified; platform recovery next (2026-11-15)
 
 Based on `9d31bbee`, branch `feature/schedule-timing`. The strict portable issue/revoke contract

@@ -1,5 +1,17 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [instance invitation platform dependency](evidence/07.1-instance-invitation-platform.md)
+now exposes hosted issue/revoke transport with exact actor/instance receipt correlation and a scoped
+original-intent journal. Digest-only recovery survives reload without automatic retry or token
+replacement. **80 SQL cases/three files**, **46 focused platform cases**, **13 focused units**,
+**4,029 units/296 files**, **322 pure files at per-file four-metric 100%**, **2,611 platform cases/183
+files**, **223 components/31 files**, seventeen static/build tasks and twenty mutation smoke cases
+pass. D1818 closes with its original type failure retained. Frontend **0.0.144**, hosted schema
+**0189**, local schema **0188** and backup content 3 remain unchanged. **07.1 remains active** for
+transient token generation, current invitation discovery, scoped command ownership/composition,
+single-use redemption/password setup, mounted joins, optional email, reset/recovery and
+Personal/Shared transitions. Website/PWA keeps priority; GCP/deferred desktop remain nonblocking.
+
 The [instance invitation command dependency](evidence/07.1-instance-invitation-commands.md)
 now issues digest-only, seven-day links and revokes exact pending versions under current instance
 administration. Historical retries cannot refresh links or bypass lost authority. Audit, notice
