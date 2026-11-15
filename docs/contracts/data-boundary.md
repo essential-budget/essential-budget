@@ -1,5 +1,18 @@
 # Database and platform data boundary
 
+## Scoped recipient response state in 07.1
+
+`createBudgetInvitationResponseSession` captures personal context, lifetime and effect ports;
+composes the existing reader/pipeline/journal; and publishes detached immutable state. Exact
+optimism only hides a matching current offer. Personal revision floors and fresh reads govern
+current authority independently of historical receipts. New writes persist before dispatch;
+unknown recovery stays explicit; known commits survive cleanup or read failure. Retired
+owners clear private memory and retain durable intent. Real SQL replaces owners around lost
+replies and later access/block/offer changes without restoring obsolete authority. See the
+[contract](budget-invitations.md#scoped-recipient-response-state) and
+[evidence](../plans/migration/evidence/07.1-invitation-response-state.md). Bulk outcomes,
+actual application wiring and retained UI remain pending.
+
 ## Recipient response transport and durable intent in 07.1
 
 `respondBudgetInvitation` uses the shared mutation path and

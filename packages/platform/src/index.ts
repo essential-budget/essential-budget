@@ -949,3 +949,8 @@ export {
   createBrowserBudgetInvitationResponseJournal,
   type BudgetInvitationResponseJournal,
 } from "./budget-invitation-response-journal.js";
+
+export {
+  createBudgetInvitationResponseSession,
+  type BudgetInvitationResponseSession,
+} from "./budget-invitation-response-session.js";

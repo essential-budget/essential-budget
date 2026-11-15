@@ -1,5 +1,17 @@
 # Engineering inventory
 
+## Scoped recipient response state in 07.1
+
+A pure exact-match removal helper joins the per-file coverage inventory. A personal effect
+owner composes the existing pending reader, durable response journal and mutation pipeline,
+with captured ports, explicit recovery and current-authority reconciliation. Eleven new pure
+units and 56 state integrations cover exact optimism, uncertain and known outcomes, current
+revision floors, retirement, reentrant observers and cleanup. Actual SQL replaces the owner
+between lost replies and retries. The broad gate passes 2,296 platform cases, 3,752 units,
+314 pure files at four-metric 100%, 125 components, seventeen static/build tasks and twenty
+mutation smoke cases. No SQL, catalog, backup format, dependency or frontend version changes.
+See [executed evidence](../plans/migration/evidence/07.1-invitation-response-state.md).
+
 ## Recipient response transport and durable intent in 07.1
 
 The existing operation enum, DataAdapter and hosted map now carry exact authenticated

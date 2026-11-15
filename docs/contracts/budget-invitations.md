@@ -3,7 +3,7 @@
 Status: verified 07.1 recipient and sharing reads, owner issuance/role/binding and
 cancellation, private blocks, and their transport/scoped state dependencies. Recipient
 accept/decline with optional private blocking now has verified core, hosted SQL, transport
-and a personal durable journal. Scoped recipient writes, bulk partial outcomes, delivery, actual lifetime/
+and a personal durable journal with scoped response state. Bulk partial outcomes, delivery, actual lifetime/
 realtime composition, retained UI and remaining sharing/identity workflows stay pending.
 See [response evidence](../plans/migration/evidence/07.1-invitation-response.md).
 
@@ -700,8 +700,8 @@ restore with inert actor/subject attribution and do not grant access. Existing d
 block policy remains untouched. These checks establish current migrated-schema behavior,
 not compatibility with older schemas that reject newly permitted text values.
 
-Response transport, a personal durable journal, scoped write state, retained translated UI
-and per-item partial bulk responses remain next. The retained bulk action has no block
+Response transport, a personal durable journal and scoped write state are verified below.
+Retained translated UI and per-item partial bulk responses remain next. The retained bulk action has no block
 option. Invalid or expired notice dismissal requires its own authorized inbox behavior;
 this response command cannot mutate arbitrary notifications. No whole sharing acceptance
 row advances. See [executed evidence](../plans/migration/evidence/07.1-invitation-response.md).
@@ -735,9 +735,48 @@ offer; no block is recreated, private notice history remains correct, and curren
 survive. This establishes transport and durable intent, not a mounted response write owner.
 See [executed evidence](../plans/migration/evidence/07.1-invitation-response-platform.md).
 
-Next compose the existing personal pending-invitation reader, mutation pipeline and journal
-into scoped response ownership. Exact optimistic removal may hide only the current matching
-offer; it must not invent access or block policy. Preserve unknown outcomes, known commits,
-revision floors, stale-read drain, cleanup and account/group lifetime invalidation. Retained
-bulk actions require individual commands and partial results, without bulk blocking. Actual
-translated UI, delivery and remaining 07.1 lifecycle stay pending.
+The personal reader, mutation pipeline and journal are now composed by the scoped owner
+below. Retained bulk actions still require individual commands and partial results, without
+bulk blocking. Actual translated UI, delivery and remaining 07.1 lifecycle stay pending.
+
+## Scoped recipient response state
+
+`createBudgetInvitationResponseSession` belongs to one established hosted instance/user
+lifetime. It detaches and freezes context and captures parent lifetime plus journal/data
+methods before effects start. Replacing caller options cannot redirect persistence, reads,
+dispatch or cleanup. The existing personal pending reader remains the authoritative source;
+the mutation pipeline owns request execution and cancellation.
+
+Published state separates current inbox/rows, pending saving or uncertain consent, conflicts,
+recovery errors, refresh requirements/errors and closure. `optimisticBudgetInvitationResponses`
+hides only a row matching budget, invitation ID, expected version and offered role. It returns
+detached frozen rows and never invents a grant, block, role or identity. Historical recovery
+has no optimistic suppression. New responses require the relevant offer in the current
+inbox; SQL remains the final role/version/lifecycle authority. Identical in-flight requests
+share execution, changed consent under a reused ID refuses, and another unresolved request
+for the same invitation cannot race it. Independent targets remain separate.
+
+Exact intent persists before dispatch. Recovery never automatically sends; explicit retry
+may reconcile historical intent even when its offer is gone. Known receipts retire intent,
+advance a monotonic personal revision floor and trigger an authorized refresh. Cleanup or
+refresh failure cannot turn a known commit into an uncertain result; failed journal cleanup
+is retained for cleanup-only retry. Unknown outcomes retain their original identity and stay
+unknown after denied, expired-session or conflicting retries, with a separate safe retry
+error. Confirmed initial conflicts retain original consent and refresh the current offer.
+
+Older reads drain before replacement reads. Raised revision floors, reentrant observers,
+simultaneous independent targets and invalidation cannot publish stale authority. Private
+rows clear on failed reads and retirement. Disposal aborts effects, removes listeners and
+clears private in-memory state while durable recovery survives. Native/local ownership refuses.
+
+Actual SQL disposes and replaces the response owner after lost committed replies. Session
+expiry preserves uncertainty; later access removal, unblock and replacement offers survive
+explicit historical replay. Current rows retain the replacement ID/role, no grant or block is
+recreated, and recipient history stays intact. These checks do not claim mounted application
+lifecycle/realtime behavior or actual hosted HTTP. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-response-state.md).
+
+Next implement per-item partial bulk outcomes without bulk blocking, then actual translated
+UI and lifetime/invalidation wiring. Delivery, Personal/Shared, copied single-use joins and
+reset/recovery remain required. Existing encrypted backups stay available after live deletion;
+private blocks remain live destination policy outside portable recovery.

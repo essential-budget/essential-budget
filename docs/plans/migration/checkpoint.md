@@ -1,5 +1,49 @@
 # Migration session checkpoint
 
+## 07.1 recipient response state verified; partial bulk outcomes next (2026-11-14)
+
+Based on **a567824d**, branch **feature/schedule-timing**. Active phase remains
+**07.1 sharing and identity lifecycle**. Versions **0.0.141 / 0185 / 0186**, backup
+content version 3 unchanged. [Executed evidence](evidence/07.1-invitation-response-state.md)
+records 97 SQL cases/two files, 2,296 platform cases, 3,752 units, 314 pure files at
+four-metric 100%, 125 components, seventeen static/build tasks and twenty mutation smoke
+cases. All executed graphs pass; no new defect is recorded. D1684, D1672 and D1605/D1437
+remain open; next unused ID is **D1735**. No whole acceptance row advances.
+
+**Exact next action:** implement retained bulk accept/decline with individual exact commands
+through `createBudgetInvitationResponseSession`, bounded execution and ordered per-item
+committed, failed and uncertain results. The retained bulk action has no block option.
+Validate and detach all original consent before dispatch, prevent duplicate request/target
+identity, preserve each original request on explicit recovery, and never automatically retry
+unknown outcomes. Reconcile between bounded groups so one response's fresh read cannot
+prevent unrelated queued targets from using current authorized state. Cancellation retires
+queued work while preserving dispatched uncertainty and already known commits. Test mixed
+outcomes, stale roles, current replacement offers, session loss, recovery and immutability;
+then wire translated UI with actual lifetime and invalidation ownership.
+
+The new personal response owner captures context, parent lifetime and data/journal methods.
+Exact optimism hides only a matching budget/invitation/version/role offer; it invents no
+access, blocks or identity. New writes require current inbox membership. Same-request consent
+changes and overlapping unresolved target writes refuse. Intent persists before dispatch,
+recovers without automatic sends and survives retirement. Historical retries remain explicit
+and may run without a current offer. A known acknowledgement retires durable intent even if
+cleanup or refresh fails; cleanup retries do not resend. Unknown intent remains unknown after
+denied or expired-session retries, with a separate safe retry error. Personal revision floors,
+stale-read drain, reentrant publication and private-state teardown preserve current authority.
+
+Actual SQL loses acceptance and private-decline replies, expires the session, disposes and
+replaces the owner, changes/removes access, unblocks and reissues. Historical acknowledgements
+preserve current replacement IDs/roles, absent grants and unblocked policy. This is scoped
+owner and disposable SQL evidence, not mounted response UI or hosted HTTP validation.
+
+Continue bulk outcomes, delivery, actual lifetime/realtime wiring, retained UI, Personal/Shared
+transitions, copied expiring single-use joins, optional email and separate reset/recovery.
+Stale notice dismissal remains a separate authorized inbox concern. Retain encrypted backups
+after live deletion; private blocks stay destination identity policy. Continue website/PWA
+without renewed approval. Docker capacity is restored; GCP/deferred desktop are nonblocking.
+Private evidence uses `.local/invitation-response-state/`. Serialize source changes and graphs,
+observe actual exits, bind coverage immediately and retire one-shot controllers after commit.
+
 ## 07.1 recipient response transport verified; scoped write ownership next (2026-11-14)
 
 Based on **acb1e9b0**, branch **feature/schedule-timing**. Active phase remains

@@ -3,6 +3,7 @@ import {
   budgetInvitationResponseReceiptSchema,
 } from "../../packages/core/src/budget-invitation-response.js";
 import { budgetInvitationIssueReceiptSchema } from "../../packages/core/src/budget-invitation-issue.js";
+import { createBudgetInvitationResponseSession } from "../../packages/platform/src/budget-invitation-response-session.js";
 import { createBrowserBudgetInvitationResponseJournal } from "../../packages/platform/src/budget-invitation-response-journal.js";
 import { createBudgetInvitationWriteSession } from "../../packages/platform/src/budget-invitation-write-session.js";
 import { budgetInvitationIssueCommandSchema } from "../../packages/core/src/budget-invitation-issue.js";
@@ -4017,150 +4018,196 @@ it("runs every shared data method against actual committed SQL and independent f
       reference,
       session,
     );
-    journal.put(accept);
-    lostInvitationReplies.add(accept.requestId);
-    await expect(
-      adapter.respondBudgetInvitation(session, accept),
-    ).rejects.toMatchObject({
-      code: "transport_outcome_unknown",
-      requestId: accept.requestId,
-    });
-    const accepted = budgetInvitationResponseReceiptSchema.parse(
-      JSON.parse(
-        await database.sql(
-          `SELECT result FROM public.mutation_receipts WHERE actor_id='${id(1)}' AND request_id='${accept.requestId}';`,
+    let lifetime = new AbortController();
+    const createOwner = () =>
+      createBudgetInvitationResponseSession({
+        context: session,
+        lifetime: lifetime.signal,
+        data: adapter,
+        journal,
+      });
+    let owner = createOwner();
+    try {
+      await owner.refresh();
+      lostInvitationReplies.add(accept.requestId);
+      await expect(owner.respond(accept)).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+        requestId: accept.requestId,
+      });
+      const accepted = budgetInvitationResponseReceiptSchema.parse(
+        JSON.parse(
+          await database.sql(
+            `SELECT result FROM public.mutation_receipts WHERE actor_id='${id(1)}' AND request_id='${accept.requestId}';`,
+          ),
         ),
-      ),
-    );
-    expect(accepted).toMatchObject({
-      actorId: id(1),
-      action: "accept",
-      role: "edit",
-      memberVersion: 1,
-      invitationVersion: 2,
-    });
-    expect(journal.read()).toEqual([accept]);
-    await database.sql(
-      `UPDATE auth.sessions SET not_after=CURRENT_TIMESTAMP-interval '1 hour' WHERE id='${id(101)}';`,
-    );
-    await expect(
-      adapter.respondBudgetInvitation(session, accept),
-    ).rejects.toMatchObject({ code: "unauthenticated" });
-    expect(journal.read()).toEqual([accept]);
-    await database.sql(`UPDATE auth.sessions SET not_after=NULL WHERE id='${id(101)}';
+      );
+      expect(accepted).toMatchObject({
+        actorId: id(1),
+        action: "accept",
+        role: "edit",
+        memberVersion: 1,
+        invitationVersion: 2,
+      });
+      expect(journal.read()).toEqual([accept]);
+      await database.sql(
+        `UPDATE auth.sessions SET not_after=CURRENT_TIMESTAMP-interval '1 hour' WHERE id='${id(101)}';`,
+      );
+      await expect(owner.retry(accept.requestId)).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+      });
+      expect(owner.getSnapshot()).toMatchObject({
+        status: "denied",
+        inbox: null,
+        pending: [
+          {
+            command: accept,
+            status: "uncertain",
+            retryError: { code: "unauthenticated" },
+          },
+        ],
+      });
+      expect(journal.read()).toEqual([accept]);
+      await database.sql(`UPDATE auth.sessions SET not_after=NULL WHERE id='${id(101)}';
       BEGIN;${claims(4)}SELECT public.fn_budget_member_mutate(${json({ command: "budget-member.role.set", requestId: id(28003), budgetId, userId: id(1), expectedVersion: 1, role: "view" })});
       SELECT public.fn_budget_member_mutate(${json({ command: "budget-member.remove", requestId: id(28004), budgetId, userId: id(1), expectedVersion: 2 })});COMMIT;`);
-    const replacement = await issue(id(28005), "view");
-    journal = createBrowserBudgetInvitationResponseJournal(storage, reference, {
-      ...session,
-      connectionId: id(28090),
-      generation: session.generation + 1,
-    });
-    expect(journal.read()).toEqual([accept]);
-    const recoveredAccept = journal.read()[0];
-    if (!recoveredAccept)
-      throw new Error("Synthetic acceptance recovery missing");
-    await expect(
-      adapter.respondBudgetInvitation(session, recoveredAccept),
-    ).resolves.toEqual(accepted);
-    journal.remove(accept.requestId);
-    expect(journal.read()).toEqual([]);
-    let current = await adapter.readPendingBudgetInvitations(session, {});
-    expect(current.scopeRevision).toBeGreaterThan(accepted.scopeRevision);
-    expect(
-      current.invitations.filter((row) => row.budgetId === budgetId),
-    ).toMatchObject([
-      { id: replacement.invitationId, role: "view", version: 1 },
-    ]);
-    expect(
-      await database.sql(
-        `SELECT count(*) FROM public.budget_access WHERE budget_id='${budgetId}' AND user_id='${id(1)}';`,
-      ),
-    ).toBe("0");
-
-    const decline = budgetInvitationResponseCommandSchema.parse({
-      ...accept,
-      requestId: id(28006),
-      invitationId: replacement.invitationId,
-      expectedRole: "view",
-      action: "decline",
-      blockInviter: true,
-    });
-    journal.put(decline);
-    lostInvitationReplies.add(decline.requestId);
-    await expect(
-      adapter.respondBudgetInvitation(session, decline),
-    ).rejects.toMatchObject({
-      code: "transport_outcome_unknown",
-      requestId: decline.requestId,
-    });
-    const declined = budgetInvitationResponseReceiptSchema.parse(
-      JSON.parse(
+      const replacement = await issue(id(28005), "view");
+      owner.dispose();
+      lifetime.abort();
+      lifetime = new AbortController();
+      journal = createBrowserBudgetInvitationResponseJournal(
+        storage,
+        reference,
+        {
+          ...session,
+          connectionId: id(28090),
+          generation: session.generation + 1,
+        },
+      );
+      expect(journal.read()).toEqual([accept]);
+      owner = createOwner();
+      expect(owner.getSnapshot().pending).toMatchObject([
+        { command: accept, status: "uncertain" },
+      ]);
+      await owner.refresh();
+      expect(
+        owner.getSnapshot().rows.filter((row) => row.budgetId === budgetId),
+      ).toMatchObject([
+        { id: replacement.invitationId, role: "view", version: 1 },
+      ]);
+      await expect(owner.retry(accept.requestId)).resolves.toEqual(accepted);
+      expect(owner.getSnapshot().pending).toEqual([]);
+      expect(
+        owner.getSnapshot().rows.filter((row) => row.budgetId === budgetId),
+      ).toMatchObject([
+        { id: replacement.invitationId, role: "view", version: 1 },
+      ]);
+      expect(journal.read()).toEqual([]);
+      let current = await adapter.readPendingBudgetInvitations(session, {});
+      expect(current.scopeRevision).toBeGreaterThan(accepted.scopeRevision);
+      expect(
+        current.invitations.filter((row) => row.budgetId === budgetId),
+      ).toMatchObject([
+        { id: replacement.invitationId, role: "view", version: 1 },
+      ]);
+      expect(
         await database.sql(
-          `SELECT result FROM public.mutation_receipts WHERE actor_id='${id(1)}' AND request_id='${decline.requestId}';`,
+          `SELECT count(*) FROM public.budget_access WHERE budget_id='${budgetId}' AND user_id='${id(1)}';`,
         ),
-      ),
-    );
-    expect(declined).toMatchObject({
-      action: "decline",
-      blockInviter: true,
-      role: "view",
-      memberVersion: null,
-      invitationVersion: 2,
-    });
-    expect(journal.read()).toEqual([decline]);
-    const blocks = await adapter.readInvitationBlocks(session, {});
-    const block = blocks.blocks.find((row) => row.blockedUserId === id(4));
-    if (!block) throw new Error("Synthetic response block missing");
-    await adapter.mutateInvitationBlock(session, {
-      command: "invitation-block.remove",
-      requestId: id(28007),
-      blockedUserId: id(4),
-      blockId: block.id,
-      expectedVersion: block.version,
-    });
-    const latest = await issue(id(28008), "owner");
-    journal = createBrowserBudgetInvitationResponseJournal(
-      storage,
-      reference,
-      session,
-    );
-    const recoveredDecline = journal.read()[0];
-    if (!recoveredDecline)
-      throw new Error("Synthetic decline recovery missing");
-    await expect(
-      adapter.respondBudgetInvitation(session, recoveredDecline),
-    ).resolves.toEqual(declined);
-    journal.remove(decline.requestId);
-    expect(journal.read()).toEqual([]);
-    current = await adapter.readPendingBudgetInvitations(session, {});
-    expect(current.scopeRevision).toBeGreaterThan(declined.scopeRevision);
-    expect(
-      current.invitations.filter((row) => row.budgetId === budgetId),
-    ).toMatchObject([{ id: latest.invitationId, role: "owner", version: 1 }]);
-    expect(
-      (await adapter.readInvitationBlocks(session, {})).blocks.some(
-        (row) => row.blockedUserId === id(4),
-      ),
-    ).toBe(false);
-    expect(
-      JSON.parse(
-        await database.sql(`SELECT jsonb_build_object(
+      ).toBe("0");
+
+      const decline = budgetInvitationResponseCommandSchema.parse({
+        ...accept,
+        requestId: id(28006),
+        invitationId: replacement.invitationId,
+        expectedRole: "view",
+        action: "decline",
+        blockInviter: true,
+      });
+      lostInvitationReplies.add(decline.requestId);
+      await expect(owner.respond(decline)).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+        requestId: decline.requestId,
+      });
+      const declined = budgetInvitationResponseReceiptSchema.parse(
+        JSON.parse(
+          await database.sql(
+            `SELECT result FROM public.mutation_receipts WHERE actor_id='${id(1)}' AND request_id='${decline.requestId}';`,
+          ),
+        ),
+      );
+      expect(declined).toMatchObject({
+        action: "decline",
+        blockInviter: true,
+        role: "view",
+        memberVersion: null,
+        invitationVersion: 2,
+      });
+      expect(journal.read()).toEqual([decline]);
+      const blocks = await adapter.readInvitationBlocks(session, {});
+      const block = blocks.blocks.find((row) => row.blockedUserId === id(4));
+      if (!block) throw new Error("Synthetic response block missing");
+      await adapter.mutateInvitationBlock(session, {
+        command: "invitation-block.remove",
+        requestId: id(28007),
+        blockedUserId: id(4),
+        blockId: block.id,
+        expectedVersion: block.version,
+      });
+      const latest = await issue(id(28008), "owner");
+      owner.dispose();
+      lifetime.abort();
+      lifetime = new AbortController();
+      journal = createBrowserBudgetInvitationResponseJournal(
+        storage,
+        reference,
+        session,
+      );
+      owner = createOwner();
+      expect(owner.getSnapshot().pending).toMatchObject([
+        { command: decline, status: "uncertain" },
+      ]);
+      await owner.refresh();
+      expect(
+        owner.getSnapshot().rows.filter((row) => row.budgetId === budgetId),
+      ).toMatchObject([{ id: latest.invitationId, role: "owner", version: 1 }]);
+      await expect(owner.retry(decline.requestId)).resolves.toEqual(declined);
+      expect(owner.getSnapshot().pending).toEqual([]);
+      expect(
+        owner.getSnapshot().rows.filter((row) => row.budgetId === budgetId),
+      ).toMatchObject([{ id: latest.invitationId, role: "owner", version: 1 }]);
+      expect(journal.read()).toEqual([]);
+      current = await adapter.readPendingBudgetInvitations(session, {});
+      expect(current.scopeRevision).toBeGreaterThan(declined.scopeRevision);
+      expect(
+        current.invitations.filter((row) => row.budgetId === budgetId),
+      ).toMatchObject([{ id: latest.invitationId, role: "owner", version: 1 }]);
+      expect(
+        (await adapter.readInvitationBlocks(session, {})).blocks.some(
+          (row) => row.blockedUserId === id(4),
+        ),
+      ).toBe(false);
+      expect(
+        JSON.parse(
+          await database.sql(`SELECT jsonb_build_object(
       'grants',(SELECT jsonb_agg(jsonb_build_array(user_id,role,version) ORDER BY user_id) FROM public.budget_access WHERE budget_id='${budgetId}'),
       'history',(SELECT jsonb_agg(jsonb_build_array(invitation_id,response) ORDER BY created_at,id) FROM public.notifications WHERE budget_id='${budgetId}' AND recipient_id='${id(1)}'),
       'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE request_id IN ('${accept.requestId}','${decline.requestId}') AND scope_kind='personal' AND scope_id='${id(1)}'),
       'audits',(SELECT jsonb_agg(action ORDER BY created_at,id) FROM public.access_audit WHERE budget_id='${budgetId}' AND action IN ('accept','decline')));`),
-      ),
-    ).toEqual({
-      grants: [[id(4), "owner", 1]],
-      history: [
-        [original.invitationId, "accepted"],
-        [replacement.invitationId, "declined_blocked"],
-        [latest.invitationId, null],
-      ],
-      receipts: 2,
-      audits: ["accept", "decline"],
-    });
+        ),
+      ).toEqual({
+        grants: [[id(4), "owner", 1]],
+        history: [
+          [original.invitationId, "accepted"],
+          [replacement.invitationId, "declined_blocked"],
+          [latest.invitationId, null],
+        ],
+        receipts: 2,
+        audits: ["accept", "decline"],
+      });
+    } finally {
+      owner.dispose();
+      lifetime.abort();
+    }
   }
   scope.clear();
 });

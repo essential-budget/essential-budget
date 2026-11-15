@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [scoped recipient response dependency](evidence/07.1-invitation-response-state.md)
+now owns exact optimistic removal, durable personal recovery and current-inbox reconciliation.
+Real SQL replaces the owner after lost replies, preserves uncertainty through session expiry,
+and keeps later access removal, unblock and replacement offers intact. **97 SQL cases/two
+files**, **2,296 platform cases**, **3,752 units**, **314 pure files at four-metric 100%**,
+125 components, seventeen static/build tasks and twenty mutation smoke cases pass. No new
+defect was found. Versions remain **0.0.141 / 0185 / 0186**, backup content version 3
+unchanged. **07.1 remains active** for per-item bulk outcomes, delivery, actual application
+lifetime/invalidation wiring, retained UI and remaining identity lifecycle. No whole
+acceptance row advances; GCP/deferred desktop remain nonblocking.
+
 The [recipient response transport and journal](evidence/07.1-invitation-response-platform.md)
 now binds authenticated historical acknowledgements through the shared DataAdapter and
 stores exact personal consent for explicit recovery. Real SQL lost replies, session expiry,

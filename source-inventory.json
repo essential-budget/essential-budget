@@ -7834,5 +7834,25 @@
   "packages/platform/tests/budget-invitation-response-journal.integration.test.ts": {
     "kind": "test",
     "reason": "Personal response journal reload, consent collision, corruption, cleanup and scope isolation verification."
+  },
+  "packages/core/src/budget-invitation-response-state.ts": {
+    "kind": "pure",
+    "reason": "Exact consent-bound optimistic pending-offer removal with immutable validated snapshots."
+  },
+  "packages/core/tests/budget-invitation-response-state.unit.test.ts": {
+    "kind": "test",
+    "reason": "All optimism match fields, independent offers, empty input and snapshot immutability."
+  },
+  "packages/platform/src/budget-invitation-response-session.ts": {
+    "kind": "effect",
+    "reason": "Scoped personal response lifecycle, durable intent, historical receipts, reconciliation and retirement."
+  },
+  "packages/platform/tests/budget-invitation-response-session-fixture.ts": {
+    "kind": "test",
+    "reason": "Synthetic captured response owner ports and mutable transport outcomes."
+  },
+  "packages/platform/tests/budget-invitation-response-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Personal response ownership, consent, persistence, uncertainty, cleanup, revisions, reentrancy and lifecycle verification."
   }
 }
