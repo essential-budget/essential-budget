@@ -1,5 +1,53 @@
 # Resolved defects
 
+## D1876: Resend response ownership does not type-check
+
+Found 2026-11-15 during focused provider verification.
+
+The first focused provider graph stops in the platform build before executing unit tests. TypeScript reports seven nullable-response errors in the new Resend adapter: its response is assigned through a generic awaited exchange into an optional cleanup variable and is not narrowed for subsequent validation. Preserve the initial source and units-initial.log. Use a nonoptional local response for validation and a separate optional cleanup owner, then rerun the same graph; no executed unit pass is claimed.
+
+Resolution, 2026-11-15: A nonoptional validated response and separate optional cleanup owner compile. The repeated focused graph passes 69 units and 29 provider integrations; final type/build gates pass. Original logs and controls remain under `.local/instance-invitation-email-provider/`.
+
+## D1877: Handler test callbacks fail strict typing
+
+Found 2026-11-15 during handler verification.
+
+The handler graph passes 94 focused unit cases and 58 provider/handler integration cases, then fails platform test type checking. Two override callbacks infer void instead of explicit undefined, and the lost-response case parameter widens to string before indexing the finite endpoint map. Preserve types-handler.log and the unchanged fixture source. Correct test-only return and literal-union annotations; retain all runtime assertions and replay boundaries.
+
+Resolution, 2026-11-15: Explicit undefined returns and a literal endpoint-key union preserve the original scenarios. The reviewed graph passes 94 units, 58 integrations, twelve SQL cases and strict test typing. Final regressions include the later SMTP and preflight cases. Original logs and controls remain under `.local/instance-invitation-email-provider/`.
+
+## D1878: Provider boundary fails lint rules
+
+Found 2026-11-15 during broad provider verification.
+
+The first broad static graph stops at four lint errors after seven successful tasks. The NUL-exclusion regex violates no-control-regex, two typed mock parameters are unused, and a destructured omitted token binding is unused. Preserve static-broad.log and the original three files. Express the same NUL rejection with a string predicate, retain the mock function signature without unused value parameters, and construct the valid digest intent through the existing contract helper. Do not weaken lint rules or rejection assertions; later tasks in this interrupted graph are not claimed as passing.
+
+Resolution, 2026-11-15: The NUL exclusion uses includes without weakening its assertion. The mock keeps its typed call signature without unused value parameters, and the test reuses the validated digest-intent helper. Final lint and all pure coverage gates pass. Original logs and controls remain under `.local/instance-invitation-email-provider/`.
+
+## D1879: Email adapter exposes unused types
+
+Found 2026-11-15 during static verification.
+
+The next broad static graph passes ten tasks, then the unused-export gate rejects three new type exports: EmailProviderConfiguration, EmailDelivery and SmtpEmailTransport. They have no external consumers. Preserve static-checked.log and original sources. Remove unused schema aliases and keep the transport interface local to its adapter; preserve all runtime behavior and the unused-export gate.
+
+Resolution, 2026-11-15: The two unused schema aliases are removed; the transport interface is local. Final unused-export and dependency-boundary checks pass with unchanged provider behavior. Original logs and controls remain under `.local/instance-invitation-email-provider/`.
+
+## D1880: Broad connection import fails artifact privacy
+
+Found 2026-11-15 during provider review and verification.
+
+The third static graph passes sixteen of seventeen tasks and all 250 components, but the generated artifact privacy gate finds one disallowed account URL in an unnecessary third-party license comment. The email configuration policy imports the broad core barrel, pulling unrelated initialized modules including the decimal library into the new 1,327,595-byte Edge bundle. Preserve the rejected artifact hash, static-complete.log and original import. Add and consume the cohesive hosted-connection public subpath; do not remove required license text, relax artifact privacy policy or claim the failed gate passed.
+
+Resolution, 2026-11-15: A dedicated hosted-connection public export replaces the broad import. The final email Edge artifact is 1,105,797 bytes and all 66 built artifacts pass unchanged privacy policy. No legal notice is stripped and no exception is added. Original logs and controls remain under `.local/instance-invitation-email-provider/`.
+
+## D1881: Unavailable email handler refuses browser preflight
+
+Found 2026-11-15 during provider review and verification.
+
+Source review identifies that the unavailable email handler cannot answer OPTIONS separately from its 503 capability refusal. An unchanged-source control then fails exactly one case with thirty skipped: expected preflight status 204, received 503. A browser may therefore fail preflight before receiving the structured POST refusal when email is unconfigured. Preserve preflight-control.log, the runtime hash and original source. Handle preflight without revealing configuration, retain the 503 structured POST refusal and rerun the control plus handler regressions.
+
+Resolution, 2026-11-15: The unavailable handler now accepts Request and returns 204 for OPTIONS with the existing CORS headers. POST retains the sanitized 503 capability_unavailable body. The unchanged-source failing control is retained; all 31 handler integrations pass in the final platform run. Original logs and controls remain under `.local/instance-invitation-email-provider/`.
+
 ## D1875: Wider email SQL controller checked raw types before regeneration
 
 The wider seven-file SQL graph passes 361 of 362 cases. Only the hosted raw-catalog comparison fails because the controller scheduled type regeneration after the baseline suite while the new migration adds a private table and routines. Preserve the failure and regenerate catalogs before that comparison; do not weaken the exact generated-type assertion.

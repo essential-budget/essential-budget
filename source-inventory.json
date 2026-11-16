@@ -8526,5 +8526,61 @@
   "scripts/tests/instance-invitation-email.database.test.ts": {
     "kind": "test",
     "reason": "Disposable SQL invitation email authorization, replay, private storage, terminal outcomes and concurrent session/dispatch tests."
+  },
+  "packages/platform/src/server/email-provider-policy.ts": {
+    "kind": "pure",
+    "reason": "Protected email configuration, destination, immutable delivery and sanitized provider outcome policy; per-file unit coverage."
+  },
+  "packages/platform/src/server/email-resend.ts": {
+    "kind": "effect",
+    "reason": "One fixed-origin provider request with bounded body, cancellation and cleanup; pure decisions live in email-provider-policy."
+  },
+  "packages/platform/src/server/email-smtp.ts": {
+    "kind": "effect",
+    "reason": "Validated DNS, pinned encrypted SMTP transport and bounded submission lifecycle; pure decisions live in email-provider-policy."
+  },
+  "packages/platform/tests/email-provider-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral unit verification."
+  },
+  "packages/platform/tests/email-resend.integration.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic provider HTTP boundary and cancellation verification."
+  },
+  "packages/platform/tests/email-smtp.integration.test.ts": {
+    "kind": "test",
+    "reason": "Encrypted local synthetic SMTP exchanges and lifecycle verification."
+  },
+  "packages/platform/tests/email-smtp-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Disposable local TLS/SMTP server and synthetic certificate lifecycle; no external delivery."
+  },
+  "packages/platform/src/server/instance-invitation-email-policy.ts": {
+    "kind": "pure",
+    "reason": "Trusted deployment mapping and exact completed email receipt correlation; per-file unit coverage."
+  },
+  "packages/platform/src/server/instance-invitation-email-handler.ts": {
+    "kind": "effect",
+    "reason": "Gateway identity, atomic reservation, one provider attempt and committed outcome orchestration; portable and server policies are separately measured."
+  },
+  "packages/platform/src/server/edge/instance-invitation-email.ts": {
+    "kind": "wiring",
+    "reason": "Protected Edge environment and handler composition."
+  },
+  "packages/platform/tests/instance-invitation-email-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction server policy unit verification."
+  },
+  "packages/platform/tests/instance-invitation-email-handler.integration.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic protected handler authorization and outcome boundary verification."
+  },
+  "packages/platform/tests/instance-invitation-email-handler-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic identities, configuration and request/response constructors for local email tests."
+  },
+  "scripts/tests/instance-invitation-email-handler.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL protected handler, one dispatch, original recovery and authority-race verification."
   }
 }

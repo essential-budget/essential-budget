@@ -8,8 +8,9 @@ const manifest = JSON.parse(
   readFileSync(join(root, "packages/platform/package.json"), "utf8"),
 );
 const version = manifest.dependencies["@imagemagick/magick-wasm"];
-if (!/^\d+\.\d+\.\d+$/.test(version))
-  throw new Error("Pinned decoder required");
+const mailVersion = manifest.dependencies.nodemailer;
+if (!/^\d+\.\d+\.\d+$/.test(version) || !/^\d+\.\d+\.\d+$/.test(mailVersion))
+  throw new Error("Pinned hosted dependencies required");
 const directory = join(root, "packages/platform/edge/dist");
 mkdirSync(directory, { recursive: true });
 for (const name of [
@@ -19,6 +20,7 @@ for (const name of [
   "backup-download",
   "restore-image",
   "instance-admission",
+  "instance-invitation-email",
 ]) {
   const build = spawnSync(
     "bun",
@@ -31,12 +33,15 @@ for (const name of [
       "@imagemagick/magick-wasm",
       "--external",
       "node:*",
+      "--external",
+      "nodemailer",
     ],
     { cwd: root, encoding: "utf8", maxBuffer: 8 * 1024 * 1024 },
   );
   if (build.error) throw build.error;
   if (build.status !== 0) throw new Error("Hosted service bundle failed");
   const source = build.stdout
+    .replaceAll('"nodemailer"', `"npm:nodemailer@${mailVersion}"`)
     .replaceAll(
       '"@imagemagick/magick-wasm"',
       `"npm:@imagemagick/magick-wasm@${version}"`,

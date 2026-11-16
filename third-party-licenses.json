@@ -8427,6 +8427,14 @@
     },
     {
       "ecosystem": "npm",
+      "name": "ipaddr.js",
+      "version": "2.5.0",
+      "integrity": "sha512-aq+t5NAc+cS6rZQQVWC2x98CPqGtKKTMDd4Gaodv0wShnItdKg/51djkGJ1hqH+Oy0ivDftCbSLCQob8zso01w==",
+      "declaredLicense": "MIT",
+      "source": "package-manifest"
+    },
+    {
+      "ecosystem": "npm",
       "name": "is-array-buffer",
       "version": "3.0.5",
       "integrity": "sha512-DDfANUiiG2wC1qawP66qlTugJeL5HyzMpfr8lLK+jMQirGzNod0B12cFB/9q838Ru27sBwfw78/rdoU7RERz6A==",
@@ -9359,6 +9367,14 @@
       "version": "2.0.59",
       "integrity": "sha512-5qr2okC4ItAI0hG5SaV0HoYMpnM/Y6+Oqr7AmPYy/2uEoGvS+GbSKLeRxSS1uAdu59yz0ouzcuXievSgg///WA==",
       "declaredLicense": "MIT",
+      "source": "package-manifest"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "nodemailer",
+      "version": "10.6.0",
+      "integrity": "sha512-jWanL7D9GD3jvUDYKmoC5rWTiG8MnBgnN2yV68bgMKip1zUJhiSTyz7Eg+18y8sk5OvdVDzws5nZK5arSI4f5Q==",
+      "declaredLicense": "MIT-0",
       "source": "package-manifest"
     },
     {

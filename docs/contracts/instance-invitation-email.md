@@ -1,8 +1,8 @@
 # Optional invitation email
 
-Status: portable contracts and atomic hosted reservation/result recovery are locally verified in
-Phase 07.1. Provider configuration/transport, protected Edge orchestration, browser recovery, mounted
-send UI and managed delivery remain pending. Copied invitations remain usable without email, as required by product choice L13.
+Status: portable contracts, atomic hosted reservation/result recovery and configured SMTP/Resend Edge
+orchestration are locally verified in Phase 07.1. Browser recovery, mounted send consent, guided email
+configuration and managed delivery remain pending. Copied invitations remain usable without email.
 
 ## Request and recovery
 
@@ -13,7 +13,7 @@ conventions. Malformed input returns sanitized errors without causes or capabili
 
 `instanceInvitationEmailIntent` records the same exact intent with only the token digest. The platform
 must compute that digest; the public request cannot provide one. Durable records never contain a raw
-link or token. The later protected reservation must revalidate a live session, current administrator,
+link or token. The protected reservation revalidates a live session, current administrator,
 active issuer, token digest and current invitation lifecycle/version atomically with recording the
 attempt. This core contract performs no authorization or side effects by itself.
 
@@ -37,7 +37,7 @@ encrypted submission endpoint. See [Supabase runtime limits](https://supabase.co
 Resend accepts a plain-text message through its [send endpoint](https://resend.com/docs/api-reference/emails/send-email),
 but its [idempotency window](https://resend.com/docs/dashboard/emails/idempotency-keys) is 24 hours.
 Application recovery must not assume indefinite provider deduplication. Provider credentials belong
-only in protected server configuration. No new dependency or live provider call is introduced here.
+only in protected server configuration. Configured adapters are described below; no real email is used by local verification.
 
 See [executed contract evidence](../plans/migration/evidence/07.1-instance-invitation-email-contract.md)
 and the [existing copied invitation contract](instance-invitations.md).
@@ -77,9 +77,47 @@ Original-result recovery is private to the initiating current administrator and 
 Terminal invitations do not erase historical send evidence.
 
 The external provider call cannot share the database transaction. Reservation establishes authority
-for one bounded attempt; concurrent revocation still prevents use of the link. The later Edge handler
-must keep the attempt token server-side, validate the current message, call one configured provider
-at most once, record its outcome and return only the public receipt. These SQL functions perform no
+for one bounded attempt; concurrent revocation still prevents use of the link. The Edge handler
+keeps the attempt token server-side, validates the current message, calls one configured provider
+at most once, records its outcome and returns only the public receipt. These SQL functions perform no
 network send, account creation, invitation consumption or membership/budget grant.
 
 See [executed transaction evidence](../plans/migration/evidence/07.1-instance-invitation-email-attempt.md).
+
+## Protected configured delivery
+
+`instance-invitation-email` is an authenticated Edge endpoint. It accepts only the strict transient
+request and obtains self identity through the authenticated database gateway. The service reserves
+current authority, checks exact committed permit correlation and builds the message from trusted
+configuration and current invitation state. An existing result returns immediately without sending.
+After one provider attempt, a separate bounded completion records the original external fact even
+if the browser disconnects. The response contains only a matching committed public receipt. Failed
+or lost completion remains uncertain. Missing configuration answers browser preflight and then returns
+a sanitized capability refusal; copied delivery is independent of this endpoint.
+
+Protected `EB_INVITATION_EMAIL` JSON supplies `connectionId`, `groupName`, `appOrigin` and `provider`.
+Public project reference/key are derived from the existing service environment. The origin must be
+HTTPS and cannot carry credentials, path, query or fragment. `provider` is a strict object with
+`provider: "resend"`, canonical `sender`, `apiKey` and optional bounded `timeoutMs`, or `provider: "smtp"`,
+canonical `sender`, DNS `host`, supported `port`, `security: "tls" | "starttls"`, `username`, `password`
+and optional bounded `timeoutMs`. Secrets are server-only; clients cannot supply these fields. This
+is a deployment contract, not a completed nontechnical configuration flow. Default tests never load
+hosted credentials. Implementation and tests do not authorize actual email delivery.
+
+SMTP resolves once, refuses any nonpublic/special or noncanonical answer and pins the checked address
+while preserving the original TLS hostname. Certificate checks and TLS 1.2 or newer are mandatory;
+STARTTLS cannot fall back to plaintext. DNS, connection, protocol and whole-attempt waits are bounded,
+and cancellation closes the actual active connection. One recipient, plain text, a fixed EHLO name,
+disabled file/URL content access and disabled protocol logging constrain the maintained client.
+See [SMTP configuration and TLS behavior](https://nodemailer.com/smtp).
+
+Resend uses only `https://api.resend.com/emails`, rejects redirects and unexpected response origins,
+and bounds JSON before interpreting structured outcomes. The idempotency key scopes instance, actor
+and request; application recovery does not depend on its retention. A positive provider ID confirms
+acceptance. Known structured rejection is separate from malformed responses, conflicts, network loss
+and ambiguous server failures, which remain unknown. SMTP requires the exact accepted recipient and
+positive final response. Neither adapter retries or switches providers. No raw provider diagnostic,
+credential, link or token is stored in attempt metadata or returned to the browser. See
+[provider error categories](https://resend.com/docs/api-reference/errors).
+
+See [executed provider and handler evidence](../plans/migration/evidence/07.1-instance-invitation-email-provider.md).

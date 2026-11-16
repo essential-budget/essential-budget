@@ -1,5 +1,40 @@
 # Migration session checkpoint
 
+## 07.1 configured email backend verified; browser recovery/send consent next (2026-11-15)
+
+Based on `15d1ea89`. The [configured delivery dependency](evidence/07.1-instance-invitation-email-provider.md)
+passes 94 focused units, 130 SQL cases/five files, 3,028 platform cases/200 files, 4,606 units/310 files,
+336 pure files at per-file four-metric 100%, 250 components/33 files, seventeen consumer static/build
+tasks and twenty mutation smoke journeys. Inventory is 2,146. Deno 2.9.0 separately runs the built
+Edge handler with synthetic HTTP and the bundled SMTP adapter against a real local TLS endpoint.
+Neither proves deployed Supabase/provider acceptance. Hosted validation remains explicitly deferred
+pending secure credential refresh. D1876-D1881 close with all original findings/controls retained;
+D1822/D1833/D1856 remain unchanged. Next unused: D1882.
+
+**Exact next action:** finish final binding and local commit, then implement the scoped browser email
+transport, digest-only recovery journal and current administrator owner, followed by explicit translated
+send consent in the retained invitation modal. Reuse the existing hosted admission transport's credential,
+deadline/dispatch and response lifecycle. Sending is the protected email Edge endpoint; original
+recovery is the authenticated `fn_instance_invitation_email_read` RPC. Checking an original must never
+POST again, recreate a lost raw token or send automatically. Keep attempting/accepted/rejected/unknown
+and absent original results distinct. Link material comes from the existing scoped invitation owner
+and disappears on route/session/role retirement, expiry and reload; exact pending intent survives.
+Preserve the shared mutation lifecycle, guaranteed cleanup and confirmation from committed receipts.
+Use StandardModalLayout, typed English/Spanish catalogs, a UI version advance and real PWA/SQL/synthetic
+provider journeys with visual review when mounting the form. Copy delivery stays available without email.
+
+SMTP/Resend server configuration is protected deployment input under `EB_INVITATION_EMAIL`, not a
+completed guided setup flow. SMTP pins validated global addresses and requires verified encrypted
+submission; Resend uses its fixed HTTPS endpoint. No fallback or automatic retry exists. A private
+attempt token never crosses the browser boundary. Provider acceptance is not inbox delivery. New
+exact server dependencies are Nodemailer 10.6.0 and ipaddr.js 2.5.0; the lock/license inventory is additive.
+Versions stay frontend 0.0.146, hosted 0193, local 0188 and backup content 3.
+
+Continue member reset, management-authority owner recovery and Personal/Shared afterward. A verified
+checkpoint/commit is a continuation point. Website/PWA retains priority; GCP/deferred desktop remain
+nonblocking. Retained encrypted backups stay recoverable after live budget deletion. No actual mail,
+push, publication or production operation is authorized by this implementation work.
+
 ## 07.1 atomic email attempt verified; protected provider delivery next (2026-11-15)
 
 Based on `c366655e`. The [transaction dependency](evidence/07.1-instance-invitation-email-attempt.md)

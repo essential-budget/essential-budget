@@ -423,6 +423,10 @@
     "./instance-invitation-email-attempt": {
       "types": "./dist/instance-invitation-email-attempt.d.ts",
       "default": "./dist/instance-invitation-email-attempt.js"
+    },
+    "./hosted-connection": {
+      "types": "./dist/hosted-connection.d.ts",
+      "default": "./dist/hosted-connection.js"
     }
   },
   "scripts": {

@@ -1,5 +1,14 @@
 # Migration execution guide
 
+The [configured email delivery dependency](evidence/07.1-instance-invitation-email-provider.md) now
+uses one authorized permit for SMTP or Resend and confirms only the committed public outcome.
+**130 disposable SQL cases/five files**, **3,028 platform cases/200 files**, **4,606 units/310 files**
+and all **336 pure files at per-file four-metric 100%** pass, with seventeen static/build tasks,
+250 components and twenty mutation smoke journeys. Local Deno checks cover the built Edge handler
+and real encrypted synthetic SMTP. Browser recovery/send consent is next; managed delivery and guided
+configuration remain pending. Phase 07.1 stays active. Versions remain frontend 0.0.146, hosted 0193,
+local 0188 and backup content 3. The developer continues local work with hosted validation deferred.
+
 The [atomic email-attempt dependency](evidence/07.1-instance-invitation-email-attempt.md) now reserves
 one authorized dispatch, returns original results without another permit and keeps provider outcomes
 separate from membership. **363 disposable SQL cases/seven files**, **38 focused units** and all

@@ -1,5 +1,18 @@
 # Engineering inventory
 
+## Configured invitation email in 07.1
+
+Fourteen append-only source classifications advance inventory to 2,146. Two new measured server policy
+modules bring pure coverage to 336 files, all at four-metric 100% across 4,606 unit cases. Provider HTTP,
+DNS/SMTP lifecycle, handler orchestration, Edge wiring and synthetic fixtures remain explicit effects.
+Nodemailer 10.6.0 (MIT-0) and ipaddr.js 2.5.0 (MIT) are newly required server dependencies with no runtime
+transitives. Existing code had no maintained SMTP client or general IP range classifier. Exact registry
+metadata/tarball integrity, package source/types, runtime/cancellation, licensing, current advisories,
+bundle impact and local testability were checked. The license inventory grows by two to 1,395 versions;
+complete release redistribution review remains separate. No browser consumer imports these adapters.
+The hosted connection subpath avoids unrelated core initialization in the Edge artifact without
+stripping legal text. See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-email-provider.md).
+
 ## Atomic invitation email attempt in 07.1
 
 Four append-only classifications advance source ownership to 2,132: the pure service contract, unit
