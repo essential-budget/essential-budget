@@ -26,7 +26,11 @@ import {
 } from "./invitation-blocks-fixture.js";
 
 export function browserPersonalSharingFixture(
-  options: { realtime?: boolean; missingStorage?: boolean } = {},
+  options: {
+    realtime?: boolean;
+    missingStorage?: boolean;
+    now?: () => number;
+  } = {},
 ) {
   const baseline = readyBootstrap();
   if (baseline.state !== "ready")
@@ -185,6 +189,7 @@ export function browserPersonalSharingFixture(
   const controller = createBrowserSession({
     storage,
     fetch,
+    ...(options.now ? { now: options.now } : {}),
     ...(options.missingStorage ? {} : { mutationStorage }),
     ...(options.realtime ? { realtime: { transport: SyntheticSocket } } : {}),
   });

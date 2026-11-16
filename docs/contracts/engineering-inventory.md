@@ -1,5 +1,16 @@
 # Engineering inventory
 
+## Administrator email composition in 07.1
+
+One appended production-composition integration suite advances source inventory to 2,156. The existing
+pure email contract gains a strict UI choice schema that excludes raw material and authority. All 337
+pure files retain per-file 100% statements, branches, functions and lines across 4,647 unit cases.
+The existing administrator effect owner composes email journals, selected-project transport and
+original recovery with its child lifetime; the production browser session supplies captured Auth and
+clock effects. The shared synthetic fixture accepts an explicit clock for deterministic expiry checks.
+No dependency, schema, frontend version or backup-content version changes. See
+[executed evidence](../plans/migration/evidence/07.1-instance-invitation-email-composition.md).
+
 ## Browser invitation email recovery in 07.1
 
 Nine appended classifications advance inventory to 2,155. The new core recovery policy owns strict

@@ -1,5 +1,26 @@
 # Resolved defects
 
+## D1884: Email composition fixture changes its own credential issuer
+
+Found 2026-11-15 in the first composition graph: 82 units and 90 of 91 focused
+platform cases pass. The effect-capture case fails unauthenticated before sending.
+Its credential callback builds a JWT from the same caller-owned connection object
+that the test mutates to check configuration capture, so the callback changes the
+issuer even though the production transport retains the original project. Preserve
+the original fixture and platform-initial.log; freeze the synthetic credential at
+setup and keep the substituted-method assertions. Review also finds that new
+production-composition cases rely on the wall clock for fixed invitation expiry.
+This latter candidate has no reproduced failure; inject an explicit fixture clock
+without weakening expiry or current-session checks. Type checking after the failed
+stage has not executed.
+
+Resolution, 2026-11-15: The fixture captures its synthetic credential before mutation and injects an
+explicit clock. The corrected graph passes all 82 focused units and 91 platform cases, including the
+original substituted-effect test. Full coverage, platform, static and mutation smoke gates pass. No
+production identity or expiry rule changes; the wall-clock candidate remains a documented review
+finding without a reproduced failure. Original source and failed output remain under
+`.local/instance-invitation-email-composition/`.
+
 ## D1882: Email view retirement permits reentrant state during disposal
 
 Found 2026-11-15 during review of the new browser email owner. Disposal calls the

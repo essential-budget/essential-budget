@@ -38,6 +38,12 @@ export type InstanceInvitationEmailRequest = z.infer<
   typeof instanceInvitationEmailRequestSchema
 >;
 
+/** Explicit browser choice identifies an owned issue; raw material and current version come from its owner. */
+export const instanceInvitationEmailChoiceSchema =
+  instanceInvitationEmailRequestSchema
+    .pick({ requestId: true, recipient: true, language: true })
+    .extend({ issueRequestId: uuidSchema });
+
 /** Exact recovery intent contains no raw link, provider credential or client-supplied authority. */
 export const instanceInvitationEmailIntentSchema = z.strictObject({
   ...identity,

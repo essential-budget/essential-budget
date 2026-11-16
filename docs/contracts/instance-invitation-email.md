@@ -1,8 +1,8 @@
 # Optional invitation email
 
 Status: portable contracts, atomic hosted reservation/result recovery and configured SMTP/Resend Edge
-orchestration and browser recovery boundaries are locally verified in Phase 07.1. Production browser
-composition, mounted send consent, guided email configuration and managed delivery remain pending. Copied invitations remain usable without email.
+orchestration, browser recovery and administrator composition are locally verified in Phase 07.1.
+Mounted send consent, guided email configuration and managed delivery remain pending. Copied invitations remain usable without email.
 
 ## Request and recovery
 
@@ -144,6 +144,27 @@ explicit original checks read saved intent; they never recreate raw material or 
 Close aborts transient work and clears visible state while retaining durable originals. Permanent
 retirement closes admission before notifying observers, preventing reentrant work or late outcomes
 from restoring recipient state. Authority loss retires the capability and notifies its containing
-session. Production composition and translated mounted controls remain the next dependency.
+session. The production administrator capability now owns both lifetimes; translated mounted controls
+remain the next dependency.
 
 See [executed browser recovery evidence](../plans/migration/evidence/07.1-instance-invitation-email-browser.md).
+
+## Current administrator composition
+
+The production browser session supplies the selected connection, captured Auth session and credential
+owner, fixed fetch effect and clock to its administrator invitation capability. The email owner shares
+that capability's child lifetime. Current administrator loss retires administration while preserving
+ordinary group membership and budgets; identity or membership loss retires all private capabilities.
+Route close clears both views and transient invitation material while retaining durable originals.
+
+The strict browser choice contains only issuance request ID, delivery request ID, recipient and
+language. At explicit send time, the existing invitation owner validates its currently retained issue
+material against the current row and expiry. The matching committed issue supplies invitation version.
+Callers cannot inject raw tokens, invitation IDs/versions, actors or provider settings through this
+choice. A lost or retired raw token cannot be recreated by selecting historical recovery. Captured
+configuration and effects cannot be replaced by changing caller-owned objects after construction.
+
+The optional email facet exposes snapshots, subscription, saved recovery, explicit send and original
+read. Missing email configuration does not disable copying. Mounted bilingual consent, display states
+and actual PWA email journeys are still required. See
+[executed composition evidence](../plans/migration/evidence/07.1-instance-invitation-email-composition.md).

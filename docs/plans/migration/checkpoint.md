@@ -1,5 +1,37 @@
 # Migration session checkpoint
 
+## 07.1 administrator email composition verified; mounted consent next (2026-11-15)
+
+Based on `7feec354`. The [composition dependency](evidence/07.1-instance-invitation-email-composition.md)
+passes 82 focused units, 91 focused platform cases/four files, 3,139 full platform cases/204 files,
+4,647 units/311 files, all 337 pure files at per-file four-metric 100%, 250 components, seventeen
+static/build tasks and twenty mutation smoke journeys. Inventory is 2,156. D1884 closes with the original
+fixture failure retained; D1822/D1833/D1856 remain unchanged. Next unused: D1885. Hosted validation
+remains explicitly deferred pending credential refresh. Frontend 0.0.146, hosted 0193, local 0188 and
+backup content 3 remain unchanged. No real email is sent.
+
+**Exact next action:** finish final source/evidence binding and local commit, then mount the explicit
+email form and original-result list in GroupInvitationsPanel using its optional `owner.email` facet.
+The choice accepts only issueRequestId, requestId, recipient and language. The existing invitation
+owner supplies current transient material and version at explicit send time. Use StandardModalLayout,
+typed English/Spanish labels, existing mutation notifications and a frontend version advance. A new
+delivery request ID belongs to each separately confirmed new send; original checks never invoke the
+sending endpoint. Distinguish absent, attempting, unknown, rejected and accepted outcomes, and local
+receipt persistence failures. Provider acceptance is neither inbox delivery nor membership.
+
+Show send controls only for a currently usable issuance with retained material. Close the form on
+changed/expired/revoked material and route/session/role retirement. Both platform owners already close
+or dispose with those lifetimes. A reload can inspect an original but cannot recreate a raw token or
+automatically send. Keep copied delivery available without email. Add meaningful bilingual component
+checks, actual Chromium/WebKit PWA journeys with disposable SQL and synthetic provider effects,
+reload/authority/route failures and wide-English/narrow-Spanish visual review after modal presentation.
+
+The existing admission browser fixture can supply real SQL and synthetic Auth; extend its protected
+email gateway without enabling external mail. Guided configuration and managed gateway/provider proof
+remain separate. Then continue member reset, management-authority owner recovery and Personal/Shared.
+Retained encrypted backups remain available after live budget deletion. Website/PWA stays first;
+GCP and deferred desktop are nonblocking. A verified commit is a continuation point, not a stop.
+
 ## 07.1 browser email recovery verified; administrator composition and send consent next (2026-11-15)
 
 Based on `42f11088`. The [browser email recovery dependency](evidence/07.1-instance-invitation-email-browser.md)

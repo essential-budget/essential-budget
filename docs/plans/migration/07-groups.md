@@ -1,5 +1,15 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [administrator email composition](evidence/07.1-instance-invitation-email-composition.md) now binds
+explicit delivery to current owned invitation material and the captured Auth session. Route, role and
+session retirement close both invitation and email owners; original recovery survives without raw
+material. **91 focused platform cases**, **3,139 full platform cases/204 files**, **4,647 units/311
+files** and all **337 pure files at per-file four-metric 100%** pass, with seventeen static/build tasks,
+250 components and twenty mutation smoke journeys. D1884 closes with its original fixture failure
+retained. Mounted English/Spanish send consent and original-result controls are next. Phase 07.1 stays
+active and hosted validation remains explicitly deferred. Versions remain 0.0.146 / 0193 / 0188,
+backup content 3.
+
 The [browser email recovery dependency](evidence/07.1-instance-invitation-email-browser.md) now
 journals digest-only originals, reads their committed outcomes without resending and retires transient
 work with its current administrator lifetime. **19 disposable SQL cases**, **3,115 platform cases/203

@@ -8618,5 +8618,9 @@
   "packages/platform/tests/instance-invitation-email-session.integration.test.ts": {
     "kind": "test",
     "reason": "Mutation confirmation, original-only recovery, durable failures and current-lifetime ownership verification."
+  },
+  "packages/platform/tests/browser-instance-invitation-email.integration.test.ts": {
+    "kind": "test",
+    "reason": "Production browser administrator email composition, owned transient material, original recovery and role/session/route retirement verification."
   }
 }

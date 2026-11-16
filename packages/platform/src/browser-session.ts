@@ -610,6 +610,7 @@ export function createBrowserSession(
           effects.mutationStorage &&
           !instanceInvitations
         ) {
+          const administrationClock = effects.now?.bind(effects) ?? Date.now;
           const administration: BrowserInstanceInvitationSession =
             createBrowserInstanceInvitationSession({
               context: snapshot.context,
@@ -618,6 +619,13 @@ export function createBrowserSession(
               storage: effects.mutationStorage,
               data,
               readBatches,
+              email: {
+                connection,
+                sessionId: selectedIdentity.sessionId,
+                credentials: (signal) => currentAuth.credentials(signal),
+                fetch: effects.fetch.bind(effects),
+                now: () => new Date(administrationClock()).toISOString(),
+              },
               invalidated(error) {
                 if (
                   closed ||

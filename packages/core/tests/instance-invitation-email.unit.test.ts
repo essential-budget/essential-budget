@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  instanceInvitationEmailChoiceSchema,
   instanceInvitationEmailIntent,
   instanceInvitationEmailIntentSchema,
   instanceInvitationEmailMessage,
@@ -319,4 +320,34 @@ describe("plain-text invitation message", () => {
         context,
       ),
     ));
+});
+
+describe("explicit browser email choice", () => {
+  const choice = {
+    requestId: "00000000-0000-4000-8000-000000000001",
+    issueRequestId: "00000000-0000-4000-8000-000000000002",
+    recipient: " MEMBER@EXAMPLE.TEST ",
+    language: "es",
+  };
+  it("normalizes one recipient without accepting raw material or authority", () => {
+    expect(instanceInvitationEmailChoiceSchema.parse(choice)).toEqual({
+      ...choice,
+      recipient: "member@example.test",
+    });
+  });
+  it.each([
+    null,
+    {},
+    { ...choice, issueRequestId: "bad" },
+    { ...choice, token: "raw material" },
+    { ...choice, invitationId: choice.requestId },
+    { ...choice, expectedVersion: 1 },
+    { ...choice, actorId: choice.requestId },
+    { ...choice, recipient: "one@example.test,two@example.test" },
+    { ...choice, language: "fr" },
+  ])("refuses an invalid or overprivileged choice %#", (value) => {
+    expect(instanceInvitationEmailChoiceSchema.safeParse(value).success).toBe(
+      false,
+    );
+  });
 });
