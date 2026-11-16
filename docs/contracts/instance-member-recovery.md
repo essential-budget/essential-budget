@@ -2,8 +2,8 @@
 
 Status: target lookup, credential generations, grant issuance and browser administration ownership,
 private attempts, the final credential transaction fence, protected service handler and redemption
-browser transport and durable redemption records are implemented and locally verified. Scoped
-redemption recovery ownership and mounted controls remain pending. Managed validation stays deferred. The
+browser transport, durable redemption records and scoped redemption ownership are implemented and
+locally verified. Browser redemption composition and mounted controls remain pending. Managed validation stays deferred. The
 [identity contract](identity-bootstrap.md#separate-ownership-and-lifecycle-rules) keeps member reset
 separate from management-authority recovery of the instance owner. Email is optional.
 
@@ -309,9 +309,24 @@ without deletion. Identical writes are idempotent. Storage failures are sanitize
 retryable. No raw capability, password, session token, automatic network retry or credential-writing
 instruction enters the journal. See the [journal evidence](../plans/migration/evidence/07.1-instance-member-reset-journal.md).
 
+## Scoped redemption ownership
+
+`createInstanceMemberResetSession` saves exact intent before dispatch through the shared mutation
+pipeline. Restored or uncertain originals stay recovery-only. Deliberate transient capability re-entry
+permits only the original read, with the first observed instance binding later responses. Monotonic
+merging preserves historical outcomes, including absent results that never authorize another write.
+Snapshots omit capability/password/digest material. Known results returned for a duplicate request are
+historical originals, not assertions about a newly supplied password.
+
+Storage failures retain validated outcomes in memory and expose explicit storage-only repair. Reads
+merge current durable evidence before further operations. Exclusive ownership and epoch/lifetime guards
+fence callbacks, cancellation, close, disposal and late replies. Closing permits deliberate reopening;
+disposal retires the view permanently. A reset failure does not itself invalidate Auth. See the
+[owner evidence](../plans/migration/evidence/07.1-instance-member-reset-session.md).
+
 ## Required continuation
 
-Implement scoped redemption recovery ownership, then mount translated controls. A recovered absent original does not authorize redispatch. Keep
+Compose selected-connection/account lifetimes, then mount translated controls. A recovered absent original does not authorize redispatch. Keep
 capability re-entry transient, bind every later outcome to its original instance, and use fresh sign-in
 and bootstrap after a committed historical reset. Complete separately authorized operational settlement
 for interrupted originals and supported deployed-runtime validation. Management-authority owner

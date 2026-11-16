@@ -8878,5 +8878,13 @@
   "scripts/browser/instance-member-reset-journal.spec.ts": {
     "kind": "test",
     "reason": "Actual Chromium/WebKit journal reload, cross-tab stale observations, account isolation, retained corruption and explicit storage retry"
+  },
+  "packages/platform/src/instance-member-reset-session.ts": {
+    "kind": "effect",
+    "reason": "Scoped pre-session reset original ownership with save-before-dispatch mutation pipeline, transient capability re-entry, read-only recovery, storage-only repair and reentrant lifetime retirement"
+  },
+  "packages/platform/tests/instance-member-reset-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Scoped reset save-before-dispatch, original-only recovery, immutable secret-free state, storage repair, conflicting histories and cancellation/reentrancy controls"
   }
 }

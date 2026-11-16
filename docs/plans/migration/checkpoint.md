@@ -1,5 +1,34 @@
 # Migration session checkpoint
 
+## 07.1 scoped redemption owner verified; browser composition next (2026-11-16)
+
+Based on `3b5adb36`, branch `feature/schedule-timing`. The
+[scoped owner](evidence/07.1-instance-member-reset-session.md) persists before the shared mutation
+pipeline dispatches, keeps restored or uncertain originals recovery-only and requires deliberate
+transient capability re-entry for original reads. Immutable snapshots contain no credential material.
+Known historical outcomes survive stale observations and storage failure, with explicit storage-only
+repair. Account-scope matching, exclusive operations and epoch/lifetime guards fence storage,
+publication, cancellation, close/disposal and uncooperative late responses.
+
+All 52 focused cases, 3,460 platform cases/214 files, fourteen uncached static/build tasks, twenty mutation
+smoke journeys and 67 website/Edge artifact checks pass. All 345 pure source hashes match the preceding
+actual 4,895-unit/319-file per-file 100% statements/branches/functions/lines run. No new defect; next
+unused D1939. Inventory 2,222; hosted 0199, local 0188, frontend 0.0.147 and backup content 3 unchanged.
+SQL/Auth, unit coverage, browser, component and packaged gates were not rerun. Safe evidence and bindings:
+`.local/instance-member-reset-session/`. Final formatting/source/privacy/link/defect/coverage/resource
+review passes.
+
+**Exact next implementation action:** compose redemption ownership with selected connection and stable
+Auth identity lifetimes, including signed-out recovery. Reuse current identity parsing, journal and
+transport. Retire held owners on connection, user or session replacement; retain durable history and
+make no credential fetch or automatic reset. Register lazy access in the browser session and retire it
+at sign-out start, disconnect and disposal. Test reentrant retirement, changed account/session, same
+identity refresh, storage failure and lost replies. Verify actual Chromium/WebKit Storage/fetch/reload
+behavior, then mount complete English/Spanish reset controls with fresh sign-in/bootstrap after a
+committed historical result. Continue management-authority owner recovery, Personal/Shared and the
+remaining website/PWA track. Supported managed-runtime/operational settlement remains pending;
+hosted validation stays deferred and GCP/desktop are nonblocking. Continue directly after the local commit.
+
 ## 07.1 durable reset originals verified; scoped redemption ownership next (2026-11-16)
 
 Based on `f9d4834c`, branch `feature/schedule-timing`. The

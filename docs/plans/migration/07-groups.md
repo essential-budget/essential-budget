@@ -1,5 +1,14 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [scoped redemption owner](evidence/07.1-instance-member-reset-session.md) now saves exact originals
+before dispatch, keeps restored attempts recovery-only and preserves unsaved validated outcomes for
+explicit storage-only repair. Lifetime guards suppress retired callbacks and late responses. All
+52 focused cases, 3,460 platform cases/214 files, fourteen uncached static/build tasks, twenty mutation
+smoke journeys and 67 website/Edge artifact checks pass. All 345 pure hashes match the preceding actual
+4,895-unit per-file four-metric 100% run. No new defect. Inventory is 2,222; versions are unchanged.
+Selected-connection/account composition and translated controls are next. 07.1 remains active,
+no whole acceptance row advances and hosted validation stays deferred.
+
 The [durable redemption journal](evidence/07.1-instance-member-reset-journal.md) now stores exact
 digest-only originals and monotonic historical outcomes, scoped to project/connection/account.
 Content-addressed append-only entries preserve overlapping conflicts and require an original before

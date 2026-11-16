@@ -1121,3 +1121,8 @@ export {
   createBrowserInstanceMemberResetJournal,
   type InstanceMemberResetJournal,
 } from "./instance-member-reset-journal.js";
+
+export {
+  createInstanceMemberResetSession,
+  type InstanceMemberResetSession,
+} from "./instance-member-reset-session.js";

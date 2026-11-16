@@ -1,5 +1,11 @@
 # Engineering inventory
 
+The scoped redemption owner adds two classified effect/test sources, bringing ownership to **2,222**.
+All **52 focused cases** and **3,460 platform cases/214 files** pass. All **345 pure source hashes**
+match the preceding actual **4,895-unit/319-file** per-file four-metric 100% run. No dependency,
+exclusion or threshold changes. See the
+[owner evidence](../plans/migration/evidence/07.1-instance-member-reset-session.md).
+
 The durable redemption journal adds nine classified production/test sources, bringing ownership to
 **2,220**. Its record and content-address policies raise measured pure sources to **345**, all at
 per-file four-metric 100% in **4,895 units/319 files**. Full platform integration passes **3,408 cases**,
