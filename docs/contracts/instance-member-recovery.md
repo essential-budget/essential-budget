@@ -2,8 +2,9 @@
 
 Status: target lookup, credential generations, grant issuance and browser administration ownership,
 private attempts, the final credential transaction fence, protected service handler and redemption
-browser transport, durable redemption records and scoped redemption ownership are implemented and
-locally verified. Browser redemption composition is also implemented; mounted controls remain pending. Managed validation stays deferred. The
+browser transport, durable redemption records, scoped redemption ownership, browser composition and
+translated administrator/member controls are implemented and locally verified. Managed validation
+stays deferred. The
 [identity contract](identity-bootstrap.md#separate-ownership-and-lifecycle-rules) keeps member reset
 separate from management-authority recovery of the instance owner. Email is optional.
 
@@ -377,3 +378,37 @@ missing/nonmember accounts, new duplicate ambiguity, changed target versions/act
 membership/session loss and foreign-instance relabeling with explicit retry. These use synthetic
 transactional fixtures and do not establish hosted gateway or managed Auth acceptance. See
 [platform evidence](../plans/migration/evidence/07.1-instance-member-lookup-platform.md).
+
+## Mounted administrator and member recovery
+
+The website exposes `/group-member-recovery` to current instance administrators and `/reset-password`
+to stable selected-connection identities, including signed-out members. Both compose the existing
+platform owners. Leaving a route closes its view; connection/account/session retirement removes
+transient fields and displayed material while keeping the correct scoped durable originals.
+
+An administrator looks up the exact email and confirms issuance for an active ordinary member other
+than themselves. The confirmation explains 30-minute expiry and supersession. The read-only code
+appears only while the scoped owner still holds unexpired material. Closing its modal clears the
+rendered value, and expiry withdraws it. History can read the exact original receipt or repair its
+local storage, but cannot recreate raw material after route departure or reload. A deliberate new
+issuance requires another confirmation.
+
+Manual transfer uses `eb-reset-v1:<projectReference>:<resetId>:<token>`. Portable strict validation
+bounds the complete input before parsing, verifies its version and selected project, and returns
+immutable transient material. It is neither a URL nor a sign-in password. No capability or new
+password is saved in settings, history or query/fragment navigation. The reset form accepts password
+manager paste, uses `new-password`, provides explicit visibility control and clears private fields
+before dispatch or dismissal.
+
+Every new submission keeps its assigned request identity. A restored or uncertain original offers
+only explicit capability re-entry for the original read; it has no password field. Entering an already
+known grant in a new form directs the member to history without another write. A failed outcome save
+retains the validated result and offers storage-only repair. Local history reload performs no network
+reset. Historical committed copy requires fresh sign-in with the current password; it does not assert
+that newly entered material succeeded or that current membership remains available.
+
+English and Spanish controls use the shared modal and mutation APIs, visible labels, named POST forms,
+native constraints, localized focused errors and field-level error associations. The new routes are
+registered in offline navigation. This shell support does not make a reset available offline.
+The [user instructions](../user-documentation/password-recovery.md) describe manual transfer,
+original recovery, local storage repair and the distinction between historical results and access.

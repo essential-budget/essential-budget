@@ -2,6 +2,84 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  memberResetAdminTitle: "Member password recovery",
+  memberResetAdminIntroduction:
+    "Find an active group member and create a temporary code for them to choose a new password. Group owner recovery is a separate process.",
+  memberResetAdminFindMember: "Find member",
+  memberResetAdminSelected: "Selected member: {{email}}",
+  memberResetAdminMissing: "No group member matches this email address.",
+  memberResetAdminAmbiguous:
+    "More than one account matches this address. Resolve the duplicate accounts before creating a reset code.",
+  memberResetAdminIneligible:
+    "This account is not an active ordinary member eligible for this recovery process.",
+  memberResetAdminCreate: "Create a new reset code",
+  memberResetAdminViewCode: "View reset code",
+  memberResetAdminCodeHelp:
+    "Select and copy the complete code, then send it privately to this member. They must choose Use a reset code on the group sign-in screen. Closing this recovery page removes your copy of the code.",
+  memberResetAdminExpires: "Expires: {{when}}",
+  memberResetAdminHistory: "Earlier code requests",
+  memberResetAdminNoHistory:
+    "No code requests are saved for this administrator on this device.",
+  memberResetAdminIssued:
+    "This original code request was recorded. It does not confirm that the member changed their password or that the code is still usable.",
+  memberResetAdminAbsent:
+    "No receipt is recorded for this original request yet. Check the original again later.",
+  memberResetAdminUnknown:
+    "The result of this original code request is unknown. Check the original before creating another code.",
+  memberResetAdminNoMaterial:
+    "The code is no longer available in this view. Saved history cannot recreate it.",
+  memberResetAdminCheckGrant: "Check original code request",
+  memberResetAdminConfirm:
+    "Create a temporary password reset code for {{email}}? It expires after 30 minutes.",
+  memberResetAdminReplaceWarning:
+    "A new code replaces earlier codes for this member. Their password changes only when they use the code to complete recovery.",
+
+  memberResetTitle: "Password recovery",
+  memberResetGroup: "Group: {{name}}",
+  memberResetIntroduction:
+    "Use a temporary code from your group administrator to choose a new password. You can also check an earlier reset attempt.",
+  memberResetUseCode: "Use a reset code",
+  memberResetSetPassword: "Set new password",
+  memberResetCheckOriginal: "Check original attempt",
+  memberResetOriginalFormTitle: "Check an earlier reset",
+  memberResetNewFormTitle: "Choose a new password",
+  memberResetCode: "Temporary reset code",
+  memberResetCodeHelp:
+    "Paste the complete code for this group. Keep it private and use it only on this recovery screen.",
+  memberResetOriginalCodeHelp:
+    "Paste the same code used for this attempt. This only checks its recorded result and does not change your password.",
+  memberResetNewPassword: "New password",
+  memberResetPasswordHelp:
+    "Choose a new password for this group. The group’s password requirements apply. You can paste a password from your password manager.",
+  memberResetShowPassword: "Show password",
+  memberResetUseOriginal:
+    "An earlier attempt is saved. Close this form and check that original attempt below before using another code.",
+  memberResetReloadHistory: "Reload saved attempts",
+  memberResetStorageError:
+    "Some saved history could not be read or saved. Reload the saved attempts, or save any displayed result that still needs saving.",
+  memberResetHistory: "Earlier reset attempts",
+  memberResetNoHistory:
+    "No reset attempts are saved for this account on this device.",
+  memberResetAttempt: "Reset attempt {{number}}",
+  memberResetCommitted:
+    "This original reset was completed. Sign in with your current password to confirm access.",
+  memberResetRefused:
+    "This original reset was refused. Ask your group administrator for a new code if you still need help.",
+  memberResetAttempting:
+    "This original attempt has no final result yet. Check it again later.",
+  memberResetAbsent:
+    "No result is recorded for this original attempt yet. A delayed request may still finish. Check it again later.",
+  memberResetUnknown:
+    "The result of this original attempt is unknown. Check it with the same reset code.",
+  memberResetUnsaved:
+    "This result is visible now but has not been saved on this device.",
+  memberResetRepairStorage: "Save this result",
+  memberResetSignInAgain: "Sign in again",
+  memberResetRetired:
+    "This recovery view has closed. Open password recovery again for the selected group and account.",
+  memberResetUnavailable:
+    "Password recovery is unavailable in this connection.",
+
   groupInvitationEmailInvalidRecipient:
     "Enter one valid email address of no more than 254 characters.",
   groupInvitationSendEmail: "Send invitation email",
@@ -1759,6 +1837,85 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  memberResetAdminTitle: "Recuperación de contraseñas de miembros",
+  memberResetAdminIntroduction:
+    "Busca a un miembro activo del grupo y crea un código temporal para que elija una contraseña nueva. La recuperación de quien es propietario del grupo es un proceso separado.",
+  memberResetAdminFindMember: "Buscar miembro",
+  memberResetAdminSelected: "Miembro seleccionado: {{email}}",
+  memberResetAdminMissing:
+    "Ningún miembro del grupo coincide con esta dirección de correo.",
+  memberResetAdminAmbiguous:
+    "Más de una cuenta coincide con esta dirección. Resuelve las cuentas duplicadas antes de crear un código de recuperación.",
+  memberResetAdminIneligible:
+    "Esta cuenta no es un miembro ordinario activo que pueda usar este proceso de recuperación.",
+  memberResetAdminCreate: "Crear un código de recuperación nuevo",
+  memberResetAdminViewCode: "Ver código de recuperación",
+  memberResetAdminCodeHelp:
+    "Selecciona y copia el código completo y envíalo de forma privada a este miembro. Debe elegir Usar un código de recuperación en la pantalla de inicio de sesión del grupo. Al cerrar esta página de recuperación se elimina tu copia del código.",
+  memberResetAdminExpires: "Vence: {{when}}",
+  memberResetAdminHistory: "Solicitudes de códigos anteriores",
+  memberResetAdminNoHistory:
+    "No hay solicitudes de códigos guardadas para esta cuenta administradora en este dispositivo.",
+  memberResetAdminIssued:
+    "Esta solicitud original de código se registró. No confirma que el miembro haya cambiado su contraseña ni que el código todavía se pueda usar.",
+  memberResetAdminAbsent:
+    "Aún no hay un comprobante registrado para esta solicitud original. Vuelve a consultarla más tarde.",
+  memberResetAdminUnknown:
+    "Se desconoce el resultado de esta solicitud original de código. Consulta la solicitud original antes de crear otro código.",
+  memberResetAdminNoMaterial:
+    "El código ya no está disponible en esta vista. El historial guardado no puede recrearlo.",
+  memberResetAdminCheckGrant: "Consultar solicitud original del código",
+  memberResetAdminConfirm:
+    "¿Quieres crear un código temporal de recuperación de contraseña para {{email}}? Vence después de 30 minutos.",
+  memberResetAdminReplaceWarning:
+    "Un código nuevo reemplaza los códigos anteriores de este miembro. Su contraseña solo cambia cuando usa el código para completar la recuperación.",
+
+  memberResetTitle: "Recuperación de contraseña",
+  memberResetGroup: "Grupo: {{name}}",
+  memberResetIntroduction:
+    "Usa un código temporal de quien administra tu grupo para elegir una contraseña nueva. También puedes consultar un intento anterior.",
+  memberResetUseCode: "Usar un código de recuperación",
+  memberResetSetPassword: "Establecer contraseña nueva",
+  memberResetCheckOriginal: "Consultar intento original",
+  memberResetOriginalFormTitle: "Consultar una recuperación anterior",
+  memberResetNewFormTitle: "Elegir una contraseña nueva",
+  memberResetCode: "Código temporal de recuperación",
+  memberResetCodeHelp:
+    "Pega el código completo de este grupo. Mantenlo privado y úsalo solo en esta pantalla de recuperación.",
+  memberResetOriginalCodeHelp:
+    "Pega el mismo código que usaste en este intento. Esto solo consulta su resultado registrado y no cambia tu contraseña.",
+  memberResetNewPassword: "Contraseña nueva",
+  memberResetPasswordHelp:
+    "Elige una contraseña nueva para este grupo. Se aplican los requisitos de contraseña del grupo. Puedes pegar una contraseña de tu gestor de contraseñas.",
+  memberResetShowPassword: "Mostrar contraseña",
+  memberResetUseOriginal:
+    "Hay un intento anterior guardado. Cierra este formulario y consulta ese intento original abajo antes de usar otro código.",
+  memberResetReloadHistory: "Volver a cargar intentos guardados",
+  memberResetStorageError:
+    "No se pudo leer o guardar parte del historial. Vuelve a cargar los intentos guardados o guarda los resultados mostrados que aún lo necesiten.",
+  memberResetHistory: "Intentos de recuperación anteriores",
+  memberResetNoHistory:
+    "No hay intentos de recuperación guardados para esta cuenta en este dispositivo.",
+  memberResetAttempt: "Intento de recuperación {{number}}",
+  memberResetCommitted:
+    "Esta recuperación original se completó. Inicia sesión con tu contraseña actual para confirmar el acceso.",
+  memberResetRefused:
+    "Esta recuperación original fue rechazada. Pide un código nuevo a quien administra tu grupo si aún necesitas ayuda.",
+  memberResetAttempting:
+    "Este intento original aún no tiene un resultado final. Vuelve a consultarlo más tarde.",
+  memberResetAbsent:
+    "Aún no hay un resultado registrado para este intento original. Una solicitud retrasada todavía puede terminar. Vuelve a consultarlo más tarde.",
+  memberResetUnknown:
+    "Se desconoce el resultado de este intento original. Consúltalo con el mismo código de recuperación.",
+  memberResetUnsaved:
+    "Este resultado se muestra ahora, pero no se ha guardado en este dispositivo.",
+  memberResetRepairStorage: "Guardar este resultado",
+  memberResetSignInAgain: "Volver a iniciar sesión",
+  memberResetRetired:
+    "Esta vista de recuperación se ha cerrado. Abre de nuevo la recuperación de contraseña para el grupo y la cuenta seleccionados.",
+  memberResetUnavailable:
+    "La recuperación de contraseña no está disponible en esta conexión.",
+
   groupInvitationEmailInvalidRecipient:
     "Escribe una dirección de correo válida de hasta 254 caracteres.",
   groupInvitationSendEmail: "Enviar invitación por correo",

@@ -145,6 +145,11 @@ export function SessionHome({ controller }: { controller: BrowserSession }) {
       {state.status === "required" && (
         <p role="status">{t("groupMembershipRequired")}</p>
       )}
+      {state.status === "signed-out" && (
+        <IonButton fill="outline" onClick={() => navigate("/reset-password")}>
+          {t("memberResetUseCode")}
+        </IonButton>
+      )}
       <IonButton fill="clear" onClick={() => navigate("/groups")}>
         {t("switchGroup")}
       </IonButton>

@@ -1,5 +1,14 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [mounted reset controls](evidence/07.1-instance-member-reset-controls.md) now provide translated
+administrator lookup/confirmation/code display and member reset/original recovery. Private fields
+remain transient; exact originals survive reload and storage repair sends no replacement write.
+All 4,915 units/320 files, 346 pure files at per-file four-metric 100%, 286 components/36 files,
+3,478 platform cases/215 files, fourteen uncached static/build tasks and 67 website/Edge artifact
+checks pass. All seventy actual Chromium/WebKit controls pass, including twelve mounted reset
+journeys, and all twenty mutation smoke journeys pass. Frontend is 0.0.148; inventory is 2,238. D1946 and D1948 retain separate PWA follow-up.
+07.1 remains active, no whole acceptance row advances and hosted validation stays deferred.
+
 The [browser redemption composition](evidence/07.1-instance-member-reset-redemption.md) now owns lazy
 reset views for the selected connection and stable signed-out/account identity. Identity replacement,
 sign-out, disconnect and failed Auth storage inspection retire old views while retaining exact history.

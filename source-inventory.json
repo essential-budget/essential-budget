@@ -8902,5 +8902,53 @@
   "scripts/browser/instance-member-reset-redemption.spec.ts": {
     "kind": "test",
     "reason": "Actual Chromium/WebKit reset recovery covers reload, account/connection retirement, native cancellation and storage-only repair"
+  },
+  "packages/core/src/instance-member-reset-code.ts": {
+    "kind": "pure",
+    "reason": "Portable canonical temporary reset code formatting and strict selected-project validation with sanitized failures"
+  },
+  "packages/core/tests/instance-member-reset-code.unit.test.ts": {
+    "kind": "test",
+    "reason": "Reset code round trips, immutability, project binding, bounded input and private diagnostic rejection"
+  },
+  "apps/web/src/MemberResetForm.tsx": {
+    "kind": "component",
+    "reason": "Translated member reset and original-only recovery controls compose the shared scoped owner and modal/request lifecycle"
+  },
+  "apps/web/src/MemberResetPanel.tsx": {
+    "kind": "component",
+    "reason": "Translated member reset and original-only recovery controls compose the shared scoped owner and modal/request lifecycle"
+  },
+  "apps/web/src/MemberResetPage.tsx": {
+    "kind": "component",
+    "reason": "Translated member reset and original-only recovery controls compose the shared scoped owner and modal/request lifecycle"
+  },
+  "apps/web/tests/member-reset.component.test.tsx": {
+    "kind": "test",
+    "reason": "Translated reset controls exercise transient credentials, project binding, original-only recovery, local repair and retirement with real owner/journal"
+  },
+  "apps/web/src/GroupMemberResetCodeDialog.tsx": {
+    "kind": "component",
+    "reason": "Translated administrator lookup, confirmed reset issuance, transient code display and original-only grant recovery through scoped platform ownership"
+  },
+  "apps/web/src/GroupMemberResetPanel.tsx": {
+    "kind": "component",
+    "reason": "Translated administrator lookup, confirmed reset issuance, transient code display and original-only grant recovery through scoped platform ownership"
+  },
+  "apps/web/src/GroupMemberResetPage.tsx": {
+    "kind": "component",
+    "reason": "Translated administrator lookup, confirmed reset issuance, transient code display and original-only grant recovery through scoped platform ownership"
+  },
+  "apps/web/tests/group-member-reset-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic administrator lookup and reset grant service uses real scoped ownership, durable storage and strict contracts"
+  },
+  "apps/web/tests/group-member-reset.component.test.tsx": {
+    "kind": "test",
+    "reason": "Translated administrator controls verify confirmation, eligibility, transient code display, expiry, original reads and retirement"
+  },
+  "scripts/browser/instance-member-reset-controls.spec.ts": {
+    "kind": "test",
+    "reason": "Mounted Chromium/WebKit reset controls use real SQL issuance and controlled redemption responses to verify bilingual flows, original reads, native validation, cross-tab retirement and offline shells"
   }
 }

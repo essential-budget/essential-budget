@@ -1,5 +1,13 @@
 # Engineering inventory
 
+Mounted recovery adds twelve classified component, fixture, test and portable-policy sources,
+bringing ownership to **2,238**. The code parser and complete catalogs join the actual measured
+**346 pure files**, all at per-file **100% statements/branches/functions/lines** in **4,915 units/320
+files**. All **286 components/36 files**, **3,478 platform cases/215 files** and fourteen uncached
+static/build tasks pass. All seventy actual Chromium/WebKit controls pass. No dependency, exclusion
+or threshold changes. All twenty mutation smoke journeys pass; see the
+[controls evidence](../plans/migration/evidence/07.1-instance-member-reset-controls.md).
+
 Browser redemption composition adds four classified effect/fixture/test sources, bringing ownership to
 **2,226**. Its browser-session registration passes **18 focused cases**, **3,478 platform cases/215 files**
 and **ten native Chromium/WebKit controls**. All **345 pure hashes** retain the preceding actual

@@ -120,6 +120,7 @@ export async function createAdmissionBrowserFixture() {
   const invitationCommands: unknown[] = [];
   const requests: string[] = [],
     failures: unknown[] = [];
+  let memberResetHandler: ((request: Request) => Promise<Response>) | undefined;
   let creates = 0,
     lose = false,
     loseLogout = false,
@@ -365,6 +366,9 @@ export async function createAdmissionBrowserFixture() {
     loseNextMemberResetReply() {
       loseMemberReset = true;
     },
+    setMemberResetHandler(handler: (request: Request) => Promise<Response>) {
+      memberResetHandler = handler;
+    },
     requests,
     failures,
     query,
@@ -411,6 +415,15 @@ export async function createAdmissionBrowserFixture() {
             browserConnection.publishableKey,
           );
           requests.push(url.pathname);
+          if (url.pathname === "/functions/v1/instance-member-reset") {
+            assert.equal(request.headers.get("authorization"), null);
+            assert.equal(request.headers.get("referer"), null);
+            assert.ok(
+              memberResetHandler,
+              "Synthetic reset response handler required",
+            );
+            return memberResetHandler(request);
+          }
           if (url.pathname === "/functions/v1/instance-invitation-email") {
             assert.equal(request.headers.get("referer"), null);
             emailRequests.push(

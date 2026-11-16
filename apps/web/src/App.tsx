@@ -1,3 +1,5 @@
+import { GroupMemberResetPage } from "./GroupMemberResetPage.js";
+import { MemberResetPage } from "./MemberResetPage.js";
 import { NotificationCenter } from "./NotificationCenter.js";
 import { NotificationsPage } from "./NotificationsPage.js";
 import { BalanceChangeToastMount } from "./BalanceChangeToast.js";
@@ -76,6 +78,12 @@ export function App({
             <IonRouterOutlet>
               <Route exact path="/" component={HomePage} />
               <Route exact path="/groups" component={GroupPage} />
+              <Route
+                exact
+                path="/group-member-recovery"
+                component={GroupMemberResetPage}
+              />
+              <Route exact path="/reset-password" component={MemberResetPage} />
               <Route
                 exact
                 path="/group-invitations"

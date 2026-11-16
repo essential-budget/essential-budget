@@ -2,7 +2,8 @@
 
 The [member reset contract](instance-member-recovery.md) now covers protected grant issuance,
 private attempts, atomic credential/session fencing, a version-gated handler, durable original recovery
-and selected-connection/account browser composition. Mounted controls remain next. D1906-D1909 retain
+and selected-connection/account browser composition. Translated mounted controls now implement
+administrator issuance and member original recovery, with local verification complete. D1906-D1909 retain
 original stable-runtime findings and supported-deployment follow-up; they do not erase the later
 [full-schema candidate controls](../plans/migration/evidence/07.1-instance-member-reset-product-races.md).
 A historical outcome never establishes current access or permission to repeat a reset.
@@ -159,7 +160,8 @@ credentials. Reset authority must cover that instance member, not merely an
 unrelated budget. The instance owner's recovery uses proven management authority;
 it does not depend on a browser session, email service or original computer.
 Local recovery uses the complete backup set and its passphrase under phase 05.
-These recovery workflows are defined requirements, not implemented UI here.
+The member workflow now has translated mounted controls. Management-authority owner recovery remains
+the next implementation dependency; local backup recovery retains its own evidence.
 
 ## One session response
 

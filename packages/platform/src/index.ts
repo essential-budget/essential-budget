@@ -1130,3 +1130,14 @@ export {
   createBrowserInstanceMemberResetRedemption,
   type BrowserInstanceMemberResetRedemption,
 } from "./browser-instance-member-reset-redemption.js";
+
+export {
+  instanceMemberResetCode,
+  parseInstanceMemberResetCode,
+} from "@essential-budget/core/instance-member-reset-code";
+export {
+  instanceMemberResetIssueSchema,
+  instanceMemberResetIssueReceiptSchema,
+} from "@essential-budget/core/instance-member-reset";
+
+export { createReadBatches } from "./read-batches.js";

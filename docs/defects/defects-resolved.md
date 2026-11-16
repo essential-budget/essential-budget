@@ -1,5 +1,74 @@
 # Resolved defects
 
+## D1950: New reset dialogs omit the shared form inset
+
+Found 2026-11-16 in actual wide English and narrow Spanish screenshots. The new member/code dialogs
+use the shared modal but omit the existing `sharing-modal` class, leaving text and native fields flush
+against the modal edges. Preserve the original images under
+`.local/instance-member-reset-controls/visual-first/`. Apply the existing shared dialog class to both
+new dialogs, preserving the modal implementation and shared padding/type rules. Rebuild and inspect
+wide/narrow English/Spanish output after the correction.
+
+Resolved 2026-11-16: Both dialogs reuse the existing sharing-modal class. The uncached build passes;
+renewed actual Chromium/WebKit 1280x720 English and 390x844 Spanish form captures show the shared inset,
+readable wrapping and unobstructed fields/actions. The mounted bilingual journeys pass on that build.
+The original unpadded captures remain preserved.
+
+## D1949: Reset form validation does not mark every invalid field
+
+Found 2026-11-16 during controls accessibility review. The member form keeps only one invalid-field
+name, so native validation of both empty required inputs leaves only the last input marked invalid.
+The administrator email form shows an alert but has no field-level invalid state or alert association.
+Preserve `field-validation-original.tsx` and `email-validation-original.tsx` under
+`.local/instance-member-reset-controls/`. Track invalid fields independently, associate the visible
+localized alert, retain focus after attempted submission and clear each field's state on its own edit.
+The first focused run reproduces both failures while its preceding 21 cases pass; preserve
+`validation-first.log`. Verify component and native browser validation without bypassing native constraints.
+
+Resolved 2026-11-16: Both invalid member fields retain independent state until individually edited; the administrator email has an explicit localized alert association. The two reproducing tests now pass with the other 21 reset cases and all 286 components. Actual Chromium/WebKit required-field/project validation passes with focused errors and unchanged native constraints.
+
+## D1947: Mounted reset browser helpers infer English-only literal labels
+
+Found 2026-11-16 in the first uncached controls graph. Twelve tasks pass before root script types reject
+Spanish labels passed to helpers whose default English catalog inferred literal English-only strings.
+Preserve `.local/instance-member-reset-controls/static-build-first.log` and `browser-labels-original.ts`.
+Type the helpers against the union of the existing complete English and Spanish catalogs, retaining
+all typed keys and bilingual browser cases. Rerun the unchanged static and mounted browser gates.
+
+Resolved 2026-11-16: The browser helpers accept the union of the complete typed English and Spanish catalogs. All fourteen uncached static/build tasks and all twelve mounted Chromium/WebKit controls pass, including both languages. No key or type validation is weakened.
+
+## D1945: Administrator component fixture invents an instance membership role
+
+Found 2026-11-16 in administrator fixture types and the first combined component run: 20 controls pass,
+one fails. The fixture supplies `owner` as a member role, while the strict shared contract permits only
+`member` and `administrator`; instance ownership is separate. Type checking rejects the fixture and
+runtime validation correctly reports an error rather than its expected ready state. Preserve
+`.local/instance-member-reset-controls/web-types-fixtures.log`, `components-combined-first.log` and
+`role-fixture-original.tsx`. Replace this invalid ready-state fixture with a well-shaped self-target
+control, retain the administrator/inactive/missing/ambiguous cases, and keep strict result validation.
+
+Resolved 2026-11-16: The invalid owner-role fixture is replaced with a valid self-target refusal control. All 23 focused reset cases and all 286 components pass, retaining strict validation and every other eligibility case. The original failed logs remain preserved.
+
+## D1944: Administrator reset controls name the missing-member state incorrectly
+
+Found 2026-11-16 in the first administrator UI type check. The display compares the strict lookup
+result to `missing`, while the shared protocol uses `not-found`; TypeScript rejects the impossible
+branch. Preserve `.local/instance-member-reset-controls/web-types-admin.log` and
+`lookup-state-original.tsx`. Use the existing shared discriminant in UI and synthetic fixtures, retaining
+the separate not-found, ambiguous and ineligible states. Rerun types and component controls.
+
+Resolved 2026-11-16: The administrator panel and fixtures use the strict not-found discriminant. Missing, ambiguous, inactive, administrator and self-target controls all pass within the 286-case component suite; root/web types and lint pass.
+
+## D1943: Reset component fixture widens its synthetic UUID return type
+
+Found 2026-11-16 in the first member-reset component type check. All nine component cases pass, but
+the synthetic identifier helper infers plain string, which cannot be returned by the typed native
+`crypto.randomUUID` mock. Preserve `.local/instance-member-reset-controls/component-types-first.log`
+and `uuid-fixture-original.tsx`. Give the deterministic helper the native method's return type without
+a type assertion or a relaxed compiler setting, then rerun types and behavior checks.
+
+Resolved 2026-11-16: The deterministic UUID fixture now returns the native method type. All fourteen uncached static/build tasks and all 286 component cases pass; strict compiler settings remain unchanged.
+
 ## D1942: Cross-tab reset fixture reads new ownership before sign-out settles
 
 Found 2026-11-16 in the expanded redemption composition controls. The removed-storage case observes

@@ -1,5 +1,45 @@
 # Migration session checkpoint
 
+## 07.1 mounted member recovery verified; management-authority recovery next (2026-11-16)
+
+Based on `d263c353`, branch `feature/schedule-timing`. The
+[mounted controls](evidence/07.1-instance-member-reset-controls.md) now provide complete English/Spanish
+administrator lookup, confirmed issuance, expiring transient code display, member reset and exact
+original recovery. A bounded portable code binds the selected project before transport. Private fields
+clear before dispatch/close; restored or uncertain originals offer only an explicit original read.
+Unsaved validated outcomes support storage-only repair. Historical completion requires fresh sign-in
+with the current password. Route/account/session retirement clears transient views and retains scoped
+history. Both new routes support offline shell navigation. Bilingual user instructions are present.
+
+All 4,915 units/320 files, 346 pure sources at per-file 100% statements/branches/functions/lines,
+286 components/36 files, 3,478 platform cases/215 files, seventy actual Chromium/WebKit controls,
+fourteen uncached static/build tasks, twenty mutation smoke journeys and 67 website/Edge artifact
+checks pass. Twelve browser cases mount the new controls with actual disposable SQL issuance and
+controlled redemption responses; these are not a new Auth-service proof. Reviewed wide English and
+narrow Spanish captures retain shared modal spacing. D1943-D1945, D1947, D1949 and D1950 close with
+original evidence preserved. D1946 retains invitation offline-route review; D1948 retains the early
+navigation/sign-out race despite corrected fixture sequencing. Next unused D1951. Inventory 2,238;
+frontend 0.0.148, hosted 0199, local 0188 and backup content 3. Logs and exact bindings:
+`.local/instance-member-reset-controls/`. Standalone SQL/Auth, managed and packaged gates were not rerun.
+
+**Exact next implementation action:** implement the portable management-authority owner-recovery
+contract and provider authorization policy, then its dependent SQL, server, state and translated UI.
+Require current project-scoped Management authority; a project metadata read alone is insufficient.
+The current [project read](https://supabase.com/docs/reference/api/v1-get-project) and
+[revealed-key API](https://supabase.com/docs/reference/api/v1-get-project-api-keys) require their
+separate project and API Keys Read/API Key Secrets Read permissions. Use the fetched project key only inside the narrow
+server boundary for service-only structured RPCs; never expose or persist it. Keep the supplied token
+transient, reject redirects/wrong-project responses and do not substitute the deployment credential
+for proof of the supplied authority. Reuse the existing reset grant/attempt/credential transaction
+with an explicit authority kind while preserving ordinary member rules, historical outcomes and the
+single-dispatch handler. Target only an already active instance administrator, with current versions;
+create no account or role. Original-only recovery must work on another computer without a prior app
+session or email. Read-only design/provider references are in `.local/instance-owner-recovery/continuation.md`.
+
+After that flow, continue Personal/Shared transitions and the remaining website/PWA track, including
+the recorded PWA lifecycle findings. Hosted validation stays deferred; GCP and desktop are nonblocking.
+Continue immediately after this local commit. No whole acceptance row or public deployment is claimed.
+
 ## 07.1 browser redemption composition verified; translated controls next (2026-11-16)
 
 Based on `02727e7d`, branch `feature/schedule-timing`. The

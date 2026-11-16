@@ -1,5 +1,32 @@
 # Open defects
 
+## D1948: Mounted reset fixture proceeds before sign-out navigation and route transition finish
+
+Found 2026-11-16 in the first mounted browser run. Both lost-reply reload cases reach the sign-in
+page instead of recovery history. The trace shows the recovery navigation occurring before the
+sign-out completion navigates to Home, so the later reload loads Home. Both offline cases also
+click Menu while both outgoing and incoming headers are exposed during the route transition.
+Preserve `browser-first.log`, `browser-readiness-original.ts` and the original browser traces under
+`.local/instance-member-reset-controls/`. Wait for the completed sign-out destination and one active
+menu before the next action, then verify the exact recovery URL before reload. Keep deadlines,
+recovery assertions and all cases unchanged; this finding does not establish a history-loss defect.
+
+The corrected fixture waits for Home and completed route exposure; all twelve mounted cases pass.
+The trace still records that an earlier navigation gesture can be superseded by sign-out completion.
+No production navigation source changes here. Retain this finding for the remaining PWA lifecycle
+review: determine whether the sign-out transition should suppress new navigation until completion or
+preserve a newer deliberate destination, and add an actual rapid-navigation control before closure.
+
+## D1946: Existing invitation administration route is absent from the offline navigation allowlist
+
+Found 2026-11-16 while registering the new reset routes. `apps/web/src/App.tsx` mounts
+`/group-invitations`, and the browser fixture serves its application shell, but `apps/web/src/sw.ts`
+does not include that path in the navigation allowlist. This is a source-review defect candidate;
+an actual offline navigation failure has not been executed for this finding. Revisit invitation
+administration offline reload during the remaining website/PWA verification and add a targeted native
+browser control before resolving it. The reset-controls slice registers its own new routes only and
+does not claim the existing invitation route is verified offline.
+
 ## D1935: Combined artifact graph cannot load the web documentation plugin from desktop
 
 Found 2026-11-16 when the reset handler verification invokes `check:hygiene-artifacts`. Its desktop

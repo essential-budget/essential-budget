@@ -32,6 +32,18 @@ export function BrowserMenuItems({
       <IonItem button onClick={() => open("/groups")}>
         <IonLabel>{t("groups")}</IonLabel>
       </IonItem>
+      {(state.status === "signed-out" ||
+        state.status === "ready" ||
+        state.status === "required") && (
+        <IonItem button onClick={() => open("/reset-password")}>
+          <IonLabel>{t("memberResetTitle")}</IonLabel>
+        </IonItem>
+      )}
+      {state.status === "ready" && controller.ready().instanceMemberResets && (
+        <IonItem button onClick={() => open("/group-member-recovery")}>
+          <IonLabel>{t("memberResetAdminTitle")}</IonLabel>
+        </IonItem>
+      )}
       {state.status === "ready" && controller.ready().instanceInvitations && (
         <IonItem button onClick={() => open("/group-invitations")}>
           <IonLabel>{t("groupInvitationsTitle")}</IonLabel>

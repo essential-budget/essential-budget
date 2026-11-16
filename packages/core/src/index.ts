@@ -403,3 +403,8 @@ export * from "./instance-member-reset.js";
 export * from "./instance-member-reset-issue-recovery.js";
 export * from "./instance-member-reset-issue-state.js";
 export * from "./instance-member-reset-recovery.js";
+
+export {
+  instanceMemberResetCode,
+  parseInstanceMemberResetCode,
+} from "./instance-member-reset-code.js";
