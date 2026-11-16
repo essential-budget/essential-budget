@@ -2,7 +2,8 @@
 
 Status: the portable request, original intent, lookup result, issuance receipt, server provider
 policy, hosted grant SQL and protected Management handler are implemented and locally verified.
-Browser state, guided controls and actual Auth-service proof for managed grants remain dependent work.
+Actual local Auth-service proof for managed grants now passes. Browser state and guided controls
+remain dependent work.
 Synthetic provider tests do not establish an actual Management request or deployed recovery capability.
 Hosted validation remains deferred.
 
@@ -127,8 +128,13 @@ implementation. Management issuance neither writes a password nor issues an appl
 
 The protected Management transport implements live proof for every lookup, issue and original read.
 Database service privileges alone cannot establish how a remote caller obtained its key; the server
-boundary owns that proof. Actual provider authentication remains deferred, and actual local Auth-service
-execution for managed grants is the next verification dependency.
+boundary owns that proof. Actual provider authentication remains deferred. The
+[actual local Auth proof](../plans/migration/evidence/07.1-instance-owner-recovery-auth.md) verifies
+managed-grant execution on schema 0200 with the pinned candidate runtime: no issuer application session,
+unchanged historical issuance, nonce/replay rejection, atomic password/session outcomes, maintenance,
+self-update ordering and original refusal. Thirteen controlled managed races pass. The known refresh
+deadlock rolls back the reset and is followed by durable refusal; it is not a successful reset or a
+deadlock fix. Actual Auth requests do not establish Management authentication or hosted deployment.
 
 Reuse the existing single-dispatch reset handler, temporary code and redemption ownership. A temporary
 reset code remains transient; the durable journal stores only exact digest intent and validated

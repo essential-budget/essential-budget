@@ -23,9 +23,12 @@ parser.add_argument('--disable-database-audit', action='store_true')
 parser.add_argument('--refusal-order', choices=['refusal-first', 'commit-first'])
 parser.add_argument('--fence-refresh-refusal', action='store_true')
 parser.add_argument('--product-fence', action='store_true')
+parser.add_argument('--product-authority', choices=['member', 'management'])
 parser.add_argument('--product-race', choices=['sign-in','self-update','re-encryption','refresh','original-refusal'])
 parser.add_argument('--product-order', choices=['reset-first','self-first','refusal-first','commit-first'])
 options = parser.parse_args()
+if options.product_authority and not options.product_fence:
+    parser.error('An application grant authority requires the application fence.')
 if options.product_race and not options.product_fence:
     parser.error('An application race requires the application fence.')
 if options.product_order and not ((options.product_race == 'self-update' and options.product_order in ('reset-first','self-first')) or (options.product_race == 'original-refusal' and options.product_order in ('refusal-first','commit-first'))):
@@ -489,7 +492,8 @@ try:
     if options.product_fence:
         from auth_reset_product import run_product_fence
         product_result = run_product_fence(sql, request, record, admin, passwords, start_auth, environment, AUTH_VERSION,
-            {'race': options.product_race, 'order': options.product_order, 'wait_for': wait_for, 'release_control': release_race_control})
+            {'race': options.product_race, 'order': options.product_order, 'wait_for': wait_for, 'release_control': release_race_control},
+            authority=options.product_authority or 'member')
         if product_result is not None:
             (ROOT / 'race-outcome.json').write_text(json.dumps(product_result, indent=2) + '\n')
             record('application credential and original outcomes satisfy the concurrent boundary', product_result['safetyExpectationPassed'])
@@ -586,4 +590,4 @@ finally:
         raise RuntimeError('Disposable probe identity/policy mismatch')
     docker('network', 'rm', network)
     record('owned containers and dedicated network removed', not docker('ps', '-aq', '--filter', 'label=' + LABEL + '=' + TOKEN) and (not docker('network', 'ls', '-q', '--filter', 'label=' + LABEL + '=' + TOKEN)))
-    (ROOT / 'runtime-result.json').write_text(json.dumps({'succeeded': succeeded, 'passed': records, 'scenario': options.race, 'product_fence': options.product_fence, 'product_race': options.product_race, 'self_update_fence': options.self_update_fence, 'database_audit_enabled': not options.disable_database_audit, 'auth_version': AUTH_VERSION, 'auth_image': AUTH, 'postgres_image': PG}, indent=2) + '\n')
+    (ROOT / 'runtime-result.json').write_text(json.dumps({'succeeded': succeeded, 'passed': records, 'scenario': options.race, 'product_fence': options.product_fence, 'product_authority': (options.product_authority or 'member') if options.product_fence else None, 'product_race': options.product_race, 'self_update_fence': options.self_update_fence, 'database_audit_enabled': not options.disable_database_audit, 'auth_version': AUTH_VERSION, 'auth_image': AUTH, 'postgres_image': PG}, indent=2) + '\n')

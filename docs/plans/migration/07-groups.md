@@ -1,5 +1,15 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [actual owner-recovery Auth proof](evidence/07.1-instance-owner-recovery-auth.md) now exercises
+managed grants against the complete verified schema without an issuer application session. Default
+member and managed sequential runs each pass 24 checks; thirteen managed concurrency runs each pass
+29 checks. Eight unsupported argument combinations create no resources; six uncached static/build
+tasks pass. D1958 closes with its original obsolete-tail failure retained. The known refresh rollback
+remains explicit. All 348 pure hashes retain the preceding actual 5,046-unit per-file four-metric 100%
+binding; unit/platform/browser gates were not rerun. Inventory 2,247 and versions are unchanged.
+Scoped browser originals, transport and guided owner controls are next. Phase 07.1 remains active;
+actual Management and hosted validation stay deferred, and no whole acceptance row advances.
+
 The [protected owner-recovery handler](evidence/07.1-instance-owner-recovery-handler.md) now verifies
 fresh Management project/key proof for each lookup, issue and exact original read. It configures no
 deployment secret, uses only the fetched key for narrow RPCs, bounds bodies/deadlines and preserves

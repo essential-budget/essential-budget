@@ -1,5 +1,31 @@
 # Resolved defects
 
+## D1958: Actual Auth application probe still pins the prior migration tail
+
+Found by source inspection on 2026-11-16 while preparing actual Auth proof for managed grants.
+`packages/feasibility/probes/auth_reset_product.py` installs the current checksum-verified manifest but
+asserts that the last installed migration is `0199_instance_member_reset_service`; the approved
+manifest now ends at `0200_instance_owner_recovery`. The probe has not been rerun here, so this is a
+source candidate, not a new runtime failure. Revisit with the immediately following actual Auth
+managed-grant slice: derive the expected tail from the verified manifest and add explicit Management
+authority preparation while preserving the existing member and concurrency controls. Do not infer
+that changing this expectation establishes Auth compatibility or a managed deployment pass.
+
+The unchanged candidate-runtime application probe now reproduces the assertion failure after actual
+Auth health/identity prerequisites and verified application installation, then removes its owned
+resources. Preserve `.local/instance-owner-recovery-auth/original-stale-tail.log`, original probe
+sources and `original-probe-binding.json`. Source review also finds the same obsolete 0199 value in
+race result metadata. Both expectations must use the verified manifest binding; corrected actual
+member and Management runs remain pending.
+
+Resolution: the expected installation tail and race metadata now derive from the same verified manifest
+used to build the schema transaction. Default-member and managed sequential probes each pass 24
+checks on schema 0200; thirteen managed concurrency probes each pass 29 checks. Eight invalid argument
+combinations create no resources, and every actual run removes its owned containers/network. All
+three Python sources parse and six uncached root static/build tasks pass. The original assertion
+failure is retained under `.local/instance-owner-recovery-auth/`. This resolves the stale probe
+expectation; actual Management authentication and hosted runtime validation remain deferred.
+
 ## D1957: Bodyless handler fixtures explicitly assign an unsupported undefined body
 
 Found 2026-11-16 in the next owner-recovery static graph. Eleven tasks pass, but the GET and OPTIONS

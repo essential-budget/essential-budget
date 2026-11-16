@@ -17,7 +17,7 @@ def run_product_race(context, diagnostic):
     original, marker = context['prepare']()
     current_password, reset_password, self_password = context['passwords']
     status, current = context['sign_in'](current_password, at=origin)
-    record('full-schema race starts with a real current member session', status == 200)
+    record('full-schema race starts with a real current target session', status == 200)
     initial_sessions = context['sessions']()
     sql("""
 CREATE SCHEMA eb_test_product;
@@ -117,7 +117,8 @@ REVOKE ALL ON FUNCTION eb_test_product.verify_password(jsonb) FROM PUBLIC;
     surviving = context['sessions']()
     sql('DROP FUNCTION eb_test_product.pause_delayed_request() CASCADE;')
     result = {
-        'scenario': scenario, 'order': order, 'applicationSchema': '0199',
+        'scenario': scenario, 'order': order, 'applicationSchema': context['application_migration'].split('_', 1)[0],
+        'applicationMigration': context['application_migration'], 'grantAuthority': context['authority'],
         'databaseAuditEnabled': config['GOTRUE_AUDIT_LOG_DISABLE_POSTGRES'] != 'true',
         'resetStatus': reset_status, 'resumedRequestStatus': delayed_status,
         'initialSessions': initial_sessions, 'sessionsAfterRace': surviving,

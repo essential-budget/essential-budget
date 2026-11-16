@@ -8,7 +8,9 @@ import subprocess
 import uuid
 
 
-def run_product_fence(sql, request, record, admin, passwords, start_auth, environment, auth_version, diagnostic=None):
+def run_product_fence(sql, request, record, admin, passwords, start_auth, environment, auth_version, diagnostic=None, authority='member'):
+    if authority not in ('member', 'management'):
+        raise ValueError('Unsupported application grant authority')
     repository = pathlib.Path(__file__).resolve().parents[3]
     fixture = (repository / 'scripts/tests/hosted-auth-fixture.sql').read_text()
     # Auth users, sessions and all credential operations use the actual service schema.
@@ -16,10 +18,10 @@ def run_product_fence(sql, request, record, admin, passwords, start_auth, enviro
     record('actual Auth schema is empty before application migration', sql('SELECT count(*) FROM auth.users;') == '0')
     record('actual Auth identity helper is present', sql("SELECT to_regprocedure('auth.uid()') IS NOT NULL;") == 't')
     sql('CREATE ROLE authenticator;\n' + fixture[fixture.index('-- Synthetic managed-schema contract'):])
-    builder = "import {readMigrations} from './scripts/database-inputs.ts';import {migrationTransaction} from './scripts/policy/migrations.ts';const {manifest,sources}=readMigrations(process.cwd());process.stdout.write(migrationTransaction(manifest,'hosted',sources));"
-    migration = subprocess.run(['bun', '-e', builder], cwd=repository, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60, check=True).stdout
-    sql(migration)
-    record('application migrations install on actual Auth before account creation', sql("SELECT id FROM eb_private.schema_migrations ORDER BY ordinal DESC LIMIT 1;") == '0199_instance_member_reset_service')
+    builder = "import {readMigrations} from './scripts/database-inputs.ts';import {migrationTransaction} from './scripts/policy/migrations.ts';const {manifest,sources}=readMigrations(process.cwd());const transaction=migrationTransaction(manifest,'hosted',sources);process.stdout.write(JSON.stringify({transaction,lastMigration:manifest.migrations.at(-1).id}));"
+    migration = json.loads(subprocess.run(['bun', '-e', builder], cwd=repository, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60, check=True).stdout)
+    sql(migration['transaction'])
+    record('application migrations install on actual Auth before account creation', sql("SELECT id FROM eb_private.schema_migrations ORDER BY ordinal DESC LIMIT 1;") == migration['lastMigration'])
 
     def literal(value):
         return "'" + json.dumps(value).replace("'", "''") + "'::jsonb"
@@ -32,8 +34,9 @@ def run_product_fence(sql, request, record, admin, passwords, start_auth, enviro
 
     owner = create('owner@example.test', passwords[0])
     member = create('member@example.test', passwords[1])
-    sql("SELECT public.fn_provision_first_owner('" + owner + "');INSERT INTO public.instance_members(user_id,role) VALUES('" + member + "','member');")
-    record('real Auth accounts have application owner and member identities', sql('SELECT count(*) FROM public.instance_members;') == '2')
+    target_role = 'administrator' if authority == 'management' else 'member'
+    sql("SELECT public.fn_provision_first_owner('" + owner + "');INSERT INTO public.instance_members(user_id,role) VALUES('" + member + "','" + target_role + "');")
+    record('real Auth accounts have the expected instance administration and target roles', sql('SELECT count(*) FROM public.instance_members;') == '2' and sql("SELECT role FROM public.instance_members WHERE user_id='" + member + "';") == target_role)
 
     def sign_in(password, email='member@example.test', at=None):
         return request('POST', '/token?grant_type=password', {'email': email, 'password': password}, at=at)
@@ -41,18 +44,40 @@ def run_product_fence(sql, request, record, admin, passwords, start_auth, enviro
     def sessions():
         return int(sql("SELECT count(*) FROM auth.sessions WHERE user_id='" + member + "';"))
 
-    status, owner_session = sign_in(passwords[0], 'owner@example.test')
+    owner_session_id = None
+    if authority == 'member':
+        status, owner_session = sign_in(passwords[0], 'owner@example.test')
+        if status != 200:
+            raise RuntimeError('Synthetic member grant requires an issuer session')
+        owner_session_id = str(uuid.UUID(owner_session['session_id'])) if 'session_id' in owner_session else str(uuid.UUID(json.loads(base64.urlsafe_b64decode(owner_session['access_token'].split('.')[1] + '==='))['session_id']))
     status1, member_session = sign_in(passwords[1])
     status2, _ = sign_in(passwords[1])
-    record('actual owner session and two member sessions sign in', status == status1 == status2 == 200 and sessions() == 2)
-    owner_session_id = str(uuid.UUID(owner_session['session_id'])) if 'session_id' in owner_session else str(uuid.UUID(json.loads(base64.urlsafe_b64decode(owner_session['access_token'].split('.')[1] + '==='))['session_id']))
+    record('two actual target sessions sign in with the required issuer-session policy', status1 == status2 == 200 and sessions() == 2 and sql("SELECT count(*) FROM auth.sessions WHERE user_id='" + owner + "';") == ('0' if authority == 'management' else '1'))
+    last_issuance = {}
+
+    def issuance_receipt():
+        return json.loads(sql(last_issuance['read']).splitlines()[-1])
 
     def prepare():
         target = json.loads(sql("SELECT jsonb_build_object('userId',u.id,'userVersion',u.version,'membershipVersion',m.version,'email',u.email) FROM public.users u JOIN public.instance_members m ON m.user_id=u.id WHERE u.id='" + member + "';"))
         issue = {'command': 'instance-member-reset.issue', 'requestId': str(uuid.uuid4()), 'target': target, 'tokenDigest': hashlib.sha256(secrets.token_bytes(32)).hexdigest()}
-        claims = {'sub': owner, 'role': 'authenticated', 'session_id': owner_session_id}
-        issued = sql("\\set QUIET on\nBEGIN;SET LOCAL ROLE authenticated;SELECT set_config('request.jwt.claims'," + literal(claims) + "::text,true);SELECT public.fn_instance_member_reset_issue(" + literal(issue) + ');COMMIT;')
+        if authority == 'management':
+            issue.update({'command': 'instance-owner-recovery.issue', 'projectReference': 'a' * 20, 'instanceId': str(uuid.UUID(sql('SELECT instance_id FROM eb_private.identity_state WHERE singleton;')))})
+            role_sql = 'SET LOCAL ROLE service_role;'
+            issue_function, read_function = 'public.fn_instance_owner_recovery_issue', 'public.fn_instance_owner_recovery_read'
+            actor_policy = 'actor_id IS NULL AND actor_user_version IS NULL AND actor_membership_version IS NULL AND actor_credential_generation IS NULL'
+        else:
+            claims = {'sub': owner, 'role': 'authenticated', 'session_id': owner_session_id}
+            role_sql = "SET LOCAL ROLE authenticated;SELECT set_config('request.jwt.claims'," + literal(claims) + "::text,true);"
+            issue_function, read_function = 'public.fn_instance_member_reset_issue', 'public.fn_instance_member_reset_issue_read'
+            actor_policy = "actor_id='" + owner + "' AND actor_user_version IS NOT NULL AND actor_membership_version IS NOT NULL AND actor_credential_generation IS NOT NULL"
+        issued = sql("\\set QUIET on\nBEGIN;" + role_sql + 'SELECT ' + issue_function + '(' + literal(issue) + ');COMMIT;')
         receipt = json.loads(issued.splitlines()[-1])
+        if sql("SELECT authority_kind='" + authority + "' AND " + actor_policy + " FROM eb_private.instance_member_resets WHERE id='" + str(uuid.UUID(receipt['resetId'])) + "';") != 't':
+            raise RuntimeError('Synthetic grant authority mismatch')
+        last_issuance.update({'receipt': receipt, 'read': "\\set QUIET on\nBEGIN;" + role_sql + 'SELECT ' + read_function + '(' + literal(issue) + ');COMMIT;'})
+        if issuance_receipt() != receipt:
+            raise RuntimeError('Synthetic original issuance mismatch')
         original = {'resetId': receipt['resetId'], 'requestId': str(uuid.uuid4()), 'tokenDigest': issue['tokenDigest']}
         reservation = json.loads(sql("\\set QUIET on\nBEGIN;SET LOCAL ROLE service_role;SELECT public.fn_instance_member_reset_reserve(" + literal(original) + ');COMMIT;').splitlines()[-1])
         if reservation.get('dispatch') is not True or reservation.get('protocolVersion') != 1 or reservation.get('targetUserId') != member:
@@ -77,6 +102,7 @@ def run_product_fence(sql, request, record, admin, passwords, start_auth, enviro
     record('wrong reserved nonce rolls back actual Auth password and logout', status == 500 and sessions() == 2 and outcome(original)['state'] == 'attempting')
     status, _ = update(passwords[2], marker)
     record('actual Auth reset atomically commits the application original', status == 200 and sessions() == 0 and outcome(original)['state'] == 'committed')
+    record('historical issuance survives the actual credential transaction unchanged', issuance_receipt() == last_issuance['receipt'])
     record('application guard removes metadata and transient observations', sql("SELECT raw_app_meta_data ? 'eb_instance_member_reset' FROM auth.users WHERE id='" + member + "';") == 'f' and sql('SELECT count(*) FROM eb_private.instance_credential_statements;') == '0')
     status, _ = sign_in(passwords[1])
     status2, current = sign_in(passwords[2])
@@ -118,6 +144,7 @@ def run_product_fence(sql, request, record, admin, passwords, start_auth, enviro
         def refuse_named(original):
             return sql("\\set QUIET on\nBEGIN;SET LOCAL ROLE service_role;SET LOCAL application_name='synthetic-product-refusal';SELECT public.fn_instance_member_reset_refuse(" + literal(original) + ');COMMIT;')
         return run_product_race({'sql': sql, 'request': request, 'record': record, 'member': member,
+            'authority': authority, 'application_migration': migration['lastMigration'],
             'origin': encrypted_origin, 'configuration': encrypted_config, 'prepare': prepare,
             'passwords': (passwords[3], passwords[2], passwords[0]), 'sign_in': sign_in, 'sessions': sessions,
             'start_auth': start_auth, 'auth_version': auth_version, 'update': update,

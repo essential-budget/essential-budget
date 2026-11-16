@@ -1,5 +1,39 @@
 # Migration session checkpoint
 
+## 07.1 actual Auth managed-grant proof verified; browser originals next (2026-11-16)
+
+Based on `9d8770c4`, branch `feature/schedule-timing`. The
+[actual Auth proof](evidence/07.1-instance-owner-recovery-auth.md) now prepares member versus Management
+grants explicitly. Managed preparation targets an active administrator, creates no issuer session and
+uses only narrow service issuance/read RPCs. Both variants retain the same actual Auth password request
+and application reservation/credential/session fence. The verified manifest supplies installation and
+race-result schema identity; historical issuance remains unchanged after credential commit.
+
+Default-member and managed sequential probes each pass 24 checks. All thirteen managed races pass
+29 checks each, covering both audit configurations except the audit-dependent refresh diagnostic.
+Eight invalid argument combinations create no resources. Python syntax, six uncached root static/build
+tasks, formatting, source/privacy/links/IDs and owned-resource cleanup pass. D1958 closes with the
+original stale-tail failure preserved; next unused D1959. D1909's one-deadlock rollback remains explicit.
+All 348 pure hashes retain the preceding actual 5,046-unit/322-file per-file four-metric 100% binding.
+Inventory 2,247; frontend 0.0.148, hosted 0200, local 0188, backup content 3 unchanged. Evidence/bindings:
+`.local/instance-owner-recovery-auth/`. Units, full platform, standalone SQL, components, mounted
+browsers, smoke/artifact gates, actual Management, managed deployment and desktop were not rerun.
+
+**Exact next implementation action:** implement portable owner-recovery durable records and selected
+project/connection scope, strict credential-free original/receipt parsing and monotonic merging.
+Retain each exact project/instance/request/target/digest intent; historical receipt observations cannot
+be erased by a later absent read or mutated into a different grant. Do not invent an application actor
+for Management authority. Add bounded transient intent construction from current eligible selection,
+explicit-time temporary material and newly supplied credentials for read-only original requests.
+Then implement append-only browser persistence, protected transport and selected-connection ownership
+using the existing cancellation, token and mutation primitives. Preserve secrets only in transient
+operation/view memory, exact original reads after reload, storage-only repair and no automatic reissue.
+Mount guided English/Spanish controls using shared modals and existing reset-code redemption.
+
+Continue Personal/Shared and remaining website/PWA work. D1946/D1948 retain PWA follow-up. Hosted
+validation stays deferred; GCP and desktop are nonblocking. Continue immediately after the local commit;
+no whole acceptance row advances. Complete dependency builds before tests importing their outputs.
+
 ## 07.1 protected Management handler verified; actual Auth owner proof next (2026-11-16)
 
 Based on `40f265ec`, branch `feature/schedule-timing`. The
