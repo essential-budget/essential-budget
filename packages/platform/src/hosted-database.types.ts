@@ -161,6 +161,13 @@ export type Database = {
         user_id: string;
         generation: string;
       };
+      instance_credential_statements: {
+        transaction_id: string;
+        user_id: string;
+        prior_generation: string;
+        changes: number;
+        logout_seen: boolean;
+      };
       instance_invitation_emails: {
         actor_id: string;
         request_id: string;
@@ -916,6 +923,12 @@ export type Database = {
         };
         Returns: boolean | null;
       };
+      fn_finalize_instance_credential: {
+        Args: {
+          target_user: string | null;
+        };
+        Returns: undefined | null;
+      };
       fn_flow_account_replacement_input: {
         Args: {
           request: DatabaseJson | null;
@@ -1092,11 +1105,25 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_instance_member_reset_attempt_refuse: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_instance_member_reset_attempt_reserve: {
         Args: {
           request: DatabaseJson | null;
         };
         Returns: DatabaseJson | null;
+      };
+      fn_instance_member_reset_authorized: {
+        Args: {
+          target_reset: string | null;
+          target_generation: string | null;
+          checked_at: string | null;
+        };
+        Returns: boolean | null;
       };
       fn_instance_member_reset_issue_intent: {
         Args: {

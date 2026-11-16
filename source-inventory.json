@@ -8782,5 +8782,17 @@
   "supabase/migrations/0197_instance_member_reset_attempts.sql": {
     "kind": "effect",
     "reason": "Hosted-only ungranted one-attempt reset reservation and original outcome reads under current identity, generation and expiry checks; no credential dispatch or completion writer"
+  },
+  "supabase/migrations/0198_instance_member_reset_fence.sql": {
+    "kind": "effect",
+    "reason": "Hosted private Auth credential transaction observations, current reset authority, atomic original/grant consumption and durable refusal; no execution endpoint"
+  },
+  "scripts/tests/instance-member-reset-fence.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual reset credential transaction authority, deferred ordering, marker, session, original-refusal and rollback controls"
+  },
+  "packages/feasibility/probes/auth_reset_product.py": {
+    "kind": "effect",
+    "reason": "Owned actual Auth diagnostic against checksum-verified application migrations with synthetic auxiliary services, credential/original transactions and safe outcomes"
   }
 }

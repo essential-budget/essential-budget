@@ -1,5 +1,53 @@
 # Resolved defects
 
+## D1931: Product Auth probe expects success for a forbidden protected-metadata request
+
+Found 2026-11-16 after actual application migration, identity provisioning and original reservation
+succeed. The diagnostic incorrectly expects HTTP 200 with ignored metadata for an ordinary user's
+`app_metadata` write. The established bound Auth control instead requires its explicit HTTP 403.
+Preserve `.local/instance-member-reset-fence/auth-product-corrected.log` and
+`metadata-status-original.py`. Require exact 403 and an absent marker, then continue the actual
+credential transaction tests without relaxing the forbidden-write assertion.
+
+Resolved 2026-11-16: The product diagnostic now requires exact HTTP 403 and an absent marker. Actual full-schema Auth passes all 23 checks with database auditing on and off. Original evidence remains preserved.
+
+## D1930: Actual Auth schema diagnostic attempts to redeclare its existing identity helper
+
+Found 2026-11-16 in the first application-schema Auth probe. The auxiliary fixture starts at the
+synthetic `auth.uid()` declaration even though the bound actual Auth runtime already supplies that
+function. Setup fails before application migration or account creation. Preserve
+`.local/instance-member-reset-fence/auth-product-first.log`, `auth-product-diagnostic.log` and
+`uid-fixture-original.py`. Reuse and verify the actual identity helper, install only the synthetic
+Storage/Vault/Realtime prerequisites, and rerun actual Auth credential controls. No stub identity
+helper should replace the runtime's existing function.
+
+Resolved 2026-11-16: The actual Auth identity helper is verified and retained; only synthetic auxiliary service prerequisites are installed. Full application migration and all 23 Auth checks pass with auditing on and off. Original evidence remains preserved.
+
+## D1929: Credential fence rejects valid maintenance change-and-restore retirement
+
+Found 2026-11-16 in the first four-suite SQL regression graph: 240 cases pass and two existing
+issuer/target credential change-and-restore controls fail. Preserve
+`.local/instance-member-reset-fence/regression.log` and `multiple-maintenance-original.sql`.
+The unconditional one-change check rejects multiple unmarked maintenance writes even though the
+existing generation contract must permanently retire the older grant when bytes return to their
+original value. Require exactly one change for protected reset and self-update transactions while
+preserving unmarked maintenance retirement. Keep the original regression assertions unchanged and
+add an explicit commit-time maintenance control.
+
+Resolved 2026-11-16: The one-change rule applies to protected reset and self-update transactions. Unmarked maintenance still records every generation and retires older grants. All 243 cases pass, including both unchanged regressions and the new explicit maintenance commit control. Original evidence remains preserved.
+
+## D1928: Immediate metadata cleanup re-enters the credential fence before observation removal
+
+Found 2026-11-16 in the first real SQL transaction-fence graph: 25 cases pass and four positive
+reset cases fail. Preserve `.local/instance-member-reset-fence/first.log` and
+`cleanup-reentry-original.sql`. During immediate deferred-trigger evaluation, protected-marker cleanup
+updates Auth metadata while the pending credential observation still exists. Re-entry then sees an
+unmarked logout with no retained session and rejects the successful reset. Remove the validated
+observation before the metadata cleanup write, preserving transaction rollback and every authority
+check, and rerun the unchanged positive and negative cases.
+
+Resolved 2026-11-16: Validated observations are removed before protected metadata cleanup can re-enter the guard. All original 29 cases pass after correction, and the expanded 243-case graph plus actual Auth runs pass. Original evidence remains preserved.
+
 ## D1927: Refusal barrier edit targets the outcome branch instead of trigger installation
 
 Found 2026-11-16 during pre-execution review of the isolated original-refusal diagnostic. A broad

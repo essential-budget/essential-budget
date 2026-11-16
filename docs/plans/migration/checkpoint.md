@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## 07.1 application reset transaction verified; full-schema Auth races next (2026-11-16)
+
+Based on `38fed66f`, branch `feature/schedule-timing`. The [application fence](evidence/07.1-instance-member-reset-fence.md)
+passes 243 reset/grant/generation SQL cases and 198 nearby baseline/identity/admission/lookup cases.
+Its 42 new cases include concurrent reset/refusal under READ COMMITTED and REPEATABLE READ. Actual
+Auth on the complete application schema passes 23 checks with auditing enabled and 23 disabled.
+The isolated self-update regression passes 21 and stable sequential baseline 17. Sixteen uncached
+static/build tasks, twenty mutation smoke journeys, 114 artifact checks, five argument controls,
+Python syntax, formatting and final source/privacy/link/coverage/checksum/resource review pass.
+D1928-D1931 close with original failure evidence preserved. Next unused defect: D1932.
+
+Hosted schema is 0198; local 0188, frontend 0.0.147 and backup content 3 remain unchanged. Inventory:
+2,199. All 342 pure hashes match the preceding actual 4,858-unit/316-file per-file four-metric 100%
+coverage run; unchanged units/platform/components were not rerun. Hosted raw types are regenerated.
+Private observations, current authority, reserved nonce, original refusal and atomic grant/password/
+session completion are installed, with no service/public execution grant or credential endpoint.
+Safe evidence and bindings: `.local/instance-member-reset-fence/`.
+
+**Exact next implementation action:** extend `--product-fence` to controlled concurrent requests against
+the real application schema. Preserve the existing isolated controls. Cover preverified sign-in before
+the candidate credential lock; delayed self update in both orders; conditional re-encryption; refresh
+rollback plus durable refusal; and refusal versus an in-flight commit, with auditing disabled where
+applicable. Reuse real grant issuance/reservation and the new private final fence, rather than the
+synthetic expected-original table. Keep exact source/runtime bindings, no sensitive HTTP/credential
+logs and owned-resource cleanup. D1906-D1909 remain open for these full-schema/runtime controls.
+
+Then add the protected single-dispatch handler, original-only recovery transport and separately
+authorized interrupted-handler settlement. Recovery reads stay read-only and cannot grant another
+Auth dispatch. Bind supported-runtime prerequisites before enabling credential execution; sequential
+candidate results do not establish a managed deployment. Continue management-authority owner
+recovery, translated reset UI, Personal/Shared and the remaining website/PWA track. Hosted validation
+stays deferred; GCP/desktop are nonblocking. Continue directly after the verified local commit.
+
 ## 07.1 durable original refusal locally verified; product transaction fence next (2026-11-16)
 
 Based on `4f7646ed`, branch `feature/schedule-timing`. The [original-refusal comparison](evidence/07.1-instance-member-reset-refusal.md)

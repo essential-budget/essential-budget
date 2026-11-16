@@ -368,6 +368,13 @@
       "scopeRule": "private-one-attempt-reservation-and-original-only-outcomes-without-credential-dispatch",
       "test": "scripts/tests/instance-member-reset-attempts.database.test.ts",
       "tables": ["instance_member_reset_attempts"]
+    },
+    {
+      "family": "instance-member-reset-credential-fence",
+      "schema": "eb_private",
+      "scopeRule": "private-transaction-observations-with-deferred-current-authority-and-original-terminal-fencing",
+      "test": "scripts/tests/instance-member-reset-fence.database.test.ts",
+      "tables": ["instance_credential_statements"]
     }
   ],
   "functions": [
@@ -2319,6 +2326,36 @@
     {
       "name": "eb_private.fn_instance_member_reset_attempt_read",
       "test": "scripts/tests/instance-member-reset-attempts.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_observe_instance_credential_statement",
+      "test": "scripts/tests/instance-member-reset-fence.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_observe_instance_credential_logout",
+      "test": "scripts/tests/instance-member-reset-fence.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_instance_member_reset_authorized",
+      "test": "scripts/tests/instance-member-reset-fence.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_finalize_instance_credential",
+      "test": "scripts/tests/instance-member-reset-fence.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_check_instance_reset_metadata",
+      "test": "scripts/tests/instance-member-reset-fence.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_instance_member_reset_attempt_refuse",
+      "test": "scripts/tests/instance-member-reset-fence.database.test.ts",
       "hostedExecute": []
     }
   ]

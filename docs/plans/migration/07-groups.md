@@ -1,5 +1,14 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [application credential transaction](evidence/07.1-instance-member-reset-fence.md) now validates
+and consumes private reset originals together with the password, generation and session changes.
+All 243 reset/grant/generation SQL cases and 198 nearby identity/catalog cases pass. Actual Auth with
+the full application schema passes 23 checks with auditing on and 23 with it off; full-schema Auth
+concurrency follows. D1928-D1931 close with original failures preserved. Hosted schema advances to
+0198 and inventory to 2,199; frontend 0.0.147, local 0188 and backup content 3 remain unchanged.
+No public credential endpoint or runtime upgrade is added. Phase 07.1 remains active; hosted validation
+stays deferred and no whole acceptance row advances. Website/PWA implementation continues.
+
 The [durable original-refusal comparison](evidence/07.1-instance-member-reset-refusal.md) verifies
 both concurrent terminal orders with auditing on and off. Refusal first rolls back the delayed reset;
 a waiting refusal returns committed when the reset wins. Stable and candidate refresh rollback receive
