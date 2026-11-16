@@ -17,9 +17,16 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--race', choices=['sign-in', 'self-update', 'refresh', 're-encryption'])
 parser.add_argument('--runtime', choices=['stable', 'candidate'], default='stable')
 parser.add_argument('--sign-in-boundary', choices=['audit', 'password-hook'])
+parser.add_argument('--self-update-fence', choices=['audit-session', 'statement-session'])
+parser.add_argument('--self-update-order', choices=['reset-first', 'self-first'])
+parser.add_argument('--disable-database-audit', action='store_true')
 options = parser.parse_args()
 if options.sign_in_boundary and options.race != 'sign-in':
     parser.error('A sign-in boundary requires the sign-in race.')
+if options.disable_database_audit and not (options.self_update_fence and options.race in ('self-update', 're-encryption')):
+    parser.error('The audit-disabled diagnostic requires a session-fenced self-update or re-encryption race.')
+if options.self_update_order and options.race != 'self-update':
+    parser.error('A self-update order requires the self-update race.')
 SIGN_IN_BOUNDARY = None
 if options.race == 'sign-in':
     SIGN_IN_BOUNDARY = options.sign_in_boundary or ('password-hook' if options.runtime == 'candidate' else 'audit')
@@ -138,6 +145,56 @@ def wait_for(query):
         time.sleep(0.025)
     raise RuntimeError('Synthetic Auth concurrency barrier timed out')
 
+def install_statement_session_fence():
+    # Transaction-local observations are rows that must disappear before commit.
+    # This prototype stores neither credential bytes nor caller-provided authority.
+    sql("""
+CREATE TABLE eb_test_guard.credential_statements (
+  transaction_id bigint NOT NULL,user_id uuid NOT NULL,changes integer NOT NULL,logout_seen boolean NOT NULL,
+  PRIMARY KEY(transaction_id,user_id)
+);
+CREATE FUNCTION eb_test_guard.observe_password_statement() RETURNS trigger
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
+BEGIN
+  INSERT INTO eb_test_guard.credential_statements VALUES(txid_current(),NEW.id,1,false)
+    ON CONFLICT(transaction_id,user_id) DO UPDATE SET changes=eb_test_guard.credential_statements.changes+1;
+  RETURN NULL;
+END $$;
+CREATE FUNCTION eb_test_guard.observe_logout_statement() RETURNS trigger
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
+BEGIN
+  UPDATE eb_test_guard.credential_statements SET logout_seen=true WHERE transaction_id=txid_current();
+  RETURN NULL;
+END $$;
+CREATE FUNCTION eb_test_guard.check_statement_session(target_user uuid,marker text) RETURNS void
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
+DECLARE pending eb_test_guard.credential_statements%ROWTYPE;session_deadline timestamptz;
+BEGIN
+  SELECT * INTO STRICT pending FROM eb_test_guard.credential_statements
+    WHERE transaction_id=txid_current() AND user_id=target_user;
+  IF pending.changes<>1 THEN RAISE EXCEPTION 'Synthetic credential statement count mismatch';END IF;
+  IF marker IS NOT NULL THEN
+    IF NOT pending.logout_seen OR EXISTS(SELECT 1 FROM auth.sessions WHERE user_id=target_user) THEN
+      RAISE EXCEPTION 'Synthetic protected reset did not retire sessions';END IF;
+  ELSIF pending.logout_seen THEN
+    SELECT s.not_after INTO session_deadline FROM auth.sessions s JOIN auth.users u ON u.id=s.user_id
+      WHERE s.user_id=target_user AND u.deleted_at IS NULL
+        AND (u.banned_until IS NULL OR u.banned_until<=clock_timestamp()) FOR SHARE OF s;
+    IF NOT FOUND OR (session_deadline IS NOT NULL AND session_deadline<=clock_timestamp()) THEN
+      RAISE EXCEPTION 'Synthetic self password session retired';END IF;
+  END IF;
+  DELETE FROM eb_test_guard.credential_statements WHERE transaction_id=txid_current() AND user_id=target_user;
+END $$;
+CREATE TRIGGER synthetic_observe_password AFTER UPDATE OF encrypted_password ON auth.users
+  FOR EACH ROW WHEN (OLD.encrypted_password IS DISTINCT FROM NEW.encrypted_password)
+  EXECUTE FUNCTION eb_test_guard.observe_password_statement();
+CREATE TRIGGER synthetic_observe_logout AFTER DELETE ON auth.sessions
+  FOR EACH STATEMENT EXECUTE FUNCTION eb_test_guard.observe_logout_statement();
+REVOKE ALL ON eb_test_guard.credential_statements FROM PUBLIC,anon,authenticated,service_role;
+REVOKE ALL ON FUNCTION eb_test_guard.observe_password_statement(),eb_test_guard.observe_logout_statement(),
+  eb_test_guard.check_statement_session(uuid,text) FROM PUBLIC,anon,authenticated,service_role;
+""")
+
 def run_race():
     # This is a deliberately small transaction-seam control, not the product schema.
     sql("""
@@ -211,17 +268,26 @@ REVOKE ALL ON FUNCTION eb_test_guard.password_verification(jsonb) FROM PUBLIC;
         control = workers.submit(sql, "SET application_name='synthetic-auth-race-control';SELECT pg_advisory_lock(90215);SELECT pg_sleep(20);")
         try:
             wait_for("SELECT count(*) FROM pg_locks WHERE locktype='advisory' AND objid=90215 AND granted;")
-            delayed = workers.submit(delayed_request)
-            wait_for("SELECT count(*) FROM pg_locks WHERE locktype='advisory' AND objid=90215 AND NOT granted;")
-            record('delayed Auth request reaches the controlled database boundary', True)
-            reset = workers.submit(admin_update, {'password': passwords[4], 'app_metadata': {'reset_probe': 'raced'}})
-            if options.race == 'refresh':
-                # Refresh holds the live session row; reset must wait before deleting it.
-                wait_for("SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() AND application_name<>'synthetic-auth-delayed' AND wait_event_type='Lock' AND query LIKE 'DELETE FROM%';")
-                record('reset waits for the in-flight refresh session lock', True)
+            if options.self_update_order == 'self-first':
+                # Prepare the reset on the paused service, then commit the self change on the other.
+                reset = workers.submit(request, 'PUT', '/admin/users/' + user_id, {'password': passwords[4], 'app_metadata': {'reset_probe': 'raced'}}, admin, at=delayed_origin)
+                wait_for("SELECT count(*) FROM pg_locks WHERE locktype='advisory' AND objid=90215 AND NOT granted;")
+                record('prepared reset reaches the controlled database boundary', True)
+                delayed = workers.submit(request, 'PUT', '/user', {'password': passwords[0]}, current['access_token'])
+                self_status, _ = delayed.result()
+                record('self password change commits while prepared reset is paused', self_status == 200 and session_count() == 1 and sql('SELECT consumed FROM eb_test_guard.expected;') == 'f')
             else:
-                reset_status, _ = reset.result()
-                record('guarded reset commits and retires existing sessions while request is paused', reset_status == 200 and session_count() == 0 and sql('SELECT consumed FROM eb_test_guard.expected;') == 't')
+                delayed = workers.submit(delayed_request)
+                wait_for("SELECT count(*) FROM pg_locks WHERE locktype='advisory' AND objid=90215 AND NOT granted;")
+                record('delayed Auth request reaches the controlled database boundary', True)
+                reset = workers.submit(admin_update, {'password': passwords[4], 'app_metadata': {'reset_probe': 'raced'}})
+                if options.race == 'refresh':
+                    # Refresh holds the live session row; reset must wait before deleting it.
+                    wait_for("SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() AND application_name<>'synthetic-auth-delayed' AND wait_event_type='Lock' AND query LIKE 'DELETE FROM%';")
+                    record('reset waits for the in-flight refresh session lock', True)
+                else:
+                    reset_status, _ = reset.result()
+                    record('guarded reset commits and retires existing sessions while request is paused', reset_status == 200 and session_count() == 0 and sql('SELECT consumed FROM eb_test_guard.expected;') == 't')
         finally:
             cancelled = sql("SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() AND usename=current_user AND application_name='synthetic-auth-race-control' AND query LIKE 'SELECT pg_sleep(20)%' AND pg_cancel_backend(pid);")
             if cancelled != '1':
@@ -239,6 +305,9 @@ REVOKE ALL ON FUNCTION eb_test_guard.password_verification(jsonb) FROM PUBLIC;
     outcome = {
         'scenario': options.race,
         'signInBoundary': SIGN_IN_BOUNDARY,
+        'selfUpdateFence': options.self_update_fence,
+        'selfUpdateOrder': (options.self_update_order or 'reset-first') if options.race == 'self-update' else None,
+        'databaseAuditEnabled': not options.disable_database_audit,
         'resetStatus': reset_status,
         'resumedRequestStatus': delayed_status,
         'sessionsAfterRace': surviving,
@@ -249,12 +318,17 @@ REVOKE ALL ON FUNCTION eb_test_guard.password_verification(jsonb) FROM PUBLIC;
     if options.race == 'self-update':
         outcome['resetPasswordStatus'], _ = sign_in(passwords[4])
         outcome['delayedPasswordStatus'], _ = sign_in(passwords[0])
-        safe = reset_status == 200 and delayed_status != 200 and outcome['resetPasswordStatus'] == 200 and outcome['delayedPasswordStatus'] == 400
+        if options.self_update_order == 'self-first':
+            safe = reset_status == 500 and delayed_status == 200 and surviving == 1 and not outcome['originalConsumed'] and outcome['resetPasswordStatus'] == 400 and outcome['delayedPasswordStatus'] == 200
+        else:
+            safe = reset_status == 200 and delayed_status == 500 and surviving == 0 and outcome['originalConsumed'] and outcome['resetPasswordStatus'] == 200 and outcome['delayedPasswordStatus'] == 400
     elif options.race == 're-encryption':
         # The encryption-enabled runtime can read both plaintext and encrypted hashes.
+        before_maintenance = sql('SELECT encrypted_password FROM auth.users;')
         outcome['resetPasswordStatus'], _ = request('POST', '/token?grant_type=password', {'email': 'member@example.test', 'password': passwords[4]}, at=delayed_origin)
+        outcome['successfulMaintenanceChangedCredential'] = before_maintenance != sql('SELECT encrypted_password FROM auth.users;')
         outcome['oldPasswordStatus'], _ = request('POST', '/token?grant_type=password', {'email': 'member@example.test', 'password': passwords[5]}, at=delayed_origin)
-        safe = reset_status == 200 and delayed_status != 200 and outcome['resetPasswordStatus'] == 200 and outcome['oldPasswordStatus'] == 400
+        safe = reset_status == 200 and delayed_status == 400 and surviving == 0 and outcome['originalConsumed'] and outcome['resetPasswordStatus'] == 200 and outcome['oldPasswordStatus'] == 400 and outcome['successfulMaintenanceChangedCredential']
     else:
         outcome['resumedSessionRefreshStatus'] = None
         if delayed_status == 200:
@@ -267,9 +341,12 @@ REVOKE ALL ON FUNCTION eb_test_guard.password_verification(jsonb) FROM PUBLIC;
     if SIGN_IN_BOUNDARY == 'password-hook':
         outcome['passwordHookContinued'] = sql('SELECT continued FROM eb_test_guard.password_hook_observation;') == '1'
         safe = safe and outcome['passwordHookContinued']
+    if options.self_update_fence == 'statement-session':
+        outcome['pendingCredentialStatements'] = int(sql('SELECT count(*) FROM eb_test_guard.credential_statements;'))
+        safe = safe and outcome['pendingCredentialStatements'] == 0
     outcome['safetyExpectationPassed'] = safe
     (ROOT / 'race-outcome.json').write_text(json.dumps(outcome, indent=2) + '\n')
-    record('concurrent Auth request cannot undo a committed reset or retain access', safe)
+    record('prepared reset cannot overwrite a committed self password change' if options.self_update_order == 'self-first' else 'concurrent Auth request cannot undo a committed reset or retain access', safe)
 try:
     docker('network', 'create', '--label', LABEL + '=' + TOKEN, network)
     pg = docker('run', '-d', '--pull=never', '--label', LABEL + '=' + TOKEN, '--network', network, '--network-alias', 'database', '--tmpfs', '/var/lib/postgresql/data:rw,noexec,nosuid,size=256m', '-e', 'POSTGRES_HOST_AUTH_METHOD=trust', '-e', 'POSTGRES_DB=eb_auth_reset_probe', '-e', 'POSTGRES_USER=eb_test', PG)
@@ -299,6 +376,7 @@ try:
         'GOTRUE_RATE_LIMIT_TOKEN_REFRESH': '1000',
         'GOTRUE_RATE_LIMIT_SIGN_IN_SIGN_UP': '1000',
         'GOTRUE_LOG_LEVEL': 'error',
+        'GOTRUE_AUDIT_LOG_DISABLE_POSTGRES': 'true' if options.disable_database_audit else 'false',
     }
     origin, health = start_auth(environment)
     record('bound Auth runtime healthy', health.get('version') == AUTH_VERSION)
@@ -314,6 +392,27 @@ try:
     status, first = sign_in(passwords[0])
     status2, second = sign_in(passwords[0])
     record('two real password sessions created', status == status2 == 200 and session_count() == 2)
+    if options.self_update_fence == 'audit-session':
+        # Diagnostic only: audit-disabled coverage must establish this hook's limitation.
+        sql("""
+CREATE FUNCTION eb_test_guard.require_self_session() RETURNS trigger
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
+DECLARE actor uuid;session_deadline timestamptz;
+BEGIN
+  actor:=(NEW.payload->>'actor_id')::uuid;
+  SELECT s.not_after INTO session_deadline FROM auth.sessions s JOIN auth.users u ON u.id=s.user_id
+    WHERE s.user_id=actor
+      AND u.deleted_at IS NULL AND (u.banned_until IS NULL OR u.banned_until<=clock_timestamp())
+    FOR SHARE OF s;
+  IF NOT FOUND OR (session_deadline IS NOT NULL AND session_deadline<=clock_timestamp()) THEN
+    RAISE EXCEPTION 'Synthetic self password session retired';END IF;
+  RETURN NULL;
+END $$;
+CREATE CONSTRAINT TRIGGER synthetic_self_password_commit AFTER INSERT ON auth.audit_log_entries
+  DEFERRABLE INITIALLY DEFERRED FOR EACH ROW WHEN (NEW.payload->>'action'='user_updated_password')
+  EXECUTE FUNCTION eb_test_guard.require_self_session();
+REVOKE ALL ON FUNCTION eb_test_guard.require_self_session() FROM PUBLIC;
+""")
     status, _ = request('PUT', '/user', {'password': passwords[1]}, first['access_token'])
     record('self password update preserves current session only', status == 200 and session_count() == 1)
     status, _ = request('PUT', '/user', {'app_metadata': {'reset_probe': 'forged'}}, first['access_token'])
@@ -326,6 +425,9 @@ try:
     record('prior password refused after admin change', status == 400)
     status, fresh = sign_in(passwords[2])
     record('replacement password signs in', status == 200 and session_count() == 1)
+    if options.self_update_fence == 'statement-session':
+        install_statement_session_fence()
+    session_check = 'PERFORM eb_test_guard.check_statement_session(NEW.id,marker);' if options.self_update_fence == 'statement-session' else ''
     sql("""
 CREATE TABLE eb_test_guard.expected (user_id uuid PRIMARY KEY, hash text, request_id text, consumed boolean DEFAULT false);
 INSERT INTO eb_test_guard.expected SELECT id, encrypted_password, 'original', false FROM auth.users;
@@ -333,6 +435,7 @@ CREATE FUNCTION eb_test_guard.check_password() RETURNS trigger LANGUAGE plpgsql 
 DECLARE marker text; expected eb_test_guard.expected%ROWTYPE;
 BEGIN
   SELECT raw_app_meta_data->>'reset_probe' INTO marker FROM auth.users WHERE id=NEW.id;
+""" + session_check + """
   IF marker IS NULL THEN RETURN NULL; END IF;
   SELECT * INTO STRICT expected FROM eb_test_guard.expected WHERE user_id=NEW.id FOR UPDATE;
   IF marker IS DISTINCT FROM expected.request_id OR expected.consumed OR OLD.encrypted_password IS DISTINCT FROM expected.hash THEN RAISE EXCEPTION 'synthetic reset guard refused'; END IF;
@@ -373,4 +476,4 @@ finally:
         raise RuntimeError('Disposable probe identity/policy mismatch')
     docker('network', 'rm', network)
     record('owned containers and dedicated network removed', not docker('ps', '-aq', '--filter', 'label=' + LABEL + '=' + TOKEN) and (not docker('network', 'ls', '-q', '--filter', 'label=' + LABEL + '=' + TOKEN)))
-    (ROOT / 'runtime-result.json').write_text(json.dumps({'succeeded': succeeded, 'passed': records, 'scenario': options.race, 'auth_version': AUTH_VERSION, 'auth_image': AUTH, 'postgres_image': PG}, indent=2) + '\n')
+    (ROOT / 'runtime-result.json').write_text(json.dumps({'succeeded': succeeded, 'passed': records, 'scenario': options.race, 'self_update_fence': options.self_update_fence, 'database_audit_enabled': not options.disable_database_audit, 'auth_version': AUTH_VERSION, 'auth_image': AUTH, 'postgres_image': PG}, indent=2) + '\n')

@@ -1,5 +1,34 @@
 # Migration session checkpoint
 
+## 07.1 self-update commit authority locally verified; original refusal next (2026-11-16)
+
+Based on `ce79fcc8`, branch `feature/schedule-timing`. The [self-update comparison](evidence/07.1-instance-member-reset-self-update.md)
+passes seven candidate runs of 21 checks each, plus 17 sequential stable checks. Both reset/self-update
+orders pass with database auditing on and off; valid credential maintenance and preverified sign-in
+remain valid. All candidate outcomes have zero deadlocks and zero pending statement observations.
+D1926 preserves the failed audit-only prototype and closes with its statement-based replacement.
+D1906-D1909 remain open for product/runtime integration. Five argument controls, Python syntax,
+six uncached static/build tasks, formatting and final privacy/link/source/resource review pass.
+
+All 342 pure hashes match the preceding actual 4,858-unit/316-file per-file four-metric 100% coverage
+run; unit coverage was not rerun. Inventory 2,196, frontend 0.0.147, hosted 0197, local 0188 and backup
+content 3 are unchanged. No product endpoint, runtime upgrade or execution permission is added.
+Next unused defect: D1927. Local safe evidence: `.local/instance-member-reset-auth-self-update/`.
+
+**Exact next implementation action:** establish D1909's durable original-refusal transaction under the
+same identity/original locks as final credential validation. Extend the isolated Auth probe to show
+both orders: refusal first rejects a delayed credential write, and commit first yields the committed
+original instead of refusal. Replay the refresh deadlock with its original failed successful-reset
+expectation preserved; a rolled-back request must be fenced before its original becomes refused.
+A timeout alone remains uncertain and never authorizes another Auth dispatch. Then integrate the
+private attempt protocol with the full grant/password/session transaction and protected handler.
+
+The statement/session diagnostic depends on bound Auth behavior and is not yet product authority.
+Unmarked global password changes after activation require an explicit protected recovery protocol;
+management-authority owner recovery remains next after member reset. Continue Personal/Shared and
+the remaining website/PWA track. Hosted validation stays deferred; GCP/desktop are nonblocking and
+no whole acceptance row advances. Continue directly after the verified local commit.
+
 ## 07.1 candidate sign-in fence locally verified; delayed self-update next (2026-11-16)
 
 Based on `4c49f2a3`, branch `feature/schedule-timing`. The [sign-in comparison](evidence/07.1-instance-member-reset-sign-in.md)

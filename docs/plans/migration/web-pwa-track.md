@@ -1,5 +1,13 @@
 # Website and PWA execution track
 
+The [self-update commit authority comparison](evidence/07.1-instance-member-reset-self-update.md)
+passes seven candidate runs of 21 checks each: both reset/self-update orders with auditing on and off,
+credential maintenance with auditing on and off, and preverified sign-in. The sequential stable baseline
+passes 17 checks. D1926's failed audit-only prototype is preserved and replaced by private transaction
+statement observations; D1907 stays open for product integration. Continue original refusal/refresh
+rollback and the final reset transaction fence. No product runtime, schema, UI or inventory change;
+Phase 07.1 stays active, no whole acceptance row advances and hosted validation remains deferred.
+
 The [pre-lock Auth sign-in comparison](evidence/07.1-instance-member-reset-sign-in.md) now passes
 21 checks on the pinned candidate. The same diagnostic hook still reproduces D1906 on stable;
 its expected failure remains preserved, while the unchanged sequential stable probe passes 17 checks.

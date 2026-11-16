@@ -97,6 +97,13 @@ and `.local/instance-member-reset-auth/self-update-race-control.log`. This is sy
 evidence, not managed validation or a deployed reset endpoint. The final credential fence must
 establish live self-update authority at commit as well as reset-grant authority.
 
+The [statement/session comparison](../plans/migration/evidence/07.1-instance-member-reset-self-update.md)
+now passes both transaction orders with database auditing enabled and disabled. A delayed self update
+is refused after reset, while a committed self change invalidates the prepared reset. Ordinary self
+changes and conditional credential maintenance still pass. The original unsafe control remains
+preserved. Product integration and supported-runtime validation remain open; the diagnostic alone
+does not close this defect.
+
 ## D1906: A preverified Auth sign-in can create and refresh a session after guarded reset
 
 Found 2026-11-16 in the digest-bound local Auth concurrency control. A password sign-in is paused at

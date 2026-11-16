@@ -1,5 +1,25 @@
 # Resolved defects
 
+## D1926: Audit-only self-update fence disappears when database audit logging is disabled
+
+Found 2026-11-16 in the isolated candidate Auth diagnostic. The deferred audit/session prototype
+passes both transaction orders with database audit logging enabled, but the audit-disabled control
+commits reset 200 and then commits the delayed self-update 200. The reset password fails 400 and
+the delayed password succeeds 200. The expected safety assertion exits 1. No product fence is installed.
+Preserve `.local/instance-member-reset-auth-self-update/audit-session-original.py`,
+`audit-disabled-control.log`, `comparisons.json` and its bound safe runtime outcome. The Auth source
+explicitly skips audit insertion in that configuration. Replace the audit-event dependency with
+transaction observations of credential and session statements, then prove normal self changes,
+credential maintenance, both transaction orders and audit-disabled behavior. Do not treat missing
+audit output as positive authority or weaken the reset outcome assertions.
+
+Resolved 2026-11-16 for the diagnostic prototype: statement-based transaction observations replace
+the audit dependency. Both reset/self-update orders and credential maintenance pass with auditing
+on and off, with zero pending observation rows; preverified sign-in also passes. Seven candidate
+runs each pass 21 checks. Preserve the audit-disabled original failure and `statement-comparisons.json`.
+D1907 remains open for product integration and supported-runtime compatibility. No product Auth
+fence is claimed as installed by this resolution.
+
 ## D1925: Private reset attempt migration is missing its source classification
 
 Found 2026-11-16 in the uncached root static graph. The workspace build/lint/type graph passes, but
