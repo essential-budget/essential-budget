@@ -64,6 +64,31 @@ the marker in the same transaction. Replaying that original fails; an original
 whose captured credential changed also fails. This establishes the transaction seam
 with actual local Auth, not full product authorization or managed compatibility.
 
+## Private credential lifecycle generations
+
+Hosted migration `0195` adds `eb_private.instance_credential_generations`, containing only an Auth
+UUID and a positive safe-integer generation. Creation, deletion and changes to the stored credential
+bytes advance the generation transactionally. Same-value writes and unrelated metadata, membership
+or session changes do not. Re-encryption advances it conservatively. No credential bytes, password
+hash, capability, role or reset permission are copied into this table.
+
+The row survives identity deletion without a foreign key so an eventual recreation of that UUID
+cannot reuse an earlier generation. Existing personal revision history independently blocks direct
+UUID recreation; the dedicated test preserves that rejection before explicitly preparing a synthetic
+projection for the successful recreation control. This does not add a product recreation workflow.
+
+Auth INSERT, password UPDATE and DELETE acquire the existing identity serialization lock in a
+BEFORE statement trigger, before tuple locks. Row observers advance the generation in the same
+transaction as the Auth change. Failure, rollback or safe-integer overflow leaves both unchanged.
+The initial migration holds a table lock while seeding existing identities and installing observers.
+Clients and service-role SQL callers have no direct table or observer execution privilege. Local
+database migrations do not install this hosted-only state; portable backup content remains unchanged.
+
+This counter provides one future reset-fence input. It neither authorizes a reset nor consumes a grant,
+retires sessions, revokes a JWT or implements the final deferred Auth fence. The protected protocol
+below remains required. Populated production upgrades still require the verified-backup workflow;
+an isolated migration-body test does not satisfy that requirement or managed-runtime acceptance.
+
 ## Required production protocol
 
 1. A current administrator explicitly issues an expiring temporary recovery
@@ -97,7 +122,8 @@ with actual local Auth, not full product authorization or managed compatibility.
    worker restart. Neither API success alone nor a historical receipt establishes
    current sign-in or membership. Require fresh sign-in/bootstrap after completion.
 
-These are implementation requirements, not passing tests. The prototype stores a
+Except for the credential-generation prerequisite above, these are implementation requirements,
+not passing tests. The prototype stores a
 synthetic credential snapshot only to test the seam; production must use private
 generation/fencing state and must not copy password hashes into reset receipts or
 backups. Reuse the existing protected server transport, shared mutation/recovery

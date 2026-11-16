@@ -347,6 +347,13 @@
       "scopeRule": "private-current-administrator-email-attempt-and-original-outcome",
       "test": "scripts/tests/instance-invitation-email.database.test.ts",
       "tables": ["instance_invitation_emails"]
+    },
+    {
+      "family": "instance-credential-generations",
+      "schema": "eb_private",
+      "scopeRule": "private-auth-lifecycle-fence-with-retained-identity-tombstones",
+      "test": "scripts/tests/instance-credential-generations.database.test.ts",
+      "tables": ["instance_credential_generations"]
     }
   ],
   "functions": [
@@ -2234,6 +2241,16 @@
       "name": "public.fn_instance_invitation_email_read",
       "test": "scripts/tests/instance-invitation-email.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_instance_member_lookup",
+      "test": "scripts/tests/instance-member-lookup.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_record_auth_credential_generation",
+      "test": "scripts/tests/instance-credential-generations.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }

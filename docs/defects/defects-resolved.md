@@ -1,5 +1,49 @@
 # Resolved defects
 
+## D1901: Credential-generation tests assume unsupported fixture lifecycle and upgrade behavior
+
+Found 2026-11-16 in the first generation graph: 41 cases pass and five fail. The new test uses a
+nonexistent membership `active` column, expects owner protection while another active administrator
+exists, assumes deleted Auth UUID recreation despite retained personal revision history, and attempts
+populated bootstrap despite the verified-backup upgrade guard. The fifth failure is expected hosted
+raw-type drift from the new private table before regeneration. Preserve the original test,
+`first-database.log` and `recreation-diagnostic.log` under `.local/instance-credential-generations/`.
+Correct synthetic preconditions, explicitly preserve the existing guards, exercise the exact checked
+migration body only on the owned disposable upgrade fixture, and regenerate catalog types. No existing
+product guard or production upgrade behavior should change to make these tests pass.
+
+Resolved 2026-11-16 by correcting synthetic preconditions and regenerating the hosted catalog. The
+original guards remain asserted. The exact migration body seeds existing synthetic identities and
+rolls back cleanly; separate manifest replay preserves counters. All 47 cases in the generation,
+lock-order and baseline graph pass. No production lifecycle or upgrade behavior was relaxed.
+
+## D1900: Resource inventory omits the installed member lookup routine and grant
+
+Found 2026-11-15 on committed `b82de83a` before credential-generation changes. Six catalog/baseline
+cases pass; exact routine inventory and exact execute-grant inventory fail because
+`public.fn_instance_member_lookup` and its existing authenticated grant are missing from the reviewed
+inventory. The lookup's implementation and focused authorization cases already exist. Preserve
+`.local/instance-credential-generations/baseline-catalog.log` and reconcile this member-reset
+prerequisite with its owning test, retaining both exact catalog assertions and all grant restrictions.
+
+Resolved 2026-11-16 by adding the already-installed lookup function and authenticated grant to its
+exact inventory with the existing owning test. Both original baseline suites pass all sixteen cases
+before the new migration; the final expanded three-suite graph passes 47 cases. No grant changed.
+
+## D1899: Auth lock-order inventory omits the installed admission metadata lock
+
+Found 2026-11-15 while checking the committed baseline before implementing credential generations.
+At `b82de83a`, all four local lock-order scenarios pass and all four hosted scenarios stop at the
+exact trigger-inventory assertion: the installed `tr_auth_users_02_enrollment_lock` is absent from
+the expected list. No credential-generation migration exists in this control. Preserve
+`.local/instance-credential-generations/baseline-lock-order.log`. The new reset fence depends on this
+same Auth metadata/identity serialization boundary. Reconcile its exact expected inventory while
+retaining every synchronized lock-order scenario and all isolation/deadline assertions.
+
+Resolved 2026-11-16 by restoring the installed admission metadata lock to the exact expected list.
+The new credential lock is also explicit. All original races remain, with two additional hosted
+password-write races; the final expanded three-suite graph passes 47 cases without widened deadlines.
+
 ## D1898: Draft reset redemption accepts its recovery code as the replacement password
 
 Found 2026-11-15 during final review of the uncommitted portable member-reset contract.

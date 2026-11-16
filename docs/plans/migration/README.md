@@ -1,5 +1,16 @@
 # Migration execution guide
 
+The [private credential-generation prerequisite](evidence/07.1-instance-credential-generations.md)
+now records Auth creation, credential changes and deletion under the shared identity lock, retaining
+safe counters after deletion without storing credentials or granting reset authority. **340 SQL cases/ten suites**,
+**4,794 units/313 files**, all **339 pure files at per-file four-metric 100%**, seventeen static/build
+tasks, **263 components** and **twenty mutation smoke journeys** pass. Inventory is **2,172**; hosted schema advances to **0195**. Frontend
+**0.0.147**, local **0188** and backup content 3 remain unchanged. D1899-D1901 close with original
+failures preserved; D1902/D1903 retain nonreproduced timing findings despite separate unchanged passes.
+**07.1 remains active** for protected reset grants/attempts, deferred Auth commit fencing, original-only
+recovery and UI, then management-authority owner recovery and Personal/Shared. Hosted validation stays
+deferred and no whole acceptance row advances. Website/PWA retains priority.
+
 The [member reset portable contract](evidence/07.1-instance-member-reset-contract.md) now separates
 digest-only issuance, transient redemption and original-only recovery, with exact scope correlation
 and immutable outcomes. **99 focused units**, **4,794 units/313 files** and all **339 pure files at

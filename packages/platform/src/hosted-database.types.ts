@@ -157,6 +157,10 @@ export type Database = {
         singleton: boolean;
         mode: string;
       };
+      instance_credential_generations: {
+        user_id: string;
+        generation: string;
+      };
       instance_invitation_emails: {
         actor_id: string;
         request_id: string;

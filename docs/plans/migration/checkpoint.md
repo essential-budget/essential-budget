@@ -1,5 +1,37 @@
 # Migration session checkpoint
 
+## 07.1 private credential generations verified; protected reset grants next (2026-11-16)
+
+Based on `b82de83a`, branch `feature/schedule-timing`. The [credential-generation prerequisite](evidence/07.1-instance-credential-generations.md)
+passes 340 SQL cases/ten suites, 4,794 units/313 files, all 339 pure files at per-file four-metric 100%,
+seventeen static/build tasks, 263 components/34 files, twenty mutation smoke journeys and 66 artifact
+reviews. Inventory: 2,172. Hosted schema is 0195;
+frontend 0.0.147, local 0188 and backup content 3 are unchanged. D1899-D1901 close with original
+baseline/fixture failures retained. D1902/D1903 retain earlier timing failures despite separate
+unchanged full passes; their exclusive cause is unconfirmed. D1822/D1833/D1856/D1889/D1891 remain
+unchanged. Next unused: D1904. No actual reset endpoint or UI exists. Hosted validation stays deferred.
+
+**Exact next action:** after this dependency's verified local commit, implement protected reset grant issuance and original-attempt
+state using `instance_credential_generations`. The private counter contains only UUID/generation,
+advances for credential changes and deletion/recreation, survives deletion, refuses unsafe overflow,
+and takes the shared identity lock before Auth tuple changes. No client/service direct grant exists.
+The upgrade-body fixture preserves the populated-bootstrap backup guard; it is not production upgrade
+or managed-runtime evidence. Local migrations and portable backup content remain separate.
+
+Establish current issuer/target identity, membership/role, versions, lifecycle, expiry and supersession
+atomically. Add the deferred Auth fence that binds exactly one password mutation to the protected
+original marker, consumes its grant and records the outcome with password/session changes. Preserve
+rollback and reject stale/replayed/metadata-only markers, later credential changes and delayed old
+writes. Original-result recovery is read only and never redispatches Auth; timeout never proves refusal.
+Run actual Auth integration and concurrency controls before mounting translated reset controls.
+The preceding bound runtime proof alone is not the production authorization protocol.
+
+Continue directly after the verified commit through member reset, management-authority owner recovery,
+Personal/Shared and the remaining website/PWA track. Owner recovery must survive loss of email,
+original browser session and original computer. Retain encrypted backups after live budget deletion.
+GCP and deferred desktop stay nonblocking. Private evidence: `.local/instance-credential-generations/`.
+Phase 07.1 and broader acceptance remain incomplete; a passing checkpoint is a continuation point.
+
 ## 07.1 portable member reset contracts verified; SQL fence next (2026-11-15)
 
 Based on `5227c7e7`, branch `feature/schedule-timing`. The [portable reset dependency](evidence/07.1-instance-member-reset-contract.md)

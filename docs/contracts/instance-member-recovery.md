@@ -8,8 +8,13 @@ reset separate from management-authority recovery of the instance owner. Email i
 The [bound Auth transaction contract](instance-member-reset-auth.md) now records released source,
 an actual local Auth runtime and a repeatable 17-check transaction probe. It establishes a deferred
 commit seam for password/session rollback and stale-original rejection. The production authority,
-expiry, generation and recovery protocol still must be implemented before any reset control is mounted.
+expiry and recovery protocol still must be implemented before any reset control is mounted.
 This local proof does not establish managed compatibility; hosted validation remains deferred.
+
+Hosted migration `0195` now records private credential generations under the shared identity lock.
+Credential changes, deletion and eventual recreation advance a safe counter without copying credentials;
+transaction rollback restores both. Clients have no direct access. This is one reset-fence input,
+not reset authorization or execution. See the [lifecycle contract](instance-member-reset-auth.md#private-credential-lifecycle-generations).
 
 ## Portable reset contracts
 

@@ -1,5 +1,15 @@
 # Engineering inventory
 
+## Private credential generations in 07.1
+
+Two appended classifications advance source ownership to 2,172: the hosted migration and its real
+PostgreSQL suite. The generated hosted catalog adds one private table with UUID and generation fields;
+local types are unchanged. All 339 pure files retain per-file four-metric 100% across 4,794 units with
+unchanged measured source hashes. Hosted schema advances to 0195; frontend, local schema, dependencies
+and backup content do not change. Exact routine/grant and statement-lock inventories are reconciled
+without changing permissions or weakening assertions. See the
+[executed evidence](../plans/migration/evidence/07.1-instance-credential-generations.md).
+
 ## Portable member reset contract in 07.1
 
 Two appended classifications advance source ownership to 2,170: one pure contract module and its

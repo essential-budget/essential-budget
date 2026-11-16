@@ -8678,5 +8678,13 @@
   "packages/core/tests/instance-member-reset.unit.test.ts": {
     "kind": "test",
     "reason": "Member reset boundary validation, secret exclusion, original-only recovery, immutable ownership, exact lifetime and actor/instance/target correlation controls."
+  },
+  "supabase/migrations/0195_instance_credential_generations.sql": {
+    "kind": "effect",
+    "reason": "Hosted-only private credential generations with Auth lifecycle observers, shared statement lock order, safe monotonic bounds and retained identity tombstones; no credential storage or client grant."
+  },
+  "scripts/tests/instance-credential-generations.database.test.ts": {
+    "kind": "test",
+    "reason": "Real disposable PostgreSQL credential generation lifecycle, transactional rollback, private grants, upgrade/replay, identity reuse, safe bounds and synchronized concurrency controls."
   }
 }

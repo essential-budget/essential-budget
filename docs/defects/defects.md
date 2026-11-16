@@ -1,5 +1,30 @@
 # Open defects
 
+## D1903: Existing English member-promotion component retains its dialog at the assertion deadline
+
+Found 2026-11-16 while the unchanged component/build graph overlapped full coverage. Of 263 cases,
+262 pass; the English exact-member-promotion case still finds its dialog at the dismissal assertion.
+No UI, modal source or component fixture changes belong to the credential-generation dependency.
+Preserve `.local/instance-credential-generations/static-components.log`. Repeat unchanged after the
+other graph completes, retaining the original deadline and assertions. Workload overlap is observed;
+the application cause is not established, and a later pass alone is not a causal fix.
+
+The separate unchanged graph passes all 263 components and eleven static/build tasks. Preserve the
+original failure; no UI or fixture change was made and no application cause is established.
+
+## D1902: Three unchanged unit cases exceed their deadlines during overlapping verification graphs
+
+Found 2026-11-16 while full coverage overlapped the component/build graph. Of 4,794 cases, 4,791 pass;
+the exhaustive Sankey level/detail case, ten-year report-occurrence case and portable restore-chunk
+case exceed their existing five-second deadlines. No measured pure source or those fixtures changed.
+Preserve `.local/instance-credential-generations/coverage.log`. Run the original full coverage graph
+separately without altering code, deadlines, input sizes or assertions. Concurrent workload is an
+observed condition, not a proven exclusive cause. Preserve this finding if it does not reproduce.
+
+The separate unchanged full graph passes all 4,794 units and all 339 pure files at per-file 100%
+statements, branches, functions and lines. No deadline or assertion changes. Preserve the original
+timeouts; nonreproduction does not establish their exclusive cause.
+
 ## D1891: Role-loss browser test opens the menu before restored group readiness
 
 Found 2026-11-15 after 23 regression journeys pass. The Chromium role-loss case
