@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [member reset portable contract](evidence/07.1-instance-member-reset-contract.md) now separates
+digest-only issuance, transient redemption and original-only recovery, with exact scope correlation
+and immutable outcomes. **99 focused units**, **4,794 units/313 files** and all **339 pure files at
+per-file four-metric 100%** pass, with seventeen static/build tasks, 263 components, 3,202 platform
+cases and twenty mutation smoke journeys. Inventory is **2,170**. D1897/D1898 close with both type-fixture
+failures and the temporary-code reuse regression retained. Frontend **0.0.147**, hosted **0194**, local **0188** and backup content 3 remain
+unchanged. **07.1 remains active** for protected SQL generation/fencing, Auth orchestration, scoped
+recovery/UI, management-authority owner recovery and Personal/Shared. Hosted validation stays deferred;
+no reset execution or whole acceptance-row completion is claimed. Website/PWA retains priority.
+
 The [member reset Auth boundary](evidence/07.1-instance-member-reset-auth.md) now binds released
 source and an immutable local Auth runtime. Its **17 actual runtime checks** pass for password/session
 behavior, deferred rollback, consumed-original replay refusal and stale reset refusal after a later

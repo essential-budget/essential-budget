@@ -1,5 +1,40 @@
 # Migration session checkpoint
 
+## 07.1 portable member reset contracts verified; SQL fence next (2026-11-15)
+
+Based on `5227c7e7`, branch `feature/schedule-timing`. The [portable reset dependency](evidence/07.1-instance-member-reset-contract.md)
+passes 99 focused units, 4,794 units/313 files, all 339 pure files at per-file four-metric 100%,
+seventeen static/build tasks, 263 components/34 files, 3,202 platform cases/206 files, twenty mutation
+smoke journeys and 66 web/Edge artifact reviews. Inventory: 2,170. Frontend 0.0.147, hosted 0194,
+local 0188 and backup content 3 are unchanged. D1897/D1898 close with the type-fixture failures and
+temporary-code reuse regression retained;
+D1822/D1833/D1856/D1889/D1891 remain unchanged. Next unused: D1899. No actual reset endpoint or UI
+exists yet. Hosted validation remains explicitly deferred pending secure credential refresh.
+
+**Exact next action:** complete final documentation/formatting/privacy/link/source review and local
+commit, then implement hosted SQL reset authorization and credential-generation fencing. The portable
+contract lives in `packages/core/src/instance-member-reset.ts`; the bound Auth proof and required
+protocol are in `docs/contracts/instance-member-reset-auth.md`. The 32-byte temporary recovery
+capability has a thirty-minute server lifetime and grants no ordinary Auth session or financial access.
+Issuance has digest-only intent and exact selected target versions. Redemption is transient. Recovery
+only reads the original, requires the capability again after its loss, and accepts no password or
+retry instruction. Absent/attempting/committed/refused are distinct; timeout alone never proves refusal.
+
+Add private generation/attempt state, current issuer/target identity, membership/role, versions,
+lifecycle, expiry and supersession. Acquire the existing identity serialization lock before credential
+changes. A deferred Auth fence must validate exactly one matching password mutation and protected
+marker, consume the original and record its result in that same transaction. Reject stale/replayed
+changes, metadata-only markers and unknown result redispatch. Exercise revocation/concurrency/rollback
+and actual Auth integration before mounting controls. Never expose password hashes or raw capabilities
+in durable receipts/backups. Keep admission unable to update credentials. Upstream source/local Auth
+are not managed-runtime proof.
+
+Continue directly after the commit through member reset, management-authority owner recovery,
+Personal/Shared and the remaining website/PWA track. Owner recovery must survive loss of email,
+original browser session and original computer. Retain encrypted backups after live budget deletion.
+GCP and deferred desktop stay nonblocking. Private evidence: `.local/instance-member-reset-auth/`.
+Phase 07.1 and broader acceptance remain incomplete; a passing checkpoint is a continuation point.
+
 ## 07.1 resumed; Auth reset transaction seam locally verified (2026-11-15)
 
 Based on `ba8db186`, branch `feature/schedule-timing`. The developer explicitly resumed implementation,

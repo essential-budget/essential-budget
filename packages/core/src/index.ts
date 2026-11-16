@@ -399,3 +399,4 @@ export {
 } from "./instance-invitation-email-recovery.js";
 
 export * from "./instance-member-lookup.js";
+export * from "./instance-member-reset.js";

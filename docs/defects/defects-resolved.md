@@ -1,5 +1,39 @@
 # Resolved defects
 
+## D1898: Draft reset redemption accepts its recovery code as the replacement password
+
+Found 2026-11-15 during final review of the uncommitted portable member-reset contract.
+The transient request validates the token and chosen password separately, allowing
+the administrator-delivered temporary code to become the permanent password verbatim.
+That defeats the intended transition to a separately chosen credential. Preserve the
+draft source and add an unchanged-source rejection control before requiring a distinct
+replacement. Keep password bytes unchanged and retain Auth's configured password policy.
+
+The unchanged-source regression fails as expected, with 98 earlier cases passing. The shared
+redemption schema now requires the password to differ from the capability byte-for-byte. All 99
+focused cases and 4,794 full unit cases pass; all 339 pure files retain per-file four-metric 100%.
+The original draft, failed control and corrected outputs remain under
+`.local/instance-member-reset-auth/`. No automatic normalization, password-policy replacement or
+coverage exception is introduced.
+
+## D1897: Reset contract mismatch table loses its tuple width
+
+Found 2026-11-15 during the first member-reset contract package graph. All 98 focused
+units and the complete 4,793-unit coverage gate pass, but core type checking rejects
+the four-argument receipt correlation table: its mapped target variations infer a
+variable-length array instead of a four-element tuple. The graph stops with seven
+of eleven tasks successful. Preserve the original test and package log under
+`.local/instance-member-reset-auth/`. Retain every mismatch assertion and infer the
+fixture entries as literal tuples; do not cast away argument checks or change the
+production contract to satisfy the fixture.
+
+The first correction types only mapped rows as tuples; the second graph still rejects the remaining
+variable-length rows, with four of seven tasks successful. Preserving that failure, the final fixture
+uses literal tuple inference for both the mapped rows and complete table. Core type checking, all
+98 focused cases and the corrected eleven-task package graph pass, including 263 component cases.
+The six root static/build tasks also pass. No production source, assertion, threshold or exclusion
+changes to satisfy this finding. Both original test versions and failed logs remain retained.
+
 ## D1896: Local Auth reset probe lacks startup roles and usable loopback routing
 
 Found 2026-11-15 while binding the released Auth password-update contract. The first

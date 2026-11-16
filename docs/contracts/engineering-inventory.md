@@ -1,5 +1,14 @@
 # Engineering inventory
 
+## Portable member reset contract in 07.1
+
+Two appended classifications advance source ownership to 2,170: one pure contract module and its
+99-case unit suite. All 339 pure files meet per-file four-metric 100% across 4,794 units. Public core
+exports expose strict issuance/redemption/recovery/outcome shapes and inferred types; existing
+identity, password and sanitized error boundaries are reused. No dependency, UI version, schema,
+coverage rule or backup-content change occurs. See the
+[executed evidence](../plans/migration/evidence/07.1-instance-member-reset-contract.md).
+
 ## Member reset Auth runtime prerequisite in 07.1
 
 One nonproduction Python fixture advances source ownership to 2,168. The uncached `probe:auth-reset`

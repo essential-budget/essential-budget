@@ -435,6 +435,10 @@
     "./instance-member-lookup": {
       "types": "./dist/instance-member-lookup.d.ts",
       "default": "./dist/instance-member-lookup.js"
+    },
+    "./instance-member-reset": {
+      "types": "./dist/instance-member-reset.d.ts",
+      "default": "./dist/instance-member-reset.js"
     }
   },
   "scripts": {

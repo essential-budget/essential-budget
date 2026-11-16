@@ -72,7 +72,7 @@ with actual local Auth, not full product authorization or managed compatibility.
    email, user/membership versions and current credential generation atomically.
    A budget owner has no implicit authority. New issuance supersedes older grants.
 2. Treat the temporary credential as a single-use recovery capability, not a new
-   ordinary Auth password. Its proposed lifetime is 30 minutes from server issuance.
+   ordinary Auth password. Its portable contract fixes the lifetime at 30 minutes from server issuance.
    It permits the named member to choose a replacement password through the protected
    reset endpoint, grants no session or financial access, and is stored only as a
    digest. The chosen password and raw capability remain transient. Copy delivery

@@ -11,6 +11,46 @@ commit seam for password/session rollback and stale-original rejection. The prod
 expiry, generation and recovery protocol still must be implemented before any reset control is mounted.
 This local proof does not establish managed compatibility; hosted validation remains deferred.
 
+## Portable reset contracts
+
+`instance-member-reset` now defines strict, immutable issuance, historical issuance receipts,
+transient redemption, original-only recovery and public outcome shapes. These are portable contracts;
+no reset RPC, credential-writing endpoint, recovery UI or new authority is exposed by them.
+
+Issuance contains a request ID, digest and the exact selected target ID, canonical email and safe
+user/membership versions. It accepts no actor, instance, role, active flag, credential generation,
+expiry, password or raw token. SQL must establish current authority and lifecycle independently.
+The receipt binds the original request, target snapshot, current actor and instance, excludes self
+targets and has exactly 30 minutes between server issuance and expiry, including across UTC midnight.
+The receipt is historical evidence; it grants no redemption permit and proves no password change.
+
+Redemption accepts only the original reset/request IDs, a canonical 32-byte hexadecimal capability
+and the member's chosen password. Reusing the temporary capability verbatim as the replacement is
+rejected. Password bytes are preserved with the existing password input
+bounds; Auth still enforces its configured password policy. Schema validation does not prove token
+randomness. The platform must generate fresh CSPRNG material and compute the digest; raw credentials
+never enter journals, receipts, notifications or parser diagnostics. Ordinary sign-in must never
+accept this temporary recovery capability as an Auth password.
+
+The separate recovery request accepts the original IDs and raw capability, and rejects passwords,
+digests offered as authority and retry instructions. Persistable intent contains only the original
+IDs and a separately computed digest; that intent cannot authenticate a recovery read. After losing
+transient material, a member must deliberately supply it again to check the original. Recovery is a
+read, never a repeat of redemption. No client helper in this dependency dispatches either operation.
+
+Public original outcomes are `absent`, `attempting`, `committed` and `refused`, bound to exact reset,
+request and instance IDs. A timestamped completion cannot predate its attempt. Transport uncertainty
+stays distinct from these durable facts. In particular, `absent` does not authorize redispatch, and
+`refused` requires a definitive server fence that prevents a delayed write from committing. Timeout
+alone cannot establish refusal. Outcomes contain no target private data, credential generation, raw
+material or caller authority. Even `committed` does not establish a current password or membership.
+
+All boundary parsers emit only the existing sanitized `invalid_input` domain error; raw schema
+diagnostics are not an error cause. Nested target snapshots are detached and frozen. Correlation
+checks validate both input and output before comparing every original and scope field. Existing
+English/Spanish domain-error messages apply; feature copy belongs with the later mounted controls.
+See [executed contract evidence](../plans/migration/evidence/07.1-instance-member-reset-contract.md).
+
 ## Current administrator target lookup
 
 Hosted migration 0194 adds `fn_instance_member_lookup(jsonb)`, executable only by `authenticated`.

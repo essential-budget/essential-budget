@@ -8670,5 +8670,13 @@
   "packages/feasibility/probes/auth-reset.py": {
     "kind": "fixture",
     "reason": "Nonproduction digest-bound local Auth/PostgreSQL runtime probe for password updates, session retirement, deferred transaction rollback and stale reset rejection; isolated synthetic resources only."
+  },
+  "packages/core/src/instance-member-reset.ts": {
+    "kind": "pure",
+    "reason": "Strict digest-only member reset issuance, transient redemption and original-only recovery contracts with immutable receipts and exact scope/correlation checks."
+  },
+  "packages/core/tests/instance-member-reset.unit.test.ts": {
+    "kind": "test",
+    "reason": "Member reset boundary validation, secret exclusion, original-only recovery, immutable ownership, exact lifetime and actor/instance/target correlation controls."
   }
 }
