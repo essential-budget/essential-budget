@@ -60,6 +60,7 @@ describe("hosted data destination, identity and failure policies", () => {
       ["invitation-block.mutate", "fn_invitation_block_mutate"],
       ["budget-sharing-invitations.read", "fn_budget_sharing_invitations_read"],
       ["budget-invitation-cancel.mutate", "fn_budget_invitation_cancel"],
+      ["budget-sharing-mode.mutate", "fn_budget_sharing_mode_set"],
       ["budget-invitation-issue.mutate", "fn_budget_invitation_issue"],
       ["budget-invitation-role.mutate", "fn_budget_invitation_role_set"],
       ["budget-invitation-bind.mutate", "fn_budget_invitation_bind"],

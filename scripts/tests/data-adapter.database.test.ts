@@ -212,6 +212,7 @@ it("runs every shared data method against actual committed SQL and independent f
           "invitation-blocks.read": "fn_invitation_blocks_read",
           "invitation-block.mutate": "fn_invitation_block_mutate",
           "budget-member.mutate": "fn_budget_member_mutate",
+          "budget-sharing-mode.mutate": "fn_budget_sharing_mode_set",
           "account.list": "fn_accounts_read",
           "account-deletion.read": "fn_account_deletion_read",
           "category-deletion.read": "fn_category_deletion_read",

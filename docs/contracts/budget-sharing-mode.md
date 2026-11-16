@@ -1,8 +1,8 @@
 # Explicit Personal/Shared transitions
 
-Status: portable command/receipt contracts and the hosted atomic transaction are verified.
-Platform dispatch and recovery, coherent current review and retained controls remain subsequent
-dependencies. No new operation is exposed by the UI.
+Status: portable command/receipt contracts, hosted atomic SQL and platform dispatch are verified.
+Durable recovery, coherent current review and retained controls remain subsequent dependencies.
+No new operation is exposed by the UI.
 
 The saved mode is an explicit budget setting. It is not inferred from member counts, invitation
 issuance or acceptance. A Shared budget may have one owner. The existing `budget.update` contract
@@ -52,3 +52,10 @@ Portable contracts alone supply neither authority nor hosted/native implementati
 See the [executed portable contract evidence](../plans/migration/evidence/07.1-budget-sharing-mode-contract.md).
 
 See the [executed transaction evidence](../plans/migration/evidence/07.1-budget-sharing-mode-sql.md).
+
+The named `budget-sharing-mode.mutate` operation is exposed through `DataAdapter.setBudgetSharingMode`.
+The existing hosted transport dispatches its exact body and confirms only correlated receipts.
+Known refusals remain distinct from an unknown dispatched outcome. Late replies after cancellation
+or session retirement cannot confirm state. Local and deferred native paths reject the operation
+before credentials or IPC. See the
+[executed platform evidence](../plans/migration/evidence/07.1-budget-sharing-mode-platform.md).

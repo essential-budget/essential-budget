@@ -1,5 +1,20 @@
 # Resolved defects
 
+## D1977: Mode adapter fixtures widen command literals beyond the typed mutation contract
+
+Found 2026-11-16 during the platform mode operation's first uncached static graph. Eighteen
+runtime adapter controls and the actual SQL round trip pass, but TypeScript rejects the new
+fixtures because their mutable object declarations widen `command` and `mode` to arbitrary
+strings. Preserve `.local/budget-sharing-mode-platform/static-first.log` (11 tasks complete before
+the type failure). Bind both fixture commands to the inferred portable command type without
+weakening the adapter signature, suppressing errors or casting untrusted input. Rerun the graph.
+
+Resolved 2026-11-16. Both fixtures satisfy the inferred portable command type, preserving strict
+adapter input types and every runtime assertion. Fourteen uncached static/build tasks, all 3,716
+platform cases and both actual adapter/database suites pass. The original failure remains in
+`static-first.log`. See the
+[platform evidence](../plans/migration/evidence/07.1-budget-sharing-mode-platform.md).
+
 ## D1973: Sharing-mode fixture marks a delivery sent without its required timestamp
 
 Found 2026-11-16 in the first standalone Personal/Shared database run. All 42 cases fail during

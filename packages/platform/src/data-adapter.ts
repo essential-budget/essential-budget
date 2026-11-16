@@ -1,4 +1,7 @@
 import {
+  budgetSharingModeCommandSchema,
+  budgetSharingModeReceiptSchema,
+  matchesBudgetSharingModeReceipt,
   instanceMemberResetIssueSchema,
   instanceMemberResetIssueReceiptSchema,
   matchesInstanceMemberResetIssueReceipt,
@@ -343,6 +346,7 @@ export function createDataAdapter(input: {
           operation === "budget-invitation-bind.mutate" ||
           operation === "budget-invitation-response.mutate" ||
           operation === "budget-member.mutate" ||
+          operation === "budget-sharing-mode.mutate" ||
           operation === "budget-deletion.read" ||
           operation === "account-deletion.read" ||
           operation === "category-deletion.read" ||
@@ -635,6 +639,15 @@ export function createDataAdapter(input: {
       if (
         operation === "budget-member.mutate" &&
         !matchesBudgetMemberReceipt(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "budget-sharing-mode.mutate" &&
+        !matchesBudgetSharingModeReceipt(
           request,
           result.data,
           sessionContextSchema.parse(context).userId,
@@ -1567,6 +1580,11 @@ export function createDataAdapter(input: {
       "budget-member.mutate",
       budgetMemberCommandSchema,
       budgetMemberReceiptSchema,
+    ),
+    setBudgetSharingMode: mutation(
+      "budget-sharing-mode.mutate",
+      budgetSharingModeCommandSchema,
+      budgetSharingModeReceiptSchema,
     ),
     setTimezone: mutation(
       "timezone.mutate",

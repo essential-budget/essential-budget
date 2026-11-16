@@ -1,5 +1,11 @@
 # Engineering inventory
 
+The mode platform operation adds two classified test sources, bringing ownership to **2,282**.
+The existing operation catalog, RPC mapping, adapter and native capability gates carry the command.
+All **351 pure files** pass fresh complete coverage: **5,132 units/325 files**, per-file **100%
+statements/branches/functions/lines** (9,756/8,285/2,484/8,871). See the
+[platform evidence](../plans/migration/evidence/07.1-budget-sharing-mode-platform.md).
+
 The Personal/Shared transaction adds two classified sources, bringing ownership to **2,280**.
 The hosted-only SQL effect and its disposable database tests preserve all **351 pure sources** and
 their exact prior 5,132-unit four-metric 100% coverage binding. Generated hosted types add the

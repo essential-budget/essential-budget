@@ -1,5 +1,40 @@
 # Migration session checkpoint
 
+## 07.1 Personal/Shared dispatch verified; durable review and mutation state next (2026-11-16)
+
+Based on `35346d8e`, branch `feature/schedule-timing`. The
+[platform evidence](evidence/07.1-budget-sharing-mode-platform.md) binds the named operation,
+hosted RPC mapping, typed `setBudgetSharingMode` method, exact actor/request/budget/mode/version/
+scope correlation and local/deferred-native gates. Lost replies require explicit original retries;
+late replies cannot revive retired lifetimes. No UI control dispatches the command yet.
+
+All 3,716 platform cases/222 files, 5,132 units/325 files, two actual adapter/database controls,
+fourteen uncached static/build tasks, twenty mutation smoke journeys and 68 artifact checks pass.
+All 351 pure files have fresh per-file 100% statements/branches/functions/lines, counts
+9,756/8,285/2,484/8,871. Inventory 2,282; frontend 0.0.150, hosted 0201, local 0188, backup content 3.
+D1977 fixture typing resolves; next unused D1978. Logs and exact bindings:
+`.local/budget-sharing-mode-platform/`. D1914/D1971 remain open. No whole acceptance row advances.
+
+**Exact next action:** add `createBrowserBudgetSharingModeJournal`, using the established scoped
+storage key and exact strict command only (no recipient list, email or trusted counts). Verify
+reload/generation/tab recovery, project/instance/account/budget isolation, immutable request intent,
+malformed records, storage failures and missing-during-enumeration records. Integrate discovery with
+existing budget-sharing recovery when the mode owner is composed.
+
+Add a pure coherent current-review contract using existing budget details, member and pending-offer
+reads: exact actor/budget/version/visibility, matching budget scope revision, current owner and a
+minimum revision. Include expired/unbound View/Edit offers in cleanup counts, protect accepted/pending
+owners, and never infer current grouping from membership. Keep personal and budget clocks separate.
+Then build a lifetime-scoped mutation owner using the shared mutation pipeline, durable exact intent,
+bounded current reads, conflicts, dispatch uncertainty and cleanup recovery. Receipt replay is only a
+historical acknowledgement; fresh authorized reads determine current mode/access. Observe and refresh
+through existing sharing ownership, then port retained translated confirmation/controls.
+
+Continue website/PWA directly through these dependencies. Hosted validation remains deferred;
+GCP/desktop are nonblocking. Finish dependency builds before tests importing outputs and run full
+platform tests alone. Components, mounted sharing browsers, complete standalone SQL, actual Auth/
+Management, managed deployment and packaged desktop were not rerun for this platform slice.
+
 ## 07.1 Personal/Shared SQL verified; platform dispatch next (2026-11-16)
 
 Based on `ac16494f`, branch `feature/schedule-timing`. The

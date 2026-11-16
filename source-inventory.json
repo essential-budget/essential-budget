@@ -9118,5 +9118,13 @@
   "scripts/tests/budget-sharing-mode.database.test.ts": {
     "kind": "test",
     "reason": "Actual hosted mode transactions, ordinary-access cleanup, exact receipts, permission boundaries and all-or-nothing overflow controls."
+  },
+  "packages/platform/tests/budget-sharing-mode-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Mode command and exact receipt correlation, dispatch uncertainty, session retirement and native capability gates."
+  },
+  "scripts/tests/budget-sharing-mode-adapter.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual adapter/SQL mode transactions, coherent reads, lost reply recovery and historical receipts after later state changes."
   }
 }

@@ -1,5 +1,14 @@
 # Website and PWA execution track
 
+The [Personal/Shared platform operation](evidence/07.1-budget-sharing-mode-platform.md) now routes
+through the existing authenticated adapter with strict receipt correlation, dispatch uncertainty and
+native capability gates. All **3,716 platform cases/222 files**, **5,132 units/325 files**, both actual
+adapter/database controls, fourteen uncached static/build tasks, twenty smoke journeys and 68 artifact
+checks pass. All **351 pure sources** retain per-file four-metric 100%. Inventory **2,282**; versions
+remain **0.0.150 / 0201 / 0188**, backup content 3. D1977 fixture typing closes with the first failure
+preserved. Continue durable storage, coherent review and mutation ownership before retained controls.
+Hosted validation is deferred; no whole acceptance row advances. Website/PWA keeps priority.
+
 The [atomic Personal/Shared transaction](evidence/07.1-budget-sharing-mode-sql.md) now commits
 reviewed mode, ordinary access cleanup, audit, selection, notices and invalidation together while
 preserving accepted/pending owners and financial/backup data. All **73 feature SQL cases**, including
