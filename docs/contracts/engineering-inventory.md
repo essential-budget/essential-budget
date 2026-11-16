@@ -1,5 +1,11 @@
 # Engineering inventory
 
+The Personal/Shared transaction adds two classified sources, bringing ownership to **2,280**.
+The hosted-only SQL effect and its disposable database tests preserve all **351 pure sources** and
+their exact prior 5,132-unit four-metric 100% coverage binding. Generated hosted types add the
+new RPC; local types remain unchanged. See the
+[transaction evidence](../plans/migration/evidence/07.1-budget-sharing-mode-sql.md).
+
 The explicit Personal/Shared contract adds two classified sources, bringing ownership to **2,278**.
 All **5,132 units/325 files** pass with **351 pure files** at per-file **100%
 statements/branches/functions/lines**. Fourteen uncached static/build tasks and final core lint/types

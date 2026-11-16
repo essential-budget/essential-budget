@@ -9110,5 +9110,13 @@
   "packages/core/tests/budget-sharing-mode.unit.test.ts": {
     "kind": "test",
     "reason": "Personal/Shared trust boundaries, affected-count constraints, exact no-op/change receipts and safe arithmetic bounds."
+  },
+  "supabase/migrations/0201_budget_sharing_mode.sql": {
+    "kind": "effect",
+    "reason": "Atomic owner-authorized Personal/Shared mode changes with reviewed ordinary-access cleanup, correlated receipts and invalidation."
+  },
+  "scripts/tests/budget-sharing-mode.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual hosted mode transactions, ordinary-access cleanup, exact receipts, permission boundaries and all-or-nothing overflow controls."
   }
 }

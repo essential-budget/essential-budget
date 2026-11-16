@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## 07.1 Personal/Shared SQL verified; platform dispatch next (2026-11-16)
+
+Based on `ac16494f`, branch `feature/schedule-timing`. The
+[transaction evidence](evidence/07.1-budget-sharing-mode-sql.md) binds hosted migration 0201,
+strict current-owner/review checks, exact historical replay and atomic ordinary-access cleanup.
+Accepted co-owners and pending Owner offers remain. Financial rows and captured backup/image state
+are preserved. Local schema 0188, frontend 0.0.150 and backup content 3 remain unchanged.
+
+All 73 feature SQL cases (20 concurrent) and 267 related cases/eight files pass, plus fourteen
+uncached static/build tasks, twenty mutation smoke journeys and 68 artifact checks. The first combined
+run retains its backup fixture failure; the final full 73-case feature rerun passes. All 351 unchanged
+pure hashes retain the actual 5,132-unit/325-file per-file 100% statements/branches/functions/lines
+binding. Inventory 2,280. D1973–D1976 are resolved fixture findings; next unused D1977. Original logs,
+fixtures and exact review/coverage bindings: `.local/budget-sharing-mode-sql/`.
+
+**Exact next action:** add `budget-sharing-mode.mutate` to the portable data-operation contract,
+hosted RPC mapping, hosted/native transport capability lists and adapter dispatch. Expose a typed
+`setBudgetSharingMode` method with strict command/receipt schemas and actor/request/budget/mode/
+version/scope correlation. Keep native local execution unavailable while the local schema remains 0188. Test malformed/foreign receipts, dispatch ambiguity, stale lifetimes, local gating and real
+SQL adapter round trips including exact lost-response retry. Update exact operation inventories.
+
+Then add a scoped durable intent journal, coherent current members/invitations/budget review,
+mutation state/recovery and existing sharing-owner integration before translated retained controls.
+Both sharing reads include budget version and budget scope revision; the invitation read includes
+expired pending offers, which Personal cleanup cancels. Match the two reads and current budget
+before presenting counts. A historical receipt never establishes current access or mode.
+
+No application dispatch/UI capability yet. Full platform/components, mounted sharing browsers,
+actual Auth/Management, hosted deployment and packaged desktop were not rerun for the SQL slice.
+Continue website/PWA without pausing at this commit. Hosted validation is deferred; GCP/desktop
+remain nonblocking. Keep full platform graphs separate from other tests and finish dependency builds
+before importing their outputs. No whole acceptance row advances.
+
 ## 07.1 Personal/Shared contract verified; transactional mode write next (2026-11-16)
 
 Based on `a581c375`, branch `feature/schedule-timing`. The

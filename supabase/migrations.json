@@ -1201,6 +1201,12 @@
       "file": "supabase/migrations/0200_instance_owner_recovery.sql",
       "scope": "hosted",
       "sha256": "0532a98b9bcbd194a0a23f715cadcca26e4f710841b5dbd2436773d708344140"
+    },
+    {
+      "id": "0201_budget_sharing_mode",
+      "file": "supabase/migrations/0201_budget_sharing_mode.sql",
+      "scope": "hosted",
+      "sha256": "c767503af00c7d813b7dfec7357bc555f296c57ca0d445c27a9c909ca12f8969"
     }
   ]
 }

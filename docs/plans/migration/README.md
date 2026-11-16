@@ -1,5 +1,16 @@
 # Migration execution guide
 
+The [atomic Personal/Shared transaction](evidence/07.1-budget-sharing-mode-sql.md) now commits
+reviewed mode, ordinary access cleanup, audit, selection, notices and invalidation together while
+preserving accepted/pending owners and financial/backup data. All **73 feature SQL cases**, including
+**20 concurrency controls**, and **267 related cases/eight files** pass. Fourteen uncached static/
+build tasks, twenty mutation smoke cases and 68 artifact checks pass. All 351 unchanged pure hashes
+retain the 5,132-unit per-file four-metric 100% binding. Inventory **2,280**; hosted **0201**, local
+**0188**, frontend **0.0.150**, backup content **3**. D1973–D1976 fixture findings close with original
+failures preserved. Continue platform dispatch/ownership/recovery and coherent translated controls.
+The application does not yet dispatch mode changes. Hosted validation remains deferred; no whole
+acceptance row advances and website/PWA keeps priority.
+
 The [explicit Personal/Shared contract](evidence/07.1-budget-sharing-mode-contract.md) now binds
 reviewed scope/version to strict mode commands and exact historical receipts. All **5,132 units/325
 files** pass; all **351 pure files** achieve per-file four-metric 100%. Fourteen uncached static/build

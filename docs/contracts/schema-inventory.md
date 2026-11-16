@@ -1,5 +1,14 @@
 # Effective schema and target invariants
 
+## Atomic explicit sharing mode
+
+Hosted migration `0201` adds `public.fn_budget_sharing_mode_set(jsonb)` with authenticated-only
+execution, current owner checks and one transaction for reviewed Personal cleanup or Shared
+grouping. Exact resource/grant inventories and generated hosted types agree; local schema stays
+at `0188`. No table, column or backup content change. See the
+[mode contract](budget-sharing-mode.md) and
+[executed SQL evidence](../plans/migration/evidence/07.1-budget-sharing-mode-sql.md).
+
 ## Recipient invitation metadata
 
 Shared migration 0175 adds nullable `recipient_id`, `recipient_email` and `declined_at`

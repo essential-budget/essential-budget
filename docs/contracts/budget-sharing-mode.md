@@ -1,8 +1,8 @@
 # Explicit Personal/Shared transitions
 
-Status: portable command and historical receipt contracts are verified by the complete unit/coverage
-and static/build gates. Transactional SQL, platform dispatch and recovery, coherent current
-review and retained controls remain subsequent dependencies. No new operation is exposed by the UI.
+Status: portable command/receipt contracts and the hosted atomic transaction are verified.
+Platform dispatch and recovery, coherent current review and retained controls remain subsequent
+dependencies. No new operation is exposed by the UI.
 
 The saved mode is an explicit budget setting. It is not inferred from member counts, invitation
 issuance or acceptance. A Shared budget may have one owner. The existing `budget.update` contract
@@ -14,7 +14,7 @@ membership/invitation state, including changes that leave the budget entity vers
 There is no caller identity, permission, trusted affected count or list of arbitrary users to remove.
 All fields are strict, identifiers are validated and integers stay within safe bounds.
 
-The intended owner-authorized Personal transition removes accepted View/Edit grants and cancels
+The owner-authorized Personal transition removes accepted View/Edit grants and cancels
 pending View/Edit invitations together. Accepted co-owners and pending Owner offers remain.
 Shared changes the saved grouping without granting access. This retains the approved reference's
 explicit choices and co-owner protection while moving its sequential cleanup into one transaction.
@@ -33,13 +33,13 @@ access; otherwise it stays unchanged. Matching uses differences so upper-bound c
 beyond safe integer bounds. Malformed, private-field-expanded, foreign or impossible receipts fail.
 A receipt acknowledges a historical command only; it does not establish current mode or access.
 
-The SQL implementation must derive identity and verify current active session, instance membership
+The SQL implementation derives identity and verifies current active session, instance membership
 and budget ownership in the mutation transaction, including before exact receipt replay. Another
 administrator has no budget-owner bypass. A changed review conflicts before cleanup. Reusing a
 request UUID with another normalized payload is refused. A replay returns the original receipt
 without restoring later-changed mode or access.
 
-Personal cleanup must use the existing member-removal, pending-cancellation, selection cleanup,
+Personal cleanup uses the existing member-removal, pending-cancellation, selection cleanup,
 audit, notification/delivery and personal/budget invalidation contracts atomically. Financial rows,
 backup history, co-owners, instance memberships and unrelated personal ordering remain intact.
 Version/revision overflow must roll back every effect and the receipt. Concurrent acceptance,
@@ -50,3 +50,5 @@ required before mounting controls.
 Portable contracts alone supply neither authority nor hosted/native implementation evidence.
 
 See the [executed portable contract evidence](../plans/migration/evidence/07.1-budget-sharing-mode-contract.md).
+
+See the [executed transaction evidence](../plans/migration/evidence/07.1-budget-sharing-mode-sql.md).

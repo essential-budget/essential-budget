@@ -2397,6 +2397,11 @@
       "name": "public.fn_instance_owner_recovery_read",
       "test": "scripts/tests/instance-owner-recovery.database.test.ts",
       "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_budget_sharing_mode_set",
+      "test": "scripts/tests/budget-sharing-mode.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

@@ -1,5 +1,62 @@
 # Resolved defects
 
+## D1973: Sharing-mode fixture marks a delivery sent without its required timestamp
+
+Found 2026-11-16 in the first standalone Personal/Shared database run. All 42 cases fail during
+synthetic fixture setup, before the new command executes. An isolated diagnostic identifies
+SQLSTATE `23514`, constraint `ck_notification_deliveries_sent`: the seed inserts a sent delivery
+without `sent_at`. Preserve the first run, original fixture and constraint diagnostic under
+`.local/budget-sharing-mode-sql/`. Supply the required timestamp only for the sent fixture row,
+retain the database constraint and behavioral assertions, then rerun the complete suite. This
+fixture failure does not establish a defect in the new production command.
+
+Resolved 2026-11-16. The final full sharing-mode database suite passes all 73 cases, including
+the corrected control and twenty actual concurrency cases. The original fixture/failure remains
+preserved; production constraints, behavioral assertions and deadlines are unchanged. See the
+[executed transaction evidence](../plans/migration/evidence/07.1-budget-sharing-mode-sql.md).
+
+## D1974: Inactive-owner control tries to disable an unrelated budget's sole owner
+
+Found 2026-11-16 after correcting D1973. The sharing-mode database suite passes 41 of 42 cases;
+the inactive-identity control fails during setup because its actor is the sole owner of the
+unrelated synthetic budget. An isolated diagnostic confirms `EB_LAST_BUDGET_OWNER` (`23514`).
+Preserve `database-fixture-corrected.log` and `identity-diagnostic.log` under
+`.local/budget-sharing-mode-sql/`. Exercise the same inactive-owner refusal using the current
+co-owner, whose deactivation preserves every budget's active owner. Keep lifecycle constraints
+and the no-partial-effects assertion intact, then rerun the suite.
+
+Resolved 2026-11-16. The final full sharing-mode database suite passes all 73 cases, including
+the corrected control and twenty actual concurrency cases. The original fixture/failure remains
+preserved; production constraints, behavioral assertions and deadlines are unchanged. See the
+[executed transaction evidence](../plans/migration/evidence/07.1-budget-sharing-mode-sql.md).
+
+## D1975: Historical replay fixture omits the required join-link expiry
+
+Found 2026-11-16 in the expanded sharing-mode database suite: 51 of 52 cases pass; the new
+later-grant replay control fails while inserting its synthetic join-link invitation. An isolated
+diagnostic identifies `ck_invitations_delivery_identity` (`23514`), because the fixture supplies
+a token digest without an expiry. Preserve the failed expanded run, original replay fixture and
+diagnostic under `.local/budget-sharing-mode-sql/`. Add a future expiry to that synthetic row,
+retain the delivery-identity constraint and exact replay/no-new-effects assertions, then rerun.
+
+Resolved 2026-11-16. The final full sharing-mode database suite passes all 73 cases, including
+the corrected control and twenty actual concurrency cases. The original fixture/failure remains
+preserved; production constraints, behavioral assertions and deadlines are unchanged. See the
+[executed transaction evidence](../plans/migration/evidence/07.1-budget-sharing-mode-sql.md).
+
+## D1976: Backup-preservation control uses a table name instead of the wire entity key
+
+Found 2026-11-16 while reviewing the sharing-mode backup control. Its financial snapshot query
+uses `accounts`, but the existing portable contract and snapshot fixtures use the singular
+`account` entity key. Preserve the original fixture under `.local/budget-sharing-mode-sql/`.
+Use the established entity key without changing the expected captured balance or preservation
+assertion. Record the in-flight original run and the corrected run separately.
+
+Resolved 2026-11-16. The final full sharing-mode database suite passes all 73 cases, including
+the corrected control and twenty actual concurrency cases. The original fixture/failure remains
+preserved; production constraints, behavioral assertions and deadlines are unchanged. See the
+[executed transaction evidence](../plans/migration/evidence/07.1-budget-sharing-mode-sql.md).
+
 ## D1972: Group invitation fragments opened on the current document bypass startup capture
 
 Found during the recovery/PWA lifecycle mounted invitation run on 2026-11-16. The copied-link
