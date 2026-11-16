@@ -30,6 +30,7 @@ interface ModalProps {
   className?: string;
   variant?: "sheet" | "calendar";
   keepContentsMounted?: boolean;
+  initialFocus?: "close";
 }
 
 // React can remove an open overlay before Ionic runs its dismissal lifecycle.
@@ -69,6 +70,7 @@ export function StandardModalLayout({
   className = "",
   variant = "sheet",
   keepContentsMounted = false,
+  initialFocus,
 }: ModalProps) {
   const { t } = useTranslation();
   const modal = useRef<HTMLIonModalElement>(null);
@@ -77,6 +79,7 @@ export function StandardModalLayout({
   const confirmation = useRef<((value: boolean) => void) | null>(null);
   const dismissConfirmed = useRef(false);
   const confirmButton = useRef<HTMLIonButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
   const discardButton = useRef<HTMLIonButtonElement>(null);
   const [pending, setPending] = useState(false);
   const [confirming, setConfirming] = useState(false);
@@ -210,6 +213,7 @@ export function StandardModalLayout({
       onWillPresent={() => onPresenting?.()}
       onDidPresent={() => {
         synchronizeLabel();
+        if (initialFocus === "close") closeButton.current?.focus();
         onPresented?.();
       }}
       onWillDismiss={() => {
@@ -256,6 +260,7 @@ export function StandardModalLayout({
               />
             )}
             <IconButton
+              ref={closeButton}
               ionIcon={closeOutline}
               ariaLabel={t("close")}
               disabled={busy || pending || confirming}

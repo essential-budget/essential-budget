@@ -17,6 +17,11 @@ export function budgetSharingSessionFixture() {
   let sharing = { ...sharingInvitationsFixture(), scopeRevision: 1 };
   const data = {
     ...f.data,
+    setBudgetSharingMode: vi.fn<DataAdapter["setBudgetSharingMode"]>(
+      async () => {
+        throw platformError("transport_outcome_unknown");
+      },
+    ),
     readBudgetSharingInvitations: vi.fn<
       DataAdapter["readBudgetSharingInvitations"]
     >(async () => {

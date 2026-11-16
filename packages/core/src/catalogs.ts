@@ -298,6 +298,26 @@ export const commonEn = {
   notificationShowBills: "Show bills",
   notificationHideBills: "Hide bills",
 
+  budgetSharingModeTitle: "Personal or shared",
+  budgetSharingModeHelp:
+    "Choose how this budget is grouped. Sharing access and invitations are reviewed before making it personal.",
+  budgetSharingModeCurrent: "Current mode: {{mode}}",
+  budgetSharingModePersonal: "Personal",
+  budgetSharingModeShared: "Shared",
+  budgetSharingModeMakePersonal: "Review personal mode",
+  budgetSharingModeMakeShared: "Review shared mode",
+  budgetSharingModeConfirm: "Confirm budget mode",
+  budgetSharingModePersonalHelp:
+    "Making this budget personal removes View/Edit access and cancels pending View/Edit invitations, including expired invitations. Owners and pending Owner invitations stay. Financial data is preserved.",
+  budgetSharingModeSharedHelp:
+    "Shared mode changes the budget grouping. It does not invite anyone or grant access, and it can have just one owner.",
+  budgetSharingModeRemoveCount: "Members losing View/Edit access: {{count}}",
+  budgetSharingModeCancelCount:
+    "Pending View/Edit invitations canceled: {{count}}",
+  budgetSharingModeOwnerCount: "Owners keeping access: {{count}}",
+  budgetSharingModeOwnerOfferCount: "Pending Owner invitations kept: {{count}}",
+  budgetSharingModeRecover:
+    "Recover the original request to make this budget {{mode}}.",
   budgetSharingTitle: "Budget sharing",
   budgetSharingOpen: "Sharing",
   budgetSharingBudgetUnavailable: "Budget no longer available",
@@ -370,8 +390,8 @@ export const commonEn = {
     "Check the original saved budget settings change.",
   budgetSharingRecoveryTitle: "Sharing requests",
   budgetSharingRecoveryHelp:
-    "Review saved member and invitation requests, including budgets no longer in your list. A retry checks the original request and does not restore access removed later. Pending budget setting changes can also be checked from Budgets.",
-  budgetSharingRecoveryEmpty: "No saved member or invitation requests.",
+    "Review saved member, invitation and budget mode requests, including budgets no longer in your list. A retry checks the original request and does not restore access removed later. Pending budget setting changes can also be checked from Budgets.",
+  budgetSharingRecoveryEmpty: "No saved sharing requests.",
   budgetSharingRecoveryCount: "Saved requests: {{count}}",
   budgetSharingRecoveryOpen: "Review saved requests",
   budgetSharingRecoveryMissing: "Unavailable budget {{number}}",
@@ -2164,6 +2184,29 @@ export const commonEs = {
   notificationShowBills: "Mostrar facturas",
   notificationHideBills: "Ocultar facturas",
 
+  budgetSharingModeTitle: "Personal o compartido",
+  budgetSharingModeHelp:
+    "Elige cómo se agrupa este presupuesto. El acceso y las invitaciones se revisan antes de convertirlo en personal.",
+  budgetSharingModeCurrent: "Modo actual: {{mode}}",
+  budgetSharingModePersonal: "Personal",
+  budgetSharingModeShared: "Compartido",
+  budgetSharingModeMakePersonal: "Revisar modo personal",
+  budgetSharingModeMakeShared: "Revisar modo compartido",
+  budgetSharingModeConfirm: "Confirmar modo del presupuesto",
+  budgetSharingModePersonalHelp:
+    "Convertir este presupuesto en personal elimina el acceso de lectura/edición y cancela las invitaciones pendientes de lectura/edición, incluidas las vencidas. Se conservan las personas propietarias y sus invitaciones pendientes. Los datos financieros se conservan.",
+  budgetSharingModeSharedHelp:
+    "El modo compartido cambia la agrupación del presupuesto. No invita a nadie ni concede acceso, y puede tener una sola persona propietaria.",
+  budgetSharingModeRemoveCount:
+    "Miembros que perderán acceso de lectura/edición: {{count}}",
+  budgetSharingModeCancelCount:
+    "Invitaciones pendientes de lectura/edición canceladas: {{count}}",
+  budgetSharingModeOwnerCount:
+    "Personas propietarias que conservarán el acceso: {{count}}",
+  budgetSharingModeOwnerOfferCount:
+    "Invitaciones pendientes de propietario conservadas: {{count}}",
+  budgetSharingModeRecover:
+    "Recuperar la solicitud original para convertir este presupuesto en {{mode}}.",
   budgetSharingTitle: "Compartir presupuesto",
   budgetSharingOpen: "Compartir",
   budgetSharingBudgetUnavailable: "Presupuesto no disponible",
@@ -2238,9 +2281,8 @@ export const commonEs = {
     "Comprobar el cambio original guardado en los ajustes del presupuesto.",
   budgetSharingRecoveryTitle: "Solicitudes de acceso",
   budgetSharingRecoveryHelp:
-    "Revisa las solicitudes guardadas de miembros e invitaciones, incluidos los presupuestos que ya no están en tu lista. Un reintento comprueba la solicitud original y no restablece un acceso eliminado después. Los cambios pendientes en los ajustes del presupuesto también se pueden comprobar en Presupuestos.",
-  budgetSharingRecoveryEmpty:
-    "No hay solicitudes guardadas de miembros o invitaciones.",
+    "Revisa las solicitudes guardadas de miembros, invitaciones y modo del presupuesto, incluidos los presupuestos que ya no están en tu lista. Un reintento comprueba la solicitud original y no restablece un acceso eliminado después. Los cambios pendientes en los ajustes del presupuesto también se pueden comprobar en Presupuestos.",
+  budgetSharingRecoveryEmpty: "No hay solicitudes de acceso guardadas.",
   budgetSharingRecoveryCount: "Solicitudes guardadas: {{count}}",
   budgetSharingRecoveryOpen: "Revisar solicitudes guardadas",
   budgetSharingRecoveryMissing: "Presupuesto no disponible {{number}}",

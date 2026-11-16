@@ -56,6 +56,7 @@ export function createBudgetSharingSession(input: {
     }),
     data = Object.freeze({
       readBudgetMembers: input.data.readBudgetMembers.bind(input.data),
+      setBudgetSharingMode: input.data.setBudgetSharingMode.bind(input.data),
       mutateBudgetMember: input.data.mutateBudgetMember.bind(input.data),
       readBudgetSharingInvitations:
         input.data.readBudgetSharingInvitations.bind(input.data),

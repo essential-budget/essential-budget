@@ -1,5 +1,7 @@
 import { expect, it, vi } from "vitest";
 import { createBrowserBudgetSharingRecovery } from "../src/budget-sharing-recovery.js";
+import { createBrowserBudgetSharingModeJournal } from "../src/budget-sharing-mode-journal.js";
+import { modeCommand } from "./budget-sharing-mode-session-fixture.js";
 import { createBrowserBudgetMemberJournal } from "../src/budget-member-journal.js";
 import { createBrowserBudgetInvitationCancelJournal } from "../src/budget-invitation-cancel-journal.js";
 import {
@@ -21,7 +23,7 @@ import {
 import { invitationCancelCommand } from "./budget-sharing-invitations-fixture.js";
 
 const reference = "a".repeat(20);
-it("discovers exact member, issue, role, bind and cancellation recovery without exposing command details", () => {
+it("discovers exact member, issue, role, bind, cancellation and mode recovery without exposing command details", () => {
   const storage = memoryStorage(),
     budgetId = memberLeave.budgetId;
   createBrowserBudgetMemberJournal(
@@ -54,6 +56,12 @@ it("discovers exact member, issue, role, bind and cancellation recovery without 
     memberContext,
     budgetId,
   ).put(invitationCancelCommand);
+  createBrowserBudgetSharingModeJournal(
+    storage,
+    reference,
+    memberContext,
+    budgetId,
+  ).put(modeCommand);
   expect(
     createBrowserBudgetSharingRecovery(
       storage,
@@ -61,10 +69,10 @@ it("discovers exact member, issue, role, bind and cancellation recovery without 
       memberContext,
     ).read(),
   ).toEqual({
-    budgets: [{ budgetId, requests: 5, recoveryError: false }],
+    budgets: [{ budgetId, requests: 6, recoveryError: false }],
     recoveryError: false,
   });
-  expect(storage.length).toBe(5);
+  expect(storage.length).toBe(6);
 });
 it("ignores another project, instance or person and unrelated storage", () => {
   const storage = memoryStorage();

@@ -70,7 +70,7 @@ it("starts roster, invitations and authority reads in one batch and drains all b
     return sharing(...args);
   });
   const pending = f.owner.refresh();
-  await vi.waitFor(() => expect(started).toHaveLength(4));
+  await vi.waitFor(() => expect(started).toHaveLength(3));
   const next = vi.fn(async () => {}),
     queued = f.scheduler.run(next, f.lifetime.signal);
   expect(next).not.toHaveBeenCalled();
@@ -390,7 +390,7 @@ it("raises sibling reads to a newer revision learned in the same bounded batch",
     async (...args) => ({ ...(await read(...args)), scopeRevision: 1 }),
   );
   await f.owner.refresh();
-  expect(f.data.readBudgetSharingInvitations).toHaveBeenCalledTimes(4);
+  expect(f.data.readBudgetSharingInvitations).toHaveBeenCalledTimes(3);
   expect(f.owner.invitations.getSnapshot().sharing?.scopeRevision).toBe(2);
   expect(f.owner.cancellations.getSnapshot().sharing?.scopeRevision).toBe(2);
 });
@@ -401,7 +401,7 @@ it("withholds invitation results until their current parent authority agrees", a
   f.data.listBudgets.mockImplementation(() => held.promise);
   const pending = f.owner.invitations.refresh().catch((error) => error);
   await vi.waitFor(() =>
-    expect(f.data.readBudgetSharingInvitations).toHaveBeenCalledTimes(2),
+    expect(f.data.readBudgetSharingInvitations).toHaveBeenCalledTimes(1),
   );
   expect(f.owner.invitations.getSnapshot().rows).toEqual([]);
   f.setServer({

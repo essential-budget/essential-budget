@@ -6,6 +6,7 @@ import {
   type BudgetMemberReceipt,
   type BudgetInvitationWriteReceipt,
   type BudgetInvitationCancelReceipt,
+  type BudgetSharingModeReceipt,
 } from "@essential-budget/core";
 import {
   platformError,
@@ -14,6 +15,9 @@ import {
 } from "@essential-budget/core/errors";
 import type { DataAdapter } from "./data-adapter.js";
 import type { BudgetCollection } from "./budget-collection.js";
+import { createBudgetSharingModeSession } from "./budget-sharing-mode-session.js";
+import { createBrowserBudgetSharingModeJournal } from "./budget-sharing-mode-journal.js";
+import { createSharedSessionRead } from "./shared-session-read.js";
 import type { ReadBatches } from "./read-batches.js";
 import { createBudgetMemberMutationSession } from "./budget-member-mutation-session.js";
 import { createBudgetInvitationWriteSession } from "./budget-invitation-write-session.js";
@@ -35,6 +39,7 @@ export type BudgetSharingData = Pick<
   | "setBudgetInvitationRole"
   | "bindBudgetInvitation"
   | "cancelBudgetInvitation"
+  | "setBudgetSharingMode"
   | "readChanges"
 >;
 
@@ -75,10 +80,18 @@ export function createBudgetSharingOwner(input: {
       removeItem: source.removeItem.bind(source),
       clear: source.clear.bind(source),
     });
-  const readSharing = input.data.readBudgetSharingInvitations.bind(input.data);
+  const rawMembers = input.data.readBudgetMembers.bind(input.data),
+    rawSharing = input.data.readBudgetSharingInvitations.bind(input.data);
+  const readMembers = createSharedSessionRead(lifetime.signal, (signal) =>
+      rawMembers(context, { budgetId }, { signal }),
+    ),
+    readSharing = createSharedSessionRead(lifetime.signal, (signal) =>
+      rawSharing(context, { budgetId }, { signal }),
+    );
   let closed = false,
     membersObserved = false,
-    invitationsObserved = false;
+    invitationsObserved = false,
+    modeObserved = false;
   function permission() {
     const state = budgets.getSnapshot();
     return state.error
@@ -86,7 +99,9 @@ export function createBudgetSharingOwner(input: {
       : (state.rows.find((row) => row.id === budgetId)?.permission ?? null);
   }
   const data = Object.freeze({
-    readBudgetMembers: input.data.readBudgetMembers.bind(input.data),
+    readBudgetMembers: ((_context, _request, options) =>
+      readMembers(options?.signal)) satisfies DataAdapter["readBudgetMembers"],
+    setBudgetSharingMode: input.data.setBudgetSharingMode.bind(input.data),
     mutateBudgetMember: input.data.mutateBudgetMember.bind(input.data),
     issueBudgetInvitation: input.data.issueBudgetInvitation.bind(input.data),
     setBudgetInvitationRole: input.data.setBudgetInvitationRole.bind(
@@ -101,7 +116,7 @@ export function createBudgetSharingOwner(input: {
       // their current parent authority agrees. Child owners never nest a batch.
       const [parent, result] = await Promise.allSettled([
         budgets.refresh(),
-        readSharing(...args),
+        readSharing(args[2]?.signal),
       ]);
       if (closed) throw platformError("cancelled");
       if (parent.status === "rejected") throw parent.reason;
@@ -181,10 +196,23 @@ export function createBudgetSharingOwner(input: {
       ),
     }),
   );
+  const mode = createBudgetSharingModeSession({
+    ...common,
+    budgets,
+    journal: Object.freeze(
+      createBrowserBudgetSharingModeJournal(
+        storage,
+        input.projectReference,
+        context,
+        budgetId,
+      ),
+    ),
+  });
   let minimumRevision = 0;
   function revision() {
     return Math.max(
       minimumRevision,
+      mode.getSnapshot().review?.expectedScopeRevision ?? 0,
       members.getSnapshot().roster?.scopeRevision ?? 0,
       invitations.getSnapshot().sharing?.scopeRevision ?? 0,
       cancellations.getSnapshot().sharing?.scopeRevision ?? 0,
@@ -218,6 +246,7 @@ export function createBudgetSharingOwner(input: {
         previousVisibility !== false) ||
       state.error
     ) {
+      mode.invalidate(state.error ?? platformError("denied"));
       invitations.invalidate(state.error ?? platformError("denied"));
       cancellations.invalidate(state.error ?? platformError("denied"));
     }
@@ -230,6 +259,7 @@ export function createBudgetSharingOwner(input: {
     authorityFailure(state.refreshError);
     const recovering = state.status === "recovering";
     if (!closed && recovering && !recoveringSelf) {
+      mode.invalidate(platformError("retry_later"));
       invitations.invalidate(platformError("retry_later"));
       cancellations.invalidate(platformError("retry_later"));
     }
@@ -241,20 +271,24 @@ export function createBudgetSharingOwner(input: {
   const stopCancellations = cancellations.subscribe(() =>
     authorityFailure(cancellations.getSnapshot().refreshError),
   );
+  const stopMode = mode.subscribe(() =>
+    authorityFailure(mode.getSnapshot().refreshError),
+  );
   async function reads(
-    options: { members: boolean; invitations: boolean },
+    options: { members: boolean; invitations: boolean; mode?: boolean },
     floor = 0,
   ) {
     if (closed) throw platformError("cancelled");
     const parsed = countSchema.safeParse(floor);
     if (!parsed.success) throw platformError("invalid_input");
     minimumRevision = Math.max(revision(), parsed.data);
-    if (!options.members && !options.invitations) return;
+    if (!options.members && !options.invitations && !options.mode) return;
     observed?.();
     await schedule(async () => {
       if (closed) throw platformError("cancelled");
       for (let attempt = 0; attempt < 2; attempt++) {
         const results = await Promise.allSettled([
+          ...(options.mode ? [mode.refresh(minimumRevision)] : []),
           ...(options.members ? [members.refresh(minimumRevision)] : []),
           ...(options.invitations
             ? [
@@ -273,23 +307,29 @@ export function createBudgetSharingOwner(input: {
             throw parsed.success ? parsed.data : platformError("retry_later");
           }
         const current = [
-          ...(options.members ? [members.getSnapshot().roster] : []),
+          ...(options.mode
+            ? [mode.getSnapshot().review?.expectedScopeRevision]
+            : []),
+          ...(options.members
+            ? [members.getSnapshot().roster?.scopeRevision]
+            : []),
           ...(options.invitations
             ? [
-                invitations.getSnapshot().sharing,
-                cancellations.getSnapshot().sharing,
+                invitations.getSnapshot().sharing?.scopeRevision,
+                cancellations.getSnapshot().sharing?.scopeRevision,
               ]
             : []),
         ];
         if (
           current.every(
-            (value) => !value || value.scopeRevision >= minimumRevision,
+            (value) => value === undefined || value >= minimumRevision,
           )
         )
           return;
       }
       // A moving server is retried explicitly after two bounded reconciliations.
       const failure = platformError("retry_later");
+      if (options.mode) mode.invalidate(failure);
       if (options.members) members.invalidate(failure);
       if (options.invitations) {
         invitations.invalidate(failure);
@@ -303,7 +343,11 @@ export function createBudgetSharingOwner(input: {
   }
   function refreshObserved(floor = 0) {
     return reads(
-      { members: membersObserved, invitations: invitationsObserved },
+      {
+        members: membersObserved,
+        invitations: invitationsObserved,
+        mode: modeObserved,
+      },
       floor,
     );
   }
@@ -328,7 +372,8 @@ export function createBudgetSharingOwner(input: {
   }
   const afterMember = reconciler<BudgetMemberReceipt>(),
     afterInvitation = reconciler<BudgetInvitationWriteReceipt>(),
-    afterCancellation = reconciler<BudgetInvitationCancelReceipt>();
+    afterCancellation = reconciler<BudgetInvitationCancelReceipt>(),
+    afterMode = reconciler<BudgetSharingModeReceipt>();
   function dispose() {
     if (closed) return;
     closed = true;
@@ -337,15 +382,37 @@ export function createBudgetSharingOwner(input: {
     stopMembers();
     stopInvitations();
     stopCancellations();
+    stopMode();
     lifetime.abort();
     members.dispose();
     invitations.dispose();
     cancellations.dispose();
+    mode.dispose();
   }
   parentLifetime.addEventListener("abort", dispose, { once: true });
   if (parentLifetime.aborted) dispose();
   return Object.freeze({
     budgetId,
+    mode: Object.freeze({
+      getSnapshot: mode.getSnapshot,
+      subscribe: mode.subscribe,
+      recover: mode.recover,
+      dismissConflict: mode.dismissConflict,
+      refresh(floor = 0) {
+        modeObserved = true;
+        return reads({ members: false, invitations: false, mode: true }, floor);
+      },
+      set(raw: unknown) {
+        modeObserved = true;
+        if (!closed) observed?.();
+        return afterMode(mode.set(raw));
+      },
+      retry(requestId: string) {
+        modeObserved = true;
+        if (!closed) observed?.();
+        return afterMode(mode.retry(requestId));
+      },
+    }),
     members: Object.freeze({
       getSnapshot: members.getSnapshot,
       subscribe: members.subscribe,
@@ -409,11 +476,13 @@ export function createBudgetSharingOwner(input: {
     refresh(floor = 0) {
       membersObserved = true;
       invitationsObserved = true;
+      modeObserved = true;
       return refreshObserved(floor);
     },
     refreshObserved,
     revision,
     invalidate(error: PlatformError) {
+      mode.invalidate(error);
       members.invalidate(error);
       invitations.invalidate(error);
       cancellations.invalidate(error);

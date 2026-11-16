@@ -5,6 +5,7 @@ import {
   budgetMembersResultSchema,
   budgetSharingInvitationsResultSchema,
   budgetMemberCommandSchema,
+  budgetSharingModeCommandSchema,
   budgetInvitationWriteCommandSchema,
   budgetInvitationCancelCommandSchema,
   budgetCommandSchema,
@@ -14,7 +15,7 @@ import {
 import { memberId as id } from "./sharing-fixture.js";
 export { id };
 const timestamp = "2026-11-15T12:00:00.000Z";
-function memoryStorage(): Storage {
+function memoryStorage(beforeWrite?: (key: string) => void): Storage {
   const values = new Map<string, string>();
   return {
     get length() {
@@ -23,6 +24,7 @@ function memoryStorage(): Storage {
     key: (index) => [...values.keys()][index] ?? null,
     getItem: (key) => values.get(key) ?? null,
     setItem: (key, value) => {
+      beforeWrite?.(key);
       values.set(key, value);
     },
     removeItem: (key) => {
@@ -224,16 +226,29 @@ export function budgetSharingFixture(
     if (!raw || typeof raw !== "object" || !("request" in raw))
       throw new Error("Synthetic request required");
     const command =
-      name === "fn_budget_member_mutate"
-        ? budgetMemberCommandSchema.parse(raw.request)
-        : name === "fn_budget_invitation_cancel"
-          ? budgetInvitationCancelCommandSchema.parse(raw.request)
-          : name === "fn_budget_mutate"
-            ? budgetCommandSchema.parse(raw.request)
-            : budgetInvitationWriteCommandSchema.parse(raw.request);
+      name === "fn_budget_sharing_mode_set"
+        ? budgetSharingModeCommandSchema.parse(raw.request)
+        : name === "fn_budget_member_mutate"
+          ? budgetMemberCommandSchema.parse(raw.request)
+          : name === "fn_budget_invitation_cancel"
+            ? budgetInvitationCancelCommandSchema.parse(raw.request)
+            : name === "fn_budget_mutate"
+              ? budgetCommandSchema.parse(raw.request)
+              : budgetInvitationWriteCommandSchema.parse(raw.request);
     commands.push(command);
+    if (
+      command.command === "budget-sharing-mode.set" &&
+      actor()?.role !== "owner"
+    )
+      return reply(url, { code: "42501", message: "denied" }, 403);
     if (receipts.has(command.requestId))
       return reply(url, receipts.get(command.requestId));
+    if (
+      command.command === "budget-sharing-mode.set" &&
+      (command.expectedVersion !== state.budget.version ||
+        command.expectedScopeRevision !== state.revision)
+    )
+      return reply(url, { code: "P0001", message: "EB_VERSION_CONFLICT" }, 409);
     state.revision += 1;
     state.personalRevision += 1;
     const base = {
@@ -244,7 +259,39 @@ export function budgetSharingFixture(
       scopeRevision: state.revision,
     };
     let receipt: unknown;
-    if (
+    if (command.command === "budget-sharing-mode.set") {
+      const previousMode = state.budget.sharingMode;
+      const removedMembers =
+        command.mode === "personal"
+          ? state.members.filter((row) => row.role !== "owner").length
+          : 0;
+      const cancelledInvitations =
+        command.mode === "personal"
+          ? state.invitations.filter((row) => row.role !== "owner").length
+          : 0;
+      if (command.mode === "personal") {
+        state.members = state.members.filter((row) => row.role === "owner");
+        state.invitations = state.invitations.filter(
+          (row) => row.role === "owner",
+        );
+      }
+      if (
+        previousMode !== command.mode ||
+        removedMembers ||
+        cancelledInvitations
+      )
+        state.budget.version++;
+      state.budget.sharingMode = command.mode;
+      receipt = {
+        ...base,
+        previousMode,
+        mode: command.mode,
+        budgetVersion: state.budget.version,
+        removedMembers,
+        cancelledInvitations,
+        committedAt: timestamp,
+      };
+    } else if (
       command.command === "budget-member.role.set" ||
       command.command === "budget-member.remove" ||
       command.command === "budget-member.leave"
@@ -340,7 +387,14 @@ export function budgetSharingFixture(
     }
     return reply(url, receipt);
   });
-  const storage = memoryStorage(),
+  let modeStorageBlocked = false;
+  const storage = memoryStorage((key) => {
+      if (
+        modeStorageBlocked &&
+        key.startsWith("essential-budget:budget-sharing-mode:")
+      )
+        throw new Error("Synthetic storage failure");
+    }),
     controller = createBrowserSession({
       storage: memoryStorage(),
       fetch,
@@ -356,6 +410,9 @@ export function budgetSharingFixture(
   return {
     state,
     storage,
+    failModeStorage(blocked: boolean) {
+      modeStorageBlocked = blocked;
+    },
     controller,
     fetch,
     receipts,

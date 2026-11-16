@@ -12,6 +12,7 @@ import { BudgetSharingBoundary } from "./BudgetSharingBoundary.js";
 import { BudgetMembersPanel } from "./BudgetMembersPanel.js";
 import { BudgetInvitationsPanel } from "./BudgetInvitationsPanel.js";
 import { BudgetSharingVisibility } from "./BudgetSharingVisibility.js";
+import { BudgetSharingModePanel } from "./BudgetSharingModePanel.js";
 import { useNavigation } from "./useNavigation.js";
 import "./Sharing.scss";
 import "./BudgetSharing.scss";
@@ -53,6 +54,7 @@ export function BudgetSharingView({
           {t("budgetSharingRecoveryTitle")}
         </IonButton>
       </div>
+      <BudgetSharingModePanel owner={owner.mode} />
       <BudgetMembersPanel owner={owner.members} actorId={actorId} />
       <BudgetInvitationsPanel owner={owner} />
       <BudgetSharingVisibility owner={owner} budgets={budgets} />

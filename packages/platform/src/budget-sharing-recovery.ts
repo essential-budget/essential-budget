@@ -5,6 +5,7 @@ import {
   uuidSchema,
   type SessionContext,
 } from "@essential-budget/core";
+import { createBrowserBudgetSharingModeJournal } from "./budget-sharing-mode-journal.js";
 import { createBrowserBudgetMemberJournal } from "./budget-member-journal.js";
 import { createBrowserBudgetInvitationCancelJournal } from "./budget-invitation-cancel-journal.js";
 import {
@@ -35,6 +36,7 @@ export function createBrowserBudgetSharingRecovery(
   });
   const sources = [
     ["budget-member-mutation", createBrowserBudgetMemberJournal],
+    ["budget-sharing-mode", createBrowserBudgetSharingModeJournal],
     ["budget-invitation-issue", createBrowserBudgetInvitationIssueJournal],
     ["budget-invitation-role", createBrowserBudgetInvitationRoleJournal],
     ["budget-invitation-bind", createBrowserBudgetInvitationBindJournal],

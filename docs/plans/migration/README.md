@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [reviewed Personal/Shared controls](evidence/07.1-budget-sharing-mode-controls.md) now compose
+current review, exact durable intent, sibling refresh and unavailable-budget recovery in the retained
+English/Spanish sharing page. All **5,140 units/327 files**, **3,781 platform cases/226 files**,
+**307 components/37 files**, seven composed SQL cases, **22 Chromium/WebKit journeys**, fourteen
+uncached static/build tasks, twenty mutation smoke journeys and 68 artifacts pass. All **353 pure
+sources** meet per-file four-metric 100%. Inventory **2,296**; versions **0.0.151 / 0201 / 0188**,
+backup content 3. D1982-D1988 close with original failures, the measured WebKit input race and refresh-copy finding retained;
+D1914/D1971/D1989 remain open. Continue guided optional email configuration immediately. Hosted validation
+remains deferred; no whole acceptance row advances and website/PWA keeps priority.
+
 The [reviewed mode mutation owner](evidence/07.1-budget-sharing-mode-session.md) now persists
 exact reviewed intent before dispatch, retains uncertain originals across reload and refreshes current
 state after correlated receipts. All **5,140 units/327 files**, **3,766 platform cases/224 files**, three

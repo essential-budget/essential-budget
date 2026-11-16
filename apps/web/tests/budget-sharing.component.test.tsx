@@ -14,6 +14,8 @@ import { createLocaleSession } from "../src/localization.js";
 import { LocaleProvider } from "../src/LocaleProvider.js";
 import { BudgetMembersPanel } from "../src/BudgetMembersPanel.js";
 import { BudgetInvitationsPanel } from "../src/BudgetInvitationsPanel.js";
+import { commonEn, commonEs } from "@essential-budget/platform";
+import { BudgetSharingModePanel } from "../src/BudgetSharingModePanel.js";
 import { BudgetSharingVisibility } from "../src/BudgetSharingVisibility.js";
 import { BudgetSharingRequests } from "../src/BudgetSharingRequestsPage.js";
 import type { StandardModalLayout } from "../src/StandardModalLayout.js";
@@ -79,7 +81,8 @@ afterEach(() => {
   navigate.mockClear();
 });
 async function setup(
-  mode: "members" | "invitations" | "visibility" | "recovery" = "members",
+  mode:
+    "members" | "invitations" | "visibility" | "recovery" | "mode" = "members",
   language: "en" | "es" = "en",
   prepare?: (f: ReturnType<typeof budgetSharingFixture>) => void,
 ) {
@@ -118,6 +121,8 @@ async function setup(
           <BudgetMembersPanel key={key} owner={owner.members} actorId={id(1)} />
         ) : mode === "invitations" ? (
           <BudgetInvitationsPanel key={key} owner={owner} />
+        ) : mode === "mode" ? (
+          <BudgetSharingModePanel key={key} owner={owner.mode} />
         ) : mode === "visibility" ? (
           <BudgetSharingVisibility
             key={key}
@@ -429,4 +434,270 @@ it("blocks visibility changes while a self-authority mutation is in flight", asy
       await pending;
     });
   }
+});
+
+for (const language of ["en", "es"] as const)
+  it(`${language} reviews exact Personal cleanup and preserves accepted and offered owners`, async () => {
+    const labels = language === "en" ? commonEn : commonEs;
+    const f = await setup("mode", language, (value) => {
+      value.state.invitations.push({
+        ...value.state.invitations[0]!,
+        id: id(31),
+        role: "owner",
+      });
+    });
+    fireEvent.click(screen.getByText(labels.budgetSharingModeMakePersonal));
+    const dialog = within(
+      screen.getByRole("dialog", { name: labels.budgetSharingModeConfirm }),
+    );
+    expect(
+      dialog.getByText(
+        labels.budgetSharingModeRemoveCount.replace("{{count}}", "1"),
+      ),
+    ).toBeVisible();
+    expect(
+      dialog.getByText(
+        labels.budgetSharingModeCancelCount.replace("{{count}}", "1"),
+      ),
+    ).toBeVisible();
+    expect(
+      dialog.getByText(
+        labels.budgetSharingModeOwnerCount.replace("{{count}}", "2"),
+      ),
+    ).toBeVisible();
+    expect(
+      dialog.getByText(
+        labels.budgetSharingModeOwnerOfferCount.replace("{{count}}", "1"),
+      ),
+    ).toBeVisible();
+    expect(f.commands).toEqual([]);
+    confirm();
+    confirm();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(f.commands).toEqual([
+      {
+        command: "budget-sharing-mode.set",
+        requestId: expect.any(String),
+        budgetId: id(20),
+        mode: "personal",
+        expectedVersion: 1,
+        expectedScopeRevision: 0,
+      },
+    ]);
+    expect(f.state.members.map((row) => row.role)).toEqual(["owner", "owner"]);
+    expect(f.state.invitations.map((row) => row.role)).toEqual(["owner"]);
+    expect(
+      screen.getByText(
+        labels.budgetSharingModeCurrent.replace(
+          "{{mode}}",
+          labels.budgetSharingModePersonal,
+        ),
+      ),
+    ).toBeVisible();
+    expect(
+      screen.getByText(labels.budgetSharingModeMakePersonal),
+    ).toBeDisabled();
+  });
+
+it("dismisses Personal review without writing and changes Shared grouping without granting access", async () => {
+  const f = await setup("mode");
+  fireEvent.click(screen.getByText(commonEn.budgetSharingModeMakePersonal));
+  close();
+  expect(f.commands).toEqual([]);
+  f.state.budget.sharingMode = "personal";
+  f.state.budget.version++;
+  f.state.revision++;
+  f.state.members = f.state.members.filter((row) => row.userId === id(1));
+  f.state.invitations = [];
+  await act(() => f.owner.refresh());
+  fireEvent.click(screen.getByText(commonEn.budgetSharingModeMakeShared));
+  expect(screen.getByRole("dialog")).toHaveTextContent(
+    commonEn.budgetSharingModeSharedHelp,
+  );
+  confirm();
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  expect(f.state.budget.sharingMode).toBe("shared");
+  expect(f.state.members).toHaveLength(1);
+  expect(f.state.invitations).toEqual([]);
+});
+
+it("keeps loading distinct from changed consent while an unchanged mode review refreshes", async () => {
+  const f = await setup("mode");
+  fireEvent.click(screen.getByText(commonEn.budgetSharingModeMakePersonal));
+  const original = f.fetch.getMockImplementation()!;
+  let release: () => void = () => {};
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  stops.push(release);
+  f.fetch.mockImplementationOnce(async (...args) => {
+    await held;
+    return original(...args);
+  });
+  let refreshing: Promise<void> | undefined;
+  act(() => {
+    refreshing = f.owner.refresh();
+  });
+  const dialog = within(screen.getByRole("dialog"));
+  await waitFor(() =>
+    expect(dialog.getByRole("status")).toHaveTextContent(commonEn.loading),
+  );
+  expect(dialog.queryByText(commonEn.budgetSharingChanged)).toBeNull();
+  expect(
+    dialog.getByRole("button", { name: "Confirm test dialog" }),
+  ).toBeDisabled();
+  expect(
+    dialog.getByText(
+      commonEn.budgetSharingModeRemoveCount.replace("{{count}}", "1"),
+    ),
+  ).toBeVisible();
+  expect(f.commands).toEqual([]);
+  await act(async () => {
+    release();
+    await refreshing;
+  });
+  expect(dialog.queryByRole("status")).toBeNull();
+  expect(dialog.queryByText(commonEn.budgetSharingChanged)).toBeNull();
+  expect(
+    dialog.getByRole("button", { name: "Confirm test dialog" }),
+  ).toBeEnabled();
+  f.fetch.mockRejectedValue(new Error("Synthetic current read failure"));
+  await act(() => f.owner.refresh().catch(() => {}));
+  expect(dialog.getByText(commonEn.sharingRefreshRequired)).toBeVisible();
+  expect(dialog.queryByText(commonEn.budgetSharingChanged)).toBeNull();
+  expect(
+    dialog.getByRole("button", { name: "Confirm test dialog" }),
+  ).toBeDisabled();
+  expect(f.commands).toEqual([]);
+});
+
+it("requires a new review after a scope-only change and preserves the staged counts", async () => {
+  const f = await setup("mode");
+  fireEvent.click(screen.getByText(commonEn.budgetSharingModeMakePersonal));
+  f.state.members.push({ ...f.state.members[1]!, userId: id(4) });
+  f.state.revision++;
+  await act(() => f.owner.refresh());
+  const dialog = within(screen.getByRole("dialog"));
+  expect(dialog.getByText(commonEn.budgetSharingChanged)).toBeVisible();
+  expect(
+    dialog.getByText(
+      commonEn.budgetSharingModeRemoveCount.replace("{{count}}", "1"),
+    ),
+  ).toBeVisible();
+  expect(
+    dialog.getByRole("button", { name: "Confirm test dialog" }),
+  ).toBeDisabled();
+  expect(f.commands).toEqual([]);
+  close();
+  fireEvent.click(screen.getByText(commonEn.budgetSharingModeMakePersonal));
+  expect(screen.getByRole("dialog")).toHaveTextContent(
+    commonEn.budgetSharingModeRemoveCount.replace("{{count}}", "2"),
+  );
+});
+
+it("allows explicit Personal cleanup when ordinary access remains in a Personal budget", async () => {
+  const f = await setup("mode", "en", (value) => {
+    value.state.budget.sharingMode = "personal";
+  });
+  expect(
+    screen.getByText(commonEn.budgetSharingModeMakePersonal),
+  ).toBeEnabled();
+  fireEvent.click(screen.getByText(commonEn.budgetSharingModeMakePersonal));
+  confirm();
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  expect(f.state.budget.version).toBe(2);
+  expect(f.state.members).toHaveLength(2);
+  expect(f.state.invitations).toEqual([]);
+});
+
+it("refuses mode dispatch when intent storage fails and repairs storage without a write", async () => {
+  const f = await setup("mode");
+  f.failModeStorage(true);
+  fireEvent.click(screen.getByText(commonEn.budgetSharingModeMakePersonal));
+  confirm();
+  await screen.findByText(commonEn.sharingRecoveryError);
+  expect(f.commands).toEqual([]);
+  expect(f.state.budget.sharingMode).toBe("shared");
+  f.failModeStorage(false);
+  close();
+  fireEvent.click(screen.getByText(commonEn.sharingRecover));
+  await waitFor(() =>
+    expect(screen.queryByText(commonEn.sharingRecoveryError)).toBeNull(),
+  );
+  expect(f.commands).toEqual([]);
+});
+
+it("keeps original mode recovery after remount and never replays a historical grouping", async () => {
+  const f = await setup("mode");
+  f.state.lost = true;
+  fireEvent.click(screen.getByText(commonEn.budgetSharingModeMakePersonal));
+  confirm();
+  await screen.findByText(commonEn.sharingUncertain);
+  close();
+  f.rerender(f.view("replacement"));
+  expect(f.commands).toHaveLength(1);
+  f.state.budget.sharingMode = "shared";
+  f.state.budget.version++;
+  f.state.revision++;
+  f.state.members.push({ ...f.state.members[0]!, userId: id(4), role: "edit" });
+  fireEvent.click(screen.getByText(commonEn.sharingRetryOriginal));
+  await waitFor(() =>
+    expect(screen.queryByText(commonEn.sharingUncertain)).toBeNull(),
+  );
+  expect(f.commands[1]).toEqual(f.commands[0]);
+  expect(f.receipts.size).toBe(1);
+  expect(
+    screen.getByText(
+      commonEn.budgetSharingModeCurrent.replace("{{mode}}", "Shared"),
+    ),
+  ).toBeVisible();
+  expect(f.state.members.some((row) => row.userId === id(4))).toBe(true);
+});
+
+it("keeps uncertain mode retry visible after current access is removed", async () => {
+  const f = await setup("mode");
+  f.state.lost = true;
+  fireEvent.click(screen.getByText(commonEn.budgetSharingModeMakePersonal));
+  confirm();
+  await screen.findByText(commonEn.sharingUncertain);
+  close();
+  f.state.members = f.state.members.filter((row) => row.userId !== id(1));
+  await act(async () => {
+    await expect(f.owner.refresh()).rejects.toMatchObject({
+      code: "cancelled",
+    });
+  });
+  expect(screen.getByText(commonEn.sharingRetryOriginal)).toBeEnabled();
+  fireEvent.click(screen.getByText(commonEn.sharingRetryOriginal));
+  await waitFor(() =>
+    expect(f.owner.mode.getSnapshot().pending[0]?.retryError?.code).toBe(
+      "denied",
+    ),
+  );
+  expect(screen.getByText(commonEn.sharingUncertain)).toBeVisible();
+  expect(f.commands[1]).toEqual(f.commands[0]);
+  expect(f.storage.length).toBe(1);
+});
+
+it("discovers saved mode intent in sharing requests without dispatching it", async () => {
+  const f = await setup("recovery");
+  f.state.lost = true;
+  await act(async () => {
+    await f.owner.mode
+      .set({
+        command: "budget-sharing-mode.set",
+        requestId: id(900),
+        budgetId: id(20),
+        mode: "personal",
+        expectedVersion: 1,
+        expectedScopeRevision: 0,
+      })
+      .catch(() => {});
+  });
+  fireEvent.click(screen.getByText(commonEn.budgetSharingRecoveryCheck));
+  await screen.findByText("Saved requests: 1");
+  expect(f.commands).toHaveLength(1);
+  fireEvent.click(screen.getByText(commonEn.budgetSharingRecoveryOpen));
+  expect(navigate).toHaveBeenCalledWith(`/budgets/${id(20)}/sharing`);
+  expect(f.commands).toHaveLength(1);
 });

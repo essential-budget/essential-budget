@@ -58,6 +58,7 @@ const names = z.enum([
   "fn_budget_invitation_role_set",
   "fn_budget_invitation_bind",
   "fn_budget_invitation_cancel",
+  "fn_budget_sharing_mode_set",
 ]);
 const reply = z.discriminatedUnion("ok", [
   z.object({ ok: z.literal(true), value: z.unknown() }),

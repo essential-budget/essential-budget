@@ -1,5 +1,46 @@
 # Migration session checkpoint
 
+## 07.1 Personal/Shared controls verified; guided email configuration next (2026-11-16)
+
+Based on `43139f8d`, branch `feature/schedule-timing`. The
+[mode controls evidence](evidence/07.1-budget-sharing-mode-controls.md) binds composed ownership,
+shared independent-read cancellation, recovery discovery, retained bilingual confirmation, safe
+Close focus and exact original recovery after reload/current owner loss. Personal removes ordinary
+access/offers atomically and preserves accepted/pending owners and financial data; Shared grants no
+access. Current reads, never historical receipts, establish current grouping.
+
+All 5,140 units/327 files, 353 pure files at four-metric 100% (9,780/8,315/2,492/8,893),
+3,781 platform cases/226 files, 307 components/37 files, seven composed SQL cases, 22 sharing browsers,
+six corrected WebKit repetitions, fourteen uncached static/build tasks, final root lint/types,
+twenty mutation smoke cases and 68 artifacts pass. Inventory 2,296; frontend 0.0.151, hosted 0201,
+local 0188, backup content 3. D1982-D1988 resolve with original failures/diagnostics retained;
+D1914/D1971/D1989 remain open. Next unused D1990. Evidence: `.local/budget-sharing-mode-composition/`.
+The WebKit fixture retries only pointer input that generated no native click, never a delivered
+confirmation or remote request. Current authority/read guards and original assertions remain intact.
+
+**Exact next action:** implement the portable guided-email configuration dependency. Investigation
+notes and an untested provider-schema draft are under `.local/instance-email-configuration/`.
+Read `docs/contracts/instance-invitation-email.md`, the existing protected provider/Edge policy and
+Vault/readiness contract. Extract the existing SMTP/Resend validation into one shared core module;
+keep the server wrapper's sanitized errors and unchanged provider/outbound behavior. Add strict
+public configuration, transient credential command, secret-free intent, current status and exact
+historical receipt contracts with full pure coverage. Configure/disable must bind expected version;
+original recovery reads must never re-create missing secrets or repeat an uncertain write.
+
+Current `EB_INVITATION_EMAIL` is protected deployment configuration, not nontechnical setup. Preserve
+it as an explicit initial source while establishing instance-admin settings and a versioned disable
+that prevents fallback. Project identity/key stay server-derived. Guided message context must be an
+explicit authorized configuration, never caller-selected mail-send fields. The existing Vault and
+logging-readiness boundary supports transactional protected replacement; avoid a blind Management API
+secret overwrite. Keep copied invitations independent. Complete protected effects and retained UI
+only after these contracts. Revisit D1989 when editing the email panel; its unchanged repeat passes
+without establishing a cause. No credentials, provider send or hosted deployment were used here.
+
+Continue directly through website/PWA dependencies. Managed join/delivery validation remains deferred;
+07.2 native provisioning and GCP/desktop are nonblocking. No whole acceptance row advances. Existing
+reset and owner recovery are locally implemented and should not be restarted from stale phase text.
+A passing checkpoint, local commit or compaction is a continuation point, not a reason to stop.
+
 ## 07.1 mode mutation owner verified; sharing composition next (2026-11-16)
 
 Based on `0520c523`, branch `feature/schedule-timing`. The

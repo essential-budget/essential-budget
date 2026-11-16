@@ -1,5 +1,13 @@
 # Engineering inventory
 
+The composed mode controls add four classified files, bringing ownership to **2,296**. The mode panel
+and shared scoped-read coordinator are effects; two new integration suites are tests. All **353 pure
+files** retain fresh per-file four-metric 100% across **5,140 units/327 files**. All **3,781 platform
+cases/226 files**, **307 components/37 files**, seven composed SQL cases, 22 sharing browsers,
+fourteen uncached static/build tasks and twenty mutation smoke cases pass. Frontend **0.0.151**;
+no dependency, schema or threshold changes. See the
+[mode controls evidence](../plans/migration/evidence/07.1-budget-sharing-mode-controls.md).
+
 The reviewed mode mutation owner adds six classified files, bringing ownership to **2,292**.
 Its new pure helper brings coverage to **353 files**, with **5,140 units/327 files** and per-file
 100% statements/branches/functions/lines (9,780/8,315/2,492/8,893). The effect boundary has 33 lifecycle

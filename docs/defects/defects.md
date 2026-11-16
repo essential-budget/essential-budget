@@ -1,5 +1,11 @@
 # Open defects
 
+## D1989: Existing email component cannot reopen a form immediately after the first send
+
+Found in the mode refresh-copy full component rerun. All 25 sharing controls and 306 total cases pass; one existing email control cannot find its new dialog immediately after the first successful send closes the prior dialog. The rendered original result is accepted and the email action remains present. The cause is unconfirmed. Preserve `components-refresh-first.log` and `email-components-first.tsx` under `.local/budget-sharing-mode-composition/`. The previous full 306-case graph passed before adding the mode refresh-copy control; no email implementation or test changed. Repeat the unchanged full component graph alone, retaining the original failure and deadlines. Investigate any outstanding busy/close lifetime when the authorized guided-email work reaches that panel; do not infer a fix from nonreproduction.
+
+D1989 follow-up: The unchanged full component graph passes all 307 cases across 37 files when repeated alone (12.67 seconds). The original cause remains unconfirmed; retain this candidate for guided-email UI work. Evidence: `components-final.log`.
+
 ## D1971: Personal export cancellation control observes a remaining timer after a timed-out case
 
 Found during the recovery/PWA lifecycle full platform run on 2026-11-16. The native-append

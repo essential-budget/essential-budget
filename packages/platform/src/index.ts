@@ -921,6 +921,12 @@ export {
   type BudgetInvitationCancelJournal,
 } from "./budget-invitation-cancel-journal.js";
 export {
+  budgetSharingModeCommandSchema,
+  matchesBudgetSharingModeReview,
+  type BudgetSharingModeCommand,
+  type BudgetSharingModeReview,
+} from "@essential-budget/core";
+export {
   createBrowserBudgetSharingModeJournal,
   type BudgetSharingModeJournal,
 } from "./budget-sharing-mode-journal.js";

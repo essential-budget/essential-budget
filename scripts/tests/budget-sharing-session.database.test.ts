@@ -10,6 +10,7 @@ import { createBudgetSharingSession } from "../../packages/platform/src/budget-s
 import { createReadBatches } from "../../packages/platform/src/read-batches.js";
 import { memoryStorage } from "../../packages/platform/tests/restore-setup-fixture.js";
 import { isDataMutation } from "../../packages/core/src/data-operations.js";
+import { budgetSharingModeCommandSchema } from "../../packages/core/src/budget-sharing-mode.js";
 import { platformError } from "../../packages/core/src/errors.js";
 import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
@@ -69,6 +70,7 @@ async function setup() {
     ["budget-members.read", "fn_budget_members_read"],
     ["budget-sharing-invitations.read", "fn_budget_sharing_invitations_read"],
     ["budget-member.mutate", "fn_budget_member_mutate"],
+    ["budget-sharing-mode.mutate", "fn_budget_sharing_mode_set"],
     ["budget-invitation-issue.mutate", "fn_budget_invitation_issue"],
     ["budget-invitation-role.mutate", "fn_budget_invitation_role_set"],
     ["budget-invitation-bind.mutate", "fn_budget_invitation_bind"],
@@ -425,4 +427,101 @@ it("keeps a committed cancellation distinct from a failed current sharing read",
     rows: [],
     refreshError: null,
   });
+});
+
+it("reconciles actual Personal cleanup across mode, members and both invitation views", async () => {
+  const f = await setup();
+  await f.owner.refresh();
+  await issue(f, "ordinary-mode@example.invalid");
+  await f.owner.invitations.mutate({
+    command: "budget-invitation.issue",
+    requestId: f.next(30),
+    budgetId: f.budgetId,
+    email: "owner-mode@example.invalid",
+    role: "owner",
+  });
+  expect(f.owner.mode.getSnapshot().review).toMatchObject({
+    expectedScopeRevision: 2,
+    removedMembers: 2,
+    cancelledInvitations: 1,
+    retainedOwners: 2,
+    retainedOwnerInvitations: 1,
+  });
+  const receipt = await f.owner.mode.set({
+    command: "budget-sharing-mode.set",
+    requestId: f.next(31),
+    budgetId: f.budgetId,
+    mode: "personal",
+    expectedVersion: 1,
+    expectedScopeRevision: 2,
+  });
+  expect(receipt).toMatchObject({
+    budgetVersion: 2,
+    scopeRevision: 3,
+    removedMembers: 2,
+    cancelledInvitations: 1,
+  });
+  expect(f.owner.mode.getSnapshot()).toMatchObject({
+    mode: "personal",
+    pending: [],
+    review: {
+      expectedScopeRevision: 3,
+      removedMembers: 0,
+      cancelledInvitations: 0,
+    },
+  });
+  expect(f.owner.members.getSnapshot().rows.map((row) => row.role)).toEqual([
+    "owner",
+    "owner",
+  ]);
+  for (const child of [f.owner.invitations, f.owner.cancellations]) {
+    expect(child.getSnapshot().rows.map((row) => row.role)).toEqual(["owner"]);
+    expect(child.getSnapshot().sharing?.scopeRevision).toBe(3);
+  }
+  expect(f.owner.revision()).toBe(3);
+  expect(f.storage.length).toBe(0);
+  expect(f.invalidations).toEqual([]);
+});
+
+it("recovers an actual lost mode receipt through sharing replacement and retains later current grouping", async () => {
+  const f = await setup();
+  await f.owner.refresh();
+  const command = budgetSharingModeCommandSchema.parse({
+    command: "budget-sharing-mode.set",
+    requestId: f.next(31),
+    budgetId: f.budgetId,
+    mode: "personal",
+    expectedVersion: 1,
+    expectedScopeRevision: 0,
+  });
+  f.lost.add(command.requestId);
+  await expect(f.owner.mode.set(command)).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  f.sharing.dispose();
+  const replacement = createBudgetSharingSession(f.options);
+  cleanup.push(replacement.dispose);
+  const owner = replacement.forBudget(f.budgetId);
+  await owner.refresh();
+  expect(
+    f.calls.filter((name) => name === "budget-sharing-mode.mutate"),
+  ).toHaveLength(1);
+  await f.data.setBudgetSharingMode(f.context, {
+    ...command,
+    requestId: f.next(32),
+    mode: "shared",
+    expectedVersion: 2,
+    expectedScopeRevision: 1,
+  });
+  await owner.mode.retry(command.requestId);
+  expect(owner.mode.getSnapshot()).toMatchObject({
+    mode: "shared",
+    pending: [],
+    review: { expectedVersion: 3, expectedScopeRevision: 2, retainedOwners: 2 },
+  });
+  expect(owner.members.getSnapshot().roster?.scopeRevision).toBe(2);
+  expect(f.storage.length).toBe(0);
+  expect(
+    f.calls.filter((name) => name === "budget-sharing-mode.mutate"),
+  ).toHaveLength(3);
 });

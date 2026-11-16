@@ -1,5 +1,15 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [reviewed Personal/Shared controls](evidence/07.1-budget-sharing-mode-controls.md) now compose
+current review, exact durable intent, sibling refresh and unavailable-budget recovery in the retained
+English/Spanish sharing page. All **5,140 units/327 files**, **3,781 platform cases/226 files**,
+**307 components/37 files**, seven composed SQL cases, **22 Chromium/WebKit journeys**, fourteen
+uncached static/build tasks, twenty mutation smoke journeys and 68 artifacts pass. All **353 pure
+sources** meet per-file four-metric 100%. Inventory **2,296**; versions **0.0.151 / 0201 / 0188**,
+backup content 3. D1982-D1988 close with original failures, the measured WebKit input race and refresh-copy finding retained;
+D1914/D1971/D1989 remain open. Continue guided optional email configuration immediately. Hosted validation
+remains deferred; no whole acceptance row advances and website/PWA keeps priority.
+
 The [reviewed mode mutation owner](evidence/07.1-budget-sharing-mode-session.md) now persists
 exact reviewed intent before dispatch, retains uncertain originals across reload and refreshes current
 state after correlated receipts. All **5,140 units/327 files**, **3,766 platform cases/224 files**, three
@@ -973,7 +983,8 @@ Status: In progress for website/PWA **07.1 sharing and identity lifecycle**. Acc
 reads/commands, pending invitation issuance/role/binding/cancellation, recipient consent/private
 blocking, durable recovery, browser composition and retained sharing/notification/join UI are verified
 within their individual local evidence scopes. Administrator invitation controls, copied delivery and configured email consent/recovery are locally
-verified. Guided email configuration, Personal/Shared transitions, reset/recovery and managed join
+verified, as are Personal/Shared transitions, owner-assisted member reset and management-authority
+owner recovery within their recorded local scopes. Guided email configuration and managed join
 proof remain. Existing identity, first-owner and membership
 guards are the foundation. Broader phases 02-06 acceptance, native provisioning and later hosted/release
 gates retain their pending scopes. GCP/deferred desktop do not block website continuation. No complete

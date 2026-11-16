@@ -1,5 +1,122 @@
 # Resolved defects
 
+## D1982: Composed mode review exceeds existing adapter read admission
+
+Found 2026-11-16 in the first composed sharing database run: all seven cases fail
+with `retry_later` during initial refresh, while 28 synthetic composition cases pass.
+The added mode review duplicates member and invitation reads across sibling owners,
+starting six calls against the established four-call session limit. Preserve
+`database-first.log` and the original owner source under
+`.local/budget-sharing-mode-composition/`. Share identical in-flight budget-scoped
+reads, preserving independent consumer cancellation and session retirement. Do not
+raise admission limits, serialize independent resource reads or weaken current
+review coherence. Rerun actual composed SQL and existing sharing controls. The
+first shared-read run passes all seven actual SQL cases, while two existing synthetic
+controls still expect duplicate transport calls. Update those exact counts to the
+shared requests and retain their scope-convergence and parent-authority assertions.
+
+Resolved 2026-11-16. The documented composition/cancellation corrections and fixture controls pass
+all seven composed SQL cases, 307 components, 3,781 platform cases, 22 sharing browsers and required
+static/build/coverage/smoke checks. Six corrected affected WebKit repetitions pass. Original findings,
+failed sources, logs and diagnostic traces remain preserved; no runtime authority, admission,
+coverage or deadline guard was relaxed. See the
+[mode controls evidence](../plans/migration/evidence/07.1-budget-sharing-mode-controls.md).
+
+## D1983: Shared read helper leaks its internal interruption error
+
+Found 2026-11-16 in the first shared-read graph: three cancellation controls receive
+`Error: request_interrupted` instead of the public `cancelled` platform error. The
+new helper calls the internal interruptible primitive without normalizing a retired
+consumer or session. Preserve `focused-coalescing.log` and the original helper
+under `.local/budget-sharing-mode-composition/`. Normalize cancellation at the
+consumer boundary while retaining underlying non-cancellation failures, independent
+consumer lifetimes and transport cleanup. Do not weaken the typed outcome checks.
+
+Resolved 2026-11-16. The documented composition/cancellation corrections and fixture controls pass
+all seven composed SQL cases, 307 components, 3,781 platform cases, 22 sharing browsers and required
+static/build/coverage/smoke checks. Six corrected affected WebKit repetitions pass. Original findings,
+failed sources, logs and diagnostic traces remain preserved; no runtime authority, admission,
+coverage or deadline guard was relaxed. See the
+[mode controls evidence](../plans/migration/evidence/07.1-budget-sharing-mode-controls.md).
+
+## D1984: Mode storage component control replaces an already-captured port
+
+Found 2026-11-16 in the first mounted component graph: its storage-failure control
+replaces `storage.setItem` after the sharing owner captured the original method, so
+the intended fault is never injected and the request succeeds. Preserve
+`components-first.log` and the original test under `.local/budget-sharing-mode-composition/`.
+Inject the failure inside the original storage implementation, keep the captured-port
+contract, and retain the no-dispatch and local-repair assertions.
+
+Resolved 2026-11-16. The documented composition/cancellation corrections and fixture controls pass
+all seven composed SQL cases, 307 components, 3,781 platform cases, 22 sharing browsers and required
+static/build/coverage/smoke checks. Six corrected affected WebKit repetitions pass. Original findings,
+failed sources, logs and diagnostic traces remain preserved; no runtime authority, admission,
+coverage or deadline guard was relaxed. See the
+[mode controls evidence](../plans/migration/evidence/07.1-budget-sharing-mode-controls.md).
+
+## D1985: Mode access-loss component control expects an invalidated refresh to resolve
+
+Found in the same component graph on 2026-11-16: removing current access invalidates
+the active mode review and rejects that refresh with `cancelled`, while the control
+awaits unconditionally. Preserve the original test and failed log. Assert the cancelled
+read explicitly, then verify pending original intent, visible exact retry and current
+owner denial without treating the original write as failed. Do not weaken lifetime
+or authority checks. The first graph has 25 passes and these two fixture failures.
+
+Resolved 2026-11-16. The documented composition/cancellation corrections and fixture controls pass
+all seven composed SQL cases, 307 components, 3,781 platform cases, 22 sharing browsers and required
+static/build/coverage/smoke checks. Six corrected affected WebKit repetitions pass. Original findings,
+failed sources, logs and diagnostic traces remain preserved; no runtime authority, admission,
+coverage or deadline guard was relaxed. See the
+[mode controls evidence](../plans/migration/evidence/07.1-budget-sharing-mode-controls.md).
+
+## D1986: Mode browser seed expires an invitation before its default creation time
+
+Found 2026-11-16 in the first native sharing graph: six Chromium journeys pass,
+then the new mode seed fails before mounting the page. Its fixed expired timestamp
+is earlier than the database default creation time, violating `ck_invitations_expiry`.
+Fifteen journeys do not run after the configured first-failure stop. Preserve
+`native-first.log`, the original test and `native-first-results/` under
+`.local/budget-sharing-mode-composition/`. Supply an explicit earlier synthetic
+creation timestamp so the test retains a valid expired invitation, then rerun both
+browser engines. Do not change the constraint or remove expired-offer coverage.
+
+Resolved 2026-11-16. The documented composition/cancellation corrections and fixture controls pass
+all seven composed SQL cases, 307 components, 3,781 platform cases, 22 sharing browsers and required
+static/build/coverage/smoke checks. Six corrected affected WebKit repetitions pass. Original findings,
+failed sources, logs and diagnostic traces remain preserved; no runtime authority, admission,
+coverage or deadline guard was relaxed. See the
+[mode controls evidence](../plans/migration/evidence/07.1-budget-sharing-mode-controls.md).
+
+## D1987: WebKit member confirmation remains open without dispatch after an actionable click
+
+Found during mode composition browser verification. The second full sharing run passes all eleven Chromium journeys, then the existing English WebKit member-promotion confirmation remains open after its enabled, stable confirmation button is clicked. The trace contains no member mutation request, no page error and no displayed failure; the original five-second dismissal assertion fails. Ten remaining WebKit cases do not run. The cause is unconfirmed. Preserve the log, screenshots and trace under `.local/budget-sharing-mode-composition/native-second-results/` and `native-second.log`. Repeat the unchanged case in isolation before the complete browser graph; retain the original finding if repetition cannot establish a cause. Do not force clicks, extend deadlines or infer a runtime fix from nonreproduction.
+
+D1987 follow-up: Both unchanged isolated WebKit repetitions pass (31.1 seconds overall), preserving the existing assertions and time limits. The initial anchored filter selected no tests; the corrected title substring selected exactly these two repetitions. The cause remains unconfirmed, and the complete browser graph is being repeated. Evidence: `native-isolated.log`, `native-isolated-second.log` and `native-isolated-results/` in the same local evidence directory.
+
+D1987 second follow-up: The third full graph passes thirteen journeys, including the original English WebKit case, then WebKit self-removal shows the same missing-dispatch symptom after confirmation. No member mutation request or error appears. Eight later cases do not run. Preserve `native-third.log` and `native-third-results/`. Instrument pointer/click and button-disable timing in a bounded diagnostic run to distinguish a transient disabled control from a delivery or handler failure; keep the original assertions.
+
+D1987 diagnostic: The bounded six-case run passes three, reproduces self-removal once and leaves two unrun. The captured event sequence shows the confirmation disabled at 993 ms, pointer down/up at 1000 ms while disabled, then enabled again at 1118/1230 ms. No mouse or click event is emitted. Current read reconciliation legitimately disables consent; the fixture mistook a completed pointer action for a delivered click. The helper now records the native capture-phase click and repeats only suppressed pointer input, at most three attempts. It stops at the first delivered click, leaving all mutation counts, exact intent, outcome assertions, authority checks and existing deadlines intact. Diagnostic source, log and traces remain under `native-input-diagnostic*` in the local evidence directory.
+
+Resolved 2026-11-16. The documented composition/cancellation corrections and fixture controls pass
+all seven composed SQL cases, 307 components, 3,781 platform cases, 22 sharing browsers and required
+static/build/coverage/smoke checks. Six corrected affected WebKit repetitions pass. Original findings,
+failed sources, logs and diagnostic traces remain preserved; no runtime authority, admission,
+coverage or deadline guard was relaxed. See the
+[mode controls evidence](../plans/migration/evidence/07.1-budget-sharing-mode-controls.md).
+
+## D1988: Mode confirmation labels an in-progress refresh as changed data
+
+Found in final native screenshot review after all 22 sharing journeys pass. The Spanish WebKit confirmation shows the changed-data warning while its current review is temporarily cleared for an unchanged background refresh. The panel treats a null review as a mismatched review. Preserve `native-final-results/` and `mode-panel-before-refresh-copy.tsx` under `.local/budget-sharing-mode-composition/`. Keep confirmation disabled until current reads finish, but show loading during refresh, reserve changed-data copy for an actual mismatched review, and distinguish a failed read. Add a held-read component control that preserves the staged counts and re-enables unchanged consent only after the read completes.
+
+Resolved 2026-11-16. The documented composition/cancellation corrections and fixture controls pass
+all seven composed SQL cases, 307 components, 3,781 platform cases, 22 sharing browsers and required
+static/build/coverage/smoke checks. Six corrected affected WebKit repetitions pass. Original findings,
+failed sources, logs and diagnostic traces remain preserved; no runtime authority, admission,
+coverage or deadline guard was relaxed. See the
+[mode controls evidence](../plans/migration/evidence/07.1-budget-sharing-mode-controls.md).
+
 ## D1979: Mode owner retirement controls expect cancellation after dispatch
 
 Found 2026-11-16 in the first mode session graph: 31 controls pass and two lifetime

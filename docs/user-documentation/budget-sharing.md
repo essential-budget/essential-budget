@@ -4,6 +4,15 @@ In an online group, open **Budgets** and choose **Sharing** for a budget. The sh
 arrow in its grid row opens the same page. Sharing does not change which budget you
 have open for accounts, planning or reports.
 
+Under **Personal or shared**, choose **Review personal mode** or **Review shared mode**.
+Personal mode shows how many members will lose View/Edit access and how many pending
+View/Edit invitations will be canceled, including expired invitations. Accepted owners
+and pending Owner invitations remain. Financial data is preserved. Review these counts
+and choose **Confirm change**. Shared mode changes the grouping without inviting anyone
+or granting access, and a Shared budget can have just one owner. If access remains in a
+Personal budget, you can explicitly review Personal mode again to remove ordinary access.
+A changed review must be closed and reopened before confirming.
+
 **Members** shows accepted access. An owner can change an ordinary member's permission
 or remove that member. Review the person and permission, then select **Confirm change**.
 Promoting someone to Owner gives them sharing and deletion controls. You cannot change
@@ -27,12 +36,13 @@ If the person, offer or ownership conditions change during review, close the dia
 and review the current state before making a new choice.
 
 A failed save leaves its dialog open. Read the error and close the dialog to reach any
-recovery notice. **Retry original request** checks the saved request. It never silently changes its target or permission. A confirmed old request does
-not restore access that was removed later. A failed refresh also does not undo a
+recovery notice. **Retry original request** retries the saved request with its original
+target and permission. A confirmed old request does not restore access that was removed
+later or undo a later Personal/Shared choice. A failed refresh also does not undo a
 confirmed change.
 
-Open **Menu**, then **Sharing requests**, to find saved member and invitation requests,
-including requests for a budget that is no longer in your list. An unavailable budget
+Open **Menu**, then **Sharing requests**, to find saved member, invitation and budget
+mode requests, including requests for a budget that is no longer in your list. An unavailable budget
 uses a neutral label. Select **Review saved requests** to open its recovery controls.
 Pending budget-setting changes can also be checked from **Budgets**. Closing a page or
 signing out keeps unresolved requests in this browser for the same account. Do not
@@ -48,6 +58,16 @@ not change the budget's saved Personal or Shared grouping.
 En un grupo en línea, abre **Presupuestos** y elige **Compartir**. La flecha de la fila
 abre la misma página. Esta acción no cambia el presupuesto abierto para cuentas,
 planificación o informes.
+
+En **Personal o compartido**, elige **Revisar modo personal** o **Revisar modo compartido**.
+El modo personal muestra cuántos miembros perderán acceso de lectura/edición y cuántas
+invitaciones pendientes de lectura/edición se cancelarán, incluidas las vencidas. Se
+conservan las personas propietarias y las invitaciones pendientes de propietario, además
+de los datos financieros. Revisa las cantidades y elige **Confirmar cambio**. El modo
+compartido cambia la agrupación sin invitar ni conceder acceso y puede tener una sola
+persona propietaria. Si queda acceso ordinario en un presupuesto personal, puedes revisar
+el modo personal otra vez para retirarlo. Si cambian los datos revisados, cierra el diálogo
+y vuelve a abrirlo antes de confirmar.
 
 **Miembros** muestra el acceso aceptado. Una persona propietaria puede cambiar los
 permisos de un miembro o eliminar su acceso. Revisa la cuenta y el permiso y elige
@@ -71,14 +91,14 @@ oferta o las condiciones de propiedad durante la revisión, cierra el diálogo y
 los datos actuales antes de hacer otra elección.
 
 Si falla un guardado, el diálogo permanece abierto. Lee el error y ciérralo para acceder
-a los avisos de recuperación. **Reintentar solicitud original** comprueba la misma
+a los avisos de recuperación. **Reintentar solicitud original** reintenta la misma
 solicitud sin cambiar su destinatario ni su permiso. Confirmar una solicitud anterior
-no restablece un acceso eliminado después. Un fallo al actualizar no deshace un cambio
-confirmado.
+no restablece un acceso eliminado después ni deshace una elección posterior del modo
+Personal o Compartido. Un fallo al actualizar no deshace un cambio confirmado.
 
-Abre **Menú** y **Solicitudes de acceso** para encontrar solicitudes guardadas de miembros
-e invitaciones, incluso de presupuestos que ya no están en tu lista. Elige **Revisar
-solicitudes guardadas** para abrir su recuperación. También puedes comprobar los cambios
+Abre **Menú** y **Solicitudes de acceso** para encontrar solicitudes guardadas de miembros,
+invitaciones y modo del presupuesto, incluso de presupuestos que ya no están en tu lista.
+Elige **Revisar solicitudes guardadas** para abrir su recuperación. También puedes comprobar los cambios
 pendientes en los ajustes desde **Presupuestos**. Cerrar la página o la sesión conserva
 las solicitudes sin resolver en este navegador para la misma cuenta. No borres su
 almacenamiento mientras necesites recuperarlas.

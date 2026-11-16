@@ -9166,5 +9166,21 @@
   "scripts/tests/budget-sharing-mode-session.database.test.ts": {
     "kind": "test",
     "reason": "Actual SQL mode owner reviews, conflicts, lost committed replies, reload retry, historical state and authority loss."
+  },
+  "packages/platform/tests/budget-sharing-mode-composition.integration.test.ts": {
+    "kind": "test",
+    "reason": "Composed mode and sibling ownership, exact retry, current authority, observed budget floors and shared batch lifetimes."
+  },
+  "packages/platform/src/shared-session-read.ts": {
+    "kind": "effect",
+    "reason": "Coalesces a single captured session read while preserving per-consumer aborts, transport cleanup and fresh reads after settlement."
+  },
+  "packages/platform/tests/shared-session-read.integration.test.ts": {
+    "kind": "test",
+    "reason": "Shared read admission, independent consumer cancellation, all-consumer and session retirement, late work and failures."
+  },
+  "apps/web/src/BudgetSharingModePanel.tsx": {
+    "kind": "effect",
+    "reason": "Retained reviewed Personal/Shared confirmation, protected-owner counts and exact original recovery controls."
   }
 }
