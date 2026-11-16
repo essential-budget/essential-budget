@@ -1,4 +1,4 @@
-# Recovering a group member's password
+# Recovering access to a group
 
 Ask your group administrator for a temporary reset code. On the sign-in screen for that group,
 choose **Use a reset code**, then **Use a reset code** on the recovery page. Paste the complete code,
@@ -44,6 +44,41 @@ This reads the original request without creating another code. A receipt confirm
 not that the code is still usable or that the member changed their password. If the raw code is no longer
 available and the member still needs help, deliberately create and confirm a new code. Use
 **Save this result** when a displayed receipt needs another attempt to save it locally.
+
+## Recovering group owner access
+
+On the selected group's sign-in screen or menu, choose **Recover group owner access**.
+Check the displayed Supabase project reference before continuing. This process requires current
+management access to that project and an existing active administrator account. It works without
+email delivery, the original browser or an earlier application sign-in. It does not create an account
+or change a role. Access to an unrelated project or an ordinary group account is insufficient.
+
+Choose **Find administrator account**, enter the administrator's email and paste a **Supabase
+Management access token** authorized to read the selected project and reveal its secret API keys.
+A project API key or group password cannot replace that token. The app uses the token only for the
+request and does not save it. You can paste it from your password manager and choose **Show access
+token** to inspect it. Each later request asks for a token again; you can supply another currently
+authorized token for the same project.
+
+After the account is found, choose **Create a new reset code**. Review the address and replacement
+notice, paste the token again and confirm. The code lasts 30 minutes and replaces earlier codes for
+that account. The password remains unchanged until the account uses the code to complete recovery.
+Choose **View reset code** and copy it before leaving or reloading this page. Choose **Use a reset
+code**, enter that code and a new password, then choose **Sign in again** after a confirmed reset.
+If helping another administrator, send the code privately to that person.
+
+If the request's result is unknown, close the form and choose **Check original code request** under
+**Earlier code requests**. Paste current management credentials to read that exact request without
+issuing another code. Saved history cannot recreate a lost raw code or prove that a code remains
+usable. Once you have checked an uncertain original, deliberately create and confirm a new code if
+you still need one. **Save this result** retries only local storage and needs no management token.
+**Reload saved attempts** reloads this device's saved history without a network request.
+
+Owner recovery history belongs to the selected remembered group connection and remains across
+application account changes. Closing the page, changing accounts, signing out or switching groups
+clears its temporary code material. The recovery page can show saved history offline, but lookup,
+code creation and checking server results require a connection. Keep copies you make outside the app
+private; closing the page cannot remove those copies.
 
 ## Recuperar la contraseña de un miembro del grupo
 
@@ -96,3 +131,40 @@ la emisión anterior, no que el código todavía funcione ni que el miembro haya
 Si el código ya no está disponible y el miembro aún necesita ayuda, crea y confirma uno nuevo de forma
 explícita. Usa **Guardar este resultado** cuando un comprobante mostrado necesite otro intento para
 guardarse localmente.
+
+## Recuperar el acceso de propietario del grupo
+
+En la pantalla de inicio de sesión del grupo seleccionado o en el menú, elige **Recuperar acceso de
+propietario del grupo**. Comprueba la referencia del proyecto de Supabase que se muestra. Este proceso
+requiere acceso actual de administración de ese proyecto y una cuenta administradora activa existente.
+Funciona sin entrega por correo, el navegador original ni un inicio de sesión anterior en la aplicación.
+No crea una cuenta ni cambia un rol. El acceso a otro proyecto o a una cuenta ordinaria no basta.
+
+Elige **Buscar cuenta administradora**, escribe su correo y pega un **Token de acceso de administración
+de Supabase** autorizado para consultar el proyecto y revelar sus claves de API secretas. Una clave de
+API del proyecto o una contraseña del grupo no sustituyen ese token. La aplicación lo usa solo para
+la solicitud y no lo guarda. Puedes pegarlo desde tu gestor de contraseñas y elegir **Mostrar token de
+acceso** para revisarlo. Cada solicitud posterior vuelve a pedir un token; puedes usar otro token
+actualmente autorizado para el mismo proyecto.
+
+Cuando se encuentre la cuenta, elige **Crear un código de recuperación nuevo**. Revisa el correo y el
+aviso de reemplazo, pega el token de nuevo y confirma. El código dura 30 minutos y reemplaza los
+anteriores de esa cuenta. La contraseña no cambia hasta que se use el código para completar la
+recuperación. Elige **Ver código de recuperación** y cópialo antes de salir o recargar la página. Elige
+**Usar un código de recuperación**, introduce ese código y una contraseña nueva y selecciona **Volver a
+iniciar sesión** cuando se confirme la recuperación. Si ayudas a otra cuenta administradora, envíale
+el código de forma privada.
+
+Si se desconoce el resultado, cierra el formulario y elige **Consultar solicitud original del código**
+en **Solicitudes de códigos anteriores**. Pega credenciales actuales de administración para consultar
+esa solicitud exacta sin emitir otro código. El historial guardado no puede recrear un código perdido
+ni demostrar que siga vigente. Después de consultar un original incierto, crea y confirma un código
+nuevo de forma explícita si todavía lo necesitas. **Guardar este resultado** solo reintenta guardar
+localmente y no requiere un token. **Volver a cargar intentos guardados** vuelve a leer el historial
+del dispositivo sin una solicitud de red.
+
+El historial de recuperación de propietario pertenece a la conexión recordada del grupo y permanece
+al cambiar de cuenta en la aplicación. Cerrar la página, cambiar de cuenta, cerrar sesión o cambiar de
+grupo elimina sus códigos temporales. La página puede mostrar el historial guardado sin conexión,
+pero buscar cuentas, crear códigos y consultar resultados del servidor requieren conexión. Mantén
+privadas las copias que hagas fuera de la aplicación; cerrar la página no puede eliminarlas.

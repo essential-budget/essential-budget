@@ -1,5 +1,12 @@
 # Engineering inventory
 
+Owner recovery controls add seven classified UI/test/fixture sources, bringing ownership to **2,276**.
+Frontend **0.0.149** includes complete English/Spanish controls and existing shared modal/code reuse.
+All **5,127 units/324 files**, **350 pure sources** at per-file **100% statements/branches/functions/lines**,
+**296 components/37 files**, **3,696 platform cases/221 files**, **26 mounted owner/member journeys** and
+fourteen uncached static/build tasks pass. No dependency, exclusion, threshold or schema changes.
+See the [guided controls evidence](../plans/migration/evidence/07.1-instance-owner-recovery-controls.md).
+
 Owner browser composition adds seven classified effect/test/fixture sources, bringing ownership to
 **2,269**. All **43 focused cases**, **3,696 platform cases/221 files**, twelve actual Chromium/WebKit
 composition controls and fourteen uncached static/build tasks pass. All **350 pure hashes** retain the

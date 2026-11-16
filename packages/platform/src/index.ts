@@ -1141,3 +1141,14 @@ export {
 } from "@essential-budget/core/instance-member-reset";
 
 export { createReadBatches } from "./read-batches.js";
+
+export {
+  createBrowserInstanceOwnerRecoveryView,
+  type BrowserInstanceOwnerRecoveryView,
+} from "./browser-instance-owner-recovery-view.js";
+export {
+  instanceOwnerRecoveryCredentialSchema,
+  parseInstanceOwnerRecoveryRequest,
+  parseInstanceOwnerRecoveryLookupResult,
+  parseInstanceOwnerRecoveryReceipt,
+} from "@essential-budget/core/instance-owner-recovery";

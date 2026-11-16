@@ -2,6 +2,32 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  ownerRecoveryTitle: "Recover group owner access",
+  ownerRecoveryIntroduction:
+    "Recover an existing group administrator account using your Supabase project management access. You can start without email delivery or an earlier sign-in. This does not create an account or change anyone’s role.",
+  ownerRecoveryProject: "Supabase project: {{project}}",
+  ownerRecoveryFind: "Find administrator account",
+  ownerRecoveryEmail: "Administrator email",
+  ownerRecoveryToken: "Supabase Management access token",
+  ownerRecoveryTokenHelp:
+    "Use a token authorized to read this project and reveal its secret API keys. A project key or your group password will not work. The token is used for this request and is not saved by the app. Paste it again for each lookup, new code or original-request check.",
+  ownerRecoveryShowToken: "Show access token",
+  ownerRecoverySelected: "Selected administrator: {{email}}",
+  ownerRecoveryMissing: "No administrator account matches this email address.",
+  ownerRecoveryIneligible:
+    "This account is not an active group administrator eligible for owner recovery.",
+  ownerRecoveryReplace:
+    "A new code replaces earlier codes for this account. The password changes only when the code is used to complete recovery.",
+  ownerRecoveryCheckHelp:
+    "Check the original code request for {{email}} using current project management access. This does not create another code or change a password.",
+  ownerRecoveryOriginalOnly:
+    "This code request has a saved original. Close this form and check that original request below before creating another code.",
+  ownerRecoveryNoHistory:
+    "No owner recovery code requests are saved for this group connection on this device.",
+  ownerRecoveryIssued:
+    "This original code request was recorded. It does not confirm a password change or that the code is still usable.",
+  ownerRecoveryCodeHelp:
+    "Select and copy the complete code. Choose Use a reset code to set a new password, then sign in again. If recovering access for someone else, send the code privately to that administrator. Closing this recovery page removes your copy of the code.",
   memberResetAdminTitle: "Member password recovery",
   memberResetAdminIntroduction:
     "Find an active group member and create a temporary code for them to choose a new password. Group owner recovery is a separate process.",
@@ -1837,6 +1863,33 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  ownerRecoveryTitle: "Recuperar acceso de propietario del grupo",
+  ownerRecoveryIntroduction:
+    "Recupera una cuenta administradora existente con tu acceso de administración del proyecto de Supabase. Puedes empezar sin recibir correo ni haber iniciado sesión antes. Esto no crea una cuenta ni cambia el rol de nadie.",
+  ownerRecoveryProject: "Proyecto de Supabase: {{project}}",
+  ownerRecoveryFind: "Buscar cuenta administradora",
+  ownerRecoveryEmail: "Correo de la cuenta administradora",
+  ownerRecoveryToken: "Token de acceso de administración de Supabase",
+  ownerRecoveryTokenHelp:
+    "Usa un token autorizado para consultar este proyecto y revelar sus claves de API secretas. Una clave del proyecto o tu contraseña del grupo no sirven. El token se usa para esta solicitud y la aplicación no lo guarda. Pégalo de nuevo para cada búsqueda, código nuevo o consulta de una solicitud original.",
+  ownerRecoveryShowToken: "Mostrar token de acceso",
+  ownerRecoverySelected: "Cuenta administradora seleccionada: {{email}}",
+  ownerRecoveryMissing:
+    "Ninguna cuenta administradora coincide con esta dirección de correo.",
+  ownerRecoveryIneligible:
+    "Esta cuenta no es una cuenta administradora activa del grupo que pueda usar la recuperación de propietario.",
+  ownerRecoveryReplace:
+    "Un código nuevo reemplaza los códigos anteriores de esta cuenta. La contraseña solo cambia cuando se usa el código para completar la recuperación.",
+  ownerRecoveryCheckHelp:
+    "Consulta la solicitud original de código para {{email}} con acceso actual de administración del proyecto. Esto no crea otro código ni cambia una contraseña.",
+  ownerRecoveryOriginalOnly:
+    "Esta solicitud de código tiene un original guardado. Cierra este formulario y consulta esa solicitud original abajo antes de crear otro código.",
+  ownerRecoveryNoHistory:
+    "No hay solicitudes de códigos de recuperación de propietario guardadas para esta conexión del grupo en este dispositivo.",
+  ownerRecoveryIssued:
+    "Esta solicitud original de código se registró. No confirma un cambio de contraseña ni que el código todavía se pueda usar.",
+  ownerRecoveryCodeHelp:
+    "Selecciona y copia el código completo. Elige Usar un código de recuperación para establecer una contraseña nueva y vuelve a iniciar sesión. Si recuperas el acceso de otra persona, envía el código de forma privada a esa cuenta administradora. Al cerrar esta página de recuperación se elimina tu copia del código.",
   memberResetAdminTitle: "Recuperación de contraseñas de miembros",
   memberResetAdminIntroduction:
     "Busca a un miembro activo del grupo y crea un código temporal para que elija una contraseña nueva. La recuperación de quien es propietario del grupo es un proceso separado.",

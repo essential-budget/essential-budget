@@ -1,5 +1,14 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [guided owner recovery controls](evidence/07.1-instance-owner-recovery-controls.md) now expose
+signed-out lookup, explicit new-code confirmation, transient code display, exact-original reads and
+separate storage-only receipt repair in English and Spanish. Frontend **0.0.149**. All 23 focused
+components, 296 full components/37 files, 5,127 units/324 files, 350 pure files at per-file four-metric
+100%, 3,696 platform cases/221 files, 26 mounted owner/member journeys, fourteen uncached static/build
+tasks, twenty mutation smoke journeys and 68 website/Edge artifacts pass. D1967-D1969 close with original
+fixture evidence. Revisit D1963, D1946 and D1948, then continue Personal/Shared and remaining website/PWA.
+Hosted validation remains deferred; no whole acceptance row advances. Continue after the local commit.
+
 The [owner browser composition](evidence/07.1-instance-owner-recovery-browser.md) now owns current
 credential-free selection and lazy signed-out recovery. New lookup, account/session replacement,
 sign-out, disconnect and failed identity inspection retire private material while preserving exact

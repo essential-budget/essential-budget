@@ -1,5 +1,43 @@
 # Resolved defects
 
+## D1969: Owner recovery screenshot captures an unfinished route transition
+
+Found by visual inspection on 2026-11-16 while the initial mounted controls pass.
+The narrow Spanish screenshot contains the leaving sign-in page over the entering
+owner recovery page. Waiting for the new heading to be visible does not establish
+that Ionic has finished hiding the old page. Preserve the original screenshots and
+spec under `.local/instance-owner-recovery-controls/before-settled-*`. Require the
+old sign-in control to be hidden and one active menu before capturing the new route.
+Recheck mounted behavior and inspect fresh screenshots; no production layout change
+is justified by this intermediate frame. This does not resolve the separately
+tracked rapid-navigation candidate D1948.
+
+Resolution: The fixture now waits for the old sign-in control to be hidden and one active menu. All 26 mounted owner/member journeys pass across Chromium and WebKit. Fresh desktop English and narrow Spanish page/confirmation captures are inspected and readable. Original intermediate frames remain preserved. No production layout or navigation behavior was changed; D1948 remains open.
+
+## D1968: Owner offline browser control omits its narrow browser global type
+
+Found by root test type checking on 2026-11-16. The new offline control reads
+`navigator.serviceWorker` inside the browser, but the root scripts compilation uses
+its existing Node Navigator type. Preserve `root-types.log` and the original browser
+spec under `.local/instance-owner-recovery-controls/`. Declare the narrow test-only
+browser global, as existing browser fixtures do, without changing compiler libraries
+or runtime behavior. Recheck root types and the mounted offline control before closure.
+
+Resolution: The narrow test-only Navigator declaration supplies only the service-worker controller used by this browser control. Final root types/lint and all fourteen uncached static/build tasks pass; both native offline owner-route reloads pass in the fourteen-case initial and 26-case broader run. Compiler libraries and runtime code remain unchanged.
+
+## D1967: Mounted owner recovery fixture reads unvalidated transport inputs
+
+Found by the first owner-controls static gate on 2026-11-16: thirteen tasks pass and
+web test types reject direct property access and spreading of `unknown` transport
+arguments. Preserve `static-initial.log` and both original fixture/test sources in
+`.local/instance-owner-recovery-controls/`. Parse each fixture request with the
+shared project-bound parser and require its expected command before projecting a
+reply; validate recorded input before exact-original comparison. Keep production
+transport inputs unknown and retain all privacy/correlation assertions. Recheck
+strict types and mounted controls before closure.
+
+Resolution: Each fixture transport input now passes the shared project-bound parser and expected-command check. Exact original comparison also parses the recorded unknown input. All 23 focused component cases, 296 full component cases, final strict types, fourteen uncached static/build tasks and 26 mounted browser journeys pass. No production input boundary or assertion was weakened.
+
 ## D1966: Owner lookup scheduler mock loses its generic return type
 
 Found by the first browser-composition type gate on 2026-11-16. The generic Vitest

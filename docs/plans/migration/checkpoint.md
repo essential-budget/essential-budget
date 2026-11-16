@@ -1,5 +1,43 @@
 # Migration session checkpoint
 
+## 07.1 guided owner recovery verified; lifecycle findings next (2026-11-16)
+
+Based on `79fb182f`, branch `feature/schedule-timing`. The
+[guided controls](evidence/07.1-instance-owner-recovery-controls.md) expose `/owner-recovery` from
+selected-group sign-in and the stable-account menu. Shared modals require fresh Management proof for
+lookup, explicit new-code confirmation and original reads. Private fields clear on dispatch/close and
+retirement; saved-original uncertainty disables form replay. Missing/ambiguous/ineligible accounts do
+not issue. Historical reads and local-only receipt repair remain separate. The existing code dialog
+uses a narrow material capability for both flows; shared redemption remains the only password path.
+Typed English/Spanish copy and user guidance are complete. The new route reloads offline with local
+history and no automatic request. Screenshots after completed navigation are visually inspected.
+
+All 23 focused components/two files, 296 full components/37 files, 5,127 units/324 files, 350 pure files
+at per-file 100% statements/branches/functions/lines, 3,696 platform cases/221 files, fourteen uncached
+static/build tasks, final root types/lint, 26 mounted owner/member browser journeys, twenty mutation
+smoke journeys and 68 website/Edge artifact checks pass. D1967-D1969 close with original fixture/type/
+intermediate-screenshot evidence preserved. Next unused D1970. Inventory 2,276; frontend 0.0.149,
+hosted 0200, local 0188, backup content 3. Evidence: `.local/instance-owner-recovery-controls/`.
+Actual mounted owner tests use the protected handler plus disposable grant SQL and controlled Management
+replies. Redemption replies are controlled; actual Auth-service proof remains in its preceding slice.
+Standalone SQL, actual Auth/Management, managed deployment and packaged desktop were not rerun.
+Final formatting/source/privacy/link/ID/coverage-binding review passes with owned resources removed.
+
+**Exact next action:** reproduce D1963 in the existing member issuance owner before changing it.
+Use its real journal fixture: issue a valid grant, clear Storage, recover the same view and assert the
+historical receipt remains but receiptSaved is false and recoveryError is true. Capture the original
+failure/source, then derive retained saved flags from records actually read, as the owner grant state
+already does. Verify local-only restoration through the existing member repair path without issuing or
+reading remotely, including error flag cleanup and multiple unsaved records. Run relevant state/browser
+controls and required gates before closing D1963. Keep the member authority model and receipt unchanged.
+
+Then reproduce D1946 with an actual offline invitation-route reload, and D1948 with a deliberate rapid
+navigation during pending sign-out. Preserve original failures; correct only confirmed behavior and add
+regression controls. Continue Personal/Shared transitions and the remaining website/PWA dependencies.
+Hosted validation stays deferred; GCP/desktop are nonblocking. A verified commit is a continuation
+point, not a stop. Finish dependency builds before tests importing their outputs, and keep heavy
+coverage/platform graphs sequential. No whole acceptance row advances.
+
 ## 07.1 owner browser composition verified; guided controls next (2026-11-16)
 
 Based on `98a49080`, branch `feature/schedule-timing`. The

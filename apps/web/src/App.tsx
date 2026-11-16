@@ -1,3 +1,4 @@
+import { OwnerRecoveryPage } from "./OwnerRecoveryPage.js";
 import { GroupMemberResetPage } from "./GroupMemberResetPage.js";
 import { MemberResetPage } from "./MemberResetPage.js";
 import { NotificationCenter } from "./NotificationCenter.js";
@@ -84,6 +85,11 @@ export function App({
                 component={GroupMemberResetPage}
               />
               <Route exact path="/reset-password" component={MemberResetPage} />
+              <Route
+                exact
+                path="/owner-recovery"
+                component={OwnerRecoveryPage}
+              />
               <Route
                 exact
                 path="/group-invitations"

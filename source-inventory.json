@@ -9074,5 +9074,33 @@
   "scripts/browser/instance-owner-recovery-browser.spec.ts": {
     "kind": "test",
     "reason": "Native Chromium/WebKit owner recovery history, exact original reads, transient material retirement, cross-tab clearing, local receipt repair and connection isolation"
+  },
+  "apps/web/src/OwnerRecoveryForm.tsx": {
+    "kind": "effect",
+    "reason": "Transient Management credential form for explicit lookup, confirmation and original reads with private cleanup and bounded request lifetime"
+  },
+  "apps/web/src/OwnerRecoveryPanel.tsx": {
+    "kind": "effect",
+    "reason": "Current owner recovery selection, history, storage-only repair and transient code modal composition"
+  },
+  "apps/web/src/OwnerRecoveryPage.tsx": {
+    "kind": "effect",
+    "reason": "Selected browser session recovery route with stable identity ownership and recoverable effect errors"
+  },
+  "apps/web/tests/owner-recovery-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic owner recovery transport over the real composed view and journal for mounted controls"
+  },
+  "apps/web/tests/owner-recovery.component.test.tsx": {
+    "kind": "test",
+    "reason": "Translated owner lookup/confirmation, credential cleanup, denial/replacement, exact original recovery, storage repair and retirement controls"
+  },
+  "scripts/browser/instance-owner-recovery-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Protected owner handler over disposable grant SQL and controlled Management proof for mounted browser controls"
+  },
+  "scripts/browser/instance-owner-recovery-controls.spec.ts": {
+    "kind": "test",
+    "reason": "Mounted bilingual owner recovery, actual grant SQL, exact lost-reply reads, private form cleanup, storage repair, navigation and offline route controls"
   }
 }

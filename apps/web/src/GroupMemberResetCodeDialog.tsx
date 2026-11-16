@@ -14,11 +14,13 @@ export function GroupMemberResetCodeDialog({
   owner,
   projectReference,
   requestId,
+  help,
   onClose,
 }: {
-  owner: BrowserInstanceMemberReset;
+  owner: Pick<BrowserInstanceMemberReset, "issuedMaterial">;
   projectReference: string;
   requestId: string;
+  help?: string;
   onClose(): void;
 }) {
   const { t } = useTranslation(),
@@ -66,7 +68,7 @@ export function GroupMemberResetCodeDialog({
       }}
     >
       <div className="member-reset-form">
-        <p id={`${id}-help`}>{t("memberResetAdminCodeHelp")}</p>
+        <p id={`${id}-help`}>{help ?? t("memberResetAdminCodeHelp")}</p>
         {material && (
           <>
             <p>

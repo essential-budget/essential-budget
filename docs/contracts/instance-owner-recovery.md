@@ -3,8 +3,8 @@
 Status: the portable request, original intent, lookup result, issuance receipt, server provider
 policy, hosted grant SQL and protected Management handler are implemented and locally verified.
 Actual local Auth-service proof, portable state, durable originals, browser transport and grant
-operation ownership, current lookup and selected browser-session composition now pass. Guided controls
-remain dependent work.
+operation ownership, current lookup, selected browser-session composition and guided English/Spanish
+controls are implemented. Scoped verification is recorded with each slice.
 Synthetic provider tests do not establish an actual Management request or deployed recovery capability.
 Hosted validation remains deferred.
 
@@ -212,6 +212,28 @@ identities, and a different remembered connection cannot see it. This history co
 every network operation still requires newly supplied proof. A lost dispatched issuance remains an
 exact original for read-only recovery, and late replies cannot repopulate a retired view.
 
+## Guided owner controls
+
+The selected group exposes `/owner-recovery` from its signed-out screen and stable-account menu.
+Its route owner is acquired in an effect, keyed by connection and Auth identity, with a visible retry
+when access cannot be acquired. Leaving the active route unmounts its private controls and closes the
+view. The route is included in offline navigation; local history loads without issuing any request.
+
+Lookup, grant confirmation and original-read forms use StandardModalLayout, semantic POST submission,
+shared request cleanup and complete typed English/Spanish labels. The displayed project identifies
+where Management proof will be sent. Credential input is local to the active form, supports paste
+and deliberate visibility, and is cleared on dispatch/close; retirement unmounts it. Each operation
+asks for newly supplied proof. Current found selection enables explicit confirmation of a new code;
+missing, ambiguous and ineligible accounts cannot issue. A saved original after a failed issue prevents
+form replay and directs the user to exact-original history checks.
+
+History distinguishes an observed issuance receipt, absent result and uncertain operation. A receipt
+never claims a current usable code or a completed password change. Original reads use fresh proof;
+unsaved receipts have a separate storage-only action that needs none. Code display reuses the existing
+shared modal, temporary-code encoding and redemption flow through a narrow material-access contract.
+Only view-owned material in its original server interval can be shown. Password choice remains in the
+existing reset route, followed by fresh sign-in. No second password implementation is introduced.
+
 ## Remaining effects and controls
 
 The protected Management transport implements live proof for every lookup, issue and original read.
@@ -226,6 +248,6 @@ deadlock fix. Actual Auth requests do not establish Management authentication or
 
 Reuse the existing single-dispatch reset handler, temporary code and redemption ownership. A temporary
 reset code remains transient; the durable journal stores only exact digest intent and validated
-historical outcomes. Guided translated controls will clear private fields on dispatch, close and
+historical outcomes. Guided translated controls clear private fields on dispatch, close and
 retirement, recover uncertainty only through an exact original read, and require fresh sign-in after a
 committed reset. No hosted or end-to-end owner-recovery pass is established by SQL fixture tests.
