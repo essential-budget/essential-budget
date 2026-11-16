@@ -1,25 +1,28 @@
 # Identity, ownership and bootstrap
 
-The [concurrency follow-up](../plans/migration/evidence/07.1-instance-member-reset-concurrency.md)
-records open D1906-D1909 for return before reset execution/UI. Sequential transaction proof does
-not establish safe in-flight sign-in, self-update, refresh or credential maintenance. Independent
-issuance transport/state can continue; the full reset protocol remains incomplete.
+The [member reset contract](instance-member-recovery.md) now covers protected grant issuance,
+private attempts, atomic credential/session fencing, a version-gated handler, durable original recovery
+and selected-connection/account browser composition. Mounted controls remain next. D1906-D1909 retain
+original stable-runtime findings and supported-deployment follow-up; they do not erase the later
+[full-schema candidate controls](../plans/migration/evidence/07.1-instance-member-reset-product-races.md).
+A historical outcome never establishes current access or permission to repeat a reset.
 
 ## Bound member reset Auth prerequisite in 07.1
 
-Released Auth source and an immutable local runtime establish password/session transaction ordering,
-deferred rollback and stale-original rejection through a repeatable 17-check probe. The
-[Auth transaction contract](instance-member-reset-auth.md) records the exact evidence and required
-production authority/expiry/generation/recovery protocol. No reset endpoint or controls are exposed,
-and managed validation remains deferred.
+The [Auth transaction contract](instance-member-reset-auth.md) binds the tested source/runtime,
+authority, expiry, generations, credential/session changes and original-only recovery. The handler
+refuses unsupported Auth versions before reserving an attempt. Actual local candidate concurrency
+controls establish transaction behavior; a health version string does not attest a managed deployment.
+Managed validation and operational settlement for interrupted attempts remain pending. Browser
+composition and UI implementation continue under these explicit runtime limits.
 
 ## Scoped member recovery selection in 07.1
 
 Authenticated DataAdapter lookup and `createInstanceMemberLookupSession` now bind selection to one
 account/instance lifetime and normalized address. Captured ports, explicit reads, immutable snapshots,
 replacement/retirement and epoch-fenced callbacks suppress stale private selections. Missing/ambiguous
-matches stay distinct from denied and retryable failures. Credential changes and reset authorization
-remain pending. See the [platform contract](instance-member-recovery.md#authenticated-platform-and-scoped-selection)
+matches stay distinct from denied and retryable failures. Protected credential changes and reset
+authorization follow the current member reset contract. See the [platform contract](instance-member-recovery.md#authenticated-platform-and-scoped-selection)
 and [executed evidence](../plans/migration/evidence/07.1-instance-member-lookup-platform.md).
 
 ## Member recovery target selection in 07.1
@@ -27,8 +30,8 @@ and [executed evidence](../plans/migration/evidence/07.1-instance-member-lookup-
 A strict administrator-only lookup now returns one current instance member by canonical email, or a
 missing/ambiguous result without a guessed identity. It exposes no credentials or nonmember account
 and grants no reset permit. Current role, active status and safe user/membership versions are display
-evidence only. Hosted schema 0194 owns authority and a coherent statement snapshot; transport, scoped
-ownership and protected credential changes remain next. See the
+evidence only. Hosted schema 0194 owns lookup authority and a coherent statement snapshot; later
+migrations add the separate protected reset protocol. See the
 [member recovery contract](instance-member-recovery.md) and
 [executed evidence](../plans/migration/evidence/07.1-instance-member-lookup.md).
 

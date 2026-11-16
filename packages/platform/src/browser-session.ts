@@ -3,6 +3,10 @@ import {
   type BrowserInstanceAdmission,
 } from "./browser-instance-admission.js";
 import {
+  createBrowserInstanceMemberResetRedemption,
+  type BrowserInstanceMemberResetRedemption,
+} from "./browser-instance-member-reset-redemption.js";
+import {
   createBrowserInstanceInvitationSession,
   type BrowserInstanceInvitationSession,
 } from "./browser-instance-invitation-session.js";
@@ -212,6 +216,7 @@ export function createBrowserSession(
   let instanceInvitations: BrowserInstanceInvitationSession | undefined;
   let instanceMemberResets: BrowserInstanceMemberReset | undefined;
   let instanceAdmission: BrowserInstanceAdmission | undefined;
+  let memberResetRedemption: BrowserInstanceMemberResetRedemption | undefined;
   let budgetSharing: BudgetSharingSession | undefined;
   let budgetNavigation: BudgetNavigationSession | undefined;
   let timezone: TimezoneSession | undefined;
@@ -298,6 +303,7 @@ export function createBrowserSession(
     scope.clear();
   }
   function clearSelection() {
+    retireMemberResetRedemption();
     retireAdmission();
     unsubscribeAuth();
     unsubscribeAuth = () => {};
@@ -310,6 +316,11 @@ export function createBrowserSession(
   function retireAdmission() {
     const previous = instanceAdmission;
     instanceAdmission = undefined;
+    previous?.dispose();
+  }
+  function retireMemberResetRedemption() {
+    const previous = memberResetRedemption;
+    memberResetRedemption = undefined;
     previous?.dispose();
   }
   function activeAuth(): HostedAuth {
@@ -329,6 +340,14 @@ export function createBrowserSession(
     publish({ status: "checking-auth", connection });
     const currentAuth = createHostedAuth(connection, effects);
     auth = currentAuth;
+    if (effects.mutationStorage)
+      memberResetRedemption = createBrowserInstanceMemberResetRedemption({
+        connection,
+        storage: effects.mutationStorage,
+        auth: currentAuth,
+        fetch: effects.fetch.bind(effects),
+        readBatches,
+      });
     if (effects.mutationStorage)
       instanceAdmission = createBrowserInstanceAdmission({
         connection,
@@ -1225,6 +1244,7 @@ export function createBrowserSession(
       return Promise.reject(error);
     }
     const connection = selection;
+    retireMemberResetRedemption();
     retireAdmission();
     clearData();
     let resolve!: () => void;
@@ -1254,6 +1274,7 @@ export function createBrowserSession(
       if (effects.storage.getItem(selectedKey) === null)
         void signOut().catch(() => {});
     } catch {
+      retireMemberResetRedemption();
       clearData();
       publish({
         status: "auth-error",
@@ -1283,6 +1304,11 @@ export function createBrowserSession(
       await activeAuth().signIn(input);
     },
     signOut,
+    memberReset() {
+      activeAuth();
+      if (!memberResetRedemption) throw platformError("retry_later");
+      return memberResetRedemption.current();
+    },
     admission() {
       activeAuth();
       if (!instanceAdmission) throw platformError("retry_later");

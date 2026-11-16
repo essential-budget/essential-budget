@@ -14,6 +14,7 @@ export default defineConfig({
     "instance-member-reset.spec.ts",
     "instance-member-reset-transport.spec.ts",
     "instance-member-reset-journal.spec.ts",
+    "instance-member-reset-redemption.spec.ts",
     "budget-sharing.spec.ts",
     "notifications.spec.ts",
     "device-settings.spec.ts",

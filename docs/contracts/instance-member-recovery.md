@@ -3,7 +3,7 @@
 Status: target lookup, credential generations, grant issuance and browser administration ownership,
 private attempts, the final credential transaction fence, protected service handler and redemption
 browser transport, durable redemption records and scoped redemption ownership are implemented and
-locally verified. Browser redemption composition and mounted controls remain pending. Managed validation stays deferred. The
+locally verified. Browser redemption composition is also implemented; mounted controls remain pending. Managed validation stays deferred. The
 [identity contract](identity-bootstrap.md#separate-ownership-and-lifecycle-rules) keeps member reset
 separate from management-authority recovery of the instance owner. Email is optional.
 
@@ -324,9 +324,23 @@ fence callbacks, cancellation, close, disposal and late replies. Closing permits
 disposal retires the view permanently. A reset failure does not itself invalidate Auth. See the
 [owner evidence](../plans/migration/evidence/07.1-instance-member-reset-session.md).
 
+## Browser redemption composition
+
+`createBrowserInstanceMemberResetRedemption` creates the existing owner lazily for a captured selected
+connection and stable Auth identity. Signed-out and account histories stay separate; the same user and
+session retain ownership through refresh. Account/session replacement or unstable Auth state retires
+held views. Reentrant access is blocked during retirement, and an unavailable Auth observation requires
+explicit retry. No credentials method, automatic reset or automatic network recovery is introduced.
+
+The browser session exposes `memberReset()` with mutation storage and retires it at sign-out start,
+selection replacement, disconnect, disposal or failed cross-tab Auth storage inspection. Fresh access
+waits for sign-out settlement and preserves journal history. Native Chromium/WebKit fetch and Storage
+verify reload recovery, identity/connection replacement, late-response suppression and storage-only
+repair. See the [composition evidence](../plans/migration/evidence/07.1-instance-member-reset-redemption.md).
+
 ## Required continuation
 
-Compose selected-connection/account lifetimes, then mount translated controls. A recovered absent original does not authorize redispatch. Keep
+Mount translated administrator issuance and member redemption/recovery controls. A recovered absent original does not authorize redispatch. Keep
 capability re-entry transient, bind every later outcome to its original instance, and use fresh sign-in
 and bootstrap after a committed historical reset. Complete separately authorized operational settlement
 for interrupted originals and supported deployed-runtime validation. Management-authority owner

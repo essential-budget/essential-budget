@@ -1,5 +1,54 @@
 # Resolved defects
 
+## D1942: Cross-tab reset fixture reads new ownership before sign-out settles
+
+Found 2026-11-16 in the expanded redemption composition controls. The removed-storage case observes
+an already signed-out snapshot and assumes asynchronous sign-out retirement has finished; accessing
+the next owner correctly returns `cancelled` while sign-out is still active. Preserve
+`.local/instance-member-reset-redemption/integration-final.log` and `cross-tab-original.ts`.
+Assert that access remains cancelled during retirement, await the existing coalesced sign-out promise,
+then assert restored durable history without another reset request. Do not change production lifetime
+behavior or weaken the journal and network assertions.
+
+Resolved 2026-11-16: The fixture first asserts cancellation during retirement, then awaits the existing coalesced sign-out promise. Both cross-tab cases and all 18 focused composition controls pass without a production behavior change. Full platform integration passes 3,478 cases/215 files.
+
+## D1941: Native reset browser fixture passes fetch with an invalid receiver
+
+Found 2026-11-16 after sequencing browser bundling. All ten controls fail before expected network
+observations because the fixture passes bare native `fetch` as a method port; captured method binding
+uses the port object as its receiver. A separate native check confirms Chromium's illegal-invocation
+error and WebKit's Window receiver requirement. Production `apps/web/src/main.tsx` already supplies a
+wrapper calling native fetch with its proper receiver. Preserve
+`.local/instance-member-reset-redemption/browser-sequenced.log`, `browser-fetch-original.ts` and
+`browser-receiver-results/`. Give the fixture the same native-fetch wrapper as production and retain
+all network, Storage and cancellation assertions. No application change is required for this finding.
+
+Resolved 2026-11-16: The fixture uses the same native-fetch wrapper as production. All ten Chromium/WebKit cases pass with exact network, Storage, cancellation and reload assertions intact. Full platform integration passes 3,478 cases/215 files.
+
+## D1940: Browser probe bundling overlaps replacement of its core build dependency
+
+Found 2026-11-16 in the first redemption browser run. Its before-all bundle cannot resolve core package
+exports while the concurrently started uncached workspace graph rebuilds the core output directory.
+Both browser projects fail before exercising a case; eight remaining cases do not run. Preserve
+`.local/instance-member-reset-redemption/browser.log` and `static-build.log`, plus the original trace
+under `.local/instance-member-reset-redemption/browser-first-results/`. The static/build graph itself
+passes all fourteen tasks. Sequence browser bundling after dependency builds finish; retain unchanged
+source and assertions and rerun the actual browser cases. No application behavior is established by
+this failed harness run.
+
+Resolved 2026-11-16: Dependency builds complete before browser probe bundling. All ten unchanged native browser cases run after sequencing and correcting the separately recorded receiver fixture; the original build-order failure remains preserved. Full platform integration passes 3,478 cases/215 files.
+
+## D1939: Reset composition rereads unavailable Auth state inside the same operation
+
+Found 2026-11-16 in the first browser redemption integration run. The unavailable-Auth-state control
+expects a retryable error and retired ownership, but synchronization immediately reads Auth again in
+its loop and recreates a ready owner. Preserve `.local/instance-member-reset-redemption/integration-first.log`
+and `auth-read-original.ts`. Stop synchronization after its captured observation unless an actual Auth
+notification arrives during retirement. A failed observation must require explicit later retry while
+retaining the original journal. Keep the existing failure assertion and verify reentrant transitions.
+
+Resolved 2026-11-16: Synchronization repeats only for an actual Auth notification during retirement. The original unavailable-state assertion and reentrant-transition control pass; all 18 focused composition cases pass. Full platform integration passes 3,478 cases/215 files.
+
 ## D1938: Reset transport fetch fixture declares unused implementation parameters
 
 Found 2026-11-16 in the first uncached workspace graph. The fixture adds unused `_url` and `_init`

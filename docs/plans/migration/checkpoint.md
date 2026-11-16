@@ -1,5 +1,39 @@
 # Migration session checkpoint
 
+## 07.1 browser redemption composition verified; translated controls next (2026-11-16)
+
+Based on `02727e7d`, branch `feature/schedule-timing`. The
+[browser composition](evidence/07.1-instance-member-reset-redemption.md) lazily creates reset ownership
+for a selected connection and stable signed-out/account identity. Same-session refresh keeps the owner;
+user/session change, unstable Auth state, sign-out start, disconnect and failed cross-tab Auth storage
+inspection retire held views. Durable account histories remain separate and survive retirement.
+Unavailable Auth observation requires explicit retry; genuine reentrant notifications are reconciled.
+No Auth credentials or automatic reset/recovery request is introduced. Browser session `memberReset()`
+exposes this capability only with mutation storage and stable identity.
+
+All 18 focused cases, 3,478 platform cases/215 files, ten actual Chromium/WebKit controls, fourteen
+uncached static/build tasks, final fixture types/lint, twenty mutation smoke journeys and 67 website/Edge
+artifact checks pass. All 345 pure hashes match the preceding actual 4,895-unit/319-file per-file 100%
+statements/branches/functions/lines run. D1939-D1942 close with original evidence preserved; next unused
+D1943. Inventory 2,226; hosted 0199, local 0188, frontend 0.0.147 and backup content 3 unchanged.
+SQL/Auth, unit coverage, components and packaged gates were not rerun. Logs and bindings:
+`.local/instance-member-reset-redemption/`. Formatting/source/privacy/link/defect/coverage/resource
+review passes. Build dependencies must finish before browser bundling; native fetch fixtures must
+use the production wrapper rather than a bare native method with an invalid receiver.
+
+**Exact next implementation action:** mount translated administrator issuance and member redemption/
+original-recovery controls. Use a bounded project-bound temporary reset code for deliberate manual
+transfer, parsed through portable validation; do not place raw capability/password in URLs or storage.
+Use the existing administrator lookup/grant owner and selected browser redemption owner, shared modal
+layout, typed complete English/Spanish copy and standard accessible forms. Keep fields transient and
+clear them on submission/close/retirement. Recovered originals expose only explicit original reads and
+storage repair; do not create a new request to repeat an uncertain reset. Historical committed results
+must lead to fresh sign-in/bootstrap and never claim that newly entered password material succeeded.
+Advance the frontend version for mounted UI. Verify component, native browser, translations, builds,
+coverage, mutation smoke and artifact gates. Then continue management-authority owner recovery,
+Personal/Shared and the remaining website/PWA track. Hosted validation remains deferred; GCP/desktop
+are nonblocking. Continue immediately after the local commit.
+
 ## 07.1 scoped redemption owner verified; browser composition next (2026-11-16)
 
 Based on `3b5adb36`, branch `feature/schedule-timing`. The

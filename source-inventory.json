@@ -8886,5 +8886,21 @@
   "packages/platform/tests/instance-member-reset-session.integration.test.ts": {
     "kind": "test",
     "reason": "Scoped reset save-before-dispatch, original-only recovery, immutable secret-free state, storage repair, conflicting histories and cancellation/reentrancy controls"
+  },
+  "packages/platform/src/browser-instance-member-reset-redemption.ts": {
+    "kind": "effect",
+    "reason": "Selected connection and stable Auth identity lifetimes compose the shared reset journal, transport and scoped owner without credential access or automatic writes"
+  },
+  "packages/platform/tests/browser-instance-member-reset-redemption.integration.test.ts": {
+    "kind": "test",
+    "reason": "Browser reset composition exercises signed-out/account scope, retirement, lost replies, readonly recovery and session registration"
+  },
+  "packages/platform/probes/member-reset-redemption-browser.ts": {
+    "kind": "fixture",
+    "reason": "Test-only native browser composition entry owns controlled Auth identity transitions with actual Storage and fetch"
+  },
+  "scripts/browser/instance-member-reset-redemption.spec.ts": {
+    "kind": "test",
+    "reason": "Actual Chromium/WebKit reset recovery covers reload, account/connection retirement, native cancellation and storage-only repair"
   }
 }

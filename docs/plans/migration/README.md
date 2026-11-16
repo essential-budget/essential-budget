@@ -1,5 +1,14 @@
 # Migration execution guide
 
+The [browser redemption composition](evidence/07.1-instance-member-reset-redemption.md) now owns lazy
+reset views for the selected connection and stable signed-out/account identity. Identity replacement,
+sign-out, disconnect and failed Auth storage inspection retire old views while retaining exact history.
+All 18 focused cases, 3,478 platform cases/215 files, ten Chromium/WebKit cases, fourteen uncached
+static/build tasks, final fixture types/lint, twenty mutation smoke journeys and 67 website/Edge artifact
+checks pass. All 345 pure hashes retain the preceding actual four-metric 100% coverage binding.
+D1939-D1942 close with original failures preserved. Inventory is 2,226; versions are unchanged.
+Mounted English/Spanish controls are next. 07.1 remains active; no whole acceptance row advances.
+
 The [scoped redemption owner](evidence/07.1-instance-member-reset-session.md) now saves exact originals
 before dispatch, keeps restored attempts recovery-only and preserves unsaved validated outcomes for
 explicit storage-only repair. Lifetime guards suppress retired callbacks and late responses. All

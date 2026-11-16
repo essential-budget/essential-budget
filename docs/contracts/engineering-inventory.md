@@ -1,5 +1,12 @@
 # Engineering inventory
 
+Browser redemption composition adds four classified effect/fixture/test sources, bringing ownership to
+**2,226**. Its browser-session registration passes **18 focused cases**, **3,478 platform cases/215 files**
+and **ten native Chromium/WebKit controls**. All **345 pure hashes** retain the preceding actual
+**4,895-unit/319-file** per-file four-metric 100% binding. D1939-D1942 preserve original findings and
+verified corrections. No dependency, exclusion or threshold changes. See the
+[composition evidence](../plans/migration/evidence/07.1-instance-member-reset-redemption.md).
+
 The scoped redemption owner adds two classified effect/test sources, bringing ownership to **2,222**.
 All **52 focused cases** and **3,460 platform cases/214 files** pass. All **345 pure source hashes**
 match the preceding actual **4,895-unit/319-file** per-file four-metric 100% run. No dependency,
