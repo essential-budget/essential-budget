@@ -13,11 +13,17 @@ Actual stable-runtime controls reproduce a late working session, a delayed self-
 reset, credential re-encryption restoring the old password, and a refresh/reset deadlock with reset
 rollback. These results supersede any inference of concurrent safety from the sequential checks below.
 
-The separately pinned v2.198.0-rc.42 comparison passes re-encryption and the subsequent
-[pre-lock sign-in control](../plans/migration/evidence/07.1-instance-member-reset-sign-in.md). The same
-sign-in hook on stable still reproduces D1906. Candidate self-update/refresh, product integration and
-managed compatibility remain unverified. Continue independent grant
-transport/state; revisit the recorded cases before enabling reset execution or password-entry UI.
+The pinned v2.198.0-rc.42 now passes the
+[full-schema local concurrency matrix](../plans/migration/evidence/07.1-instance-member-reset-product-races.md)
+for delayed sign-in, both self-update orders, conditional credential maintenance and both refusal orders
+with auditing on and off. The application fence uses credential/session statement observations, not
+audit rows. Refresh still records a deadlock and reset rollback; explicit original refusal fences
+late writes afterward. That control does not claim the deadlock disappeared.
+
+The [protected handler](../plans/migration/evidence/07.1-instance-member-reset-handler.md) checks this
+exact version before reservation, sends Auth once and derives completion only from the SQL original.
+Service-only finalization continues after client cancellation; recovery stays read-only. Supported
+managed-runtime validation and operational settlement of interrupted processes remain pending.
 No failing control is counted as a safety pass and no existing product requirement is dropped.
 
 ## Bound source and runtime

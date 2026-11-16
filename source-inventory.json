@@ -8798,5 +8798,33 @@
   "packages/feasibility/probes/auth_reset_product_races.py": {
     "kind": "effect",
     "reason": "Controlled actual Auth concurrency over application grants, credential/session fencing and durable original outcomes using owned synthetic resources"
+  },
+  "supabase/migrations/0199_instance_member_reset_service.sql": {
+    "kind": "effect",
+    "reason": "Hosted service-only reset reservation, original read and separately authorized durable refusal wrappers; no public capability-digest authority"
+  },
+  "packages/platform/src/server/instance-member-reset-policy.ts": {
+    "kind": "pure",
+    "reason": "Strict transient reset requests, original/reservation correlation, pinned Auth compatibility and protected credential payload construction"
+  },
+  "packages/platform/src/server/instance-member-reset-handler.ts": {
+    "kind": "effect",
+    "reason": "Bounded capability-authenticated reset bridge with one reserved Auth dispatch, independent terminal finalization and read-only original recovery"
+  },
+  "packages/platform/tests/instance-member-reset-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Pure request, exact runtime, reservation/original correlation and transient Auth payload controls"
+  },
+  "packages/platform/tests/instance-member-reset-handler.integration.test.ts": {
+    "kind": "test",
+    "reason": "Single-dispatch endpoint, read-only recovery, cancellation-independent finalization, uncertain outcomes and privileged route/header controls"
+  },
+  "scripts/tests/instance-member-reset-service.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual service-only reservation/read/refusal permissions, strict originals, one permit and authoritative credential completion"
+  },
+  "packages/platform/src/server/edge/instance-member-reset.ts": {
+    "kind": "effect",
+    "reason": "Protected reset Edge entry from server-owned environment, bounded handler and unavailable fallback"
   }
 }

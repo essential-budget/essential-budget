@@ -21,6 +21,7 @@ for (const name of [
   "restore-image",
   "instance-admission",
   "instance-invitation-email",
+  "instance-member-reset",
 ]) {
   const build = spawnSync(
     "bun",

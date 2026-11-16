@@ -3448,6 +3448,24 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_instance_member_reset_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_member_reset_refuse: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_member_reset_reserve: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_invitation_block_mutate: {
         Args: {
           request: DatabaseJson | null;

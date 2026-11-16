@@ -19,7 +19,7 @@ def run_product_fence(sql, request, record, admin, passwords, start_auth, enviro
     builder = "import {readMigrations} from './scripts/database-inputs.ts';import {migrationTransaction} from './scripts/policy/migrations.ts';const {manifest,sources}=readMigrations(process.cwd());process.stdout.write(migrationTransaction(manifest,'hosted',sources));"
     migration = subprocess.run(['bun', '-e', builder], cwd=repository, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60, check=True).stdout
     sql(migration)
-    record('application migrations install on actual Auth before account creation', sql("SELECT id FROM eb_private.schema_migrations ORDER BY ordinal DESC LIMIT 1;") == '0198_instance_member_reset_fence')
+    record('application migrations install on actual Auth before account creation', sql("SELECT id FROM eb_private.schema_migrations ORDER BY ordinal DESC LIMIT 1;") == '0199_instance_member_reset_service')
 
     def literal(value):
         return "'" + json.dumps(value).replace("'", "''") + "'::jsonb"
@@ -54,8 +54,8 @@ def run_product_fence(sql, request, record, admin, passwords, start_auth, enviro
         issued = sql("\\set QUIET on\nBEGIN;SET LOCAL ROLE authenticated;SELECT set_config('request.jwt.claims'," + literal(claims) + "::text,true);SELECT public.fn_instance_member_reset_issue(" + literal(issue) + ');COMMIT;')
         receipt = json.loads(issued.splitlines()[-1])
         original = {'resetId': receipt['resetId'], 'requestId': str(uuid.uuid4()), 'tokenDigest': issue['tokenDigest']}
-        reservation = json.loads(sql('SELECT eb_private.fn_instance_member_reset_attempt_reserve(' + literal(original) + ');'))
-        if reservation.get('dispatch') is not True:
+        reservation = json.loads(sql("\\set QUIET on\nBEGIN;SET LOCAL ROLE service_role;SELECT public.fn_instance_member_reset_reserve(" + literal(original) + ');COMMIT;').splitlines()[-1])
+        if reservation.get('dispatch') is not True or reservation.get('protocolVersion') != 1 or reservation.get('targetUserId') != member:
             raise RuntimeError('Synthetic product original was not reserved')
         marker = {'resetId': original['resetId'], 'requestId': original['requestId'], 'attemptToken': reservation['attemptToken']}
         return original, marker
@@ -64,10 +64,10 @@ def run_product_fence(sql, request, record, admin, passwords, start_auth, enviro
         return request('PUT', '/admin/users/' + member, {'password': password, 'app_metadata': {'eb_instance_member_reset': marker}}, admin, at=at)
 
     def outcome(original):
-        return json.loads(sql('SELECT eb_private.fn_instance_member_reset_attempt_read(' + literal(original) + ');'))
+        return json.loads(sql("\\set QUIET on\nBEGIN;SET LOCAL ROLE service_role;SELECT public.fn_instance_member_reset_read(" + literal(original) + ');COMMIT;').splitlines()[-1])
 
     def refuse(original):
-        return json.loads(sql('SELECT eb_private.fn_instance_member_reset_attempt_refuse(' + literal(original) + ');'))
+        return json.loads(sql("\\set QUIET on\nBEGIN;SET LOCAL ROLE service_role;SELECT public.fn_instance_member_reset_refuse(" + literal(original) + ');COMMIT;').splitlines()[-1])
 
     original, marker = prepare()
     record('application reservation returns one attempting original', outcome(original)['state'] == 'attempting')
@@ -116,7 +116,7 @@ def run_product_fence(sql, request, record, admin, passwords, start_auth, enviro
     if diagnostic and diagnostic['race']:
         from auth_reset_product_races import run_product_race
         def refuse_named(original):
-            return sql("\\set QUIET on\nSET application_name='synthetic-product-refusal';SELECT eb_private.fn_instance_member_reset_attempt_refuse(" + literal(original) + ');')
+            return sql("\\set QUIET on\nBEGIN;SET LOCAL ROLE service_role;SET LOCAL application_name='synthetic-product-refusal';SELECT public.fn_instance_member_reset_refuse(" + literal(original) + ');COMMIT;')
         return run_product_race({'sql': sql, 'request': request, 'record': record, 'member': member,
             'origin': encrypted_origin, 'configuration': encrypted_config, 'prepare': prepare,
             'passwords': (passwords[3], passwords[2], passwords[0]), 'sign_in': sign_in, 'sessions': sessions,

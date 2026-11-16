@@ -117,7 +117,7 @@ REVOKE ALL ON FUNCTION eb_test_product.verify_password(jsonb) FROM PUBLIC;
     surviving = context['sessions']()
     sql('DROP FUNCTION eb_test_product.pause_delayed_request() CASCADE;')
     result = {
-        'scenario': scenario, 'order': order, 'applicationSchema': '0198',
+        'scenario': scenario, 'order': order, 'applicationSchema': '0199',
         'databaseAuditEnabled': config['GOTRUE_AUDIT_LOG_DISABLE_POSTGRES'] != 'true',
         'resetStatus': reset_status, 'resumedRequestStatus': delayed_status,
         'initialSessions': initial_sessions, 'sessionsAfterRace': surviving,

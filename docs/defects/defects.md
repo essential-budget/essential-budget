@@ -1,5 +1,16 @@
 # Open defects
 
+## D1935: Combined artifact graph cannot load the web documentation plugin from desktop
+
+Found 2026-11-16 when the reset handler verification invokes `check:hygiene-artifacts`. Its desktop
+build dependency fails with `ERR_MODULE_NOT_FOUND` for the portable location
+`apps/web/dependency-documentation.js` imported by the shared Vite configuration. The TypeScript
+source exists and the website build passes. Preserve `.local/instance-member-reset-handler/artifacts.log`.
+No desktop or web plugin source changes in this slice. Revisit the desktop configuration loader and
+module resolution when desktop work resumes; do not claim the combined artifact gate passed.
+Continue the authorized website/PWA track using its existing `check:web-artifacts` gate. The failure
+is recorded without changing unrelated desktop code or lowering checks.
+
 ## D1914: Concurrent full platform graph times out in five existing archive/report cases
 
 Found 2026-11-16 during durable reset issuance journal verification. The full platform graph runs
@@ -72,6 +83,11 @@ Refresh still deadlocks and rolls back the reset; the separate private refusal t
 the original. The deadlock is not claimed fixed. Public handler finalization and deployed-runtime
 validation remain open.
 
+The [protected handler](../plans/migration/evidence/07.1-instance-member-reset-handler.md) now
+checks the exact exercised runtime before reservation, limits Auth to one dispatch and finalizes
+through the service-only SQL refusal boundary. Unsupported versions receive an explicit unavailable
+result. Supported deployed-runtime validation remains pending; earlier failed controls remain retained.
+
 ## D1908: Sign-in credential re-encryption can restore an old password after a reset
 
 Found 2026-11-16 in the bound local Auth `--race re-encryption` control. A second instance of the
@@ -100,6 +116,11 @@ now verifies this boundary with real application grants and migration 0198 on th
 Both audit configurations reject delayed old-credential maintenance while allowing a fresh valid
 credential rewrite. Protected handler exposure and supported deployed-runtime validation remain open.
 
+The [protected handler](../plans/migration/evidence/07.1-instance-member-reset-handler.md) now
+checks the exact exercised runtime before reservation, limits Auth to one dispatch and finalizes
+through the service-only SQL refusal boundary. Unsupported versions receive an explicit unavailable
+result. Supported deployed-runtime validation remains pending; earlier failed controls remain retained.
+
 ## D1907: An authenticated self-update can overwrite a reset after its session is retired
 
 Found 2026-11-16 in the bound local Auth `--race self-update` control. The request pauses before
@@ -125,6 +146,11 @@ The [full-schema actual Auth matrix](../plans/migration/evidence/07.1-instance-m
 now verifies this boundary with real application grants and migration 0198 on the pinned candidate.
 Both self-update/reset orders pass with auditing on and off. Protected handler exposure and supported
 deployed-runtime validation remain open.
+
+The [protected handler](../plans/migration/evidence/07.1-instance-member-reset-handler.md) now
+checks the exact exercised runtime before reservation, limits Auth to one dispatch and finalizes
+through the service-only SQL refusal boundary. Unsupported versions receive an explicit unavailable
+result. Supported deployed-runtime validation remains pending; earlier failed controls remain retained.
 
 ## D1906: A preverified Auth sign-in can create and refresh a session after guarded reset
 
@@ -159,6 +185,11 @@ The [full-schema actual Auth matrix](../plans/migration/evidence/07.1-instance-m
 now verifies this boundary with real application grants and migration 0198 on the pinned candidate.
 The hook continues normally, the delayed sign-in is refused and all prior sessions are retired with
 auditing on and off. Protected handler exposure and supported deployed-runtime validation remain open.
+
+The [protected handler](../plans/migration/evidence/07.1-instance-member-reset-handler.md) now
+checks the exact exercised runtime before reservation, limits Auth to one dispatch and finalizes
+through the service-only SQL refusal boundary. Unsupported versions receive an explicit unavailable
+result. Supported deployed-runtime validation remains pending; earlier failed controls remain retained.
 
 ## D1903: Existing English member-promotion component retains its dialog at the assertion deadline
 

@@ -1,5 +1,15 @@
 # Website and PWA execution track
 
+The [protected reset handler](evidence/07.1-instance-member-reset-handler.md) now validates transient
+capabilities, checks the exact exercised Auth runtime, reserves one original and sends at most one
+password request. Service-only SQL finalization preserves commit or establishes durable refusal;
+recovery is read-only. All 264 SQL cases, 4,867 units, 3,341 platform cases, fifteen actual Auth runs,
+twenty mutation smoke journeys and 67 website/Edge artifact checks pass. All 343 pure sources have
+per-file four-metric 100% coverage. D1932-D1934 close with original evidence; unrelated desktop build
+failure D1935 remains recorded for later. Hosted schema is 0199; frontend 0.0.147, local 0188 and backup
+content 3 are unchanged. Inventory is 2,207. Browser redemption/recovery ownership and translated UI
+are next. Phase 07.1 stays active, no whole acceptance row advances and hosted validation stays deferred.
+
 The [full-schema Auth concurrency matrix](evidence/07.1-instance-member-reset-product-races.md)
 passes thirteen runs of 28 checks each. Real application grants fence delayed sign-in, both self-update
 orders, credential re-encryption and both refusal orders with auditing on and off; refresh rollback

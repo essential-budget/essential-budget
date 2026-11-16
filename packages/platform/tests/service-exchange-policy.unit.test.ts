@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   requireServiceDestination,
   requireAdmissionAuthDestination,
+  requireResetAuthDestination,
   serviceResponsePlan,
   serviceResponsePolicySchema,
 } from "../src/server/service-exchange-policy.js";
@@ -41,6 +42,9 @@ describe("privileged service exchange boundaries", () => {
       { kind: "storage-write" },
       { kind: "user-authorization" },
       { kind: "auth-administration" },
+      { kind: "auth-reset" },
+      { kind: "auth-health" },
+      { kind: "reset-database" },
       { kind: "admission-database" },
       { kind: "database-metrics" },
       { kind: "image-read", mimeType: "image/png" },
@@ -249,7 +253,13 @@ describe("protected admission exchange modes", () => {
         requireAdmissionAuthDestination(reference, method!, url!),
       ).toThrow("invalid_input");
   });
-  it.each(["auth-administration", "admission-database"] as const)(
+  it.each([
+    "auth-administration",
+    "admission-database",
+    "auth-reset",
+    "auth-health",
+    "reset-database",
+  ] as const)(
     "bounds %s responses and preserves only known status envelopes",
     (kind) => {
       for (const status of [
@@ -264,4 +274,49 @@ describe("protected admission exchange modes", () => {
       expect(() => serviceResponsePlan({ kind }, 200, "text/html")).toThrow();
     },
   );
+  it("keeps reset writes and compatibility reads on separate exact Auth routes", () => {
+    const user = "00000000-0000-4000-8000-000000000004";
+    const url = origin + "/auth/v1/admin/users/" + user;
+    expect(
+      requireResetAuthDestination(reference, "auth-reset", "PUT", url),
+    ).toBeUndefined();
+    expect(
+      requireResetAuthDestination(
+        reference,
+        "auth-health",
+        "GET",
+        origin + "/auth/v1/health",
+      ),
+    ).toBeUndefined();
+    for (const method of ["GET", "POST", "DELETE"])
+      expect(() =>
+        requireResetAuthDestination(reference, "auth-reset", method, url),
+      ).toThrow("invalid_input");
+    for (const wrong of [
+      origin + "/auth/v1/admin/users",
+      origin + "/auth/v1/admin/users/bad",
+      url + "?password=private",
+      url + "/",
+      origin + "/auth/v1/user",
+    ])
+      expect(() =>
+        requireResetAuthDestination(reference, "auth-reset", "PUT", wrong),
+      ).toThrow("invalid_input");
+    expect(() =>
+      requireResetAuthDestination(
+        reference,
+        "auth-health",
+        "POST",
+        origin + "/auth/v1/health",
+      ),
+    ).toThrow("invalid_input");
+    expect(() =>
+      requireResetAuthDestination(
+        reference,
+        "auth-health",
+        "GET",
+        origin + "/auth/v1/health?version=private",
+      ),
+    ).toThrow("invalid_input");
+  });
 });

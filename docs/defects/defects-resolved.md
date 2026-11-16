@@ -1,5 +1,38 @@
 # Resolved defects
 
+## D1934: Reset Edge bundle lacks its function configuration
+
+Found 2026-11-16 during handler source review. The build emits `instance-member-reset.js`, but
+`supabase/config.toml` does not bind that bundle to the endpoint. Preserve
+`.local/instance-member-reset-handler/edge-config-original.toml`. Add its exact entrypoint and
+capability-authenticated gateway mode: the handler validates raw capability possession through the
+service-only SQL boundary, and reset must remain usable without a current user session. Verify the
+configuration and built entrypoint without claiming deployment or managed gateway execution.
+
+Resolved 2026-11-16: The reset endpoint now names its exact built entrypoint and capability-authenticated gateway mode. Configuration parsing and the emitted bundle check pass. No endpoint is deployed and managed gateway execution remains pending. Original review evidence remains preserved.
+
+## D1933: Reset handler method controls supply an invalid optional request body
+
+Found 2026-11-16 in the first uncached workspace static graph. The integration cases execute,
+but strict TypeScript rejects explicit `body: undefined` in the GET and OPTIONS request fixtures
+under `exactOptionalPropertyTypes`. Preserve `.local/instance-member-reset-handler/workspace-static.log`
+and `request-init-original.ts`. Use the supported null body for these bodyless requests and rerun
+strict types and the unchanged behavior assertions. Do not weaken the compiler option.
+
+Resolved 2026-11-16: The GET and OPTIONS fixtures use null bodies. All ten uncached workspace tasks, strict types and the full 3,341-case platform graph pass, including all 36 handler cases. Original evidence remains preserved.
+
+## D1932: New reset Edge entry is missing its unused-code entry registration
+
+Found 2026-11-16 in the handler's first uncached root static graph. Source classification, boundary,
+localization and hygiene checks pass, but unused-code enforcement rejects
+`packages/platform/src/server/edge/instance-member-reset.ts`. The build's explicit entry list includes
+it while the unused-code entry manifest does not. Preserve
+`.local/instance-member-reset-handler/root-static.log`. Register the exact real Edge entry alongside
+the existing hosted entries and rerun the unchanged enforcement; do not ignore the file or weaken
+unused checks.
+
+Resolved 2026-11-16: The exact Edge entry is registered alongside the existing entries. The unchanged unused-code gate and all six uncached root tasks pass; the emitted bundle is verified. Original evidence remains preserved.
+
 ## D1931: Product Auth probe expects success for a forbidden protected-metadata request
 
 Found 2026-11-16 after actual application migration, identity provisioning and original reservation

@@ -37,7 +37,8 @@
         "src/server/edge/backup-download.ts",
         "src/server/edge/restore-image.ts",
         "src/server/edge/instance-admission.ts",
-        "src/server/edge/instance-invitation-email.ts"
+        "src/server/edge/instance-invitation-email.ts",
+        "src/server/edge/instance-member-reset.ts"
       ],
       "project": [
         "src/**/*.ts",

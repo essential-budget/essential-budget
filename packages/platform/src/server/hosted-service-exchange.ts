@@ -8,6 +8,7 @@ import { hostedCapacityUrl } from "./hosted-capacity-policy.js";
 import {
   requireServiceDestination,
   requireAdmissionAuthDestination,
+  requireResetAuthDestination,
   serviceResponsePlan,
   serviceResponsePolicySchema,
   type ServiceResponsePolicy,
@@ -19,7 +20,7 @@ export type HostedServiceHttpEffects = {
 };
 export type HostedServiceRequest = {
   url: string;
-  method: "GET" | "POST" | "DELETE";
+  method: "GET" | "POST" | "PUT" | "DELETE";
   body?: string | Uint8Array<ArrayBuffer>;
   contentType?:
     "application/json" | "application/octet-stream" | ImageMetadata["mimeType"];
@@ -46,6 +47,26 @@ export function createHostedServiceExchange(
       const checked = serviceResponsePolicySchema.safeParse(request.response);
       if (!checked.success) throw new DomainError("invalid_input");
       const policy = checked.data;
+      if (request.method === "PUT" && policy.kind !== "auth-reset")
+        throw new DomainError("invalid_input");
+      if (policy.kind === "auth-reset" || policy.kind === "auth-health") {
+        requireResetAuthDestination(
+          config.projectReference,
+          policy.kind,
+          request.method,
+          url,
+        );
+        if (
+          request.immutableUpload !== undefined ||
+          (policy.kind === "auth-health" &&
+            (request.body !== undefined ||
+              request.contentType !== undefined)) ||
+          (policy.kind === "auth-reset" &&
+            (typeof request.body !== "string" ||
+              request.contentType !== "application/json"))
+        )
+          throw new DomainError("invalid_input");
+      }
       if (policy.kind === "auth-administration") {
         requireAdmissionAuthDestination(
           config.projectReference,
@@ -99,10 +120,11 @@ export function createHostedServiceExchange(
                     }
                   : {
                       apikey:
-                        userToken === undefined
+                        userToken === undefined && policy.kind !== "auth-health"
                           ? config.secretKey
                           : config.publishableKey,
-                      ...(policy.kind === "auth-administration"
+                      ...(policy.kind === "auth-administration" ||
+                      policy.kind === "auth-reset"
                         ? { Authorization: `Bearer ${config.secretKey}` }
                         : userToken === undefined
                           ? {}

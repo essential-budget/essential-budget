@@ -2357,6 +2357,21 @@
       "name": "eb_private.fn_instance_member_reset_attempt_refuse",
       "test": "scripts/tests/instance-member-reset-fence.database.test.ts",
       "hostedExecute": []
+    },
+    {
+      "name": "public.fn_instance_member_reset_reserve",
+      "test": "scripts/tests/instance-member-reset-service.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_instance_member_reset_read",
+      "test": "scripts/tests/instance-member-reset-service.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_instance_member_reset_refuse",
+      "test": "scripts/tests/instance-member-reset-service.database.test.ts",
+      "hostedExecute": ["service_role"]
     }
   ]
 }

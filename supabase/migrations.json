@@ -1189,6 +1189,12 @@
       "file": "supabase/migrations/0198_instance_member_reset_fence.sql",
       "scope": "hosted",
       "sha256": "2deb1b6db5db43952d899f95596e7674c126b105294c9e2b44b7fbdebb71b0ef"
+    },
+    {
+      "id": "0199_instance_member_reset_service",
+      "file": "supabase/migrations/0199_instance_member_reset_service.sql",
+      "scope": "hosted",
+      "sha256": "7c6f08c717c2ba84f21c51eab08459d3a82535e6c42449e9ad80c9700167d122"
     }
   ]
 }

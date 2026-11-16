@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## 07.1 protected reset handler verified; browser original recovery next (2026-11-16)
+
+Based on `ef375427`, branch `feature/schedule-timing`. The [handler](evidence/07.1-instance-member-reset-handler.md)
+checks exact Auth compatibility before reservation, owns one credential dispatch and uses independent
+bounded service-only finalization after client cancellation. Read-only recovery neither reserves,
+settles nor redispatches. Three RPC wrappers, generated hosted types, exact Edge configuration and
+build/unused entries are installed locally. No deployment or Auth upgrade occurs.
+
+All 264 SQL cases/six suites, 4,867 units/317 files, 3,341 platform cases/211 files, fifteen actual Auth
+runs (two of 23 checks and thirteen of 28), sixteen uncached root/workspace static/build tasks,
+twenty mutation smoke journeys and 67 website/Edge artifact checks pass. All 343 pure files have
+per-file 100% statements/branches/functions/lines. D1932-D1934 close with original evidence retained.
+The combined artifact graph fails at an unchanged desktop module-resolution dependency (D1935);
+the existing website-specific gate passes. Desktop remains deferred. Next unused defect: D1936.
+
+Inventory 2,207; hosted 0199, local 0188, frontend 0.0.147 and backup content 3. Safe source/coverage/
+request/outcome bindings: `.local/instance-member-reset-handler/`. D1906-D1909 retain original runtime
+failures and supported-deployment follow-up. Refresh still deadlocks and rolls back reset; the original
+then receives durable refusal. Final formatting/source/privacy/link/defect/checksum/resource review
+passes. No whole acceptance row advances; 07.1 remains active.
+
+**Exact next implementation action:** add the selected-connection, pre-session browser reset transport
+with separate redemption and recovery methods. Preserve transient raw input, strict original/outcome
+and known-instance correlation, no-store/redirect/body limits, cancellation and no automatic retries.
+Add boundary tests against the protected handler. Then implement digest-only durable original records
+and scoped ownership, requiring capability re-entry for later reads and treating absence as uncertainty,
+never permission to redispatch. Mount translated controls after these dependencies are verified.
+
+Separately authorized service refusal is available for interrupted originals; managed operational
+settlement and supported deployment verification remain pending. Continue management-authority owner
+recovery, Personal/Shared and the remaining website/PWA track. Hosted validation stays deferred;
+GCP/desktop are nonblocking. Continue directly after the verified local commit.
+
 ## 07.1 full-schema Auth races verified; protected request handler next (2026-11-16)
 
 Based on `68feac9d`, branch `feature/schedule-timing`. The [full-schema matrix](evidence/07.1-instance-member-reset-product-races.md)

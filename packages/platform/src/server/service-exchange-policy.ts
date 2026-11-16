@@ -25,6 +25,9 @@ export const serviceResponsePolicySchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("storage-write") }),
   z.strictObject({ kind: z.literal("user-authorization") }),
   z.strictObject({ kind: z.literal("auth-administration") }),
+  z.strictObject({ kind: z.literal("auth-reset") }),
+  z.strictObject({ kind: z.literal("auth-health") }),
+  z.strictObject({ kind: z.literal("reset-database") }),
   z.strictObject({ kind: z.literal("admission-database") }),
   z.strictObject({ kind: z.literal("database-metrics") }),
   z.strictObject({ kind: z.literal("image-read"), mimeType: imageMimeSchema }),
@@ -43,6 +46,31 @@ export function requireAdmissionAuthDestination(
     method === "GET" &&
     url.startsWith(base + "/") &&
     uuidSchema.safeParse(url.slice(base.length + 1)).success
+  )
+    return;
+  throw new DomainError("invalid_input");
+}
+
+/** Reset writes and compatibility reads have distinct fixed routes and methods. */
+export function requireResetAuthDestination(
+  reference: string,
+  kind: "auth-reset" | "auth-health",
+  method: string,
+  url: string,
+): void {
+  const origin = hostedFileOrigin(reference);
+  if (
+    kind === "auth-health" &&
+    method === "GET" &&
+    url === origin + "/auth/v1/health"
+  )
+    return;
+  const base = origin + "/auth/v1/admin/users/";
+  if (
+    kind === "auth-reset" &&
+    method === "PUT" &&
+    url.startsWith(base) &&
+    uuidSchema.safeParse(url.slice(base.length)).success
   )
     return;
   throw new DomainError("invalid_input");
@@ -78,6 +106,9 @@ export function serviceResponsePlan(
 ) {
   if (
     policy.kind === "auth-administration" ||
+    policy.kind === "auth-reset" ||
+    policy.kind === "auth-health" ||
+    policy.kind === "reset-database" ||
     policy.kind === "admission-database"
   ) {
     if (

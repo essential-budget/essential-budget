@@ -1,5 +1,12 @@
 # Engineering inventory
 
+The protected reset handler adds seven classified sources/tests, bringing ownership to **2,207**.
+Its pure request/permit policy raises measured pure sources to **343**, all at per-file four-metric
+100% in **4,867 units/317 files**. Full platform integration passes **3,341 cases/211 files**, including
+36 handler controls. Migration 0199 adds three service-only RPCs; shared exchange modes, generated
+hosted types, the Edge build and exact configuration entries are reconciled. No dependency or coverage
+exclusion changes. See the [handler evidence](../plans/migration/evidence/07.1-instance-member-reset-handler.md).
+
 The scoped reset issuance owner and shared SQL fixture add six classified sources/tests, bringing
 ownership to **2,189**. Its new pure selection/material policy raises measured pure sources to **342**;
 all pass per-file four-metric 100% in **4,858 units/316 files**. The complete platform graph passes

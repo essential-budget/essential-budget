@@ -1,23 +1,17 @@
 # Instance member recovery
 
-The [concurrency follow-up](../plans/migration/evidence/07.1-instance-member-reset-concurrency.md)
-records open D1906-D1909 for return before reset execution/UI. Sequential transaction proof does
-not establish safe in-flight sign-in, self-update, refresh or credential maintenance. Independent
-issuance transport/state can continue; the full reset protocol remains incomplete.
+Status: target lookup, credential generations, grant issuance and browser administration ownership,
+private attempts, the final credential transaction fence and protected service handler are implemented
+and locally verified. Redemption browser transport, durable original recovery ownership and mounted
+controls remain pending. Managed validation stays deferred. The
+[identity contract](identity-bootstrap.md#separate-ownership-and-lifecycle-rules) keeps member reset
+separate from management-authority recovery of the instance owner. Email is optional.
 
-Status: target lookup, its authenticated transport/scoped ownership, credential generations and
-protected SQL grant issuance, grant transport, durable issuance records, scoped grant ownership and
-browser composition are locally verified. Private one-attempt reservation and original outcome readers
-are implemented without client/service execution grants. Mounted UI, protected redemption/recovery and
-the final Auth commit fence remain pending.
-The [identity contract](identity-bootstrap.md#separate-ownership-and-lifecycle-rules) keeps member
-reset separate from management-authority recovery of the instance owner. Email is optional.
-
-The [bound Auth transaction contract](instance-member-reset-auth.md) now records released source,
-an actual local Auth runtime and a repeatable 17-check transaction probe. It establishes a deferred
-commit seam for password/session rollback and stale-original rejection. The production authority,
-expiry and recovery protocol still must be implemented before any reset control is mounted.
-This local proof does not establish managed compatibility; hosted validation remains deferred.
+The [Auth transaction contract](instance-member-reset-auth.md) and
+[full-schema concurrency evidence](../plans/migration/evidence/07.1-instance-member-reset-product-races.md)
+record actual local requests on the pinned candidate. D1906-D1909 retain original stable failures and
+supported-deployment follow-up. The handler refuses unsupported versions before reservation; a health
+version match does not attest a managed build. Implementation continues through the website/PWA track.
 
 Hosted migration `0195` now records private credential generations under the shared identity lock.
 Credential changes, deletion and eventual recreation advance a safe counter without copying credentials;
@@ -36,7 +30,7 @@ Local/deferred native paths refuse before credentials or IPC. See the
 [executed transport evidence](../plans/migration/evidence/07.1-instance-member-reset-platform.md).
 
 Transient capability ownership and scoped browser administration compose this transport below.
-Reset execution remains unfinished. Historical issuance is not current redemption authority.
+The protected handler below owns execution. Historical issuance is not current redemption authority.
 
 ## Durable issuance records
 
@@ -109,13 +103,14 @@ history without material, a lost committed reply recovered only by original read
 preventing dispatch and cross-tab sign-out. These use a test-only minimal browser entry, not mounted
 product reset controls or managed Auth. See the
 [browser composition evidence](../plans/migration/evidence/07.1-instance-member-reset-browser.md).
-Mounted controls and credential dispatch still require the final reset protocol and concurrency gates.
+Mounted controls still require redemption transport and scoped original recovery. Credential dispatch
+is owned by the protected handler below and remains subject to supported runtime validation.
 
 ## Portable reset contracts
 
 `instance-member-reset` now defines strict, immutable issuance, historical issuance receipts,
 transient redemption, original-only recovery and public outcome shapes. These are portable contracts;
-no reset RPC, credential-writing endpoint, recovery UI or new authority is exposed by them.
+the schemas themselves expose no RPC, credential-writing endpoint, UI or new authority.
 
 Issuance contains a request ID, digest and the exact selected target ID, canonical email and safe
 user/membership versions. It accepts no actor, instance, role, active flag, credential generation,
@@ -169,7 +164,7 @@ minutes after server issuance, independent of the session time zone. Only one gr
 remain active. A deliberate new issuance supersedes an older active grant across administrators;
 a capability digest cannot be reused to extend its lifetime. No arbitrary count or retention quota
 is imposed. Original records survive identity deletion so their authority cannot be recreated by
-reusing an Auth UUID. The captured generations and future final fence still must be checked.
+reusing an Auth UUID. The final fence below rechecks captured generations with current authority.
 
 The existing mutation receipt binds the actor/request/command and normalized intent fingerprint.
 Repeating the same original returns its immutable receipt without another grant, scope event or
@@ -195,10 +190,9 @@ and never creates or renews a grant. A historical receipt proves neither current
 password change. Normal read snapshot limits still apply.
 
 Private table DML and helper execution remain denied to clients and service-role callers. The local
-schema and portable backup content are unchanged. No redemption endpoint or final Auth fence exists
-in this dependency; the reserved `consumed` state cannot be reached through an exposed method yet.
-The later Auth fence must consume its matching original before retiring other credential-bound grants.
-Test actual sign-in, self-update, refresh and re-encryption races before exposing reset controls.
+schema and portable backup content are unchanged. Migration 0198 consumes the matching attempt and
+grant before retiring other credential-bound grants. The protected handler and actual Auth race
+evidence below extend the original issuance dependency without giving clients direct DML.
 
 ## Private attempt reservation
 
@@ -223,9 +217,9 @@ or turns uncertainty into definitive refusal.
 
 Outcome serialization exposes only the original reset/request IDs, instance, state and timestamps.
 Stored terminal timestamps must be finite, millisecond-aligned and no earlier than reservation.
-This dependency has no completion writer: committed/refused serialization controls use owner-only
-synthetic rows and do not prove credential execution. The final deferred Auth fence must consume the
-matching attempt and grant with the password/session transaction and fence late writes before refusal.
+The original 0197 dependency has no completion writer: its serialization controls use owner-only
+synthetic rows. Migration 0198 below supplies the credential-transaction completion writer and
+serializes explicit refusal against late writes; real Auth evidence exercises those transitions.
 See the [reservation evidence](../plans/migration/evidence/07.1-instance-member-reset-attempts.md).
 
 ## Current administrator target lookup
@@ -258,20 +252,40 @@ A repeatable-read transaction retains its established snapshot. Lookup cannot re
 returned, and it is never evidence that a later credential mutation is authorized. No passwords,
 Auth metadata, financial data, invitation tokens or reset capabilities are read or changed.
 
+## Final credential transaction and protected handler
+
+Migration 0198 revalidates the grant, installation, issuer/target lifecycle and versions, credential
+generations, expiry and reserved nonce under the identity serialization lock. Credential/session
+statement observations establish commit-time authority independently of audit logging. Reset must
+retire every target session; an ordinary self change must retain its live calling session. Unmarked
+credential maintenance preserves its existing generation behavior. Commit consumes the exact original
+and grant, removes the protected marker and clears observations atomically. Rollback restores them.
+Explicit refusal takes the same lock, preserves committed outcomes and fences delayed reset writes.
+See the [application fence evidence](../plans/migration/evidence/07.1-instance-member-reset-fence.md).
+
+Migration 0199 grants only `service_role` three public RPCs: reserve, read and refuse. Private helpers
+remain inaccessible. The reservation's versioned winning permit includes its authoritative target
+and nonce; duplicates include neither. Read is stable and never reserves or settles. The Edge handler
+validates bounded raw capability input and derives its digest internally. For a fresh original it
+requires the exactly exercised Auth health version before reserving and sends at most one password
+request. Existing originals and explicit recovery use only the read RPC.
+
+Auth HTTP success or failure alone does not establish completion. The handler follows its single
+credential dispatch with an independent bounded refusal call, even after client cancellation. SQL
+returns committed or durably refused; unavailable or malformed settlement remains uncertain. Process
+interruption or a lost reservation reply may require separately authorized service maintenance using
+the exact digest-only original. Public recovery cannot perform that settlement or repeat Auth.
+Capabilities, passwords, private permits and Auth response bodies never enter public outcomes or
+persisted state. See the [handler evidence](../plans/migration/evidence/07.1-instance-member-reset-handler.md).
+
 ## Required continuation
 
-Lookup now uses the authenticated DataAdapter and scoped immutable owner described below. No mounted
-lookup or reset UI exists in this dependency. Credential changes still require their own protected protocol.
-
-The subsequent reset must atomically establish current actor and target authority, versions and
-lifecycle at credential-change authorization. Define temporary credential lifetime, session retirement,
-competing requests, original-result recovery and lost replies before exposing an action. A delayed or
-replayed old reset must not overwrite a newer password. Never repeat an uncertain credential write
-silently. Keep admission incapable of updating credentials. Bound Auth source/runtime evidence is
-required before relying on transaction or session invalidation behavior; current upstream source is
-not proof of a managed deployment. Management-authority owner recovery stays separate.
-
-See [executed lookup evidence](../plans/migration/evidence/07.1-instance-member-lookup.md).
+Implement the pre-session browser transport, digest-only original journal and scoped recovery owner,
+then mount translated controls. A recovered absent original does not authorize redispatch. Keep
+capability re-entry transient, bind every later outcome to its original instance, and use fresh sign-in
+and bootstrap after a committed historical reset. Complete separately authorized operational settlement
+for interrupted originals and supported deployed-runtime validation. Management-authority owner
+recovery remains separate; neither hosted validation nor desktop work blocks other website/PWA slices.
 
 ## Authenticated platform and scoped selection
 
