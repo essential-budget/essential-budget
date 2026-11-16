@@ -2,8 +2,8 @@
 
 Status: the portable request, original intent, lookup result, issuance receipt, server provider
 policy, hosted grant SQL and protected Management handler are implemented and locally verified.
-Actual local Auth-service proof for managed grants now passes. Browser state and guided controls
-remain dependent work.
+Actual local Auth-service proof, portable state and durable browser originals now pass. Browser
+transport, operation ownership and guided controls remain dependent work.
 Synthetic provider tests do not establish an actual Management request or deployed recovery capability.
 Hosted validation remains deferred.
 
@@ -123,6 +123,26 @@ relationship for member grants. Existing lifecycle and credential observers perm
 restoring a prior role or value cannot reactivate them. The existing single-attempt reservation and atomic
 password, credential generation, session retirement and historical outcome transaction remain one
 implementation. Management issuance neither writes a password nor issues an application session.
+
+## Durable selected-connection history
+
+`instance-owner-recovery-state` defines strict immutable records scoped to project and remembered
+connection. Every original retains its exact instance, request, target snapshot and digest; Management
+authority does not require an invented application actor. Records reject Management credentials,
+elevated keys, raw reset codes, passwords and extra authority fields. Receipts must match the exact
+original. A later absence cannot erase an observed receipt, and changed intent or historical receipt
+is an error. Selection construction checks the selected project and found target, but it never replaces
+fresh server proof. Original-read construction takes newly supplied credentials; explicit server times
+bound transient material display without asserting current grant usability.
+
+The browser journal persists an original before accepting a historical receipt. It appends separately
+addressed records rather than overwriting existing material, preserving conflicts between concurrent
+tabs for explicit recovery failure. Histories group by instance/request within the connection and
+require a matching original before exposing observations. Reads validate complete records, scope and
+content address, with a 4,096-code-unit per-value bound. Captured Storage methods prevent later method
+replacement from changing an existing journal. Storage failures remain sanitized and retryable through
+an explicit operation. The journal itself performs no network or password operation and stores no
+Management token or temporary code. Actual Chromium/WebKit controls verify reload and cross-tab behavior.
 
 ## Remaining effects and controls
 

@@ -1,5 +1,23 @@
 # Resolved defects
 
+## D1959: Owner original-read constructor returns an unnecessarily broad request type
+
+Found by the first state/journal static gate on 2026-11-16. The original-read constructor validates an
+exact stored intent and newly supplied credentials, then returns the general request parser's union.
+Its inferred type therefore includes lookup requests that have no target. Core test type checking
+fails TS2339 when inspecting the immutable original target, despite the actual constructed command
+always being a read. Preserve `.local/instance-owner-recovery-state/static.log`. Return the exact
+immutable read shape from its already validated intent and credential fields; keep both validators
+and the project correlation check. Rebuild dependencies completely before tests, and recheck the full
+static gate and runtime cases before closure.
+
+Resolution: the constructor now returns the exact immutable read command from the already validated
+stored intent and transient credential, preserving strict input validation and project correlation.
+All fourteen uncached static/build tasks, 135 focused units, 25 journal integrations and eight native
+Chromium/WebKit Storage cases pass. Full verification passes 5,127 units/324 files with all 350 pure
+sources at per-file four-metric 100%, plus 3,549 platform integrations/217 files. The original failed
+graph remains preserved. No validator, assertion or threshold was weakened.
+
 ## D1958: Actual Auth application probe still pins the prior migration tail
 
 Found by source inspection on 2026-11-16 while preparing actual Auth proof for managed grants.

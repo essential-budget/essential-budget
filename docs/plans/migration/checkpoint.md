@@ -1,5 +1,42 @@
 # Migration session checkpoint
 
+## 07.1 owner originals and storage verified; browser transport next (2026-11-16)
+
+Based on `39f7d8ec`, branch `feature/schedule-timing`. The
+[state and storage dependency](evidence/07.1-instance-owner-recovery-state.md) now validates strict
+credential-free originals and immutable historical receipts scoped to selected project/connection.
+It preserves instance/request identity without an application actor. Read-only requests take newly
+supplied transient Management authority; explicit time bounds display material. Append-only content
+addresses retain concurrent conflicts, and stored observations require the exact original. Native
+Storage reload, cross-tab stale writes, corruption/isolation and explicit failure/retry pass.
+
+All 135 focused units, 25 focused journal integrations, 5,127 units/324 files, 350 pure sources at
+per-file 100% statements/branches/functions/lines, 3,549 platform cases/217 files, eight native browser
+cases and fourteen uncached static/build tasks pass. D1959 closes with the original broad-union type
+failure preserved; next unused D1960. Inventory 2,256; frontend 0.0.148, hosted 0200, local 0188 and
+backup content 3 unchanged. Evidence/bindings: `.local/instance-owner-recovery-state/`.
+Standalone SQL, components, mounted product recovery, actual Auth/Management, managed deployment and
+packaged desktop were not rerun. Prior Auth proof remains in the preceding slice. All twenty mutation
+smoke journeys, 68 website/Edge artifact checks, formatting/source/privacy/link/ID review and exact
+coverage binding pass, with owned test resources removed.
+
+**Exact next implementation action:** add the selected-connection hosted owner-recovery transport
+using `hostedConnectionSchema`, `hostedFileOrigin`, `interruptible` and `boundedBody`, following the
+existing pre-session reset transport's validated final URL, redirect, no-store, byte bound, deadline,
+cancellation and late-response cleanup behavior. Expose separate lookup, issue and exact-original
+read methods; validate each command and configured project before any credential-bearing dispatch.
+Use only the configured public key at the protected Edge endpoint. Correlate lookup and issuance
+results with their original requests; allow null only for read. Preserve write uncertainty after
+possible dispatch and never reissue automatically. Keep read errors distinct and sanitize all private
+provider/transport diagnostics. Test synthetic fetch boundaries and actual native browser requests.
+
+Then compose journal, transient Management entry, existing token generator and mutation pipeline into
+one selected-connection owner with storage-only receipt repair, precise retirement and exact reads
+using newly supplied credentials. Mount guided English/Spanish controls and reuse existing reset-code
+redemption. Continue Personal/Shared and remaining website/PWA. D1946/D1948 retain PWA follow-up.
+Hosted validation stays deferred; GCP and desktop are nonblocking. Continue immediately after the
+local commit; no whole acceptance row advances. Finish builds before tests importing their outputs.
+
 ## 07.1 actual Auth managed-grant proof verified; browser originals next (2026-11-16)
 
 Based on `9d8770c4`, branch `feature/schedule-timing`. The

@@ -8986,5 +8986,41 @@
   "packages/platform/tests/instance-owner-recovery-handler.integration.test.ts": {
     "kind": "test",
     "reason": "Synthetic Management and RPC boundaries verify current proof, credential separation, exact originals, provider refusal, cancellation, body bounds and uncertain writes"
+  },
+  "packages/core/src/instance-owner-recovery-state.ts": {
+    "kind": "pure",
+    "reason": "Strict selected-connection recovery originals, immutable historical receipt merging, current-selection intent and transient read/material construction"
+  },
+  "packages/core/tests/instance-owner-recovery-state.unit.test.ts": {
+    "kind": "test",
+    "reason": "Owner recovery persistence privacy, exact project/connection/original binding, monotonic historical receipts and transient selection/read/time boundaries"
+  },
+  "packages/platform/src/instance-owner-recovery-journal.ts": {
+    "kind": "effect",
+    "reason": "Append-only selected-project/connection Storage with exact originals, historical receipts, bounded validated reads and sanitized failures"
+  },
+  "packages/platform/src/instance-owner-recovery-record-key.ts": {
+    "kind": "pure",
+    "reason": "Canonical content addresses preserve competing owner recovery originals and receipts across concurrent storage writes"
+  },
+  "packages/platform/tests/instance-owner-recovery-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Owner recovery journal reload, isolation, concurrent conflicts, original requirements and storage failure boundaries"
+  },
+  "packages/platform/tests/instance-owner-recovery-record-key.unit.test.ts": {
+    "kind": "test",
+    "reason": "Stable private content addresses and separation of contradictory owner recovery histories"
+  },
+  "packages/platform/tests/instance-owner-recovery-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic owner recovery scope, digest intent and immutable issuance receipt"
+  },
+  "packages/platform/probes/owner-recovery-journal-browser.ts": {
+    "kind": "fixture",
+    "reason": "Test-only native Storage entry for owner recovery journals, absent from application composition"
+  },
+  "scripts/browser/instance-owner-recovery-journal.spec.ts": {
+    "kind": "test",
+    "reason": "Native Chromium/WebKit owner recovery Storage reload, cross-tab history, connection isolation and explicit storage repair"
   }
 }

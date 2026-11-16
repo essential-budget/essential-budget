@@ -459,6 +459,10 @@
     "./instance-owner-recovery": {
       "types": "./dist/instance-owner-recovery.d.ts",
       "default": "./dist/instance-owner-recovery.js"
+    },
+    "./instance-owner-recovery-state": {
+      "types": "./dist/instance-owner-recovery-state.d.ts",
+      "default": "./dist/instance-owner-recovery-state.js"
     }
   },
   "scripts": {

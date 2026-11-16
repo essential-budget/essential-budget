@@ -96,7 +96,7 @@ export type InstanceOwnerRecoveryLookupResult = z.infer<
   typeof lookupResultSchema
 >;
 
-const receiptSchema = z
+export const instanceOwnerRecoveryReceiptSchema = z
   .strictObject({
     command: z.literal("instance-owner-recovery.issue"),
     projectReference,
@@ -114,7 +114,9 @@ const receiptSchema = z
       INSTANCE_MEMBER_RESET_LIFETIME_MS,
   )
   .readonly();
-export type InstanceOwnerRecoveryReceipt = z.infer<typeof receiptSchema>;
+export type InstanceOwnerRecoveryReceipt = z.infer<
+  typeof instanceOwnerRecoveryReceiptSchema
+>;
 
 /** Validate the configured destination before any credential may leave its transient owner. */
 export function parseInstanceOwnerRecoveryRequest(
@@ -180,7 +182,7 @@ export function matchesInstanceOwnerRecoveryLookup(
 
 /** Historical issuance does not establish current target membership, credential or grant usability. */
 export function parseInstanceOwnerRecoveryReceipt(input: unknown) {
-  const parsed = receiptSchema.safeParse(input);
+  const parsed = instanceOwnerRecoveryReceiptSchema.safeParse(input);
   if (!parsed.success) throw new DomainError("invalid_input");
   return parsed.data;
 }
@@ -190,7 +192,7 @@ export function matchesInstanceOwnerRecoveryReceipt(
   output: unknown,
 ): boolean {
   const intent = instanceOwnerRecoveryIntentSchema.safeParse(input),
-    receipt = receiptSchema.safeParse(output);
+    receipt = instanceOwnerRecoveryReceiptSchema.safeParse(output);
   return (
     intent.success &&
     receipt.success &&

@@ -410,3 +410,4 @@ export {
 } from "./instance-member-reset-code.js";
 
 export * from "./instance-owner-recovery.js";
+export * from "./instance-owner-recovery-state.js";

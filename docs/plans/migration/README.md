@@ -1,5 +1,14 @@
 # Migration execution guide
 
+The [durable owner-recovery records](evidence/07.1-instance-owner-recovery-state.md) now retain exact
+project/connection/instance originals and immutable historical receipts without persistent credentials.
+Append-only content addresses preserve concurrent conflicts. All 5,127 units/324 files, 350 pure sources
+at per-file four-metric 100%, 3,549 platform cases/217 files, eight native Chromium/WebKit Storage
+controls and fourteen uncached static/build tasks pass. D1959 closes with its original type-check
+failure retained. Inventory is 2,256; versions are unchanged. Protected browser transport, operation
+ownership and guided controls are next. Phase 07.1 remains active, hosted validation stays deferred
+and no whole acceptance row advances.
+
 The [actual owner-recovery Auth proof](evidence/07.1-instance-owner-recovery-auth.md) now exercises
 managed grants against the complete verified schema without an issuer application session. Default
 member and managed sequential runs each pass 24 checks; thirteen managed concurrency runs each pass

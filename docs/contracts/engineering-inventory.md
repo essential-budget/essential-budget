@@ -1,5 +1,12 @@
 # Engineering inventory
 
+Owner-recovery state and storage add nine classified sources, bringing ownership to **2,256**.
+The two new pure modules bring coverage to **350 pure sources**, all at per-file **100%
+statements/branches/functions/lines** in **5,127 units/324 files**. All **3,549 platform cases/217 files**,
+eight native Chromium/WebKit Storage controls and fourteen uncached static/build tasks pass. No
+new dependency, coverage exclusion or threshold change. See the
+[state and storage evidence](../plans/migration/evidence/07.1-instance-owner-recovery-state.md).
+
 The protected Management handler adds three classified effect/test sources, bringing ownership to
 **2,247**. Its expanded provider/configuration/result policy is measured in **5,046 units/322 files**;
 all **348 pure sources** achieve per-file **100% statements/branches/functions/lines**. All **3,524
