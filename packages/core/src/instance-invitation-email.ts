@@ -43,6 +43,9 @@ export const instanceInvitationEmailChoiceSchema =
   instanceInvitationEmailRequestSchema
     .pick({ requestId: true, recipient: true, language: true })
     .extend({ issueRequestId: uuidSchema });
+export type InstanceInvitationEmailChoice = z.infer<
+  typeof instanceInvitationEmailChoiceSchema
+>;
 
 /** Exact recovery intent contains no raw link, provider credential or client-supplied authority. */
 export const instanceInvitationEmailIntentSchema = z.strictObject({

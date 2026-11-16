@@ -27,7 +27,13 @@ declare const localStorage: {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
 };
-declare const window: { syntheticInvitationCopies: string[] };
+declare const window: {
+  syntheticInvitationCopies: string[];
+  syntheticFailEmailReceipt: boolean;
+};
+declare const Storage: {
+  prototype: { setItem(key: string, value: string): void };
+};
 test.use({
   syntheticGateway: true,
   trace: "retain-on-failure",
@@ -415,4 +421,419 @@ test("loads remaining administrator history without inventing copy access", asyn
     }),
   ).toHaveCount(0);
   expect(state!.invitationCommands).toEqual([]);
+});
+
+async function emailForm(page: Page, language: "en" | "es" = "en") {
+  const labels = language === "en" ? commonEn : commonEs;
+  await page
+    .getByRole("button", { name: labels.groupInvitationSendEmail, exact: true })
+    .click();
+  await expect(modal(page)).toContainText(labels.groupInvitationEmailConsent);
+  await expect(
+    modal(page).getByRole("button", {
+      name: labels.groupInvitationSendEmail,
+      exact: true,
+    }),
+  ).toBeDisabled();
+  await modal(page)
+    .getByRole("textbox", {
+      name: labels.groupInvitationEmailRecipient,
+      exact: true,
+    })
+    .fill("member@example.test");
+  await expect(
+    modal(page).getByRole("button", {
+      name: labels.groupInvitationSendEmail,
+      exact: true,
+    }),
+  ).toBeEnabled();
+}
+async function confirmEmail(page: Page, language: "en" | "es" = "en") {
+  const labels = language === "en" ? commonEn : commonEs;
+  await modal(page)
+    .getByRole("button", { name: labels.groupInvitationSendEmail, exact: true })
+    .click();
+}
+async function checkEmail(page: Page, language: "en" | "es" = "en") {
+  const labels = language === "en" ? commonEn : commonEs;
+  await page
+    .getByRole("region", {
+      name: labels.groupInvitationEmailHistory,
+      exact: true,
+    })
+    .getByRole("button", {
+      name: labels.groupInvitationRetryOriginal,
+      exact: true,
+    })
+    .click();
+}
+async function checkEmailPrivacy(page: Page) {
+  const token = state!.emailRequests[0]!.token;
+  const saved = await page.evaluate(() =>
+    Array.from(
+      { length: localStorage.length },
+      (_, index) => localStorage.getItem(localStorage.key(index)!) ?? "",
+    ),
+  );
+  for (const value of saved) expect(value).not.toContain(token);
+}
+for (const language of ["en", "es"] as const) {
+  test(`${language} explicitly sends one invitation email and recovers its original after reload`, async ({
+    page,
+  }, info) => {
+    if (language === "es")
+      await page.setViewportSize({ width: 390, height: 844 });
+    else await page.setViewportSize({ width: 1280, height: 800 });
+    const { labels } = await start(page, language);
+    await issue(page, language);
+    await emailForm(page, language);
+    expect(state!.emailCalls()).toBe(0);
+    expect(state!.emailRequests).toHaveLength(0);
+    await modal(page)
+      .getByRole("textbox", {
+        name: labels.groupInvitationEmailRecipient,
+        exact: true,
+      })
+      .fill("invalid address");
+    await expect(
+      modal(page).getByRole("button", {
+        name: labels.groupInvitationSendEmail,
+        exact: true,
+      }),
+    ).toBeDisabled();
+    await modal(page)
+      .getByRole("textbox", {
+        name: labels.groupInvitationEmailRecipient,
+        exact: true,
+      })
+      .fill(" MEMBER@EXAMPLE.TEST ");
+    if (language === "en") {
+      const selector = (current: string) =>
+        modal(page).getByRole("button", {
+          name: labels.groupInvitationEmailLanguage + ", " + current,
+          exact: true,
+        });
+      await expect(selector(labels.groupInvitationEmailEnglish)).toBeEnabled();
+      // Ionic's visible text receives pointer events; its internal button owns keyboard access.
+      await modal(page)
+        .getByText(labels.groupInvitationEmailEnglish, { exact: true })
+        .filter({ visible: true })
+        .click();
+      await page
+        .getByRole("radio", {
+          name: labels.groupInvitationEmailSpanish,
+          exact: true,
+        })
+        .click();
+      await expect(
+        page.locator("ion-popover:not(.overlay-hidden)"),
+      ).toHaveCount(0);
+      await selector(labels.groupInvitationEmailSpanish).press("Space");
+      await page
+        .getByRole("radio", {
+          name: labels.groupInvitationEmailEnglish,
+          exact: true,
+        })
+        .click();
+      await expect(
+        page.locator("ion-popover:not(.overlay-hidden)"),
+      ).toHaveCount(0);
+      await selector(labels.groupInvitationEmailEnglish).press("Space");
+      await page
+        .getByRole("radio", {
+          name: labels.groupInvitationEmailSpanish,
+          exact: true,
+        })
+        .click();
+      await expect(
+        page.locator("ion-popover:not(.overlay-hidden)"),
+      ).toHaveCount(0);
+    }
+    const dialogBox = await modal(page).boundingBox(),
+      fieldBox = await modal(page)
+        .getByRole("textbox", {
+          name: labels.groupInvitationEmailRecipient,
+          exact: true,
+        })
+        .boundingBox();
+    expect(dialogBox).not.toBeNull();
+    expect(fieldBox).not.toBeNull();
+    expect(fieldBox!.x).toBeGreaterThanOrEqual(dialogBox!.x + 15);
+    expect(fieldBox!.x + fieldBox!.width).toBeLessThanOrEqual(
+      dialogBox!.x + dialogBox!.width - 15,
+    );
+    await page.screenshot({
+      path: info.outputPath(`email-${language}-form.png`),
+      fullPage: true,
+    });
+    await confirmEmail(page, language);
+    await expect(modal(page)).toHaveCount(0);
+    await expect(
+      page.getByText(labels.groupInvitationEmailAccepted, { exact: true }),
+    ).toBeVisible();
+    expect(state!.emailRequests).toHaveLength(1);
+    expect(state!.emailRequests[0]).toMatchObject({
+      recipient: "member@example.test",
+      language: "es",
+    });
+    expect(state!.emailCalls()).toBe(1);
+    expect(JSON.stringify(state!.emailMessages[0])).toContain(
+      "https://budget.example.test/#join=",
+    );
+    expect(
+      await state!.query(
+        "SELECT to_jsonb(count(*)) FROM eb_private.instance_invitation_emails;",
+      ),
+    ).toBe(1);
+    await checkEmailPrivacy(page);
+    await page.reload();
+    await expect(
+      page.getByText(labels.groupInvitationEmailAccepted, { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", {
+        name: labels.groupInvitationSendEmail,
+        exact: true,
+      }),
+    ).toHaveCount(0);
+    await checkEmail(page, language);
+    await expect.poll(() => state!.emailReads()).toBe(1);
+    expect(state!.emailCalls()).toBe(1);
+    expect(state!.emailRequests).toHaveLength(1);
+    const history = page.getByRole("region", {
+      name: labels.groupInvitationEmailHistory,
+      exact: true,
+    });
+    await history.scrollIntoViewIfNeeded();
+    await expect(
+      history.getByText(labels.groupInvitationEmailAccepted, { exact: true }),
+    ).toBeInViewport();
+    await page.screenshot({
+      path: info.outputPath(`email-${language}-recovery.png`),
+      fullPage: true,
+    });
+  });
+}
+for (const loss of ["reserve", "finish", "browser"] as const) {
+  test(`lost email ${loss} response recovers only by reading the original`, async ({
+    page,
+  }) => {
+    const { labels } = await start(page);
+    await issue(page);
+    state!.loseNextEmailReply(loss);
+    await emailForm(page);
+    await confirmEmail(page);
+    await expect.poll(() => state!.emailResults.length).toBe(1);
+    await expect(
+      modal(page).getByRole("button", { name: labels.close, exact: true }),
+    ).toBeEnabled();
+    await modal(page)
+      .getByRole("button", { name: labels.close, exact: true })
+      .click();
+    await expect(
+      page.getByText(labels.groupInvitationEmailUnknown, { exact: true }),
+    ).toBeVisible();
+    await page.reload();
+    await expect(
+      page.getByRole("region", {
+        name: labels.groupInvitationEmailHistory,
+        exact: true,
+      }),
+    ).toBeVisible();
+    await checkEmail(page);
+    await expect(
+      page.getByText(
+        loss === "reserve"
+          ? labels.groupInvitationEmailAttempting
+          : labels.groupInvitationEmailAccepted,
+        { exact: true },
+      ),
+    ).toBeVisible();
+    expect(state!.emailCalls()).toBe(loss === "reserve" ? 0 : 1);
+    expect(state!.emailRequests).toHaveLength(1);
+    expect(state!.emailReads()).toBe(1);
+    await checkEmailPrivacy(page);
+  });
+}
+for (const outcome of ["rejected", "unknown"] as const) {
+  test(`email provider ${outcome} remains distinct and is never retried by original checks`, async ({
+    page,
+  }) => {
+    const { labels } = await start(page);
+    await issue(page);
+    state!.setEmailOutcome(outcome);
+    await emailForm(page);
+    await confirmEmail(page);
+    await expect(modal(page)).toHaveCount(0);
+    const text =
+      outcome === "rejected"
+        ? labels.groupInvitationEmailRejected
+        : labels.groupInvitationEmailUnknown;
+    await expect(page.getByText(text, { exact: true })).toBeVisible();
+    await checkEmail(page);
+    await expect.poll(() => state!.emailReads()).toBe(1);
+    await expect(page.getByText(text, { exact: true })).toBeVisible();
+    expect(state!.emailCalls()).toBe(1);
+    expect(state!.emailRequests).toHaveLength(1);
+  });
+}
+test("an absent email original after interruption does not create a replacement send", async ({
+  page,
+}) => {
+  const { labels } = await start(page);
+  await issue(page);
+  state!.loseNextEmailReply("before");
+  await emailForm(page);
+  await confirmEmail(page);
+  await expect.poll(() => state!.emailRequests.length).toBe(1);
+  await expect(
+    modal(page).getByRole("button", { name: labels.close, exact: true }),
+  ).toBeEnabled();
+  await modal(page)
+    .getByRole("button", { name: labels.close, exact: true })
+    .click();
+  await page.reload();
+  await checkEmail(page);
+  await expect(
+    page.getByText(labels.groupInvitationEmailAbsent, { exact: true }),
+  ).toBeVisible();
+  expect(state!.emailCalls()).toBe(0);
+  expect(state!.emailReads()).toBe(1);
+  expect(state!.emailRequests).toHaveLength(1);
+  expect(state!.invitationCommands).toHaveLength(1);
+});
+test("copying stays available when email delivery is not configured", async ({
+  page,
+}) => {
+  const { labels } = await start(page);
+  await issue(page);
+  state!.setEmailConfigured(false);
+  await emailForm(page);
+  await confirmEmail(page);
+  await expect.poll(() => state!.emailRequests.length).toBe(1);
+  await expect(
+    modal(page).getByRole("button", { name: labels.close, exact: true }),
+  ).toBeEnabled();
+  await modal(page)
+    .getByRole("button", { name: labels.close, exact: true })
+    .click();
+  const link = await copiedLink(page);
+  expect(parseHostedInvitationLink(link).connection).toEqual(
+    admissionConnection,
+  );
+  expect(state!.emailCalls()).toBe(0);
+  expect(state!.invitationCommands).toHaveLength(1);
+});
+test("role loss during delivery clears the form and later recovery reads the original committed fact", async ({
+  page,
+}) => {
+  const { labels, origin } = await start(page);
+  await issue(page);
+  const held = state!.holdEmailProvider();
+  await emailForm(page);
+  await confirmEmail(page);
+  await held.started;
+  await state!.query(
+    `UPDATE public.instance_members SET role='member' WHERE user_id='${id(1)}';SELECT 'null'::jsonb;`,
+  );
+  await page.goto(origin);
+  await expect(
+    page.getByRole("button", { name: "Synthetic original", exact: true }),
+  ).toBeVisible();
+  held.release();
+  await expect.poll(() => state!.emailResults.length).toBe(1);
+  expect(state!.emailResults[0]).toMatchObject({
+    status: 200,
+    body: { state: "accepted" },
+  });
+  await state!.query(
+    `UPDATE public.instance_members SET role='administrator' WHERE user_id='${id(1)}';SELECT 'null'::jsonb;`,
+  );
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Synthetic original", exact: true }),
+  ).toBeVisible();
+  await navigate(page, labels.groupInvitationsTitle);
+  await checkEmail(page);
+  await expect(
+    page.getByText(labels.groupInvitationEmailAccepted, { exact: true }),
+  ).toBeVisible();
+  expect(state!.emailCalls()).toBe(1);
+  expect(state!.emailRequests).toHaveLength(1);
+  await checkEmailPrivacy(page);
+});
+test("a confirmed email with failed browser persistence retries saving without another provider call", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    window.syntheticFailEmailReceipt = true;
+    const set = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (
+        window.syntheticFailEmailReceipt &&
+        key.startsWith("essential-budget:instance-invitation-email:") &&
+        key.includes(":accepted:")
+      )
+        throw new Error("Synthetic storage quota");
+      set.call(this, key, value);
+    };
+  });
+  const { labels } = await start(page);
+  await issue(page);
+  await emailForm(page);
+  await confirmEmail(page);
+  await expect(modal(page)).toHaveCount(0);
+  await expect(
+    page.getByText(labels.groupInvitationEmailAccepted, { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(labels.groupInvitationEmailSaveError, { exact: true }),
+  ).toBeVisible();
+  await page.evaluate(() => {
+    window.syntheticFailEmailReceipt = false;
+  });
+  await checkEmail(page);
+  await expect(
+    page.getByText(labels.groupInvitationEmailSaveError, { exact: true }),
+  ).toHaveCount(0);
+  expect(state!.emailReads()).toBe(0);
+  expect(state!.emailCalls()).toBe(1);
+  expect(state!.emailRequests).toHaveLength(1);
+  await checkEmailPrivacy(page);
+});
+
+test("an oversized email recipient is rejected without truncating it into another address", async ({
+  page,
+}) => {
+  const { labels } = await start(page);
+  await issue(page);
+  await emailForm(page);
+  const canonical =
+    "x".repeat(64) +
+    "@" +
+    "y".repeat(63) +
+    "." +
+    "z".repeat(63) +
+    "." +
+    "q".repeat(56) +
+    ".test";
+  expect(canonical.length).toBe(254);
+  const input = modal(page).getByRole("textbox", {
+    name: labels.groupInvitationEmailRecipient,
+    exact: true,
+  });
+  await input.fill(canonical + "x");
+  await expect(input).toHaveValue(canonical + "x");
+  await expect(
+    modal(page).getByRole("button", {
+      name: labels.groupInvitationSendEmail,
+      exact: true,
+    }),
+  ).toBeDisabled();
+  expect(state!.emailRequests).toHaveLength(0);
+  await input.fill(canonical);
+  await confirmEmail(page);
+  await expect(modal(page)).toHaveCount(0);
+  expect(state!.emailRequests[0]?.recipient).toBe(canonical);
+  expect(state!.emailCalls()).toBe(1);
 });

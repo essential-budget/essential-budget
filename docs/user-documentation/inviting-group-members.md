@@ -22,6 +22,19 @@ request available. Choose **Check original result** to check the same request ag
 the result may confirm that an invitation exists even though its original link can no longer be copied.
 If saved actions cannot be checked, use **Check saved actions** before making another change.
 
+If email delivery is configured for your group, choose **Send invitation email** while the link is
+still available. Enter one recipient address, choose **Email language**, review the private-link
+notice, and confirm **Send invitation email**. You can always use copied delivery instead.
+
+**Invitation emails** keeps each original attempt available. **Check original result** checks that
+attempt and never sends another email. Provider acceptance does not guarantee inbox delivery or mean
+that the person joined. A rejected, unconfirmed or still-running attempt has its own message. Check
+an uncertain attempt before deciding whether to send another email, to avoid duplicates.
+
+If the app confirms a result but cannot save it in this browser, keep the page open and choose
+**Check original result** to try saving it again. After reloading, you can check saved attempts, but the
+app cannot recreate an invitation link that is no longer available.
+
 ## Invitar a alguien a tu grupo
 
 Como administrador del grupo, abre el menú y elige **Invitaciones al grupo**. Selecciona
@@ -47,3 +60,18 @@ solicitud original. Elige **Comprobar resultado original** para consultarla de n
 recargar, el resultado puede confirmar que existe una invitación aunque su enlace original ya no
 se pueda copiar. Si no se pueden comprobar las acciones guardadas, usa **Comprobar acciones
 guardadas** antes de hacer otro cambio.
+
+Si el correo está configurado para tu grupo, elige **Enviar invitación por correo** mientras el enlace
+siga disponible. Escribe una dirección, elige **Idioma del correo**, revisa el aviso sobre el enlace
+privado y confirma **Enviar invitación por correo**. También puedes compartir el enlace copiado.
+
+**Correos de invitación** conserva cada intento original. **Comprobar resultado original** consulta ese
+intento y nunca envía otro correo. La aceptación del proveedor no garantiza la entrega en la bandeja de
+entrada ni significa que la persona se haya unido. Los intentos rechazados, sin confirmar o todavía en
+curso muestran mensajes distintos. Consulta un intento incierto antes de decidir si quieres volver a
+enviar, para evitar duplicados.
+
+Si la aplicación confirma un resultado pero no puede guardarlo en este navegador, mantén la página
+abierta y elige **Comprobar resultado original** para intentar guardarlo de nuevo. Después de recargar,
+puedes consultar los intentos guardados, pero la aplicación no puede recrear un enlace que ya no esté
+disponible.

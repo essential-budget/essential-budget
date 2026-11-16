@@ -7,6 +7,9 @@ import {
   instanceInvitationCommandSchema,
   instanceInvitationReceiptSchema,
   instanceInvitationTokenDigest,
+  instanceInvitationEmailRequestSchema,
+  instanceInvitationEmailIntentSchema,
+  instanceInvitationEmailReceiptSchema,
   platformError,
   type DataTransport,
   type InstanceInvitationItem,
@@ -15,10 +18,11 @@ import {
   joinId as id,
   joinMemoryStorage,
   joinConnection,
+  joinResponse,
 } from "./group-join-fixture.js";
 
 export { joinConnection as invitationConnection } from "./group-join-fixture.js";
-export function groupInvitationsFixture() {
+export function groupInvitationsFixture(options: { email?: boolean } = {}) {
   const memory = joinMemoryStorage(),
     lifetime = new AbortController(),
     scope = createAdapterScope();
@@ -136,6 +140,77 @@ export function groupInvitationsFixture() {
       token: raw,
       tokenDigest: instanceInvitationTokenDigest(raw),
     }));
+  const emailRequests: ReturnType<
+      typeof instanceInvitationEmailRequestSchema.parse
+    >[] = [],
+    emailReads: ReturnType<typeof instanceInvitationEmailIntentSchema.parse>[] =
+      [],
+    emailReceipts = new Map<
+      string,
+      ReturnType<typeof instanceInvitationEmailReceiptSchema.parse>
+    >();
+  const emailServer: {
+    outcome: "accepted" | "rejected" | "unknown" | "attempting";
+    lost: boolean;
+    absent: boolean;
+  } = { outcome: "accepted", lost: false, absent: false };
+  const emailFetch = vi.fn(async (url: string, init: RequestInit) => {
+    const body: unknown = JSON.parse(String(init.body));
+    if (url.endsWith("/functions/v1/instance-invitation-email")) {
+      const request = instanceInvitationEmailRequestSchema.parse(body);
+      emailRequests.push(request);
+      const now = new Date().toISOString();
+      const receipt = instanceInvitationEmailReceiptSchema.parse({
+        command: request.command,
+        requestId: request.requestId,
+        invitationId: request.invitationId,
+        expectedVersion: request.expectedVersion,
+        recipient: request.recipient,
+        language: request.language,
+        actorId: context.userId,
+        instanceId: context.instanceId,
+        state: emailServer.outcome,
+        attemptedAt: now,
+        completedAt: emailServer.outcome === "attempting" ? null : now,
+      });
+      emailReceipts.set(request.requestId, receipt);
+      if (emailServer.lost) {
+        emailServer.lost = false;
+        throw new Error("Synthetic lost email reply");
+      }
+      return joinResponse(url, receipt);
+    }
+    if (
+      !url.endsWith("/rest/v1/rpc/fn_instance_invitation_email_read") ||
+      !body ||
+      typeof body !== "object" ||
+      !("request" in body)
+    )
+      throw new Error("Unexpected synthetic email read");
+    const intent = instanceInvitationEmailIntentSchema.parse(body.request);
+    emailReads.push(intent);
+    return joinResponse(
+      url,
+      emailServer.absent ? null : (emailReceipts.get(intent.requestId) ?? null),
+    );
+  });
+  const emailSessionId = id(20),
+    emailOrigin = `https://${joinConnection.projectReference}.supabase.co`;
+  const emailToken =
+    "e30." +
+    btoa(
+      JSON.stringify({
+        sub: context.userId,
+        session_id: emailSessionId,
+        role: "authenticated",
+        iss: emailOrigin + "/auth/v1",
+        aud: "authenticated",
+      }),
+    )
+      .replaceAll("=", "")
+      .replaceAll("+", "-")
+      .replaceAll("/", "_") +
+    ".synthetic";
   const owners: ReturnType<typeof createBrowserInstanceInvitationSession>[] =
       [],
     invalidated = vi.fn();
@@ -154,6 +229,20 @@ export function groupInvitationsFixture() {
         },
       },
       invalidated,
+      ...(options.email
+        ? {
+            email: {
+              connection: joinConnection,
+              sessionId: emailSessionId,
+              credentials: async () => ({
+                userId: context.userId,
+                accessToken: emailToken,
+              }),
+              fetch: emailFetch,
+              now: () => new Date().toISOString(),
+            },
+          }
+        : {}),
     });
     owners.push(owner);
     return owner;
@@ -161,6 +250,11 @@ export function groupInvitationsFixture() {
   const owner = create();
   return {
     ...memory,
+    emailRequests,
+    emailReads,
+    emailReceipts,
+    emailServer,
+    emailFetch,
     owner,
     create,
     raw,

@@ -1,5 +1,81 @@
 # Resolved defects
 
+## D1890: Email language test clicks the select keyboard target beneath visible text
+
+Found 2026-11-15 after the full repeated static graph and all 263 components pass.
+The focused Chromium journey resolves the correct accessible button, but its click
+is intercepted by Ionic's select-text sibling until the unchanged 45-second bound.
+No email is sent; the remaining three focus and all regression cases do not run.
+Preserve the original specification, trace and browser-focus-confirmed.log. The
+installed Ionic implementation handles pointer clicks at its host and gives its
+internal button keyboard focus. Test the visible text for pointer selection and
+the accessible button for Space activation, preserving actual option selection,
+delivery assertions and deadlines. No application correction is inferred.
+
+The first pointer correction fails strict matching because the hidden option and
+visible selected text both contain English. Preserve browser-focus-accessible.log
+and its trace. The refined pointer locator explicitly selects the visible text;
+keyboard selection remains required. No runtime source changes for either locator.
+
+Resolution, 2026-11-15: Pointer selection targets the visible selected text, and Space activation uses the accessible internal button. Hidden option text is excluded explicitly. Both engines pass actual pointer and keyboard option changes with the original deadline and delivery assertions. No runtime select implementation was changed. Original evidence is retained under `.local/instance-invitation-email-ui/`.
+
+## D1888: Native email length limit can silently change a pasted recipient
+
+Found 2026-11-15 during UI review. The new recipient input sets maxlength=254 while
+the shared schema already validates the normalized address length. Isolated native
+input controls in Chromium and WebKit each truncate a synthetic 255-character
+address to a different 254-character address, changing the final domain character.
+This establishes native input behavior; the actual mounted PWA control is next.
+Preserve the dialog and recipient-length-probe.json. Require the UI to retain the
+original pasted value and disable sending oversized input, then permit the exact
+254-character boundary. Do not weaken the shared recipient schema or silently
+modify an address to make it fit.
+
+The unchanged mounted Chromium control also fails: the supplied final .testx becomes
+.test before submission. Preserve its trace, screenshot and recipient-length-control.log.
+Remove the native truncation, retain the strict schema and add translated validation
+feedback. The same boundary case must pass in the actual PWA on both engines.
+
+Resolution, 2026-11-15: The native maxlength is removed while strict schema validation and translated feedback remain. Both actual browser engines preserve the 255-character input and disable sending, then send the exact valid 254-character address. The original native probes and failing mounted control remain retained. Original evidence is retained under `.local/instance-invitation-email-ui/`.
+
+## D1887: Browser email language test expects the wrong native Ionic role
+
+Found 2026-11-15 after all seventeen static/build tasks and 263 components pass.
+The first Chromium email journey times out before sending while looking for an
+Email language combobox. The retained trace shows Ionic renders a button labeled
+Email language, English with a dialog popup. No provider request has occurred. The
+other three focused journeys and subsequent regression stage do not run. Preserve
+the original specification, trace, screenshots and browser-focus-initial.log. Use
+the actual accessible button role and full current label; retain the language
+change, delivery assertions and original 45-second test bound.
+
+Resolution, 2026-11-15: The actual accessible Ionic button label and visible text are used. Both engines pass English/Spanish consent, language selection, delivery and original recovery within the original deadline. D1890 separately preserves the subsequent pointer-target corrections. Original evidence is retained under `.local/instance-invitation-email-ui/`.
+
+## D1886: Email action disabled state is not an exact boolean
+
+Found 2026-11-15 after the public-export correction. All 27 focused component
+cases pass, then web type checking rejects the new email button disabled property:
+its optional recovery snapshot produces boolean or undefined under exact optional
+property types. Preserve the original panel and types-exported.log. Use an explicit
+false fallback for the absent capability snapshot, retaining the busy/recovery
+checks. The subsequent unit stage has not executed in this stopped graph.
+
+Resolution, 2026-11-15: The optional recovery state now explicitly falls back to false. Strict consumer typing and all static tasks pass without weakening exact optional types. Original evidence is retained under `.local/instance-invitation-email-ui/`.
+
+## D1885: Mounted email dialog imports schemas absent from the public platform boundary
+
+Found 2026-11-15 during the initial email UI graph. All thirteen new email component
+cases fail when opening the dialog because instanceInvitationEmailChoiceSchema is
+undefined through the public platform export. The fourteen existing invitation
+cases pass. The new component fixture also consumes the request, intent and receipt
+schemas through that boundary, but those paths have not executed past the dialog
+failure. Preserve original imports, platform exports and components-initial.log.
+Expose the already validated core contracts through the established feature-facing
+platform entry; do not add private package imports or duplicate schemas. Type and
+unit stages after the failed component gate remain unexecuted.
+
+Resolution, 2026-11-15: The public platform boundary now exports the existing strict email contracts. All thirteen new email component cases and the complete 263-case component graph pass. No private feature import or duplicate schema was added. Original evidence is retained under `.local/instance-invitation-email-ui/`.
+
 ## D1884: Email composition fixture changes its own credential issuer
 
 Found 2026-11-15 in the first composition graph: 82 units and 90 of 91 focused

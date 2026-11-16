@@ -11,11 +11,14 @@ import {
   type BrowserInstanceInvitationSession,
   type HostedConnection,
   type InstanceInvitationItem,
+  type InstanceInvitationEmailChoice,
   type InvitationClipboard,
 } from "@essential-budget/platform";
 import { StandardModalLayout } from "./StandardModalLayout.js";
 import { useApiRequest } from "./useApiRequest.js";
 import { useLocaleSession } from "./LocaleProvider.js";
+import { GroupInvitationEmailDialog } from "./GroupInvitationEmailDialog.js";
+import { GroupInvitationEmailHistory } from "./GroupInvitationEmailHistory.js";
 import { GroupInvitationLinkDialog } from "./GroupInvitationLinkDialog.js";
 import "./Sharing.scss";
 import "./GroupInvitations.scss";
@@ -92,11 +95,19 @@ export function GroupInvitationsPanel({
 function CurrentInvitations({ scope }: { scope: Scope }) {
   const { owner, lifetime, delivery } = scope;
   const state = useSyncExternalStore(owner.subscribe, owner.getSnapshot);
+  const emailState = useSyncExternalStore(
+    (listener) => owner.email?.subscribe(listener) ?? (() => {}),
+    () => owner.email?.getSnapshot() ?? null,
+  );
   const { t } = useTranslation(),
     { session, preferences } = useLocaleSession();
   const { requestOrThrow } = useApiRequest();
   const [choice, setChoice] = useState<Choice | null>(null);
   const [linkRequest, setLinkRequest] = useState<string | null>(null);
+  const [emailChoice, setEmailChoice] = useState<Pick<
+    InstanceInvitationEmailChoice,
+    "issueRequestId" | "requestId"
+  > | null>(null);
   const [now, setNow] = useState(() => new Date().toISOString());
   const [busy, setBusy] = useState(false),
     operation = useRef(false);
@@ -109,7 +120,7 @@ function CurrentInvitations({ scope }: { scope: Scope }) {
     return () => clearInterval(timer);
   }, [owner]);
   const rows = state.invitations?.items ?? [];
-  const waiting = busy || state.busy;
+  const waiting = busy || state.busy || (emailState?.busy ?? false);
   const canWrite = state.status === "ready" && !waiting && !state.recoveryError;
   const changed =
     choice?.kind === "revoke" &&
@@ -141,6 +152,12 @@ function CurrentInvitations({ scope }: { scope: Scope }) {
   useEffect(() => {
     if (!selectedLink) setLinkRequest(null);
   }, [selectedLink]);
+  const selectedEmail = available.find(
+    (outcome) => outcome.requestId === emailChoice?.issueRequestId,
+  );
+  useEffect(() => {
+    if (!selectedEmail) setEmailChoice(null);
+  }, [selectedEmail]);
   const format = (value: string) =>
     DateUtils.formatDateTime(value, preferences.formatLocale, session.timeZone);
   async function run(action: () => Promise<unknown>, signal = lifetime.signal) {
@@ -306,12 +323,32 @@ function CurrentInvitations({ scope }: { scope: Scope }) {
               {status === "pending" && (
                 <>
                   {outcome ? (
-                    <IonButton
-                      disabled={waiting}
-                      onClick={() => setLinkRequest(outcome.requestId)}
-                    >
-                      {t("groupInvitationViewLink")}
-                    </IonButton>
+                    <>
+                      <IonButton
+                        disabled={waiting}
+                        onClick={() => setLinkRequest(outcome.requestId)}
+                      >
+                        {t("groupInvitationViewLink")}
+                      </IonButton>
+                      {owner.email && (
+                        <IonButton
+                          fill="outline"
+                          disabled={
+                            waiting || (emailState?.recoveryError ?? false)
+                          }
+                          onClick={() => {
+                            if (waiting || operation.current) return;
+                            setFailure(null);
+                            setEmailChoice({
+                              issueRequestId: outcome.requestId,
+                              requestId: crypto.randomUUID(),
+                            });
+                          }}
+                        >
+                          {t("groupInvitationSendEmail")}
+                        </IonButton>
+                      )}
+                    </>
                   ) : (
                     <p>{t("groupInvitationLinkUnavailable")}</p>
                   )}
@@ -353,6 +390,35 @@ function CurrentInvitations({ scope }: { scope: Scope }) {
         >
           {t("groupInvitationsLoadMore")}
         </IonButton>
+      )}
+      {emailState && owner.email && (
+        <GroupInvitationEmailHistory
+          state={emailState}
+          busy={waiting}
+          onRecover={() => {
+            void run(async () => {
+              owner.email?.recover();
+            }).catch(() => {});
+          }}
+          onCheck={(requestId) => {
+            void run(() =>
+              owner.email!.checkOriginal(requestId, {
+                signal: lifetime.signal,
+              }),
+            ).catch(() => {});
+          }}
+        />
+      )}
+      {emailChoice && selectedEmail && owner.email && (
+        <GroupInvitationEmailDialog
+          key={emailChoice.requestId}
+          choice={emailChoice}
+          busy={waiting}
+          onClose={() => setEmailChoice(null)}
+          onSend={(value, signal) =>
+            run(() => owner.email!.send(value, { signal }), signal)
+          }
+        />
       )}
       {choice && (
         <StandardModalLayout

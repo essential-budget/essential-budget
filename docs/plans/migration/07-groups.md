@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [mounted invitation email controls](evidence/07.1-instance-invitation-email-ui.md) now provide
+explicit English/Spanish consent, current-link delivery and original-result recovery without another
+send. **56 Chromium/WebKit journeys** use disposable SQL and synthetic Auth/provider effects;
+**263 components/34 files**, **3,139 platform cases/204 files**, **4,647 units/311 files** and all
+**337 pure files at per-file four-metric 100%** pass, with seventeen static/build tasks and twenty
+mutation smoke journeys. Frontend advances to **0.0.147**; hosted **0193**, local **0188** and backup
+content 3 remain unchanged. D1885-D1888 and D1890 close with original failures retained; D1889/D1891
+retain their unconfirmed runtime causes. Phase 07.1 remains active for member reset, management-authority
+owner recovery and Personal/Shared. Guided email configuration and managed delivery remain pending;
+hosted validation stays explicitly deferred. No whole acceptance row advances.
+
 The [administrator email composition](evidence/07.1-instance-invitation-email-composition.md) now binds
 explicit delivery to current owned invitation material and the captured Auth session. Route, role and
 session retirement close both invitation and email owners; original recovery survives without raw
@@ -604,8 +615,9 @@ retained sharing UI. No whole acceptance row advances; GCP/desktop remain nonblo
 Status: In progress for website/PWA **07.1 sharing and identity lifecycle**. Accepted-member
 reads/commands, pending invitation issuance/role/binding/cancellation, recipient consent/private
 blocking, durable recovery, browser composition and retained sharing/notification/join UI are verified
-within their individual local evidence scopes. Administrator invitation controls and copied delivery are locally verified. Optional email,
-Personal/Shared transitions, reset/recovery and managed join proof remain. Existing identity, first-owner and membership
+within their individual local evidence scopes. Administrator invitation controls, copied delivery and configured email consent/recovery are locally
+verified. Guided email configuration, Personal/Shared transitions, reset/recovery and managed join
+proof remain. Existing identity, first-owner and membership
 guards are the foundation. Broader phases 02-06 acceptance, native provisioning and later hosted/release
 gates retain their pending scopes. GCP/deferred desktop do not block website continuation. No complete
 Phase 07 or sharing/identity acceptance pass is claimed.

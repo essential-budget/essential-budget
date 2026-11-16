@@ -1,5 +1,39 @@
 # Open defects
 
+## D1891: Role-loss browser test opens the menu before restored group readiness
+
+Found 2026-11-15 after 23 regression journeys pass. The Chromium role-loss case
+confirms the held provider result, restores administrator membership and reloads,
+then times out finding Group invitations in the menu. The trace clicks Menu about
+164 milliseconds after reload begins; the final screenshot has no menu. Unlike
+initial setup, this second navigation waits only for a header button, not the
+loaded budget. Preserve browser-rest-visible.log, trace, screenshot and original
+specification. The application cause is unconfirmed. Add the existing loaded-budget
+readiness assertion before the single menu click, retaining role-loss, committed
+result, original-only read assertions and the unchanged 45-second deadline. The
+remaining 28 regression cases were not run; the separate four email focus cases pass.
+
+With the loaded-budget assertion before the single click, both engines pass the exact
+role-loss/recovery journey within the original deadline. All 56 distinct PWA cases pass
+in the final focused and remaining graphs. This improves fixture readiness; it does
+not establish the original application cause. Keep this finding and original trace.
+
+## D1889: Component email form does not reopen immediately after successful send
+
+Found 2026-11-15 in the reviewed static graph. All but one of 263 component cases
+pass; the authority-loss test finds no dialog after its second Send invitation
+email click. Its captured DOM shows an accepted receipt and the invitation send
+control. The original focused and full component runs passed. Preserve the
+unchanged component source and static-browser-reviewed.log. The original cause is
+unconfirmed. Repeat the exact case unchanged before altering runtime or fixture;
+retain deadlines and distinguish nonreproduction from a causal fix. Browser stages
+following this failed static graph have not executed.
+
+Three isolated repetitions of the exact authority-loss case pass with unchanged
+source, fixture, assertions and deadline. The cause remains unconfirmed; no runtime
+fix is claimed. Preserve all three component-reopen-control logs and the original
+full-run failure. The following complete static graph passes all seventeen tasks and all 263 components. The original application cause remains unconfirmed; this finding stays open.
+
 ## D1856: Legacy browser Auth regressions fail against the committed Home UI
 
 The current branch and a clean isolated checkout of committed base `57f94b63` each pass five of ten

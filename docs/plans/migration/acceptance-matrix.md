@@ -1,5 +1,16 @@
 # Acceptance and evidence matrix
 
+The [mounted invitation email controls](evidence/07.1-instance-invitation-email-ui.md) now provide
+explicit English/Spanish consent, current-link delivery and original-result recovery without another
+send. **56 Chromium/WebKit journeys** use disposable SQL and synthetic Auth/provider effects;
+**263 components/34 files**, **3,139 platform cases/204 files**, **4,647 units/311 files** and all
+**337 pure files at per-file four-metric 100%** pass, with seventeen static/build tasks and twenty
+mutation smoke journeys. Frontend advances to **0.0.147**; hosted **0193**, local **0188** and backup
+content 3 remain unchanged. D1885-D1888 and D1890 close with original failures retained; D1889/D1891
+retain their unconfirmed runtime causes. Phase 07.1 remains active for member reset, management-authority
+owner recovery and Personal/Shared. Guided email configuration and managed delivery remain pending;
+hosted validation stays explicitly deferred. No whole acceptance row advances.
+
 The [administrator email composition](evidence/07.1-instance-invitation-email-composition.md) now binds
 explicit delivery to current owned invitation material and the captured Auth session. Route, role and
 session retirement close both invitation and email owners; original recovery survives without raw

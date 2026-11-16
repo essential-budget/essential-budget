@@ -1084,3 +1084,11 @@ export {
   type InstanceAdmissionSession,
 } from "./instance-admission-session.js";
 export { parseInstanceAdmissionRequest } from "@essential-budget/core";
+
+export {
+  instanceInvitationEmailChoiceSchema,
+  type InstanceInvitationEmailChoice,
+  instanceInvitationEmailRequestSchema,
+  instanceInvitationEmailIntentSchema,
+  instanceInvitationEmailReceiptSchema,
+} from "@essential-budget/core/instance-invitation-email";

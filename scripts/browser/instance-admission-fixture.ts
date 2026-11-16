@@ -5,6 +5,14 @@ import { z } from "zod";
 import type { Page } from "@playwright/test";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { createInstanceAdmissionHandler } from "../../packages/platform/src/server/instance-admission-handler.js";
+import {
+  createInstanceInvitationEmailHandler,
+  unavailableInstanceInvitationEmailHandler,
+} from "../../packages/platform/src/server/instance-invitation-email-handler.js";
+import {
+  parseInstanceInvitationEmailRequest,
+  instanceInvitationEmailReceiptSchema,
+} from "../../packages/core/src/instance-invitation-email.js";
 import { instanceInvitationTokenDigest } from "../../packages/platform/src/instance-invitation-digest.js";
 import {
   parseInstanceAdmissionRequest,
@@ -56,6 +64,7 @@ const publicNames = z.enum([
   "fn_invitation_blocks_read",
   "fn_instance_invitations_read",
   "fn_instance_invitation_mutate",
+  "fn_instance_invitation_email_read",
 ]);
 type Identity = { userId: string; sessionId: string };
 function response(url: string, body: unknown, status = 200) {
@@ -113,6 +122,22 @@ export async function createAdmissionBrowserFixture() {
     loseLogout = false,
     loseInvitation = false,
     bootstrapReads = 0;
+  const emailRequests: ReturnType<
+      typeof parseInstanceInvitationEmailRequest
+    >[] = [],
+    emailMessages: unknown[] = [],
+    emailResults: { status: number; body: unknown }[] = [];
+  const activeEmail = new Set<Promise<Response>>();
+  let emailCalls = 0,
+    emailReads = 0,
+    emailConfigured = true;
+  let emailOutcome: "accepted" | "rejected" | "unknown" = "accepted";
+  let emailLoss: "reserve" | "finish" | "browser" | "before" | null = null;
+  let emailHold: {
+    entered(): void;
+    waiting: Promise<void>;
+    release(): void;
+  } | null = null;
   const claims = (identity: Identity) =>
     `SET LOCAL ROLE authenticated;SELECT set_config('request.jwt.claims',${json(
       {
@@ -133,6 +158,8 @@ export async function createAdmissionBrowserFixture() {
       "fn_instance_invitation_enroll",
       "fn_instance_invitation_admit",
       "fn_instance_admission_identity",
+      "fn_instance_invitation_email_reserve",
+      "fn_instance_invitation_email_finish",
     ]);
     assert.ok(allowed.has(name));
     const args = name === "fn_session_bootstrap" ? "" : json(value);
@@ -213,7 +240,118 @@ export async function createAdmissionBrowserFixture() {
       }
     },
   });
+  const emailHandler = createInstanceInvitationEmailHandler(
+    {
+      service: config,
+      connection: browserConnection,
+      appOrigin: "https://budget.example.test",
+      provider: {
+        provider: "resend",
+        sender: "sender@example.test",
+        apiKey: "re_synthetic",
+        timeoutMs: 10000,
+      },
+    },
+    {
+      now: Date.now,
+      async fetch(url, init) {
+        let deliberateFailure = false;
+        try {
+          assert.equal(init.redirect, "error");
+          if (url === "https://api.resend.com/emails") {
+            assert.equal(
+              new Headers(init.headers).get("Authorization"),
+              "Bearer re_synthetic",
+            );
+            emailCalls++;
+            emailMessages.push(JSON.parse(String(init.body)));
+            const held = emailHold;
+            if (held) {
+              held.entered();
+              await held.waiting;
+              if (emailHold === held) emailHold = null;
+            }
+            if (emailOutcome === "unknown") {
+              deliberateFailure = true;
+              throw new Error("Synthetic lost provider response");
+            }
+            return emailOutcome === "rejected"
+              ? response(
+                  url,
+                  { name: "validation_error", message: "Synthetic rejection" },
+                  400,
+                )
+              : response(url, { id: randomUUID() });
+          }
+          assert.equal(new URL(url).origin, browserOrigin);
+          const name = new URL(url).pathname.split("/").at(-1)!;
+          assert.ok(
+            [
+              "fn_instance_admission_identity",
+              "fn_instance_invitation_email_reserve",
+              "fn_instance_invitation_email_finish",
+            ].includes(name),
+          );
+          const headers = new Headers(init.headers),
+            personal = name === "fn_instance_admission_identity";
+          assert.equal(
+            headers.get("apikey"),
+            personal ? config.publishableKey : config.secretKey,
+          );
+          if (!personal) assert.equal(headers.get("authorization"), null);
+          const input = z
+            .strictObject({ request: z.unknown() })
+            .parse(JSON.parse(String(init.body))).request;
+          const result = await rpc(
+            name,
+            input,
+            personal ? identity(headers) : null,
+          );
+          if (
+            result.status === 200 &&
+            ((emailLoss === "reserve" && name.endsWith("_reserve")) ||
+              (emailLoss === "finish" && name.endsWith("_finish")))
+          ) {
+            emailLoss = null;
+            deliberateFailure = true;
+            throw new Error("Synthetic lost email transaction response");
+          }
+          return response(url, result.body, result.status);
+        } catch (error) {
+          if (!deliberateFailure)
+            failures.push(error instanceof Error ? error.stack : error);
+          throw error;
+        }
+      },
+    },
+  );
   return {
+    emailRequests,
+    emailMessages,
+    emailResults,
+    emailCalls: () => emailCalls,
+    emailReads: () => emailReads,
+    setEmailOutcome(value: typeof emailOutcome) {
+      emailOutcome = value;
+    },
+    setEmailConfigured(value: boolean) {
+      emailConfigured = value;
+    },
+    loseNextEmailReply(value: "reserve" | "finish" | "browser" | "before") {
+      emailLoss = value;
+    },
+    holdEmailProvider() {
+      assert.equal(emailHold, null);
+      let entered!: () => void, release!: () => void;
+      const started = new Promise<void>((resolve) => {
+          entered = resolve;
+        }),
+        waiting = new Promise<void>((resolve) => {
+          release = resolve;
+        });
+      emailHold = { entered, waiting, release };
+      return { started, release };
+    },
     joins,
     results,
     invitationCommands,
@@ -266,6 +404,42 @@ export async function createAdmissionBrowserFixture() {
             browserConnection.publishableKey,
           );
           requests.push(url.pathname);
+          if (url.pathname === "/functions/v1/instance-invitation-email") {
+            assert.equal(request.headers.get("referer"), null);
+            emailRequests.push(
+              parseInstanceInvitationEmailRequest(await request.clone().json()),
+            );
+            if (!emailConfigured)
+              return unavailableInstanceInvitationEmailHandler(request);
+            if (emailLoss === "before") {
+              emailLoss = null;
+              return response(
+                request.url,
+                { message: "Synthetic request interrupted before reservation" },
+                503,
+              );
+            }
+            const pending = emailHandler(request);
+            activeEmail.add(pending);
+            try {
+              const result = await pending,
+                body: unknown = await result.clone().json();
+              emailResults.push({ status: result.status, body });
+              if (result.status === 200)
+                instanceInvitationEmailReceiptSchema.parse(body);
+              if (result.status === 200 && emailLoss === "browser") {
+                emailLoss = null;
+                return response(
+                  request.url,
+                  { message: "Synthetic lost email browser reply" },
+                  503,
+                );
+              }
+              return result;
+            } finally {
+              activeEmail.delete(pending);
+            }
+          }
           if (url.pathname === "/functions/v1/instance-admission") {
             assert.equal(request.headers.get("referer"), null);
             joins.push(
@@ -341,6 +515,7 @@ export async function createAdmissionBrowserFixture() {
             .strictObject({ request: z.unknown().optional() })
             .parse(await request.json());
           if (name === "fn_session_bootstrap") bootstrapReads += 1;
+          if (name === "fn_instance_invitation_email_read") emailReads += 1;
           if (name === "fn_instance_invitation_mutate")
             invitationCommands.push(body.request);
           const result = await rpc(
@@ -372,6 +547,10 @@ export async function createAdmissionBrowserFixture() {
         'users',(SELECT count(*) FROM auth.users),'members',(SELECT count(*) FROM public.instance_members),
         'budgetAccess',(SELECT count(*) FROM public.budget_access),'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE command='instance-invitation.admit'));`);
     },
-    dispose: () => database.dispose(),
+    async dispose() {
+      emailHold?.release();
+      await Promise.allSettled([...activeEmail]);
+      await database.dispose();
+    },
   };
 }

@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## 07.1 mounted email consent verified; member reset next (2026-11-15)
+
+Based on `3fd82ea7`. The [mounted email dependency](evidence/07.1-instance-invitation-email-ui.md)
+passes 56 unique Chromium/WebKit PWA journeys, 263 components/34 files, 3,139 platform cases/204 files,
+4,647 units/311 files, all 337 pure files at per-file four-metric 100%, seventeen static/build tasks and
+twenty mutation smoke journeys. Inventory is 2,159. Frontend is 0.0.147; hosted 0193, local 0188 and backup
+content 3 are unchanged. D1885-D1888/D1890 close with original controls retained; D1889/D1891 remain
+open for unexplained transient behavior. D1822/D1833/D1856 are unchanged. Next unused: D1892.
+Hosted validation remains explicitly deferred pending secure credential refresh. No actual mail is sent.
+
+**Exact next action:** finish final documentation/source/evidence binding and local commit, then inspect
+and implement the next member-reset contract dependency from identity-bootstrap and Phase 07.1.
+Separate instance administration from budget ownership and management-authority owner recovery. Reuse
+strict portable schemas, protected server Auth boundaries, shared mutation/recovery owners and typed
+English/Spanish UI. Inspect current supported Auth password-update and session-retirement behavior;
+record dated primary sources without confusing upstream source with managed runtime proof. Design exact
+current actor/target authority, temporary credential lifetime, session invalidation, competing requests,
+original-result recovery and lost replies before mounting a reset action. A delayed or retried old
+reset must not overwrite a newer password. Never recover uncertainty by silently repeating a credential
+change. Keep the existing admission boundary unable to update credentials.
+
+The mounted email form uses current retained issuance material, schema validation without native
+recipient truncation, explicit language choice and one newly selected request ID. Original checks
+read only the saved attempt or retry local receipt persistence. Acceptance by a provider is distinct
+from inbox delivery and membership. Raw material disappears on route/session/role retirement and cannot
+be reconstructed after reload. Copied delivery remains available without email. Guided email setup and
+managed delivery remain separate pending work.
+
+Continue management-authority owner recovery and Personal/Shared after member reset, then the remaining
+website/PWA dependencies. Retained encrypted backups stay recoverable after deleting live budgets.
+Website/PWA remains first; GCP and deferred desktop are nonblocking. A verified local commit is a
+continuation point, not a stop.
+
 ## 07.1 administrator email composition verified; mounted consent next (2026-11-15)
 
 Based on `7feec354`. The [composition dependency](evidence/07.1-instance-invitation-email-composition.md)

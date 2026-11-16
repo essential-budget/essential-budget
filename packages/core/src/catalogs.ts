@@ -2,6 +2,38 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  groupInvitationEmailInvalidRecipient:
+    "Enter one valid email address of no more than 254 characters.",
+  groupInvitationSendEmail: "Send invitation email",
+  groupInvitationEmailConsent:
+    "This email contains a single-use invitation link. Send it only to someone you want to join this group.",
+  groupInvitationEmailOptional:
+    "Email delivery must be configured for this group. You can also copy the invitation link.",
+  groupInvitationEmailRecipient: "Recipient email",
+  groupInvitationEmailLanguage: "Email language",
+  groupInvitationEmailEnglish: "English",
+  groupInvitationEmailSpanish: "Spanish",
+  groupInvitationEmailRepeatWarning:
+    "If an earlier delivery was not confirmed, check that attempt before sending again to avoid duplicate email.",
+  groupInvitationEmailHistory: "Invitation emails",
+  groupInvitationEmailHistoryHelp:
+    "Checking an original result never sends another email. Provider acceptance does not confirm inbox delivery or group membership.",
+  groupInvitationEmailTo: "Email to {{recipient}}",
+  groupInvitationEmailSending: "Sending invitation email…",
+  groupInvitationEmailChecking: "Checking the original result…",
+  groupInvitationEmailAttempting:
+    "The original delivery attempt is still in progress. Check its result shortly.",
+  groupInvitationEmailAccepted: "The email provider accepted the message.",
+  groupInvitationEmailRejected: "The email provider rejected the message.",
+  groupInvitationEmailUnknown:
+    "Delivery could not be confirmed. Check the original result before deciding whether to send again.",
+  groupInvitationEmailAbsent:
+    "No original attempt was found. An earlier request may still be finishing. Check again before deciding whether to send another email.",
+  groupInvitationEmailRecoveryError:
+    "This browser could not read or save email recovery information. Check saved actions before sending another email.",
+  groupInvitationEmailSaveError:
+    "The result was confirmed, but this browser could not save it. Keep this page open and check the original result to try saving it again.",
+
   groupInvitationEmailSubject: "Your Essential Budget group invitation",
   groupInvitationEmailIntro:
     "You have been invited to join a group in Essential Budget.",
@@ -1727,6 +1759,38 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  groupInvitationEmailInvalidRecipient:
+    "Escribe una dirección de correo válida de hasta 254 caracteres.",
+  groupInvitationSendEmail: "Enviar invitación por correo",
+  groupInvitationEmailConsent:
+    "Este correo contiene un enlace de invitación de un solo uso. Envíalo solo a alguien que quieras invitar a este grupo.",
+  groupInvitationEmailOptional:
+    "El envío de correo debe estar configurado para este grupo. También puedes copiar el enlace de invitación.",
+  groupInvitationEmailRecipient: "Correo del destinatario",
+  groupInvitationEmailLanguage: "Idioma del correo",
+  groupInvitationEmailEnglish: "Inglés",
+  groupInvitationEmailSpanish: "Español",
+  groupInvitationEmailRepeatWarning:
+    "Si no se confirmó un envío anterior, consulta ese intento antes de volver a enviar para evitar correos duplicados.",
+  groupInvitationEmailHistory: "Correos de invitación",
+  groupInvitationEmailHistoryHelp:
+    "Consultar un resultado original no envía otro correo. La aceptación del proveedor no confirma la entrega en la bandeja de entrada ni la incorporación al grupo.",
+  groupInvitationEmailTo: "Correo para {{recipient}}",
+  groupInvitationEmailSending: "Enviando correo de invitación…",
+  groupInvitationEmailChecking: "Consultando el resultado original…",
+  groupInvitationEmailAttempting:
+    "El intento de envío original sigue en curso. Consulta su resultado en unos momentos.",
+  groupInvitationEmailAccepted: "El proveedor de correo aceptó el mensaje.",
+  groupInvitationEmailRejected: "El proveedor de correo rechazó el mensaje.",
+  groupInvitationEmailUnknown:
+    "No se pudo confirmar el envío. Consulta el resultado original antes de decidir si quieres volver a enviar.",
+  groupInvitationEmailAbsent:
+    "No se encontró el intento original. Puede que una solicitud anterior siga finalizando. Consulta de nuevo antes de decidir si quieres enviar otro correo.",
+  groupInvitationEmailRecoveryError:
+    "Este navegador no pudo leer o guardar la información de recuperación del correo. Revisa las acciones guardadas antes de enviar otro correo.",
+  groupInvitationEmailSaveError:
+    "Se confirmó el resultado, pero este navegador no pudo guardarlo. Mantén esta página abierta y consulta el resultado original para intentar guardarlo de nuevo.",
+
   groupInvitationEmailSubject: "Tu invitación a un grupo de Essential Budget",
   groupInvitationEmailIntro:
     "Te han invitado a unirte a un grupo en Essential Budget.",

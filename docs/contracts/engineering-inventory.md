@@ -1,5 +1,16 @@
 # Engineering inventory
 
+## Mounted invitation email controls in 07.1
+
+Three appended files advance source inventory to 2,159: effectful shared-modal form and outcome-history
+components, and a nonproduction component suite. Existing platform exports expose the strict email
+schemas and inferred choice type; the existing administrator panel composes the optional email facet.
+The disposable browser fixture now runs the real protected handler and SQL reservation/read/finish
+with synthetic provider effects. No provider credential or raw capability enters tracked artifacts.
+All 337 pure files retain per-file four-metric 100% across 4,647 unit cases. Frontend advances to
+0.0.147; schemas and backup content are unchanged. See
+[executed evidence](../plans/migration/evidence/07.1-instance-invitation-email-ui.md).
+
 ## Administrator email composition in 07.1
 
 One appended production-composition integration suite advances source inventory to 2,156. The existing

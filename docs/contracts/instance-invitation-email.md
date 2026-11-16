@@ -2,7 +2,8 @@
 
 Status: portable contracts, atomic hosted reservation/result recovery and configured SMTP/Resend Edge
 orchestration, browser recovery and administrator composition are locally verified in Phase 07.1.
-Mounted send consent, guided email configuration and managed delivery remain pending. Copied invitations remain usable without email.
+Mounted English/Spanish send consent and original-result recovery are also locally verified.
+Guided email configuration and managed delivery remain pending. Copied invitations remain usable without email.
 
 ## Request and recovery
 
@@ -71,8 +72,8 @@ new permission. Provider acceptance remains distinct from inbox delivery or memb
 
 An unfinished attempt reads as unknown after thirty seconds; that read neither rewrites the attempt
 nor reissues its permit. Late completion can still establish the same original result. A lost reserve
-response may therefore remain uncertain without any email having been sent. The later UI must explain
-uncertainty and require a deliberate new delivery decision rather than silently retrying a provider.
+response may therefore remain uncertain without any email having been sent. The mounted UI explains
+uncertainty and requires a deliberate new delivery decision rather than silently retrying a provider.
 Original-result recovery is private to the initiating current administrator and requires exact intent.
 Terminal invitations do not erase historical send evidence.
 
@@ -144,8 +145,7 @@ explicit original checks read saved intent; they never recreate raw material or 
 Close aborts transient work and clears visible state while retaining durable originals. Permanent
 retirement closes admission before notifying observers, preventing reentrant work or late outcomes
 from restoring recipient state. Authority loss retires the capability and notifies its containing
-session. The production administrator capability now owns both lifetimes; translated mounted controls
-remain the next dependency.
+session. The production administrator capability now owns both lifetimes; translated mounted controls now use that capability.
 
 See [executed browser recovery evidence](../plans/migration/evidence/07.1-instance-invitation-email-browser.md).
 
@@ -166,5 +166,24 @@ configuration and effects cannot be replaced by changing caller-owned objects af
 
 The optional email facet exposes snapshots, subscription, saved recovery, explicit send and original
 read. Missing email configuration does not disable copying. Mounted bilingual consent, display states
-and actual PWA email journeys are still required. See
+and actual PWA email journeys are locally verified. See
 [executed composition evidence](../plans/migration/evidence/07.1-instance-invitation-email-composition.md).
+
+## Mounted send consent and original recovery
+
+A currently usable issued invitation with retained material offers Send invitation email. The shared
+modal requires one valid recipient and English/Spanish email language before explicit confirmation.
+It preserves an oversized pasted address and disables sending instead of silently truncating it into
+a different address. Validation remains in the shared strict schema; the UI reports translated errors.
+The form closes when its source invitation changes, expires or is revoked, and with route/session/role
+retirement. The shared modal deadline accommodates the existing bounded send transport.
+
+Invitation emails shows sending/checking, attempting, accepted, rejected, unknown and absent-original
+states separately. Check original result never creates another delivery request. A known receipt whose
+local save failed remains visible and can retry persistence without another provider call. A reloaded
+page can inspect saved originals without retaining or recreating the raw link. Another send is a separate
+explicit decision using current retained material and a new request ID; no recovery action resends.
+
+Actual Chromium/WebKit tests use real disposable SQL and the protected handler with synthetic Auth and
+provider effects. They do not establish managed gateway behavior or actual inbox delivery. See
+[executed UI evidence](../plans/migration/evidence/07.1-instance-invitation-email-ui.md).

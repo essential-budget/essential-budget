@@ -8461,7 +8461,7 @@
   },
   "scripts/browser/instance-admission-fixture.ts": {
     "kind": "fixture",
-    "reason": "Owned disposable SQL and production protected admission behind isolated synthetic Auth and loopback browser gateway"
+    "reason": "Disposable PostgreSQL, protected admission/email handlers and isolated synthetic Auth/provider gateway for PWA identity and original-delivery recovery journeys."
   },
   "scripts/browser/instance-admission.spec.ts": {
     "kind": "test",
@@ -8497,7 +8497,7 @@
   },
   "scripts/browser/instance-invitations.spec.ts": {
     "kind": "fixture",
-    "reason": "Built-PWA administrator invitation journeys using disposable PostgreSQL and isolated synthetic Auth and clipboard effects"
+    "reason": "Built-PWA administrator invitation and email consent/recovery journeys using disposable SQL, synthetic Auth/provider/clipboard effects and actual route/session lifetimes."
   },
   "supabase/migrations/0192_instance_invitation_cursor.sql": {
     "kind": "effect",
@@ -8622,5 +8622,17 @@
   "packages/platform/tests/browser-instance-invitation-email.integration.test.ts": {
     "kind": "test",
     "reason": "Production browser administrator email composition, owned transient material, original recovery and role/session/route retirement verification."
+  },
+  "apps/web/src/GroupInvitationEmailDialog.tsx": {
+    "kind": "effect",
+    "reason": "Explicit translated invitation email consent using shared modal, recipient/language controls and strict core choice validation."
+  },
+  "apps/web/src/GroupInvitationEmailHistory.tsx": {
+    "kind": "effect",
+    "reason": "Translated original-result and persistence display with explicit read-only recovery actions."
+  },
+  "apps/web/tests/group-invitation-email.component.test.tsx": {
+    "kind": "test",
+    "reason": "Bilingual explicit email consent, distinct outcomes, original-only recovery, persistence failure and UI retirement assertions."
   }
 }
