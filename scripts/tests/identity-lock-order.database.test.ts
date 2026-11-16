@@ -80,6 +80,7 @@ describe.each(["local", "hosted"] as const)(
                   "auth.users.tr_auth_users_01_email_lock",
                   "auth.users.tr_auth_users_02_enrollment_lock",
                   "auth.users.tr_auth_users_03_credential_lock",
+                  "public.users.tr_users_02_version_lock",
                   "auth.sessions.tr_auth_sessions_00_lock",
                   "public.user_settings.tr_user_settings_00_lock",
                   "public.notification_preferences.tr_notification_preferences_00_lock",

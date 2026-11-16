@@ -30,6 +30,13 @@ passes the current session and rejects ordinary users setting protected metadata
 [Logout](https://github.com/supabase/auth/blob/4eee58f296d9698a1c2c0ae14d7a0b379c7622d3/internal/models/sessions.go)
 deletes session rows, either all or all except the current session.
 
+The bound [password-grant handler](https://github.com/supabase/auth/blob/4eee58f296d9698a1c2c0ae14d7a0b379c7622d3/internal/api/token.go)
+verifies the password before its session transaction. The
+[token service](https://github.com/supabase/auth/blob/4eee58f296d9698a1c2c0ae14d7a0b379c7622d3/internal/tokens/service.go)
+then creates the session and token. Controlled runtime races must establish the consequences of that
+boundary before the final reset fence relies on session retirement. This source observation alone
+is not a reproduced runtime failure or proof of a safe concurrent reset.
+
 Deleted sessions do not make already issued JWTs cryptographically expire.
 Application access must continue checking live session identity at every protected
 boundary, as required by the [session guidance](https://supabase.com/docs/guides/auth/sessions)
@@ -89,6 +96,13 @@ retires sessions, revokes a JWT or implements the final deferred Auth fence. The
 below remains required. Populated production upgrades still require the verified-backup workflow;
 an isolated migration-body test does not satisfy that requirement or managed-runtime acceptance.
 
+Hosted migration `0196` implements [protected grant issuance and retirement](instance-member-recovery.md#protected-grant-issuance).
+It binds digest-only originals to current administrator/member identity, versions and credential
+generations, permanently retires changed authority, and returns historical receipts without renewing
+grants. Credential retirement is deferred and uses the final generation. The future Auth fence must
+consume its matching original atomically before retiring other grants; these observers do not yet
+authorize or execute any password change.
+
 ## Required production protocol
 
 1. A current administrator explicitly issues an expiring temporary recovery
@@ -122,8 +136,8 @@ an isolated migration-body test does not satisfy that requirement or managed-run
    worker restart. Neither API success alone nor a historical receipt establishes
    current sign-in or membership. Require fresh sign-in/bootstrap after completion.
 
-Except for the credential-generation prerequisite above, these are implementation requirements,
-not passing tests. The prototype stores a
+Credential generations and grant issuance/retirement are implemented. The one-attempt reservation,
+final credential-commit fence and complete runtime-race requirements remain pending. The prototype stores a
 synthetic credential snapshot only to test the seam; production must use private
 generation/fencing state and must not copy password hashes into reset receipts or
 backups. Reuse the existing protected server transport, shared mutation/recovery

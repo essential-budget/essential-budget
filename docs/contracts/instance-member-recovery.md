@@ -1,7 +1,8 @@
 # Instance member recovery
 
-Status: the current-administrator target lookup, authenticated transport and scoped ownership are
-locally verified. Protected temporary credentials, reset execution/recovery and mounted controls remain pending.
+Status: target lookup, its authenticated transport/scoped ownership, credential generations and
+protected SQL grant issuance are locally verified. Grant transport/UI, redemption, original attempt
+recovery and the final Auth commit fence remain pending.
 The [identity contract](identity-bootstrap.md#separate-ownership-and-lifecycle-rules) keeps member
 reset separate from management-authority recovery of the instance owner. Email is optional.
 
@@ -55,6 +56,55 @@ diagnostics are not an error cause. Nested target snapshots are detached and fro
 checks validate both input and output before comparing every original and scope field. Existing
 English/Spanish domain-error messages apply; feature copy belongs with the later mounted controls.
 See [executed contract evidence](../plans/migration/evidence/07.1-instance-member-reset-contract.md).
+
+## Protected grant issuance
+
+Hosted migration `0196` adds `fn_instance_member_reset_issue` and its separate original-receipt reader,
+both executable only by `authenticated`. Issuance acquires the shared identity serialization lock,
+requires current instance administration and a live Auth session, and rechecks session expiry with
+the wall clock after waiting. Budget ownership grants no issuance authority. The selected target must
+be a different, active ordinary instance member with the exact canonical email and current user and
+membership versions. A second matching member refuses selection; this check reads at most two matches.
+An ordinary instance member who owns a budget remains an eligible target. Self and administrator
+targets retain the separate recovery path.
+
+The private `instance_member_resets` table stores the normalized digest-only original, exact issuer
+versions, issuer/target credential generations, server identity, issue/expiry times and retirement
+state. It stores no password, password hash or raw capability. The grant expires exactly thirty elapsed
+minutes after server issuance, independent of the session time zone. Only one grant per target can
+remain active. A deliberate new issuance supersedes an older active grant across administrators;
+a capability digest cannot be reused to extend its lifetime. No arbitrary count or retention quota
+is imposed. Original records survive identity deletion so their authority cannot be recreated by
+reusing an Auth UUID. The captured generations and future final fence still must be checked.
+
+The existing mutation receipt binds the actor/request/command and normalized intent fingerprint.
+Repeating the same original returns its immutable receipt without another grant, scope event or
+credential write. A changed original or collision with another mutation command is refused. The
+receipt excludes its digest and private authority fields. Issuance and the issuer's existing personal
+convergence event commit together; an overflow or failure rolls back supersession and every new row.
+No password, Auth session, budget role or instance membership changes during issuance.
+
+Identity email/version/disabled changes, instance membership changes and Auth ban/deletion changes
+permanently retire affected issuer/target grants. Revoke-and-restore sequences cannot reactivate an
+old grant, even if their final values match. Credential changes retire grants at transaction commit
+when their captured counter differs from the final generation. Issuance after a credential change in
+the same transaction captures the new generation and survives that retirement observer. Transaction
+rollback restores both the identity/credential change and its grant retirement. No-op updates and
+unrelated settings do not retire grants.
+
+An issued capability is delegated authority for its bounded lifetime, subject to current issuer and
+target identity checks. Issuer sign-out alone does not revoke an already delivered capability; later
+issuance and original-receipt reads still require a current administrator session. Changing the
+issuer's password, membership or identity retires the grant. The original-receipt reader exposes only
+the requesting administrator's exact original, returns null when absent, checks installation identity,
+and never creates or renews a grant. A historical receipt proves neither current authority nor a
+password change. Normal read snapshot limits still apply.
+
+Private table DML and helper execution remain denied to clients and service-role callers. The local
+schema and portable backup content are unchanged. No redemption endpoint or final Auth fence exists
+in this dependency; the reserved `consumed` state cannot be reached through an exposed method yet.
+The later Auth fence must consume its matching original before retiring other credential-bound grants.
+Test actual sign-in, self-update, refresh and re-encryption races before exposing reset controls.
 
 ## Current administrator target lookup
 

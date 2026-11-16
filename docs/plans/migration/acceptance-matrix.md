@@ -1,5 +1,17 @@
 # Acceptance and evidence matrix
 
+The [protected reset grant dependency](evidence/07.1-instance-member-reset-grants.md) now issues
+thirty-minute digest-only capabilities for exact active ordinary members, retains immutable originals
+and permanently retires changed authority. **430 SQL cases/nine suites**, **sixteen static/build tasks**
+and **twenty mutation smoke journeys** pass. All **339 pure sources** are unchanged and retain the
+preceding 4,794-unit per-file four-metric 100% coverage binding; that unit graph was not rerun.
+Inventory: **2,174**. Hosted schema advances to **0196**; frontend **0.0.147**, local **0188** and backup
+content 3 are unchanged. D1904/D1905 close with their original fixture failures retained. **07.1 stays
+active**: verify actual Auth concurrency, then implement one-attempt reservation, the deferred password/
+session fence, protected handler and original recovery before mounting controls. Management-authority
+owner recovery and Personal/Shared follow. Hosted validation stays deferred; no whole acceptance row
+advances and website/PWA retains priority.
+
 The [private credential-generation prerequisite](evidence/07.1-instance-credential-generations.md)
 now records Auth creation, credential changes and deletion under the shared identity lock, retaining
 safe counters after deletion without storing credentials or granting reset authority. **340 SQL cases/ten suites**,

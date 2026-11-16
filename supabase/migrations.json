@@ -1171,6 +1171,12 @@
       "file": "supabase/migrations/0195_instance_credential_generations.sql",
       "scope": "hosted",
       "sha256": "c48ec2f12fd8608eab017fdd58f0f4678655f4ebf57db418a01370dcf314e199"
+    },
+    {
+      "id": "0196_instance_member_reset_grants",
+      "file": "supabase/migrations/0196_instance_member_reset_grants.sql",
+      "scope": "hosted",
+      "sha256": "8a91473ea3566ec313f6320d75b954b47cb43d2b52e384a593cf80e68904bbc4"
     }
   ]
 }

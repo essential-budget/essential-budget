@@ -8686,5 +8686,13 @@
   "scripts/tests/instance-credential-generations.database.test.ts": {
     "kind": "test",
     "reason": "Real disposable PostgreSQL credential generation lifecycle, transactional rollback, private grants, upgrade/replay, identity reuse, safe bounds and synchronized concurrency controls."
+  },
+  "supabase/migrations/0196_instance_member_reset_grants.sql": {
+    "kind": "effect",
+    "reason": "Hosted member-reset grant issuance, original receipts and permanent identity/credential retirement under the shared authorization lock; no raw credentials or Auth dispatch."
+  },
+  "scripts/tests/instance-member-reset-grants.database.test.ts": {
+    "kind": "test",
+    "reason": "Real disposable SQL reset grant authorization, hostile input, immutable originals, supersession, rollback, lifecycle retirement, private privileges and synchronized concurrency."
   }
 }

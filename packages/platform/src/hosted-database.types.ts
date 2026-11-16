@@ -182,6 +182,24 @@ export type Database = {
         input_sha256: string;
         created_at: string;
       };
+      instance_member_resets: {
+        id: string;
+        actor_id: string;
+        request_id: string;
+        instance_id: string;
+        target_user_id: string;
+        intent: DatabaseJson;
+        token_digest: string;
+        actor_user_version: string;
+        actor_membership_version: string;
+        actor_credential_generation: string;
+        target_credential_generation: string;
+        issued_at: string;
+        expires_at: string;
+        scope_revision: string;
+        state: string;
+        retired_at: string | null;
+      };
       personal_export_receipts: {
         actor_id: string;
         instance_id: string;
@@ -1044,6 +1062,18 @@ export type Database = {
         Args: {
           target_actor: string | null;
           target_request: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_member_reset_issue_intent: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_member_reset_issue_receipt: {
+        Args: {
+          reset_id: string | null;
         };
         Returns: DatabaseJson | null;
       };
@@ -3335,6 +3365,18 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_instance_member_lookup: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_member_reset_issue: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_member_reset_issue_read: {
         Args: {
           request: DatabaseJson | null;
         };

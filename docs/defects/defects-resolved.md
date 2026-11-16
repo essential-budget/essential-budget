@@ -1,5 +1,37 @@
 # Resolved defects
 
+## D1905: New lifecycle race assertion sorts away participant identity
+
+Found 2026-11-16 during source review of the new grant/lifecycle race fixture. Its Repeatable Read
+assertion calls `results.sort()` and later interprets `results[0]` as the issuance participant. When
+issuance loses serialization, sorting moves the lifecycle result into that position and predicts an
+incorrect grant count. Preserve `race-result-order-test.ts` under `.local/instance-member-reset-grants/`.
+Compare a copied array while retaining the original participant order; keep every isolation, outcome,
+live-authority and exact grant-count assertion. This is a test defect, not a demonstrated SQL defect.
+
+The unchanged draft graph confirms this finding: 154 cases pass and all three Repeatable Read
+lifecycle cases fail only at the incorrect `0` versus `1` grant-count assertion after issuance loses
+serialization. Preserve `complete-grants.log`; compare a copied result array without changing any
+expected outcome or grant-count requirement.
+
+Resolved 2026-11-16 by sorting a copied array while preserving participant identity. All 109 grant
+cases pass, including all six lifecycle races and exact grant-count assertions. The three original
+Repeatable Read assertion failures remain recorded; no SQL behavior or expectation was relaxed.
+
+## D1904: Reset grant race fixture omits execution permission on its temporary helper
+
+Found 2026-11-16 in the first grant graph: 94 cases pass and four synchronized issuance cases fail
+with the disposable SQL execution error. The new race helper omits the explicit authenticated
+execution grant used by existing race fixtures after the hardened default privileges are installed.
+Preserve the original test and `first-grants.log` under `.local/instance-member-reset-grants/`.
+Check the actual temporary-function privilege, grant only that fixture function, and retain both
+isolation levels, same/competing originals, barrier deadlines and exact row/event assertions.
+
+Resolved 2026-11-16 after the owned diagnostic confirms effective authenticated execution is false
+before the temporary helper grant and true afterward. Only the temporary test helper gains execution.
+The corrected 102-case graph and expanded final 109-case grant graph pass with all original barriers,
+isolation levels and exact assertions. Product function grants remain unchanged.
+
 ## D1901: Credential-generation tests assume unsupported fixture lifecycle and upgrade behavior
 
 Found 2026-11-16 in the first generation graph: 41 cases pass and five fail. The new test uses a

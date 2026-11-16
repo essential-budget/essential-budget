@@ -1,5 +1,42 @@
 # Migration session checkpoint
 
+## 07.1 reset grants verified; actual Auth concurrency before the final fence (2026-11-16)
+
+Based on `4fbcc519`, branch `feature/schedule-timing`. The [grant dependency](evidence/07.1-instance-member-reset-grants.md)
+passes 430 SQL cases/nine suites, sixteen static/build tasks, twenty mutation smoke journeys and 66
+artifact reviews. Formatting and final source checks pass. All
+339 pure files are unchanged from the preceding 4,794-unit/313-file coverage run and retain actual
+per-file four-metric 100% with verified hashes; the unit graph was not rerun. Inventory: 2,174. Hosted
+schema is 0196; frontend 0.0.147, local 0188 and backup content 3 are unchanged. D1904/D1905 close with
+original helper-permission and race-result-order failures retained. D1902/D1903 and prior unrelated
+findings remain open. Next unused: D1906. No redemption endpoint or reset UI exists. Hosted validation
+remains explicitly deferred pending secure credential refresh.
+
+**Exact next action:** after this dependency's verified local commit, extend the digest-bound local Auth probe with controlled concurrent sign-in,
+self-update, refresh and credential re-encryption scenarios before finalizing the password/session
+fence. The pinned password-grant handler verifies credentials before opening its session transaction;
+its token service is now also retained under `.local/instance-member-reset-auth/` with source binding.
+That source observation is neither a reproduced runtime failure nor a managed compatibility result.
+Resolve the actual transaction/session boundaries with evidence before assuming live-session deletion
+covers in-flight Auth requests.
+
+Migration 0196 owns `instance_member_resets`, strict authenticated issuance and original-receipt reads.
+It captures current issuer/target versions and private credential generations, checks unique canonical
+member selection and a live issuer session after lock waits, fixes expiry at thirty elapsed minutes,
+forbids digest reuse, supersedes old grants and commits the personal receipt/event atomically. Identity
+and membership changes retire old grants permanently. The deferred credential observer retires grants
+against the final generation; the later Auth fence must consume its matching original before retiring
+others. Issuer sign-out alone leaves a delivered grant active, while future issue/read calls still need
+current administrator authentication. None of this permits a password write or financial access.
+
+After runtime concurrency is established, implement exact original-attempt reservation, final Auth
+marker/password validation, atomic consumption/outcome and protected orchestration. Recovery must
+never redispatch Auth or treat a timeout as definitive refusal. Then complete scoped translated UI,
+management-authority owner recovery independent of email/browser/computer, Personal/Shared and the
+remaining website/PWA track. Retain encrypted backups after live budget deletion. Hosted validation,
+GCP and deferred desktop remain nonblocking. Private grant evidence: `.local/instance-member-reset-grants/`.
+Phase 07.1 and broader acceptance remain incomplete. Continue directly after the verified local commit.
+
 ## 07.1 private credential generations verified; protected reset grants next (2026-11-16)
 
 Based on `b82de83a`, branch `feature/schedule-timing`. The [credential-generation prerequisite](evidence/07.1-instance-credential-generations.md)

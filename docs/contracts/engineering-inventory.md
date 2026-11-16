@@ -1,5 +1,15 @@
 # Engineering inventory
 
+## Protected member reset grants in 07.1
+
+Two appended classifications advance source ownership to 2,174: the hosted grant/retirement migration
+and its 109-case SQL suite. The generated hosted catalog adds one private table and four callable
+signatures; the exact routine inventory includes two additional trigger functions. Local raw types
+are unchanged. All 339 pure files match the preceding executed coverage source hashes and retain
+per-file four-metric 100% evidence; no pure file or exclusion changed. Hosted schema advances to 0196;
+frontend, local schema, dependencies and backup content remain unchanged. See the
+[executed evidence](../plans/migration/evidence/07.1-instance-member-reset-grants.md).
+
 ## Private credential generations in 07.1
 
 Two appended classifications advance source ownership to 2,172: the hosted migration and its real
