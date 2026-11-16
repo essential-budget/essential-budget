@@ -439,6 +439,10 @@
     "./instance-member-reset": {
       "types": "./dist/instance-member-reset.d.ts",
       "default": "./dist/instance-member-reset.js"
+    },
+    "./instance-member-reset-issue-recovery": {
+      "types": "./dist/instance-member-reset-issue-recovery.d.ts",
+      "default": "./dist/instance-member-reset-issue-recovery.js"
     }
   },
   "scripts": {

@@ -1,5 +1,29 @@
 # Migration session checkpoint
 
+## 07.1 durable reset issuance journal verified; scoped ownership next (2026-11-16)
+
+Based on `7d3ec091`, branch `feature/schedule-timing`. The [durable journal dependency](evidence/07.1-instance-member-reset-issue-journal.md)
+passes 38 focused units, 24 storage cases, 4,833 full units/315 files, all 341 pure sources at per-file
+four-metric 100%, 3,253 platform cases/208 files, 263 components/34 files and sixteen uncached static/
+build tasks. Twenty mutation smoke journeys, 66 built-artifact reviews, formatting and final source/
+privacy/coverage-binding checks pass. Inventory: 2,183. Frontend 0.0.147, hosted
+schema 0196, local 0188 and backup content 3 are unchanged. D1913/D1914 retain the initial concurrent
+unit/platform timeout failures despite separate unchanged full passes. Their exclusive causes remain
+unconfirmed; heavy graphs now run sequentially. Next unused defect: D1915.
+
+**Exact next implementation action:** connect the digest-only journal and existing grant transport to
+scoped administrator ownership. Persist exact intent before dispatch; generate and own transient
+capability material; preserve immutable pending/historical state; recover only through the original
+reader after uncertainty or reload. Route/authority/session retirement must drop raw material and
+prevent late results or synchronous callbacks from reviving it. Then compose the browser owner and
+verify its actual Storage/lifetime boundary. The journal alone proves no active grant or authority.
+No password dispatch or mounted reset UI belongs to the current dependency.
+
+Continue through the website/PWA plan after the verified local commit. Return to D1906-D1909 before
+reset execution/UI; management-authority owner recovery and Personal/Shared follow. Hosted validation
+remains deferred, GCP/deferred desktop remain nonblocking and no whole acceptance row advances. Keep
+the retained-backup requirement. Evidence: `.local/instance-member-reset-issue-journal/`.
+
 ## 07.1 reset grant transport verified; durable recovery next (2026-11-16)
 
 Based on `368836fe`, branch `feature/schedule-timing`. The [grant transport dependency](evidence/07.1-instance-member-reset-platform.md)

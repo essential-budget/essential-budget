@@ -1,5 +1,11 @@
 # Engineering inventory
 
+The durable reset issuance journal adds six classified sources/tests, bringing ownership to **2,183**.
+The two new pure production files raise the measured inventory to **341**, all at per-file 100% across
+statements, branches, functions and lines in the actual **4,833-unit/315-file** coverage run. Platform
+integration passes 3,253 cases/208 files and components pass 263/34. Initial concurrent timing failures
+remain recorded as D1913/D1914. No exclusion, threshold, dependency or version changes.
+
 ## Member reset grant transport in 07.1
 
 Two named operations extend the shared DataAdapter and hosted RPC policy for issuance and read-only

@@ -1,5 +1,12 @@
 # Migration execution guide
 
+The [durable reset issuance journal](evidence/07.1-instance-member-reset-issue-journal.md) now preserves
+exact digest-only originals and immutable historical receipts across reloads and overlapping tabs.
+All 4,833 units, 341 pure sources at per-file four-metric 100%, 3,253 platform cases and 263 components
+pass in separate full runs; D1913/D1914 preserve earlier concurrent timeouts. Scoped administrator
+ownership and browser composition follow. D1906-D1909 remain required before reset execution/UI.
+Phase 07.1 stays active; hosted validation stays deferred and no whole acceptance row advances.
+
 The [member reset grant transport](evidence/07.1-instance-member-reset-platform.md) now separates
 issuance from read-only original recovery through the shared DataAdapter. Exact actor/instance/target
 correlation, bounded uncertainty and native refusal pass; 113 focused SQL cases, 73 focused adapter

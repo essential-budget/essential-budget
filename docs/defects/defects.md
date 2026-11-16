@@ -1,5 +1,32 @@
 # Open defects
 
+## D1914: Concurrent full platform graph times out in five existing archive/report cases
+
+Found 2026-11-16 during durable reset issuance journal verification. The full platform graph runs
+alongside full unit coverage and components: 3,248 pass and five existing cases exceed unchanged
+five-second deadlines. Failures are report-workbook consumed-loan/disposal cleanup, personal export
+full/partial descriptor recovery, 16,777,217-byte report archive round trip, 257-part budget export
+and portable recovery projection/cleanup precedence. No source in those features changes here.
+Preserve `.local/instance-member-reset-issue-journal/platform-full.log` with all original assertions.
+Run the unchanged graph separately and retain uncertainty if it passes; simultaneous test load is
+observed context, not an established exclusive cause. Do not enlarge deadlines or weaken fixtures.
+
+The separate unchanged full platform graph passes all 3,253 cases/208 files. Original failures remain
+preserved and their exclusive cause is unconfirmed. Subsequent heavy graphs run sequentially.
+
+## D1913: Concurrent coverage graph times out in two existing exhaustive report tests
+
+Found 2026-11-16 during durable reset issuance journal verification. Full unit coverage runs alongside
+platform integration and components: 4,831 pass and two existing tests exceed unchanged five-second
+deadlines. The failures are the ten-year report occurrence identity/financial-total test and the
+exhaustive Sankey level/detail finite-coordinate/original-amount test. No source in either feature
+changes here. Preserve `.local/instance-member-reset-issue-journal/coverage.log` with original timings
+and assertions. Repeat the unchanged coverage graph separately, without raising deadlines or dropping
+cases. A later pass alone does not establish the cause or erase the original failure.
+
+The separate unchanged full coverage graph passes all 4,833 units and all 341 pure sources at per-file
+four-metric 100%. The original timeouts remain preserved and their exclusive cause is unconfirmed.
+
 ## D1911: Existing invitation-email component fails to reopen its prepared form
 
 Found 2026-11-16 during the reset-grant transport dependency's shared component graph. Of 263 cases,

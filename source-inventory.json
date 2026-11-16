@@ -8706,5 +8706,29 @@
   "scripts/tests/instance-member-reset-platform.database.test.ts": {
     "kind": "test",
     "reason": "Actual disposable PostgreSQL reset grant issuance and original-only recovery through DataAdapter after lost commit replies, supersession, authority loss and changed intent."
+  },
+  "packages/core/src/instance-member-reset-issue-recovery.ts": {
+    "kind": "pure",
+    "reason": "Portable exact issuance recovery schemas, immutable original correlation and receipt merging"
+  },
+  "packages/platform/src/instance-member-reset-issue-record-key.ts": {
+    "kind": "pure",
+    "reason": "Deterministic content address for validated digest-only issuance records"
+  },
+  "packages/platform/src/instance-member-reset-issue-journal.ts": {
+    "kind": "effect",
+    "reason": "Captured browser storage effects append and read scoped issuance originals and receipt observations"
+  },
+  "packages/core/tests/instance-member-reset-issue-recovery.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral tests for original issuance recovery contracts"
+  },
+  "packages/platform/tests/instance-member-reset-issue-record-key.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction content-address stability and conflict preservation tests"
+  },
+  "packages/platform/tests/instance-member-reset-issue-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction browser storage failure, privacy, isolation and overlapping-tab controls"
   }
 }

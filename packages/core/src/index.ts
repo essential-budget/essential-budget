@@ -400,3 +400,4 @@ export {
 
 export * from "./instance-member-lookup.js";
 export * from "./instance-member-reset.js";
+export * from "./instance-member-reset-issue-recovery.js";
