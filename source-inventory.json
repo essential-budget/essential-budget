@@ -8582,5 +8582,41 @@
   "scripts/tests/instance-invitation-email-handler.database.test.ts": {
     "kind": "test",
     "reason": "Disposable PostgreSQL protected handler, one dispatch, original recovery and authority-race verification."
+  },
+  "packages/core/src/instance-invitation-email-recovery.ts": {
+    "kind": "pure",
+    "reason": "Strict digest-only recovery records, exact outcome merge and append-only observation keys; per-file unit coverage."
+  },
+  "packages/core/tests/instance-invitation-email-recovery.unit.test.ts": {
+    "kind": "test",
+    "reason": "Original recovery validation, immutability, monotonic observations and conflict unit assertions."
+  },
+  "packages/platform/src/instance-invitation-email-journal.ts": {
+    "kind": "effect",
+    "reason": "Scoped browser storage for immutable original email intent and append-only observations; pure record policy lives in core."
+  },
+  "packages/platform/src/hosted-instance-invitation-email.ts": {
+    "kind": "effect",
+    "reason": "Authenticated selected-project send and original-read HTTP lifecycle with bounded effects and exact portable receipt validation."
+  },
+  "packages/platform/src/instance-invitation-email-session.ts": {
+    "kind": "effect",
+    "reason": "Current administrator view, mutation pipeline and original-only recovery orchestration; portable record decisions live in core."
+  },
+  "packages/platform/tests/instance-invitation-email-browser-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic scoped identities, delivery intent and asynchronous controls for browser email tests."
+  },
+  "packages/platform/tests/instance-invitation-email-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Scoped immutable storage, concurrent-tab observation ordering, corruption and secret retention verification."
+  },
+  "packages/platform/tests/hosted-instance-invitation-email.integration.test.ts": {
+    "kind": "test",
+    "reason": "Selected-project HTTP, Auth, response, cancellation and original-only recovery boundary verification."
+  },
+  "packages/platform/tests/instance-invitation-email-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Mutation confirmation, original-only recovery, durable failures and current-lifetime ownership verification."
   }
 }

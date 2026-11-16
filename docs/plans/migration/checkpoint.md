@@ -1,5 +1,33 @@
 # Migration session checkpoint
 
+## 07.1 browser email recovery verified; administrator composition and send consent next (2026-11-15)
+
+Based on `42f11088`. The [browser email recovery dependency](evidence/07.1-instance-invitation-email-browser.md)
+passes 31 focused units, 87 focused platform cases, nineteen disposable SQL cases, 3,115 full platform
+cases/203 files, 4,637 units/311 files, all 337 pure files at per-file four-metric 100%, 250 components,
+seventeen static/build tasks and twenty mutation smoke journeys. Source inventory is 2,155. D1882-D1883
+close; D1822/D1833/D1856 remain unchanged. Next unused: D1884. Hosted validation is explicitly deferred
+pending credential refresh. No real email, schema change or frontend version change occurs.
+
+**Exact next action:** finish final source/evidence binding and local commit, then compose the email
+owner inside the existing administrator invitation capability and production browser session. Capture
+the selected Auth session and current capability lifetime; acquire raw link material only from the
+existing invitation owner at explicit send time. Reuse digest recovery, exact original reads and the
+shared mutation owner. Closing the invitation route, losing administration, signing out or replacing
+context must close both owners and suppress late state. Recovery must never call the sending endpoint.
+A read RPC uses HTTP POST but has no provider effect. Never recreate lost raw tokens, replay an original
+without a receipt or silently replace request IDs.
+
+Then mount the explicit email form and original-result controls using StandardModalLayout and typed
+English/Spanish catalogs. Preserve copied delivery without email, distinguish provider acceptance from
+inbox delivery/membership, distinguish absent/attempting/unknown/rejected outcomes, and require a new
+explicit decision for another send. Advance the frontend version for the mounted UI. Add actual PWA
+journeys using disposable SQL and synthetic provider effects, authority/route/reload races and visual
+review. Guided email configuration remains separate. Continue member reset, management-authority owner
+recovery and Personal/Shared afterward. Retained encrypted backups remain available after live budget
+deletion. Website/PWA remains the priority; GCP and deferred desktop are nonblocking. A commit is a
+continuation point, not a stop.
+
 ## 07.1 configured email backend verified; browser recovery/send consent next (2026-11-15)
 
 Based on `15d1ea89`. The [configured delivery dependency](evidence/07.1-instance-invitation-email-provider.md)

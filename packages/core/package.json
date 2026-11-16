@@ -427,6 +427,10 @@
     "./hosted-connection": {
       "types": "./dist/hosted-connection.d.ts",
       "default": "./dist/hosted-connection.js"
+    },
+    "./instance-invitation-email-recovery": {
+      "types": "./dist/instance-invitation-email-recovery.d.ts",
+      "default": "./dist/instance-invitation-email-recovery.js"
     }
   },
   "scripts": {

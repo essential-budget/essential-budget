@@ -1,8 +1,8 @@
 # Optional invitation email
 
 Status: portable contracts, atomic hosted reservation/result recovery and configured SMTP/Resend Edge
-orchestration are locally verified in Phase 07.1. Browser recovery, mounted send consent, guided email
-configuration and managed delivery remain pending. Copied invitations remain usable without email.
+orchestration and browser recovery boundaries are locally verified in Phase 07.1. Production browser
+composition, mounted send consent, guided email configuration and managed delivery remain pending. Copied invitations remain usable without email.
 
 ## Request and recovery
 
@@ -121,3 +121,29 @@ credential, link or token is stored in attempt metadata or returned to the brows
 [provider error categories](https://resend.com/docs/api-reference/errors).
 
 See [executed provider and handler evidence](../plans/migration/evidence/07.1-instance-invitation-email-provider.md).
+
+## Browser delivery and original recovery
+
+The scoped transport captures project, connection, instance, user and Auth session. Credentials must
+match that identity before either fixed destination is called. Sending uses the protected email Edge
+endpoint with transient raw material; checking uses only `fn_instance_invitation_email_read` with
+strict digest intent. Both use bounded, uncached requests with redirects refused and exact public
+receipt correlation. Original reads cannot dispatch provider mail. An absent result is distinct from
+known rejection and never authorizes an automatic resend.
+
+The browser journal stores one immutable original per project/instance/actor/request and appends
+public observations under separate keys. An older tab cannot erase a confirmed result with an earlier
+attempting or unknown observation. Unknown may later resolve to the same original committed fact;
+contradictory known outcomes fail closed. Neither storage nor public snapshots contain raw link/token
+material, private attempt tokens or provider credentials. Saved receipts are recovery observations,
+not authorization: authoritative reads and sends still require current SQL permission.
+
+The view owner writes original intent before the shared mutation pipeline dispatches. Known success
+survives a local receipt-save failure, and persistence can retry without another send. Reload and
+explicit original checks read saved intent; they never recreate raw material or call the send endpoint.
+Close aborts transient work and clears visible state while retaining durable originals. Permanent
+retirement closes admission before notifying observers, preventing reentrant work or late outcomes
+from restoring recipient state. Authority loss retires the capability and notifies its containing
+session. Production composition and translated mounted controls remain the next dependency.
+
+See [executed browser recovery evidence](../plans/migration/evidence/07.1-instance-invitation-email-browser.md).

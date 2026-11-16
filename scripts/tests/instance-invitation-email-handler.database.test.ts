@@ -5,6 +5,10 @@ import { DisposableDatabase } from "../../packages/feasibility/src/disposable-da
 import { createInstanceInvitationEmailHandler } from "../../packages/platform/src/server/instance-invitation-email-handler.js";
 import { instanceInvitationTokenDigest } from "../../packages/platform/src/instance-invitation-digest.js";
 import { instanceInvitationEmailReceiptSchema } from "../../packages/core/src/instance-invitation-email.js";
+import { createHostedInstanceInvitationEmail } from "../../packages/platform/src/hosted-instance-invitation-email.js";
+import { createBrowserInstanceInvitationEmailJournal } from "../../packages/platform/src/instance-invitation-email-journal.js";
+import { createInstanceInvitationEmailSession } from "../../packages/platform/src/instance-invitation-email-session.js";
+import { storageFixture } from "../../packages/platform/tests/instance-admission-browser-fixture.js";
 import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
 import { claims, fixture, id, json } from "./mutation-fixture.js";
@@ -162,6 +166,161 @@ describe("invitation email handler with real reservation transactions", () => {
       messages,
     };
   }
+  async function browser(
+    h: ReturnType<typeof setup>,
+    loseBrowserReply = false,
+  ) {
+    const instanceId = z
+      .string()
+      .uuid()
+      .parse(
+        await query(
+          "(SELECT instance_id FROM eb_private.identity_state WHERE singleton)",
+        ),
+      );
+    const scope = {
+      projectReference: service.projectReference,
+      instanceId,
+      actorId: id(1),
+    };
+    const storage = storageFixture();
+    const lifetime = new AbortController();
+    const endpoints: string[] = [];
+    const accessToken =
+      "e30." +
+      Buffer.from(
+        JSON.stringify({
+          sub: id(1),
+          session_id: id(101),
+          role: "authenticated",
+          iss: origin + "/auth/v1",
+          aud: "authenticated",
+        }),
+      ).toString("base64url") +
+      ".synthetic";
+    const transport = createHostedInstanceInvitationEmail({
+      connection: config.connection,
+      context: {
+        mode: "hosted",
+        connectionId: config.connection.id,
+        userId: id(1),
+        instanceId,
+        generation: 1,
+      },
+      sessionId: id(101),
+      lifetime: lifetime.signal,
+      credentials: async () => ({ userId: id(1), accessToken }),
+      async fetch(url, init) {
+        endpoints.push(url);
+        expect(new Headers(init.headers).get("Authorization")).toBe(
+          "Bearer " + accessToken,
+        );
+        if (url === origin + "/functions/v1/instance-invitation-email") {
+          const response = await h.handler(new Request(url, init));
+          if (loseBrowserReply) {
+            await response.body?.cancel();
+            throw new Error("Synthetic lost browser response");
+          }
+          Object.defineProperty(response, "url", { value: url });
+          return response;
+        }
+        expect(url).toBe(
+          origin + "/rest/v1/rpc/fn_instance_invitation_email_read",
+        );
+        const input = z
+          .strictObject({ request: z.unknown() })
+          .parse(JSON.parse(String(init.body))).request;
+        expect(JSON.stringify(input)).not.toContain(token);
+        const result = z
+          .object({ status: z.number(), body: z.unknown() })
+          .parse(
+            JSON.parse(
+              (
+                await database.sql(`\\set QUIET on\nBEGIN;${claims()}
+          DO $gateway$ BEGIN BEGIN PERFORM set_config('synthetic.reply',jsonb_build_object('status',200,'body',public.fn_instance_invitation_email_read(${json(input)}))::text,true);
+          EXCEPTION WHEN OTHERS THEN PERFORM set_config('synthetic.reply',jsonb_build_object('status',CASE WHEN SQLSTATE='42501' THEN 403 ELSE 400 END,'body',jsonb_build_object('code',SQLSTATE,'message',SQLERRM))::text,true);END;END $gateway$;
+          SELECT current_setting('synthetic.reply');COMMIT;`)
+              )
+                .split("\n")
+                .at(-1) ?? "",
+            ),
+          );
+        return reply(url, result.body, result.status);
+      },
+    });
+    const reopen = () =>
+      createInstanceInvitationEmailSession({
+        scope,
+        lifetime: lifetime.signal,
+        journal: createBrowserInstanceInvitationEmailJournal(
+          storage.storage,
+          scope,
+        ),
+        transport,
+        invalidated() {},
+      });
+    return { ...storage, endpoints, reopen, owner: reopen() };
+  }
+  it.each(["accepted", "rejected", "unknown"] as const)(
+    "browser reload reads committed %s without another provider call",
+    async (outcome) => {
+      const h = setup({ outcome }),
+        b = await browser(h);
+      expect(await b.owner.send(body)).toMatchObject({ state: outcome });
+      b.owner.dispose();
+      const restored = b.reopen();
+      restored.recover();
+      expect(await restored.checkOriginal(body.requestId)).toMatchObject({
+        state: outcome,
+      });
+      expect(b.endpoints).toEqual([
+        origin + "/functions/v1/instance-invitation-email",
+        origin + "/rest/v1/rpc/fn_instance_invitation_email_read",
+      ]);
+      expect(h.sends()).toBe(1);
+      for (const value of b.values.values()) expect(value).not.toContain(token);
+      restored.dispose();
+    },
+  );
+  it.each(["reserve", "finish", "browser"] as const)(
+    "browser original recovery after lost %s never sends again",
+    async (loss) => {
+      const h = setup(loss === "browser" ? {} : { lose: loss }),
+        b = await browser(h, loss === "browser");
+      await expect(b.owner.send(body)).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+      });
+      b.owner.dispose();
+      const restored = b.reopen();
+      restored.recover();
+      expect(await restored.checkOriginal(body.requestId)).toMatchObject({
+        state: loss === "reserve" ? "attempting" : "accepted",
+      });
+      expect(h.sends()).toBe(loss === "reserve" ? 0 : 1);
+      expect(b.endpoints).toEqual([
+        origin + "/functions/v1/instance-invitation-email",
+        origin + "/rest/v1/rpc/fn_instance_invitation_email_read",
+      ]);
+      restored.dispose();
+    },
+  );
+  it("browser recovery retires on current administrator loss without replaying delivery", async () => {
+    const h = setup(),
+      b = await browser(h);
+    await b.owner.send(body);
+    await database.sql(
+      `UPDATE public.instance_members SET role='member' WHERE user_id='${id(1)}';`,
+    );
+    await expect(b.owner.checkOriginal(body.requestId)).rejects.toMatchObject({
+      code: "denied",
+    });
+    expect(b.owner.getSnapshot()).toMatchObject({
+      status: "closed",
+      entries: [],
+    });
+    expect(h.sends()).toBe(1);
+    expect(b.values.size).toBe(2);
+  });
   it.each(["accepted", "rejected", "unknown"] as const)(
     "commits %s and never resends its original request",
     async (outcome) => {

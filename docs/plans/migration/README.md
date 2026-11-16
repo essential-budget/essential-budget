@@ -1,5 +1,14 @@
 # Migration execution guide
 
+The [browser email recovery dependency](evidence/07.1-instance-invitation-email-browser.md) now
+journals digest-only originals, reads their committed outcomes without resending and retires transient
+work with its current administrator lifetime. **19 disposable SQL cases**, **3,115 platform cases/203
+files**, **4,637 units/311 files** and all **337 pure files at per-file four-metric 100%** pass, with
+seventeen static/build tasks, 250 components and twenty mutation smoke journeys. D1882-D1883 close
+with original controls and failures retained. Production browser-session composition and explicit
+translated send consent are next. Phase 07.1 stays active; hosted validation remains explicitly
+deferred. Frontend 0.0.146, hosted 0193, local 0188 and backup content 3 remain unchanged.
+
 The [configured email delivery dependency](evidence/07.1-instance-invitation-email-provider.md) now
 uses one authorized permit for SMTP or Resend and confirms only the committed public outcome.
 **130 disposable SQL cases/five files**, **3,028 platform cases/200 files**, **4,606 units/310 files**

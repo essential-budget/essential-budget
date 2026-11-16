@@ -1,5 +1,16 @@
 # Engineering inventory
 
+## Browser invitation email recovery in 07.1
+
+Nine appended classifications advance inventory to 2,155. The new core recovery policy owns strict
+versioned digest records, monotonic public observations and append-only keys. All 337 pure files pass
+per-file 100% statements, branches, functions and lines across 4,637 unit cases. Browser storage,
+selected-project HTTP and current-lifetime mutation/recovery coordination are effect modules; their
+schemas and outcome merge decisions remain portable. Three integration suites and a shared synthetic
+fixture cover the boundaries, while the existing SQL handler suite now exercises the browser owner
+and transport through real disposable transactions. No dependencies, schemas, frontend version or
+backup-content version change. See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-email-browser.md).
+
 ## Configured invitation email in 07.1
 
 Fourteen append-only source classifications advance inventory to 2,146. Two new measured server policy

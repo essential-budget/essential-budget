@@ -388,3 +388,12 @@ export * from "./instance-admission-record.js";
 
 export * from "./instance-invitation-email.js";
 export * from "./instance-invitation-email-attempt.js";
+
+export {
+  instanceInvitationEmailRecoveryScopeSchema,
+  parseInstanceInvitationEmailRecord,
+  mergeInstanceInvitationEmailRecords,
+  instanceInvitationEmailRecordKey,
+  type InstanceInvitationEmailRecoveryScope,
+  type InstanceInvitationEmailRecord,
+} from "./instance-invitation-email-recovery.js";

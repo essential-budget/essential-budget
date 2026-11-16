@@ -1,5 +1,37 @@
 # Resolved defects
 
+## D1882: Email view retirement permits reentrant state during disposal
+
+Found 2026-11-15 during review of the new browser email owner. Disposal calls the
+observable close operation before marking the owner closed. A synchronous listener
+can start a new send in that interval, potentially retaining recipient state in the
+closed snapshot. A failed journal operation also sets recoveryError after a storage
+callback has retired the view. These are source-review candidates; preserve the
+unchanged owner and run targeted retirement controls before changing it. No real
+provider delivery or unauthorized database mutation is established.
+
+The original control and a cleaned assertion-order control each fail the disposal
+case: the closed snapshot retains busy=true and a recipient entry. The separate
+stale-storage control passes on unchanged source; it does not reproduce an observable
+leak. Preserve both logs and the initial test's additional unawaited-assertion diagnostic.
+Mark the owner closed before retirement notification and refuse reentrant work while
+a reusable view is being cleared. Guard obsolete storage errors before changing state.
+
+Resolution, 2026-11-15: Disposal now closes admission before clearing and publishing; reusable close also refuses work during retirement. Both targeted controls pass in the 87-case focused graph and full 3,115-case platform graph. The stale-storage control already passed before the guard change, so no reproduced leak is claimed for that candidate. Original failing sources, both controls and the assertion-order diagnostic remain preserved. Private evidence remains under `.local/instance-invitation-email-browser/`.
+
+## D1883: Browser SQL gateway fixture loses its psql escape
+
+Found 2026-11-15 in the reviewed browser email graph. All 31 focused units and 87
+platform cases pass, but seven newly added browser/SQL cases fail during original
+recovery; the twelve existing handler cases pass. The new synthetic read gateway
+uses a single backslash in its JavaScript template for the psql set command, so the
+runtime string loses that prefix. The real read never reaches the authoritative
+RPC and the browser correctly reports retry_later. Preserve the original source
+and database-reviewed.log. Correct only the fixture escape and repeat all nineteen
+cases; later type checking in the stopped graph remains unexecuted.
+
+Resolution, 2026-11-15: The fixture preserves the psql command prefix. All nineteen SQL cases pass after that single fixture correction, including seven browser original-recovery journeys; strict root/platform typing and static gates pass. The original seven failures and twelve passes remain preserved. Private evidence remains under `.local/instance-invitation-email-browser/`.
+
 ## D1876: Resend response ownership does not type-check
 
 Found 2026-11-15 during focused provider verification.
