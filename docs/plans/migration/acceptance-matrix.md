@@ -1,5 +1,14 @@
 # Acceptance and evidence matrix
 
+The [durable redemption journal](evidence/07.1-instance-member-reset-journal.md) now stores exact
+digest-only originals and monotonic historical outcomes, scoped to project/connection/account.
+Content-addressed append-only entries preserve overlapping conflicts and require an original before
+observations. All 4,895 units, 345 pure sources at per-file four-metric 100%, 3,408 platform cases,
+eight Chromium/WebKit Storage controls, static/build gates, twenty mutation smoke journeys and
+67 website/Edge artifact checks pass. No new defect. Inventory is 2,220 and versions are unchanged.
+Scoped redemption ownership and translated controls are next; 07.1 remains active, no whole acceptance
+row advances and hosted validation stays deferred.
+
 The [pre-session reset transport](evidence/07.1-instance-member-reset-transport.md) now separates
 transient redemption from read-only recovery for one selected project lifetime. Exact original and
 known-instance correlation, native cancellation, bounded no-store responses and no automatic retry

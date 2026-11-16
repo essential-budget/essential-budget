@@ -1116,3 +1116,8 @@ export {
   createHostedInstanceMemberReset,
   type InstanceMemberResetTransport,
 } from "./hosted-instance-member-reset.js";
+
+export {
+  createBrowserInstanceMemberResetJournal,
+  type InstanceMemberResetJournal,
+} from "./instance-member-reset-journal.js";

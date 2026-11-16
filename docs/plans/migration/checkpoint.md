@@ -1,5 +1,39 @@
 # Migration session checkpoint
 
+## 07.1 durable reset originals verified; scoped redemption ownership next (2026-11-16)
+
+Based on `f9d4834c`, branch `feature/schedule-timing`. The
+[redemption journal](evidence/07.1-instance-member-reset-journal.md) stores exact digest-only intent
+and historical outcomes under project/connection/account scope, with null user ownership for signed-out
+recovery. Strict immutable records bind the first observed instance, merge monotonically and reject
+conflicting original, instance, attempt clock or terminal facts. Content-addressed append-only keys
+preserve overlapping tab evidence. No password, capability or retry instruction enters storage.
+
+All 28 focused pure cases, 26 journal cases, 4,895 units/319 files, 3,408 platform cases/213 files,
+eight actual Chromium/WebKit Storage controls, sixteen uncached root/workspace static/build tasks,
+final browser/root types and lint, twenty mutation smoke journeys and 67 website/Edge artifact checks
+pass. All 345 pure sources have per-file 100% statements/branches/functions/lines. No new defect;
+next unused D1939. Inventory 2,220; hosted 0199, local 0188, frontend 0.0.147 and backup content 3 are
+unchanged. SQL, actual Auth, component and packaged gates were not rerun. Safe evidence and source/
+coverage bindings: `.local/instance-member-reset-journal/`. Final formatting/source/privacy/link/defect/
+coverage/resource review passes.
+
+**Exact next implementation action:** implement a scoped redemption owner using the existing shared
+mutation pipeline, journal and reset transport. Capture selected connection/account/lifetime and ports;
+persist exact intent before dispatch; expose only immutable original/status/outcome/error snapshots.
+Treat a restored or dispatched original as recovery-only. Require deliberate transient capability
+re-entry and its internally computed digest for later reads, bind the known instance, and never
+reconstruct a password or repeat an uncertain write. Preserve validated outcomes in memory after
+storage failure, with explicit storage-only repair. Merge journal history before fresh operations,
+block conflicting same-grant work and fence reentrant cancellation/close/disposal callbacks.
+
+Verify storage-before-dispatch, lost replies, absence/attempting/terminal recovery, wrong capability,
+readonly retries, conflicting tabs, journal failure, account/connection retirement and late callbacks.
+Then compose browser lifetimes and mount translated controls. Continue management-authority owner
+recovery, Personal/Shared and the remaining website/PWA track. Supported managed-runtime/operational
+settlement remains pending; hosted validation stays deferred and GCP/desktop are nonblocking.
+Continue directly after the verified local commit.
+
 ## 07.1 browser reset transport verified; durable original records next (2026-11-16)
 
 Based on `e1b1b2f7`, branch `feature/schedule-timing`. The

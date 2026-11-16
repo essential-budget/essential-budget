@@ -1,5 +1,11 @@
 # Engineering inventory
 
+The durable redemption journal adds nine classified production/test sources, bringing ownership to
+**2,220**. Its record and content-address policies raise measured pure sources to **345**, all at
+per-file four-metric 100% in **4,895 units/319 files**. Full platform integration passes **3,408 cases**,
+and native Chromium/WebKit Storage passes eight controls. No dependency, exclusion or threshold changes.
+See the [journal evidence](../plans/migration/evidence/07.1-instance-member-reset-journal.md).
+
 The pre-session reset transport adds four classified production/test sources, bringing ownership to
 **2,211**. Actual Chromium/WebKit checks pass eight cases and full platform integration passes
 **3,382 cases/212 files**. All 343 pure source hashes match the preceding actual 4,867-unit per-file

@@ -447,6 +447,10 @@
     "./instance-member-reset-issue-state": {
       "types": "./dist/instance-member-reset-issue-state.d.ts",
       "default": "./dist/instance-member-reset-issue-state.js"
+    },
+    "./instance-member-reset-recovery": {
+      "types": "./dist/instance-member-reset-recovery.d.ts",
+      "default": "./dist/instance-member-reset-recovery.js"
     }
   },
   "scripts": {

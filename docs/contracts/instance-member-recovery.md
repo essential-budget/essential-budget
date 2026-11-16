@@ -2,8 +2,8 @@
 
 Status: target lookup, credential generations, grant issuance and browser administration ownership,
 private attempts, the final credential transaction fence, protected service handler and redemption
-browser transport are implemented and locally verified. Durable redemption recovery ownership and
-mounted controls remain pending. Managed validation stays deferred. The
+browser transport and durable redemption records are implemented and locally verified. Scoped
+redemption recovery ownership and mounted controls remain pending. Managed validation stays deferred. The
 [identity contract](identity-bootstrap.md#separate-ownership-and-lifecycle-rules) keeps member reset
 separate from management-authority recovery of the instance owner. Email is optional.
 
@@ -293,10 +293,25 @@ cancelled or retryable failure separately. An absent read never causes redemptio
 and raw abort reasons are sanitized. Actual Chromium/WebKit controls and protected-handler orchestration
 are recorded in the [transport evidence](../plans/migration/evidence/07.1-instance-member-reset-transport.md).
 
+## Durable redemption originals
+
+`instance-member-reset-recovery` defines strict immutable records scoped to project, connection and
+account, with null user ownership for the signed-out view. They store exact digest-only intent and
+historical outcomes. The first outcome binds the instance. Merge preserves attempts and terminal facts
+over stale observations, refuses changed attempt clocks and detects conflicting terminal states,
+timestamps or instances. Capability re-entry reconstructs only the original read after matching the
+platform-computed digest. Neither storage nor the digest provides public recovery authority.
+
+`createBrowserInstanceMemberResetJournal` captures its scope and Storage ports. Canonical content
+addresses preserve overlapping originals and observations instead of overwriting either. Exact original
+entries are required before observations, and contradictions or malformed/private records fail closed
+without deletion. Identical writes are idempotent. Storage failures are sanitized and explicitly
+retryable. No raw capability, password, session token, automatic network retry or credential-writing
+instruction enters the journal. See the [journal evidence](../plans/migration/evidence/07.1-instance-member-reset-journal.md).
+
 ## Required continuation
 
-Implement the digest-only original journal and scoped redemption recovery owner, then mount
-translated controls. A recovered absent original does not authorize redispatch. Keep
+Implement scoped redemption recovery ownership, then mount translated controls. A recovered absent original does not authorize redispatch. Keep
 capability re-entry transient, bind every later outcome to its original instance, and use fresh sign-in
 and bootstrap after a committed historical reset. Complete separately authorized operational settlement
 for interrupted originals and supported deployed-runtime validation. Management-authority owner

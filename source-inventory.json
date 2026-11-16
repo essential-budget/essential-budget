@@ -8842,5 +8842,41 @@
   "scripts/browser/instance-member-reset-transport.spec.ts": {
     "kind": "test",
     "reason": "Actual Chromium/WebKit reset wire format, no persistent material, read-only recovery and native composite cancellation controls using synthetic routed responses"
+  },
+  "packages/core/src/instance-member-reset-recovery.ts": {
+    "kind": "pure",
+    "reason": "Strict scoped digest-only reset originals, monotonic historical outcomes, contradiction checks and original-only capability re-entry requests"
+  },
+  "packages/core/tests/instance-member-reset-recovery.unit.test.ts": {
+    "kind": "test",
+    "reason": "Pure recovery record validation, immutable exact ownership, order-independent historical merge and credential-free re-entry controls"
+  },
+  "packages/platform/src/instance-member-reset-record-key.ts": {
+    "kind": "pure",
+    "reason": "Canonical content addresses preserve conflicting reset originals and outcomes without exposing digest material in keys"
+  },
+  "packages/platform/src/instance-member-reset-journal.ts": {
+    "kind": "effect",
+    "reason": "Append-only browser reset original journal scoped to project, connection and account with strict reads, monotonic merge and sanitized storage failure"
+  },
+  "packages/platform/tests/instance-member-reset-recovery-fixture.ts": {
+    "kind": "test",
+    "reason": "Synthetic digest-only redemption originals and historical absent, attempting, committed and refused outcomes"
+  },
+  "packages/platform/tests/instance-member-reset-record-key.unit.test.ts": {
+    "kind": "test",
+    "reason": "Canonical opaque addresses, contradictory record separation and complete input validation"
+  },
+  "packages/platform/tests/instance-member-reset-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Durable reset originals, monotonic reload, account isolation, overlapping conflicts, corrupt storage and sanitized retry controls"
+  },
+  "packages/platform/probes/member-reset-journal-browser.ts": {
+    "kind": "test",
+    "reason": "Test-only real browser Storage entry for the reset original journal"
+  },
+  "scripts/browser/instance-member-reset-journal.spec.ts": {
+    "kind": "test",
+    "reason": "Actual Chromium/WebKit journal reload, cross-tab stale observations, account isolation, retained corruption and explicit storage retry"
   }
 }
