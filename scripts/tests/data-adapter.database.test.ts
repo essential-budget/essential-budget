@@ -196,6 +196,10 @@ it("runs every shared data method against actual committed SQL and independent f
           "instance-invitation.mutate": "fn_instance_invitation_mutate",
           "instance-invitations.read": "fn_instance_invitations_read",
           "instance-member.lookup": "fn_instance_member_lookup",
+          "instance-member-reset-issue.mutate":
+            "fn_instance_member_reset_issue",
+          "instance-member-reset-issue.read":
+            "fn_instance_member_reset_issue_read",
           "pending-budget-invitations.read":
             "fn_pending_budget_invitations_read",
           "budget-sharing-invitations.read":

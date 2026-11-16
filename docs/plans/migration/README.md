@@ -1,5 +1,13 @@
 # Migration execution guide
 
+The [member reset grant transport](evidence/07.1-instance-member-reset-platform.md) now separates
+issuance from read-only original recovery through the shared DataAdapter. Exact actor/instance/target
+correlation, bounded uncertainty and native refusal pass; 113 focused SQL cases, 73 focused adapter
+cases, 4,795 units, all 339 pure files at per-file four-metric 100%, 263 components and 3,229 platform
+cases pass. Durable issuance recovery and scoped administrator ownership follow. D1906-D1909 remain
+required return items before reset execution/UI; 07.1 stays active and hosted validation stays deferred.
+No whole acceptance row advances; website/PWA implementation continues.
+
 The [member reset concurrency follow-up](evidence/07.1-instance-member-reset-concurrency.md) records
 open D1906-D1909 and exact return steps, as requested by the developer. Stable Auth controls reproduce
 delayed sign-in, self-update and re-encryption failures; refresh can deadlock and roll back reset.

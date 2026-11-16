@@ -12,6 +12,8 @@ export const dataOperationSchema = z.enum([
   "instance-invitation.mutate",
   "instance-invitations.read",
   "instance-member.lookup",
+  "instance-member-reset-issue.mutate",
+  "instance-member-reset-issue.read",
   "pending-budget-invitations.read",
   "invitation-blocks.read",
   "invitation-block.mutate",

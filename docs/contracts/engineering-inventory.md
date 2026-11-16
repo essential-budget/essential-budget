@@ -1,5 +1,14 @@
 # Engineering inventory
 
+## Member reset grant transport in 07.1
+
+Two named operations extend the shared DataAdapter and hosted RPC policy for issuance and read-only
+original recovery. Local/deferred native transports reject both before effects. Three appended test/
+fixture classifications advance source ownership to 2,177; no new production source file or dependency
+is added. All 339 pure files pass per-file four-metric 100% across 4,795 unit cases. Database, adapter,
+component and full platform evidence is recorded in the
+[transport dependency](../plans/migration/evidence/07.1-instance-member-reset-platform.md).
+
 ## Member reset concurrency diagnostic follow-up in 07.1
 
 The existing synthetic Auth fixture now has explicit sign-in, self-update, refresh and re-encryption

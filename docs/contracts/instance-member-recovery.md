@@ -6,7 +6,7 @@ not establish safe in-flight sign-in, self-update, refresh or credential mainten
 issuance transport/state can continue; the full reset protocol remains incomplete.
 
 Status: target lookup, its authenticated transport/scoped ownership, credential generations and
-protected SQL grant issuance are locally verified. Grant transport/UI, redemption, original attempt
+protected SQL grant issuance and grant transport are locally verified. Scoped state/UI, redemption, original attempt
 recovery and the final Auth commit fence remain pending.
 The [identity contract](identity-bootstrap.md#separate-ownership-and-lifecycle-rules) keeps member
 reset separate from management-authority recovery of the instance owner. Email is optional.
@@ -21,6 +21,20 @@ Hosted migration `0195` now records private credential generations under the sha
 Credential changes, deletion and eventual recreation advance a safe counter without copying credentials;
 transaction rollback restores both. Clients have no direct access. This is one reset-fence input,
 not reset authorization or execution. See the [lifecycle contract](instance-member-reset-auth.md#private-credential-lifecycle-generations).
+
+## Grant issuance transport and original reads
+
+The shared DataAdapter exposes `issueInstanceMemberReset` and `readInstanceMemberResetIssue` through
+separate authenticated hosted RPCs. Both validate exact original intent and actor/instance/target
+correlation. The read returns the immutable original receipt or `null`, never renews a grant and never
+calls Auth. A missing original is not definitive refusal of a potentially delayed write. Lost or
+malformed write replies remain uncertain; malformed read replies remain retryable. Cancellation and
+account/group replacement retire in-flight effects, while current SQL authorization governs recovery.
+Local/deferred native paths refuse before credentials or IPC. See the
+[executed transport evidence](../plans/migration/evidence/07.1-instance-member-reset-platform.md).
+
+Durable browser recovery, transient capability ownership, scoped administration and reset execution
+remain separate unfinished dependencies. Historical issuance is not current redemption authority.
 
 ## Portable reset contracts
 

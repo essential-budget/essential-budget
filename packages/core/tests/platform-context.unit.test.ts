@@ -152,3 +152,16 @@ it("classifies instance invitation commands as explicit mutations", () => {
     dataOperationSchema.safeParse("fn_instance_invitation_mutate").success,
   ).toBe(false);
 });
+
+it("separates member reset issuance from original-only receipt reads", () => {
+  for (const operation of [
+    "instance-member-reset-issue.mutate",
+    "instance-member-reset-issue.read",
+  ] as const)
+    expect(dataOperationSchema.parse(operation)).toBe(operation);
+  expect(isDataMutation("instance-member-reset-issue.mutate")).toBe(true);
+  expect(isDataMutation("instance-member-reset-issue.read")).toBe(false);
+  expect(
+    dataOperationSchema.safeParse("instance-member-reset.redeem").success,
+  ).toBe(false);
+});

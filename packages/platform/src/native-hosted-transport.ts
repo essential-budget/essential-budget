@@ -59,6 +59,7 @@ export function createNativeHostedDataTransport(
         call.operation === "instance-invitation.mutate" ||
         call.operation === "instance-invitations.read" ||
         call.operation === "instance-member.lookup" ||
+        call.operation.startsWith("instance-member-reset-issue.") ||
         call.operation === "pending-budget-invitations.read" ||
         call.operation === "invitation-blocks.read" ||
         call.operation === "invitation-block.mutate" ||

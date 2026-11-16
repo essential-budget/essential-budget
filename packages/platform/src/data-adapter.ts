@@ -1,4 +1,7 @@
 import {
+  instanceMemberResetIssueSchema,
+  instanceMemberResetIssueReceiptSchema,
+  matchesInstanceMemberResetIssueReceipt,
   instanceMemberLookupRequestSchema,
   instanceMemberLookupResultSchema,
   matchesInstanceMemberLookupResult,
@@ -329,6 +332,7 @@ export function createDataAdapter(input: {
           operation === "instance-invitation.mutate" ||
           operation === "instance-invitations.read" ||
           operation === "instance-member.lookup" ||
+          operation.startsWith("instance-member-reset-issue.") ||
           operation === "pending-budget-invitations.read" ||
           operation === "invitation-blocks.read" ||
           operation === "invitation-block.mutate" ||
@@ -412,6 +416,20 @@ export function createDataAdapter(input: {
         )
       )
         throw platformError("retry_later");
+      if (
+        (operation === "instance-member-reset-issue.mutate" ||
+          operation === "instance-member-reset-issue.read") &&
+        result.data !== null &&
+        !matchesInstanceMemberResetIssueReceipt(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+          sessionContextSchema.parse(context).instanceId,
+        )
+      )
+        throw platformError(
+          mutation ? "transport_outcome_unknown" : "retry_later",
+        );
       if (
         operation === "instance-member.lookup" &&
         !matchesInstanceMemberLookupResult(
@@ -1335,6 +1353,22 @@ export function createDataAdapter(input: {
         options,
       );
     },
+    readInstanceMemberResetIssue(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = instanceMemberResetIssueSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "instance-member-reset-issue.read",
+        parsed.data,
+        instanceMemberResetIssueReceiptSchema.nullable(),
+        options,
+      );
+    },
     lookupInstanceMember(
       context: SessionContext,
       request: unknown,
@@ -1513,6 +1547,11 @@ export function createDataAdapter(input: {
       "instance-invitation.mutate",
       instanceInvitationCommandSchema,
       instanceInvitationReceiptSchema,
+    ),
+    issueInstanceMemberReset: mutation(
+      "instance-member-reset-issue.mutate",
+      instanceMemberResetIssueSchema,
+      instanceMemberResetIssueReceiptSchema,
     ),
     markNotificationsRead: mutation(
       "notification-read.mutate",

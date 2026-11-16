@@ -1,5 +1,28 @@
 # Migration session checkpoint
 
+## 07.1 reset grant transport verified; durable recovery next (2026-11-16)
+
+Based on `368836fe`, branch `feature/schedule-timing`. The [grant transport dependency](evidence/07.1-instance-member-reset-platform.md)
+passes 114 actual SQL cases/three suites, 73 focused adapter cases, 4,795 units/313 files, all 339 pure
+files at per-file four-metric 100%, 263 components/34 files, 3,229 platform cases/207 files, sixteen
+uncached static/build tasks and twenty mutation smoke journeys. Inventory: 2,177. Frontend 0.0.147,
+hosted schema 0196, local 0188 and backup content 3 are unchanged. D1910/D1912 close with original
+failures preserved. D1911 retains its unconfirmed component timing failure despite the unchanged
+separate pass. D1906-D1909 remain open. Next unused defect: D1913.
+
+**Exact next implementation action:** add digest-only durable grant issuance recovery and scoped
+administrator ownership. Persist the exact original intent before dispatch, keep capability material
+transient, use only original reads after uncertainty/reload and preserve absent/uncertain states.
+Retire transient work and suppress late replies after route, authority or session changes. Then compose
+the browser owner. No automatic issuance retry or Auth password dispatch belongs in this dependency.
+Return to D1906-D1909 before reset execution/UI, preserving the supported-runtime and one-attempt/
+deferred-commit requirements. Historical receipts do not prove a currently usable grant.
+
+Continue through management-authority owner recovery, Personal/Shared and the remaining website/PWA
+track. Hosted validation stays deferred, GCP/deferred desktop remain nonblocking, and no whole
+acceptance row advances. Keep the retained-backup requirement and all earlier evidence. A verified
+local commit is a continuation point. Private evidence: `.local/instance-member-reset-platform/`.
+
 ## 07.1 Auth concurrency findings recorded for return (2026-11-16)
 
 Based on `0f29864d`, branch `feature/schedule-timing`. The developer requested that the current

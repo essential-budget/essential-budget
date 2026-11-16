@@ -38,6 +38,8 @@ const rpcNames = {
   "instance-invitation.mutate": "fn_instance_invitation_mutate",
   "instance-invitations.read": "fn_instance_invitations_read",
   "instance-member.lookup": "fn_instance_member_lookup",
+  "instance-member-reset-issue.mutate": "fn_instance_member_reset_issue",
+  "instance-member-reset-issue.read": "fn_instance_member_reset_issue_read",
   "pending-budget-invitations.read": "fn_pending_budget_invitations_read",
   "invitation-blocks.read": "fn_invitation_blocks_read",
   "invitation-block.mutate": "fn_invitation_block_mutate",

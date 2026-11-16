@@ -1,5 +1,29 @@
 # Resolved defects
 
+## D1912: Exhaustive SQL transport fixture omits the two reset-grant operations
+
+Found 2026-11-16 by the root type gate after adding grant issuance and original-read operations.
+The existing SQL adapter fixture cannot index its RPC table with the expanded operation union.
+Preserve `.local/instance-member-reset-platform/static-root.log`. Extend its explicit RPC mapping
+with both existing SQL functions and rerun type and database checks; retain exhaustive typing.
+
+Resolved 2026-11-16 by adding both explicit RPC mappings to the existing fixture. Root types pass, the independent SQL adapter regression passes, and the 113-case grant/adapter graph verifies the new operations against real disposable PostgreSQL. Exhaustive typing is retained.
+
+## D1910: Focused unit import overlaps rebuilding its core dependency
+
+Found 2026-11-16 during reset-grant transport verification. The hosted-data-policy unit suite cannot
+import the core category-order output while the separate build graph replaces core output. Three
+other suites pass 113 cases; the fourth suite fails before running its cases. Preserve
+`.local/instance-member-reset-platform/units-focused.log` and `static-components.log`. Run builds
+before consumers that import their output; repeat the unchanged focused graph after build completion.
+No source assertion, timeout or production behavior needs weakening.
+
+The same overlapping-build error also prevents the independent SQL adapter regression from importing
+its core package before any case executes. Preserve `adapter-sql-regression.log`; rerun that graph
+after the root graph has finished rebuilding its dependencies.
+
+Resolved 2026-11-16 by sequencing consumers after completed builds. The unchanged focused graph passes 118 units, and the independent SQL adapter regression passes after core output is complete. The initial import failures remain preserved; no production code, assertion or deadline was changed to address this execution-order error.
+
 ## D1905: New lifecycle race assertion sorts away participant identity
 
 Found 2026-11-16 during source review of the new grant/lifecycle race fixture. Its Repeatable Read

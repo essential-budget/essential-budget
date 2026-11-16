@@ -1,5 +1,17 @@
 # Open defects
 
+## D1911: Existing invitation-email component fails to reopen its prepared form
+
+Found 2026-11-16 during the reset-grant transport dependency's shared component graph. Of 263 cases,
+262 pass; the existing prepared-form cancellation case cannot find the Send invitation email dialog
+after its next click. No invitation UI or fixture changes belong to this dependency. Preserve
+`.local/instance-member-reset-platform/static-components.log` with the original assertion and timing.
+Repeat the unchanged component suite separately and retain this finding if it does not reproduce;
+a later pass alone does not establish the cause. Do not alter unrelated UI or relax the assertion.
+
+The separate unchanged suite passes all 263 component cases. The original failed reopening assertion
+remains preserved; no UI or fixture source changed and the cause remains unconfirmed.
+
 ## D1909: Refresh holds a session row before the shared Auth statement lock
 
 Found 2026-11-16 in the bound local Auth `--race refresh` control. Refresh pauses at its audit insert

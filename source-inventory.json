@@ -8694,5 +8694,17 @@
   "scripts/tests/instance-member-reset-grants.database.test.ts": {
     "kind": "test",
     "reason": "Real disposable SQL reset grant authorization, hostile input, immutable originals, supersession, rollback, lifecycle retirement, private privileges and synchronized concurrency."
+  },
+  "packages/platform/tests/instance-member-reset-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic digest-only reset grant and exact issuance receipt for platform transport and scoped recovery controls."
+  },
+  "packages/platform/tests/instance-member-reset-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Reset grant issuance and original-read correlation, uncertainty, cancellation, native refusal and hosted RPC boundary controls."
+  },
+  "scripts/tests/instance-member-reset-platform.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual disposable PostgreSQL reset grant issuance and original-only recovery through DataAdapter after lost commit replies, supersession, authority loss and changed intent."
   }
 }
