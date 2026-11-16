@@ -1,9 +1,9 @@
 # Instance member recovery
 
 Status: target lookup, credential generations, grant issuance and browser administration ownership,
-private attempts, the final credential transaction fence and protected service handler are implemented
-and locally verified. Redemption browser transport, durable original recovery ownership and mounted
-controls remain pending. Managed validation stays deferred. The
+private attempts, the final credential transaction fence, protected service handler and redemption
+browser transport are implemented and locally verified. Durable redemption recovery ownership and
+mounted controls remain pending. Managed validation stays deferred. The
 [identity contract](identity-bootstrap.md#separate-ownership-and-lifecycle-rules) keeps member reset
 separate from management-authority recovery of the instance owner. Email is optional.
 
@@ -278,10 +278,25 @@ the exact digest-only original. Public recovery cannot perform that settlement o
 Capabilities, passwords, private permits and Auth response bodies never enter public outcomes or
 persisted state. See the [handler evidence](../plans/migration/evidence/07.1-instance-member-reset-handler.md).
 
+## Pre-session redemption transport
+
+`createHostedInstanceMemberReset` exposes separate redemption and original-only recovery methods for
+one selected project lifetime. It captures configuration/effects and uses the publishable key without
+requiring a user session. Raw capabilities and passwords stay in transient, strictly validated requests;
+recovery rejects passwords and digest authority. The transport has no storage or automatic retry.
+
+The bounded no-store JSON response must match the original reset/request IDs and every known instance
+binding. The first response may establish the instance for scoped ownership. Native composite abort
+signals retire requests on caller cancellation, project lifetime or deadline and perform final cleanup.
+A dispatched write remains uncertain after cancellation or a lost/malformed response; a read exposes
+cancelled or retryable failure separately. An absent read never causes redemption. Provider diagnostics
+and raw abort reasons are sanitized. Actual Chromium/WebKit controls and protected-handler orchestration
+are recorded in the [transport evidence](../plans/migration/evidence/07.1-instance-member-reset-transport.md).
+
 ## Required continuation
 
-Implement the pre-session browser transport, digest-only original journal and scoped recovery owner,
-then mount translated controls. A recovered absent original does not authorize redispatch. Keep
+Implement the digest-only original journal and scoped redemption recovery owner, then mount
+translated controls. A recovered absent original does not authorize redispatch. Keep
 capability re-entry transient, bind every later outcome to its original instance, and use fresh sign-in
 and bootstrap after a committed historical reset. Complete separately authorized operational settlement
 for interrupted originals and supported deployed-runtime validation. Management-authority owner

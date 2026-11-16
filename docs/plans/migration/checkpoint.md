@@ -1,5 +1,36 @@
 # Migration session checkpoint
 
+## 07.1 browser reset transport verified; durable original records next (2026-11-16)
+
+Based on `e1b1b2f7`, branch `feature/schedule-timing`. The
+[pre-session transport](evidence/07.1-instance-member-reset-transport.md) uses a publishable key,
+separate redemption/recovery methods, strict transient inputs, exact original and known-instance
+correlation, native composite cancellation and bounded no-store replies. Lost-write uncertainty never
+triggers another reset. A protected-handler control recovers a lost committed response by read alone.
+
+All 41 focused transport cases, 3,382 full platform cases/212 files, eight actual Chromium/WebKit
+controls, sixteen uncached root/workspace static/build tasks, twenty mutation smoke journeys and
+67 website/Edge artifact checks pass. D1936-D1938 close with original evidence preserved. All 343 pure
+hashes match the preceding actual 4,867-unit/317-file per-file four-metric 100% coverage run; units,
+SQL, actual Auth, components and packaged gates were not rerun. Inventory 2,211; hosted 0199, local 0188,
+frontend 0.0.147 and backup content 3 unchanged. Next unused defect: D1939. D1935 remains deferred to
+desktop. Final formatting/source/privacy/link/defect/coverage/resource review passes. Safe evidence:
+`.local/instance-member-reset-transport/`.
+
+**Exact next implementation action:** add strict digest-only redemption original records in core and
+an append-only browser journal. Scope them to the selected project/connection, validate exact original
+intent and bind the first observed instance. Merge outcomes monotonically, preserving terminal history
+and detecting conflicting originals/timestamps/instances. Persist no raw capability, password or retry
+instruction. Require the original entry before any observation and preserve overlapping tab writes.
+Add meaningful pure/journal tests and coverage before the scoped owner.
+
+Then implement the scoped redemption owner using the shared mutation pipeline: persist before dispatch,
+keep credential material transient, require deliberate capability re-entry for recovery and never repeat
+an uncertain write. Compose account/connection retirement and mount translated controls. Continue
+management-authority owner recovery, Personal/Shared and the remaining website/PWA track. Supported
+managed-runtime/operational settlement remains pending; hosted validation stays deferred and GCP/desktop
+are nonblocking. Continue directly after the verified local commit.
+
 ## 07.1 protected reset handler verified; browser original recovery next (2026-11-16)
 
 Based on `ef375427`, branch `feature/schedule-timing`. The [handler](evidence/07.1-instance-member-reset-handler.md)

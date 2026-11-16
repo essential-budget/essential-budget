@@ -1111,3 +1111,8 @@ export {
   createBrowserInstanceMemberReset,
   type BrowserInstanceMemberReset,
 } from "./browser-instance-member-reset.js";
+
+export {
+  createHostedInstanceMemberReset,
+  type InstanceMemberResetTransport,
+} from "./hosted-instance-member-reset.js";

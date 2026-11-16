@@ -1,5 +1,15 @@
 # Acceptance and evidence matrix
 
+The [pre-session reset transport](evidence/07.1-instance-member-reset-transport.md) now separates
+transient redemption from read-only recovery for one selected project lifetime. Exact original and
+known-instance correlation, native cancellation, bounded no-store responses and no automatic retry
+pass 41 focused cases, 3,382 full platform cases and eight Chromium/WebKit controls. Sixteen uncached
+static/build tasks, twenty mutation smoke journeys and 67 website/Edge artifact checks pass. D1936-D1938
+close with original evidence preserved. Inventory is 2,211; all 343 pure hashes retain the preceding
+4,867-unit per-file four-metric 100% coverage binding. Versions are unchanged. Durable redemption
+originals and scoped recovery ownership are next; 07.1 remains active, no whole acceptance row advances
+and hosted validation stays deferred.
+
 The [protected reset handler](evidence/07.1-instance-member-reset-handler.md) now validates transient
 capabilities, checks the exact exercised Auth runtime, reserves one original and sends at most one
 password request. Service-only SQL finalization preserves commit or establishes durable refusal;

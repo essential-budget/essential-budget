@@ -1,5 +1,12 @@
 # Engineering inventory
 
+The pre-session reset transport adds four classified production/test sources, bringing ownership to
+**2,211**. Actual Chromium/WebKit checks pass eight cases and full platform integration passes
+**3,382 cases/212 files**. All 343 pure source hashes match the preceding actual 4,867-unit per-file
+four-metric 100% coverage run; no pure source or dependency changes. D1936-D1938 retain the original
+type/fixture/lint failures and verified corrections. See the
+[transport evidence](../plans/migration/evidence/07.1-instance-member-reset-transport.md).
+
 The protected reset handler adds seven classified sources/tests, bringing ownership to **2,207**.
 Its pure request/permit policy raises measured pure sources to **343**, all at per-file four-metric
 100% in **4,867 units/317 files**. Full platform integration passes **3,341 cases/211 files**, including

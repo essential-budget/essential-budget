@@ -1,5 +1,36 @@
 # Resolved defects
 
+## D1938: Reset transport fetch fixture declares unused implementation parameters
+
+Found 2026-11-16 in the first uncached workspace graph. The fixture adds unused `_url` and `_init`
+implementation parameters solely to type its mock; lint rejects both under unchanged unused-variable
+rules. Preserve `.local/instance-member-reset-transport/workspace-static.log` and
+`fetch-mock-original.ts`. Put the signature on the mock's generic type and keep the implementation
+parameter-free, matching the existing transport fixtures. Rerun lint and behavior checks.
+
+Resolved 2026-11-16: The mock signature now belongs to its generic type and the implementation has no unused parameters. Unchanged lint and all sixteen uncached root/workspace tasks pass, followed by 3,382 platform cases and eight browser cases. Original evidence remains preserved.
+
+## D1937: Reset transport fixture uses a promise helper outside the declared language library
+
+Found 2026-11-16 after production transport types are corrected. The test compiler rejects
+`Promise.withResolvers` because the repository's declared language library is ES2023. Preserve
+`.local/instance-member-reset-transport/types-corrected.log` and `promise-gate-original.ts`. Express the
+late-response case with a self-contained asynchronous fetch that retires its lifetime before returning
+its reply, retaining the exact cleanup assertion. Keep the declared language baseline unchanged.
+
+Resolved 2026-11-16: The fixture retires the lifetime inside a self-contained asynchronous fetch and returns its late response. The exact body-cancellation assertion passes under the unchanged ES2023 baseline; full types, 3,382 platform cases and eight browser cases pass. Original evidence remains preserved.
+
+## D1936: Reset browser transport loses strict response and method contextual types
+
+Found 2026-11-16 in the transport's first strict type check. Its 41 integration cases pass, but
+TypeScript infers an optional response from assignment into the cleanup slot and cannot infer method
+parameters through the frozen object return. Preserve
+`.local/instance-member-reset-transport/types-first.log` and `types-original.ts`. Bind the interruptible
+result explicitly to `Response` and type the transport object against its public interface before
+freezing it. Keep strict nullability and implicit-any enforcement unchanged and rerun both gates.
+
+Resolved 2026-11-16: Explicit response typing and a transport-interface context restore strict types without assertions or relaxed options. All sixteen uncached root/workspace tasks, 3,382 platform cases and eight browser cases pass. Original evidence remains preserved.
+
 ## D1934: Reset Edge bundle lacks its function configuration
 
 Found 2026-11-16 during handler source review. The build emits `instance-member-reset.js`, but

@@ -12,6 +12,7 @@ export default defineConfig({
     "instance-admission.spec.ts",
     "instance-invitations.spec.ts",
     "instance-member-reset.spec.ts",
+    "instance-member-reset-transport.spec.ts",
     "budget-sharing.spec.ts",
     "notifications.spec.ts",
     "device-settings.spec.ts",

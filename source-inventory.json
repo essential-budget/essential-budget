@@ -8826,5 +8826,21 @@
   "packages/platform/src/server/edge/instance-member-reset.ts": {
     "kind": "effect",
     "reason": "Protected reset Edge entry from server-owned environment, bounded handler and unavailable fallback"
+  },
+  "packages/platform/src/hosted-instance-member-reset.ts": {
+    "kind": "effect",
+    "reason": "Selected-project transient reset transport with distinct read-only recovery, bounded no-store requests, lifetime cancellation and exact original/known-instance correlation"
+  },
+  "packages/platform/tests/hosted-instance-member-reset.integration.test.ts": {
+    "kind": "test",
+    "reason": "Pre-session reset transport, strict transient requests/outcomes, cancellation/deadline/cleanup, no retries and actual protected-handler orchestration controls"
+  },
+  "packages/platform/probes/member-reset-transport-browser.ts": {
+    "kind": "test",
+    "reason": "Test-only browser entry exposing the real reset transport for native fetch and cancellation controls"
+  },
+  "scripts/browser/instance-member-reset-transport.spec.ts": {
+    "kind": "test",
+    "reason": "Actual Chromium/WebKit reset wire format, no persistent material, read-only recovery and native composite cancellation controls using synthetic routed responses"
   }
 }
