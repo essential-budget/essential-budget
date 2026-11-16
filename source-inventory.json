@@ -8510,5 +8510,21 @@
   "packages/core/tests/instance-invitation-email.unit.test.ts": {
     "kind": "test",
     "reason": "Email trust-boundary, secret-safe errors, foreign receipts, expiration and bilingual message unit assertions."
+  },
+  "packages/core/src/instance-invitation-email-attempt.ts": {
+    "kind": "pure",
+    "reason": "Service-only email authority mapping, one-shot dispatch proof and exact provider completion contracts."
+  },
+  "packages/core/tests/instance-invitation-email-attempt.unit.test.ts": {
+    "kind": "test",
+    "reason": "Email attempt identity, replay-without-permit and outcome correlation unit assertions."
+  },
+  "supabase/migrations/0193_instance_invitation_email.sql": {
+    "kind": "effect",
+    "reason": "Hosted atomic email reservation, bounded uncertain read, exact completion and actor-private recovery RPCs."
+  },
+  "scripts/tests/instance-invitation-email.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable SQL invitation email authorization, replay, private storage, terminal outcomes and concurrent session/dispatch tests."
   }
 }

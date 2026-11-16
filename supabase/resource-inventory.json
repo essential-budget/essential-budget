@@ -340,6 +340,13 @@
       "scopeRule": "private-service-reservation-before-auth-and-atomic-instance-admission",
       "test": "scripts/tests/instance-admission.database.test.ts",
       "tables": ["instance_invitation_enrollments"]
+    },
+    {
+      "family": "instance-invitation-email",
+      "schema": "eb_private",
+      "scopeRule": "private-current-administrator-email-attempt-and-original-outcome",
+      "test": "scripts/tests/instance-invitation-email.database.test.ts",
+      "tables": ["instance_invitation_emails"]
     }
   ],
   "functions": [
@@ -2202,6 +2209,31 @@
       "name": "public.fn_instance_invitation_admit",
       "test": "scripts/tests/instance-admission.database.test.ts",
       "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "eb_private.fn_instance_invitation_email_intent",
+      "test": "scripts/tests/instance-invitation-email.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_instance_invitation_email_receipt",
+      "test": "scripts/tests/instance-invitation-email.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_instance_invitation_email_reserve",
+      "test": "scripts/tests/instance-invitation-email.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_instance_invitation_email_finish",
+      "test": "scripts/tests/instance-invitation-email.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_instance_invitation_email_read",
+      "test": "scripts/tests/instance-invitation-email.database.test.ts",
+      "hostedExecute": ["authenticated"]
     }
   ]
 }

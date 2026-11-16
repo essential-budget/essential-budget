@@ -387,3 +387,4 @@ export * from "./instance-admission-recovery.js";
 export * from "./instance-admission-record.js";
 
 export * from "./instance-invitation-email.js";
+export * from "./instance-invitation-email-attempt.js";

@@ -1,5 +1,13 @@
 # Engineering inventory
 
+## Atomic invitation email attempt in 07.1
+
+Four append-only classifications advance source ownership to 2,132: the pure service contract, unit
+suite, hosted migration and disposable SQL suite. All 334 pure files achieve per-file four-metric
+100% across 4,512 unit cases. Hosted schema advances to 0193 with a private attempt table and five
+narrowly privileged routines. Raw hosted types reflect those additions; local types, dependencies,
+frontend version and backup content remain unchanged. See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-email-attempt.md).
+
 ## Invitation email contract in 07.1
 
 Two append-only entries advance classification to 2,128: one portable pure email contract and its

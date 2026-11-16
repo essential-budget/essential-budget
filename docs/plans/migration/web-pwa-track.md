@@ -1,5 +1,14 @@
 # Website and PWA execution track
 
+The [atomic email-attempt dependency](evidence/07.1-instance-invitation-email-attempt.md) now reserves
+one authorized dispatch, returns original results without another permit and keeps provider outcomes
+separate from membership. **363 disposable SQL cases/seven files**, **38 focused units** and all
+**334 pure files at per-file four-metric 100%** pass. Hosted schema advances to **0193**; local **0188**,
+frontend **0.0.146** and backup content 3 remain unchanged. Configured SMTP/Resend transport, protected
+Edge orchestration, browser recovery and explicit send UI are next. Phase 07.1 remains active;
+no actual email or whole acceptance-row completion is claimed. Hosted validation is deferred while
+the developer continues local work.
+
 The [invitation email contract](evidence/07.1-instance-invitation-email-contract.md) now validates transient requests,
 digest-only recovery intent, exact provider receipts and English/Spanish plain-text messages.
 Its 72 focused cases and all 333 pure files at per-file four-metric 100% pass. This is the portable

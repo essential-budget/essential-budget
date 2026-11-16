@@ -157,6 +157,18 @@ export type Database = {
         singleton: boolean;
         mode: string;
       };
+      instance_invitation_emails: {
+        actor_id: string;
+        request_id: string;
+        invitation_id: string;
+        instance_id: string;
+        intent: DatabaseJson;
+        input_sha256: string;
+        attempt_token: string;
+        attempted_at: string;
+        state: string;
+        completed_at: string | null;
+      };
       instance_invitation_enrollments: {
         request_id: string;
         invitation_id: string;
@@ -1015,6 +1027,19 @@ export type Database = {
       fn_image_metadata_input: {
         Args: {
           input: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_invitation_email_intent: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_invitation_email_receipt: {
+        Args: {
+          target_actor: string | null;
+          target_request: string | null;
         };
         Returns: DatabaseJson | null;
       };
@@ -3264,6 +3289,24 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_instance_invitation_admit: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_invitation_email_finish: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_invitation_email_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_invitation_email_reserve: {
         Args: {
           request: DatabaseJson | null;
         };

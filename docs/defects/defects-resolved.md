@@ -1,5 +1,47 @@
 # Resolved defects
 
+## D1875: Wider email SQL controller checked raw types before regeneration
+
+The wider seven-file SQL graph passes 361 of 362 cases. Only the hosted raw-catalog comparison fails because the controller scheduled type regeneration after the baseline suite while the new migration adds a private table and routines. Preserve the failure and regenerate catalogs before that comparison; do not weaken the exact generated-type assertion.
+
+Resolution: Original findings and failure distinctions are retained. Final transaction, catalog,
+coverage and consumer gates pass; see [executed evidence](../plans/migration/evidence/07.1-instance-invitation-email-attempt.md).
+
+## D1874: Email historical recovery does not recheck the stored instance
+
+Review of the new reservation replay and authenticated result reader found no comparison between a retained attempt instance and the current identity ledger. If stored rows belong to an earlier instance identity, those paths can return foreign historical receipts. Finish already checks this boundary. Add unchanged-source controls before correcting both reads; no fresh dispatch is granted by the suspected replay path.
+
+Resolution: Original findings and failure distinctions are retained. Final transaction, catalog,
+coverage and consumer gates pass; see [executed evidence](../plans/migration/evidence/07.1-instance-invitation-email-attempt.md).
+
+## D1873: Email receipt helper composite argument is unsupported by raw catalog generation
+
+The corrected email SQL graph passes 90 cases, but raw hosted type generation fails on the private receipt helper composite-row argument because the catalog contract supports scalar argument types. Local types reproduce unchanged. Preserve the failed catalog output and use the existing scalar-key helper pattern without weakening catalog validation.
+
+Resolution: Original findings and failure distinctions are retained. Final transaction, catalog,
+coverage and consumer gates pass; see [executed evidence](../plans/migration/evidence/07.1-instance-invitation-email-attempt.md).
+
+## D1872: Private privilege inspection fails at schema resolution
+
+Three role cases in the first email SQL graph fail before their boolean assertion because resolving the private relation for has_table_privilege requires schema access. Preserve and diagnose the actual SQL error; assert denial using real table operations under each hostile role instead of weakening private schema privileges.
+
+Resolution: Original findings and failure distinctions are retained. Final transaction, catalog,
+coverage and consumer gates pass; see [executed evidence](../plans/migration/evidence/07.1-instance-invitation-email-attempt.md).
+
+## D1871: Email fixture expected a nonexistent bootstrap audit row
+
+The first email SQL graph passes 71 cases and fails four. The fresh-reservation case expects one existing access-audit row, but the shared fixture produces zero. Preserve the failed assertion and establish the independent fixture baseline before correcting the expected no-change count.
+
+Resolution: Original findings and failure distinctions are retained. Final transaction, catalog,
+coverage and consumer gates pass; see [executed evidence](../plans/migration/evidence/07.1-instance-invitation-email-attempt.md).
+
+## D1870: Draft email reservation did not lock its authenticated session
+
+Source review of the unexecuted email reservation draft found that it tested the Auth session with a plain existence read. Direct session deletion or expiry changes do not acquire the shared identity fence, so that read did not serialize revocation with committing a send reservation. Preserve the draft; acquire a session row lock and recheck its deadline before issuing a dispatch permit. This is a source-review finding, not an executed failing test.
+
+Resolution: Original findings and failure distinctions are retained. Final transaction, catalog,
+coverage and consumer gates pass; see [executed evidence](../plans/migration/evidence/07.1-instance-invitation-email-attempt.md).
+
 ## D1869: Email contract controller selected no root unit task
 
 The first email contract controller invoked the workspace task name test:unit under the root-only filter. Turbo exited successfully while reporting zero tasks executed, so that stage established no unit-test evidence. Static checks did run and pass. Preserve the original log; select the repository root check:unit task and require actual test counts before recording verification.

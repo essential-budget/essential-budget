@@ -419,6 +419,10 @@
     "./instance-invitation-email": {
       "types": "./dist/instance-invitation-email.d.ts",
       "default": "./dist/instance-invitation-email.js"
+    },
+    "./instance-invitation-email-attempt": {
+      "types": "./dist/instance-invitation-email-attempt.d.ts",
+      "default": "./dist/instance-invitation-email-attempt.js"
     }
   },
   "scripts": {

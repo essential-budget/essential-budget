@@ -1,8 +1,8 @@
 # Optional invitation email
 
-Status: portable request, recovery, receipt and message contracts verified in Phase 07.1. Server
-reservation, provider configuration/transport, browser recovery, mounted send UI and managed delivery
-remain pending. Copied invitations remain usable without email, as required by product choice L13.
+Status: portable contracts and atomic hosted reservation/result recovery are locally verified in
+Phase 07.1. Provider configuration/transport, protected Edge orchestration, browser recovery, mounted
+send UI and managed delivery remain pending. Copied invitations remain usable without email, as required by product choice L13.
 
 ## Request and recovery
 
@@ -41,3 +41,45 @@ only in protected server configuration. No new dependency or live provider call 
 
 See [executed contract evidence](../plans/migration/evidence/07.1-instance-invitation-email-contract.md)
 and the [existing copied invitation contract](instance-invitations.md).
+
+## Atomic reservation and original outcome
+
+Hosted migration 0193 adds the private `instance_invitation_emails` record and three public RPCs with
+separate execution privileges. `fn_instance_invitation_email_reserve` and
+`fn_instance_invitation_email_finish` are service-only; `fn_instance_invitation_email_read` accepts
+only authenticated callers and derives the initiating actor from current claims. Private helpers and
+the table grant no direct access to anonymous, authenticated or service roles.
+
+The reserve service receives digest-only intent and authority from the gateway-authenticated self
+read. It holds the existing identity fence and locks the matching Auth session row against deletion
+or deadline changes through commit. Current active identity, live session, instance and administrator
+membership are rechecked. A fresh attempt also requires the existing token digest, active issuer,
+pending unexpired invitation and exact version. Permission and reservation share one transaction.
+The private row preserves exact canonical intent and its fingerprint, actor/instance/request,
+original attempt time, random attempt token and outcome; it contains no raw invitation capability.
+
+Only a fresh committed reservation returns `dispatch: true`, the private attempt token and the current
+invitation row. An exact replay returns `dispatch: false` and the original receipt without another
+permit. A changed payload under the same request is rejected. Current authority still gates replay;
+a replacement live session can inspect the original request without changing its intent. Both replay
+and public recovery refuse an attempt retained under a different instance identity.
+
+Finish binds the same actor, instance, request and private attempt token. It records accepted,
+rejected or unknown once. Identical completion may repeat; changing a completed outcome is refused.
+Recording an already-authorized external fact after role loss or invitation revocation grants no
+new permission. Provider acceptance remains distinct from inbox delivery or membership.
+
+An unfinished attempt reads as unknown after thirty seconds; that read neither rewrites the attempt
+nor reissues its permit. Late completion can still establish the same original result. A lost reserve
+response may therefore remain uncertain without any email having been sent. The later UI must explain
+uncertainty and require a deliberate new delivery decision rather than silently retrying a provider.
+Original-result recovery is private to the initiating current administrator and requires exact intent.
+Terminal invitations do not erase historical send evidence.
+
+The external provider call cannot share the database transaction. Reservation establishes authority
+for one bounded attempt; concurrent revocation still prevents use of the link. The later Edge handler
+must keep the attempt token server-side, validate the current message, call one configured provider
+at most once, record its outcome and return only the public receipt. These SQL functions perform no
+network send, account creation, invitation consumption or membership/budget grant.
+
+See [executed transaction evidence](../plans/migration/evidence/07.1-instance-invitation-email-attempt.md).

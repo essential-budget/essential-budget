@@ -1,5 +1,32 @@
 # Migration session checkpoint
 
+## 07.1 atomic email attempt verified; protected provider delivery next (2026-11-15)
+
+Based on `c366655e`. The [transaction dependency](evidence/07.1-instance-invitation-email-attempt.md)
+passes 363 SQL cases/seven files, 38 focused units, 4,512 units/308 files, all 334 pure files at
+per-file four-metric 100%, 2,966 platform cases/197 files, 250 components/33 files, seventeen consumer
+static/build tasks and twenty mutation smoke journeys. Inventory is 2,132. Hosted schema is 0193;
+local 0188, frontend 0.0.146 and backup content 3 are unchanged. D1870-D1875 close with original
+findings, controls and diagnostics retained. D1822/D1833/D1856 remain unchanged. Next unused: D1876.
+
+**Exact next action:** finish final binding and local commit, then implement the protected configured
+SMTP/Resend transports and Edge email handler. Reuse the single committed dispatch permit; keep its
+private attempt token server-side. The server supplies trusted group connection/origin and sender,
+validates destinations and response bounds, and records accepted/rejected/unknown without automatic
+resend or provider switching. Complete scoped browser recovery and explicit shared-modal send consent
+next, then member reset, management-authority owner recovery and Personal/Shared. No actual email is
+authorized by implementation. A passing checkpoint is a continuation point.
+
+Nodemailer is a candidate for SMTP, not an adopted dependency. Inspect current pinned package,
+security, license, runtime compatibility and testability before adoption; preserve exact lockfile and
+license evidence. Hosted SMTP cannot use ports 25 or 587. Resend deduplication lasts 24 hours, so the
+application's original-result policy must not depend on indefinite provider deduplication. Retain
+copy delivery without email and recovery of retained encrypted backups after live-budget deletion.
+
+The developer explicitly chose continued local work; hosted validation is deferred pending credential
+refresh. Default graphs must not load hosted credentials. Website/PWA remains the priority and
+GCP/deferred desktop remain nonblocking.
+
 ## 07.1 email contract verified; atomic delivery reservation next (2026-11-15)
 
 Based on `164e59a4`. The portable [email contract dependency](evidence/07.1-instance-invitation-email-contract.md)
