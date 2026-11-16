@@ -1,5 +1,36 @@
 # Migration session checkpoint
 
+## 07.1 scoped reset issuance verified; browser composition next (2026-11-16)
+
+Based on `c7f69913`, branch `feature/schedule-timing`. The [scoped ownership dependency](evidence/07.1-instance-member-reset-issue-state.md)
+passes nine actual SQL cases/two files, 25 focused units, 38 focused owner cases, 4,858 full units/316
+files, all 342 pure sources at per-file four-metric 100%, 3,291 full platform cases/209 files and
+263 components/34 files, sixteen uncached static/build tasks, twenty mutation smoke journeys and
+66 built-artifact reviews. Formatting, final source/privacy checks and coverage binding pass. Inventory:
+2,189. Frontend 0.0.147, hosted schema 0196, local 0188 and backup content 3 remain unchanged.
+D1915-D1920 close with original failures preserved. Earlier D1911/D1913/D1914 timing findings and
+D1906-D1909 Auth concurrency findings remain open. Next unused defect: D1921.
+
+**Exact next implementation action:** compose current member lookup, scoped grant ownership,
+shared secure capability generation, browser Storage and the current administrator lifetime.
+Bind issuance to the currently selected eligible member, close both owners on route/role/session
+retirement, preserve original-only recovery without raw material after reload, and verify actual
+browser storage plus cross-tab sign-out. This dependency does not implement password dispatch
+or mounted reset UI. Revisit D1906-D1909 before reset execution/UI while preserving
+one-attempt reservation, deferred Auth commit fencing and original-only result recovery requirements.
+
+The scoped owner persists exact intent before the shared mutation pipeline dispatches, guards all
+synchronous and asynchronous retirement boundaries, keeps raw strings out of public snapshots and
+retains immutable historical receipts. Retrievable material is locally owned and expiry-bounded;
+it does not prove a currently active grant. A new explicit request withdraws older local material
+for the same target. Storage receipt repair can run without another network request. Current SQL
+authority remains required for original reads. Continue directly after the verified local commit.
+
+Website/PWA retains priority through management-authority owner recovery, Personal/Shared and the
+remaining track. Hosted validation stays deferred, GCP/deferred desktop remain nonblocking and no
+whole acceptance row advances. Preserve retained encrypted backups after live budget deletion.
+Evidence: `.local/instance-member-reset-issue-state/`.
+
 ## 07.1 durable reset issuance journal verified; scoped ownership next (2026-11-16)
 
 Based on `7d3ec091`, branch `feature/schedule-timing`. The [durable journal dependency](evidence/07.1-instance-member-reset-issue-journal.md)

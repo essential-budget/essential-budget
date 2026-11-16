@@ -1,5 +1,73 @@
 # Resolved defects
 
+## D1920: New reset owner type is missing from the platform export boundary
+
+Found 2026-11-16 in the scoped reset issuance root gate. The unused-export check rejects
+`InstanceMemberResetIssueSession`: the implementation exports the type, but the shared platform barrel
+does not yet expose the owner/type pair used by feature consumers. Preserve
+`.local/instance-member-reset-issue-state/static-root.log`. Complete the explicit platform export
+boundary and rerun the unchanged static graph; do not suppress the unused check.
+
+Resolved 2026-11-16 by exporting the existing owner/type pair through the shared platform boundary.
+All six uncached root static/source/unused and dependency-build tasks pass without changing unused
+checks or exclusions.
+
+## D1919: Reset owner SQL fixture uses a unit-only instance selection
+
+Found 2026-11-16 in scoped reset issuance SQL verification. All four new owner cases are denied
+before their intended effects because they use the unit fixture's fixed instance ID while disposable
+SQL bootstrap creates its own installation identity. The four existing transport cases pass. Preserve
+`.local/instance-member-reset-issue-state/database.log`. Bind selection to the actual authenticated
+member lookup through the same SQL-backed DataAdapter; do not weaken actor/instance correlation or
+substitute client assertions for the current lookup response.
+
+Resolved 2026-11-16 by selecting the member through actual authenticated SQL lookup in the shared transport fixture. All nine SQL cases/two files pass, including five owner controls for lost replies/replacement, role/session loss, supersession and stale target version refusal. Production correlation remains unchanged; the existing transport cases retain their assertions.
+
+## D1918: Malformed domain error from reset recovery escapes sanitized normalization
+
+Found 2026-11-16 while reviewing and extending scoped reset issuance failure controls. A hostile
+original-read effect throws a DomainError object whose code was replaced with an unsupported value.
+The owner forwards that value to the platform error parser and rejects with schema diagnostics instead
+of the sanitized retryable failure. The focused control has 37 passes and this failure; the mutation
+pipeline already sanitizes the corresponding write case. Preserve
+`.local/instance-member-reset-issue-state/hostile-read-error-control.log`. Validate domain error codes
+before normalization and retain strict private-diagnostic suppression for both paths.
+
+Resolved 2026-11-16 by validating domain error codes against the existing closed code schema before constructing a public platform error. Both hostile write/read controls pass in the 38-case owner graph; unsupported values yield sanitized uncertainty or retryable failure and never enter public snapshots.
+
+## D1917: Reset owner test fixtures conflict with captured mock and readonly types
+
+Found 2026-11-16 in the scoped reset issuance platform type graph. The fixture assigns a plain
+function to a mock-typed generator, tries to mutate a target whose inferred type remains readonly,
+and widens record version 1 to number. Production type compilation succeeds; test compilation fails.
+Preserve `.local/instance-member-reset-issue-state/platform-types.log`. Use a deliberately mutable
+caller copy, a literal record version and an unknown-returning mock at the untrusted generator
+boundary. Keep production schemas/types strict and preserve the adverse test inputs.
+
+Resolved 2026-11-16 with an unknown-returning generator mock, an explicitly mutable caller target copy and literal record version 1. The corrected platform type check and focused owner graph pass without weakening production types or adverse cases.
+
+## D1916: Reset material unit table destructures a spread case argument
+
+Found 2026-11-16 during scoped reset issuance verification. Three malformed-material cases fail before
+calling the parser because the table callback destructures its first argument as an array, while the
+runner spreads each row into separate arguments. The other 22 focused cases pass. Preserve
+`.local/instance-member-reset-issue-state/focused-unit.log` and the corresponding `core-types.log`
+compile failure. Correct the callback signature without
+changing any input, expected error or production validation, then rerun the actual boundary cases.
+
+Resolved 2026-11-16 by accepting the three spread case arguments. All 25 pure selection/material cases and the core type check pass with the original invalid inputs and expected errors unchanged.
+
+## D1915: Cancelled uncooperative reset receipt read reports retryable failure
+
+Found 2026-11-16 during scoped reset issuance verification. The focused owner graph has 35 passes and
+one failure: aborting an uncooperative original-receipt read returns `retry_later` instead of
+`cancelled`. The generic interruption exception reaches fallback normalization without consulting
+the operation signal. Preserve `.local/instance-member-reset-issue-state/focused-platform.log` and
+the original assertion. Normalize retired/aborted reads as cancelled while retaining post-dispatch
+mutation uncertainty, cleanup and late-response suppression.
+
+Resolved 2026-11-16 by normalizing aborted reads as cancelled while preserving uncertainty once a mutation entered its API call. Cleanup updates the settled public state, interrupts waiting and suppresses late replies. The unchanged failure assertion and additional state assertion pass in the 38-case reviewed owner graph.
+
 ## D1912: Exhaustive SQL transport fixture omits the two reset-grant operations
 
 Found 2026-11-16 by the root type gate after adding grant issuance and original-read operations.

@@ -1,5 +1,12 @@
 # Acceptance and evidence matrix
 
+The [scoped reset issuance owner](evidence/07.1-instance-member-reset-issue-state.md) now saves exact
+intent before dispatch, owns transient capability material and recovers original receipts without
+issuing again. Nine actual SQL cases, 4,858 units, all 342 pure sources at per-file four-metric 100%
+and 3,291 platform cases pass. D1915-D1920 close with original failures preserved. Browser composition
+follows; D1906-D1909 remain required before reset execution/UI. Phase 07.1 stays active, hosted
+validation remains deferred and no whole acceptance row advances. Website/PWA work continues.
+
 The [durable reset issuance journal](evidence/07.1-instance-member-reset-issue-journal.md) now preserves
 exact digest-only originals and immutable historical receipts across reloads and overlapping tabs.
 All 4,833 units, 341 pure sources at per-file four-metric 100%, 3,253 platform cases and 263 components

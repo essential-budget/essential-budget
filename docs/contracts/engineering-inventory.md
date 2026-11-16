@@ -1,5 +1,12 @@
 # Engineering inventory
 
+The scoped reset issuance owner and shared SQL fixture add six classified sources/tests, bringing
+ownership to **2,189**. Its new pure selection/material policy raises measured pure sources to **342**;
+all pass per-file four-metric 100% in **4,858 units/316 files**. The complete platform graph passes
+**3,291 cases/209 files**, and nine SQL cases verify actual original recovery and current authority.
+D1915-D1920 retain their original findings and verified resolutions. No coverage exclusions,
+thresholds, dependencies, schema or frontend versions change.
+
 The durable reset issuance journal adds six classified sources/tests, bringing ownership to **2,183**.
 The two new pure production files raise the measured inventory to **341**, all at per-file 100% across
 statements, branches, functions and lines in the actual **4,833-unit/315-file** coverage run. Platform

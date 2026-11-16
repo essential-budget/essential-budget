@@ -1103,3 +1103,7 @@ export {
   createInstanceMemberLookupSession,
   type InstanceMemberLookupSession,
 } from "./instance-member-lookup-session.js";
+export {
+  createInstanceMemberResetIssueSession,
+  type InstanceMemberResetIssueSession,
+} from "./instance-member-reset-issue-session.js";

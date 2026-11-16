@@ -443,6 +443,10 @@
     "./instance-member-reset-issue-recovery": {
       "types": "./dist/instance-member-reset-issue-recovery.d.ts",
       "default": "./dist/instance-member-reset-issue-recovery.js"
+    },
+    "./instance-member-reset-issue-state": {
+      "types": "./dist/instance-member-reset-issue-state.d.ts",
+      "default": "./dist/instance-member-reset-issue-state.js"
     }
   },
   "scripts": {

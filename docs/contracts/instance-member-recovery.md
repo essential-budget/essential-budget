@@ -6,7 +6,7 @@ not establish safe in-flight sign-in, self-update, refresh or credential mainten
 issuance transport/state can continue; the full reset protocol remains incomplete.
 
 Status: target lookup, its authenticated transport/scoped ownership, credential generations and
-protected SQL grant issuance, grant transport and durable issuance records are locally verified. Scoped state/UI, redemption, original attempt
+protected SQL grant issuance, grant transport, durable issuance records and scoped grant ownership are locally verified. Browser composition/UI, redemption, original attempt
 recovery and the final Auth commit fence remain pending.
 The [identity contract](identity-bootstrap.md#separate-ownership-and-lifecycle-rules) keeps member
 reset separate from management-authority recovery of the instance owner. Email is optional.
@@ -53,10 +53,39 @@ Malformed, oversized, moved or private records fail closed. Storage failures exp
 sanitized errors. Explicit later retry can reread storage; the journal performs no network request,
 issuance retry or automatic deletion.
 
-These storage primitives are not yet mounted in administrator state. They establish neither current
-administrator authority nor grant usability. The scoped owner must persist before dispatch, keep raw
-material transient and use only the original reader after uncertainty or reload. See the
+The scoped grant owner uses these primitives to persist before dispatch, keep raw material transient
+and use only the original reader after uncertainty or reload. Storage establishes neither current
+administrator authority nor grant usability. See the
 [journal evidence](../plans/migration/evidence/07.1-instance-member-reset-issue-journal.md).
+
+## Scoped grant ownership
+
+`createInstanceMemberResetIssueSession` owns one hosted administrator view. Its portable selection
+helper accepts only an exact actor/instance-correlated, found, active ordinary member other than the
+actor. SQL still authorizes issuance against current identity, membership and versions. The owner
+captures its ports and selection before external effects, verifies generated 32-byte hexadecimal
+material against its digest, saves exact intent before the shared mutation pipeline dispatches, and
+keeps raw capability strings solely in transient ownership. Public immutable snapshots contain target,
+original status, historical receipt and sanitized errors; no token or digest is published in state.
+
+Only a validated matching receipt enables explicit retrieval of locally owned material, bounded by
+the original issue/expiry timestamps. Retrieval makes no claim that the grant remains active. Reload
+cannot reconstruct material. An uncertain/reloaded original is never reissued: explicit recovery calls
+the existing original reader, and absence remains separate from definitive refusal. Known historical
+receipts survive absent later reads. A storage failure after a committed reply keeps the receipt in
+memory and exposes an explicit storage-only repair path. A new deliberate request withdraws older
+locally owned material for its target while keeping historical records.
+
+Route close, disposal, parent retirement and current authority refusal clear transient entries and
+material, interrupt effects and suppress late replies. Close permits explicit reopening; disposal is
+permanent. The owner guards synchronous generation, storage, publication and cleanup callbacks so
+retirement wins before a receipt can return. Read cancellation remains distinct from retryable errors
+and post-dispatch write uncertainty. Error codes are validated even for thrown domain errors; private
+diagnostics never become public state. Storage failure does not imply lost authority.
+
+The browser wrapper and mounted controls remain pending. Actual SQL integration covers original-only
+recovery after owner replacement, role/session loss, supersession and stale selection refusal with no
+automatic write. See the [scoped ownership evidence](../plans/migration/evidence/07.1-instance-member-reset-issue-state.md).
 
 ## Portable reset contracts
 

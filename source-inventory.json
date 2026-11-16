@@ -8730,5 +8730,29 @@
   "packages/platform/tests/instance-member-reset-issue-journal.integration.test.ts": {
     "kind": "test",
     "reason": "Nonproduction browser storage failure, privacy, isolation and overlapping-tab controls"
+  },
+  "packages/core/src/instance-member-reset-issue-state.ts": {
+    "kind": "pure",
+    "reason": "Portable current-view selection eligibility and expiring transient issuance material"
+  },
+  "packages/platform/src/instance-member-reset-issue-session.ts": {
+    "kind": "effect",
+    "reason": "Scoped reset issuance journal, mutation pipeline, transient capability and original-read lifetime ownership"
+  },
+  "packages/core/tests/instance-member-reset-issue-state.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction reset selection and transient material validation cases"
+  },
+  "packages/platform/tests/instance-member-reset-issue-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction reset issuance lifecycle, persistence, original-only recovery and reentrant retirement controls"
+  },
+  "scripts/tests/instance-member-reset-platform-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Shared isolated PostgreSQL fixture binds grant transport to actual migrations and synthetic Auth with guarded cleanup"
+  },
+  "scripts/tests/instance-member-reset-issue-state.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual SQL reset issuance owner recovery, role/session retirement and supersession controls"
   }
 }
