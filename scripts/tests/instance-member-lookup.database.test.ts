@@ -10,6 +10,10 @@ import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
 import { claims, fixture, id, json } from "./mutation-fixture.js";
 import { synchronizedSql } from "./database-race.js";
+import { createAdapterScope } from "../../packages/platform/src/adapter-scope.js";
+import { createDataAdapter } from "../../packages/platform/src/data-adapter.js";
+import { createInstanceMemberLookupSession } from "../../packages/platform/src/instance-member-lookup-session.js";
+import { databaseFailure } from "../../packages/platform/src/database-errors.js";
 
 const request = { email: "member2@example.test" };
 const seed = `UPDATE auth.users SET email='member'||right(id::text,1)||'@example.test';`;
@@ -55,6 +59,209 @@ END $capture$;
 SELECT current_setting('synthetic.result');ROLLBACK;`);
     return captured.parse(JSON.parse(output.split("\n").at(-1) ?? ""));
   }
+
+  async function readerOwner(
+    setup: () => string = () => "",
+    wrongInstance: () => boolean = () => false,
+  ) {
+    const scope = createAdapterScope(),
+      connection = scope.select({ connectionId: id(5000), mode: "hosted" }),
+      lifetime = new AbortController();
+    const reads: unknown[] = [];
+    const data = createDataAdapter({
+      connection,
+      scope,
+      transport: {
+        async execute(input) {
+          input.signal.throwIfAborted();
+          expect(["bootstrap", "instance-member.lookup"]).toContain(
+            input.operation,
+          );
+          input.dispatched();
+          if (input.operation === "bootstrap") {
+            const output = await database.sql(
+              `BEGIN;${fixture}${seed}${claims()}SELECT public.fn_session_bootstrap();ROLLBACK;`,
+            );
+            return JSON.parse(output.split("\n").at(-2) ?? "");
+          }
+          reads.push(input.request);
+          const output = await call(input.request, setup());
+          if (output.error)
+            throw databaseFailure(output.error, {
+              authority: "user",
+              operation: "read",
+            });
+          const result = parseInstanceMemberLookupResult(output.data);
+          return wrongInstance() ? { ...result, instanceId: id(5999) } : result;
+        },
+      },
+    });
+    try {
+      const context = scope.bind(connection, await data.bootstrap(connection));
+      const owner = createInstanceMemberLookupSession({
+        context,
+        lifetime: lifetime.signal,
+        data,
+      });
+      return {
+        owner,
+        reads,
+        dispose() {
+          lifetime.abort();
+          owner.dispose();
+          scope.clear();
+        },
+      };
+    } catch (error) {
+      lifetime.abort();
+      scope.clear();
+      throw error;
+    }
+  }
+  it("normalizes actual SQL selection through the adapter and immutable owner", async () => {
+    const f = await readerOwner();
+    try {
+      const result = await f.owner.lookup({ email: " MEMBER2@EXAMPLE.TEST " });
+      expect(result).toMatchObject({
+        actorId: id(1),
+        instanceId: instance,
+        email: request.email,
+        status: "found",
+        target: {
+          userId: id(2),
+          userVersion: 2,
+          membershipVersion: 1,
+          role: "member",
+          active: true,
+        },
+      });
+      expect(f.reads).toEqual([request]);
+      expect(Object.isFrozen(result)).toBe(true);
+      expect(f.owner.getSnapshot()).toMatchObject({ status: "ready", result });
+    } finally {
+      f.dispose();
+    }
+  });
+  it("keeps actual missing and nonmember SQL results authorized without a selected identity", async () => {
+    const f = await readerOwner();
+    try {
+      for (const email of ["missing@example.test", "member3@example.test"]) {
+        const result = await f.owner.lookup({ email });
+        expect(result).toEqual({
+          actorId: id(1),
+          instanceId: instance,
+          email,
+          status: "not-found",
+        });
+        expect(f.owner.getSnapshot().status).toBe("ready");
+      }
+    } finally {
+      f.dispose();
+    }
+  });
+  it("withdraws a prior SQL selection when a duplicate member makes the next lookup ambiguous", async () => {
+    let duplicate = false;
+    const f = await readerOwner(() =>
+      duplicate
+        ? `UPDATE auth.users SET email='MEMBER2@example.test' WHERE id='${id(6)}';`
+        : "",
+    );
+    try {
+      expect((await f.owner.lookup(request)).status).toBe("found");
+      duplicate = true;
+      const pending = f.owner.lookup(request);
+      expect(f.owner.getSnapshot().result).toBeNull();
+      expect(await pending).toEqual({
+        actorId: id(1),
+        instanceId: instance,
+        email: request.email,
+        status: "ambiguous",
+      });
+      expect(f.reads).toHaveLength(2);
+    } finally {
+      f.dispose();
+    }
+  });
+  it("refreshes actual SQL target versions and active status without mutating prior evidence", async () => {
+    let changed = false;
+    const f = await readerOwner(() =>
+      changed
+        ? `UPDATE public.instance_members SET version=version+1 WHERE user_id='${id(2)}';UPDATE public.users SET disabled_at=clock_timestamp(),version=version+1 WHERE id='${id(2)}';`
+        : "",
+    );
+    try {
+      const before = await f.owner.lookup(request);
+      changed = true;
+      const after = await f.owner.lookup(request);
+      expect(before).toMatchObject({
+        target: { userVersion: 2, membershipVersion: 1, active: true },
+      });
+      expect(after).toMatchObject({
+        target: { userVersion: 3, membershipVersion: 2, active: false },
+      });
+      expect(f.owner.getSnapshot().result).toBe(after);
+    } finally {
+      f.dispose();
+    }
+  });
+  it.each(["role", "membership", "session"] as const)(
+    "clears selected identity after actual SQL %s loss",
+    async (kind) => {
+      let revoked = false;
+      const f = await readerOwner(() =>
+        !revoked
+          ? ""
+          : kind === "role"
+            ? `UPDATE public.instance_members SET role='member',version=version+1 WHERE user_id='${id(1)}';`
+            : kind === "membership"
+              ? `DELETE FROM public.instance_members WHERE user_id='${id(1)}';`
+              : `DELETE FROM auth.sessions WHERE user_id='${id(1)}';`,
+      );
+      try {
+        await f.owner.lookup(request);
+        revoked = true;
+        await expect(f.owner.lookup(request)).rejects.toMatchObject({
+          code:
+            kind === "role"
+              ? "denied"
+              : kind === "membership"
+                ? "membership_required"
+                : "unauthenticated",
+        });
+        expect(f.owner.getSnapshot()).toMatchObject({
+          status: "denied",
+          request: null,
+          result: null,
+        });
+        expect(f.reads).toHaveLength(2);
+      } finally {
+        f.dispose();
+      }
+    },
+  );
+  it("rejects a real SQL result relabeled for another instance and permits an explicit retry", async () => {
+    let wrong = true;
+    const f = await readerOwner(
+      () => "",
+      () => wrong,
+    );
+    try {
+      await expect(f.owner.lookup(request)).rejects.toMatchObject({
+        code: "retry_later",
+      });
+      expect(f.owner.getSnapshot()).toMatchObject({
+        status: "error",
+        result: null,
+      });
+      wrong = false;
+      await expect(f.owner.lookup(request)).resolves.toMatchObject({
+        instanceId: instance,
+        status: "found",
+      });
+    } finally {
+      f.dispose();
+    }
+  });
 
   it("returns one exact current member without financial or Auth metadata", async () => {
     const result = await call();

@@ -1,5 +1,43 @@
 # Migration session checkpoint
 
+## 07.1 scoped member lookup verified; implementation paused (2026-11-15)
+
+Based on `635c04b6`, branch `feature/schedule-timing`. The [platform lookup dependency](evidence/07.1-instance-member-lookup-platform.md)
+passes 63 focused platform cases, 53 focused units, 134 SQL cases/four files, 4,695 units/312 files,
+all 338 pure files at per-file four-metric 100%, 3,202 platform cases/206 files, 263 components/34 files,
+seventeen static/build tasks and twenty mutation smoke journeys. Inventory: 2,167. Frontend 0.0.147,
+hosted 0194, local 0188 and backup content 3 remain unchanged. D1892-D1895 close with original failures
+retained; D1822/D1833/D1856/D1889/D1891 remain unchanged. Next unused: D1896. Hosted validation remains
+explicitly deferred pending secure credential refresh. No actual email or password change occurs.
+
+**Developer-directed stopping point:** finish final formatting/root checks, privacy/source/coverage/
+link/artifact review and local commit for this dependency, then pause implementation. Do not begin the
+next dependency until the developer resumes. The pause overrides the normal continuous implementation
+instruction; website/PWA priority and the retained-backup decision remain in force when resumed.
+
+**Exact next action on resumption:** inspect and bind supported Auth password-update/session-retirement
+behavior, then design the protected temporary-credential member-reset protocol before exposing a UI.
+Use the verified current-administrator lookup through DataAdapter and its scoped owner for target
+selection. Its role, active status and versions are display evidence, never a reset permit. Atomically
+establish current actor and target authority, membership/role, identity, versions and lifecycle at the
+credential-change boundary. Specify temporary credential lifetime, session invalidation, competing
+requests and original-result recovery. Prevent a delayed/replayed old reset from overwriting a newer
+password; never recover uncertainty by silently repeating a credential change. Keep admission unable
+to update credentials. Upstream source inspection is not managed-runtime proof. Preserve proven
+management-authority owner recovery independently of email, original browser session or computer.
+
+The lookup owner captures context and effect methods, coalesces only the same active normalized address,
+reads afresh after settlement, and clears prior selection on replacement or malformed input. Missing
+and ambiguous remain authorized results. An epoch fences synchronous cancellation/publication callbacks;
+late replies cannot repopulate retired state. Shared bounded transport and current SQL authorization
+remain authoritative. Local/deferred native paths refuse before credentials/IPC. No lookup or reset UI
+is mounted in this dependency.
+
+After member reset, continue management-authority owner recovery, Personal/Shared and remaining
+website/PWA dependencies. Retain encrypted backups after live budget deletion. GCP and deferred desktop
+remain nonblocking. Private evidence: `.local/instance-member-lookup-platform/`; retire completed one-shot
+controllers after commit. Phase 07.1 and broader acceptance remain incomplete.
+
 ## 07.1 member lookup prerequisite verified; transport and reset protocol next (2026-11-15)
 
 Based on `4d01bc65`, branch `feature/schedule-timing`. The [lookup dependency](evidence/07.1-instance-member-lookup.md)

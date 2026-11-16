@@ -1,5 +1,60 @@
 # Resolved defects
 
+## D1895: Lookup completion cleanup can return a retired selection
+
+Found 2026-11-15 in source review of the new lookup owner. After a successful
+read passes its publication fence, finally clears the active slot and aborts
+its controller. An abort callback can close, invalidate, dispose or replace the
+owner, yet the original promise has no subsequent epoch check before returning
+the selected member. Retirement queued from a ready subscriber can reach the
+same gap. Preserve the owner and add unchanged-runtime controls before fixing
+it. This is a source-review candidate until those controls execute; do not
+claim a demonstrated credential write or unauthorized reset.
+
+Five unchanged-runtime controls now fail: completion abort callbacks close, invalidate,
+dispose or replace the owner, and queued ready-publication retirement also lets the
+original promise resolve with retired selection. Preserve platform-cleanup-control.log
+and its source binding. Add a final success epoch check after cleanup; preserve original
+failure outcomes and do not reopen retired state.
+
+Resolution, 2026-11-15: Five unchanged-runtime controls reproduce retired selections resolving after completion cleanup. A final success epoch check after cleanup rejects close, invalidate, dispose, replacement and queued-publication retirement. All 63 focused cases, 61 affected SQL cases and the complete 3,202-case platform graph pass. Original failure codes remain distinct and no reset authorization is inferred. Original sources and failed graph remain under `.local/instance-member-lookup-platform/`.
+
+## D1894: Lookup reentrancy fixture violates prefer-const
+
+Found 2026-11-15 when the first broad static graph stops at platform lint.
+The new reentrancy fixture declares its setup reference with let and assigns it
+once on the next statement. Preserve static.log and the exact fixture. Declare
+that reference with const in the initializer; retain all synchronous callback
+assertions. Broad coverage, platform and smoke stages did not execute.
+
+Resolution, 2026-11-15: The single-assignment fixture reference now uses const. All synchronous callback assertions are retained and the complete seventeen-task static/build graph passes. Original sources and failed graph remain under `.local/instance-member-lookup-platform/`.
+
+## D1893: Shared disposable SQL adapter omits the member lookup operation
+
+Found 2026-11-15 after 58 focused platform cases and 53 focused units pass.
+Root type checking rejects the existing disposable SQL adapter's exhaustive RPC
+map because the newly declared instance-member.lookup operation is missing.
+Preserve types-reviewed.log and the original shared fixture. Add its exact RPC
+mapping without casts, exclusions or weakening operation typing. SQL verification
+following the failed type stage has not run.
+
+Resolution, 2026-11-15: The shared SQL fixture now maps instance-member.lookup to fn_instance_member_lookup. Root type checks and all 134 SQL cases pass without casts, exclusions or weakened operation typing. Original sources and failed graph remain under `.local/instance-member-lookup-platform/`.
+
+## D1892: Member lookup HTTP fixture omits the transport bootstrap
+
+Found 2026-11-15 in the first lookup platform graph: 57 cases pass and the
+exact hosted RPC case returns cancelled before HTTP dispatch. The fixture binds
+an adapter scope but creates a fresh authenticated transport and immediately
+looks up a member. The transport requires its own successful bootstrap to bind
+current Auth and instance identity; the established invitation reader fixture
+performs that bootstrap. Preserve the failed graph and exact initial sources
+under `.local/instance-member-lookup-platform/`. Correct the new fixture to
+bootstrap through the real transport, then assert the exact normalized lookup
+request and reply. Do not weaken the production bootstrap requirement. Units
+and type checks following the failed platform stage did not run.
+
+Resolution, 2026-11-15: The HTTP fixture now bootstraps the real authenticated transport before lookup and asserts its exact normalized second request. All 58 focused platform cases pass. Production bootstrap and lookup behavior are unchanged by this correction. Original sources and failed graph remain under `.local/instance-member-lookup-platform/`.
+
 ## D1890: Email language test clicks the select keyboard target beneath visible text
 
 Found 2026-11-15 after the full repeated static graph and all 263 components pass.

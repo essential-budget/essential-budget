@@ -1092,3 +1092,14 @@ export {
   instanceInvitationEmailIntentSchema,
   instanceInvitationEmailReceiptSchema,
 } from "@essential-budget/core/instance-invitation-email";
+
+export {
+  instanceMemberLookupRequestSchema,
+  type InstanceMemberLookupRequest,
+  type InstanceMemberLookupResult,
+  type InstanceMemberLookupTarget,
+} from "@essential-budget/core/instance-member-lookup";
+export {
+  createInstanceMemberLookupSession,
+  type InstanceMemberLookupSession,
+} from "./instance-member-lookup-session.js";

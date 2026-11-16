@@ -1,5 +1,14 @@
 # Identity, ownership and bootstrap
 
+## Scoped member recovery selection in 07.1
+
+Authenticated DataAdapter lookup and `createInstanceMemberLookupSession` now bind selection to one
+account/instance lifetime and normalized address. Captured ports, explicit reads, immutable snapshots,
+replacement/retirement and epoch-fenced callbacks suppress stale private selections. Missing/ambiguous
+matches stay distinct from denied and retryable failures. Credential changes and reset authorization
+remain pending. See the [platform contract](instance-member-recovery.md#authenticated-platform-and-scoped-selection)
+and [executed evidence](../plans/migration/evidence/07.1-instance-member-lookup-platform.md).
+
 ## Member recovery target selection in 07.1
 
 A strict administrator-only lookup now returns one current instance member by canonical email, or a

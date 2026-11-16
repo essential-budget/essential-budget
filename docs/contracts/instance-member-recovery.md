@@ -1,7 +1,7 @@
 # Instance member recovery
 
-Status: the current-administrator target lookup is locally verified. Transport, scoped ownership,
-protected temporary credentials, reset execution/recovery and mounted controls remain pending.
+Status: the current-administrator target lookup, authenticated transport and scoped ownership are
+locally verified. Protected temporary credentials, reset execution/recovery and mounted controls remain pending.
 The [identity contract](identity-bootstrap.md#separate-ownership-and-lifecycle-rules) keeps member
 reset separate from management-authority recovery of the instance owner. Email is optional.
 
@@ -37,10 +37,8 @@ Auth metadata, financial data, invitation tokens or reset capabilities are read 
 
 ## Required continuation
 
-Expose lookup through the platform's authenticated DataAdapter and scoped immutable owner. Bind the
-actual context, requested address and current lifetime, withdraw prior selection on replacement or
-retirement, and distinguish missing/ambiguous results from denied and retryable errors. Local/deferred
-native paths must refuse before credentials or IPC. No mounted reset UI exists in this dependency.
+Lookup now uses the authenticated DataAdapter and scoped immutable owner described below. No mounted
+lookup or reset UI exists in this dependency. Credential changes still require their own protected protocol.
 
 The subsequent reset must atomically establish current actor and target authority, versions and
 lifecycle at credential-change authorization. Define temporary credential lifetime, session retirement,
@@ -51,3 +49,35 @@ required before relying on transaction or session invalidation behavior; current
 not proof of a managed deployment. Management-authority owner recovery stays separate.
 
 See [executed lookup evidence](../plans/migration/evidence/07.1-instance-member-lookup.md).
+
+## Authenticated platform and scoped selection
+
+The `instance-member.lookup` operation uses `lookupInstanceMember` and the existing authenticated
+hosted RPC transport. A successful transport bootstrap establishes the account/instance context before
+lookup; an adapter scope alone cannot bypass that requirement. Strict schemas normalize the requested
+address and reject malformed/private output. Exact actor, instance and email correlation rejects a
+well-shaped reply for another request. The established total deadline, session lease, cancellation,
+no-store HTTP, redirect refusal and sanitized error policy apply. Local and deferred native transports
+refuse before credentials, IPC, dispatch or call-ID allocation. No automatic retry is introduced.
+
+`createInstanceMemberLookupSession` captures detached context, lifetime, read method and optional batch
+scheduler. It coalesces only a currently active lookup for the same normalized address. Every fresh
+explicit lookup after settlement reads current SQL again. Beginning a different request or supplying
+invalid input withdraws previous selection immediately. A result can be found, missing or ambiguous;
+all are authorized ready states, while denied/session/membership failures remain distinct from retryable
+errors. Request, result, target, state and sanitized error fields are immutable. No raw credentials,
+Auth metadata or financial data enter the owner, and no selection is persisted.
+
+Replacement interrupts the prior read and observes its eventual settlement. Epoch checks fence
+synchronous abort and publication callbacks, so a callback that closes, invalidates, disposes or starts
+new work wins over the retired operation. A ready publication cannot subsequently return a retired
+selection. Close clears transient state while allowing deliberate reopening; disposal permanently
+removes parent/listener ownership. Authority invalidation clears selection, and explicit retry must
+pass current SQL authorization again. Batch admission is bounded by the shared scheduler; cancellation
+removes queued reads before dispatch. Late or uncooperative replies cannot repopulate a retired view.
+
+Eight new disposable SQL controls exercise the actual adapter and owner with normalized selection,
+missing/nonmember accounts, new duplicate ambiguity, changed target versions/active status, actor role/
+membership/session loss and foreign-instance relabeling with explicit retry. These use synthetic
+transactional fixtures and do not establish hosted gateway or managed Auth acceptance. See
+[platform evidence](../plans/migration/evidence/07.1-instance-member-lookup-platform.md).

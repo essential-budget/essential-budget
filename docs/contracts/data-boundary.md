@@ -1,5 +1,15 @@
 # Database and platform data boundary
 
+## Scoped administrator member selection in 07.1
+
+`lookupInstanceMember` validates canonical input, uses the existing bounded authenticated hosted RPC,
+and correlates exact actor/instance/email output. `createInstanceMemberLookupSession` owns immutable
+transient selection and captured effect methods. Replacement, invalid input, cancellation and authority/
+identity retirement clear previous selection; reentrant callbacks cannot restore older state. There
+is no automatic retry or credential write. Local/deferred native paths refuse before credentials/IPC.
+See the [contract](instance-member-recovery.md#authenticated-platform-and-scoped-selection) and
+[executed evidence](../plans/migration/evidence/07.1-instance-member-lookup-platform.md).
+
 ## Administrator member lookup in 07.1
 
 `fn_instance_member_lookup` requires a current Auth session, instance membership and administrator

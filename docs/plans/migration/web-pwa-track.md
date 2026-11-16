@@ -1,5 +1,17 @@
 # Website and PWA execution track
 
+The [scoped member lookup dependency](evidence/07.1-instance-member-lookup-platform.md) now binds
+administrator selection to the authenticated account, instance and normalized email. Replacement and
+authority/session retirement withdraw prior selection and suppress late replies. **63 focused platform
+cases**, **53 focused units**, **134 SQL cases/four files**, **4,695 units/312 files**, all **338 pure
+files at per-file four-metric 100%**, **3,202 platform cases/206 files**, 263 components, seventeen
+static/build tasks and twenty mutation smoke journeys pass. D1892-D1895 close with original failures
+retained. Versions remain frontend **0.0.147**, hosted **0194**, local **0188** and backup content 3.
+**07.1 remains incomplete. Implementation pauses at developer request after this verified dependency.**
+Resume with the protected temporary-credential/reset protocol, then management-authority owner recovery
+and Personal/Shared. Hosted validation remains deferred pending secure credential refresh. No whole
+acceptance row advances; website/PWA retains priority when resumed.
+
 The [member lookup prerequisite](evidence/07.1-instance-member-lookup.md) now identifies one current
 instance member by canonical email for an active administrator. Missing and ambiguous matches expose
 no selected identity; lookup grants no password-reset authority. **48 focused units**, **125 SQL cases/

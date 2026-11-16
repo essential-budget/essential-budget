@@ -1,5 +1,13 @@
 # Engineering inventory
 
+## Scoped member lookup in 07.1
+
+Four appended classifications advance source ownership from 2,163 to 2,167: the effectful scoped
+selection owner, synthetic fixture and two platform suites. Existing pure operation/routing contracts
+extend the approved DataAdapter; all 338 pure files retain per-file four-metric 100% across 4,695 units.
+No dependency, schema, UI version or backup-content change occurs. See
+[executed evidence](../plans/migration/evidence/07.1-instance-member-lookup-platform.md).
+
 ## Member lookup prerequisite in 07.1
 
 Four append-only classifications advance source ownership from 2,159 to 2,163: the pure portable

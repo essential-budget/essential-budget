@@ -8650,5 +8650,21 @@
   "scripts/tests/instance-member-lookup.database.test.ts": {
     "kind": "test",
     "reason": "Disposable SQL lookup authorization, private-data scope, canonical input, ambiguity, inactive targets, current versions and synchronized read/write snapshot controls."
+  },
+  "packages/platform/src/instance-member-lookup-session.ts": {
+    "kind": "effect",
+    "reason": "Captured administrator lookup effects with immutable current selection, request correlation, cancellation, explicit retry and reentrant lifetime retirement."
+  },
+  "packages/platform/tests/instance-member-lookup-fixture.ts": {
+    "kind": "test",
+    "reason": "Synthetic member lookup identities and scoped DataAdapter fixture."
+  },
+  "packages/platform/tests/instance-member-lookup-adapter.integration.test.ts": {
+    "kind": "test",
+    "reason": "Lookup adapter normalization, authenticated RPC correlation, hostile outputs, authority errors, cancellation, deadlines and native refusal controls."
+  },
+  "packages/platform/tests/instance-member-lookup-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Scoped lookup state, immutable selection, effect capture, replacement, retirement, reentrant publication and cancellation controls."
   }
 }
