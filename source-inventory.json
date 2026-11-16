@@ -8669,7 +8669,7 @@
   },
   "packages/feasibility/probes/auth-reset.py": {
     "kind": "fixture",
-    "reason": "Nonproduction digest-bound local Auth/PostgreSQL runtime probe for password updates, session retirement, deferred transaction rollback and stale reset rejection; isolated synthetic resources only."
+    "reason": "Nonproduction digest-bound local Auth/PostgreSQL probe for sequential reset semantics and controlled sign-in, self-update, refresh and re-encryption races; isolated synthetic resources only."
   },
   "packages/core/src/instance-member-reset.ts": {
     "kind": "pure",

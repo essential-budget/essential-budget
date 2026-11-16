@@ -1,5 +1,32 @@
 # Migration session checkpoint
 
+## 07.1 Auth concurrency findings recorded for return (2026-11-16)
+
+Based on `0f29864d`, branch `feature/schedule-timing`. The developer requested that the current
+findings be documented for later follow-up while building through the plan. D1906-D1909 remain open;
+see the [reproduction evidence and required return steps](evidence/07.1-instance-member-reset-concurrency.md).
+The default sequential probe passes 17 checks. Four stable-runtime race controls retain failed
+expectations; the reviewed refresh replay records one deadlock with reset rollback. Candidate
+v2.198.0-rc.42 passes only the tested re-encryption control (21 checks), without replacing the default
+stable pin. Candidate sign-in needs a new pre-lock barrier; its current unsupported combination is
+refused before resource creation. No production reset endpoint/UI, schema or frontend change exists.
+
+**Exact next implementation action:** continue the verified grant-issuance contract through the
+hosted DataAdapter and scoped administrator state, preserving exact original issuance recovery,
+transient capability ownership and authority/session retirement. This work does not dispatch Auth
+password changes. Return to D1906-D1909 before connecting reset execution or password-entry controls:
+verify a supported fixed runtime, delayed self-update authority, refresh rollback handling and the
+one-attempt/deferred-commit/original-recovery protocol. Do not mark reset complete from grant work.
+
+Next unused defect: D1910. Inventory remains 2,174; all 339 pure production sources are unchanged.
+Frontend 0.0.147, hosted schema 0196, local 0188 and backup content 3 remain unchanged. Hosted validation
+is still deferred; no whole acceptance row advances. Website/PWA remains the active priority, with
+GCP/deferred desktop nonblocking. Preserve all earlier failures and the retained-backup requirement.
+
+The six uncached root static/build tasks pass. Python syntax, documentation links/privacy, unchanged
+pure-source hashes and final owned-resource absence pass. No product acceptance is inferred from
+these diagnostic/documentation checks.
+
 ## 07.1 reset grants verified; actual Auth concurrency before the final fence (2026-11-16)
 
 Based on `4fbcc519`, branch `feature/schedule-timing`. The [grant dependency](evidence/07.1-instance-member-reset-grants.md)

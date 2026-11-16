@@ -5,6 +5,19 @@ inspected and exercised. This is a prerequisite for Phase 07.1, not a deployed
 member-reset implementation. Managed validation remains explicitly deferred.
 The [member recovery contract](instance-member-recovery.md) owns product authority.
 
+## Recorded concurrency follow-up
+
+D1906-D1909 remain open under the developer-requested
+[return checkpoint](../plans/migration/evidence/07.1-instance-member-reset-concurrency.md).
+Actual stable-runtime controls reproduce a late working session, a delayed self-update overwriting
+reset, credential re-encryption restoring the old password, and a refresh/reset deadlock with reset
+rollback. These results supersede any inference of concurrent safety from the sequential checks below.
+
+A separately pinned v2.198.0-rc.42 comparison passes the re-encryption control. Other candidate races,
+product integration and managed compatibility remain unverified. Continue independent grant
+transport/state; revisit the recorded cases before enabling reset execution or password-entry UI.
+No failing control is counted as a safety pass and no existing product requirement is dropped.
+
 ## Bound source and runtime
 
 Inspected 2026-11-15: Supabase Auth release `v2.197.0`, source revision

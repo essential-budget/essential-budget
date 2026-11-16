@@ -1,5 +1,14 @@
 # Engineering inventory
 
+## Member reset concurrency diagnostic follow-up in 07.1
+
+The existing synthetic Auth fixture now has explicit sign-in, self-update, refresh and re-encryption
+race controls plus a separately pinned candidate comparison. Inventory remains 2,174 and its existing
+fixture classification is expanded; no pure production source, dependency, schema or UI changes.
+The four stable race expectations fail and remain tracked as D1906-D1909. Sequential checks and the
+candidate re-encryption comparison have separate evidence. See the
+[return checkpoint](../plans/migration/evidence/07.1-instance-member-reset-concurrency.md).
+
 ## Protected member reset grants in 07.1
 
 Two appended classifications advance source ownership to 2,174: the hosted grant/retirement migration

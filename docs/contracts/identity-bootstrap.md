@@ -1,5 +1,10 @@
 # Identity, ownership and bootstrap
 
+The [concurrency follow-up](../plans/migration/evidence/07.1-instance-member-reset-concurrency.md)
+records open D1906-D1909 for return before reset execution/UI. Sequential transaction proof does
+not establish safe in-flight sign-in, self-update, refresh or credential maintenance. Independent
+issuance transport/state can continue; the full reset protocol remains incomplete.
+
 ## Bound member reset Auth prerequisite in 07.1
 
 Released Auth source and an immutable local runtime establish password/session transaction ordering,

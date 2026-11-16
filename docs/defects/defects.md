@@ -1,5 +1,85 @@
 # Open defects
 
+## D1909: Refresh holds a session row before the shared Auth statement lock
+
+Found 2026-11-16 in the bound local Auth `--race refresh` control. Refresh pauses at its audit insert
+while retaining the current session row lock. Reset holds the shared identity lock and waits to delete
+that session. Releasing refresh yields HTTP 500 for reset and HTTP 200 for refresh; the reset original
+remains unconsumed and the old password and refreshed session still work. The unconditional successful
+reset expectation fails. This does not reproduce access after a committed reset: reset rolled back.
+
+Preserve `.local/instance-member-reset-auth/refresh-race-control.log`, `concurrency-original.py` and
+the safe outcome under `.local/instance-member-reset-auth-runtime/`. Owned resources are verified
+removed. Establish the deadlock/rollback cause independently, preserve this failed expectation and
+define the production original-attempt refusal path without treating every transport failure as a
+definitive refusal. The existing statement locks do not establish lock order for Auth's prior SELECT
+FOR UPDATE. This local control is not a managed result.
+
+The separately reviewed replay records one database deadlock with the same HTTP results and
+unconsumed original. Preserve `refresh-reviewed-control.log` and its safe per-run receipt. The
+[return checkpoint](../plans/migration/evidence/07.1-instance-member-reset-concurrency.md)
+requires original-attempt rollback/refusal handling before reset exposure; the initial failed
+successful-reset assertion remains preserved.
+
+## D1908: Sign-in credential re-encryption can restore an old password after a reset
+
+Found 2026-11-16 in the bound local Auth `--race re-encryption` control. A second instance of the
+same pinned Auth image enables database encryption with a transient synthetic key. Its old-password
+sign-in pauses before the credential statement lock during re-encryption. The guarded reset then
+commits HTTP 200, consumes its original and removes all sessions. Releasing sign-in returns 200,
+leaves one session and replaces the reset credential: fresh reset-password sign-in fails with 400,
+while the old password succeeds with 200.
+
+The safety expectation fails. Preserve `.local/instance-member-reset-auth/re-encryption-race-control.log`,
+`concurrency-original.py` and the safe per-run outcomes under `.local/instance-member-reset-auth-runtime/`.
+Owned resources are verified removed. No encryption key, credential or raw HTTP body is retained.
+This is local evidence for the pinned runtime, not managed-service evidence. Upstream Auth change
+[2906](https://github.com/supabase/auth/pull/2906) adds conditional re-encryption and was merged on
+2026-11-06; its merge alone does not establish a released runtime, managed deployment or passing
+application control. Do not block all maintenance writes or relax the reset safety contract as a fix.
+
+A separately pinned v2.198.0-rc.42 comparison passes the unchanged re-encryption expectation:
+delayed sign-in is refused, the reset password works and the old password fails. Preserve
+`candidate-re-encryption-control.log`. This does not close product integration or managed-runtime
+verification. The [return checkpoint](../plans/migration/evidence/07.1-instance-member-reset-concurrency.md)
+records the candidate source/image binding and remaining requirements.
+
+## D1907: An authenticated self-update can overwrite a reset after its session is retired
+
+Found 2026-11-16 in the bound local Auth `--race self-update` control. The request pauses before
+its credential statement lock, after Auth accepted the current session and prepared the password.
+A guarded reset commits HTTP 200, consumes its original and removes all sessions. Resuming the
+self-update also returns HTTP 200; the reset password then fails with 400 while the delayed password
+signs in with 200. Shared credential/session statement locks do not prevent this stale write.
+
+The safety expectation fails without weakening assertions. The safe outcome and verified owned
+resource cleanup are under `.local/instance-member-reset-auth-runtime/`; preserve the original runner
+and `.local/instance-member-reset-auth/self-update-race-control.log`. This is synthetic local runtime
+evidence, not managed validation or a deployed reset endpoint. The final credential fence must
+establish live self-update authority at commit as well as reset-grant authority.
+
+## D1906: A preverified Auth sign-in can create and refresh a session after guarded reset
+
+Found 2026-11-16 in the digest-bound local Auth concurrency control. A password sign-in is paused at
+its login audit insertion after password verification and before session creation. A guarded reset
+then commits HTTP 200 and removes every current session. Releasing the paused request returns HTTP
+200, creates one surviving session and permits refresh with HTTP 200; a fresh attempt with the old
+password returns 400. Shared statement locks precede both credential writes and session writes in
+this control. The expected refusal assertion fails, and owned containers/network are verified absent.
+
+Preserve `.local/instance-member-reset-auth/signin-race-probe.py`, `signin-race-control.log` and the safe
+per-run outcome under `.local/instance-member-reset-auth-races-runtime/`. This is actual local evidence
+against relying only on password transaction fencing plus session deletion. It is not a managed
+deployment result, and no new product reset endpoint is mounted. Bind token creation/refresh to the
+credential generation originally verified, and exercise self-update and re-encryption races before
+exposing reset controls. Do not weaken the failed refusal expectation or count the control as safety
+acceptance.
+
+The published runner reproduces this finding with `--race sign-in`; preserve
+`sign-in-reviewed-control.log`. The candidate locks credentials before this audit barrier and
+requires a new pre-lock control. Candidate sign-in acceptance remains unverified. See the
+[return checkpoint](../plans/migration/evidence/07.1-instance-member-reset-concurrency.md).
+
 ## D1903: Existing English member-promotion component retains its dialog at the assertion deadline
 
 Found 2026-11-16 while the unchanged component/build graph overlapped full coverage. Of 263 cases,

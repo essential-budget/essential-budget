@@ -1,5 +1,10 @@
 # Instance member recovery
 
+The [concurrency follow-up](../plans/migration/evidence/07.1-instance-member-reset-concurrency.md)
+records open D1906-D1909 for return before reset execution/UI. Sequential transaction proof does
+not establish safe in-flight sign-in, self-update, refresh or credential maintenance. Independent
+issuance transport/state can continue; the full reset protocol remains incomplete.
+
 Status: target lookup, its authenticated transport/scoped ownership, credential generations and
 protected SQL grant issuance are locally verified. Grant transport/UI, redemption, original attempt
 recovery and the final Auth commit fence remain pending.

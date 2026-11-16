@@ -1,5 +1,13 @@
 # Website and PWA execution track
 
+The [member reset concurrency follow-up](evidence/07.1-instance-member-reset-concurrency.md) records
+open D1906-D1909 and exact return steps, as requested by the developer. Stable Auth controls reproduce
+delayed sign-in, self-update and re-encryption failures; refresh can deadlock and roll back reset.
+A separately pinned candidate passes the re-encryption control only. The sequential baseline passes
+17 checks. These findings remain required follow-up before reset execution/UI; no acceptance row
+advances. Continue independent grant transport/scoped state and website/PWA implementation while
+preserving this checkpoint. Hosted validation stays deferred; versions are unchanged.
+
 The [scoped member lookup dependency](evidence/07.1-instance-member-lookup-platform.md) now binds
 administrator selection to the authenticated account, instance and normalized email. Replacement and
 authority/session retirement withdraw prior selection and suppress late replies. **63 focused platform

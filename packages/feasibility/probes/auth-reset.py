@@ -1,4 +1,6 @@
 # Synthetic local Auth compatibility probe. No production reset implementation.
+import argparse
+from concurrent.futures import ThreadPoolExecutor
 import base64
 import hashlib
 import hmac
@@ -11,6 +13,12 @@ import time
 import urllib.error
 import urllib.request
 import uuid
+parser = argparse.ArgumentParser()
+parser.add_argument('--race', choices=['sign-in', 'self-update', 'refresh', 're-encryption'])
+parser.add_argument('--runtime', choices=['stable', 'candidate'], default='stable')
+options = parser.parse_args()
+if options.runtime == 'candidate' and options.race == 'sign-in':
+    parser.error('Candidate sign-in needs a barrier before its credential row lock; the current sign-in control supports the stable runtime only.')
 ROOT = pathlib.Path(__file__).resolve().parents[3] / '.local' / 'instance-member-reset-auth-runtime'
 TOKEN = str(uuid.uuid4())
 ROOT = ROOT / TOKEN
@@ -19,6 +27,10 @@ sys.excepthook = lambda kind, error, traceback: print('Auth reset probe failed: 
 LABEL = 'org.essential-budget.auth-reset-probe'
 PG = 'postgres@sha256:3645570cccdfa447589da9f57dd740faa29b30938e861289a5574b6ca6b03826'
 AUTH = 'supabase/gotrue@sha256:1736a63078f5922b198c4cbe50f80ab9a2d3b54fe8b7b6cfb2e9dc5dbbc12c6b'
+AUTH_VERSION = 'v2.197.0'
+if options.runtime == 'candidate':
+    AUTH = 'supabase/gotrue@sha256:84c75626163ef1054322301eed4b53a79115ed91d9c58b68d8912e26ba885925'
+    AUTH_VERSION = 'v2.198.0-rc.42'
 network = 'eb-auth-reset-' + TOKEN
 containers = []
 records = []
@@ -57,11 +69,11 @@ def record(name, condition):
     records.append(name)
     print(name, flush=True)
 
-def request(method, path, body=None, token=None):
+def request(method, path, body=None, token=None, at=None):
     headers = {'Content-Type': 'application/json'}
     if token:
         headers['Authorization'] = 'Bearer ' + token
-    req = urllib.request.Request(origin + path, data=None if body is None else json.dumps(body).encode(), headers=headers, method=method)
+    req = urllib.request.Request((at or origin) + path, data=None if body is None else json.dumps(body).encode(), headers=headers, method=method)
 
     class RefuseRedirect(urllib.request.HTTPRedirectHandler):
 
@@ -80,8 +92,147 @@ def sign_in(password):
 def admin_update(body):
     return request('PUT', '/admin/users/' + user_id, body, admin)
 
+def start_auth(config):
+    args = ['run', '-d', '--pull=never', '--label', LABEL + '=' + TOKEN, '--network', network, '-p', '127.0.0.1::9999']
+    for key, value in config.items():
+        args += ['-e', key + '=' + value]
+    auth = docker(*args, AUTH)
+    containers.append((auth, AUTH))
+    for attempt in range(40):
+        inspection = owned(auth, AUTH)
+        ports = inspection['NetworkSettings']['Ports'].get('9999/tcp')
+        if ports:
+            break
+        if not inspection['State']['Running']:
+            raise RuntimeError('Auth exited before port readiness')
+        time.sleep(0.1)
+    else:
+        raise RuntimeError('Auth port readiness failed')
+    port = ports[0]['HostPort']
+    origin = 'http://127.0.0.1:' + port
+    for attempt in range(80):
+        try:
+            status, health = request('GET', '/health', at=origin)
+            if status == 200:
+                break
+        except (OSError, ValueError):
+            pass
+        time.sleep(0.25)
+    else:
+        raise RuntimeError('Auth readiness failed')
+    return origin, health
+
 def session_count():
     return int(sql('SELECT count(*) FROM auth.sessions;'))
+
+def wait_for(query):
+    for _ in range(100):
+        if sql(query) == '1':
+            return
+        time.sleep(0.025)
+    raise RuntimeError('Synthetic Auth concurrency barrier timed out')
+
+def run_race():
+    # This is a deliberately small transaction-seam control, not the product schema.
+    sql("""
+ALTER TABLE eb_test_guard.identity ADD COLUMN lock_revision bigint NOT NULL DEFAULT 0;
+CREATE FUNCTION eb_test_guard.lock_identity_statement() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
+BEGIN UPDATE eb_test_guard.identity SET lock_revision=lock_revision+1;RETURN NULL;END $$;
+CREATE TRIGGER synthetic_credential_lock BEFORE UPDATE OF encrypted_password ON auth.users
+  FOR EACH STATEMENT EXECUTE FUNCTION eb_test_guard.lock_identity_statement();
+CREATE TRIGGER synthetic_session_lock BEFORE INSERT OR UPDATE OR DELETE ON auth.sessions
+  FOR EACH STATEMENT EXECUTE FUNCTION eb_test_guard.lock_identity_statement();
+CREATE FUNCTION eb_test_guard.pause_delayed_request() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF current_setting('application_name')='synthetic-auth-delayed' THEN
+    PERFORM pg_advisory_xact_lock_shared(90215);
+  END IF;
+  RETURN NEW;
+END $$;
+UPDATE eb_test_guard.expected SET hash=(SELECT encrypted_password FROM auth.users),request_id='raced',consumed=false;
+""")
+    if options.race in ('sign-in', 'refresh'):
+        sql("CREATE TRIGGER synthetic_request_barrier BEFORE INSERT ON auth.audit_log_entries FOR EACH ROW EXECUTE FUNCTION eb_test_guard.pause_delayed_request();")
+    else:
+        # Alphabetical statement-trigger order pauses before the shared identity lock.
+        sql("CREATE TRIGGER a_synthetic_request_barrier BEFORE UPDATE OF encrypted_password ON auth.users FOR EACH STATEMENT EXECUTE FUNCTION eb_test_guard.pause_delayed_request();")
+    config = dict(environment)
+    for name in ('DATABASE_URL', 'GOTRUE_DB_DATABASE_URL'):
+        config[name] += '&application_name=synthetic-auth-delayed'
+    if options.race == 're-encryption':
+        key = b64(secrets.token_bytes(32)).decode()
+        config.update({
+            'GOTRUE_SECURITY_DB_ENCRYPTION_ENCRYPT': 'true',
+            'GOTRUE_SECURITY_DB_ENCRYPTION_ENCRYPTION_KEY_ID': 'synthetic',
+            'GOTRUE_SECURITY_DB_ENCRYPTION_ENCRYPTION_KEY': key,
+            'GOTRUE_SECURITY_DB_ENCRYPTION_DECRYPTION_KEYS': 'synthetic:' + key,
+        })
+    delayed_origin, health = start_auth(config)
+    record('second bound Auth runtime healthy', health.get('version') == AUTH_VERSION)
+
+    def delayed_request():
+        if options.race == 'self-update':
+            return request('PUT', '/user', {'password': passwords[0]}, current['access_token'], at=delayed_origin)
+        if options.race == 'refresh':
+            return request('POST', '/token?grant_type=refresh_token', {'refresh_token': current['refresh_token']}, at=delayed_origin)
+        return request('POST', '/token?grant_type=password', {'email': 'member@example.test', 'password': passwords[5]}, at=delayed_origin)
+
+    with ThreadPoolExecutor(max_workers=3) as workers:
+        control = workers.submit(sql, "SET application_name='synthetic-auth-race-control';SELECT pg_advisory_lock(90215);SELECT pg_sleep(20);")
+        try:
+            wait_for("SELECT count(*) FROM pg_locks WHERE locktype='advisory' AND objid=90215 AND granted;")
+            delayed = workers.submit(delayed_request)
+            wait_for("SELECT count(*) FROM pg_locks WHERE locktype='advisory' AND objid=90215 AND NOT granted;")
+            record('delayed Auth request reaches the controlled database boundary', True)
+            reset = workers.submit(admin_update, {'password': passwords[4], 'app_metadata': {'reset_probe': 'raced'}})
+            if options.race == 'refresh':
+                # Refresh holds the live session row; reset must wait before deleting it.
+                wait_for("SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() AND application_name<>'synthetic-auth-delayed' AND wait_event_type='Lock' AND query LIKE 'DELETE FROM%';")
+                record('reset waits for the in-flight refresh session lock', True)
+            else:
+                reset_status, _ = reset.result()
+                record('guarded reset commits and retires existing sessions while request is paused', reset_status == 200 and session_count() == 0 and sql('SELECT consumed FROM eb_test_guard.expected;') == 't')
+        finally:
+            cancelled = sql("SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() AND usename=current_user AND application_name='synthetic-auth-race-control' AND query LIKE 'SELECT pg_sleep(20)%' AND pg_cancel_backend(pid);")
+            if cancelled != '1':
+                raise RuntimeError('Synthetic Auth control cancellation mismatch')
+            try:
+                control.result()
+            except subprocess.CalledProcessError:
+                pass
+        delayed_status, delayed_result = delayed.result()
+        reset_status, _ = reset.result()
+
+    surviving = session_count()
+    # Drop only the owned fixture barrier before fresh sign-in checks.
+    sql('DROP FUNCTION eb_test_guard.pause_delayed_request() CASCADE;')
+    outcome = {
+        'scenario': options.race,
+        'resetStatus': reset_status,
+        'resumedRequestStatus': delayed_status,
+        'sessionsAfterRace': surviving,
+        'originalConsumed': sql('SELECT consumed FROM eb_test_guard.expected;') == 't',
+        'sharedStatementLocksInstalled': True,
+        'deadlocks': int(sql('SELECT deadlocks FROM pg_stat_database WHERE datname=current_database();')),
+    }
+    if options.race == 'self-update':
+        outcome['resetPasswordStatus'], _ = sign_in(passwords[4])
+        outcome['delayedPasswordStatus'], _ = sign_in(passwords[0])
+        safe = reset_status == 200 and delayed_status != 200 and outcome['resetPasswordStatus'] == 200 and outcome['delayedPasswordStatus'] == 400
+    elif options.race == 're-encryption':
+        # The encryption-enabled runtime can read both plaintext and encrypted hashes.
+        outcome['resetPasswordStatus'], _ = request('POST', '/token?grant_type=password', {'email': 'member@example.test', 'password': passwords[4]}, at=delayed_origin)
+        outcome['oldPasswordStatus'], _ = request('POST', '/token?grant_type=password', {'email': 'member@example.test', 'password': passwords[5]}, at=delayed_origin)
+        safe = reset_status == 200 and delayed_status != 200 and outcome['resetPasswordStatus'] == 200 and outcome['oldPasswordStatus'] == 400
+    else:
+        outcome['resumedSessionRefreshStatus'] = None
+        if delayed_status == 200:
+            outcome['resumedSessionRefreshStatus'], _ = request('POST', '/token?grant_type=refresh_token', {'refresh_token': delayed_result['refresh_token']})
+        outcome['oldPasswordStatus'], _ = sign_in(passwords[5])
+        safe = reset_status == 200 and surviving == 0 and outcome['resumedSessionRefreshStatus'] != 200 and outcome['oldPasswordStatus'] == 400
+    outcome['safetyExpectationPassed'] = safe
+    (ROOT / 'race-outcome.json').write_text(json.dumps(outcome, indent=2) + '\n')
+    record('concurrent Auth request cannot undo a committed reset or retain access', safe)
 try:
     docker('network', 'create', '--label', LABEL + '=' + TOKEN, network)
     pg = docker('run', '-d', '--pull=never', '--label', LABEL + '=' + TOKEN, '--network', network, '--network-alias', 'database', '--tmpfs', '/var/lib/postgresql/data:rw,noexec,nosuid,size=256m', '-e', 'POSTGRES_HOST_AUTH_METHOD=trust', '-e', 'POSTGRES_DB=eb_auth_reset_probe', '-e', 'POSTGRES_USER=eb_test', PG)
@@ -112,34 +263,8 @@ try:
         'GOTRUE_RATE_LIMIT_SIGN_IN_SIGN_UP': '1000',
         'GOTRUE_LOG_LEVEL': 'error',
     }
-    args = ['run', '-d', '--pull=never', '--label', LABEL + '=' + TOKEN, '--network', network, '-p', '127.0.0.1::9999']
-    for key, value in environment.items():
-        args += ['-e', key + '=' + value]
-    auth = docker(*args, AUTH)
-    containers.append((auth, AUTH))
-    for attempt in range(40):
-        inspection = owned(auth, AUTH)
-        ports = inspection['NetworkSettings']['Ports'].get('9999/tcp')
-        if ports:
-            break
-        if not inspection['State']['Running']:
-            raise RuntimeError('Auth exited before port readiness')
-        time.sleep(0.1)
-    else:
-        raise RuntimeError('Auth port readiness failed')
-    port = ports[0]['HostPort']
-    origin = 'http://127.0.0.1:' + port
-    for attempt in range(80):
-        try:
-            status, health = request('GET', '/health')
-            if status == 200:
-                break
-        except (OSError, ValueError):
-            pass
-        time.sleep(0.25)
-    else:
-        raise RuntimeError('Auth readiness failed')
-    record('bound Auth runtime healthy', health.get('version') == 'v2.197.0')
+    origin, health = start_auth(environment)
+    record('bound Auth runtime healthy', health.get('version') == AUTH_VERSION)
 
     def b64(data):
         return base64.urlsafe_b64encode(data).rstrip(b'=')
@@ -199,6 +324,8 @@ CREATE CONSTRAINT TRIGGER synthetic_password_commit AFTER UPDATE OF encrypted_pa
     before = sql('SELECT encrypted_password FROM auth.users;')
     status, _ = admin_update({'password': passwords[4], 'app_metadata': {'reset_probe': 'stale'}})
     record('old reset cannot overwrite subsequent self password change', status == 500 and session_count() == 1 and (before == sql('SELECT encrypted_password FROM auth.users;')))
+    if options.race:
+        run_race()
     succeeded = True
 finally:
     for cid, image in reversed(containers):
@@ -209,4 +336,4 @@ finally:
         raise RuntimeError('Disposable probe identity/policy mismatch')
     docker('network', 'rm', network)
     record('owned containers and dedicated network removed', not docker('ps', '-aq', '--filter', 'label=' + LABEL + '=' + TOKEN) and (not docker('network', 'ls', '-q', '--filter', 'label=' + LABEL + '=' + TOKEN)))
-    (ROOT / 'runtime-result.json').write_text(json.dumps({'succeeded': succeeded, 'passed': records, 'auth_image': AUTH, 'postgres_image': PG}, indent=2) + '\n')
+    (ROOT / 'runtime-result.json').write_text(json.dumps({'succeeded': succeeded, 'passed': records, 'scenario': options.race, 'auth_version': AUTH_VERSION, 'auth_image': AUTH, 'postgres_image': PG}, indent=2) + '\n')

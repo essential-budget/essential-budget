@@ -1,5 +1,13 @@
 # Migration execution guide
 
+The [member reset concurrency follow-up](evidence/07.1-instance-member-reset-concurrency.md) records
+open D1906-D1909 and exact return steps, as requested by the developer. Stable Auth controls reproduce
+delayed sign-in, self-update and re-encryption failures; refresh can deadlock and roll back reset.
+A separately pinned candidate passes the re-encryption control only. The sequential baseline passes
+17 checks. These findings remain required follow-up before reset execution/UI; no acceptance row
+advances. Continue independent grant transport/scoped state and website/PWA implementation while
+preserving this checkpoint. Hosted validation stays deferred; versions are unchanged.
+
 The [protected reset grant dependency](evidence/07.1-instance-member-reset-grants.md) now issues
 thirty-minute digest-only capabilities for exact active ordinary members, retains immutable originals
 and permanently retires changed authority. **430 SQL cases/nine suites**, **sixteen static/build tasks**
