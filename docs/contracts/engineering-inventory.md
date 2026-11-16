@@ -1,5 +1,11 @@
 # Engineering inventory
 
+The current mode review and durable journal add four classified sources, bringing ownership to
+**2,286**. One new pure review module brings complete coverage to **352 files**, with **5,138 units/
+326 files** and per-file **100% statements/branches/functions/lines** (9,770/8,304/2,490/8,885).
+The scoped storage boundary is an effect; six review and seventeen journal controls cover its
+behavior. See the [review/journal evidence](../plans/migration/evidence/07.1-budget-sharing-mode-review-journal.md).
+
 The mode platform operation adds two classified test sources, bringing ownership to **2,282**.
 The existing operation catalog, RPC mapping, adapter and native capability gates carry the command.
 All **351 pure files** pass fresh complete coverage: **5,132 units/325 files**, per-file **100%

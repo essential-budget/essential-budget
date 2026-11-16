@@ -9126,5 +9126,21 @@
   "scripts/tests/budget-sharing-mode-adapter.database.test.ts": {
     "kind": "test",
     "reason": "Actual adapter/SQL mode transactions, coherent reads, lost reply recovery and historical receipts after later state changes."
+  },
+  "packages/core/src/budget-sharing-mode-review.ts": {
+    "kind": "pure",
+    "reason": "Derives current owner-only Personal cleanup counts only from coherent budget, accepted-member and pending-offer snapshots."
+  },
+  "packages/core/tests/budget-sharing-mode-review.unit.test.ts": {
+    "kind": "test",
+    "reason": "Exact mode review identity/version/revision coherence, owner protection, affected counts, malformed input and immutability."
+  },
+  "packages/platform/src/budget-sharing-mode-journal.ts": {
+    "kind": "effect",
+    "reason": "Scoped browser persistence of exact reviewed mode commands without recipient details or trusted counts."
+  },
+  "packages/platform/tests/budget-sharing-mode-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Durable mode intent reload/tab recovery, scope isolation, immutable request identity, malformed storage and IO failures."
   }
 }

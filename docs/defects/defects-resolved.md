@@ -1,5 +1,19 @@
 # Resolved defects
 
+## D1978: Mode review fixture leaves an unused destructured revision variable
+
+Found 2026-11-16 in the journal/current-review dependency's first static graph. Six focused unit
+cases and seventeen journal controls pass, but core lint rejects the unused `_floor` variable
+created while testing the omitted minimum-revision default. Preserve
+`.local/budget-sharing-mode-state/static-first.log`. Construct that fixture from the four explicit
+review inputs, keeping the omitted-default assertion and unused-variable rule intact, then rerun
+the complete static graph.
+
+Resolved 2026-11-16. The default-floor fixture lists its four explicit inputs and retains the same
+assertions. The uncached fourteen-task graph, final core lint/types, all 5,138 units and all 3,733
+platform controls pass. The first failed log is preserved. See the
+[review/journal evidence](../plans/migration/evidence/07.1-budget-sharing-mode-review-journal.md).
+
 ## D1977: Mode adapter fixtures widen command literals beyond the typed mutation contract
 
 Found 2026-11-16 during the platform mode operation's first uncached static graph. Eighteen

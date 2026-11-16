@@ -1,8 +1,8 @@
 # Explicit Personal/Shared transitions
 
-Status: portable command/receipt contracts, hosted atomic SQL and platform dispatch are verified.
-Durable recovery, coherent current review and retained controls remain subsequent dependencies.
-No new operation is exposed by the UI.
+Status: command/receipt contracts, hosted SQL, platform dispatch, coherent current review and
+durable intent storage are verified. Mutation ownership/recovery composition and retained controls
+remain subsequent dependencies. No new operation is exposed by the UI.
 
 The saved mode is an explicit budget setting. It is not inferred from member counts, invitation
 issuance or acceptance. A Shared budget may have one owner. The existing `budget.update` contract
@@ -59,3 +59,11 @@ Known refusals remain distinct from an unknown dispatched outcome. Late replies 
 or session retirement cannot confirm state. Local and deferred native paths reject the operation
 before credentials or IPC. See the
 [executed platform evidence](../plans/migration/evidence/07.1-budget-sharing-mode-platform.md).
+
+`reviewBudgetSharingMode` derives affected and protected counts only from matching current budget,
+member and invitation snapshots with exact actor, budget version, visibility and budget revision.
+It distinguishes changed reads from current nonownership, preserves explicit grouping with a sole
+owner, includes expired/unbound ordinary offers and returns detached frozen results. The scoped
+`createBrowserBudgetSharingModeJournal` stores only exact command intent; corrupt or conflicting
+records remain visible. See the
+[review/journal evidence](../plans/migration/evidence/07.1-budget-sharing-mode-review-journal.md).

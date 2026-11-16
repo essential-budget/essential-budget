@@ -1,5 +1,48 @@
 # Migration session checkpoint
 
+## 07.1 mode review/journal verified; mutation owner next (2026-11-16)
+
+Based on `77f2f765`, branch `feature/schedule-timing`. The
+[review/journal evidence](evidence/07.1-budget-sharing-mode-review-journal.md) binds
+`reviewBudgetSharingMode`, its strict result/review schemas and `createBrowserBudgetSharingModeJournal`.
+The helper parses exact actor/budget/version/visibility and equal budget revisions at the floor,
+returns changed/denied without counts, or a frozen owner review with explicit mode and cleanup/
+retained-owner counts. Expired/unbound offers and inactive ordinary members are included. The journal
+stores only the strict six-field command in project/instance/account/budget scope and never dispatches.
+
+All 5,138 units/326 files and 3,733 platform cases/223 files pass. All 352 pure files have per-file
+100% statements/branches/functions/lines (9,770/8,304/2,490/8,885). Fourteen uncached static/build tasks,
+final core lint/types, twenty mutation smoke journeys and 68 artifact checks pass. Inventory 2,286;
+frontend 0.0.150, hosted 0201, local 0188, backup content 3. D1978 fixture lint resolves; next unused
+D1979. Logs and exact bindings: `.local/budget-sharing-mode-state/`. D1914/D1971 stay open.
+
+**Exact next action:** implement `createBudgetSharingModeSession` through the existing shared mutation
+pipeline. Accept frozen session/budget/lifetime, the scoped journal, typed mode/read adapter methods,
+budget collection and optional read batches. Start independent budget/member/invitation reads together;
+reconcile at most two attempts to a monotonic budget revision floor using the verified review helper.
+Use the budget collection's confirmed `details` and current owner authority, not inferred grouping or
+personal scope revision. Inconsistent reads require explicit retry; denied remains distinct.
+
+Persist exact intent before dispatch, require the command's version/revision to match the held owner
+review, block overlapping pending mode writes and use the shared mutation pipeline. Explicit retry
+must use the original journal command. A lost or malformed dispatched response remains uncertain;
+a later denial cannot prove an earlier uncertain write failed. Only a correlated receipt confirms an
+uncertain intent; confirmed refusals may retire original attempts whose outcomes were never uncertain.
+Failed journal cleanup stays repairable. Refresh current authorized state after outcomes,
+never replay an optimistic historical mode from a receipt. Preserve conflicts and current-read errors,
+bound retries, and fence stale reads/replies on invalidation, sign-out and group changes.
+
+Test actual state transitions, persistence/recovery, parallel/coherent reads, raised revision floors,
+same-request deduplication, conflicting input, before-dispatch storage failure, lost replies, late
+completion, current owner loss and cleanup failure. Then compose the owner with budget sharing,
+current budget invalidation and recovery discovery; mount translated retained controls only afterward.
+Existing `BudgetSharingOwner` coordinates reads in batches and keeps budget/personal clocks separate;
+avoid nesting those batches. Add real adapter/SQL state evidence before the UI can issue mode changes.
+
+Continue website/PWA without pausing at the commit. Hosted validation is deferred; GCP/desktop remain
+nonblocking. No whole acceptance row advances. Standalone SQL, components, mounted sharing browsers,
+actual Auth/Management, managed deployment and packaged desktop were not rerun for this dependency.
+
 ## 07.1 Personal/Shared dispatch verified; durable review and mutation state next (2026-11-16)
 
 Based on `35346d8e`, branch `feature/schedule-timing`. The

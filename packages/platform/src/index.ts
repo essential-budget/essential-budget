@@ -920,6 +920,10 @@ export {
   createBrowserBudgetInvitationCancelJournal,
   type BudgetInvitationCancelJournal,
 } from "./budget-invitation-cancel-journal.js";
+export {
+  createBrowserBudgetSharingModeJournal,
+  type BudgetSharingModeJournal,
+} from "./budget-sharing-mode-journal.js";
 
 export {
   createBudgetSharingInvitationsSession,

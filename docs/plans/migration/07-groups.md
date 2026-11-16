@@ -1,5 +1,14 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [coherent mode review and durable journal](evidence/07.1-budget-sharing-mode-review-journal.md)
+now bind affected counts to matching current owner snapshots and preserve exact command intent across
+reloads without storing member details. All **5,138 units/326 files**, **3,733 platform cases/223 files**,
+fourteen uncached static/build tasks, twenty smoke journeys and 68 artifact checks pass. All **352 pure
+sources** meet per-file four-metric 100%. Inventory **2,286**; versions remain **0.0.150 / 0201 / 0188**,
+backup content 3. D1978 fixture lint closes with original evidence. Continue mutation ownership,
+sharing recovery composition and retained translated controls; no mode control is mounted yet.
+Hosted validation is deferred; no whole acceptance row advances. Website/PWA keeps priority.
+
 The [Personal/Shared platform operation](evidence/07.1-budget-sharing-mode-platform.md) now routes
 through the existing authenticated adapter with strict receipt correlation, dispatch uncertainty and
 native capability gates. All **3,716 platform cases/222 files**, **5,132 units/325 files**, both actual
