@@ -60,6 +60,12 @@ unconsumed original. Preserve `refresh-reviewed-control.log` and its safe per-ru
 requires original-attempt rollback/refusal handling before reset exposure; the initial failed
 successful-reset assertion remains preserved.
 
+The [durable original-refusal comparison](../plans/migration/evidence/07.1-instance-member-reset-refusal.md)
+now proves both terminal orders under the shared identity lock and repeats the refresh rollback on
+stable and candidate runtimes. Explicit refusal mode fences the rolled-back original; the original
+successful-reset expectation still fails and is preserved. This establishes a local terminal-outcome
+protocol, not elimination of the deadlock or product integration. D1909 remains open for those steps.
+
 ## D1908: Sign-in credential re-encryption can restore an old password after a reset
 
 Found 2026-11-16 in the bound local Auth `--race re-encryption` control. A second instance of the

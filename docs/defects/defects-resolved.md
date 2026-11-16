@@ -1,5 +1,19 @@
 # Resolved defects
 
+## D1927: Refusal barrier edit targets the outcome branch instead of trigger installation
+
+Found 2026-11-16 during pre-execution review of the isolated original-refusal diagnostic. A broad
+conditional edit changes the commit-first outcome branch, leaving its safety result unset, while
+the earlier credential barrier remains installed. Preserve
+`.local/instance-member-reset-auth-refusal/conditional-original.py`. No run of that intermediate
+revision is counted as evidence. Restore the complete outcome branch and limit the conditional to
+barrier installation, then verify the refusal actually waits for the in-flight credential transaction.
+
+Resolved 2026-11-16: the conditional now selects trigger installation only, and the complete outcome
+branch remains intact. Both commit-first controls observe the refusal blocked on the in-flight Auth
+transaction, then return committed. They pass 23 checks each with database auditing on and off.
+The preserved intermediate revision was corrected before execution; no failed runtime is concealed.
+
 ## D1926: Audit-only self-update fence disappears when database audit logging is disabled
 
 Found 2026-11-16 in the isolated candidate Auth diagnostic. The deferred audit/session prototype

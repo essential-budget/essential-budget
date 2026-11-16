@@ -14,19 +14,27 @@ import urllib.error
 import urllib.request
 import uuid
 parser = argparse.ArgumentParser()
-parser.add_argument('--race', choices=['sign-in', 'self-update', 'refresh', 're-encryption'])
+parser.add_argument('--race', choices=['sign-in', 'self-update', 'refresh', 're-encryption', 'original-refusal'])
 parser.add_argument('--runtime', choices=['stable', 'candidate'], default='stable')
 parser.add_argument('--sign-in-boundary', choices=['audit', 'password-hook'])
 parser.add_argument('--self-update-fence', choices=['audit-session', 'statement-session'])
 parser.add_argument('--self-update-order', choices=['reset-first', 'self-first'])
 parser.add_argument('--disable-database-audit', action='store_true')
+parser.add_argument('--refusal-order', choices=['refusal-first', 'commit-first'])
+parser.add_argument('--fence-refresh-refusal', action='store_true')
 options = parser.parse_args()
 if options.sign_in_boundary and options.race != 'sign-in':
     parser.error('A sign-in boundary requires the sign-in race.')
-if options.disable_database_audit and not (options.self_update_fence and options.race in ('self-update', 're-encryption')):
-    parser.error('The audit-disabled diagnostic requires a session-fenced self-update or re-encryption race.')
+if options.disable_database_audit and not (options.self_update_fence and options.race in ('self-update', 're-encryption', 'original-refusal')):
+    parser.error('The audit-disabled diagnostic requires a session-fenced credential race.')
 if options.self_update_order and options.race != 'self-update':
     parser.error('A self-update order requires the self-update race.')
+if options.refusal_order and options.race != 'original-refusal':
+    parser.error('A refusal order requires the original-refusal race.')
+if options.fence_refresh_refusal and options.race != 'refresh':
+    parser.error('Refresh refusal requires the refresh race.')
+if (options.race == 'original-refusal' or options.fence_refresh_refusal) and options.self_update_fence != 'statement-session':
+    parser.error('Original refusal requires the statement-session fence.')
 SIGN_IN_BOUNDARY = None
 if options.race == 'sign-in':
     SIGN_IN_BOUNDARY = options.sign_in_boundary or ('password-hook' if options.runtime == 'candidate' else 'audit')
@@ -195,6 +203,78 @@ REVOKE ALL ON FUNCTION eb_test_guard.observe_password_statement(),eb_test_guard.
   eb_test_guard.check_statement_session(uuid,text) FROM PUBLIC,anon,authenticated,service_role;
 """)
 
+def install_original_refusal():
+    sql("""
+CREATE FUNCTION eb_test_guard.refuse_original(original text) RETURNS text
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
+DECLARE attempt eb_test_guard.expected%ROWTYPE;
+BEGIN
+  UPDATE eb_test_guard.identity SET lock_revision=lock_revision+1;
+  SELECT * INTO STRICT attempt FROM eb_test_guard.expected WHERE request_id=original FOR UPDATE;
+  IF attempt.consumed THEN RETURN 'committed';END IF;
+  IF NOT attempt.refused THEN
+    UPDATE eb_test_guard.expected SET refused=true WHERE user_id=attempt.user_id;END IF;
+  RETURN 'refused';
+END $$;
+REVOKE ALL ON FUNCTION eb_test_guard.refuse_original(text) FROM PUBLIC,anon,authenticated,service_role;
+""")
+
+def release_race_control(control):
+    cancelled = sql("SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() AND usename=current_user AND application_name='synthetic-auth-race-control' AND query LIKE 'SELECT pg_sleep(20)%' AND pg_cancel_backend(pid);")
+    if cancelled != '1':
+        raise RuntimeError('Synthetic Auth control cancellation mismatch')
+    try:
+        control.result()
+    except subprocess.CalledProcessError:
+        pass
+
+def run_original_refusal(delayed_origin):
+    # A refusal is a database transaction, never a classification of an HTTP error.
+    order = options.refusal_order or 'refusal-first'
+    with ThreadPoolExecutor(max_workers=3) as workers:
+        control = workers.submit(sql, "SET application_name='synthetic-auth-race-control';SELECT pg_advisory_lock(90215);SELECT pg_sleep(20);")
+        try:
+            wait_for("SELECT count(*) FROM pg_locks WHERE locktype='advisory' AND objid=90215 AND granted;")
+            reset = workers.submit(request, 'PUT', '/admin/users/' + user_id, {'password': passwords[4], 'app_metadata': {'reset_probe': 'raced'}}, admin, at=delayed_origin)
+            wait_for("SELECT count(*) FROM pg_locks WHERE locktype='advisory' AND objid=90215 AND NOT granted;")
+            record('original credential request reaches the controlled database boundary', True)
+            if order == 'refusal-first':
+                terminal = sql("SELECT eb_test_guard.refuse_original('raced');")
+                record('durable original refusal commits before delayed credential write', terminal == 'refused' and session_count() == 1)
+            else:
+                refusal = workers.submit(sql, "\\set QUIET on\nSET application_name='synthetic-original-refusal';SELECT eb_test_guard.refuse_original('raced');")
+                wait_for("SELECT count(*) FROM pg_stat_activity a WHERE application_name='synthetic-original-refusal' AND wait_event_type='Lock' AND EXISTS(SELECT 1 FROM pg_stat_activity b WHERE b.pid=ANY(pg_blocking_pids(a.pid)) AND b.application_name='synthetic-auth-delayed');")
+                record('original refusal waits for the in-flight credential transaction', True)
+        finally:
+            release_race_control(control)
+        reset_status, _ = reset.result()
+    if order == 'commit-first':
+        terminal = refusal.result()
+        record('refusal observes already committed original', terminal == 'committed' and reset_status == 200)
+    record('repeated original refusal preserves the terminal outcome', sql("SELECT eb_test_guard.refuse_original('raced');") == terminal)
+    sql('DROP FUNCTION eb_test_guard.pause_delayed_request() CASCADE;')
+    outcome = {
+        'scenario': options.race, 'refusalOrder': order,
+        'databaseAuditEnabled': not options.disable_database_audit,
+        'selfUpdateFence': options.self_update_fence,
+        'resetStatus': reset_status, 'originalState': terminal,
+        'sessionsAfterRace': session_count(),
+        'originalConsumed': sql('SELECT consumed FROM eb_test_guard.expected;') == 't',
+        'originalRefused': sql('SELECT refused FROM eb_test_guard.expected;') == 't',
+        'deadlocks': int(sql('SELECT deadlocks FROM pg_stat_database WHERE datname=current_database();')),
+        'pendingCredentialStatements': int(sql('SELECT count(*) FROM eb_test_guard.credential_statements;')),
+    }
+    outcome['resetPasswordStatus'], _ = sign_in(passwords[4])
+    outcome['oldPasswordStatus'], _ = sign_in(passwords[5])
+    if order == 'refusal-first':
+        safe = reset_status == 500 and terminal == 'refused' and outcome['originalRefused'] and not outcome['originalConsumed'] and outcome['sessionsAfterRace'] == 1 and outcome['resetPasswordStatus'] == 400 and outcome['oldPasswordStatus'] == 200
+    else:
+        safe = reset_status == 200 and terminal == 'committed' and outcome['originalConsumed'] and not outcome['originalRefused'] and outcome['sessionsAfterRace'] == 0 and outcome['resetPasswordStatus'] == 200 and outcome['oldPasswordStatus'] == 400
+    safe = safe and outcome['pendingCredentialStatements'] == 0 and outcome['deadlocks'] == 0
+    outcome['safetyExpectationPassed'] = safe
+    (ROOT / 'race-outcome.json').write_text(json.dumps(outcome, indent=2) + '\n')
+    record('durable original refusal and credential commit cannot both succeed', safe)
+
 def run_race():
     # This is a deliberately small transaction-seam control, not the product schema.
     sql("""
@@ -214,6 +294,8 @@ BEGIN
 END $$;
 UPDATE eb_test_guard.expected SET hash=(SELECT encrypted_password FROM auth.users),request_id='raced',consumed=false;
 """)
+    if options.race == 'original-refusal' or options.fence_refresh_refusal:
+        install_original_refusal()
     if SIGN_IN_BOUNDARY == 'password-hook':
         # The normal continue decision precedes the candidate's credential row lock.
         # Commit an observation after the pause so a hook timeout cannot pass the race.
@@ -235,7 +317,7 @@ REVOKE ALL ON FUNCTION eb_test_guard.password_verification(jsonb) FROM PUBLIC;
 """)
     elif options.race in ('sign-in', 'refresh'):
         sql("CREATE TRIGGER synthetic_request_barrier BEFORE INSERT ON auth.audit_log_entries FOR EACH ROW EXECUTE FUNCTION eb_test_guard.pause_delayed_request();")
-    else:
+    elif not (options.race == 'original-refusal' and options.refusal_order == 'commit-first'):
         # Alphabetical statement-trigger order pauses before the shared identity lock.
         sql("CREATE TRIGGER a_synthetic_request_barrier BEFORE UPDATE OF encrypted_password ON auth.users FOR EACH STATEMENT EXECUTE FUNCTION eb_test_guard.pause_delayed_request();")
     config = dict(environment)
@@ -256,6 +338,9 @@ REVOKE ALL ON FUNCTION eb_test_guard.password_verification(jsonb) FROM PUBLIC;
         })
     delayed_origin, health = start_auth(config)
     record('second bound Auth runtime healthy', health.get('version') == AUTH_VERSION)
+    if options.race == 'original-refusal':
+        run_original_refusal(delayed_origin)
+        return
 
     def delayed_request():
         if options.race == 'self-update':
@@ -289,13 +374,7 @@ REVOKE ALL ON FUNCTION eb_test_guard.password_verification(jsonb) FROM PUBLIC;
                     reset_status, _ = reset.result()
                     record('guarded reset commits and retires existing sessions while request is paused', reset_status == 200 and session_count() == 0 and sql('SELECT consumed FROM eb_test_guard.expected;') == 't')
         finally:
-            cancelled = sql("SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() AND usename=current_user AND application_name='synthetic-auth-race-control' AND query LIKE 'SELECT pg_sleep(20)%' AND pg_cancel_backend(pid);")
-            if cancelled != '1':
-                raise RuntimeError('Synthetic Auth control cancellation mismatch')
-            try:
-                control.result()
-            except subprocess.CalledProcessError:
-                pass
+            release_race_control(control)
         delayed_status, delayed_result = delayed.result()
         reset_status, _ = reset.result()
 
@@ -338,6 +417,11 @@ REVOKE ALL ON FUNCTION eb_test_guard.password_verification(jsonb) FROM PUBLIC;
         if options.race == 'sign-in':
             outcome['resetPasswordStatus'], _ = sign_in(passwords[4])
             safe = safe and delayed_status == 400 and outcome['resetPasswordStatus'] == 200
+        if options.fence_refresh_refusal:
+            outcome['originalRefusalState'] = sql("SELECT eb_test_guard.refuse_original('raced');")
+            outcome['originalRefused'] = sql('SELECT refused FROM eb_test_guard.expected;') == 't'
+            outcome['resetPasswordStatus'], _ = sign_in(passwords[4])
+            safe = reset_status == 500 and delayed_status == 200 and surviving == 1 and outcome['deadlocks'] == 1 and not outcome['originalConsumed'] and outcome['originalRefused'] and outcome['originalRefusalState'] == 'refused' and outcome['resumedSessionRefreshStatus'] == 200 and outcome['oldPasswordStatus'] == 200 and outcome['resetPasswordStatus'] == 400
     if SIGN_IN_BOUNDARY == 'password-hook':
         outcome['passwordHookContinued'] = sql('SELECT continued FROM eb_test_guard.password_hook_observation;') == '1'
         safe = safe and outcome['passwordHookContinued']
@@ -346,7 +430,12 @@ REVOKE ALL ON FUNCTION eb_test_guard.password_verification(jsonb) FROM PUBLIC;
         safe = safe and outcome['pendingCredentialStatements'] == 0
     outcome['safetyExpectationPassed'] = safe
     (ROOT / 'race-outcome.json').write_text(json.dumps(outcome, indent=2) + '\n')
-    record('prepared reset cannot overwrite a committed self password change' if options.self_update_order == 'self-first' else 'concurrent Auth request cannot undo a committed reset or retain access', safe)
+    label = 'concurrent Auth request cannot undo a committed reset or retain access'
+    if options.self_update_order == 'self-first':
+        label = 'prepared reset cannot overwrite a committed self password change'
+    if options.fence_refresh_refusal:
+        label = 'rolled-back reset receives a durable original refusal without another credential dispatch'
+    record(label, safe)
 try:
     docker('network', 'create', '--label', LABEL + '=' + TOKEN, network)
     pg = docker('run', '-d', '--pull=never', '--label', LABEL + '=' + TOKEN, '--network', network, '--network-alias', 'database', '--tmpfs', '/var/lib/postgresql/data:rw,noexec,nosuid,size=256m', '-e', 'POSTGRES_HOST_AUTH_METHOD=trust', '-e', 'POSTGRES_DB=eb_auth_reset_probe', '-e', 'POSTGRES_USER=eb_test', PG)
@@ -428,17 +517,19 @@ REVOKE ALL ON FUNCTION eb_test_guard.require_self_session() FROM PUBLIC;
     if options.self_update_fence == 'statement-session':
         install_statement_session_fence()
     session_check = 'PERFORM eb_test_guard.check_statement_session(NEW.id,marker);' if options.self_update_fence == 'statement-session' else ''
+    commit_pause = "IF marker='raced' THEN PERFORM pg_advisory_xact_lock_shared(90215);END IF;" if options.race == 'original-refusal' and options.refusal_order == 'commit-first' else ''
     sql("""
-CREATE TABLE eb_test_guard.expected (user_id uuid PRIMARY KEY, hash text, request_id text, consumed boolean DEFAULT false);
+CREATE TABLE eb_test_guard.expected (user_id uuid PRIMARY KEY, hash text, request_id text, consumed boolean DEFAULT false,refused boolean NOT NULL DEFAULT false,CHECK(NOT(consumed AND refused)));
 INSERT INTO eb_test_guard.expected SELECT id, encrypted_password, 'original', false FROM auth.users;
 CREATE FUNCTION eb_test_guard.check_password() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
 DECLARE marker text; expected eb_test_guard.expected%ROWTYPE;
 BEGIN
   SELECT raw_app_meta_data->>'reset_probe' INTO marker FROM auth.users WHERE id=NEW.id;
 """ + session_check + """
+""" + commit_pause + """
   IF marker IS NULL THEN RETURN NULL; END IF;
   SELECT * INTO STRICT expected FROM eb_test_guard.expected WHERE user_id=NEW.id FOR UPDATE;
-  IF marker IS DISTINCT FROM expected.request_id OR expected.consumed OR OLD.encrypted_password IS DISTINCT FROM expected.hash THEN RAISE EXCEPTION 'synthetic reset guard refused'; END IF;
+  IF marker IS DISTINCT FROM expected.request_id OR expected.consumed OR expected.refused OR OLD.encrypted_password IS DISTINCT FROM expected.hash THEN RAISE EXCEPTION 'synthetic reset guard refused'; END IF;
   UPDATE eb_test_guard.expected SET consumed=true WHERE user_id=NEW.id;
   UPDATE auth.users SET raw_app_meta_data=raw_app_meta_data-'reset_probe' WHERE id=NEW.id;
   RETURN NULL;

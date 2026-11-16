@@ -1,5 +1,13 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [durable original-refusal comparison](evidence/07.1-instance-member-reset-refusal.md) verifies
+both concurrent terminal orders with auditing on and off. Refusal first rolls back the delayed reset;
+a waiting refusal returns committed when the reset wins. Stable and candidate refresh rollback receive
+a durable refusal in the explicit diagnostic mode; the original successful-reset expectation still
+fails and remains preserved as D1909. Ten diagnostic/regression runs pass; no product endpoint or
+runtime upgrade is introduced. Integrate the real grant/attempt/credential fence next. Phase 07.1
+stays active, no acceptance row advances and hosted validation remains deferred.
+
 The [self-update commit authority comparison](evidence/07.1-instance-member-reset-self-update.md)
 passes seven candidate runs of 21 checks each: both reset/self-update orders with auditing on and off,
 credential maintenance with auditing on and off, and preverified sign-in. The sequential stable baseline

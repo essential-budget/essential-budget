@@ -1,5 +1,36 @@
 # Migration session checkpoint
 
+## 07.1 durable original refusal locally verified; product transaction fence next (2026-11-16)
+
+Based on `4f7646ed`, branch `feature/schedule-timing`. The [original-refusal comparison](evidence/07.1-instance-member-reset-refusal.md)
+passes ten actual runs: two refusal-first at 22 checks, two commit-first at 23, five refresh/self-update/
+maintenance/sign-in runs at 21 and a sequential stable baseline at 17. Commit-first proves refusal
+waits on the in-flight Auth transaction. Both terminal orders pass with auditing on and off. Explicit
+refresh refusal observes a deadlocked reset rollback, then durably fences the original. The eleventh
+run preserves D1909's failed successful-reset expectation; it is not a safety pass. D1927 closes with
+its pre-execution intermediate edit preserved. Eight argument controls, Python syntax, six uncached
+static/build tasks, formatting and final source/privacy/link/resource/coverage-binding review pass.
+
+All 342 pure hashes match the preceding actual 4,858-unit/316-file per-file four-metric 100% coverage
+report; units were not rerun. Inventory 2,196, frontend 0.0.147, hosted 0197, local 0188 and backup
+content 3 remain unchanged. D1906-D1909 remain open for product/runtime integration. Next unused:
+D1928. Safe bindings and original controls: `.local/instance-member-reset-auth-refusal/`.
+
+**Exact next implementation action:** integrate the final grant/attempt/credential transaction into
+hosted SQL. Use private transaction observations and the reserved attempt nonce, validate current
+issuer/target authority and generations at commit, require exactly one credential change and complete
+session retirement, atomically consume the grant/original, and reject metadata-only or stale markers.
+Compose the existing deferred credential-grant retirement so matching reset consumption occurs first.
+Add durable private refusal under the same identity lock. Preserve normal live-session self updates
+and conditional credential maintenance. Test actual SQL privileges, hostile inputs, both race orders,
+revocation/expiry, rollback and generation changes; bind the resulting schema to actual Auth controls.
+
+Original recovery reads remain read-only. Single-dispatch handler finalization and separately authorized
+crash settlement must not turn uncertain reads into another Auth request. Supported-runtime validation
+and management-authority owner recovery remain explicit follow-ups. Continue Personal/Shared and the
+remaining website/PWA work. Hosted validation stays deferred; GCP/desktop are nonblocking and no
+acceptance row advances. Continue directly after the verified local commit.
+
 ## 07.1 self-update commit authority locally verified; original refusal next (2026-11-16)
 
 Based on `ce79fcc8`, branch `feature/schedule-timing`. The [self-update comparison](evidence/07.1-instance-member-reset-self-update.md)
