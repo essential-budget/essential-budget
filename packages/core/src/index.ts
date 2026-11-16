@@ -397,3 +397,5 @@ export {
   type InstanceInvitationEmailRecoveryScope,
   type InstanceInvitationEmailRecord,
 } from "./instance-invitation-email-recovery.js";
+
+export * from "./instance-member-lookup.js";

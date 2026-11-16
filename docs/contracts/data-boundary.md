@@ -1,5 +1,15 @@
 # Database and platform data boundary
 
+## Administrator member lookup in 07.1
+
+`fn_instance_member_lookup` requires a current Auth session, instance membership and administrator
+role before selection or validation details. Budget ownership is insufficient. Strict portable
+requests/results bind canonical email, actor and instance. A stable statement snapshot returns one
+member's safe identity/version/role/active facts or a missing/ambiguous outcome. It exposes no nonmember
+account or credentials and grants no mutation authority. Hosted schema 0194; local 0188. DataAdapter
+transport and scoped state remain next. See the [contract](instance-member-recovery.md) and
+[executed evidence](../plans/migration/evidence/07.1-instance-member-lookup.md).
+
 ## Browser admission composition in 07.1
 
 `BrowserSession.admission()` provides the selected-project admission owner even before membership

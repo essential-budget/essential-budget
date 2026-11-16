@@ -1,5 +1,16 @@
 # Website and PWA execution track
 
+The [member lookup prerequisite](evidence/07.1-instance-member-lookup.md) now identifies one current
+instance member by canonical email for an active administrator. Missing and ambiguous matches expose
+no selected identity; lookup grants no password-reset authority. **48 focused units**, **125 SQL cases/
+three files**, **4,695 units/312 files** and all **338 pure files at per-file four-metric 100%** pass,
+with seventeen static/build tasks, 263 components, 3,139 platform cases and twenty mutation smoke
+journeys. Hosted schema advances to **0194**; frontend **0.0.147**, local **0188** and backup content 3
+remain unchanged. No new defect is recorded. **07.1 remains active** for lookup transport/state,
+protected member reset, management-authority owner recovery and Personal/Shared. Hosted validation
+remains deferred pending secure credential refresh. No whole acceptance row advances; website/PWA
+retains priority and GCP/deferred desktop remain nonblocking.
+
 The [configured email delivery dependency](evidence/07.1-instance-invitation-email-provider.md) now
 uses one authorized permit for SMTP or Resend and confirms only the committed public outcome.
 **130 disposable SQL cases/five files**, **3,028 platform cases/200 files**, **4,606 units/310 files**

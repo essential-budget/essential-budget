@@ -1,5 +1,15 @@
 # Identity, ownership and bootstrap
 
+## Member recovery target selection in 07.1
+
+A strict administrator-only lookup now returns one current instance member by canonical email, or a
+missing/ambiguous result without a guessed identity. It exposes no credentials or nonmember account
+and grants no reset permit. Current role, active status and safe user/membership versions are display
+evidence only. Hosted schema 0194 owns authority and a coherent statement snapshot; transport, scoped
+ownership and protected credential changes remain next. See the
+[member recovery contract](instance-member-recovery.md) and
+[executed evidence](../plans/migration/evidence/07.1-instance-member-lookup.md).
+
 ## Fresh browser admission handoff in 07.1
 
 The selected browser project now owns a lazy admission coordinator for the current Auth user/session.

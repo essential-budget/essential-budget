@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## 07.1 member lookup prerequisite verified; transport and reset protocol next (2026-11-15)
+
+Based on `4d01bc65`, branch `feature/schedule-timing`. The [lookup dependency](evidence/07.1-instance-member-lookup.md)
+passes 48 focused units, 125 SQL cases/three files, 4,695 units/312 files, all 338 pure files at per-file
+four-metric 100%, 3,139 platform cases/204 files, 263 components/34 files, seventeen static/build tasks
+and twenty mutation smoke journeys. Inventory: 2,163. Hosted schema: 0194; frontend 0.0.147, local 0188
+and backup content 3 remain unchanged. D1822/D1833/D1856/D1889/D1891 remain open and unchanged. No new
+defect; next unused D1892. Hosted validation is explicitly deferred pending secure credential refresh.
+
+**Exact next action:** finish final formatting/root checks, source/privacy/link/artifact review and
+local commit, then expose member lookup through the existing hosted DataAdapter and an immutable
+scoped owner. Capture current context/effect methods, normalize the exact requested address, validate
+actor/instance/request correlation, clear previous selection on a new lookup, and suppress stale
+responses after replacement, cancellation, authority or session loss. Missing/ambiguous outcomes remain
+authorized results, distinct from permission and transport errors. Local and deferred native paths
+must refuse before credentials/IPC. Verify actual SQL results through the adapter and owner; no UI
+bypasses the platform boundary.
+
+Then design and implement the protected temporary-credential/reset protocol and exact original-result
+recovery before mounting reset controls. Lookup versions are display evidence, never a reset permit.
+Atomically recheck current actor, target membership/role, identity, versions and lifecycle at the
+credential-change authorization boundary. Prevent delayed/replayed old reset requests from overwriting
+a newer password; do not recover uncertainty by silently repeating a credential change. Keep the
+existing admission boundary unable to update credentials. Inspect a bound supported Auth implementation
+before relying on password-update/session-retirement semantics; upstream source alone is not managed
+runtime proof. Preserve owner recovery through proven management authority independently of email,
+original browser session or computer.
+
+Continue Personal/Shared and the remaining website/PWA dependencies after member reset and owner
+recovery. Retain encrypted backups after live budget deletion. GCP and deferred desktop validation
+remain nonblocking. Private evidence: `.local/instance-member-lookup/`. Retire completed one-shot
+controllers after commit. A verified checkpoint is a continuation point.
+
 ## 07.1 mounted email consent verified; member reset next (2026-11-15)
 
 Based on `3fd82ea7`. The [mounted email dependency](evidence/07.1-instance-invitation-email-ui.md)

@@ -8634,5 +8634,21 @@
   "apps/web/tests/group-invitation-email.component.test.tsx": {
     "kind": "test",
     "reason": "Bilingual explicit email consent, distinct outcomes, original-only recovery, persistence failure and UI retirement assertions."
+  },
+  "packages/core/src/instance-member-lookup.ts": {
+    "kind": "pure",
+    "reason": "Strict current administrator member lookup schemas, canonical request parsing, immutable results and exact actor/instance/address correlation; no reset authority or effects."
+  },
+  "packages/core/tests/instance-member-lookup.unit.test.ts": {
+    "kind": "test",
+    "reason": "Member lookup normalization, private-field rejection, missing/ambiguous results, immutable ownership and exact identity/request correlation controls."
+  },
+  "supabase/migrations/0194_instance_member_lookup.sql": {
+    "kind": "effect",
+    "reason": "Current authenticated administrator member selection with exact canonical email, ambiguity refusal and stable statement snapshot; no credential writes or reset permit."
+  },
+  "scripts/tests/instance-member-lookup.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable SQL lookup authorization, private-data scope, canonical input, ambiguity, inactive targets, current versions and synchronized read/write snapshot controls."
   }
 }

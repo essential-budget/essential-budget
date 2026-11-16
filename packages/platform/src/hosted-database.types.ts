@@ -3330,6 +3330,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_instance_member_lookup: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_invitation_block_mutate: {
         Args: {
           request: DatabaseJson | null;

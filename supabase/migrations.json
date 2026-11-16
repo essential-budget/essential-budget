@@ -1159,6 +1159,12 @@
       "file": "supabase/migrations/0193_instance_invitation_email.sql",
       "scope": "hosted",
       "sha256": "845f8c20161cf5c5a34c22df17a59a5b715756fbfe1d4c217307a1d231d1ee20"
+    },
+    {
+      "id": "0194_instance_member_lookup",
+      "file": "supabase/migrations/0194_instance_member_lookup.sql",
+      "scope": "hosted",
+      "sha256": "128d8341338ed6cad078e7fe56408ee433be1b62bc2234a8f981b154e7e57dd3"
     }
   ]
 }

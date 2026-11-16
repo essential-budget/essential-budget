@@ -1,5 +1,13 @@
 # Engineering inventory
 
+## Member lookup prerequisite in 07.1
+
+Four append-only classifications advance source ownership from 2,159 to 2,163: the pure portable
+contract, unit suite, hosted SQL reader and disposable database suite. All 338 pure files achieve
+per-file 100% statements, branches, functions and lines across 4,695 units. The generated hosted type
+catalog adds only the lookup RPC; local types, dependencies, UI version and backup content are unchanged.
+See [executed evidence](../plans/migration/evidence/07.1-instance-member-lookup.md).
+
 ## Mounted invitation email controls in 07.1
 
 Three appended files advance source inventory to 2,159: effectful shared-modal form and outcome-history

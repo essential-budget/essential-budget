@@ -431,6 +431,10 @@
     "./instance-invitation-email-recovery": {
       "types": "./dist/instance-invitation-email-recovery.d.ts",
       "default": "./dist/instance-invitation-email-recovery.js"
+    },
+    "./instance-member-lookup": {
+      "types": "./dist/instance-member-lookup.d.ts",
+      "default": "./dist/instance-member-lookup.js"
     }
   },
   "scripts": {
