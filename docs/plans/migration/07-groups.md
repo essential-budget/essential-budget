@@ -1,5 +1,14 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [private reset attempt dependency](evidence/07.1-instance-member-reset-attempts.md) now reserves
+one original per grant and exposes read-only outcomes without granting another dispatch permit.
+The corrected attempt/catalog graph passes 70 cases; seven related SQL suites previously pass 326
+cases. D1922-D1925 close with original fixture/catalog failures preserved. Hosted schema advances
+to 0197; frontend 0.0.147, local 0188 and backup content 3 remain unchanged. No client/service helper
+grants or credential endpoint are added. Return to D1906-D1909 and the final Auth transaction fence
+before execution/UI. Phase 07.1 stays active; hosted validation remains deferred and no whole
+acceptance row advances. Website/PWA implementation continues.
+
 The [browser reset grant composition](evidence/07.1-instance-member-reset-browser.md) now binds
 current member selection, transient grant material, actual Storage and administrator/session lifetime.
 Ten Chromium/WebKit reset controls, 38 existing invitation browser cases, fourteen focused composition

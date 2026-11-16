@@ -149,8 +149,9 @@ authorize or execute any password change.
    worker restart. Neither API success alone nor a historical receipt establishes
    current sign-in or membership. Require fresh sign-in/bootstrap after completion.
 
-Credential generations and grant issuance/retirement are implemented. The one-attempt reservation,
-final credential-commit fence and complete runtime-race requirements remain pending. The prototype stores a
+Credential generations, grant issuance/retirement and private one-attempt reservation are implemented.
+The reservation helpers remain ungranted until protected orchestration and the final credential-commit
+fence exist. Complete runtime-race requirements remain pending. The prototype stores a
 synthetic credential snapshot only to test the seam; production must use private
 generation/fencing state and must not copy password hashes into reset receipts or
 backups. Reuse the existing protected server transport, shared mutation/recovery

@@ -7,8 +7,9 @@ issuance transport/state can continue; the full reset protocol remains incomplet
 
 Status: target lookup, its authenticated transport/scoped ownership, credential generations and
 protected SQL grant issuance, grant transport, durable issuance records, scoped grant ownership and
-browser composition are locally verified. Mounted UI, redemption, original attempt recovery and the
-final Auth commit fence remain pending.
+browser composition are locally verified. Private one-attempt reservation and original outcome readers
+are implemented without client/service execution grants. Mounted UI, protected redemption/recovery and
+the final Auth commit fence remain pending.
 The [identity contract](identity-bootstrap.md#separate-ownership-and-lifecycle-rules) keeps member
 reset separate from management-authority recovery of the instance owner. Email is optional.
 
@@ -198,6 +199,34 @@ schema and portable backup content are unchanged. No redemption endpoint or fina
 in this dependency; the reserved `consumed` state cannot be reached through an exposed method yet.
 The later Auth fence must consume its matching original before retiring other credential-bound grants.
 Test actual sign-in, self-update, refresh and re-encryption races before exposing reset controls.
+
+## Private attempt reservation
+
+Hosted migration `0197` adds private `instance_member_reset_attempts` and reservation/original-read
+helpers. They have no execution grants to anonymous, authenticated or service roles, and install no
+public endpoint or credential-writing operation. A later protected handler must establish capability
+possession before using the internal digest boundary. Persisted browser digests are not public recovery
+authority. Raw capabilities, chosen passwords and credential hashes never enter attempt state.
+
+Reservation takes the shared identity lock and rechecks the exact grant/digest, installation, active
+state, issue/expiry window, current issuer administration, ordinary target membership, versions,
+credential generations, active identities and unique canonical email. The wall clock is read after
+lock waits. Issuer sign-out alone leaves an already delegated grant eligible. A Repeatable Read
+snapshot invalidated by another identity-lock update cannot retain stale reservation authority.
+
+One grant has at most one original attempt. Only its initial reservation returns a generated private
+nonce and dispatch permit. Repeating that request returns the original outcome without a nonce or
+permit; another request for the grant is refused. Rollback removes the reservation. An original read
+accepts exact correlation only, writes nothing and returns absent when that original does not exist.
+No age, expiry, supersession, identity deletion, credential change or lost response renews an attempt
+or turns uncertainty into definitive refusal.
+
+Outcome serialization exposes only the original reset/request IDs, instance, state and timestamps.
+Stored terminal timestamps must be finite, millisecond-aligned and no earlier than reservation.
+This dependency has no completion writer: committed/refused serialization controls use owner-only
+synthetic rows and do not prove credential execution. The final deferred Auth fence must consume the
+matching attempt and grant with the password/session transaction and fence late writes before refusal.
+See the [reservation evidence](../plans/migration/evidence/07.1-instance-member-reset-attempts.md).
 
 ## Current administrator target lookup
 

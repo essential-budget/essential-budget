@@ -361,6 +361,13 @@
       "scopeRule": "private-current-administrator-issuance-and-permanently-retired-recovery-authority",
       "test": "scripts/tests/instance-member-reset-grants.database.test.ts",
       "tables": ["instance_member_resets"]
+    },
+    {
+      "family": "instance-member-reset-attempts",
+      "schema": "eb_private",
+      "scopeRule": "private-one-attempt-reservation-and-original-only-outcomes-without-credential-dispatch",
+      "test": "scripts/tests/instance-member-reset-attempts.database.test.ts",
+      "tables": ["instance_member_reset_attempts"]
     }
   ],
   "functions": [
@@ -2287,6 +2294,31 @@
     {
       "name": "eb_private.fn_retire_instance_member_reset_credential",
       "test": "scripts/tests/instance-member-reset-grants.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_instance_member_reset_attempt_intent",
+      "test": "scripts/tests/instance-member-reset-attempts.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_require_instance_member_reset_original",
+      "test": "scripts/tests/instance-member-reset-attempts.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_instance_member_reset_attempt_outcome",
+      "test": "scripts/tests/instance-member-reset-attempts.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_instance_member_reset_attempt_reserve",
+      "test": "scripts/tests/instance-member-reset-attempts.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_instance_member_reset_attempt_read",
+      "test": "scripts/tests/instance-member-reset-attempts.database.test.ts",
       "hostedExecute": []
     }
   ]

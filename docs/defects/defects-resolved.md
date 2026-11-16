@@ -1,5 +1,60 @@
 # Resolved defects
 
+## D1925: Private reset attempt migration is missing its source classification
+
+Found 2026-11-16 in the uncached root static graph. The workspace build/lint/type graph passes, but
+source enforcement rejects `supabase/migrations/0197_instance_member_reset_attempts.sql` as unclassified.
+The new test entry was added while the migration entry was omitted. Preserve
+`.local/instance-member-reset-attempts/root-static.log`. Classify the SQL effect explicitly and rerun
+the unchanged source/static gate; do not exclude SQL files or weaken inventory enforcement.
+
+Resolved 2026-11-16: the SQL effect has an explicit inventory entry with its authority and dispatch
+boundary. The corrected six-task uncached root graph passes source, lint, types, unused and dependency
+build checks without exclusions. Inventory is 2,196; the original failed gate remains preserved.
+
+## D1924: Reset original helper introduces an unsupported raw catalog return type
+
+Found 2026-11-16 in the nine-suite SQL regression graph: 394 cases pass and hosted raw type
+reproduction fails. The new private original verifier returns the reset-grant composite row; the
+strict raw catalog contract supports scalar results and rejects that new return type. Preserve
+`.local/instance-member-reset-attempts/sql-regression.log` and `composite-return-original.sql`.
+Narrow the verifier result to the validated grant ID, let reservation read its private row under the
+existing lock, regenerate the actual raw catalog types and rerun attempt/catalog controls. Do not
+weaken the catalog schema, exclude the helper or change client privileges.
+
+Resolved 2026-11-16: the private verifier returns only the validated UUID. Reservation then reads
+its private grant under the existing identity lock. Raw types are regenerated from actual disposable
+local/hosted catalogs without changing the generator contract or privileges. All 70 attempt/catalog
+cases pass, including hosted raw reproduction and an empty-grant exact-refusal control. The original
+394-pass/one-failure graph remains preserved.
+
+## D1923: Reset expiry control compares psql status tags with the returned result
+
+Found 2026-11-16 after D1922 setup correction. The expiry reservation returns `EB_DENIED` after the
+identity-lock wait, but its fixture comparison also receives `SET` and `CREATE FUNCTION` status tags.
+The other 58 cases pass. Preserve `.local/instance-member-reset-attempts/sql-corrected.log` and
+`expiry-output-original.ts`. Enable quiet output for that isolated command without changing the
+expiry, lock-wait or empty-attempt assertions; retain both original failed graphs.
+
+Resolved 2026-11-16: the complete 61-case private attempt suite passes in the broader SQL graph.
+The fixture separates its psql meta-command and suppresses command status tags. Lock-wait expiry,
+exact `EB_DENIED` and zero-reservation assertions remain unchanged. The repeat in `expiry-upgrade.log`
+is also retained; an initial textual edit had missed the multiline reservation call.
+
+## D1922: Reset attempt expiry control combines a psql command with transaction SQL
+
+Found 2026-11-16 in the expanded private reservation SQL graph: 58 cases pass and the expiry-wait
+control fails during disposable SQL setup. Its single-line `\set QUIET on BEGIN;` combines a psql
+meta-command with SQL instead of ending the meta-command first. Preserve
+`.local/instance-member-reset-attempts/sql-reviewed.log` and `expiry-control-original.ts`.
+Separate the command from transaction SQL and rerun the same lock/expiry assertions. This is a
+fixture setup finding; the failed run does not establish product expiry behavior.
+
+Resolved 2026-11-16: the complete 61-case private attempt suite passes in the broader SQL graph.
+The fixture separates its psql meta-command and suppresses command status tags. Lock-wait expiry,
+exact `EB_DENIED` and zero-reservation assertions remain unchanged. The repeat in `expiry-upgrade.log`
+is also retained; an initial textual edit had missed the multiline reservation call.
+
 ## D1921: WebKit reset-composition harness refuses cross-origin sign-in
 
 Found 2026-11-16 in the first actual browser reset composition graph. All five Chromium cases pass;

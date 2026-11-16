@@ -182,6 +182,14 @@ export type Database = {
         input_sha256: string;
         created_at: string;
       };
+      instance_member_reset_attempts: {
+        reset_id: string;
+        request_id: string;
+        attempt_token: string;
+        attempted_at: string;
+        state: string;
+        completed_at: string | null;
+      };
       instance_member_resets: {
         id: string;
         actor_id: string;
@@ -1065,6 +1073,31 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_instance_member_reset_attempt_intent: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_member_reset_attempt_outcome: {
+        Args: {
+          target_reset: string | null;
+          target_request: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_member_reset_attempt_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_member_reset_attempt_reserve: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_instance_member_reset_issue_intent: {
         Args: {
           request: DatabaseJson | null;
@@ -1771,6 +1804,12 @@ export type Database = {
           token_digest_value: string | null;
         };
         Returns: undefined | null;
+      };
+      fn_require_instance_member_reset_original: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: string | null;
       };
       fn_require_mutation_actor: {
         Args: Record<string, never>;

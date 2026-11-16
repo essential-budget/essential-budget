@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## 07.1 private reset attempts verified; return to runtime fencing next (2026-11-16)
+
+Based on `6a9401b3`, branch `feature/schedule-timing`. The [private attempt dependency](evidence/07.1-instance-member-reset-attempts.md)
+passes 62 attempt and eight baseline/catalog cases after correction. Seven related SQL suites pass
+326 cases in the earlier broader graph; its one catalog failure is preserved alongside the final
+70-case pass. D1922-D1925 close with original fixture, raw-type and inventory failures retained.
+Sixteen uncached static/build tasks, twenty mutation smoke journeys, 114 artifact checks, formatting
+and final source/privacy/link/coverage-binding review pass. Next unused defect: D1926.
+
+Hosted migration 0197 installs an ungranted private table and helpers for exactly one original per
+grant. Initial reservation alone returns a nonce/permit; repeats and original reads cannot redispatch.
+Current authority, lifecycle, versions, generation, unique email and wall-clock expiry are checked
+under the identity lock. No completion writer, public reset endpoint or credential dispatch exists.
+Synthetic terminal rows test serialization only. Local schema 0188, frontend 0.0.147 and backup content
+3 remain unchanged. Inventory: 2,196. All 342 pure source hashes match the preceding actual 4,858-unit/
+316-file run at per-file four-metric 100%; unchanged unit/platform/component graphs were not rerun.
+
+**Exact next implementation action:** return to the D1906-D1909 runtime checkpoint. Extend the local
+candidate sign-in probe with a controlled barrier after password verification and before its credential
+row lock, preserving the stable failed control. Use the documented
+[password-verification hook](https://supabase.com/docs/guides/auth/auth-hooks/password-verification-hook)
+as an isolated diagnostic barrier while returning the normal continue decision. Verify the actual
+candidate result and original/session state; this is not a product hook, supported-runtime upgrade or
+managed compatibility claim. Then establish commit-time authority for delayed self-updates and the
+refresh rollback path before integrating the final attempt/grant/password/session fence.
+
+Keep original-only recovery and avoid inferring definitive refusal from timeout or grant expiry.
+No request can renew an old permit. Management-authority owner recovery, Personal/Shared and the
+remaining website/PWA track remain authorized. Hosted validation stays deferred; GCP/deferred desktop
+are nonblocking and no whole acceptance row advances. Preserve retained encrypted backups after live
+budget deletion. Continue directly after the verified local commit. Evidence:
+`.local/instance-member-reset-attempts/`.
+
 ## 07.1 browser reset grants verified; private attempt reservation next (2026-11-16)
 
 Based on `5ef5f88c`, branch `feature/schedule-timing`. The [browser composition dependency](evidence/07.1-instance-member-reset-browser.md)

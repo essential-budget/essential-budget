@@ -8774,5 +8774,13 @@
   "scripts/browser/instance-member-reset.spec.ts": {
     "kind": "test",
     "reason": "Actual Chromium/WebKit Storage, CSPRNG, authenticated SQL grant recovery and cross-tab retirement controls through production browser composition"
+  },
+  "scripts/tests/instance-member-reset-attempts.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual private reset attempt reservation, original-only outcome, authority/expiry, hostile role, rollback and concurrency controls"
+  },
+  "supabase/migrations/0197_instance_member_reset_attempts.sql": {
+    "kind": "effect",
+    "reason": "Hosted-only ungranted one-attempt reset reservation and original outcome reads under current identity, generation and expiry checks; no credential dispatch or completion writer"
   }
 }
