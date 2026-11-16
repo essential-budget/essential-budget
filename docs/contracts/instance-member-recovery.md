@@ -6,8 +6,9 @@ not establish safe in-flight sign-in, self-update, refresh or credential mainten
 issuance transport/state can continue; the full reset protocol remains incomplete.
 
 Status: target lookup, its authenticated transport/scoped ownership, credential generations and
-protected SQL grant issuance, grant transport, durable issuance records and scoped grant ownership are locally verified. Browser composition/UI, redemption, original attempt
-recovery and the final Auth commit fence remain pending.
+protected SQL grant issuance, grant transport, durable issuance records, scoped grant ownership and
+browser composition are locally verified. Mounted UI, redemption, original attempt recovery and the
+final Auth commit fence remain pending.
 The [identity contract](identity-bootstrap.md#separate-ownership-and-lifecycle-rules) keeps member
 reset separate from management-authority recovery of the instance owner. Email is optional.
 
@@ -33,8 +34,8 @@ account/group replacement retire in-flight effects, while current SQL authorizat
 Local/deferred native paths refuse before credentials or IPC. See the
 [executed transport evidence](../plans/migration/evidence/07.1-instance-member-reset-platform.md).
 
-Transient capability ownership, scoped administration and reset execution remain separate unfinished
-dependencies. Historical issuance is not current redemption authority.
+Transient capability ownership and scoped browser administration compose this transport below.
+Reset execution remains unfinished. Historical issuance is not current redemption authority.
 
 ## Durable issuance records
 
@@ -83,9 +84,31 @@ retirement wins before a receipt can return. Read cancellation remains distinct 
 and post-dispatch write uncertainty. Error codes are validated even for thrown domain errors; private
 diagnostics never become public state. Storage failure does not imply lost authority.
 
-The browser wrapper and mounted controls remain pending. Actual SQL integration covers original-only
-recovery after owner replacement, role/session loss, supersession and stale selection refusal with no
-automatic write. See the [scoped ownership evidence](../plans/migration/evidence/07.1-instance-member-reset-issue-state.md).
+Actual SQL integration covers original-only recovery after owner replacement, role/session loss,
+supersession and stale selection refusal with no automatic write. See the
+[scoped ownership evidence](../plans/migration/evidence/07.1-instance-member-reset-issue-state.md).
+
+## Browser composition
+
+`createBrowserInstanceMemberReset` joins lookup, scoped grants, the browser journal and captured secure
+capability generation. Issuance takes only a request ID and the current ready lookup selection.
+Beginning another lookup clears previous selection and transient material before admitting the new
+request. Closing retires both owners and allows deliberate reopening; disposal is permanent.
+Synchronous observers cannot start issuance during the combined retirement transition.
+
+The authenticated browser session exposes reset administration only for current administrators with
+mutation storage. Role loss disposes the old owner while ordinary membership and budget access remain.
+Lookup or grant authority denial refreshes bootstrap; missing authentication or membership clears
+private session capabilities. Account replacement and cross-tab sign-out retire the old lookup and
+grant owner and suppress late results. The constructor is lazy: no lookup, storage read or token
+creation runs until requested.
+
+Actual Chromium/WebKit Storage and SQL-backed controls establish digest-only persistence, reload
+history without material, a lost committed reply recovered only by original read, storage failure
+preventing dispatch and cross-tab sign-out. These use a test-only minimal browser entry, not mounted
+product reset controls or managed Auth. See the
+[browser composition evidence](../plans/migration/evidence/07.1-instance-member-reset-browser.md).
+Mounted controls and credential dispatch still require the final reset protocol and concurrency gates.
 
 ## Portable reset contracts
 

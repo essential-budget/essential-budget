@@ -1,5 +1,24 @@
 # Resolved defects
 
+## D1921: WebKit reset-composition harness refuses cross-origin sign-in
+
+Found 2026-11-16 in the first actual browser reset composition graph. All five Chromium cases pass;
+all five WebKit cases fail during sign-in before grant operations, with access-control page errors.
+Preserve `.local/instance-member-reset-browser/browser.log` and `initial-browser-results/` traces.
+Determine the request/origin/gateway cause without disabling browser security, relaxing origin policy
+or replacing actual browser requests with mocked page evaluation. No password-reset acceptance is
+claimed by this failure, and a later pass alone must not erase its original evidence.
+
+The retained WebKit trace identifies `X-Supabase-Api-Version` as the refused request header. The actual
+Auth SDK supplies it, while the isolated gateway allowlist omits it. Add only this explicit fixture
+header; retain the exact application origin, synthetic project host, preflight method policy and
+browser enforcement. Preserve the complete failed graph before replay.
+
+Resolved 2026-11-16: the synthetic gateway explicitly allows the Auth SDK API-version header.
+All ten reset composition cases pass in Chromium and WebKit with actual cross-origin requests,
+unchanged origin/method checks and browser security. The original five WebKit failures and traces
+remain retained. All 38 existing invitation browser cases also pass in both engines after the fixture correction.
+
 ## D1920: New reset owner type is missing from the platform export boundary
 
 Found 2026-11-16 in the scoped reset issuance root gate. The unused-export check rejects

@@ -67,7 +67,7 @@ export async function createPwaGateway(appOrigin: string) {
           const headers = {
             "Access-Control-Allow-Origin": appOrigin,
             "Access-Control-Allow-Headers":
-              "authorization,apikey,content-type,accept,x-client-info,x-eb-restore-stage,x-eb-source-object",
+              "authorization,apikey,content-type,accept,x-client-info,x-supabase-api-version,x-eb-restore-stage,x-eb-source-object",
             "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
             "Cache-Control": "no-store",
           };

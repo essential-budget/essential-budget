@@ -65,6 +65,9 @@ const publicNames = z.enum([
   "fn_instance_invitations_read",
   "fn_instance_invitation_mutate",
   "fn_instance_invitation_email_read",
+  "fn_instance_member_lookup",
+  "fn_instance_member_reset_issue",
+  "fn_instance_member_reset_issue_read",
 ]);
 type Identity = { userId: string; sessionId: string };
 function response(url: string, body: unknown, status = 200) {
@@ -121,6 +124,7 @@ export async function createAdmissionBrowserFixture() {
     lose = false,
     loseLogout = false,
     loseInvitation = false,
+    loseMemberReset = false,
     bootstrapReads = 0;
   const emailRequests: ReturnType<
       typeof parseInstanceInvitationEmailRequest
@@ -358,6 +362,9 @@ export async function createAdmissionBrowserFixture() {
     loseNextInvitationReply() {
       loseInvitation = true;
     },
+    loseNextMemberResetReply() {
+      loseMemberReset = true;
+    },
     requests,
     failures,
     query,
@@ -532,6 +539,18 @@ export async function createAdmissionBrowserFixture() {
             return response(
               request.url,
               { message: "Synthetic lost invitation reply" },
+              503,
+            );
+          }
+          if (
+            name === "fn_instance_member_reset_issue" &&
+            result.status === 200 &&
+            loseMemberReset
+          ) {
+            loseMemberReset = false;
+            return response(
+              request.url,
+              { message: "Synthetic lost member reset grant reply" },
               503,
             );
           }

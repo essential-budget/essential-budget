@@ -1,5 +1,35 @@
 # Migration session checkpoint
 
+## 07.1 browser reset grants verified; private attempt reservation next (2026-11-16)
+
+Based on `5ef5f88c`, branch `feature/schedule-timing`. The [browser composition dependency](evidence/07.1-instance-member-reset-browser.md)
+passes ten actual Chromium/WebKit reset controls, 38 existing invitation browser cases, fourteen focused
+composition cases, 3,305 platform cases/210 files and 263 components/34 files. Sixteen uncached
+static/build tasks, twenty mutation smoke journeys and 114 built-artifact reviews pass. Final
+formatting, source/privacy/link review and coverage binding pass. Inventory: 2,194. All 342 pure
+sources are unchanged from the preceding 4,858-unit/316-file run and retain its per-file four-metric
+100% coverage with verified hashes; the unit graph was not rerun. Frontend 0.0.147, hosted schema 0196,
+local 0188 and backup content 3 remain unchanged. D1921 closes with the exact fixture CORS-header cause
+and original five WebKit failures retained. Next unused defect: D1922.
+
+**Exact next implementation action:** add private SQL one-attempt reservation and read-only original
+outcomes, serialized with identity and credential generations. One grant can produce only one original
+attempt permit; matching repetitions and read recovery must never produce another. Keep current issuer/
+target authority and expiry checks, immutable original identity, rollback and stale-snapshot controls.
+Install no credential dispatch or public reset endpoint in this dependency. The private draft under
+`.local/instance-member-reset-attempts/` is not yet integrated or verified.
+
+D1906-D1909 remain required return items before credential execution or password-entry UI: bind a
+supported runtime with sign-in/maintenance fencing, delayed self-update authority and refresh rollback
+handling, then complete the deferred original/grant/password/session commit protocol. Timing findings
+D1911/D1913/D1914 remain open. A historical issuance receipt never proves current grant authority.
+
+Continue directly after the verified local commit through private attempts, final reset protocol,
+management-authority owner recovery, Personal/Shared and the remaining website/PWA track. Hosted
+validation remains deferred; GCP/deferred desktop are nonblocking and no whole acceptance row advances.
+Preserve retained encrypted backups after live budget deletion. Evidence:
+`.local/instance-member-reset-browser/`.
+
 ## 07.1 scoped reset issuance verified; browser composition next (2026-11-16)
 
 Based on `c7f69913`, branch `feature/schedule-timing`. The [scoped ownership dependency](evidence/07.1-instance-member-reset-issue-state.md)

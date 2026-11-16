@@ -1107,3 +1107,7 @@ export {
   createInstanceMemberResetIssueSession,
   type InstanceMemberResetIssueSession,
 } from "./instance-member-reset-issue-session.js";
+export {
+  createBrowserInstanceMemberReset,
+  type BrowserInstanceMemberReset,
+} from "./browser-instance-member-reset.js";

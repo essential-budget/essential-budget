@@ -7,6 +7,10 @@ import {
   type BrowserInstanceInvitationSession,
 } from "./browser-instance-invitation-session.js";
 import {
+  createBrowserInstanceMemberReset,
+  type BrowserInstanceMemberReset,
+} from "./browser-instance-member-reset.js";
+import {
   createPersonalNotificationsSession,
   type PersonalNotificationsSession,
 } from "./personal-notifications-session.js";
@@ -206,6 +210,7 @@ export function createBrowserSession(
   let personalSharing: PersonalSharingSession | undefined;
   let notifications: PersonalNotificationsSession | undefined;
   let instanceInvitations: BrowserInstanceInvitationSession | undefined;
+  let instanceMemberResets: BrowserInstanceMemberReset | undefined;
   let instanceAdmission: BrowserInstanceAdmission | undefined;
   let budgetSharing: BudgetSharingSession | undefined;
   let budgetNavigation: BudgetNavigationSession | undefined;
@@ -236,6 +241,8 @@ export function createBrowserSession(
     events.dispatchEvent(new Event("change"));
   }
   function clearData() {
+    instanceMemberResets?.dispose();
+    instanceMemberResets = undefined;
     instanceInvitations?.dispose();
     instanceInvitations = undefined;
     notifications?.dispose();
@@ -499,7 +506,10 @@ export function createBrowserSession(
           snapshot.bootstrap.instanceRole !== "administrator"
         ) {
           const previous = instanceInvitations;
+          const previousResets = instanceMemberResets;
           instanceInvitations = undefined;
+          instanceMemberResets = undefined;
+          previousResets?.dispose();
           previous?.dispose();
         }
         if (
@@ -644,6 +654,39 @@ export function createBrowserSession(
               },
             });
           instanceInvitations = administration;
+        }
+        if (
+          snapshot.status === "ready" &&
+          snapshot.bootstrap.instanceRole === "administrator" &&
+          data &&
+          effects.mutationStorage &&
+          !instanceMemberResets
+        ) {
+          const administration: BrowserInstanceMemberReset =
+            createBrowserInstanceMemberReset({
+              context: snapshot.context,
+              lifetime: scope.captureSession(snapshot.context).signal,
+              projectReference: connection.projectReference,
+              storage: effects.mutationStorage,
+              data,
+              readBatches,
+              invalidated(error) {
+                if (
+                  closed ||
+                  bootstrap !== currentBootstrap ||
+                  instanceMemberResets !== administration
+                )
+                  return;
+                instanceMemberResets = undefined;
+                if (error.code === "denied") {
+                  void currentBootstrap.refresh().catch(() => {});
+                } else {
+                  clearData();
+                  publish({ status: "auth-error", connection, error });
+                }
+              },
+            });
+          instanceMemberResets = administration;
         }
         if (
           snapshot.status === "ready" &&
@@ -1311,6 +1354,7 @@ export function createBrowserSession(
         ...(personalSharing ? { personalSharing } : {}),
         ...(notifications ? { notifications } : {}),
         ...(instanceInvitations ? { instanceInvitations } : {}),
+        ...(instanceMemberResets ? { instanceMemberResets } : {}),
         ...(budgetSharing ? { budgetSharing } : {}),
         budgetNavigation,
         timezone,

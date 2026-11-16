@@ -8754,5 +8754,25 @@
   "scripts/tests/instance-member-reset-issue-state.database.test.ts": {
     "kind": "test",
     "reason": "Actual SQL reset issuance owner recovery, role/session retirement and supersession controls"
+  },
+  "packages/platform/src/browser-instance-member-reset.ts": {
+    "kind": "effect",
+    "reason": "Browser composition of current member selection, transient grant ownership, captured secure generation, durable storage and administrator lifetime"
+  },
+  "packages/platform/tests/browser-instance-member-reset-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic authenticated browser RPC fixture binds current administration to member lookup and exact reset grant originals"
+  },
+  "packages/platform/tests/browser-instance-member-reset.integration.test.ts": {
+    "kind": "test",
+    "reason": "Browser session composition, current member selection, original-only recovery and administrator/session retirement controls"
+  },
+  "packages/platform/probes/member-reset-browser.ts": {
+    "kind": "fixture",
+    "reason": "Test-only bundled entry exposes production browser session for actual Storage and cross-tab lifecycle controls; absent from application composition"
+  },
+  "scripts/browser/instance-member-reset.spec.ts": {
+    "kind": "test",
+    "reason": "Actual Chromium/WebKit Storage, CSPRNG, authenticated SQL grant recovery and cross-tab retirement controls through production browser composition"
   }
 }

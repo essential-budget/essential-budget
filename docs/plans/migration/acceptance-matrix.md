@@ -1,5 +1,14 @@
 # Acceptance and evidence matrix
 
+The [browser reset grant composition](evidence/07.1-instance-member-reset-browser.md) now binds
+current member selection, transient grant material, actual Storage and administrator/session lifetime.
+Ten Chromium/WebKit reset controls, 38 existing invitation browser cases, fourteen focused composition
+cases and 3,305 full platform cases pass. D1921 closes with the original WebKit CORS failure and exact
+fixture-header correction preserved. All 342 pure sources retain the unchanged preceding per-file
+four-metric 100% coverage binding. One-attempt SQL reservation and original outcomes follow;
+D1906-D1909 remain required before credential dispatch or reset UI. Phase 07.1 stays active, hosted
+validation remains deferred and no whole acceptance row advances. Website/PWA work continues.
+
 The [scoped reset issuance owner](evidence/07.1-instance-member-reset-issue-state.md) now saves exact
 intent before dispatch, owns transient capability material and recovers original receipts without
 issuing again. Nine actual SQL cases, 4,858 units, all 342 pure sources at per-file four-metric 100%
