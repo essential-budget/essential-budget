@@ -325,6 +325,7 @@ export * from "./budget-members.js";
 export * from "./budget-member-mutations.js";
 export * from "./budget-sharing-mode.js";
 export * from "./budget-sharing-mode-review.js";
+export * from "./budget-sharing-mode-state.js";
 export * from "./budget-member-state.js";
 
 export * from "./budget-invitations.js";

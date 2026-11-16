@@ -1,5 +1,14 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [reviewed mode mutation owner](evidence/07.1-budget-sharing-mode-session.md) now persists
+exact reviewed intent before dispatch, retains uncertain originals across reload and refreshes current
+state after correlated receipts. All **5,140 units/327 files**, **3,766 platform cases/224 files**, three
+actual SQL owner cases, fourteen uncached static/build tasks, twenty smoke journeys and 68 artifact
+checks pass. All **353 pure sources** meet per-file four-metric 100%. Inventory **2,292**; versions remain
+**0.0.150 / 0201 / 0188**, backup content 3. D1979-D1981 fixture findings close with original failures
+retained. Continue sharing composition, recovery discovery and retained translated controls immediately.
+No mode control is mounted yet; no whole acceptance row advances. Hosted validation remains deferred.
+
 The [coherent mode review and durable journal](evidence/07.1-budget-sharing-mode-review-journal.md)
 now bind affected counts to matching current owner snapshots and preserve exact command intent across
 reloads without storing member details. All **5,138 units/326 files**, **3,733 platform cases/223 files**,

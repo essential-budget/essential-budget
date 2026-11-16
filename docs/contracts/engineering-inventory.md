@@ -1,5 +1,11 @@
 # Engineering inventory
 
+The reviewed mode mutation owner adds six classified files, bringing ownership to **2,292**.
+Its new pure helper brings coverage to **353 files**, with **5,140 units/327 files** and per-file
+100% statements/branches/functions/lines (9,780/8,315/2,492/8,893). The effect boundary has 33 lifecycle
+controls and three actual adapter/SQL owner cases. See the
+[mode owner evidence](../plans/migration/evidence/07.1-budget-sharing-mode-session.md).
+
 The current mode review and durable journal add four classified sources, bringing ownership to
 **2,286**. One new pure review module brings complete coverage to **352 files**, with **5,138 units/
 326 files** and per-file **100% statements/branches/functions/lines** (9,770/8,304/2,490/8,885).

@@ -9142,5 +9142,29 @@
   "packages/platform/tests/budget-sharing-mode-journal.integration.test.ts": {
     "kind": "test",
     "reason": "Durable mode intent reload/tab recovery, scope isolation, immutable request identity, malformed storage and IO failures."
+  },
+  "packages/core/src/budget-sharing-mode-state.ts": {
+    "kind": "pure",
+    "reason": "Exact reviewed-command matching and provisional mode presentation without treating historical intent as current state."
+  },
+  "packages/core/tests/budget-sharing-mode-state.unit.test.ts": {
+    "kind": "test",
+    "reason": "Reviewed mode command identity/clocks and immutable provisional presentation boundaries."
+  },
+  "packages/platform/src/budget-sharing-mode-session.ts": {
+    "kind": "effect",
+    "reason": "Scoped current-mode review, durable original mutation intent, shared-pipeline writes, uncertainty, conflicts and receipt cleanup."
+  },
+  "packages/platform/tests/budget-sharing-mode-session-fixture.ts": {
+    "kind": "test",
+    "reason": "Synthetic mode owner transport, durable storage and real parent collection for lifecycle controls."
+  },
+  "packages/platform/tests/budget-sharing-mode-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Coherent review, durable intent, explicit retry, stale receipts, storage repair, read floors and lifetime controls."
+  },
+  "scripts/tests/budget-sharing-mode-session.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual SQL mode owner reviews, conflicts, lost committed replies, reload retry, historical state and authority loss."
   }
 }

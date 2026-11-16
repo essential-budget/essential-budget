@@ -1,5 +1,42 @@
 # Migration session checkpoint
 
+## 07.1 mode mutation owner verified; sharing composition next (2026-11-16)
+
+Based on `0520c523`, branch `feature/schedule-timing`. The
+[mode owner evidence](evidence/07.1-budget-sharing-mode-session.md) binds the pure reviewed-command/
+provisional-mode helpers and `createBudgetSharingModeSession`. Current budget/member/invitation reads
+start concurrently and reconcile twice at most against a budget floor. Exact intent persists before
+dispatch; uncertain writes survive reload and need explicit original retry. Confirmed failures retire
+only previously certain originals. Current reads follow outcomes without applying historical grouping.
+Missing storage and failed receipt cleanup repair locally; lifetime/epoch guards fence late work.
+
+All 5,140 units/327 files, 353 pure files at per-file four-metric 100% (9,780/8,315/2,492/8,893),
+3,766 platform cases/224 files, three actual SQL owner cases, fourteen uncached static/build tasks,
+final root lint/types, twenty mutation smoke journeys and 68 artifacts pass. Inventory 2,292;
+frontend 0.0.150, hosted 0201, local 0188, backup content 3. D1979-D1981 test-fixture findings resolve
+with original failures retained; next unused D1982. Logs/bindings: `.local/budget-sharing-mode-session/`.
+D1914/D1971 remain open. Components and mounted feature browsers were not rerun for this dependency.
+
+**Exact next action:** compose `createBudgetSharingModeSession` with `BudgetSharingOwner` and
+`BudgetSharingSession`. Capture `setBudgetSharingMode` in their data bindings and add a scoped mode
+journal. Coordinate mode observation, parent invalidation, authority failures, disposal, budget
+revision floors and refresh reconciliation with existing member/invitation children. The parent owns
+read batching: avoid passing nested batches to the child. Keep budget and personal revisions separate.
+Use raw bound sharing reads for the mode child or ensure no duplicate nested owner dependencies.
+Extend mandatory fixture methods and SQL operation maps explicitly; preserve existing behavior.
+
+Add the mode journal to recovery discovery with a visible exact-retry consumer, including budgets
+no longer accessible. Mount a retained Personal/Shared panel, explicit confirmation with affected
+View/Edit member/offer counts and protected accepted/pending owners, optimistic saving, conflicts,
+uncertain original retry and separate current-read/storage repair errors. Use typed English/Spanish
+catalog keys and StandardModalLayout. Counts are review data, never trusted write fields. Confirmations
+must bind the exact reviewed version/revision; a changed review requires a new review. Test composed
+state and actual SQL before mounting, then components and actual Chromium/WebKit journeys, and advance
+the frontend version for shipped UI. Continue immediately through the remaining website/PWA track.
+
+No whole acceptance row advances. Hosted validation remains deferred; GCP/desktop are nonblocking.
+A passing checkpoint or local commit is a continuation point, not a stop.
+
 ## 07.1 mode review/journal verified; mutation owner next (2026-11-16)
 
 Based on `77f2f765`, branch `feature/schedule-timing`. The

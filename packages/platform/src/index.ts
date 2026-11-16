@@ -924,6 +924,10 @@ export {
   createBrowserBudgetSharingModeJournal,
   type BudgetSharingModeJournal,
 } from "./budget-sharing-mode-journal.js";
+export {
+  createBudgetSharingModeSession,
+  type BudgetSharingModeSession,
+} from "./budget-sharing-mode-session.js";
 
 export {
   createBudgetSharingInvitationsSession,

@@ -1,5 +1,51 @@
 # Resolved defects
 
+## D1979: Mode owner retirement controls expect cancellation after dispatch
+
+Found 2026-11-16 in the first mode session graph: 31 controls pass and two lifetime
+retirement controls expect `cancelled` after the transport has started. The shared
+mutation pipeline deliberately reports `transport_outcome_unknown` for cancellation
+after dispatch, because the remote write may commit. Preserve `focused-first.log`
+and the original test under `.local/budget-sharing-mode-session/`. Review the existing
+pipeline contract, correct the expected outcome, and retain the aborted-signal,
+closed-state, late-publication and durable-intent assertions. Do not weaken the
+uncertainty boundary to make a test pass.
+
+Resolved 2026-11-16. Corrected fixtures retain the existing outcome, authority and durable-state
+contracts. All 33 focused lifecycle controls, three actual SQL owner cases, 3,766 platform cases,
+5,140 units and required static/build/smoke checks pass. Original failed logs and source remain
+available. See the [mode owner evidence](../plans/migration/evidence/07.1-budget-sharing-mode-session.md).
+
+## D1980: Mode owner SQL control queries a nonexistent receipt budget column
+
+Found 2026-11-16 in the first three-case mode owner database graph. Its historical
+receipt control reaches the final SQL assertion, then queries `mutation_receipts.budget_id`;
+the existing table uses `scope_kind` and `scope_id`. Preserve `database-first.log`
+and the original test under `.local/budget-sharing-mode-session/`. Correct the
+assertion to the actual budget scope and rerun the entire owner database file.
+
+Resolved 2026-11-16. Corrected fixtures retain the existing outcome, authority and durable-state
+contracts. All 33 focused lifecycle controls, three actual SQL owner cases, 3,766 platform cases,
+5,140 units and required static/build/smoke checks pass. Original failed logs and source remain
+available. See the [mode owner evidence](../plans/migration/evidence/07.1-budget-sharing-mode-session.md).
+
+## D1981: Mode owner SQL fixtures attempt to demote another accepted owner
+
+Found in the same first database graph on 2026-11-16. Both the changed-review setup
+and later owner-loss setup attempt to change a different accepted owner, which the
+existing member transaction deliberately denies. The first returns `denied`; the
+second fails its direct SQL setup. Preserve the original test and failed log. Use
+an ordinary member role change for the review conflict and the current owner
+self-demotion for owner loss. Retain co-owner protection and all uncertainty
+assertions; do not alter production authority rules. The second run passes two
+cases and exposes one remaining stale expected owner count in the conflict fixture;
+retain `database-second.log` and correct that count to the two preserved owners.
+
+Resolved 2026-11-16. Corrected fixtures retain the existing outcome, authority and durable-state
+contracts. All 33 focused lifecycle controls, three actual SQL owner cases, 3,766 platform cases,
+5,140 units and required static/build/smoke checks pass. Original failed logs and source remain
+available. See the [mode owner evidence](../plans/migration/evidence/07.1-budget-sharing-mode-session.md).
+
 ## D1978: Mode review fixture leaves an unused destructured revision variable
 
 Found 2026-11-16 in the journal/current-review dependency's first static graph. Six focused unit
