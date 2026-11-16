@@ -119,6 +119,13 @@ The published runner reproduces this finding with `--race sign-in`; preserve
 requires a new pre-lock control. Candidate sign-in acceptance remains unverified. See the
 [return checkpoint](../plans/migration/evidence/07.1-instance-member-reset-concurrency.md).
 
+The subsequent [pre-lock sign-in comparison](../plans/migration/evidence/07.1-instance-member-reset-sign-in.md)
+passes 21 checks on the pinned candidate: reset commits, the hook continues once, delayed sign-in is
+400, no session survives, the replacement password works and the old password fails. The same hook
+on stable still produces a working late session and exits 1. Preserve both safe outcomes under
+`.local/instance-member-reset-auth-signin/`. D1906 remains open for product integration and supported
+deployed-runtime verification; neither the diagnostic hook nor a candidate pin is a product fix.
+
 ## D1903: Existing English member-promotion component retains its dialog at the assertion deadline
 
 Found 2026-11-16 while the unchanged component/build graph overlapped full coverage. Of 263 cases,

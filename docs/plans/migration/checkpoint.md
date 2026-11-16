@@ -1,5 +1,36 @@
 # Migration session checkpoint
 
+## 07.1 candidate sign-in fence locally verified; delayed self-update next (2026-11-16)
+
+Based on `4c49f2a3`, branch `feature/schedule-timing`. The [sign-in comparison](evidence/07.1-instance-member-reset-sign-in.md)
+passes 21 candidate checks using a password-verification hook before its credential row lock. The
+hook commits its normal continuation exactly once; delayed old-password sign-in returns 400, no
+session survives, replacement sign-in works and the original is consumed. The same hook on stable
+reproduces D1906 with a working late session and exits 1. The sequential stable baseline passes 17
+checks. Three invalid argument combinations reject before resources; six uncached root static/build
+tasks pass. Formatting, final source/privacy/link/coverage binding and independent owned container/
+network cleanup review pass. All 342 pure source hashes match the preceding 4,858-unit/316-file
+per-file four-metric 100% report; unit coverage was not rerun.
+
+No product Auth version, endpoint, schema, privilege or UI changes. Inventory remains 2,196; all 342
+pure production sources are unchanged. Frontend 0.0.147, hosted 0197, local 0188 and backup content 3
+remain unchanged. D1906-D1909 remain open for product/runtime integration. Next unused defect: D1926.
+
+**Exact next implementation action:** establish D1907's commit-time authority for delayed self password
+updates. The bound Auth model retains only the calling session on a self password update and records
+its password action in the same transaction. Inspect and bind the audit implementation, prototype a
+deferred check against the retained live session on the isolated runtime, and prove ordinary self
+changes plus protected reset/maintenance remain valid. Account explicitly for disabled database audit
+logging; an absent audit event cannot be silently treated as proof of authority. Keep this a diagnostic
+until actual behavior and supported-runtime prerequisites are established. Cover both transaction orders.
+
+Then complete D1909 original rollback/refusal fencing and integrate private attempts with the final
+grant/password/session transaction before mounting reset controls. Preserve stable failed controls;
+a candidate success is not a managed compatibility result. Continue management-authority owner
+recovery, Personal/Shared and the remaining website/PWA track. Hosted validation stays deferred;
+GCP/deferred desktop are nonblocking and no whole acceptance row advances. Evidence:
+`.local/instance-member-reset-auth-signin/`. Continue directly after the verified local commit.
+
 ## 07.1 private reset attempts verified; return to runtime fencing next (2026-11-16)
 
 Based on `6a9401b3`, branch `feature/schedule-timing`. The [private attempt dependency](evidence/07.1-instance-member-reset-attempts.md)

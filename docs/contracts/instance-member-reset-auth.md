@@ -13,8 +13,10 @@ Actual stable-runtime controls reproduce a late working session, a delayed self-
 reset, credential re-encryption restoring the old password, and a refresh/reset deadlock with reset
 rollback. These results supersede any inference of concurrent safety from the sequential checks below.
 
-A separately pinned v2.198.0-rc.42 comparison passes the re-encryption control. Other candidate races,
-product integration and managed compatibility remain unverified. Continue independent grant
+The separately pinned v2.198.0-rc.42 comparison passes re-encryption and the subsequent
+[pre-lock sign-in control](../plans/migration/evidence/07.1-instance-member-reset-sign-in.md). The same
+sign-in hook on stable still reproduces D1906. Candidate self-update/refresh, product integration and
+managed compatibility remain unverified. Continue independent grant
 transport/state; revisit the recorded cases before enabling reset execution or password-entry UI.
 No failing control is counted as a safety pass and no existing product requirement is dropped.
 

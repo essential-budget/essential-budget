@@ -1,5 +1,12 @@
 # Migration execution guide
 
+The [pre-lock Auth sign-in comparison](evidence/07.1-instance-member-reset-sign-in.md) now passes
+21 checks on the pinned candidate. The same diagnostic hook still reproduces D1906 on stable;
+its expected failure remains preserved, while the unchanged sequential stable probe passes 17 checks.
+D1906 stays open for product integration and deployed-runtime validation. Continue delayed self-update
+authority, refresh rollback and the final reset transaction fence. Versions and inventory are unchanged;
+Phase 07.1 stays active, hosted validation remains deferred and website/PWA work continues.
+
 The [private reset attempt dependency](evidence/07.1-instance-member-reset-attempts.md) now reserves
 one original per grant and exposes read-only outcomes without granting another dispatch permit.
 The corrected attempt/catalog graph passes 70 cases; seven related SQL suites previously pass 326

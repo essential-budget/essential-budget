@@ -16,9 +16,15 @@ import uuid
 parser = argparse.ArgumentParser()
 parser.add_argument('--race', choices=['sign-in', 'self-update', 'refresh', 're-encryption'])
 parser.add_argument('--runtime', choices=['stable', 'candidate'], default='stable')
+parser.add_argument('--sign-in-boundary', choices=['audit', 'password-hook'])
 options = parser.parse_args()
-if options.runtime == 'candidate' and options.race == 'sign-in':
-    parser.error('Candidate sign-in needs a barrier before its credential row lock; the current sign-in control supports the stable runtime only.')
+if options.sign_in_boundary and options.race != 'sign-in':
+    parser.error('A sign-in boundary requires the sign-in race.')
+SIGN_IN_BOUNDARY = None
+if options.race == 'sign-in':
+    SIGN_IN_BOUNDARY = options.sign_in_boundary or ('password-hook' if options.runtime == 'candidate' else 'audit')
+    if options.runtime == 'candidate' and SIGN_IN_BOUNDARY == 'audit':
+        parser.error('The candidate sign-in control requires the password hook before its credential row lock.')
 ROOT = pathlib.Path(__file__).resolve().parents[3] / '.local' / 'instance-member-reset-auth-runtime'
 TOKEN = str(uuid.uuid4())
 ROOT = ROOT / TOKEN
@@ -151,7 +157,26 @@ BEGIN
 END $$;
 UPDATE eb_test_guard.expected SET hash=(SELECT encrypted_password FROM auth.users),request_id='raced',consumed=false;
 """)
-    if options.race in ('sign-in', 'refresh'):
+    if SIGN_IN_BOUNDARY == 'password-hook':
+        # The normal continue decision precedes the candidate's credential row lock.
+        # Commit an observation after the pause so a hook timeout cannot pass the race.
+        sql("""
+CREATE TABLE eb_test_guard.password_hook_observation (singleton boolean PRIMARY KEY CHECK(singleton),continued integer NOT NULL);
+INSERT INTO eb_test_guard.password_hook_observation VALUES(true,0);
+CREATE FUNCTION eb_test_guard.password_verification(event jsonb) RETURNS jsonb
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
+BEGIN
+  IF current_setting('application_name')<>'synthetic-auth-delayed'
+    OR event->'valid' IS DISTINCT FROM 'true'::jsonb
+    OR NOT EXISTS(SELECT 1 FROM eb_test_guard.expected WHERE user_id::text=event->>'user_id') THEN
+    RAISE EXCEPTION 'Synthetic password hook input mismatch';END IF;
+  PERFORM pg_advisory_xact_lock_shared(90215);
+  UPDATE eb_test_guard.password_hook_observation SET continued=continued+1 WHERE singleton;
+  RETURN jsonb_build_object('decision','continue');
+END $$;
+REVOKE ALL ON FUNCTION eb_test_guard.password_verification(jsonb) FROM PUBLIC;
+""")
+    elif options.race in ('sign-in', 'refresh'):
         sql("CREATE TRIGGER synthetic_request_barrier BEFORE INSERT ON auth.audit_log_entries FOR EACH ROW EXECUTE FUNCTION eb_test_guard.pause_delayed_request();")
     else:
         # Alphabetical statement-trigger order pauses before the shared identity lock.
@@ -159,6 +184,11 @@ UPDATE eb_test_guard.expected SET hash=(SELECT encrypted_password FROM auth.user
     config = dict(environment)
     for name in ('DATABASE_URL', 'GOTRUE_DB_DATABASE_URL'):
         config[name] += '&application_name=synthetic-auth-delayed'
+    if SIGN_IN_BOUNDARY == 'password-hook':
+        config.update({
+            'GOTRUE_HOOK_PASSWORD_VERIFICATION_ATTEMPT_ENABLED': 'true',
+            'GOTRUE_HOOK_PASSWORD_VERIFICATION_ATTEMPT_URI': 'pg-functions://postgres/eb_test_guard/password_verification',
+        })
     if options.race == 're-encryption':
         key = b64(secrets.token_bytes(32)).decode()
         config.update({
@@ -208,6 +238,7 @@ UPDATE eb_test_guard.expected SET hash=(SELECT encrypted_password FROM auth.user
     sql('DROP FUNCTION eb_test_guard.pause_delayed_request() CASCADE;')
     outcome = {
         'scenario': options.race,
+        'signInBoundary': SIGN_IN_BOUNDARY,
         'resetStatus': reset_status,
         'resumedRequestStatus': delayed_status,
         'sessionsAfterRace': surviving,
@@ -230,6 +261,12 @@ UPDATE eb_test_guard.expected SET hash=(SELECT encrypted_password FROM auth.user
             outcome['resumedSessionRefreshStatus'], _ = request('POST', '/token?grant_type=refresh_token', {'refresh_token': delayed_result['refresh_token']})
         outcome['oldPasswordStatus'], _ = sign_in(passwords[5])
         safe = reset_status == 200 and surviving == 0 and outcome['resumedSessionRefreshStatus'] != 200 and outcome['oldPasswordStatus'] == 400
+        if options.race == 'sign-in':
+            outcome['resetPasswordStatus'], _ = sign_in(passwords[4])
+            safe = safe and delayed_status == 400 and outcome['resetPasswordStatus'] == 200
+    if SIGN_IN_BOUNDARY == 'password-hook':
+        outcome['passwordHookContinued'] = sql('SELECT continued FROM eb_test_guard.password_hook_observation;') == '1'
+        safe = safe and outcome['passwordHookContinued']
     outcome['safetyExpectationPassed'] = safe
     (ROOT / 'race-outcome.json').write_text(json.dumps(outcome, indent=2) + '\n')
     record('concurrent Auth request cannot undo a committed reset or retain access', safe)
