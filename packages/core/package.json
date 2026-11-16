@@ -455,6 +455,10 @@
     "./instance-member-reset-code": {
       "types": "./dist/instance-member-reset-code.d.ts",
       "default": "./dist/instance-member-reset-code.js"
+    },
+    "./instance-owner-recovery": {
+      "types": "./dist/instance-owner-recovery.d.ts",
+      "default": "./dist/instance-owner-recovery.js"
     }
   },
   "scripts": {

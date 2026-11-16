@@ -408,3 +408,5 @@ export {
   instanceMemberResetCode,
   parseInstanceMemberResetCode,
 } from "./instance-member-reset-code.js";
+
+export * from "./instance-owner-recovery.js";

@@ -8950,5 +8950,21 @@
   "scripts/browser/instance-member-reset-controls.spec.ts": {
     "kind": "test",
     "reason": "Mounted Chromium/WebKit reset controls use real SQL issuance and controlled redemption responses to verify bilingual flows, original reads, native validation, cross-tab retirement and offline shells"
+  },
+  "packages/core/src/instance-owner-recovery.ts": {
+    "kind": "pure",
+    "reason": "Strict transient management recovery requests, digest-only original intent and immutable correlated lookup/issuance results"
+  },
+  "packages/platform/src/server/instance-owner-recovery-policy.ts": {
+    "kind": "pure",
+    "reason": "Fixed Management API request descriptors and strict project/readiness/elevated-key provider validation; no authentication or mutation by shape alone"
+  },
+  "packages/core/tests/instance-owner-recovery.unit.test.ts": {
+    "kind": "test",
+    "reason": "Owner recovery request privacy, project binding, immutable historical results and exact original correlation"
+  },
+  "packages/platform/tests/instance-owner-recovery-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Management request origin/header constraints, project identity/readiness and refusal of masked or non-elevated keys"
   }
 }

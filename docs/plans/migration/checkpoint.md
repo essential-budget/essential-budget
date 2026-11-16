@@ -1,5 +1,41 @@
 # Migration session checkpoint
 
+## 07.1 owner-recovery contract verified; managed grant SQL next (2026-11-16)
+
+Based on `b4a1c507`, branch `feature/schedule-timing`. The
+[portable contract and provider policy](evidence/07.1-instance-owner-recovery-contract.md) now define
+strict transient Management requests, digest-only exact originals, immutable target-bound lookup and
+issuance results, fixed Management GET descriptors, canonical project readiness and revealed modern
+secret-key validation. Shape validation and project metadata alone establish no recovery authority.
+Network transport, actual Management authorization, managed SQL, scoped browser state and UI remain
+pending. The full flow is not yet available.
+
+All 90 focused cases, 5,005 units/322 files, 348 pure sources at per-file 100%
+statements/branches/functions/lines, 3,478 platform cases/215 files, fourteen uncached static/build
+tasks, twenty mutation smoke journeys and 67 website/Edge artifact checks pass. D1951 closes with original malformed fixture delivery
+preserved. Next unused D1952. Inventory 2,242; frontend 0.0.148, hosted 0199, local 0188 and backup
+content 3 unchanged. Evidence and relative source/coverage bindings: `.local/instance-owner-recovery/`.
+Components, mounted recovery browsers, standalone SQL/Auth, actual Management, managed and packaged
+gates were not rerun for this contract-only dependency.
+
+**Exact next implementation action:** add hosted migration 0200 for explicit `member` versus
+`management` reset-grant authority, preserving the existing grant/attempt/password transaction.
+Managed grants have no invented application actor. Service-only lookup/issue/original-read RPCs must
+select only a current active instance administrator, validate exact instance/versions/credential
+generation atomically, preserve immutable original receipts and never create accounts or roles.
+Review nullable authority fields, intent constraints, unique original keys, projections and retirement
+triggers; do not weaken ordinary administrator/member rules. The shared reservation and final Auth
+fence must require the appropriate current target role and permanently reject retired grants.
+Prove hostile application privileges, exact originals, target changes, supersession, expiry, duplicate
+attempts, rollback and commit races on disposable SQL before continuing the Management transport.
+
+The protected server must use the key actually fetched with the supplied token for narrow RPCs,
+reject redirects and wrong-project responses, and keep token/key material transient. Reuse existing
+single-dispatch redemption and supported Auth checks. Then implement scoped durable originals and
+translated guided owner recovery, followed by Personal/Shared and remaining website/PWA work.
+D1946/D1948 retain PWA follow-up; hosted validation stays deferred and GCP/desktop remain nonblocking.
+Continue immediately after the local commit. No whole acceptance row or public deployment is claimed.
+
 ## 07.1 mounted member recovery verified; management-authority recovery next (2026-11-16)
 
 Based on `d263c353`, branch `feature/schedule-timing`. The

@@ -1,5 +1,15 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [owner-recovery contract](evidence/07.1-instance-owner-recovery-contract.md) now defines transient
+Management requests, digest-only originals, exact target/instance/project correlation and immutable
+historical receipts. Server policy constructs fixed provider reads and validates canonical project
+identity and actually revealed modern elevated material; network authentication and SQL remain next.
+All 5,005 units/322 files, 348 pure sources at per-file four-metric 100%, 3,478 platform cases/215 files,
+fourteen uncached static/build tasks, twenty mutation smoke journeys and 67 website/Edge artifact
+checks pass. D1951 closes with its
+original fixture failures preserved. Inventory is 2,242; frontend 0.0.148 and schema versions are unchanged.
+07.1 remains active; no whole acceptance row advances and hosted validation remains deferred.
+
 The [mounted reset controls](evidence/07.1-instance-member-reset-controls.md) now provide translated
 administrator lookup/confirmation/code display and member reset/original recovery. Private fields
 remain transient; exact originals survive reload and storage repair sends no replacement write.

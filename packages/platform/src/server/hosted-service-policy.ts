@@ -2,16 +2,17 @@ import { timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { DomainError } from "@essential-budget/core/primitives";
 
+export const hostedServiceSecretKeySchema = z
+  .string()
+  .max(512)
+  .regex(/^sb_secret_[A-Za-z0-9_-]{20,}$/);
 const configurationSchema = z.strictObject({
   projectReference: z.string().regex(/^[a-z]{20}$/),
   publishableKey: z
     .string()
     .max(512)
     .regex(/^sb_publishable_[A-Za-z0-9_-]{20,}$/),
-  secretKey: z
-    .string()
-    .max(512)
-    .regex(/^sb_secret_[A-Za-z0-9_-]{20,}$/),
+  secretKey: hostedServiceSecretKeySchema,
   timeoutMs: z.number().int().min(1).max(10000).default(10000),
 });
 type HostedServiceConfiguration = z.infer<typeof configurationSchema>;

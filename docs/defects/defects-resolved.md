@@ -1,5 +1,22 @@
 # Resolved defects
 
+## D1951: Management key-list fixtures are expanded into table arguments
+
+Found 2026-11-16 in the first owner-recovery contract run. Eighty-five cases pass and five key-list
+refusal cases fail: the test table treats each list as an argument tuple, so the policy receives
+undefined or one row rather than the intended array. The policy correctly rejects that malformed
+shape with capability_unavailable instead of the expected denied result for a well-shaped list with
+no elevated key. Preserve `.local/instance-owner-recovery/focused-first.log`,
+`provider-cases-original.ts` and `contract-cases-original.ts`. Wrap array-valued fixtures in named
+objects so each complete list reaches the policy; apply the same correction to other single-value
+array cases. Preserve both malformed-response and missing-authority expectations, then rerun focused
+and per-file coverage gates without changing production validation.
+
+Resolved 2026-11-16: array-valued single-input fixtures are wrapped in named objects, including the
+portable contract's empty-array input. All 90 focused cases, 5,005 units/322 files and fourteen uncached
+static/build tasks pass. All 348 pure sources achieve per-file 100% statements, branches, functions
+and lines. Production policy and refusal expectations are unchanged; original evidence is retained.
+
 ## D1950: New reset dialogs omit the shared form inset
 
 Found 2026-11-16 in actual wide English and narrow Spanish screenshots. The new member/code dialogs

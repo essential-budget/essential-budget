@@ -1,5 +1,12 @@
 # Engineering inventory
 
+Owner recovery adds four classified policy/schema/test sources, bringing ownership to **2,242**.
+All **348 pure files** achieve per-file **100% statements/branches/functions/lines** in the actual
+**5,005-unit/322-file** run. All **3,478 platform cases/215 files** and fourteen uncached static/build
+tasks pass. The existing hosted secret-key validator is shared without changing its rules. No new
+dependency, coverage exclusion or threshold change. See the
+[contract evidence](../plans/migration/evidence/07.1-instance-owner-recovery-contract.md).
+
 Mounted recovery adds twelve classified component, fixture, test and portable-policy sources,
 bringing ownership to **2,238**. The code parser and complete catalogs join the actual measured
 **346 pure files**, all at per-file **100% statements/branches/functions/lines** in **4,915 units/320
