@@ -9046,5 +9046,33 @@
   "packages/platform/tests/instance-owner-recovery-session.integration.test.ts": {
     "kind": "test",
     "reason": "Owner grant state verifies exact dispatch persistence, history-only reload, fresh authority, private material, storage repair, cancellation, reentrancy and retirement"
+  },
+  "packages/platform/src/instance-owner-recovery-lookup-session.ts": {
+    "kind": "effect",
+    "reason": "Transient current-project Management lookup selection with exact correlation, secret-free state, supersession and caller/lifetime retirement"
+  },
+  "packages/platform/src/browser-instance-owner-recovery-view.ts": {
+    "kind": "effect",
+    "reason": "Shared current owner selection and grant view, lifecycle cancellation and selection-bound issuance without an application actor"
+  },
+  "packages/platform/src/browser-instance-owner-recovery.ts": {
+    "kind": "effect",
+    "reason": "Lazy selected-connection owner recovery composition that retires private views on Auth identity changes while preserving connection history"
+  },
+  "packages/platform/tests/instance-owner-recovery-lookup-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Owner lookup privacy, fresh proof, correlation, nonselection states, superseded reads, scheduling and reentrant cancellation"
+  },
+  "packages/platform/tests/browser-instance-owner-recovery.integration.test.ts": {
+    "kind": "test",
+    "reason": "Owner view and browser-session integration verify signed-out access, current selection, preserved history, account/connection retirement, storage failures and late issuance"
+  },
+  "packages/platform/probes/owner-recovery-browser.ts": {
+    "kind": "fixture",
+    "reason": "Test-only browser entry for actual Storage/fetch/session composition and controlled Auth identity transitions"
+  },
+  "scripts/browser/instance-owner-recovery-browser.spec.ts": {
+    "kind": "test",
+    "reason": "Native Chromium/WebKit owner recovery history, exact original reads, transient material retirement, cross-tab clearing, local receipt repair and connection isolation"
   }
 }

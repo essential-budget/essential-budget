@@ -3,7 +3,8 @@
 Status: the portable request, original intent, lookup result, issuance receipt, server provider
 policy, hosted grant SQL and protected Management handler are implemented and locally verified.
 Actual local Auth-service proof, portable state, durable originals, browser transport and grant
-operation ownership now pass. Lookup/browser-session composition and guided controls remain dependent work.
+operation ownership, current lookup and selected browser-session composition now pass. Guided controls
+remain dependent work.
 Synthetic provider tests do not establish an actual Management request or deployed recovery capability.
 Hosted validation remains deferred.
 
@@ -183,8 +184,33 @@ material within its original server interval; it does not assert current server 
 Close invalidates the view epoch before aborting and clearing material. Disposal also retires parent
 and event subscriptions. Cancelled dispatched writes remain uncertain; late results, concurrent
 gestures and reentrant callbacks cannot revive a retired operation. Ordinary credential denial permits
-newly supplied Management authority. The later browser composition must supply current lookup selection
-and retire this owner when the selected connection/account changes, while allowing signed-out recovery.
+newly supplied Management authority. The browser composition below supplies current lookup selection
+and retires this owner when the selected connection/account changes, while allowing signed-out recovery.
+
+## Current selection and browser lifetime
+
+`createInstanceOwnerRecoveryLookupSession` owns a transient current-project selection. Each deliberate
+lookup captures its own supplied credentials, validates command/project, supersedes older work and
+matches the returned project/request/email before publishing. Found, missing, ambiguous and ineligible
+results remain distinct. Invalid input clears the old selection. Public state contains no request or
+Management credential; errors have strict sanitized shapes. A new lookup never reuses an earlier
+credential's result, including a same-email retry. Caller, parent, close and disposal invalidate epochs
+before aborting, including uncooperative reads/schedulers and reentrant notifications.
+
+`createBrowserInstanceOwnerRecoveryView` composes this selection with grant operations and the real
+journal. Issuance can use only its current ready eligible selection. A replacement lookup first clears
+old transient grant material and pending work, without deleting durable history. Original reads and
+receipt storage repair remain separate explicit operations. Closing clears both selection and private
+material; final disposal removes subscriptions and prevents reentry.
+
+The selected browser session exposes lazy `ownerRecovery()` access when mutation storage is available.
+Stable signed-out identity is sufficient; no application credential is read or transmitted. Account
+or session replacement, unknown/failed Auth inspection, sign-out, disconnect, selection replacement,
+final disposal and failed cross-tab Auth storage inspection retire private views and pending work.
+A stable refresh retains the view. Management history remains scoped to project/connection across Auth
+identities, and a different remembered connection cannot see it. This history conveys no authority;
+every network operation still requires newly supplied proof. A lost dispatched issuance remains an
+exact original for read-only recovery, and late replies cannot repopulate a retired view.
 
 ## Remaining effects and controls
 

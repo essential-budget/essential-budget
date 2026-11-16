@@ -1,5 +1,11 @@
 # Engineering inventory
 
+Owner browser composition adds seven classified effect/test/fixture sources, bringing ownership to
+**2,269**. All **43 focused cases**, **3,696 platform cases/221 files**, twelve actual Chromium/WebKit
+composition controls and fourteen uncached static/build tasks pass. All **350 pure hashes** retain the
+actual **5,127-unit/324-file** per-file four-metric 100% binding. No dependency, exclusion, threshold,
+schema or frontend version changes. See the [composition evidence](../plans/migration/evidence/07.1-instance-owner-recovery-browser.md).
+
 Owner grant state adds two classified effect/test sources, bringing ownership to **2,262**.
 All **48 focused cases**, **3,653 platform cases/219 files** and fourteen uncached static/build tasks
 pass. The stored-record deletion control preserves its original failure and verified correction;

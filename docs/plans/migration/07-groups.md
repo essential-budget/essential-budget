@@ -1,5 +1,14 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [owner browser composition](evidence/07.1-instance-owner-recovery-browser.md) now owns current
+credential-free selection and lazy signed-out recovery. New lookup, account/session replacement,
+sign-out, disconnect and failed identity inspection retire private material while preserving exact
+connection history. All 43 focused cases, 3,696 platform cases/221 files, twelve Chromium/WebKit cases
+and fourteen uncached static/build tasks pass. D1965/D1966 close with original fixture evidence;
+D1946/D1948/D1963 remain lifecycle follow-up. All 350 pure hashes retain the actual 5,127-unit four-metric
+100% binding. Guided translated controls are next, followed by Personal/Shared and remaining website/PWA.
+Hosted validation remains deferred; no whole acceptance row advances. Continue after the local commit.
+
 The [owner grant state](evidence/07.1-instance-owner-recovery-session.md) now persists exact originals
 before dispatch, keeps restored history read-only and repairs unsaved receipts through storage alone.
 Transient authority/material stay outside snapshots; close, cancellation and retirement suppress late

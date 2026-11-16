@@ -1,5 +1,30 @@
 # Resolved defects
 
+## D1966: Owner lookup scheduler mock loses its generic return type
+
+Found by the first browser-composition type gate on 2026-11-16. The generic Vitest
+mock of `ReadBatches.run` collapses its result to `Promise<unknown>`, which cannot
+satisfy the existing `Promise<T>` contract. Preserve `types.log` and
+`original-lookup.integration.test.ts` under `.local/instance-owner-recovery-browser/`.
+Use a genuinely generic fixture method plus a separate invocation spy, retaining
+the uncooperative first scheduler and replacement-read assertions. Do not broaden
+types, suppress checks or change the production scheduler. Recheck before closure.
+
+Resolution: The scheduler fixture now implements the generic method directly and uses a separate invocation spy. All 43 focused cases, platform/root types and fourteen uncached static/build tasks pass. The full 3,696-case platform suite passes on the corrected fixture. Production scheduler behavior, types and deadlines remain unchanged.
+
+## D1965: Owner lookup denial fixture supplies an invalid diagnostic shape
+
+Found by the first browser-composition focused run on 2026-11-16: 42 cases pass and
+one fails. The fixture adds private parameters to the strict empty-parameter error
+contract, then expects the malformed object to retain its `denied` classification.
+The implementation correctly falls back to sanitized `retry_later`. Preserve
+`focused.log` and the original test under `.local/instance-owner-recovery-browser/`.
+Exercise valid denial and fresh credentials separately, and retain the malformed
+private-diagnostic refusal as an explicit fallback/privacy assertion. Production
+handling and the strict error schema remain unchanged. Recheck before closure.
+
+Resolution: Valid denial now has its own assertion followed by a successful request with replacement credentials. Malformed private diagnostics independently assert sanitized retry_later with no credential leakage. All 43 focused and 3,696 full platform cases pass. No production error handling or strict schema changed.
+
 ## D1964: Owner grant state exports a type before any consumer needs it
 
 Found by the first complete state static gate on 2026-11-16. The unused-export check rejects

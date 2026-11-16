@@ -1,5 +1,45 @@
 # Migration session checkpoint
 
+## 07.1 owner browser composition verified; guided controls next (2026-11-16)
+
+Based on `98a49080`, branch `feature/schedule-timing`. The
+[browser composition](evidence/07.1-instance-owner-recovery-browser.md) binds one transient current-project
+lookup to grant operations. Each deliberate lookup validates and captures new credentials, supersedes
+older work, correlates results and keeps private requests out of snapshots. Only current eligible
+selection can issue. Lookup replacement clears old grant material. The selected browser session exposes
+lazy signed-out recovery with connection-scoped durable history. Account/session replacement, unknown
+or failed identity inspection, sign-out, disconnect, selection replacement, disposal and failed cross-tab
+Auth inspection retire old views. Late dispatched writes remain uncertain, recoverable only by exact
+original read with fresh proof. Receipt repair remains storage-only.
+
+All 43 focused cases, 3,696 platform cases/221 files, twelve actual Chromium/WebKit composition cases
+and fourteen uncached static/build tasks pass. D1965/D1966 close with original fixture failures preserved;
+next unused D1967. All 350 pure hashes retain the actual 5,127-unit/324-file four-metric 100% binding.
+Inventory 2,269; frontend 0.0.148, hosted 0200, local 0188, backup content 3 unchanged. Evidence under
+`.local/instance-owner-recovery-browser/`. Units, standalone SQL, components, mounted recovery browsers,
+actual Auth/Management, managed deployment and packaged desktop were not rerun. Native tests use real
+Storage/fetch/session effects with controlled service replies; no live Management claim.
+All twenty mutation smoke journeys and 68 website/Edge artifact checks pass. Final formatting/source/
+privacy/link/ID/coverage-binding review passes with owned resources removed.
+
+**Exact next implementation action:** mount owner recovery on a signed-out-capable selected-connection
+route using the existing member recovery page/lifetime pattern. Add complete English/Spanish lookup,
+current eligible target, explicit confirmation and exact-history controls. Credential fields remain
+local to the active form/modal and clear on dispatch/close/retirement. Every network read/issue takes
+newly supplied Management proof. Storage repair is a separate local action and needs no proof. Reuse
+StandardModalLayout, useApiRequest, retained sharing/reset styling, existing temporary-code encoding
+and redemption. Show selected project and explain required Management access without implying a project
+metadata read proves authority. Reuse the code dialog through a narrow material-access contract instead
+of duplicating code generation. Add meaningful component and mounted Chromium/WebKit tests, including
+late responses, navigation, invalid inputs, denial/replacement credentials and uncertainty. Advance the
+frontend version for shipped UI and preserve all recovery/mutation smoke gates.
+
+Form guidance has been reviewed for semantic POST forms, labels/help, native constraints, validation
+only after interaction, focused localized errors and private input lifetime. Continue Personal/Shared
+and remaining website/PWA immediately after this slice. Revisit D1946/D1948/D1963 in lifecycle checks.
+Hosted validation stays deferred; GCP/desktop are nonblocking. No whole acceptance row advances. Finish
+dependency builds before tests importing their outputs and keep heavy test graphs sequential.
+
 ## 07.1 owner grant state verified; lookup/browser composition next (2026-11-16)
 
 Based on `0c529bdb`, branch `feature/schedule-timing`. The

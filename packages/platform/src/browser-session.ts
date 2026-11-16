@@ -1,4 +1,8 @@
 import {
+  createBrowserInstanceOwnerRecovery,
+  type BrowserInstanceOwnerRecovery,
+} from "./browser-instance-owner-recovery.js";
+import {
   createBrowserInstanceAdmission,
   type BrowserInstanceAdmission,
 } from "./browser-instance-admission.js";
@@ -217,6 +221,7 @@ export function createBrowserSession(
   let instanceMemberResets: BrowserInstanceMemberReset | undefined;
   let instanceAdmission: BrowserInstanceAdmission | undefined;
   let memberResetRedemption: BrowserInstanceMemberResetRedemption | undefined;
+  let ownerRecovery: BrowserInstanceOwnerRecovery | undefined;
   let budgetSharing: BudgetSharingSession | undefined;
   let budgetNavigation: BudgetNavigationSession | undefined;
   let timezone: TimezoneSession | undefined;
@@ -303,6 +308,7 @@ export function createBrowserSession(
     scope.clear();
   }
   function clearSelection() {
+    retireOwnerRecovery();
     retireMemberResetRedemption();
     retireAdmission();
     unsubscribeAuth();
@@ -316,6 +322,11 @@ export function createBrowserSession(
   function retireAdmission() {
     const previous = instanceAdmission;
     instanceAdmission = undefined;
+    previous?.dispose();
+  }
+  function retireOwnerRecovery() {
+    const previous = ownerRecovery;
+    ownerRecovery = undefined;
     previous?.dispose();
   }
   function retireMemberResetRedemption() {
@@ -340,6 +351,14 @@ export function createBrowserSession(
     publish({ status: "checking-auth", connection });
     const currentAuth = createHostedAuth(connection, effects);
     auth = currentAuth;
+    if (effects.mutationStorage)
+      ownerRecovery = createBrowserInstanceOwnerRecovery({
+        connection,
+        storage: effects.mutationStorage,
+        auth: currentAuth,
+        fetch: effects.fetch.bind(effects),
+        readBatches,
+      });
     if (effects.mutationStorage)
       memberResetRedemption = createBrowserInstanceMemberResetRedemption({
         connection,
@@ -1244,6 +1263,7 @@ export function createBrowserSession(
       return Promise.reject(error);
     }
     const connection = selection;
+    retireOwnerRecovery();
     retireMemberResetRedemption();
     retireAdmission();
     clearData();
@@ -1274,6 +1294,7 @@ export function createBrowserSession(
       if (effects.storage.getItem(selectedKey) === null)
         void signOut().catch(() => {});
     } catch {
+      retireOwnerRecovery();
       retireMemberResetRedemption();
       clearData();
       publish({
@@ -1304,6 +1325,11 @@ export function createBrowserSession(
       await activeAuth().signIn(input);
     },
     signOut,
+    ownerRecovery() {
+      activeAuth();
+      if (!ownerRecovery) throw platformError("retry_later");
+      return ownerRecovery.current();
+    },
     memberReset() {
       activeAuth();
       if (!memberResetRedemption) throw platformError("retry_later");
