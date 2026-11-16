@@ -1,5 +1,45 @@
 # Migration session checkpoint
 
+## 07.1 protected Management handler verified; actual Auth owner proof next (2026-11-16)
+
+Based on `40f265ec`, branch `feature/schedule-timing`. The
+[protected handler](evidence/07.1-instance-owner-recovery-handler.md) now captures public project
+configuration only and proves fresh supplied Management authority for each lookup, issue or original
+read. The fixed project read must return the canonical healthy reference; revealed modern secret
+material must then authenticate the narrow service RPC. No deployment secret is configured or read.
+Redirects, wrong final URLs, malformed required fields, body bounds, deadlines and private diagnostics
+are controlled. Cancelled/lost issuance remains uncertain and never retries automatically. Original
+reads are read-only and require current proof again. The existing handler remains the password writer.
+
+All 77 focused policy units, 46 handler integrations, 5,046 units/322 files, 348 pure sources at per-file
+100% statements/branches/functions/lines, 3,524 platform cases/216 files, fourteen uncached static/build
+tasks, twenty mutation smoke journeys and 68 website/Edge artifact checks pass. D1955-D1957 close
+with original failures preserved.
+D1958 remains source-only; next unused D1959. Inventory 2,247; frontend 0.0.148, hosted 0200, local 0188
+and backup content 3 unchanged. Evidence/bindings: `.local/instance-owner-recovery-handler/`.
+Standalone SQL, components, mounted recovery browsers, actual Auth/Management, managed deployment
+and packaged desktop checks were not rerun. Provider/RPC responses are synthetic; no live provider pass
+or public deployment is claimed. Keep dependency builds before tests importing their outputs.
+
+**Exact next implementation action:** extend the actual local Auth application probe with explicit
+member versus Management grant preparation, preserving the shared reservation/password/finalization
+path. `packages/feasibility/probes/auth_reset_product.py` currently asserts the stale hardcoded 0199
+migration tail after installing the current manifest (D1958). Derive the expected tail from the same
+verified manifest used to build the transaction, then add managed-grant preparation for an already
+active administrator with service-only issuance and no prior issuer application session. Add an
+explicit product-authority argument with invalid combinations rejected before resource creation.
+Keep the existing member scenario and all credential/session/race controls. Bind the selected authority
+in private result metadata. Prove actual nonce rejection, one committed reset, prior-session retirement,
+old/new password behavior, stale self-update refusal, original-only recovery, maintenance and durable
+refusal; exercise the relevant existing concurrency modes for the managed authority. Preserve the
+known refresh deadlock/rollback limitation and deferred managed-runtime evidence.
+
+Then implement selected-project durable originals and guided English/Spanish owner controls using
+transient Management entry, exact historical recovery, existing reset code and redemption ownership.
+Continue Personal/Shared and remaining website/PWA work. D1946/D1948 retain PWA follow-up. Hosted
+validation stays deferred; GCP and desktop are nonblocking. Continue immediately after the local commit;
+no whole acceptance row advances.
+
 ## 07.1 managed reset grants verified; protected Management transport next (2026-11-16)
 
 Based on `fa3b464e`, branch `feature/schedule-timing`. The

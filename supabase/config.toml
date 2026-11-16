@@ -27,3 +27,7 @@ entrypoint = "../packages/platform/edge/dist/instance-invitation-email.js"
 [functions.instance-member-reset]
 verify_jwt = false
 entrypoint = "../packages/platform/edge/dist/instance-member-reset.js"
+
+[functions.instance-owner-recovery]
+verify_jwt = false
+entrypoint = "../packages/platform/edge/dist/instance-owner-recovery.js"

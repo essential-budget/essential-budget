@@ -1,5 +1,47 @@
 # Resolved defects
 
+## D1957: Bodyless handler fixtures explicitly assign an unsupported undefined body
+
+Found 2026-11-16 in the next owner-recovery static graph. Eleven tasks pass, but the GET and OPTIONS
+fixtures pass `body: undefined` to RequestInit under exact optional-property checking. Preserve
+`.local/instance-owner-recovery-handler/static-final.log` and `handler-cases-original.ts`. Construct
+these bodyless native requests without a body property; retain method/preflight assertions and the
+strict compiler settings, then rerun verification. Production request parsing is unchanged.
+
+Resolved 2026-11-16: all fourteen uncached static/build tasks, 77 focused policy units, 46 handler
+integrations, 5,046 units/322 files and 3,524 platform cases/216 files pass. All 348 pure sources meet
+per-file 100% statements, branches, functions and lines. The original failed graph and source remain
+preserved; no compiler setting, unused-code check, assertion or deadline was weakened.
+
+## D1956: Owner recovery Edge entry is missing from executable roots
+
+Found 2026-11-16 after correcting the handler response type. The next static graph passes nine tasks
+but unused-code analysis reports the new Edge registration as unreferenced. The bundle builder and
+function configuration include it, but the explicit executable-root inventory does not. Preserve
+`.local/instance-owner-recovery-handler/static-corrected.log` and `knip-original.json`. Add the actual
+Edge entry to the existing platform root list, without excluding files or disabling unused checks,
+then rerun the full build and behavioral verification.
+
+Resolved 2026-11-16: all fourteen uncached static/build tasks, 77 focused policy units, 46 handler
+integrations, 5,046 units/322 files and 3,524 platform cases/216 files pass. All 348 pure sources meet
+per-file 100% statements, branches, functions and lines. The original failed graph and source remain
+preserved; no compiler setting, unused-code check, assertion or deadline was weakened.
+
+## D1955: Management response cleanup variable prevents safe type narrowing
+
+Found 2026-11-16 in the first owner-recovery handler static graph. The response is assigned through a
+generic interruptible await to an optional cleanup variable; TypeScript still treats it as possibly
+undefined at validation and body reading. Four tasks pass before the graph fails. Preserve
+`.local/instance-owner-recovery-handler/static-first.log` and `handler-original.ts`. Capture the awaited
+response in its own inferred constant and retain a separate optional reference for finally cleanup,
+then rerun the complete build before any tests import its outputs. Do not use casts or non-null
+assertions to bypass the check.
+
+Resolved 2026-11-16: all fourteen uncached static/build tasks, 77 focused policy units, 46 handler
+integrations, 5,046 units/322 files and 3,524 platform cases/216 files pass. All 348 pure sources meet
+per-file 100% statements, branches, functions and lines. The original failed graph and source remain
+preserved; no compiler setting, unused-code check, assertion or deadline was weakened.
+
 ## D1954: Overlapping static build removes imports needed by the SQL regression graph
 
 Found 2026-11-16 while the first owner-recovery regression graph is still running. The overlapping

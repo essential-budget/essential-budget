@@ -1,9 +1,10 @@
 # Instance owner recovery
 
 Status: the portable request, original intent, lookup result, issuance receipt, server provider
-policy and hosted grant SQL are implemented. The Management transport, browser state and guided
-controls remain dependent work. This contract does not establish a deployed recovery capability or a passing
-Management-service request. Hosted validation remains deferred.
+policy, hosted grant SQL and protected Management handler are implemented and locally verified.
+Browser state, guided controls and actual Auth-service proof for managed grants remain dependent work.
+Synthetic provider tests do not establish an actual Management request or deployed recovery capability.
+Hosted validation remains deferred.
 
 ## Separate recovery authority
 
@@ -58,8 +59,37 @@ narrow service-only recovery RPC. A metadata read or claimed token scope is insu
 service credential cannot substitute for this proof. The transport must reject redirects, bound
 response bodies and deadlines, suppress private provider diagnostics, and keep all credentials out of
 browser replies, persistent storage and logs. It must expose structured parameters, never arbitrary
-SQL or an arbitrary outbound URL. These effect requirements remain pending until implemented and
-tested; the pure request descriptor cannot enforce network behavior by itself.
+SQL or an arbitrary outbound URL. The protected handler below now enforces these effect boundaries. Synthetic responses verify its
+behavior; they do not substitute for actual provider or managed-deployment evidence.
+
+## Protected request handler
+
+`createInstanceOwnerRecoveryHandler` captures only the configured project, public key and bounded
+timeout. Its Edge entry does not read deployment secret-key environment variables, and its strict
+configuration rejects a supplied deployment secret. Every deliberate lookup, issue or original read
+validates the selected project before dispatch, then reads canonical healthy project metadata and
+revealed modern secret material through the fixed Management origin. No Management proof is cached.
+The key returned by that operation alone authenticates the narrow service RPC. Incoming application
+Authorization headers confer no Management authority.
+
+The request body is bounded to 16 KiB, provider replies to 64 KiB and RPC replies to 16 KiB. One overall
+deadline bounds the operation. Outbound reads refuse redirects, wrong final URLs and unexpected media
+or malformed required fields; failed permissions, masked keys or invalid project identity prevent SQL.
+Input/provider byte views are cleared after parsing, and cancellation releases response readers and
+late response bodies. Public replies contain only strictly validated, exactly correlated results or
+sanitized error codes, with no-store headers. Unknown and malformed effect exceptions cannot echo
+credentials or provider diagnostics.
+
+Issuance dispatches one structured RPC and makes no Auth password request. A lost, cancelled or
+malformed write reply remains uncertain; the handler does not issue again automatically. A later
+original read proves newly supplied Management authority, reconstructs the exact digest-only issue
+intent and calls only the read RPC. Absence writes nothing. Read transport failures remain retryable
+or cancelled rather than implying mutation uncertainty. A known historical receipt remains historical
+and requires the separate temporary-code redemption flow before a password can change.
+
+The hosted function is registered as `instance-owner-recovery` without gateway JWT enforcement so
+recovery can start without an application session. Its own Management proof and service-only SQL
+remain mandatory. Local registration, build and synthetic effect tests are not a public deployment.
 
 ## Hosted grant authority
 
@@ -95,10 +125,10 @@ implementation. Management issuance neither writes a password nor issues an appl
 
 ## Remaining effects and controls
 
-The protected Management transport must prove live authority for every lookup, issue and original read,
-using the actually fetched project key for the service RPC. Database service privileges cannot establish
-how a remote caller obtained that key; the server boundary owns that proof. Provider authentication and
-actual local Auth-service execution for managed grants still require their dependent verification.
+The protected Management transport implements live proof for every lookup, issue and original read.
+Database service privileges alone cannot establish how a remote caller obtained its key; the server
+boundary owns that proof. Actual provider authentication remains deferred, and actual local Auth-service
+execution for managed grants is the next verification dependency.
 
 Reuse the existing single-dispatch reset handler, temporary code and redemption ownership. A temporary
 reset code remains transient; the durable journal stores only exact digest intent and validated

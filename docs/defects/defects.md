@@ -1,5 +1,16 @@
 # Open defects
 
+## D1958: Actual Auth application probe still pins the prior migration tail
+
+Found by source inspection on 2026-11-16 while preparing actual Auth proof for managed grants.
+`packages/feasibility/probes/auth_reset_product.py` installs the current checksum-verified manifest but
+asserts that the last installed migration is `0199_instance_member_reset_service`; the approved
+manifest now ends at `0200_instance_owner_recovery`. The probe has not been rerun here, so this is a
+source candidate, not a new runtime failure. Revisit with the immediately following actual Auth
+managed-grant slice: derive the expected tail from the verified manifest and add explicit Management
+authority preparation while preserving the existing member and concurrency controls. Do not infer
+that changing this expectation establishes Auth compatibility or a managed deployment pass.
+
 ## D1948: Mounted reset fixture proceeds before sign-out navigation and route transition finish
 
 Found 2026-11-16 in the first mounted browser run. Both lost-reply reload cases reach the sign-in

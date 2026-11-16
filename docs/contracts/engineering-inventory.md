@@ -1,5 +1,12 @@
 # Engineering inventory
 
+The protected Management handler adds three classified effect/test sources, bringing ownership to
+**2,247**. Its expanded provider/configuration/result policy is measured in **5,046 units/322 files**;
+all **348 pure sources** achieve per-file **100% statements/branches/functions/lines**. All **3,524
+platform cases/216 files**, including 46 new handler controls, and fourteen uncached static/build tasks
+pass. The new Edge bundle has an explicit executable root and function entry. No dependency, exclusion
+or threshold changes. See the [handler evidence](../plans/migration/evidence/07.1-instance-owner-recovery-handler.md).
+
 Owner-recovery SQL adds one effect migration and one test source, bringing ownership to **2,244**.
 All **443 distinct SQL cases/twelve suites**, including 90 owner cases, and fourteen uncached
 static/build tasks pass. Five new routine signatures and nullable grant actor fields reconcile in the

@@ -1,5 +1,16 @@
 # Website and PWA execution track
 
+The [protected owner-recovery handler](evidence/07.1-instance-owner-recovery-handler.md) now verifies
+fresh Management project/key proof for each lookup, issue and exact original read. It configures no
+deployment secret, uses only the fetched key for narrow RPCs, bounds bodies/deadlines and preserves
+uncertain writes without automatic reissue. All 5,046 units/322 files, 348 pure sources at per-file
+four-metric 100%, 3,524 platform cases/216 files, fourteen uncached static/build tasks and 68 website/Edge
+artifact checks and twenty mutation smoke journeys pass. The 46 new handler controls use synthetic
+provider/RPC responses. D1955-D1957
+close; D1958 retains the stale Auth-probe schema expectation for the next slice. Inventory is 2,247;
+versions are unchanged. Actual local Auth proof, scoped state and guided UI are next. 07.1 remains
+active; hosted validation stays deferred and no whole acceptance row advances.
+
 The [owner-recovery SQL](evidence/07.1-instance-owner-recovery-sql.md) now adds explicit Management
 reset grants and service-only lookup/issue/original-read RPCs. Managed grants have no app actor and
 reuse the existing attempt and atomic password/session fence; ordinary member rules remain intact.

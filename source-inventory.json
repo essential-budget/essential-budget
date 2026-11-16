@@ -8974,5 +8974,17 @@
   "supabase/migrations/0200_instance_owner_recovery.sql": {
     "kind": "effect",
     "reason": "Hosted service-only owner lookup and original grant issuance with explicit Management authority, strict private grant constraints and shared atomic credential fence"
+  },
+  "packages/platform/src/server/instance-owner-recovery-handler.ts": {
+    "kind": "effect",
+    "reason": "Transient current Management project/key proof, bounded credential-bearing reads and structured service-only recovery RPC dispatch"
+  },
+  "packages/platform/src/server/edge/instance-owner-recovery.ts": {
+    "kind": "effect",
+    "reason": "Protected owner recovery Edge registration using only configured public project settings; elevated key must be supplied by live Management proof"
+  },
+  "packages/platform/tests/instance-owner-recovery-handler.integration.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic Management and RPC boundaries verify current proof, credential separation, exact originals, provider refusal, cancellation, body bounds and uncertain writes"
   }
 }
