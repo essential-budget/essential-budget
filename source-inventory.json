@@ -8666,5 +8666,9 @@
   "packages/platform/tests/instance-member-lookup-session.integration.test.ts": {
     "kind": "test",
     "reason": "Scoped lookup state, immutable selection, effect capture, replacement, retirement, reentrant publication and cancellation controls."
+  },
+  "packages/feasibility/probes/auth-reset.py": {
+    "kind": "fixture",
+    "reason": "Nonproduction digest-bound local Auth/PostgreSQL runtime probe for password updates, session retirement, deferred transaction rollback and stale reset rejection; isolated synthetic resources only."
   }
 }

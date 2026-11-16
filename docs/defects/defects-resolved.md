@@ -1,5 +1,27 @@
 # Resolved defects
 
+## D1896: Local Auth reset probe lacks startup roles and usable loopback routing
+
+Found 2026-11-15 while binding the released Auth password-update contract. The first
+disposable probe reads an empty published-port list before checking service readiness.
+The diagnostic run establishes that Auth exits during its own migrations because the
+synthetic cluster lacks the expected `postgres` role. After adding the synthetic roles,
+Auth stays running, but the internal Docker network does not publish the requested
+loopback port. The bounded controller is interrupted and its owned resources are removed.
+These are probe failures, not product or managed-service evidence. Preserve the three
+original scripts/logs under `.local/instance-member-reset-auth/`. Check actual service
+readiness, use a dedicated loopback-bound test network and verify cleanup before claiming
+the local runtime contract. No hosted account or credentials are used.
+
+The fourth attempt reaches healthy Auth but account creation fails because the fixture role lacks
+the expected Auth search path. The fifth reaches nine passing runtime checks, then its synthetic
+trigger setup fails on a stray SQL prefix. Both original scripts and service/SQL diagnostics are
+retained. After fixing only fixture setup, the sixth private run and two public uncached task runs
+pass all 17 checks, including rollback, replay refusal and owned-resource cleanup. The public runner
+uses bounded readiness, a dedicated network with Auth bound only to loopback, explicit synthetic roles
+and search path, immutable images, disabled HTTP proxies/redirects and safe per-run receipts. This
+resolves the reproduced fixture failures; no managed or production reset proof is inferred.
+
 ## D1895: Lookup completion cleanup can return a retired selection
 
 Found 2026-11-15 in source review of the new lookup owner. After a successful

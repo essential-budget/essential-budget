@@ -1,5 +1,36 @@
 # Migration session checkpoint
 
+## 07.1 resumed; Auth reset transaction seam locally verified (2026-11-15)
+
+Based on `ba8db186`, branch `feature/schedule-timing`. The developer explicitly resumed implementation,
+ending the prior pause. The [Auth boundary dependency](evidence/07.1-instance-member-reset-auth.md)
+passes 17 actual local Auth/PostgreSQL checks and six static/build tasks. Formatting passes.
+Inventory is 2,168; no pure-production file or coverage scope changes. Frontend 0.0.147, hosted 0194,
+local 0188 and backup content 3 remain unchanged. D1896 closes with five original fixture failures
+retained; D1822/D1833/D1856/D1889/D1891 are unchanged. Next unused: D1897. Hosted validation remains
+explicitly deferred pending secure credential refresh. Source and local runtime are not managed proof.
+
+**Exact next action:** finish final documentation/privacy/link/source review and local commit for
+this prerequisite, then implement the portable strict member-reset issuance/redemption/original-result
+contracts and the protected SQL protocol described in `docs/contracts/instance-member-reset-auth.md`.
+Use private credential generations, current actor/target identity and authority, lifecycle/version/expiry
+checks, one-attempt dispatch and a deferred same-transaction Auth fence. Bind protected markers to
+exactly one password mutation, consume the original and commit its receipt atomically, and reject
+replayed or delayed old changes. Original-result recovery must never repeat a credential write.
+Keep admission incapable of updating existing passwords. Test production SQL/handler races and the
+actual runtime before exposing controls; the small prototype is not production authorization.
+
+Temporary recovery material is a proposed 30-minute, digest-only, single-use capability for choosing
+a replacement password, with no ordinary Auth session or financial access. Management-authority owner
+recovery remains independent of email, original browser session and original computer. The published
+probe accepts no hosted credentials or existing resources and verifies removal of its owned local
+containers/network. Private original evidence: `.local/instance-member-reset-auth/`; reproducible safe
+receipts: `.local/instance-member-reset-auth-runtime/`.
+
+Continue directly after the verified commit. Then complete member reset, owner recovery, Personal/Shared
+and remaining website/PWA dependencies. Retain encrypted backups after live budget deletion. GCP and
+deferred desktop validation remain nonblocking. Phase 07.1 and broader acceptance remain incomplete.
+
 ## 07.1 scoped member lookup verified; implementation paused (2026-11-15)
 
 Based on `635c04b6`, branch `feature/schedule-timing`. The [platform lookup dependency](evidence/07.1-instance-member-lookup-platform.md)

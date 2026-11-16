@@ -5,6 +5,12 @@ locally verified. Protected temporary credentials, reset execution/recovery and 
 The [identity contract](identity-bootstrap.md#separate-ownership-and-lifecycle-rules) keeps member
 reset separate from management-authority recovery of the instance owner. Email is optional.
 
+The [bound Auth transaction contract](instance-member-reset-auth.md) now records released source,
+an actual local Auth runtime and a repeatable 17-check transaction probe. It establishes a deferred
+commit seam for password/session rollback and stale-original rejection. The production authority,
+expiry, generation and recovery protocol still must be implemented before any reset control is mounted.
+This local proof does not establish managed compatibility; hosted validation remains deferred.
+
 ## Current administrator target lookup
 
 Hosted migration 0194 adds `fn_instance_member_lookup(jsonb)`, executable only by `authenticated`.

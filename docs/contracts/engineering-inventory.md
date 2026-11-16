@@ -1,5 +1,14 @@
 # Engineering inventory
 
+## Member reset Auth runtime prerequisite in 07.1
+
+One nonproduction Python fixture advances source ownership to 2,168. The uncached `probe:auth-reset`
+root/workspace task exercises digest-bound local Auth and the existing PostgreSQL fixture image with
+synthetic data and owned cleanup. It adds no application dependency, pure production file or coverage
+exclusion; 338 pure files remain in scope. Six static/build tasks and the 17-check runtime probe pass.
+Source/runtime bindings, failed fixture attempts and pending production checks are in the
+[executed evidence](../plans/migration/evidence/07.1-instance-member-reset-auth.md).
+
 ## Scoped member lookup in 07.1
 
 Four appended classifications advance source ownership from 2,163 to 2,167: the effectful scoped

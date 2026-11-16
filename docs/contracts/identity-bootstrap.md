@@ -1,5 +1,13 @@
 # Identity, ownership and bootstrap
 
+## Bound member reset Auth prerequisite in 07.1
+
+Released Auth source and an immutable local runtime establish password/session transaction ordering,
+deferred rollback and stale-original rejection through a repeatable 17-check probe. The
+[Auth transaction contract](instance-member-reset-auth.md) records the exact evidence and required
+production authority/expiry/generation/recovery protocol. No reset endpoint or controls are exposed,
+and managed validation remains deferred.
+
 ## Scoped member recovery selection in 07.1
 
 Authenticated DataAdapter lookup and `createInstanceMemberLookupSession` now bind selection to one

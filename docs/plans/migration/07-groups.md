@@ -1,5 +1,17 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [member reset Auth boundary](evidence/07.1-instance-member-reset-auth.md) now binds released
+source and an immutable local Auth runtime. Its **17 actual runtime checks** pass for password/session
+behavior, deferred rollback, consumed-original replay refusal and stale reset refusal after a later
+self password change. The repeatable probe is isolated, synthetic and uncached. **Six static/build
+tasks** and formatting pass; source inventory is **2,168**, with no pure-production change.
+D1896 closes with five original fixture failures retained. Frontend **0.0.147**, hosted **0194**,
+local **0188** and backup content 3 remain unchanged. **Implementation has resumed; 07.1 remains
+active.** Continue portable reset contracts and atomic SQL/credential fencing before exposing controls,
+then management-authority owner recovery and Personal/Shared. Managed validation remains deferred;
+local Auth does not prove a managed deployment. Website/PWA retains priority and no acceptance row
+advances from this prerequisite.
+
 The [scoped member lookup dependency](evidence/07.1-instance-member-lookup-platform.md) now binds
 administrator selection to the authenticated account, instance and normalized email. Replacement and
 authority/session retirement withdraw prior selection and suppress late replies. **63 focused platform

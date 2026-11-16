@@ -524,6 +524,9 @@
         "EB_WINDOWS_PACKAGE_PLAN",
         "CARGO_BUILD_JOBS"
       ]
+    },
+    "probe:auth-reset": {
+      "cache": false
     }
   },
   "globalPassThroughEnv": [
