@@ -1,5 +1,16 @@
 # Website and PWA execution track
 
+The [owner-recovery SQL](evidence/07.1-instance-owner-recovery-sql.md) now adds explicit Management
+reset grants and service-only lookup/issue/original-read RPCs. Managed grants have no app actor and
+reuse the existing attempt and atomic password/session fence; ordinary member rules remain intact.
+All 443 distinct SQL cases/twelve suites pass, including 90 owner cases, with the original import-only
+failed graph retained. Fourteen uncached static/build tasks, twenty mutation smoke journeys and
+67 website/Edge artifact checks pass.
+All 348 pure hashes retain the preceding actual 5,005-unit per-file four-metric 100% binding. D1952-D1954
+close with original evidence. Inventory is 2,244; hosted schema is 0200 and frontend remains 0.0.148.
+Management transport, scoped state and guided UI are next. 07.1 remains active; hosted validation is
+deferred and no whole acceptance row advances.
+
 The [owner-recovery contract](evidence/07.1-instance-owner-recovery-contract.md) now defines transient
 Management requests, digest-only originals, exact target/instance/project correlation and immutable
 historical receipts. Server policy constructs fixed provider reads and validates canonical project

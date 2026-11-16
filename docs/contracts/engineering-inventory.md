@@ -1,5 +1,12 @@
 # Engineering inventory
 
+Owner-recovery SQL adds one effect migration and one test source, bringing ownership to **2,244**.
+All **443 distinct SQL cases/twelve suites**, including 90 owner cases, and fourteen uncached
+static/build tasks pass. Five new routine signatures and nullable grant actor fields reconcile in the
+hosted raw catalog; local types remain unchanged. All **348 pure sources** retain the preceding actual
+**5,005-unit/322-file** per-file four-metric 100% binding. No dependency, exclusion or threshold changes.
+See the [SQL evidence](../plans/migration/evidence/07.1-instance-owner-recovery-sql.md).
+
 Owner recovery adds four classified policy/schema/test sources, bringing ownership to **2,242**.
 All **348 pure files** achieve per-file **100% statements/branches/functions/lines** in the actual
 **5,005-unit/322-file** run. All **3,478 platform cases/215 files** and fourteen uncached static/build

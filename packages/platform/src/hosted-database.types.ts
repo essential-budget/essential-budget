@@ -199,21 +199,22 @@ export type Database = {
       };
       instance_member_resets: {
         id: string;
-        actor_id: string;
+        actor_id: string | null;
         request_id: string;
         instance_id: string;
         target_user_id: string;
         intent: DatabaseJson;
         token_digest: string;
-        actor_user_version: string;
-        actor_membership_version: string;
-        actor_credential_generation: string;
+        actor_user_version: string | null;
+        actor_membership_version: string | null;
+        actor_credential_generation: string | null;
         target_credential_generation: string;
         issued_at: string;
         expires_at: string;
         scope_revision: string;
         state: string;
         retired_at: string | null;
+        authority_kind: string;
       };
       personal_export_receipts: {
         actor_id: string;
@@ -1132,6 +1133,18 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_instance_member_reset_issue_receipt: {
+        Args: {
+          reset_id: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_owner_recovery_intent: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_owner_recovery_receipt: {
         Args: {
           reset_id: string | null;
         };
@@ -3461,6 +3474,24 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_instance_member_reset_reserve: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_owner_recovery_issue: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_owner_recovery_lookup: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_owner_recovery_read: {
         Args: {
           request: DatabaseJson | null;
         };

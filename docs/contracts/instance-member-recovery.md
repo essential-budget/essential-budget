@@ -14,6 +14,11 @@ record actual local requests on the pinned candidate. D1906-D1909 retain origina
 supported-deployment follow-up. The handler refuses unsupported versions before reservation; a health
 version match does not attest a managed build. Implementation continues through the website/PWA track.
 
+Hosted migration 0200 adds explicit Management grants to the same private reset/attempt/fence
+implementation. Ordinary member issuance still requires its distinct administrator actor and member
+target; managed originals remain service-only and target active administrators. See the
+[owner-recovery SQL contract](instance-owner-recovery.md#hosted-grant-authority).
+
 Hosted migration `0195` now records private credential generations under the shared identity lock.
 Credential changes, deletion and eventual recreation advance a safe counter without copying credentials;
 transaction rollback restores both. Clients have no direct access. This is one reset-fence input,

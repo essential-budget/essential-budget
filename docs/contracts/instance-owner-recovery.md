@@ -1,8 +1,8 @@
 # Instance owner recovery
 
-Status: the portable request, original intent, lookup result, issuance receipt and server provider
-policy are implemented. The Management transport, service-only SQL, browser state and guided controls
-remain dependent work. This contract does not establish a deployed recovery capability or a passing
+Status: the portable request, original intent, lookup result, issuance receipt, server provider
+policy and hosted grant SQL are implemented. The Management transport, browser state and guided
+controls remain dependent work. This contract does not establish a deployed recovery capability or a passing
 Management-service request. Hosted validation remains deferred.
 
 ## Separate recovery authority
@@ -61,17 +61,47 @@ browser replies, persistent storage and logs. It must expose structured paramete
 SQL or an arbitrary outbound URL. These effect requirements remain pending until implemented and
 tested; the pure request descriptor cannot enforce network behavior by itself.
 
-## Dependent implementation
+## Hosted grant authority
 
-Extend the private reset grant with an explicit authority kind while preserving ordinary member
-issuance, current identity checks, exact originals, supersession and expiry. A managed grant has no
-invented application actor. Service-only issuance must validate the current instance and administrator
-target, versions and credential generation in the same transaction as the write. Ordinary application
-issuance and reads must remain unable to access managed grants. Permanent retirement must survive
-identity revoke/restore cycles, and historical receipts must remain readable without restoring access.
+Hosted migration `0200` extends the existing private reset grant with explicit `member` and `management`
+authority kinds. Member grants retain their distinct administrator actor, ordinary-member target,
+positive actor versions and credential generation. Managed grants require all actor fields to be null;
+no application actor is invented. Each kind has its own strict intent validation and original uniqueness.
+The shared digest uniqueness, one active grant per target, thirty-minute lifetime and state constraints
+remain in force. Existing member receipt projection excludes managed grants.
 
-Reuse the existing single-dispatch reset handler, attempt state and atomic password/session fence.
-Do not add a second password-writing implementation. A temporary reset code remains transient; the
-durable journal stores only exact digest intent and validated historical outcomes. Guided translated
-controls will clear private fields on dispatch, close and retirement, recover uncertainty only through
-an exact original read, and require fresh sign-in after a committed reset.
+Three service-only RPCs accept structured requests: `fn_instance_owner_recovery_lookup`,
+`fn_instance_owner_recovery_issue` and `fn_instance_owner_recovery_read`. Lookup returns only an eligible
+active administrator snapshot or a distinct nonselection status. It does not create identity, membership
+or authority. Issuance acquires the shared identity lock, binds the current instance, checks current
+administrator eligibility, canonical email uniqueness, selected versions and credential generation,
+and writes the grant atomically. Supersession withdraws older active material. A generic personal-scope
+invalidation advances the target's revision without attributing the action to an application actor.
+No management token, fetched key, raw capability or password is accepted by these RPCs.
+
+The exact managed original is retained privately by instance/request ID. Repeating an existing issue
+or reading it returns its immutable receipt; changed intent is refused. The original read accepts the
+digest-only issue command, reconstructed from the transient read request by the protected server. An
+absent original returns null and writes nothing. Target retirement does not erase historical issuance
+or renew authority. Ordinary authenticated administrator issuance/reads cannot access managed originals,
+and all direct private table/helper access remains denied to application and service roles.
+
+Both reservation and the final password transaction share one current-authority predicate. It requires
+an active administrator target for managed grants and the unchanged current administrator/ordinary-member
+relationship for member grants. Existing lifecycle and credential observers permanently retire grants;
+restoring a prior role or value cannot reactivate them. The existing single-attempt reservation and atomic
+password, credential generation, session retirement and historical outcome transaction remain one
+implementation. Management issuance neither writes a password nor issues an application session.
+
+## Remaining effects and controls
+
+The protected Management transport must prove live authority for every lookup, issue and original read,
+using the actually fetched project key for the service RPC. Database service privileges cannot establish
+how a remote caller obtained that key; the server boundary owns that proof. Provider authentication and
+actual local Auth-service execution for managed grants still require their dependent verification.
+
+Reuse the existing single-dispatch reset handler, temporary code and redemption ownership. A temporary
+reset code remains transient; the durable journal stores only exact digest intent and validated
+historical outcomes. Guided translated controls will clear private fields on dispatch, close and
+retirement, recover uncertainty only through an exact original read, and require fresh sign-in after a
+committed reset. No hosted or end-to-end owner-recovery pass is established by SQL fixture tests.

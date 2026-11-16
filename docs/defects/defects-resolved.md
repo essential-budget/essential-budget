@@ -1,5 +1,61 @@
 # Resolved defects
 
+## D1954: Overlapping static build removes imports needed by the SQL regression graph
+
+Found 2026-11-16 while the first owner-recovery regression graph is still running. The overlapping
+static graph begins the core rebuild, then its missing-classification gate fails and cancels the build.
+The library builder removes its dist directory before compilation; the core barrel and reset subpath
+outputs are now absent. The member lookup SQL suite reports zero collected tests. This repeats the
+build/test ordering problem recorded in D1940; it does not establish a SQL behavior regression.
+Preserve `static.log` and `regression-first.log` under `.local/instance-owner-recovery-sql/` and retain
+the original regression result. Finish the active graph before rebuilding dependencies, then rerun
+all affected suites. Keep dependency builds strictly before any tests importing their outputs.
+Do not change assertions, deadlines or production logic to compensate for absent build artifacts.
+
+The original graph finishes with 373 passing cases across nine suites and three import-only failures:
+member lookup, reset platform and reset issuance state. Each fails to resolve the absent compiled core
+entry; none collects or executes its SQL cases. Rebuilding and the three affected reruns remain pending.
+
+Resolved 2026-11-16: the corrected fourteen-task build completes first; all three unchanged affected
+suites then pass, totaling 70 cases. Combined with the preceding 373 passes, all 443 distinct cases
+across twelve suites are verified. No SQL, fixture assertion or deadline changed for this correction.
+The original failed graph and ordering requirement remain documented.
+
+## D1953: Owner recovery migration lacks its source classification
+
+Found 2026-11-16 in the first static graph for hosted migration 0200. The source gate rejects the
+unclassified SQL file before any task succeeds. The new test was classified, but the migration entry
+was omitted. Preserve `.local/instance-owner-recovery-sql/static.log` and `inventory-original.json`.
+Add the migration's database classification with its concrete authority/transaction responsibility,
+then rerun the unchanged source and complete static/build gates. No exclusion or gate relaxation is
+permitted; this finding does not imply an executed database failure.
+
+Resolved 2026-11-16: the migration now has an explicit effect classification. All 2,244 source entries
+pass source/boundary/localization/privacy/license checks, and all fourteen uncached static/build tasks
+pass. No existing classification, exclusion or threshold changed. Original evidence is retained.
+
+## D1952: Owner recovery SQL fixtures misclassify deletion and fail to execute five fence assertions
+
+Found 2026-11-16 during the first disposable SQL run: 77 cases pass and six fail. The deleted-target
+lookup expects ineligible but receives not-found; the existing Auth deletion synchronization removes
+the searchable email. Five final password-fence cases fail at the SQL execution boundary before yielding
+their intended unchanged-state assertion. The precise SQL error was initially unknown.
+Preserve `focused-first.log`, `cases-original.ts` and `migration-original.sql` under
+`.local/instance-owner-recovery-sql/`. Inspect the exact failure before correcting fixtures or runtime;
+do not skip cases or infer a production authorization failure from a sanitized transport error.
+
+Diagnosis: the preserved synthetic SQL diagnostic reports `42601`, syntax error near a semicolon.
+The refusal helper appends a terminator to an already terminated multi-statement body, producing an
+invalid empty PL/pgSQL statement. Normalize that fixture boundary to one terminator. The deletion
+case now expects not-found after email clearing, without changing production lookup behavior.
+The corrected original 83 cases pass. The expanded regression then passes all 90 owner-recovery
+cases, including existing-grant migration and additional retirement/concurrency checks. No production
+SQL correction was needed for these fixture failures.
+
+Resolved 2026-11-16 after all corrected 83 original cases and the expanded 90-case owner suite pass,
+including the five now-executed unchanged-state fence assertions. The fourteen uncached static/build
+tasks pass. The original findings and diagnostic remain retained; production SQL is unchanged.
+
 ## D1951: Management key-list fixtures are expanded into table arguments
 
 Found 2026-11-16 in the first owner-recovery contract run. Eighty-five cases pass and five key-list

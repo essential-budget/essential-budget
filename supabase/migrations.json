@@ -1195,6 +1195,12 @@
       "file": "supabase/migrations/0199_instance_member_reset_service.sql",
       "scope": "hosted",
       "sha256": "7c6f08c717c2ba84f21c51eab08459d3a82535e6c42449e9ad80c9700167d122"
+    },
+    {
+      "id": "0200_instance_owner_recovery",
+      "file": "supabase/migrations/0200_instance_owner_recovery.sql",
+      "scope": "hosted",
+      "sha256": "0532a98b9bcbd194a0a23f715cadcca26e4f710841b5dbd2436773d708344140"
     }
   ]
 }

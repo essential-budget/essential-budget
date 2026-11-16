@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## 07.1 managed reset grants verified; protected Management transport next (2026-11-16)
+
+Based on `fa3b464e`, branch `feature/schedule-timing`. The
+[SQL dependency](evidence/07.1-instance-owner-recovery-sql.md) now adds explicit member/Management
+reset-grant authority. Member actor/version/target constraints remain intact. Managed grants require
+null actor fields and exact project/instance/target intent, with a private instance/request original.
+Service-only lookup, issuance and exact original reads establish current administrator targets without
+creating identity or roles. Issuance/supersession and target revision invalidation are atomic under the
+shared identity lock. Historical originals cannot renew authority. Shared reservation and final
+password/session consumption now require the appropriate current target role for each authority kind.
+
+All 443 distinct SQL cases/twelve suites pass, including 90 owner cases, eight synchronized concurrency
+cases and an existing-member-grant DDL upgrade control. The original graph's 373 passes and three
+missing-build import failures are retained; after a completed rebuild, the remaining 70 cases pass.
+Fourteen uncached static/build tasks, twenty mutation smoke journeys and 67 website/Edge artifact
+checks pass. All 348 pure hashes
+retain the actual 5,005-unit/322-file per-file four-metric 100% binding. D1952-D1954 close; next unused
+D1955. Inventory 2,244; hosted 0200, local 0188, frontend 0.0.148 and backup content 3. The generated
+local catalog remains unchanged. Evidence: `.local/instance-owner-recovery-sql/`. Components, mounted
+recovery browsers, full platform integration, unit coverage, actual Auth/Management, managed and
+packaged gates were not rerun. **Finish dependency builds before tests that import their outputs.**
+
+**Exact next implementation action:** implement the bounded fixed-origin Management transport and
+protected lookup/issue/original-read handler. Capture configured project identity and supplied
+credential, read canonical healthy project metadata and actually revealed modern secret material,
+then authenticate only the narrow service RPC with that returned key. Do not substitute deployment
+credentials, treat metadata alone as authority, permit redirects/arbitrary SQL, expose provider
+metadata or persist tokens/keys. Bound request/response bodies, overall deadlines and cancellation;
+retain uncertain issuance as an exact original and make original reads read-only. Reuse existing
+service exchange/body/error helpers where their credential and destination policies apply; Management
+requests need their own fixed external origin. Verify missing scopes, masked keys, wrong project,
+redirects, malformed bodies, private diagnostics, cancellation, late responses and lost write replies.
+
+Then prove actual local Auth execution for managed grants, compose project-scoped durable originals
+and guided English/Spanish controls, reuse current reset-code/redemption ownership, and continue
+Personal/Shared and remaining website/PWA work. D1946/D1948 retain PWA review. Hosted validation stays
+deferred, and GCP/desktop remain nonblocking. Continue immediately after the local commit; no whole
+acceptance row or public deployment is claimed.
+
 ## 07.1 owner-recovery contract verified; managed grant SQL next (2026-11-16)
 
 Based on `b4a1c507`, branch `feature/schedule-timing`. The

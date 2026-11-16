@@ -8966,5 +8966,13 @@
   "packages/platform/tests/instance-owner-recovery-policy.unit.test.ts": {
     "kind": "test",
     "reason": "Management request origin/header constraints, project identity/readiness and refusal of masked or non-elevated keys"
+  },
+  "scripts/tests/instance-owner-recovery.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable SQL owner recovery service privileges, exact grants, current authority, shared credential fence and concurrent original issuance"
+  },
+  "supabase/migrations/0200_instance_owner_recovery.sql": {
+    "kind": "effect",
+    "reason": "Hosted service-only owner lookup and original grant issuance with explicit Management authority, strict private grant constraints and shared atomic credential fence"
   }
 }

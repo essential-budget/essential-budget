@@ -358,7 +358,7 @@
     {
       "family": "instance-member-reset-grants",
       "schema": "eb_private",
-      "scopeRule": "private-current-administrator-issuance-and-permanently-retired-recovery-authority",
+      "scopeRule": "private-member-or-management-authority-grants-with-current-target-fences-and-permanent-retirement",
       "test": "scripts/tests/instance-member-reset-grants.database.test.ts",
       "tables": ["instance_member_resets"]
     },
@@ -2371,6 +2371,31 @@
     {
       "name": "public.fn_instance_member_reset_refuse",
       "test": "scripts/tests/instance-member-reset-service.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "eb_private.fn_instance_owner_recovery_intent",
+      "test": "scripts/tests/instance-owner-recovery.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_instance_owner_recovery_receipt",
+      "test": "scripts/tests/instance-owner-recovery.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_instance_owner_recovery_lookup",
+      "test": "scripts/tests/instance-owner-recovery.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_instance_owner_recovery_issue",
+      "test": "scripts/tests/instance-owner-recovery.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_instance_owner_recovery_read",
+      "test": "scripts/tests/instance-owner-recovery.database.test.ts",
       "hostedExecute": ["service_role"]
     }
   ]
