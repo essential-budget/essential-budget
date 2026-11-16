@@ -1,5 +1,110 @@
 # Resolved defects
 
+## D1972: Group invitation fragments opened on the current document bypass startup capture
+
+Found during the recovery/PWA lifecycle mounted invitation run on 2026-11-16. The copied-link
+journey signs out to Home and opens an invitation whose document URL is also Home. Chromium
+performs a same-document fragment navigation, so `main.tsx` does not run its initial capture again.
+The Open a group form never appears; the original 45-second deadline expires. Earlier sign-out
+completion timing could cause a different-document navigation and conceal this existing startup-only
+behavior. Preserve the original main source, failure trace and `native.log` under
+`.local/recovery-pwa-lifecycle/`. Supported join/connection hash changes must enter the existing
+startup capture and confirmation path, including fragment removal; no implicit selection or join.
+A bounded document reload invokes that flow and clears old page lifetimes. Add exact same-document
+and malformed-fragment native controls before closure; verification is in progress.
+
+Resolved 2026-11-16. Both engines pass the copied invitation opened on the same Home document and malformed join/connection controls. They prove a new startup document, fragment clearing, explicit confirmation and no automatic creation or join. All 74 mounted journeys and twenty mutation smoke cases pass.
+
+## D1970: Rapid sign-out fixture tries to reuse a retired account menu
+
+Found by the first controlled D1948 reproduction on 2026-11-16. Both browsers time
+out waiting for Groups in the old menu while logout is held. Auth retirement replaces
+the account-scoped application, which removes that menu; the trace shows the new
+signed-out page and its Menu control. Preserve the original spec, logs and traces
+under `.local/recovery-pwa-lifecycle/`. Wait for the old modal to leave and reopen
+the current menu before the new deliberate navigation, while still holding logout.
+Retain the final destination assertion and deadlines. This fixture failure does not
+yet establish the asynchronous navigation defect; rerun before changing production.
+
+The second probe reaches Groups in Chromium but waits for a logout URL without its SDK query
+string; WebKit also exposes two transitioning menus at the initial gesture. Preserve that spec/log
+and traces separately. Match the actual scoped logout URL through a forwarding fetch observation
+and wait for one active menu before the first gesture. The final destination assertion remains.
+
+The broader corrected-production run also reaches the reset page heading before the outgoing Home
+page is hidden. Four Chromium redemption controls then match both pages' Use a reset code buttons.
+Preserve the original transition fixture and traces under `.local/recovery-pwa-lifecycle/`. Require
+the outgoing sign-in control to be hidden and one current menu before the next reset gesture. Keep
+all material, password, recovery and final-destination assertions intact. The first broader browser
+run is stopped after preserving these failures because the same-document link correction requires
+a rebuilt run. Its partial result is not a full-suite pass.
+
+Resolved 2026-11-16. The corrected fixtures preserve the original behavioral assertions and unchanged deadlines. The complete rebuilt suite passes all 74 journeys. Retired-menu, query-observation and intermediate-route failures remain in the original evidence.
+
+## D1963: Existing member issuance state may retain a saved flag after storage deletion
+
+Found by source inspection on 2026-11-16 during the owner-state deletion control (D1962).
+`packages/platform/src/instance-member-reset-issue-session.ts` starts reconciliation with
+`new Map(entries)` and marks saved state only for entries returned by the journal. A retained
+in-memory receipt absent from a later journal read therefore appears able to keep `receiptSaved: true`.
+The member deletion scenario has not been executed here. Revisit during remaining recovery/PWA
+lifecycle verification, reproduce actual deletion and verify storage-only restoration before closure.
+No existing member implementation is changed in the owner-state slice.
+
+Reproduced on 2026-11-16 during recovery/PWA lifecycle verification. Two new deletion controls fail
+with both saved flags true and recoveryError false; all 38 existing state cases pass. Original source
+and `member-original.log` remain under `.local/recovery-pwa-lifecycle/`. The controls retain receipts,
+require local-only repair, cover multiple unsaved results and a failed repair, and verify flag cleanup.
+Correction starts retained reconciliation entries unsaved, marks matching actual records saved and
+recomputes recoveryError after reconciliation and successful repair. Verification remains in progress.
+
+Resolved 2026-11-16. All forty focused state controls, 297 full components, 3,698 platform cases and 74 mounted browser journeys pass. The deletion controls prove local-only repair and aggregate warning cleanup. Original failures remain preserved.
+
+## D1948: Mounted reset fixture proceeds before sign-out navigation and route transition finish
+
+Found 2026-11-16 in the first mounted browser run. Both lost-reply reload cases reach the sign-in
+page instead of recovery history. The trace shows the recovery navigation occurring before the
+sign-out completion navigates to Home, so the later reload loads Home. Both offline cases also
+click Menu while both outgoing and incoming headers are exposed during the route transition.
+Preserve `browser-first.log`, `browser-readiness-original.ts` and the original browser traces under
+`.local/instance-member-reset-controls/`. Wait for the completed sign-out destination and one active
+menu before the next action, then verify the exact recovery URL before reload. Keep deadlines,
+recovery assertions and all cases unchanged; this finding does not establish a history-loss defect.
+
+The corrected fixture waits for Home and completed route exposure; all twelve mounted cases pass.
+The trace still records that an earlier navigation gesture can be superseded by sign-out completion.
+No production navigation source changes here. Retain this finding for the remaining PWA lifecycle
+review: determine whether the sign-out transition should suppress new navigation until completion or
+preserve a newer deliberate destination, and add an actual rapid-navigation control before closure.
+
+The corrected controlled probe reproduces the production race in both engines: Groups is the
+current destination while logout is held, and Home replaces it after the response settles. Preserve
+`navigation-corrected-probe.log`, `navigation-confirmed.spec.ts` and corresponding traces under
+`.local/recovery-pwa-lifecycle/`. Begin the Home navigation with the sign-out gesture and remove the
+completion redirect so a later deliberate destination remains current. Verification is in progress.
+
+Resolved 2026-11-16. The held-logout test now preserves the newer Groups destination in both engines. All 74 mounted journeys and twenty mutation smoke cases pass. Home navigation begins with the sign-out gesture; completion cannot override a later destination.
+
+## D1946: Existing invitation administration route is absent from the offline navigation allowlist
+
+Found 2026-11-16 while registering the new reset routes. `apps/web/src/App.tsx` mounts
+`/group-invitations`, and the browser fixture serves its application shell, but `apps/web/src/sw.ts`
+does not include that path in the navigation allowlist. This is a source-review defect candidate;
+an actual offline navigation failure has not been executed for this finding. Revisit invitation
+administration offline reload during the remaining website/PWA verification and add a targeted native
+browser control before resolving it. The reset-controls slice registers its own new routes only and
+does not claim the existing invitation route is verified offline.
+
+Reproduced on 2026-11-16 during recovery/PWA lifecycle verification. The new offline reload control
+fails in both engines: Chromium reports ERR_INTERNET_DISCONNECTED and WebKit reports a navigation
+error at reload. Chromium's error document also rejects the fixture's localStorage initialization.
+Original service-worker source, logs and failure traces remain under `.local/recovery-pwa-lifecycle/`.
+Add only the existing invitation route to the navigation allowlist. The control requires a usable
+shell without private rows or writes while offline, then normal administration after reconnecting.
+Correction and verification are in progress; do not treat the prior source finding as passing proof.
+
+Resolved 2026-11-16. Offline invitation administration reload and reconnect pass in Chromium and WebKit; all 74 mounted journeys pass. The established route is registered without exposing private offline administration or adding an automatic mutation.
+
 ## D1969: Owner recovery screenshot captures an unfinished route transition
 
 Found by visual inspection on 2026-11-16 while the initial mounted controls pass.

@@ -1,5 +1,12 @@
 # Engineering inventory
 
+Recovery/PWA lifecycle corrections retain **2,276** classified sources and **350** pure sources.
+Their hashes retain the actual **5,127-unit/324-file** per-file four-metric 100% binding; coverage was
+not rerun. All **297 components/37 files**, **3,698 platform cases/221 files**, **74 mounted browser
+journeys** and fourteen uncached static/build tasks pass. Frontend **0.0.150**; schema, dependency,
+exclusions and thresholds unchanged. Original timing/fixture failures remain recorded; see the
+[lifecycle evidence](../plans/migration/evidence/07.1-recovery-pwa-lifecycle.md).
+
 Owner recovery controls add seven classified UI/test/fixture sources, bringing ownership to **2,276**.
 Frontend **0.0.149** includes complete English/Spanish controls and existing shared modal/code reuse.
 All **5,127 units/324 files**, **350 pure sources** at per-file **100% statements/branches/functions/lines**,

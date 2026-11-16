@@ -25,7 +25,7 @@ declare const document: {
 };
 declare const localStorage: Storage;
 declare const Storage: { prototype: Storage };
-declare const window: { resetStorageBlocked: boolean };
+declare const window: { resetStorageBlocked: boolean; logoutSettled: number };
 const modal = (page: Page) =>
   page.locator('ion-modal.show-modal[data-synthetic-presented="true"]');
 let state:
@@ -56,6 +56,16 @@ test.beforeEach(async ({ page }) => {
         event.target.dataset.syntheticPresented = "true";
     });
     window.resetStorageBlocked = false;
+    window.logoutSettled = 0;
+    const nativeFetch = globalThis.fetch.bind(globalThis);
+    globalThis.fetch = async (input, init) => {
+      try {
+        return await nativeFetch(input, init);
+      } finally {
+        if (String(input).endsWith("/auth/v1/logout?scope=local"))
+          window.logoutSettled += 1;
+      }
+    };
     const set = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
       if (
@@ -214,6 +224,12 @@ async function signedOutRecovery(page: Page, labels: Labels = commonEn) {
   await expect(
     page.getByRole("heading", { name: labels.memberResetHistory, exact: true }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: labels.signIn, exact: true }),
+  ).toBeHidden();
+  await expect(
+    page.getByRole("button", { name: labels.menu, exact: true }),
+  ).toHaveCount(1);
 }
 async function redeem(
   page: Page,
@@ -437,4 +453,99 @@ test("offline reload opens the new recovery shell without an automatic reset req
   ).toBeVisible();
   expect(writes).toHaveLength(0);
   expect(reads).toHaveLength(0);
+});
+test("a deliberate group navigation during pending sign-out remains the current destination", async ({
+  page,
+}) => {
+  const { origin } = await start(page),
+    held = state!.holdNextLogout();
+  try {
+    await expect(
+      page.getByRole("button", { name: commonEn.menu, exact: true }),
+    ).toHaveCount(1);
+    await page
+      .getByRole("button", { name: commonEn.menu, exact: true })
+      .click();
+    await modal(page)
+      .getByRole("button", { name: commonEn.signOut, exact: true })
+      .click();
+    await held.started;
+    await expect(modal(page)).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: commonEn.menu, exact: true }),
+    ).toHaveCount(1);
+    await page
+      .getByRole("button", { name: commonEn.menu, exact: true })
+      .click();
+    await modal(page)
+      .getByRole("button", { name: commonEn.groups, exact: true })
+      .click();
+    await expect(modal(page)).toHaveCount(0);
+    await expect(page).toHaveURL(origin + "/groups");
+    held.release();
+    await expect.poll(() => page.evaluate(() => window.logoutSettled)).toBe(1);
+    // A later menu gesture runs after the completed sign-out notification and navigation lifecycle.
+    await expect(
+      page.getByRole("button", { name: commonEn.menu, exact: true }),
+    ).toHaveCount(1);
+    await page
+      .getByRole("button", { name: commonEn.menu, exact: true })
+      .click();
+    await expect(modal(page)).toBeVisible();
+    await modal(page)
+      .getByRole("button", { name: commonEn.close, exact: true })
+      .click();
+    await expect(modal(page)).toHaveCount(0);
+    await expect(page).toHaveURL(origin + "/groups");
+  } finally {
+    held.release();
+  }
+});
+test("removed member receipt storage becomes repairable without a remote original read", async ({
+  page,
+}) => {
+  await start(page);
+  await createCode(page);
+  await page.evaluate(() => {
+    const keys = Array.from({ length: localStorage.length }, (_, index) =>
+      localStorage.key(index)!,
+    );
+    for (const key of keys)
+      if (key.startsWith("essential-budget:instance-member-reset-issue:"))
+        localStorage.removeItem(key);
+  });
+  await page
+    .getByRole("button", {
+      name: commonEn.memberResetReloadHistory,
+      exact: true,
+    })
+    .click();
+  await expect(
+    page.getByText(commonEn.memberResetUnsaved, { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(commonEn.memberResetStorageError, { exact: true }),
+  ).toBeVisible();
+  const requests = state!.requests.length;
+  await page
+    .getByRole("button", {
+      name: commonEn.memberResetRepairStorage,
+      exact: true,
+    })
+    .click();
+  await expect(
+    page.getByText(commonEn.memberResetUnsaved, { exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByText(commonEn.memberResetStorageError, { exact: true }),
+  ).toHaveCount(0);
+  expect(
+    state!.requests
+      .slice(requests)
+      .filter((value) => value.includes("instance_member_reset")),
+  ).toEqual([]);
+  await page.reload();
+  await expect(
+    page.getByText(commonEn.memberResetAdminIssued, { exact: true }),
+  ).toBeVisible();
 });

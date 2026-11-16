@@ -99,11 +99,12 @@ export function BrowserMenuItems({
             onClick={() => {
               setError(null);
               void Promise.resolve()
-                .then(() => controller.signOut())
-                .then(
-                  () => open("/"),
-                  (error: unknown) => setError(error),
-                );
+                .then(() => {
+                  const completion = controller.signOut();
+                  open("/");
+                  return completion;
+                })
+                .catch((error: unknown) => setError(error));
             }}
           >
             <IonLabel>{t("signOut")}</IonLabel>

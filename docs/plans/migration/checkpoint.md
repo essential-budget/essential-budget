@@ -1,5 +1,47 @@
 # Migration session checkpoint
 
+## 07.1 recovery/PWA lifecycle verified; Personal/Shared next (2026-11-16)
+
+Based on `1b5f29df`, branch `feature/schedule-timing`. The
+[lifecycle corrections](evidence/07.1-recovery-pwa-lifecycle.md) derive member receipt saved flags from
+actual storage and repair retained receipts locally, register offline invitation administration,
+preserve later navigation during pending sign-out and handle supported same-document fragments through
+fresh startup capture/confirmation. No issuance/read is performed during storage repair. Coherent
+page-transition readiness fixes the fixtures without changing deadlines or behavioral assertions.
+
+All forty focused state controls, 297 components/37 files, 3,698 platform cases/221 files, 74 mounted
+Chromium/WebKit journeys, fourteen uncached static/build tasks, twenty mutation smoke cases and 68
+website/Edge artifact checks pass. The 350 pure hashes retain the actual 5,127-unit/324-file per-file
+100% statements/branches/functions/lines binding. Inventory 2,276; frontend 0.0.150, hosted 0200,
+local 0188, backup content 3. D1963/D1946/D1948/D1970/D1972 close. D1971 remains open after its unchanged
+isolated platform pass; D1914 retains three repeated concurrent-run timeouts. Next unused D1973.
+Original failures and exact final bindings are under `.local/recovery-pwa-lifecycle/`. Unit coverage,
+standalone SQL, actual Auth/Management, managed deployment and packaged desktop were not rerun.
+The mounted suite uses disposable SQL with controlled service replies; no hosted proof is claimed.
+
+**Exact next action:** continue the Personal/Shared command dependency. Preparation under
+`.local/budget-sharing-mode/` contains five approved-reference hashes, behavior notes and a draft strict
+command/receipt matcher with five passing unit cases at per-file four-metric 100%. This is preparation,
+not an exposed capability. Move the draft into core with repository-local imports, public exports,
+source classification and complete integration into the ordinary unit/coverage gate. The explicit
+command binds request, budget, desired mode, expected budget version and reviewed scope revision;
+it carries no caller identity or trusted client counts. Exact receipts distinguish a mode change,
+non-owner cleanup and an unchanged result. Settle coherent current review construction using the
+existing member/invitation reads before mounting controls.
+
+Then implement the hosted transactional mode write and its authority/replay/concurrency/overflow
+controls, followed by platform transport, durable ownership/recovery and translated retained controls.
+Personal preserves accepted co-owners and pending owner offers while explicitly removing accepted
+view/edit access and canceling pending view/edit invitations. Shared changes grouping without creating
+grants. Preserve existing invitation/acceptance semantics: they do not infer or change mode. All
+removal, selection cleanup, audit, delivery cancellation and invalidation must commit atomically with
+current owner authorization. Keep financial rows, backups and unrelated memberships intact.
+
+Website/PWA continuation remains authorized. Hosted validation stays deferred; GCP/desktop are
+nonblocking. A verified local commit is a continuation point, not a stop. Finish dependency builds
+before importing outputs and run the full platform graph without other active test graphs. No whole
+acceptance row advances.
+
 ## 07.1 guided owner recovery verified; lifecycle findings next (2026-11-16)
 
 Based on `79fb182f`, branch `feature/schedule-timing`. The

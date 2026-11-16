@@ -165,7 +165,9 @@ export function createInstanceMemberResetIssueSession(input: {
   function loadJournal(guard: () => void) {
     guard();
     const values = readJournal(),
-      captured = new Map(entries);
+      captured = new Map<string, Entry>();
+    for (const [id, entry] of entries)
+      captured.set(id, { ...entry, receiptSaved: false });
     for (const raw of values) {
       guard();
       const record = parseInstanceMemberResetIssueRecord(raw);
@@ -188,7 +190,9 @@ export function createInstanceMemberResetIssueSession(input: {
     guard();
     entries.clear();
     for (const [id, entry] of captured) entries.set(id, entry);
-    recoveryError = false;
+    recoveryError = [...entries.values()].some(
+      (entry) => entry.record.receipt !== null && !entry.receiptSaved,
+    );
   }
   function recover() {
     idle();
@@ -221,6 +225,9 @@ export function createInstanceMemberResetIssueSession(input: {
       current(value);
       entry.receiptSaved = true;
       entry.error = null;
+      recoveryError = [...entries.values()].some(
+        (entry) => entry.record.receipt !== null && !entry.receiptSaved,
+      );
     } catch {
       current(value);
       entry.receiptSaved = false;

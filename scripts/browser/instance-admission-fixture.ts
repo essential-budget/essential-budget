@@ -135,6 +135,12 @@ export async function createAdmissionBrowserFixture() {
     emailMessages: unknown[] = [],
     emailResults: { status: number; body: unknown }[] = [];
   const activeEmail = new Set<Promise<Response>>();
+  const activeLogout = new Set<Promise<Response>>();
+  let logoutHold: {
+    entered(): void;
+    waiting: Promise<void>;
+    release(): void;
+  } | null = null;
   let emailCalls = 0,
     emailReads = 0,
     emailConfigured = true;
@@ -385,6 +391,17 @@ export async function createAdmissionBrowserFixture() {
     loseNextLogout() {
       loseLogout = true;
     },
+    holdNextLogout() {
+      let entered!: () => void, release!: () => void;
+      const started = new Promise<void>((resolve) => {
+          entered = resolve;
+        }),
+        waiting = new Promise<void>((resolve) => {
+          release = resolve;
+        });
+      logoutHold = { entered, waiting, release };
+      return { started, release };
+    },
     async retire(kind: "expired" | "revoked" | "used") {
       const changes = {
         expired:
@@ -527,18 +544,32 @@ export async function createAdmissionBrowserFixture() {
           }
           if (url.pathname === "/auth/v1/logout") {
             const actor = identity(request.headers);
-            if (loseLogout) {
-              loseLogout = false;
-              return response(
-                request.url,
-                { message: "Synthetic unavailable revocation" },
-                503,
+            const complete = async () => {
+              if (logoutHold) {
+                logoutHold.entered();
+                await logoutHold.waiting;
+                logoutHold = null;
+              }
+              if (loseLogout) {
+                loseLogout = false;
+                return response(
+                  request.url,
+                  { message: "Synthetic unavailable revocation" },
+                  503,
+                );
+              }
+              await database.sql(
+                `DELETE FROM auth.sessions WHERE id='${z.uuid().parse(actor.sessionId)}';`,
               );
+              return response(request.url, null, 204);
+            };
+            const pending = complete();
+            activeLogout.add(pending);
+            try {
+              return await pending;
+            } finally {
+              activeLogout.delete(pending);
             }
-            await database.sql(
-              `DELETE FROM auth.sessions WHERE id='${z.uuid().parse(actor.sessionId)}';`,
-            );
-            return response(request.url, null, 204);
           }
           assert.ok(url.pathname.startsWith("/rest/v1/rpc/"));
           const name = publicNames.parse(url.pathname.split("/").at(-1));
@@ -591,6 +622,8 @@ export async function createAdmissionBrowserFixture() {
         'budgetAccess',(SELECT count(*) FROM public.budget_access),'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE command='instance-invitation.admit'));`);
     },
     async dispose() {
+      logoutHold?.release();
+      await Promise.allSettled([...activeLogout]);
       emailHold?.release();
       await Promise.allSettled([...activeEmail]);
       await database.dispose();

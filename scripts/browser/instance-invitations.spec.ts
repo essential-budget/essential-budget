@@ -20,7 +20,7 @@ declare const document: {
     listener: (event: { target: unknown }) => void,
   ): void;
 };
-declare const navigator: object;
+declare const navigator: { serviceWorker: { controller: unknown | null } };
 declare const localStorage: {
   length: number;
   key(index: number): string | null;
@@ -124,6 +124,44 @@ async function start(page: Page, language: "en" | "es" = "en") {
   ).toBeEnabled();
   return { origin, labels };
 }
+test("offline invitation administration reload retains its shell without private rows or mutations", async ({
+  page,
+  context,
+}) => {
+  const { origin } = await start(page);
+  await expect
+    .poll(() =>
+      page.evaluate(() => navigator.serviceWorker.controller !== null),
+    )
+    .toBe(true);
+  const commands = state!.invitationCommands.length;
+  await context.setOffline(true);
+  try {
+    await page.reload();
+    await expect(page).toHaveURL(origin + "/group-invitations");
+    await expect(page.locator("ion-app")).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: commonEn.switchGroup, exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", {
+        name: commonEn.groupInvitationCreate,
+        exact: true,
+      }),
+    ).toHaveCount(0);
+    expect(state!.invitationCommands).toHaveLength(commands);
+  } finally {
+    await context.setOffline(false);
+  }
+  await page.reload();
+  await expect(
+    page.getByRole("button", {
+      name: commonEn.groupInvitationCreate,
+      exact: true,
+    }),
+  ).toBeEnabled();
+  expect(state!.invitationCommands).toHaveLength(commands);
+});
 async function navigate(
   page: Page,
   name: string,
@@ -260,7 +298,16 @@ test("copied administrator link creates one new member without budget access", a
   const link = await copiedLink(page),
     parsed = parseHostedInvitationLink(link);
   await navigate(page, labels.signOut);
+  await expect(page).toHaveURL(origin + "/");
+  await expect(
+    page.getByRole("button", { name: labels.signIn, exact: true }),
+  ).toBeVisible();
+  const originalDocument = await page.evaluate(() => performance.timeOrigin);
   await page.goto(link);
+  await expect(page).toHaveURL(origin + "/groups");
+  expect(await page.evaluate(() => performance.timeOrigin)).not.toBe(
+    originalDocument,
+  );
   await page
     .locator("form")
     .getByRole("button", { name: labels.openGroup, exact: true })
@@ -287,6 +334,31 @@ test("copied administrator link creates one new member without budget access", a
   expect(state!.joins).toHaveLength(1);
   expect(await durableMaterial(page)).not.toContain(parsed.token);
 });
+for (const kind of ["join", "connect"] as const)
+  test(`same-document malformed ${kind} links clear their fragment before confirmation`, async ({
+    page,
+  }) => {
+    const { origin, labels } = await start(page);
+    await navigate(page, labels.signOut);
+    await expect(page).toHaveURL(origin + "/");
+    await expect(
+      page.getByRole("button", { name: labels.signIn, exact: true }),
+    ).toBeVisible();
+    const originalDocument = await page.evaluate(() => performance.timeOrigin);
+    await page.goto(origin + "/#" + kind + "=%");
+    await expect(page).toHaveURL(origin + "/groups");
+    expect(await page.evaluate(() => performance.timeOrigin)).not.toBe(
+      originalDocument,
+    );
+    const form = page.locator("form");
+    await form
+      .getByRole("button", { name: labels.openGroup, exact: true })
+      .click();
+    await expect(page.getByRole("alert")).toHaveText(labels.groupLinkInvalid);
+    expect(state!.creates()).toBe(0);
+    expect(state!.joins).toHaveLength(0);
+    expect(await durableMaterial(page)).not.toContain("#" + kind + "=%");
+  });
 test("reload recovers the original issued invitation without recreating its link", async ({
   page,
 }) => {

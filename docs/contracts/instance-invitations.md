@@ -443,6 +443,14 @@ startup or remembered-group restoration. Public connection consent and invitatio
 StandardModalLayout; only the validated public connection is remembered. Consent dismissal completes
 before selection starts. No admission request occurs before the deliberate Join group action.
 
+Opening a supported join/connection fragment on the current document also enters that startup
+flow. The early hash listener reloads the document, allowing the existing synchronous capture to
+clear valid or malformed fragments before asynchronous bootstrap. It does not silently select a
+remembered account or accept an invitation. Ordinary navigation fragments do not reload the app.
+The listener is removed with module disposal. The invitation administration route also has an
+offline application shell; private administration still requires current online authority. See
+[lifecycle evidence](../plans/migration/evidence/07.1-recovery-pwa-lifecycle.md).
+
 The transient holder lives outside the Auth-keyed application tree, so sign-in does not discard a
 pending invitation. `GroupJoinPanel` reacquires the current admission owner after Auth or connection
 replacement. Authenticated acceptance is offered only after initial bootstrap settles ready or required,

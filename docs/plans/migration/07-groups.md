@@ -1,5 +1,15 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [recovery/PWA lifecycle corrections](evidence/07.1-recovery-pwa-lifecycle.md) now repair deleted
+member receipts locally, retain offline invitation routing, preserve later navigation during sign-out
+and capture invitation fragments opened on the same document. Frontend **0.0.150**. All forty focused
+state controls, 297 components/37 files, 3,698 platform cases/221 files, 74 mounted Chromium/WebKit
+journeys, fourteen uncached static/build tasks, twenty mutation smoke cases and 68 website/Edge
+artifact checks pass. All 350 pure hashes retain the actual 5,127-unit per-file four-metric 100% binding.
+D1963/D1946/D1948/D1970/D1972 close; D1971 retains the earlier timer failure despite an unchanged isolated
+platform pass. Continue Personal/Shared transitions. Hosted validation remains deferred; no whole
+acceptance row advances. A local commit remains a continuation point.
+
 The [guided owner recovery controls](evidence/07.1-instance-owner-recovery-controls.md) now expose
 signed-out lookup, explicit new-code confirmation, transient code display, exact-original reads and
 separate storage-only receipt repair in English and Spanish. Frontend **0.0.149**. All 23 focused

@@ -78,6 +78,13 @@ receipts survive absent later reads. A storage failure after a committed reply k
 memory and exposes an explicit storage-only repair path. A new deliberate request withdraws older
 locally owned material for its target while keeping historical records.
 
+A later history reload derives saved flags from records actually present in browser storage. If a
+record has been removed while its validated receipt remains in memory, that receipt becomes unsaved
+and the recovery warning appears. Save result restores only the local original/receipt; it performs
+no server read, capability generation or issuance. The warning clears only after every retained
+receipt is saved, including after a failed repair. See the
+[lifecycle evidence](../plans/migration/evidence/07.1-recovery-pwa-lifecycle.md).
+
 Route close, disposal, parent retirement and current authority refusal clear transient entries and
 material, interrupt effects and suppress late replies. Close permits explicit reopening; disposal is
 permanent. The owner guards synchronous generation, storage, publication and cleanup callbacks so

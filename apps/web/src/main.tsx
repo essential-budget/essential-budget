@@ -45,6 +45,17 @@ const groupLinks =
   runtime === "web"
     ? captureBrowserGroupLinks({ location, history })
     : createBrowserGroupLinks();
+// A link opened on the current document must pass through the same early capture
+// and confirmation flow as a new page, before restoring a remembered account.
+const openIncomingGroupLink = () => {
+  if (
+    runtime === "web" &&
+    (location.hash.startsWith("#join=") ||
+      location.hash.startsWith("#connect="))
+  )
+    location.reload();
+};
+window.addEventListener("hashchange", openIncomingGroupLink);
 const container = document.getElementById("root");
 if (!container) throw new Error("Application mount is missing");
 document.documentElement.dataset.version = import.meta.env.VITE_APP_VERSION;
@@ -189,6 +200,7 @@ createRoot(container).render(
 if (import.meta.hot)
   import.meta.hot.dispose(() => {
     groupLinks.dispose();
+    window.removeEventListener("hashchange", openIncomingGroupLink);
     window.removeEventListener("beforeunload", pauseMaintenance);
     window.removeEventListener("pagehide", pauseMaintenance);
     window.removeEventListener("pageshow", resumeMaintenance);

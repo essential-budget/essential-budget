@@ -1,41 +1,20 @@
 # Open defects
 
-## D1963: Existing member issuance state may retain a saved flag after storage deletion
+## D1971: Personal export cancellation control observes a remaining timer after a timed-out case
 
-Found by source inspection on 2026-11-16 during the owner-state deletion control (D1962).
-`packages/platform/src/instance-member-reset-issue-session.ts` starts reconciliation with
-`new Map(entries)` and marks saved state only for entries returned by the journal. A retained
-in-memory receipt absent from a later journal read therefore appears able to keep `receiptSaved: true`.
-The member deletion scenario has not been executed here. Revisit during remaining recovery/PWA
-lifecycle verification, reproduce actual deletion and verify storage-only restoration before closure.
-No existing member implementation is changed in the owner-state slice.
+Found during the recovery/PWA lifecycle full platform run on 2026-11-16. The native-append
+cancellation control in `portable-personal-export.integration.test.ts` observes one timer instead
+of zero after awaiting cancellation. Its earlier descriptor-page case times out in the same run;
+report archive and workbook cases also time out while component and native browser suites are active.
+The exact source is unchanged in this slice. Preserve `platform-full.log` under
+`.local/recovery-pwa-lifecycle/`, including 3,694 passes and four failures. Run the unchanged full
+platform graph alone to distinguish reproducibility. Do not claim load is the exclusive cause or
+change timer assertions/deadlines. Revisit isolation/cleanup if this recurs; no unrelated source fix
+is authorized by this recovery lifecycle slice.
 
-## D1948: Mounted reset fixture proceeds before sign-out navigation and route transition finish
-
-Found 2026-11-16 in the first mounted browser run. Both lost-reply reload cases reach the sign-in
-page instead of recovery history. The trace shows the recovery navigation occurring before the
-sign-out completion navigates to Home, so the later reload loads Home. Both offline cases also
-click Menu while both outgoing and incoming headers are exposed during the route transition.
-Preserve `browser-first.log`, `browser-readiness-original.ts` and the original browser traces under
-`.local/instance-member-reset-controls/`. Wait for the completed sign-out destination and one active
-menu before the next action, then verify the exact recovery URL before reload. Keep deadlines,
-recovery assertions and all cases unchanged; this finding does not establish a history-loss defect.
-
-The corrected fixture waits for Home and completed route exposure; all twelve mounted cases pass.
-The trace still records that an earlier navigation gesture can be superseded by sign-out completion.
-No production navigation source changes here. Retain this finding for the remaining PWA lifecycle
-review: determine whether the sign-out transition should suppress new navigation until completion or
-preserve a newer deliberate destination, and add an actual rapid-navigation control before closure.
-
-## D1946: Existing invitation administration route is absent from the offline navigation allowlist
-
-Found 2026-11-16 while registering the new reset routes. `apps/web/src/App.tsx` mounts
-`/group-invitations`, and the browser fixture serves its application shell, but `apps/web/src/sw.ts`
-does not include that path in the navigation allowlist. This is a source-review defect candidate;
-an actual offline navigation failure has not been executed for this finding. Revisit invitation
-administration offline reload during the remaining website/PWA verification and add a targeted native
-browser control before resolving it. The reset-controls slice registers its own new routes only and
-does not claim the existing invitation route is verified offline.
+The unchanged full platform suite passes all 3,698 cases/221 files when run alone. Keep this
+candidate open because a passing rerun does not establish the cause or prove cleanup under the
+original timing. The first failure is retained; no assertion, deadline or unrelated source changed.
 
 ## D1935: Combined artifact graph cannot load the web documentation plugin from desktop
 
@@ -61,6 +40,13 @@ observed context, not an established exclusive cause. Do not enlarge deadlines o
 
 The separate unchanged full platform graph passes all 3,253 cases/208 files. Original failures remain
 preserved and their exclusive cause is unconfirmed. Subsequent heavy graphs run sequentially.
+
+The 2026-11-16 recovery/PWA lifecycle run repeats three unchanged timeout failures (report workbook,
+personal descriptor recovery and large report archive) while full components and native browsers are
+also running. Preserve `.local/recovery-pwa-lifecycle/platform-full.log`. D1971 separately records the
+remaining-timer assertion in that run. Repeat the full platform suite with no other active test graph;
+keep all assertions and deadlines. The isolated unchanged graph passes all 3,698 cases/221 files;
+retain the original failures and uncertainty about their exclusive cause.
 
 ## D1913: Concurrent coverage graph times out in two existing exhaustive report tests
 

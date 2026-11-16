@@ -126,6 +126,25 @@ it("associates an invalid email with its localized focused error", async () => {
   expect(input).toHaveAttribute("aria-invalid", "false");
   expect(screen.queryByRole("alert")).toBeNull();
 });
+it("removed receipt storage shows a local repair action and clears its warning after saving", async () => {
+  const f = await setup();
+  await f.createCode();
+  f.storage.clear();
+  fireEvent.click(screen.getByText(f.labels.memberResetReloadHistory));
+  await waitFor(() =>
+    expect(screen.getByText(f.labels.memberResetUnsaved)).toBeInTheDocument(),
+  );
+  expect(
+    screen.getByText(f.labels.memberResetStorageError),
+  ).toBeInTheDocument();
+  fireEvent.click(screen.getByText(f.labels.memberResetRepairStorage));
+  await waitFor(() =>
+    expect(screen.queryByText(f.labels.memberResetUnsaved)).toBeNull(),
+  );
+  expect(screen.queryByText(f.labels.memberResetStorageError)).toBeNull();
+  expect(f.issue).toHaveBeenCalledOnce();
+  expect(f.read).not.toHaveBeenCalled();
+});
 it.each(["en", "es"] as const)(
   "confirms selected-member issuance and displays a transient project-bound code in %s",
   async (language) => {

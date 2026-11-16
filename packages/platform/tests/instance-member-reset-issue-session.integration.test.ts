@@ -216,6 +216,65 @@ describe("scoped member reset issuance ownership", () => {
     expect(f.owner.getSnapshot().entries[0]?.receiptSaved).toBe(true);
     f.owner.dispose();
   });
+  it("marks a retained receipt unsaved after storage deletion and repairs it without a server request", async () => {
+    const f = setup();
+    await f.owner.issue(intent.requestId, selection());
+    f.storage.clear();
+    expect(f.owner.recover()).toMatchObject({
+      recoveryError: true,
+      entries: [{ receipt, receiptSaved: false }],
+    });
+    expect(await f.owner.checkOriginal(intent.requestId)).toEqual(receipt);
+    expect(f.owner.getSnapshot()).toMatchObject({
+      recoveryError: false,
+      entries: [{ receipt, receiptSaved: true }],
+    });
+    expect(f.journal.read()).toEqual([{ ...original, receipt }]);
+    expect(f.issue).toHaveBeenCalledOnce();
+    expect(f.generate).toHaveBeenCalledOnce();
+    expect(f.read).not.toHaveBeenCalled();
+    f.owner.dispose();
+    const reloaded = setup(f.storage);
+    expect(reloaded.owner.recover()).toMatchObject({
+      recoveryError: false,
+      entries: [{ receipt, receiptSaved: true, hasMaterial: false }],
+    });
+    reloaded.owner.dispose();
+  });
+  it("keeps recovery failure visible until every removed receipt is saved, including a failed repair", async () => {
+    const f = setup(),
+      second = { ...receipt, requestId: id(4600), resetId: id(4601) };
+    await f.owner.issue(intent.requestId, selection());
+    f.issue.mockResolvedValueOnce(second);
+    await f.owner.issue(second.requestId, selection());
+    f.storage.clear();
+    expect(f.owner.recover()).toMatchObject({
+      recoveryError: true,
+      entries: [{ receiptSaved: false }, { receiptSaved: false }],
+    });
+    await f.owner.checkOriginal(intent.requestId);
+    expect(f.owner.getSnapshot()).toMatchObject({
+      recoveryError: true,
+      entries: [{ receiptSaved: true }, { receiptSaved: false }],
+    });
+    f.observe.mockImplementationOnce(() => {
+      throw new Error("Synthetic receipt storage failure");
+    });
+    expect(await f.owner.checkOriginal(second.requestId)).toEqual(second);
+    expect(f.owner.getSnapshot()).toMatchObject({
+      recoveryError: true,
+      entries: [{ receiptSaved: true }, { receiptSaved: false }],
+    });
+    await f.owner.checkOriginal(second.requestId);
+    expect(f.owner.getSnapshot()).toMatchObject({
+      recoveryError: false,
+      entries: [{ receiptSaved: true }, { receiptSaved: true }],
+    });
+    expect(f.issue).toHaveBeenCalledTimes(2);
+    expect(f.generate).toHaveBeenCalledTimes(2);
+    expect(f.read).not.toHaveBeenCalled();
+    f.owner.dispose();
+  });
   it("refuses to dispatch when intent persistence fails", async () => {
     const f = setup();
     f.put.mockImplementationOnce(() => {
