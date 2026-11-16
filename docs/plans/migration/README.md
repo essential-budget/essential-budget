@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [owner grant state](evidence/07.1-instance-owner-recovery-session.md) now persists exact originals
+before dispatch, keeps restored history read-only and repairs unsaved receipts through storage alone.
+Transient authority/material stay outside snapshots; close, cancellation and retirement suppress late
+operations. All 48 focused cases, 3,653 platform cases/219 files and fourteen uncached static/build
+tasks pass. D1962/D1964 close with original evidence; D1963 retains the existing member storage-flag
+candidate for lifecycle review. All 350 pure hashes retain the actual 5,127-unit per-file four-metric
+100% binding. Inventory 2,262 and versions are unchanged. Current lookup/browser-session composition
+and guided controls are next. Phase 07.1 remains active, hosted validation stays deferred and no whole
+acceptance row advances.
+
 The [owner-recovery browser transport](evidence/07.1-instance-owner-recovery-transport.md) now validates
 selected-project lookup, issuance and exact original reads before transient credential dispatch.
 Bounded replies, strict correlation and cancellation preserve uncertain writes without reissue.

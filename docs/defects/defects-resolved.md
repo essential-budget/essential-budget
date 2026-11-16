@@ -1,5 +1,41 @@
 # Resolved defects
 
+## D1964: Owner grant state exports a type before any consumer needs it
+
+Found by the first complete state static gate on 2026-11-16. The unused-export check rejects
+`InstanceOwnerRecoverySession`, a return-type alias added alongside the factory before browser
+composition consumes that public type. Preserve `.local/instance-owner-recovery-session/static.log`.
+Remove the premature alias while retaining the consumed factory and its inferred return type; add
+public typing when the real composition needs it. Do not exclude the source or suppress unused checks.
+Recheck the complete gate after the in-progress integration graph finishes.
+
+Resolution: the unconsumed type alias is removed. The factory remains exported with its inferred
+return type. All fourteen uncached static/build tasks pass, including the unchanged unused-export gate.
+The full 3,653-case platform pass uses the same runtime implementation; only the unused type alias
+was removed afterward. No exclusion, suppression or artificial consumer was introduced.
+
+## D1962: Owner recovery retains a stale saved flag after storage records disappear
+
+Found during state review and reproduced on 2026-11-16 after the first 47 controls pass. Issue a grant,
+clear its browser Storage, then recover in the same view: the historical receipt remains in memory
+with `receiptSaved: true` despite no durable original/receipt remaining. The new targeted control
+fails on the flag. Preserve `.local/instance-owner-recovery-session/missing-storage-original.log` and
+`original-session.ts`. Start reconciliation with retained receipts marked unsaved, then mark saved
+only from matching validated records actually read. Preserve the historical receipt and repair storage
+explicitly without another issuance. Recheck deletion, normal reload, unsaved receipt repair and
+retirement before closure.
+
+Related source candidate: `packages/platform/src/instance-member-reset-issue-session.ts` uses the same
+`new Map(entries)` retention pattern. Revisit that existing member flow during the remaining recovery
+lifecycle review; its deletion scenario has not been executed here, and no unrelated source is changed.
+
+Resolution: retained entries start reconciliation with `receiptSaved: false`; only matching validated
+journal observations restore that flag. Recovery error state is derived from remaining unsaved receipts,
+including after successful repair. The formerly failing deletion control and all 48 focused cases
+pass, as do 3,653 full platform cases/219 files and fourteen uncached static/build tasks. Original
+source and failure evidence remain. The related existing member source candidate is tracked separately
+as D1963 and remains open; no existing member source was changed.
+
 ## D1961: Stalled-body transport fixture exceeds the pinned ES2023 type surface
 
 Found by final platform test type checking on 2026-11-16. The added stalled-response control uses

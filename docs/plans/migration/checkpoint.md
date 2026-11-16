@@ -1,5 +1,46 @@
 # Migration session checkpoint
 
+## 07.1 owner grant state verified; lookup/browser composition next (2026-11-16)
+
+Based on `0c529bdb`, branch `feature/schedule-timing`. The
+[grant operation owner](evidence/07.1-instance-owner-recovery-session.md) captures project/connection,
+transport, journal and token effects without an application actor. Selection and newly supplied
+Management credentials are detached before effects. Exact originals precede possible dispatch through
+the shared mutation pipeline; immutable receipts confirm issuance. Restored originals are read-only.
+Known receipts survive absent reads and storage failure; `repairReceipt` writes storage only. Deleted
+storage marks retained receipts unsaved. Scope/history keys include instance/request. Raw capabilities
+remain private to the view and are cleared on retirement or explicit cancellation; late/reentrant
+callbacks cannot revive retired operations. Credential denial permits replacement Management proof.
+
+All 48 focused cases, 3,653 platform cases/219 files and fourteen uncached static/build tasks pass.
+D1962/D1964 close with original failures preserved; D1963 remains an unexecuted source candidate in
+existing member issuance reconciliation. Next unused D1965. All 350 pure hashes retain the actual
+5,127-unit/324-file per-file four-metric 100% binding; units were not rerun. Inventory 2,262; frontend
+0.0.148, hosted 0200, local 0188, backup content 3 unchanged. Evidence:
+`.local/instance-owner-recovery-session/`. SQL, components, native/mounted browsers, actual Auth/
+Management, managed deployment and packaged checks were not rerun. All twenty mutation smoke journeys,
+68 website/Edge artifact checks and final formatting/source/privacy/link/ID/coverage-binding review
+pass, with owned resources removed. Finish dependency builds before tests importing their outputs.
+
+**Exact next implementation action:** implement transient selected-project owner lookup and composition
+with `createInstanceOwnerRecoverySession`. Keep Management tokens out of lookup snapshots and retained
+request identity. Validate captured lookup inputs, correlate returned request/project/email, preserve
+found versus not-found/ambiguous/ineligible, and allow new credentials after denied/error states.
+Bound and invalidate superseded reads using existing cancellation/read scheduling; close clears the
+selection. Compose one current lookup with one grant owner so issuance takes only the current eligible
+selection, while a new lookup closes old transient grant material without deleting history. Keep
+lookup/read operations separate from grant creation. Add focused reentrancy, supersession, cancellation,
+wrong-result, invalid proof, reload and disposal controls.
+
+Then attach lazy owner recovery to the selected browser connection. Follow the existing member reset
+redemption lifetime pattern for account/session replacement, sign-out, disconnect and failed identity
+inspection, while preserving signed-out access and connection-scoped Management history. Add native
+browser-session lifetime controls before mounting translated guided lookup/confirmation/temporary-code
+and original-read/storage-repair controls. Use shared modals and existing reset redemption; advance
+the frontend version for mounted UI changes. Continue Personal/Shared and website/PWA. Revisit
+D1946/D1948/D1963 in lifecycle verification. Hosted validation stays deferred; GCP and desktop are
+nonblocking. Continue immediately after the local commit; no whole acceptance row advances.
+
 ## 07.1 browser owner transport verified; operation ownership next (2026-11-16)
 
 Based on `ae150ff8`, branch `feature/schedule-timing`. The

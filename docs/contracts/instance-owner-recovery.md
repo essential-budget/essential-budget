@@ -2,8 +2,8 @@
 
 Status: the portable request, original intent, lookup result, issuance receipt, server provider
 policy, hosted grant SQL and protected Management handler are implemented and locally verified.
-Actual local Auth-service proof, portable state, durable originals and browser transport now pass.
-Operation ownership and guided controls remain dependent work.
+Actual local Auth-service proof, portable state, durable originals, browser transport and grant
+operation ownership now pass. Lookup/browser-session composition and guided controls remain dependent work.
 Synthetic provider tests do not establish an actual Management request or deployed recovery capability.
 Hosted validation remains deferred.
 
@@ -161,6 +161,30 @@ reissue. Reads and lookups retain retryable/cancelled errors. Cleanup cancels la
 stalled readers without awaiting uncooperative producer cleanup. Private diagnostics are sanitized.
 Actual Chromium/WebKit requests verify these browser boundaries against controlled responses, not a
 live Management service. Fresh server proof remains required for every request.
+
+## Scoped grant operation ownership
+
+`createInstanceOwnerRecoverySession` owns issuance, historical reads, transient material and explicit
+receipt storage repair for one selected connection view. It captures its scope and effects without
+requiring an application actor. Selection and supplied credentials are validated and detached before
+callbacks or asynchronous work. Generated capability material must satisfy the existing schema and
+canonical digest. The exact credential-free original is saved before the shared mutation pipeline
+can dispatch; only the transport callback marks possible issuance. Snapshots never contain Management
+authority or raw reset material.
+
+Restored originals remain read-only. A historical receipt or absent read cannot authorize another
+issuance. Every deliberate original read takes newly supplied credentials, even when local receipt
+storage needs repair. Validated unsaved receipts survive in memory, and `repairReceipt` retries only
+journal writes. Reconciliation derives saved flags from records actually read, so removed Storage
+entries become repairable without losing the historical receipt or sending another issuance.
+Instance/request identity keeps separate histories distinct. Code display uses only view-owned
+material within its original server interval; it does not assert current server authority.
+
+Close invalidates the view epoch before aborting and clearing material. Disposal also retires parent
+and event subscriptions. Cancelled dispatched writes remain uncertain; late results, concurrent
+gestures and reentrant callbacks cannot revive a retired operation. Ordinary credential denial permits
+newly supplied Management authority. The later browser composition must supply current lookup selection
+and retire this owner when the selected connection/account changes, while allowing signed-out recovery.
 
 ## Remaining effects and controls
 

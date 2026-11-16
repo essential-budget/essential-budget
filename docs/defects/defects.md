@@ -1,5 +1,15 @@
 # Open defects
 
+## D1963: Existing member issuance state may retain a saved flag after storage deletion
+
+Found by source inspection on 2026-11-16 during the owner-state deletion control (D1962).
+`packages/platform/src/instance-member-reset-issue-session.ts` starts reconciliation with
+`new Map(entries)` and marks saved state only for entries returned by the journal. A retained
+in-memory receipt absent from a later journal read therefore appears able to keep `receiptSaved: true`.
+The member deletion scenario has not been executed here. Revisit during remaining recovery/PWA
+lifecycle verification, reproduce actual deletion and verify storage-only restoration before closure.
+No existing member implementation is changed in the owner-state slice.
+
 ## D1948: Mounted reset fixture proceeds before sign-out navigation and route transition finish
 
 Found 2026-11-16 in the first mounted browser run. Both lost-reply reload cases reach the sign-in

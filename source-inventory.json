@@ -9038,5 +9038,13 @@
   "scripts/browser/instance-owner-recovery-transport.spec.ts": {
     "kind": "test",
     "reason": "Actual Chromium/WebKit fetch verifies owner recovery public headers, transient proof, lookup/read separation, foreign-project refusal, no-store and cancellation"
+  },
+  "packages/platform/src/instance-owner-recovery-session.ts": {
+    "kind": "effect",
+    "reason": "Selected-connection owner grant lifecycle with exact original persistence, transient material, supplied Management credentials, mutation cleanup and storage-only receipt repair"
+  },
+  "packages/platform/tests/instance-owner-recovery-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Owner grant state verifies exact dispatch persistence, history-only reload, fresh authority, private material, storage repair, cancellation, reentrancy and retirement"
   }
 }
