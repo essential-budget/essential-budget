@@ -9022,5 +9022,21 @@
   "scripts/browser/instance-owner-recovery-journal.spec.ts": {
     "kind": "test",
     "reason": "Native Chromium/WebKit owner recovery Storage reload, cross-tab history, connection isolation and explicit storage repair"
+  },
+  "packages/platform/src/hosted-instance-owner-recovery.ts": {
+    "kind": "effect",
+    "reason": "Selected-project transient Management transport with bounded validated requests/replies, deliberate lookup/issue/read, exact correlation and cancelled-write uncertainty"
+  },
+  "packages/platform/tests/hosted-instance-owner-recovery.integration.test.ts": {
+    "kind": "test",
+    "reason": "Owner transport privacy, body bounds, command/project/result matching, cancellation/deadlines and original-only recovery through replacement protected handlers"
+  },
+  "packages/platform/probes/owner-recovery-transport-browser.ts": {
+    "kind": "fixture",
+    "reason": "Test-only entry for native browser owner recovery fetch and cancellation without application registration"
+  },
+  "scripts/browser/instance-owner-recovery-transport.spec.ts": {
+    "kind": "test",
+    "reason": "Actual Chromium/WebKit fetch verifies owner recovery public headers, transient proof, lookup/read separation, foreign-project refusal, no-store and cancellation"
   }
 }

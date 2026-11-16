@@ -1,5 +1,48 @@
 # Migration session checkpoint
 
+## 07.1 browser owner transport verified; operation ownership next (2026-11-16)
+
+Based on `ae150ff8`, branch `feature/schedule-timing`. The
+[protected browser transport](evidence/07.1-instance-owner-recovery-transport.md) now exposes separate
+lookup, issue and exact-original read operations for the selected project. Only the public key is
+sent in headers; transient Management proof goes to the fixed Edge endpoint. Command/project and
+encoded 16 KiB request bounds precede dispatch. Response bounds, exact final URL, no redirect, JSON,
+no-store and exact correlation remain mandatory. Fifteen-second composite cancellation and stalled/
+late-body cleanup preserve uncertainty after possible writes. Null is valid only for original reads.
+
+All 56 focused controls, 3,605 platform cases/218 files, twelve actual Chromium/WebKit fetch cases,
+fourteen uncached static/build tasks and final test types/lint pass. D1960/D1961 close with original
+fixture evidence retained. One root-relative focused invocation collected no tests; the package-root
+rerun passes and both logs are retained. Full integration predates only the ES2023 test-helper fix;
+all 56 focused cases pass again afterward. All 350 pure hashes retain the actual 5,127-unit/324-file
+per-file four-metric 100% binding; units were not rerun. Inventory 2,260; frontend 0.0.148, hosted 0200,
+local 0188 and backup content 3 unchanged. Evidence: `.local/instance-owner-recovery-transport/`.
+SQL, components, mounted product recovery, actual Auth/Management, managed deployment and packaged
+checks were not rerun. All twenty mutation smoke journeys, 68 website/Edge artifact checks and final
+formatting/source/privacy/link/ID/coverage-binding review pass, with owned test resources removed.
+
+**Exact next implementation action:** implement one selected-project/connection owner for Management
+lookup and grant issuance/recovery, without constructing an application actor or requiring a prior
+application session. Capture transport, journal and token operations. Reuse `createMutationPipeline`,
+`interruptible`, existing CSPRNG/digest validation and typed portable state. Snapshot state must never
+contain Management credentials or raw reset material. Capture a current eligible lookup selection
+before issuance; each deliberate network operation takes newly supplied transient credentials and
+must validate its project. Save the exact digest-only original before dispatch. Load restored originals
+as read-only history, with identity keyed by instance/request. Never automatically reissue after
+uncertainty or absence. Validate receipts against the exact stored record and preserve unsaved valid
+receipts for a separate explicit storage-only repair. Original reads cannot issue, renew or write a
+password. Temporary code display requires view-owned material plus the original server interval.
+
+Close/retirement must invalidate operations before aborting, suppress reentrant/late callbacks and
+clear private view material. Selected connection/account replacement must retire the old owner while
+retaining its portable history; signed-out owner recovery remains available. Add focused integration
+controls for dispatch persistence, lookup eligibility, reload, exact history, storage failures/repair,
+changed credentials, cancellation, callback reentrancy and disposal. Then compose browser-session
+ownership and mount guided English/Spanish shared-modal controls using existing code/redemption.
+Continue Personal/Shared and website/PWA. D1946/D1948 retain PWA follow-up. Hosted validation stays
+deferred; GCP and desktop are nonblocking. Continue immediately after the local commit; no whole
+acceptance row advances. Finish dependency builds before tests importing their outputs.
+
 ## 07.1 owner originals and storage verified; browser transport next (2026-11-16)
 
 Based on `39f7d8ec`, branch `feature/schedule-timing`. The

@@ -1,5 +1,12 @@
 # Engineering inventory
 
+Owner-recovery browser transport adds four classified effect/test/fixture sources, bringing ownership
+to **2,260**. All **56 focused cases**, **3,605 platform cases/218 files**, twelve actual Chromium/WebKit
+fetch controls, fourteen uncached static/build tasks and final fixture types/lint pass. All **350 pure
+hashes** retain the preceding actual **5,127-unit/324-file** per-file four-metric 100% coverage binding.
+No dependency, exclusion, threshold, schema or frontend version changes. See the
+[transport evidence](../plans/migration/evidence/07.1-instance-owner-recovery-transport.md).
+
 Owner-recovery state and storage add nine classified sources, bringing ownership to **2,256**.
 The two new pure modules bring coverage to **350 pure sources**, all at per-file **100%
 statements/branches/functions/lines** in **5,127 units/324 files**. All **3,549 platform cases/217 files**,

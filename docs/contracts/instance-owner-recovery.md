@@ -2,8 +2,8 @@
 
 Status: the portable request, original intent, lookup result, issuance receipt, server provider
 policy, hosted grant SQL and protected Management handler are implemented and locally verified.
-Actual local Auth-service proof, portable state and durable browser originals now pass. Browser
-transport, operation ownership and guided controls remain dependent work.
+Actual local Auth-service proof, portable state, durable originals and browser transport now pass.
+Operation ownership and guided controls remain dependent work.
 Synthetic provider tests do not establish an actual Management request or deployed recovery capability.
 Hosted validation remains deferred.
 
@@ -143,6 +143,24 @@ content address, with a 4,096-code-unit per-value bound. Captured Storage method
 replacement from changing an existing journal. Storage failures remain sanitized and retryable through
 an explicit operation. The journal itself performs no network or password operation and stores no
 Management token or temporary code. Actual Chromium/WebKit controls verify reload and cross-tab behavior.
+
+## Selected-project browser transport
+
+`createHostedInstanceOwnerRecovery` captures the selected public connection and fetch operation.
+Separate lookup, issue and original-read methods reject wrong commands or project identity before
+credentials can leave their transient owner. Requests use only the public key header at the fixed
+project Edge endpoint, with no application Authorization, cookies or referrer. The browser performs
+no direct Management request and stores no credentials.
+
+Each encoded request and response is bounded to 16 KiB, including JSON escape expansion. A fifteen-
+second browser deadline combines caller, connection and cleanup signals. Replies require exact final
+URL, no redirect, JSON media and no-store policy, followed by strict result parsing and correlation.
+Null is valid only for an exact original read. An issuance dispatch callback can retire before fetch;
+after possible dispatch, lost/cancelled/malformed replies remain uncertain and do not automatically
+reissue. Reads and lookups retain retryable/cancelled errors. Cleanup cancels late bodies and releases
+stalled readers without awaiting uncooperative producer cleanup. Private diagnostics are sanitized.
+Actual Chromium/WebKit requests verify these browser boundaries against controlled responses, not a
+live Management service. Fresh server proof remains required for every request.
 
 ## Remaining effects and controls
 

@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [owner-recovery browser transport](evidence/07.1-instance-owner-recovery-transport.md) now validates
+selected-project lookup, issuance and exact original reads before transient credential dispatch.
+Bounded replies, strict correlation and cancellation preserve uncertain writes without reissue.
+All 56 focused cases, 3,605 platform cases/218 files, twelve native Chromium/WebKit fetch controls,
+fourteen uncached static/build tasks and final test types/lint pass. D1960/D1961 close with original
+fixture evidence. All 350 pure hashes retain the actual 5,127-unit per-file four-metric 100% binding;
+units were not rerun. Inventory is 2,260 and versions are unchanged. Selected-connection operation
+ownership and guided controls are next. Phase 07.1 remains active; hosted validation stays deferred
+and no whole acceptance row advances.
+
 The [durable owner-recovery records](evidence/07.1-instance-owner-recovery-state.md) now retain exact
 project/connection/instance originals and immutable historical receipts without persistent credentials.
 Append-only content addresses preserve concurrent conflicts. All 5,127 units/324 files, 350 pure sources

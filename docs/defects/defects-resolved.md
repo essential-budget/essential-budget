@@ -1,5 +1,35 @@
 # Resolved defects
 
+## D1961: Stalled-body transport fixture exceeds the pinned ES2023 type surface
+
+Found by final platform test type checking on 2026-11-16. The added stalled-response control uses
+`Promise.withResolvers`, which runs on the test runtime but is absent from the repository's pinned
+ES2023 type libraries. Type checking fails TS2550 after the 56 focused and 3,605 full platform cases
+pass. Preserve `.local/instance-owner-recovery-transport/types-final.log` and
+`original-stream-integration.test.ts`. Use the existing `deferredAuth` test helper for the same
+observable stream barrier; keep the production target, dependencies, assertions and timeouts unchanged.
+Rerun the affected controls and final test types/lint before closure.
+
+Resolution: the stream barrier now uses the existing typed deferred fixture helper. All 56 focused
+transport cases pass again, including all three stalled-body cases, and final platform test types and
+lint pass. The production target, dependencies, timeouts and runtime code remain unchanged. The full
+3,605-case pass predates only this fixture helper replacement; focused controls verify the replacement.
+
+## D1960: Owner transport null-result fixture reuses a consumed response body
+
+Found during review on 2026-11-16 after the first 53-case focused transport run passed. The absence
+control resolves all three sequential calls with one Response object. Its read consumes the null body;
+subsequent issue/lookup assertions therefore exercise an already consumed stream instead of independently
+valid null responses. Preserve `.local/instance-owner-recovery-transport/original-integration.test.ts`
+and `focused.log`. Return a fresh null response for each call, preserving the assertions that only an
+exact read accepts null and neither lookup nor issuance retries. Production handling is unchanged;
+rerun the corrected focused and full platform cases before closure.
+
+Resolution: each sequential null-result request now receives a fresh Response. All original assertions
+remain, and the corrected 56-case focused suite passes, including the stalled-body additions. The
+complete platform suite passes 3,605 cases/218 files. The original passing-but-incomplete fixture and
+its output remain preserved. No production behavior changed for this finding.
+
 ## D1959: Owner original-read constructor returns an unnecessarily broad request type
 
 Found by the first state/journal static gate on 2026-11-16. The original-read constructor validates an
