@@ -5,6 +5,10 @@ orchestration, browser recovery and administrator composition are locally verifi
 Mounted English/Spanish send consent and original-result recovery are also locally verified.
 Guided email configuration and managed delivery remain pending. Copied invitations remain usable without email.
 
+The [guided configuration contracts](instance-email-configuration.md) now define shared provider
+validation, versioned administration choices and credential-free original recovery. Their protected
+storage, runtime selection and mounted setup remain pending.
+
 ## Request and recovery
 
 The strict `instance-invitation.email` request carries one recipient, language, request ID, invitation

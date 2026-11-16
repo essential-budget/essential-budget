@@ -1,56 +1,17 @@
 import { z } from "zod";
 import ipaddr from "ipaddr.js";
+import { emailProviderConfigurationSchema } from "@essential-budget/core/email-provider-configuration";
 import { DomainError, uuidSchema } from "@essential-budget/core/primitives";
 
 const address = z
   .email()
   .max(254)
   .refine((value) => value === value.toLowerCase());
-const common = {
-  sender: address,
-  timeoutMs: z.number().int().min(1).max(10000).default(10000),
-};
-const configurationSchema = z.discriminatedUnion("provider", [
-  z.strictObject({
-    ...common,
-    provider: z.literal("resend"),
-    apiKey: z
-      .string()
-      .min(8)
-      .max(256)
-      .regex(/^re_[A-Za-z0-9_-]+$/),
-  }),
-  z.strictObject({
-    ...common,
-    provider: z.literal("smtp"),
-    host: z
-      .string()
-      .max(253)
-      .regex(/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/),
-    port: z
-      .number()
-      .int()
-      .min(1)
-      .max(65535)
-      .refine((value) => value !== 25 && value !== 587),
-    security: z.enum(["tls", "starttls"]),
-    username: z
-      .string()
-      .min(1)
-      .max(1024)
-      .regex(/^[^\p{Cc}]*$/u),
-    password: z
-      .string()
-      .min(1)
-      .max(4096)
-      .regex(/^[^\p{Cc}]*$/u),
-  }),
-]);
 export type EmailOutcome = "accepted" | "rejected" | "unknown";
 
 /** Protected deployment input only. Never expose schema diagnostics containing credentials. */
 export function emailProviderConfiguration(input: unknown) {
-  const result = configurationSchema.safeParse(input);
+  const result = emailProviderConfigurationSchema.safeParse(input);
   if (!result.success) throw new DomainError("capability_unavailable");
   return Object.freeze(result.data);
 }

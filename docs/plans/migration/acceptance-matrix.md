@@ -1,5 +1,15 @@
 # Acceptance and evidence matrix
 
+The [guided email configuration contracts](evidence/07.1-instance-email-configuration-contract.md)
+now share existing SMTP/Resend validation and separate transient credentials from public reviewed
+settings, original intent, current status and correlated historical receipts. All **5,210 units/329
+files**, **3,781 platform cases/226 files**, fourteen uncached static/build tasks, twenty mutation smoke
+journeys and 68 artifacts pass. All **355 pure sources** meet per-file four-metric 100%. Inventory
+**2,300**; versions remain **0.0.151 / 0201 / 0188**, backup content 3. Protected SQL, runtime selection
+and retained guided controls remain next; this dependency exposes no new endpoint. D1914/D1971/D1989
+remain open; next unused D1990. No whole acceptance row advances. Continue immediately through the
+website/PWA track; managed validation and desktop remain deferred.
+
 The [reviewed Personal/Shared controls](evidence/07.1-budget-sharing-mode-controls.md) now compose
 current review, exact durable intent, sibling refresh and unavailable-budget recovery in the retained
 English/Spanish sharing page. All **5,140 units/327 files**, **3,781 platform cases/226 files**,

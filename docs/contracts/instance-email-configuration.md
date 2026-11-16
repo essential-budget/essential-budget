@@ -1,0 +1,103 @@
+# Guided optional email configuration
+
+Status: portable provider/settings/request/status/receipt contracts are implemented. All 5,210 unit
+cases, complete per-file pure coverage, 3,781 platform cases, static/build, smoke and artifact gates pass.
+See the [contract evidence](../plans/migration/evidence/07.1-instance-email-configuration-contract.md).
+Protected storage, runtime selection, browser ownership and guided controls remain subsequent work.
+This contract does not yet expose a new configuration endpoint or enable another email flow.
+
+## Existing provider behavior
+
+`email-provider-configuration.ts` shares the existing SMTP/Resend rules between portable validation
+and the protected server policy. SMTP retains its canonical DNS host, encrypted TLS/STARTTLS choice,
+supported port exclusions, exact username/password and bounded timeout. Resend retains its fixed
+provider and key format. The server wrapper still maps invalid deployment configuration to a sanitized
+capability refusal. Existing provider transports retain their destination, certificate, DNS, redirect,
+response and uncertainty checks. No provider request is made by these pure helpers.
+
+Public provider settings contain the provider, sender, timeout and, for SMTP, host/port/security.
+They omit API key, SMTP username, password, credential hash and Vault identity. Full configuration is
+transient protected input. Parsing failures expose a stable error without credential-bearing schema
+diagnostics. Explicit projections construct public values rather than deleting a few secret fields
+from an otherwise arbitrary object. Parsed values and public intent are detached from caller input;
+configuration and provider objects are frozen.
+
+## Reviewed administration settings
+
+A configuration includes a connection UUID, displayed group name, canonical HTTPS application origin
+and provider configuration. The group name is bounded and excludes control/direction characters.
+The origin excludes credentials, paths, query strings and fragments, and must equal its canonical
+origin. The shared connection-origin validator also retains existing loopback behavior for ordinary
+connection links; email configuration separately requires HTTPS.
+
+These are explicit instance-administrator settings, not fields on an invitation-send request. The
+server derives the actual project reference and publishable key from its trusted runtime. Guided
+controls can prefill the current connection/name/application origin for review without asking an
+administrator to construct deployment JSON. Saving message context does not grant membership,
+budget access or permission to use another project's credentials. The protected implementation must
+recheck a live identity, session, current instance and administrator role in the mutation transaction.
+Budget ownership alone never permits email configuration.
+
+`instance-email.configure` takes a request UUID, expected version and transient full configuration.
+`instance-email.disable` takes only request UUID and expected version. The caller cannot supply
+actor, instance authority, resulting version, Vault identity or completion time. Expected versions
+are safe nonnegative integers, with zero representing no saved instance override.
+
+## Public state and original recovery
+
+`instanceEmailConfigurationIntent` preserves the original command, request UUID, expected version
+and public reviewed settings. It contains no raw credentials or credential digest. A browser can
+save this exact public intent before sending transient credential material. The future journal must
+reject private-field-expanded or conflicting records and scope originals to the current project,
+instance and actor. A reload can inspect original results without retaining or reconstructing secrets.
+
+A committed receipt binds command, request, actor, instance, expected version, resulting version,
+public settings and commit time. Configure has public settings; disable has null settings. Every new
+committed command increments the version exactly once, including an explicit repeated disable.
+Safe difference checks enforce that relationship without overflowing arithmetic. Receipt correlation
+requires exact normalized intent and public settings. Malformed, foreign or credential-bearing replies
+cannot confirm an original. A matching receipt is historical evidence, not current configuration.
+
+Current status is separate. Version zero has no update timestamp and distinguishes no configuration
+from protected deployment configuration. A saved instance override has a positive version and update
+time; its settings may be null after explicit disable. This retained version makes disable different
+from deleting a row and silently reactivating deployment fallback. A later configuration or disable
+must never be undone by replaying an old receipt.
+
+Original-result recovery must read the saved request, never automatically resend missing secrets or
+substitute new credentials into an uncertain original. An absent original means no committed receipt
+was observed, not proof that earlier in-flight work can no longer commit. Re-entering lost credentials
+requires a fresh explicit decision against the current reviewed version. The protected transaction
+must serialize that choice against late originals and reject conflicting intent under the same ID.
+A server-private input fingerprint can bind credential material without exposing it to public state.
+
+## Protected implementation still required
+
+Reuse the existing Vault and logging-readiness contract in
+[File and secret boundaries](files-and-secrets.md). Separate instance-admin bindings from personal
+provider ownership. Check actual service readiness before sending credential parameters and recheck
+it in the transaction; store only protected Vault content and nonsecret public metadata. No secret
+belongs in ordinary receipts, audit, notices, logs, client storage or application backups. Supabase
+Vault documents encrypted storage and a separately permissioned decrypted view; that view is not a
+browser API. See [Vault](https://supabase.com/docs/guides/database/vault).
+
+The existing protected `EB_INVITATION_EMAIL` deployment setting remains an initial configuration
+source. Its runtime availability does not provide application version-conflict or original-recovery
+guarantees. The new protected reader must prefer a saved instance override, including explicit
+disable, and otherwise preserve configured deployment behavior. Configuration writes do not send a
+test message. Each actual email still needs the current invitation reservation and bounded provider
+path described in [Optional invitation email](instance-invitation-email.md).
+
+Supabase Auth SMTP is a separate project-management setting. Its documented example changes several
+Auth options, which this feature must not copy or mutate implicitly. Invitations use the existing
+application delivery path; optional Auth mail, magic links and later digests retain their own
+implementation/acceptance scope. See
+[Auth SMTP configuration](https://supabase.com/docs/guides/auth/auth-smtp).
+
+Before mounting controls, verify actual transaction authorization, current-role loss, concurrent
+administrators, version overflow rollback, identical and conflicting requests, safe logging refusal,
+rotation/disable/fallback, original receipt recovery and absence of secrets in all public projections.
+Then add the existing platform mutation lifecycle, private transient ownership, bilingual retained
+controls, current read/receipt/storage errors and real browser evidence. D1989 records an existing
+email-form reopen candidate to revisit with that UI. Copied invitations and no-email member recovery
+remain available independently of configuration.

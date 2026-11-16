@@ -9182,5 +9182,21 @@
   "apps/web/src/BudgetSharingModePanel.tsx": {
     "kind": "effect",
     "reason": "Retained reviewed Personal/Shared confirmation, protected-owner counts and exact original recovery controls."
+  },
+  "packages/core/src/email-provider-configuration.ts": {
+    "kind": "pure",
+    "reason": "Shared existing SMTP/Resend configuration validation and explicit credential-free administrator metadata."
+  },
+  "packages/core/tests/email-provider-configuration.unit.test.ts": {
+    "kind": "test",
+    "reason": "Portable configuration boundaries, malformed inputs, credential privacy, immutable values and exact historical correlation."
+  },
+  "packages/core/src/instance-email-configuration.ts": {
+    "kind": "pure",
+    "reason": "Strict transient administrator configuration, public intent/status, versioned historical receipts and exact correlation."
+  },
+  "packages/core/tests/instance-email-configuration.unit.test.ts": {
+    "kind": "test",
+    "reason": "Portable configuration boundaries, malformed inputs, credential privacy, immutable values and exact historical correlation."
   }
 }

@@ -414,3 +414,29 @@ export {
 
 export * from "./instance-owner-recovery.js";
 export * from "./instance-owner-recovery-state.js";
+
+export {
+  emailProviderSettingsSchema,
+  emailProviderConfigurationSchema,
+  parseEmailProviderConfiguration,
+  emailProviderSettings,
+  type EmailProviderSettings,
+  type EmailProviderConfiguration,
+} from "./email-provider-configuration.js";
+export {
+  instanceEmailSettingsSchema,
+  instanceEmailConfigurationSchema,
+  instanceEmailConfigurationRequestSchema,
+  instanceEmailConfigurationIntentSchema,
+  instanceEmailConfigurationStatusSchema,
+  instanceEmailConfigurationReceiptSchema,
+  parseInstanceEmailConfigurationRequest,
+  instanceEmailConfigurationIntent,
+  matchesInstanceEmailConfigurationReceipt,
+  type InstanceEmailSettings,
+  type InstanceEmailConfiguration,
+  type InstanceEmailConfigurationRequest,
+  type InstanceEmailConfigurationIntent,
+  type InstanceEmailConfigurationStatus,
+  type InstanceEmailConfigurationReceipt,
+} from "./instance-email-configuration.js";

@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## 07.1 guided email contracts verified; protected configuration next (2026-11-16)
+
+Based on `1b2998a9`, branch `feature/schedule-timing`. The
+[contract evidence](evidence/07.1-instance-email-configuration-contract.md) binds shared SMTP/Resend
+validation, transient configure/disable input, credential-free intent, explicit deployment/instance
+status and exact historical receipts. Existing transport behavior and sanitized server failures are
+preserved. Configuration writes will require current instance administration and expected version;
+reload recovery reads original results without reconstructing or replaying missing credentials.
+
+All 5,210 units/329 files, 355 pure files at per-file four-metric 100%
+(9,828/8,354/2,502/8,938), 3,781 platform cases/226 files, fourteen uncached static/build tasks,
+twenty mutation smoke cases and 68 artifacts pass. Inventory 2,300; frontend 0.0.151, hosted 0201,
+local 0188, backup content 3 unchanged. No new defect candidate; D1914/D1971/D1989 stay open and
+next unused ID is D1990. Logs and exact bindings: `.local/instance-email-configuration/`.
+Feature SQL, components, feature browsers, actual Auth/Management, managed deployment and desktop
+were not rerun for this portable dependency. No new endpoint or whole acceptance pass is claimed.
+
+**Exact next action:** implement the protected configuration SQL dependency, inspecting the current
+migration manifest and schema/backup ownership inventories before adding the next hosted migration.
+Reuse `0037_hosted_personal_secrets.sql` logging readiness and placeholder-then-encrypted-update
+pattern with separate instance-admin ownership. Reuse the current live Auth/session/instance fence
+from `0193_instance_invitation_email.sql`. Check readiness before credential transport and again in
+the transaction. Keep plaintext and credential fingerprints out of public status, receipts, audit and
+backups. Authenticated clients get only current-admin metadata and exact original-result reads;
+service-only mutations recheck current authority before replay and serialize expected versions.
+
+Retain a positive version when disabled so protected deployment fallback cannot silently reactivate.
+Bind exact secret-bearing input privately for idempotency; public intent omits even the digest.
+Current status is separate from historical receipts. Test current-role/session loss, concurrent
+administrators, stale versions, overflow rollback, conflicting IDs, logging refusal, rotation,
+disable and missing/original results against disposable SQL. Vault's test double cannot establish
+actual managed encryption. Keep provider use tied to the existing invitation reservation and runtime
+server identity. Follow with protected handler/runtime/platform and retained bilingual guided controls.
+Revisit D1989 when editing the email panel; its unchanged passing repeat is not a causal fix.
+
+Continue directly through website/PWA dependencies. Managed validation remains deferred;
+07.2 native provisioning and GCP/desktop are nonblocking. No provider mail or actual credentials were
+used. A passing checkpoint, local commit or compaction is a continuation point, not a reason to stop.
+
 ## 07.1 Personal/Shared controls verified; guided email configuration next (2026-11-16)
 
 Based on `43139f8d`, branch `feature/schedule-timing`. The
