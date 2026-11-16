@@ -2,6 +2,16 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  groupInvitationEmailSubject: "Your Essential Budget group invitation",
+  groupInvitationEmailIntro:
+    "You have been invited to join a group in Essential Budget.",
+  groupInvitationEmailGroup: "Group",
+  groupInvitationEmailExpires: "Expires",
+  groupInvitationEmailInstructions:
+    "Open the link to review the group and choose how to join. This link can be used once. Joining does not share any budget automatically.",
+  groupInvitationEmailPrivacy:
+    "Keep this link private. If you did not expect this invitation, you can ignore this email.",
+
   groupInvitationsRefresh: "Refresh invitations",
   groupInvitationsTitle: "Group invitations",
   groupInvitationsUnavailable:
@@ -1717,6 +1727,16 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  groupInvitationEmailSubject: "Tu invitación a un grupo de Essential Budget",
+  groupInvitationEmailIntro:
+    "Te han invitado a unirte a un grupo en Essential Budget.",
+  groupInvitationEmailGroup: "Grupo",
+  groupInvitationEmailExpires: "Caduca",
+  groupInvitationEmailInstructions:
+    "Abre el enlace para revisar el grupo y elegir cómo unirte. Este enlace se puede usar una sola vez. Unirse no comparte ningún presupuesto automáticamente.",
+  groupInvitationEmailPrivacy:
+    "Mantén este enlace en privado. Si no esperabas esta invitación, puedes ignorar este correo.",
+
   groupInvitationsRefresh: "Actualizar invitaciones",
   groupInvitationsTitle: "Invitaciones al grupo",
   groupInvitationsUnavailable:

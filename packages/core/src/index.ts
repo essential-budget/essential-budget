@@ -385,3 +385,5 @@ export * from "./instance-invitation-state.js";
 export * from "./instance-admission.js";
 export * from "./instance-admission-recovery.js";
 export * from "./instance-admission-record.js";
+
+export * from "./instance-invitation-email.js";

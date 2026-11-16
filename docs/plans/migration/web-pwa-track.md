@@ -1,5 +1,12 @@
 # Website and PWA execution track
 
+The [invitation email contract](evidence/07.1-instance-invitation-email-contract.md) now validates transient requests,
+digest-only recovery intent, exact provider receipts and English/Spanish plain-text messages.
+Its 72 focused cases and all 333 pure files at per-file four-metric 100% pass. This is the portable
+contract dependency: atomic send reservation, configured SMTP/Resend transport, browser recovery and
+explicit send UI are next. Phase 07.1 and managed validation remain pending; copied invitations stay
+available without email. No acceptance row advances and no real email is sent.
+
 The [administrator invitation UI](evidence/07.1-instance-invitation-ui.md) now provides current history,
 confirmed issuance/revocation, transient copy/manual delivery and exact original-result recovery.
 Route departure and authority loss retire link material; ordinary membership stays separate.

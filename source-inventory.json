@@ -8502,5 +8502,13 @@
   "supabase/migrations/0192_instance_invitation_cursor.sql": {
     "kind": "effect",
     "reason": "Hosted reader and partial index align cursor validation, ordering and seeking to canonical millisecond timestamps without modifying invitation history"
+  },
+  "packages/core/src/instance-invitation-email.ts": {
+    "kind": "pure",
+    "reason": "Strict transient email input, digest-only recovery intent, exact historical receipt correlation and localized plain-text invitation rendering."
+  },
+  "packages/core/tests/instance-invitation-email.unit.test.ts": {
+    "kind": "test",
+    "reason": "Email trust-boundary, secret-safe errors, foreign receipts, expiration and bilingual message unit assertions."
   }
 }

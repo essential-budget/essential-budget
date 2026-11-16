@@ -1,5 +1,13 @@
 # Engineering inventory
 
+## Invitation email contract in 07.1
+
+Two append-only entries advance classification to 2,128: one portable pure email contract and its
+unit suite. There are 333 pure files, all at per-file four-metric 100% across 4,474 unit cases. The
+contract reuses strict fragment links, current invitation lifecycle, DateUtils and typed English/Spanish
+catalogs. No dependency, runtime schema, frontend version or backup-content change occurs.
+See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-email-contract.md).
+
 ## Administrator invitation UI in 07.1
 
 Nine append-only classifications advance source ownership from 2,117 to 2,126: the platform clipboard

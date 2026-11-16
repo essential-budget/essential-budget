@@ -1,5 +1,13 @@
 # Resolved defects
 
+## D1869: Email contract controller selected no root unit task
+
+The first email contract controller invoked the workspace task name test:unit under the root-only filter. Turbo exited successfully while reporting zero tasks executed, so that stage established no unit-test evidence. Static checks did run and pass. Preserve the original log; select the repository root check:unit task and require actual test counts before recording verification.
+
+Resolution: The corrected root task executes 72 focused cases against unchanged source/test hashes.
+The full 4,474-case coverage graph also executes the suite. The zero-task stage is retained as
+unexecuted unit evidence, never a passing test. See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-email-contract.md).
+
 ## D1868: Administrator dialogs omit the retained sharing content spacing
 
 Correctly timed wide English and narrow Spanish screenshots show the new link text, field and copy button flush against modal edges. The existing sharing dialogs apply the sharing-modal class to provide retained fieldset padding; the new issue/revoke and link dialogs omit it. Preserve the screenshots and original components, reuse the existing sharing class, then verify inset field geometry and inspect both engines again without changing the shared modal layout.

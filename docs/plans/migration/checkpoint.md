@@ -1,5 +1,27 @@
 # Migration session checkpoint
 
+## 07.1 email contract verified; atomic delivery reservation next (2026-11-15)
+
+Based on `164e59a4`. The portable [email contract dependency](evidence/07.1-instance-invitation-email-contract.md)
+passes 72 focused cases, 4,474 units/307 files, 333 pure files at per-file four-metric 100%, 2,966 platform
+cases/197 files, 250 components/33 files, consumer static/build checks and twenty mutation smoke cases.
+Inventory is 2,128. Frontend 0.0.146, hosted/local schemas 0192/0188 and backup content 3 are unchanged.
+D1869 closes with the original zero-task log preserved; D1822/D1833/D1856 remain unchanged. Next unused D1870.
+
+**Exact next action:** finish final binding and local contract commit, then implement the 07.1 atomic
+SQL invitation email reservation and original-result read. Recheck live session/current administrator,
+active issuer, digest, expiry, lifecycle and exact version in the transaction that records an attempt.
+Keep raw tokens out of durable rows. A single attempt may be accepted, rejected or unknown; checking
+it cannot silently resend. Then implement protected SMTP/Resend configuration and transport, browser
+recovery and explicit send UI. Implementation authorization does not authorize real mail. Continue
+member reset, management-authority owner recovery and Personal/Shared afterward without stopping at
+passing checkpoints. Website/PWA priority and retained-backup recovery remain in effect.
+
+Official provider/runtime constraints are recorded in the contract. Resend's 24-hour deduplication
+window is insufficient for indefinite recovery; hosted SMTP cannot use ports 25 or 587. Preserve
+copied delivery without email. The developer chose to continue local work while hosted validation remains deferred for credential refresh; default
+checks must not load hosted credentials. GCP/deferred desktop are not website/PWA blockers.
+
 ## 07.1 administrator invitation UI verified; configured email delivery next (2026-11-15)
 
 Based on `068346c1`, branch `feature/schedule-timing`. The administrator dependency passes
