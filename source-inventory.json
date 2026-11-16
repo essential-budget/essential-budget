@@ -9102,5 +9102,13 @@
   "scripts/browser/instance-owner-recovery-controls.spec.ts": {
     "kind": "test",
     "reason": "Mounted bilingual owner recovery, actual grant SQL, exact lost-reply reads, private form cleanup, storage repair, navigation and offline route controls"
+  },
+  "packages/core/src/budget-sharing-mode.ts": {
+    "kind": "pure",
+    "reason": "Strict explicit Personal/Shared commands and exact historical receipt correlation, including reviewed scope and version bounds."
+  },
+  "packages/core/tests/budget-sharing-mode.unit.test.ts": {
+    "kind": "test",
+    "reason": "Personal/Shared trust boundaries, affected-count constraints, exact no-op/change receipts and safe arithmetic bounds."
   }
 }

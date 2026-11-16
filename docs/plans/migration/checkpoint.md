@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## 07.1 Personal/Shared contract verified; transactional mode write next (2026-11-16)
+
+Based on `a581c375`, branch `feature/schedule-timing`. The
+[portable mode contract](evidence/07.1-budget-sharing-mode-contract.md) adds strict
+`budget-sharing-mode.set` input (request/budget/mode/expectedVersion/expectedScopeRevision) and exact
+historical receipt correlation. Shared receipts cannot claim removals. A changed mode or ordinary
+access cleanup increments budget version once; a true no-op preserves it. Every committed command
+advances reviewed scope once. No caller identity or trusted client counts enter the command.
+The existing financial update/invitation contracts remain unchanged. No mode write is dispatched yet.
+
+All 5,132 units/325 files pass; all 351 pure sources meet per-file 100% statements/branches/functions/
+lines. Counts: 9,756 statements, 8,285 branches, 2,484 functions, 8,871 lines. Fourteen uncached static/
+build tasks, final core lint/types, twenty mutation smoke journeys and 68 website/Edge artifact checks
+pass. Inventory 2,278; frontend 0.0.150, hosted 0200, local 0188 and backup content 3 unchanged. Evidence:
+`.local/budget-sharing-mode/`. No new defect; next unused D1973. Platform/components, standalone SQL,
+mounted feature browsers, actual Auth/Management, managed deployment and packaged desktop not rerun.
+
+**Exact next action:** implement hosted migration 0201 for `fn_budget_sharing_mode_set(jsonb)` and a
+standalone disposable-database suite. Follow the existing mutation-actor identity serialization,
+current owner checks before receipt replay, normalized fingerprints, budget locks and exact safe
+version/revision gates. Inspect the current definitions of record/change helpers before reuse.
+Personal removes accepted View/Edit grants and cancels pending View/Edit invitations while preserving
+accepted co-owners and pending Owner offers. Shared grants no access. Existing issuance/acceptance
+must continue leaving explicit mode unchanged. An explicit same-mode Personal request can clean
+reviewed ordinary access; a no-op has no removed/canceled rows and preserves the entity version.
+
+All cleanup, selected-budget preference changes, audit, pending notification/delivery cancellation,
+personal/budget invalidation and receipt must commit together. Preserve financial rows, backups,
+instance memberships, co-owner grants and unrelated personal order. Test current role/session loss,
+foreign identities/budgets, stale reviewed scope, concurrent invitation acceptance/promotion, exact
+retry/mismatch, all late overflow rollback, table/function privileges and unchanged financial state.
+Update the hosted manifest/catalog and exact privilege inventories with actual generated evidence;
+local schema stays unchanged. Then implement platform transport/journal/state/recovery and the
+coherent current review/translated controls through existing sharing ownership and shared mutation UI.
+
+Website/PWA continuation is authorized; a verified commit is not a stop. Hosted validation remains
+deferred, and GCP/desktop are nonblocking. Finish dependency builds before importing outputs and keep
+full platform tests separate from other test graphs. No whole acceptance row advances.
+
 ## 07.1 recovery/PWA lifecycle verified; Personal/Shared next (2026-11-16)
 
 Based on `1b5f29df`, branch `feature/schedule-timing`. The

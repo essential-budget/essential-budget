@@ -1,5 +1,13 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [explicit Personal/Shared contract](evidence/07.1-budget-sharing-mode-contract.md) now binds
+reviewed scope/version to strict mode commands and exact historical receipts. All **5,132 units/325
+files** pass; all **351 pure files** achieve per-file four-metric 100%. Fourteen uncached static/build
+tasks, final core lint/types, twenty mutation smoke cases and 68 website/Edge artifacts pass.
+Inventory **2,278**; versions remain **0.0.150 / 0200 / 0188**, backup content 3. SQL, platform ownership
+and retained controls are next; no new operation is exposed yet. No whole acceptance row advances.
+Hosted validation stays deferred. Continue immediately through the website/PWA dependencies.
+
 The [recovery/PWA lifecycle corrections](evidence/07.1-recovery-pwa-lifecycle.md) now repair deleted
 member receipts locally, retain offline invitation routing, preserve later navigation during sign-out
 and capture invitation fragments opened on the same document. Frontend **0.0.150**. All forty focused

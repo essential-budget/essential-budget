@@ -1,0 +1,52 @@
+# Explicit Personal/Shared transitions
+
+Status: portable command and historical receipt contracts are verified by the complete unit/coverage
+and static/build gates. Transactional SQL, platform dispatch and recovery, coherent current
+review and retained controls remain subsequent dependencies. No new operation is exposed by the UI.
+
+The saved mode is an explicit budget setting. It is not inferred from member counts, invitation
+issuance or acceptance. A Shared budget may have one owner. The existing `budget.update` contract
+continues to reject a `sharingMode` patch. Sharing-list visibility is a separate setting.
+
+`budget-sharing-mode.set` takes a request UUID, budget UUID, `personal` or `shared` target,
+expected budget version and expected budget scope revision. The revision binds the reviewed
+membership/invitation state, including changes that leave the budget entity version unchanged.
+There is no caller identity, permission, trusted affected count or list of arbitrary users to remove.
+All fields are strict, identifiers are validated and integers stay within safe bounds.
+
+The intended owner-authorized Personal transition removes accepted View/Edit grants and cancels
+pending View/Edit invitations together. Accepted co-owners and pending Owner offers remain.
+Shared changes the saved grouping without granting access. This retains the approved reference's
+explicit choices and co-owner protection while moving its sequential cleanup into one transaction.
+Public access and commercial restrictions remain excluded. An unchanged mode is not a basis for
+silently removing access: any Personal cleanup must be an explicit reviewed request.
+
+The committed receipt binds command, request, budget, actor and target mode to the previous mode,
+resulting budget version, removed-member count, canceled-invitation count, commit instant and budget
+scope revision. A Shared receipt cannot claim any removed members or canceled invitations. Counts
+are nonnegative safe integers; versions and committed revisions are positive safe integers.
+
+`matchesBudgetSharingModeReceipt` requires the exact authenticated actor, request, budget and mode.
+Every committed command advances the reviewed scope revision once, including an unchanged result.
+The budget version advances once when mode changes or Personal cleanup changes accepted/pending
+access; otherwise it stays unchanged. Matching uses differences so upper-bound checks do not add
+beyond safe integer bounds. Malformed, private-field-expanded, foreign or impossible receipts fail.
+A receipt acknowledges a historical command only; it does not establish current mode or access.
+
+The SQL implementation must derive identity and verify current active session, instance membership
+and budget ownership in the mutation transaction, including before exact receipt replay. Another
+administrator has no budget-owner bypass. A changed review conflicts before cleanup. Reusing a
+request UUID with another normalized payload is refused. A replay returns the original receipt
+without restoring later-changed mode or access.
+
+Personal cleanup must use the existing member-removal, pending-cancellation, selection cleanup,
+audit, notification/delivery and personal/budget invalidation contracts atomically. Financial rows,
+backup history, co-owners, instance memberships and unrelated personal ordering remain intact.
+Version/revision overflow must roll back every effect and the receipt. Concurrent acceptance,
+promotion, owner loss, changed review, lost reply and exact recovery require actual SQL evidence
+before this operation is dispatched. Current read coherence and translated confirmation remain
+required before mounting controls.
+
+Portable contracts alone supply neither authority nor hosted/native implementation evidence.
+
+See the [executed portable contract evidence](../plans/migration/evidence/07.1-budget-sharing-mode-contract.md).

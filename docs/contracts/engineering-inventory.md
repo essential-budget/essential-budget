@@ -1,5 +1,11 @@
 # Engineering inventory
 
+The explicit Personal/Shared contract adds two classified sources, bringing ownership to **2,278**.
+All **5,132 units/325 files** pass with **351 pure files** at per-file **100%
+statements/branches/functions/lines**. Fourteen uncached static/build tasks and final core lint/types
+pass. No dependency, exclusion, threshold or schema changes. See the
+[portable contract evidence](../plans/migration/evidence/07.1-budget-sharing-mode-contract.md).
+
 Recovery/PWA lifecycle corrections retain **2,276** classified sources and **350** pure sources.
 Their hashes retain the actual **5,127-unit/324-file** per-file four-metric 100% binding; coverage was
 not rerun. All **297 components/37 files**, **3,698 platform cases/221 files**, **74 mounted browser
