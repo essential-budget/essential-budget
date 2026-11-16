@@ -8,7 +8,7 @@ import subprocess
 import uuid
 
 
-def run_product_fence(sql, request, record, admin, passwords, start_auth, environment, auth_version):
+def run_product_fence(sql, request, record, admin, passwords, start_auth, environment, auth_version, diagnostic=None):
     repository = pathlib.Path(__file__).resolve().parents[3]
     fixture = (repository / 'scripts/tests/hosted-auth-fixture.sql').read_text()
     # Auth users, sessions and all credential operations use the actual service schema.
@@ -60,8 +60,8 @@ def run_product_fence(sql, request, record, admin, passwords, start_auth, enviro
         marker = {'resetId': original['resetId'], 'requestId': original['requestId'], 'attemptToken': reservation['attemptToken']}
         return original, marker
 
-    def update(password, marker):
-        return request('PUT', '/admin/users/' + member, {'password': password, 'app_metadata': {'eb_instance_member_reset': marker}}, admin)
+    def update(password, marker, at=None):
+        return request('PUT', '/admin/users/' + member, {'password': password, 'app_metadata': {'eb_instance_member_reset': marker}}, admin, at=at)
 
     def outcome(original):
         return json.loads(sql('SELECT eb_private.fn_instance_member_reset_attempt_read(' + literal(original) + ');'))
@@ -112,3 +112,13 @@ def run_product_fence(sql, request, record, admin, passwords, start_auth, enviro
     status, _ = sign_in(passwords[5], at=encrypted_origin)
     status2, _ = sign_in(passwords[3], at=encrypted_origin)
     record('refusal preserves current password and rejects delayed replacement', status == 400 and status2 == 200)
+
+    if diagnostic and diagnostic['race']:
+        from auth_reset_product_races import run_product_race
+        def refuse_named(original):
+            return sql("\\set QUIET on\nSET application_name='synthetic-product-refusal';SELECT eb_private.fn_instance_member_reset_attempt_refuse(" + literal(original) + ');')
+        return run_product_race({'sql': sql, 'request': request, 'record': record, 'member': member,
+            'origin': encrypted_origin, 'configuration': encrypted_config, 'prepare': prepare,
+            'passwords': (passwords[3], passwords[2], passwords[0]), 'sign_in': sign_in, 'sessions': sessions,
+            'start_auth': start_auth, 'auth_version': auth_version, 'update': update,
+            'refuse': refuse, 'refuse_named': refuse_named, 'outcome': outcome}, diagnostic)

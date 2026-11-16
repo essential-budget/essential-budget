@@ -66,6 +66,12 @@ stable and candidate runtimes. Explicit refusal mode fences the rolled-back orig
 successful-reset expectation still fails and is preserved. This establishes a local terminal-outcome
 protocol, not elimination of the deadlock or product integration. D1909 remains open for those steps.
 
+The [full-schema actual Auth matrix](../plans/migration/evidence/07.1-instance-member-reset-product-races.md)
+now verifies this boundary with real application grants and migration 0198 on the pinned candidate.
+Refresh still deadlocks and rolls back the reset; the separate private refusal transaction then fences
+the original. The deadlock is not claimed fixed. Public handler finalization and deployed-runtime
+validation remain open.
+
 ## D1908: Sign-in credential re-encryption can restore an old password after a reset
 
 Found 2026-11-16 in the bound local Auth `--race re-encryption` control. A second instance of the
@@ -89,6 +95,11 @@ delayed sign-in is refused, the reset password works and the old password fails.
 verification. The [return checkpoint](../plans/migration/evidence/07.1-instance-member-reset-concurrency.md)
 records the candidate source/image binding and remaining requirements.
 
+The [full-schema actual Auth matrix](../plans/migration/evidence/07.1-instance-member-reset-product-races.md)
+now verifies this boundary with real application grants and migration 0198 on the pinned candidate.
+Both audit configurations reject delayed old-credential maintenance while allowing a fresh valid
+credential rewrite. Protected handler exposure and supported deployed-runtime validation remain open.
+
 ## D1907: An authenticated self-update can overwrite a reset after its session is retired
 
 Found 2026-11-16 in the bound local Auth `--race self-update` control. The request pauses before
@@ -109,6 +120,11 @@ is refused after reset, while a committed self change invalidates the prepared r
 changes and conditional credential maintenance still pass. The original unsafe control remains
 preserved. Product integration and supported-runtime validation remain open; the diagnostic alone
 does not close this defect.
+
+The [full-schema actual Auth matrix](../plans/migration/evidence/07.1-instance-member-reset-product-races.md)
+now verifies this boundary with real application grants and migration 0198 on the pinned candidate.
+Both self-update/reset orders pass with auditing on and off. Protected handler exposure and supported
+deployed-runtime validation remain open.
 
 ## D1906: A preverified Auth sign-in can create and refresh a session after guarded reset
 
@@ -138,6 +154,11 @@ passes 21 checks on the pinned candidate: reset commits, the hook continues once
 on stable still produces a working late session and exits 1. Preserve both safe outcomes under
 `.local/instance-member-reset-auth-signin/`. D1906 remains open for product integration and supported
 deployed-runtime verification; neither the diagnostic hook nor a candidate pin is a product fix.
+
+The [full-schema actual Auth matrix](../plans/migration/evidence/07.1-instance-member-reset-product-races.md)
+now verifies this boundary with real application grants and migration 0198 on the pinned candidate.
+The hook continues normally, the delayed sign-in is refused and all prior sessions are retired with
+auditing on and off. Protected handler exposure and supported deployed-runtime validation remain open.
 
 ## D1903: Existing English member-promotion component retains its dialog at the assertion deadline
 

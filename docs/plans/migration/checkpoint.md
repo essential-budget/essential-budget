@@ -1,5 +1,36 @@
 # Migration session checkpoint
 
+## 07.1 full-schema Auth races verified; protected request handler next (2026-11-16)
+
+Based on `68feac9d`, branch `feature/schedule-timing`. The [full-schema matrix](evidence/07.1-instance-member-reset-product-races.md)
+passes thirteen actual Auth runs of 28 checks each, including audit-on/off sign-in, both self-update
+orders, conditional maintenance and both original-refusal orders. Refusal is observed waiting on the
+actual credential transaction when commit wins. Refresh records one deadlock and a rolled-back reset,
+then durable application refusal. All other runs have zero deadlocks; all observation rows are cleared
+before and after fresh password checks. Six argument controls, Python syntax, six uncached static/build
+tasks, formatting and final source/privacy/link/defect/coverage/resource review pass. No new defect.
+
+Inventory 2,200; hosted 0198, local 0188, frontend 0.0.147 and backup content 3 unchanged. All 342 pure
+hashes match the preceding actual 4,858-unit/316-file per-file four-metric 100% coverage run; units,
+product SQL, browser, component and packaged gates were not rerun by this diagnostic-only change.
+Safe source/outcome bindings: `.local/instance-member-reset-product-races/`. Next unused defect: D1932.
+D1906-D1909 preserve original failures and supported-deployment/exposure follow-up. No endpoint, public
+execution permission or product Auth upgrade is introduced.
+
+**Exact next implementation action:** build the protected member-reset request handler using
+`createHostedServiceExchange`, bounded secret-bearing input, internally derived capability digests and
+strict original correlation. Add narrow service RPC wrappers for private reservation, read and refusal.
+Verify supported runtime/schema before the single Auth dispatch. Only the winning reservation may send
+it; repeats return the original without another permit. Read committed outcomes from the credential
+transaction; after failure, obtain a durable refusal or retain uncertainty. Read-only recovery neither
+reserves, settles nor redispatches. Design a separately authorized interrupted-handler settlement path.
+Keep raw capabilities/passwords out of persisted state, diagnostics and responses.
+
+Then implement adapter/session recovery and translated reset UI. Keep unsupported-runtime behavior
+explicit; candidate tests do not attest a managed deployment. Continue management-authority owner
+recovery, Personal/Shared and the remaining website/PWA track. Hosted validation stays deferred;
+GCP/desktop are nonblocking. Continue directly after the verified local commit.
+
 ## 07.1 application reset transaction verified; full-schema Auth races next (2026-11-16)
 
 Based on `38fed66f`, branch `feature/schedule-timing`. The [application fence](evidence/07.1-instance-member-reset-fence.md)

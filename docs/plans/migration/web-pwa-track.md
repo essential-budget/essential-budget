@@ -1,5 +1,13 @@
 # Website and PWA execution track
 
+The [full-schema Auth concurrency matrix](evidence/07.1-instance-member-reset-product-races.md)
+passes thirteen runs of 28 checks each. Real application grants fence delayed sign-in, both self-update
+orders, credential re-encryption and both refusal orders with auditing on and off; refresh rollback
+receives a durable private refusal. The deadlock itself remains documented. Inventory is 2,200; schema
+and application versions are unchanged. Implement the protected single-dispatch handler and original-only
+recovery next. D1906-D1909 retain deployed-runtime/exposure follow-up; Phase 07.1 stays active, hosted
+validation remains deferred and no whole acceptance row advances.
+
 The [application credential transaction](evidence/07.1-instance-member-reset-fence.md) now validates
 and consumes private reset originals together with the password, generation and session changes.
 All 243 reset/grant/generation SQL cases and 198 nearby identity/catalog cases pass. Actual Auth with

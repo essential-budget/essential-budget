@@ -8794,5 +8794,9 @@
   "packages/feasibility/probes/auth_reset_product.py": {
     "kind": "effect",
     "reason": "Owned actual Auth diagnostic against checksum-verified application migrations with synthetic auxiliary services, credential/original transactions and safe outcomes"
+  },
+  "packages/feasibility/probes/auth_reset_product_races.py": {
+    "kind": "effect",
+    "reason": "Controlled actual Auth concurrency over application grants, credential/session fencing and durable original outcomes using owned synthetic resources"
   }
 }
