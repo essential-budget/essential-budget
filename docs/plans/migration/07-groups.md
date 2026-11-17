@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [existing-project initializer](evidence/07.2-provisioning-initializer.md) now composes original
+claim, migration, function staging/publication, settings, Vault and runtime checks with bounded owned
+resumption. **36 initializer controls** pass; the full **4,386-case platform graph/249 files** plus
+two added focused controls verifies **4,388 current cases**. Fourteen uncached static/build tasks,
+ten-service Edge build, twenty mutation smoke journeys and **71 artifacts** pass. Unchanged source
+hashes retain **5,733 units/357 files**, **392 pure files at four-metric 100%**, and **31 actual runtime
+scenarios** for byte-identical artifacts. Inventory **2,447**; versions **0.0.153 / 0202 / 0188**,
+backup content 3 unchanged. D2050-D2052 resolve with originals retained. **07.2 and Phase 07 remain
+active** for deliberate owner composition, ordinary sign-in/bootstrap, guided recovery and managed
+acceptance. D2030 remains enabled and failing. Continue and report phase starts/completions.
+
 The [complete-set runtime reader](evidence/07.2-provisioning-runtime-reader.md) now validates ten
 fresh function observations against the original build and current deployment metadata, checking
 originals and keys before and after probes. All **5,733 units/357 files**, **392 pure sources at

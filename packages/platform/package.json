@@ -207,6 +207,10 @@
     "./server/provisioning-runtime-reader": {
       "types": "./dist/server/provisioning-runtime-reader.d.ts",
       "default": "./dist/server/provisioning-runtime-reader.js"
+    },
+    "./server/provisioning-initializer": {
+      "types": "./dist/server/provisioning-initializer.d.ts",
+      "default": "./dist/server/provisioning-initializer.js"
     }
   },
   "scripts": {

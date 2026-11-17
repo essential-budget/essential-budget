@@ -9774,5 +9774,17 @@
   "packages/platform/tests/provisioning-runtime-reader.integration.test.ts": {
     "kind": "test",
     "reason": "Nonproduction complete-set probe concurrency, scope/nonce/build binding, current metadata/key drift and bounded cleanup controls"
+  },
+  "packages/platform/src/server/provisioning-initializer.ts": {
+    "kind": "effect",
+    "reason": "Composes existing original-bound initial setup coordinators with bounded operation ownership."
+  },
+  "packages/platform/tests/provisioning-initializer-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic HTTP and in-memory stage storage for real composed setup coordinators; separate database and browser durability gates remain required."
+  },
+  "packages/platform/tests/provisioning-initializer.integration.test.ts": {
+    "kind": "test",
+    "reason": "Composed initial setup ordering, durable progress recovery, uncertain delivery, identity and operation lifetime controls."
   }
 }

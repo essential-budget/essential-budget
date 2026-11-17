@@ -1,5 +1,15 @@
 # Engineering inventory
 
+Existing-project initialization adds one orchestration effect, a synthetic HTTP/store fixture and an
+integration suite. Inventory **2,447**. **36 initializer controls** pass; the complete **4,386-case
+platform graph/249 files** plus two added focused controls verifies **4,388 current cases**. Fourteen
+uncached static/build tasks, ten-service Edge build, twenty mutation smoke journeys and **71 artifacts**
+pass. The exact **392 unchanged pure sources** retain prior four-metric 100% and **5,733 units/357
+files**; byte-identical artifacts retain **31 actual executable scenarios**. Unit/coverage and runtime
+execution graphs are not rerun. D2050-D2052 resolve; D2030 remains open. No dependency, UI/version,
+initializer SQL, migration, ordinary client export or coverage exclusion changes. See the
+[composition evidence](../plans/migration/evidence/07.2-provisioning-initializer.md).
+
 The complete-set runtime reader adds one pure expectations/response contract, a privileged reader
 and its integration suite. Inventory **2,444**; **392 pure sources** meet four-metric per-file 100%
 across **5,733 units/357 files**. All **4,352 platform cases/248 files**, **31 actual built-function

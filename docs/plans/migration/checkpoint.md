@@ -1,5 +1,39 @@
 # Migration session checkpoint
 
+## 07.2 existing-project initialization verified; deliberate owner composition next (2026-11-17)
+
+Based on `00c4c6f5`, branch `feature/schedule-timing`. The
+[composition evidence](evidence/07.2-provisioning-initializer.md) records the verified pipeline from
+original claim through runtime observations and public connection metadata. All 36 initializer cases
+pass: 34 in the full graph plus two added focused claim/receipt controls. Full platform: 4,386/249;
+verified current case set including additions: 4,388. Fourteen uncached static/build tasks, ten-service
+Edge build, twenty mutation smoke journeys and 71 artifacts pass. Retained exact hashes bind 5,733
+units/357 files, 392 pure sources at four-metric 100%, and 31 actual Deno scenarios for unchanged final
+bundles. Those unchanged graphs were not rerun. Inventory 2,447; versions 0.0.153 / 0202 / 0188,
+backup content 3 unchanged. D2050-D2052 resolve with originals retained; next unused D2053.
+
+**Exact next action:** compose deliberate first-owner completion using the initialized selected
+original and existing owner coordinator/journal. Preserve the exact chosen request/email/identity,
+prior-attempt selection and password outcomes; never generate a replacement as a retry. Return a
+public connection and expected owner identity, then use ordinary sign-in and current authenticated
+bootstrap to verify actual instance/user and current owner permissions before completion. Follow with
+guided recovery, release packaging and SQL refusal remediation. No loaded initialized result grants
+current authority. Keep credentials within their established privileged boundary.
+
+The initializer performs no project creation or Auth owner/sign-in call. It recovers remote/local
+history, refuses unexplained existing functions, stages one service at a time and stops immediately
+on a missing receipt. Replays do not dispatch another upload or publication. Current runtime, settings
+and key checks precede a nonsecret result. Independent owned steps have bounded deadlines and final
+cancellation checks; no persistent readiness flag. The D2052 correction reuses the existing pure
+recovery rule for a competing undispatched local candidate without weakening dispatched conflicts.
+
+Use `.local/provisioning-initializer/`: initial collection failure, first success, expanded 31/1,
+fixed32, candidate33/1, fixed34, final static14, full platform4,386, extra2, lint/types, Edge/smoke/
+artifacts, retained coverage/runtime bindings and review. No hosted credentials loaded. D2030 remains
+enabled and failing with unchanged delivery evidence. D600/D1833 and full R1/R33 remain pending;
+desktop/GCP remain deferred. 07.2 and Phase 07 stay active. Commit verified bytes and continue
+immediately, reporting each phase start/completion.
+
 ## 07.2 complete-set runtime reader verified; production composition next (2026-11-17)
 
 Based on `bb320541`, branch `feature/schedule-timing`. The

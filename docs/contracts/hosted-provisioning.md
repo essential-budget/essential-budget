@@ -13,10 +13,42 @@ Protected first-owner reservation, attempt recovery and guarded finalization are
 Privileged Auth creation/readback and explicit different-identity replacement are also verified locally.
 Bounded history discovery and deliberate completion of a selected prior attempt are verified locally.
 Private initialized-runtime observations and execution of all built functions are verified locally.
-The complete remote runtime reader is verified locally. Production composition and activation
-acceptance remain pending.
+The complete remote runtime reader and existing-project initialization composition are verified locally.
+Deliberate owner composition, ordinary sign-in/bootstrap and managed activation acceptance remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
+
+## Existing-project initialization
+
+`createProvisioningInitializer` composes the existing original, migration, service, staging, upload,
+publication, Vault, key and runtime coordinators. Construction validates and captures one release's
+manifests/sources/binding and the operation/store effects. Each call captures the selected creation
+record and transient credential before work. A different creation build is refused before I/O.
+
+Original claim and migration reconciliation precede fixed Auth/Realtime configuration. Current remote
+and local staging history are read before preparing anything. An existing remote original is recovered
+through the established policy; an undispatched local candidate may yield, but a dispatched conflict
+cannot. Surviving local history with missing remote history requires recovery. With no history,
+current catalog functions must be absent: this initial path does not overwrite an unexplained set or
+perform an upgrade. One fresh deployment UUID/time is used only for the new protected original.
+
+The ten existing uploaders run in order, each requiring a receipt before advancing. Complete-set
+publication precedes Vault configuration and runtime observations. A final read requires current
+safe service settings and the same public key returned by Vault configuration. The result contains
+public connection metadata, original/stage history and function observations. Unknown delivery never
+becomes another dispatch; no stored readiness or setup-complete flag is emitted.
+
+Each sub-operation has the configured bounded deadline, at most thirty seconds, inside one owner
+including caller/store cancellation. The finite pipeline does not poll or retry. Concurrent calls
+on one owner receive a retryable refusal; existing remote guards continue to protect independent
+owners. Cleanup retires outstanding effects and suppresses cancelled final delivery. Separate HTTP
+and SQL observations are not an atomic snapshot or future availability guarantee.
+
+Project creation, cost approval, deliberate first-owner creation/recovery and ordinary sign-in are
+separate operations. This factory is a server-only package subpath, not a new application server or
+browser Management transport. Existing SQL, hosted and native durability acceptance remains separate
+from composed HTTP fixtures. See the
+[composition evidence](../plans/migration/evidence/07.2-provisioning-initializer.md).
 
 ## Project creation and recovery
 

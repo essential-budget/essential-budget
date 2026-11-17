@@ -1,5 +1,40 @@
 # Resolved defects
 
+## D2050: Initialization composition imports an unexported date utility subpath
+
+The first initializer integration suite cannot collect any tests because the new composition imports
+`@essential-budget/core/dates`, which is not an exported package subpath. The shared date utility is
+available through the existing public core entrypoint. Preserve the original failed collection in
+`.local/provisioning-initializer/integration-first.log`. Use the established public export and rerun
+the focused integration, static boundary and build gates without exposing private source imports.
+
+Resolved: the existing public core export loads correctly; focused integrations, source boundaries and fourteen uncached static/build tasks pass. No new private import or package exposure is used.
+
+## D2051: Initialization publication fixture expects the wrong stable refusal
+
+The expanded initializer graph passes 31 cases and fails one because its empty publication result
+expects `duplicate_request_mismatch`, while the existing complete-set publication contract returns
+`recovery_required` for an unpublished set. Original evidence:
+`.local/provisioning-initializer/integration-expanded.log`. Preserve the production refusal, the
+one-publication count and the subsequent reconciliation assertions; correct only the expected code
+and rerun the full focused suite.
+
+Resolved: the expected stable error is corrected to recovery_required. Subsequent tests retain the original publication count and reconcile the established deployment without another PUT.
+
+## D2052: Initializer pre-merge rejects an unused competing local candidate
+
+Review finds that initialization strictly merges local and remote deployment intents before invoking
+the existing store recovery policy. That bypasses the established allowance for an undispatched
+local candidate to yield to the same setup's authoritative remote original. A dispatched competing
+candidate must still be refused. Add both controls, retain the original failure, and use the existing
+pure recovery policy without changing its identity, manifest or dispatch guards.
+
+The added control reproduces the refusal: the focused graph passes 33 cases and fails the
+undispatched candidate case with `duplicate_request_mismatch`. Original evidence:
+`.local/provisioning-initializer/candidate-first.log`.
+
+Resolved: the initializer uses recoverProvisioningFunctionStage before store recovery. The undispatched candidate now yields, while the dispatched conflict remains refused. Both controls pass in the corrected 34-case focused graph and full platform graph; the original 33/1 failure is retained.
+
 ## D2048: Concurrent runtime reply fixture can mask an intended mismatch
 
 Found during review of the complete-set runtime reader on 2026-11-17. Its first focused
