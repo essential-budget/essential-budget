@@ -1,5 +1,15 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [protected first-owner journal](evidence/07.2-provisioning-first-owner-journal.md) reserves one
+intended account and preserves its attempt/completion history under exact original and ledger guards.
+All **5,689 units/353 files**, **387 pure sources** at per-file four-metric 100%, **4,210 platform
+cases/245 files**, **19 PostgreSQL cases**, fourteen uncached static/build tasks, ten-service Edge
+build, twenty mutation smoke journeys and **70 artifacts** pass. D2040-D2041 resolve fixture errors
+with original failures retained. Inventory **2,427**; versions **0.0.153 / 0202 / 0188**, backup
+content 3 unchanged. **07.2 and Phase 07 remain active** for privileged Auth creation/finalization,
+production composition and runtime acceptance. D2030 remains open with its enabled failing upload
+regression. Continue immediately and report phase starts/completions.
+
 The [guarded Vault initializer](evidence/07.2-provisioning-vault.md) now checks safe logging,
 current original authority and the complete hosted ledger before initial configuration. Exact replay
 verifies the existing secret without rotation or disabling active settings; conflicts require recovery.

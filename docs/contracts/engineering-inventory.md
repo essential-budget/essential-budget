@@ -1,5 +1,13 @@
 # Engineering inventory
 
+First-owner recovery adds three pure policies, one privileged journal, focused unit/integration/SQL
+suites and a synthetic fixture. Inventory **2,427**; **387 pure sources** meet per-file four-metric
+100% across **5,689 units/353 files**. All **4,210 platform cases/245 files**, **19 actual SQL cases**,
+fourteen uncached static/build tasks, ten-service Edge build, twenty mutation smoke journeys and
+**70 artifacts** pass. D2040-D2041 resolve fixture errors; D2030 remains open. Application migrations,
+initializer, frontend version and coverage scope exclusions are unchanged. See the
+[journal evidence](../plans/migration/evidence/07.2-provisioning-first-owner-journal.md).
+
 Vault initialization adds two pure SQL/descriptor policies, a privileged coordinator, unit/integration
 suites and a disposable SQL suite. Inventory **2,418**; **384 pure sources** meet per-file four-metric
 100% across **5,671 units/351 files**. All **4,187 platform cases/244 files**, **18 actual SQL cases**,

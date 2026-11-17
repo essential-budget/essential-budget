@@ -195,6 +195,10 @@
     "./server/provisioning-vault-coordinator": {
       "types": "./dist/server/provisioning-vault-coordinator.d.ts",
       "default": "./dist/server/provisioning-vault-coordinator.js"
+    },
+    "./server/provisioning-first-owner-journal": {
+      "types": "./dist/server/provisioning-first-owner-journal.d.ts",
+      "default": "./dist/server/provisioning-first-owner-journal.js"
     }
   },
   "scripts": {

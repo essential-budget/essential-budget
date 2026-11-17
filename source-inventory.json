@@ -9670,5 +9670,41 @@
   "scripts/tests/provisioning-vault.database.test.ts": {
     "kind": "test",
     "reason": "Disposable PostgreSQL original-bound Vault initialization and recovery controls"
+  },
+  "packages/core/src/hosted-provisioning-first-owner.ts": {
+    "kind": "pure",
+    "reason": "Immutable deliberate first-owner intent, server reservation correlation and monotonic recovery"
+  },
+  "packages/core/tests/hosted-provisioning-first-owner.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction pure first-owner recovery controls"
+  },
+  "packages/platform/src/server/provisioning-first-owner-sql.ts": {
+    "kind": "pure",
+    "reason": "Fixed original/ledger-guarded owner reservation and atomic dispatch claim SQL"
+  },
+  "packages/platform/src/server/provisioning-first-owner-policy.ts": {
+    "kind": "pure",
+    "reason": "Build-bound owner journal descriptors and strict current-original responses"
+  },
+  "packages/platform/src/server/provisioning-first-owner-journal.ts": {
+    "kind": "effect",
+    "reason": "Bounded privileged original recovery, owner reservation and fresh claim coordination"
+  },
+  "packages/platform/tests/provisioning-first-owner-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic first-owner origin, intent and reservation shared by setup tests"
+  },
+  "packages/platform/tests/provisioning-first-owner-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction guarded first-owner descriptor and response controls"
+  },
+  "scripts/tests/provisioning-first-owner.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL first-owner reservation, concurrency and uncertain-claim recovery"
+  },
+  "packages/platform/tests/provisioning-first-owner-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction bounded owner journal recovery, concurrent claims and retirement controls"
   }
 }

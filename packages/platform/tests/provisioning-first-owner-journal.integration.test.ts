@@ -1,0 +1,430 @@
+import { isDeepStrictEqual } from "node:util";
+import { expect, it } from "vitest";
+import { z } from "zod";
+import { markProvisioningFirstOwnerDispatched as dispatch } from "@essential-budget/core/hosted-provisioning-first-owner";
+import { createProvisioningFirstOwnerJournal as create } from "../src/server/provisioning-first-owner-journal.js";
+import { provisioningOriginRead } from "../src/provisioning-origin-sql.js";
+import {
+  provisioningFirstOwnerCatalog,
+  provisioningFirstOwnerRead,
+  provisioningFirstOwnerApply,
+  provisioningFirstOwnerPrepare,
+  provisioningFirstOwnerClaim,
+} from "../src/server/provisioning-first-owner-sql.js";
+import {
+  firstOwnerBuild,
+  firstOwnerIntent,
+  firstOwnerRecord,
+  origin,
+  record,
+  credential,
+  currentProject,
+  instanceId,
+} from "./provisioning-first-owner-fixture.js";
+const signal = () => new AbortController().signal;
+const bodySchema = z.object({
+  query: z.string(),
+  parameters: z.array(z.string()),
+  read_only: z.boolean(),
+});
+function fixture(configuration: unknown = {}) {
+  const owner = new AbortController(),
+    build = firstOwnerBuild(),
+    calls: { url: string; init: RequestInit }[] = [];
+  const state = {
+    column: false,
+    owner: null as unknown,
+    origin: { ...origin },
+    instanceId,
+    prepares: 0,
+    claims: 0,
+    permits: 0,
+    writeStatus: 201,
+    writeReply: undefined as unknown,
+    onProject: async () => {},
+    onCatalog: async () => {},
+    onRead: async () => {},
+    onPrepare: async () => {},
+    onClaim: async () => {},
+  };
+  const effects = {
+    async fetch(url: string, init: RequestInit & { cache: "no-store" }) {
+      calls.push({ url, init });
+      let result: unknown, status: number;
+      if (init.method === "GET") {
+        await state.onProject();
+        result = currentProject;
+        status = 200;
+      } else {
+        const body = bodySchema.parse(JSON.parse(String(init.body)));
+        status = 201;
+        if (body.query === provisioningOriginRead)
+          result = [
+            {
+              format: 1,
+              origin_id: state.origin.originId,
+              created_at: state.origin.createdAt,
+              intent: state.origin.intent,
+              project: state.origin.project,
+            },
+          ];
+        else if (body.query === provisioningFirstOwnerCatalog) {
+          await state.onCatalog();
+          result = state.column ? [{ supported: true }] : [];
+        } else if (body.query === provisioningFirstOwnerRead) {
+          await state.onRead();
+          result = [
+            {
+              owner: state.owner,
+              empty: state.owner === null,
+              instance_id: state.instanceId,
+            },
+          ];
+        } else {
+          expect(body.query).toBe(provisioningFirstOwnerApply);
+          expect(body.read_only).toBe(false);
+          const data = JSON.parse(body.parameters[1]!) as {
+            previous: unknown;
+            next: unknown;
+          };
+          if (body.parameters[0] === provisioningFirstOwnerPrepare) {
+            state.prepares++;
+            if (state.writeStatus === 201) {
+              state.column = true;
+              state.owner ??= firstOwnerRecord();
+            }
+            await state.onPrepare();
+            result = [{ owner: state.owner }];
+          } else {
+            expect(body.parameters[0]).toBe(provisioningFirstOwnerClaim);
+            state.claims++;
+            let claimed: unknown = null;
+            if (
+              state.writeStatus === 201 &&
+              isDeepStrictEqual(state.owner, data.previous)
+            ) {
+              state.owner = data.next;
+              claimed = state.owner;
+              state.permits++;
+            }
+            await state.onClaim();
+            result = [{ owner: claimed }];
+          }
+          if (state.writeReply !== undefined) result = state.writeReply;
+          status = state.writeStatus;
+        }
+      }
+      const response = Response.json(result, { status });
+      Object.defineProperty(response, "url", { value: url });
+      return response;
+    },
+  };
+  return {
+    owner,
+    build,
+    calls,
+    state,
+    effects,
+    journal: create(build, configuration, effects, owner.signal),
+    renew: () => create(firstOwnerBuild(), configuration, effects, signal()),
+  };
+}
+function prepared(f: ReturnType<typeof fixture>) {
+  f.state.column = true;
+  f.state.owner = firstOwnerRecord();
+  return firstOwnerRecord();
+}
+it("reads an older origin without a journal column before preparation and grants one later claim", async () => {
+  const f = fixture(),
+    pending = f.journal.read(origin, record, credential, signal());
+  expect(f.calls).toHaveLength(2);
+  expect(await pending).toEqual({ origin, owner: null });
+  expect(f.calls).toHaveLength(3);
+  const saved = await f.journal.prepare(
+    origin,
+    record,
+    firstOwnerIntent(),
+    credential,
+    signal(),
+  );
+  expect(saved).toEqual(firstOwnerRecord());
+  expect(
+    await f.journal.claim(origin, record, saved, credential, signal()),
+  ).toEqual(dispatch(saved));
+  expect(
+    await f.journal.claim(origin, record, saved, credential, signal()),
+  ).toBeNull();
+  expect(f.state.permits).toBe(1);
+  expect(f.state.claims).toBe(1);
+});
+it("captures the build, credentials and effect before asynchronous work", async () => {
+  const f = fixture(),
+    token = { ...credential };
+  f.state.onProject = async () => {
+    f.build.buildId = "c".repeat(64);
+    f.build.migrations.migrations[0]!.sha256 = "c".repeat(64);
+    token.managementToken = "changed";
+    f.effects.fetch = async () => {
+      throw new Error("replacement");
+    };
+  };
+  expect(
+    await f.journal.prepare(
+      origin,
+      record,
+      firstOwnerIntent(),
+      token,
+      signal(),
+    ),
+  ).toEqual(firstOwnerRecord());
+  expect(
+    f.calls.every(
+      (call) =>
+        new Headers(call.init.headers).get("Authorization") ===
+        "Bearer " + credential.managementToken,
+    ),
+  ).toBe(true);
+});
+it("existing reservations still run protected preparation to synchronize committed identity history", async () => {
+  const f = fixture(),
+    saved = prepared(f),
+    completed = {
+      ...dispatch(saved),
+      provisionedAt: "2026-11-17T12:00:02.000Z",
+    };
+  f.state.onPrepare = async () => {
+    f.state.owner = completed;
+  };
+  expect(
+    await f.journal.prepare(
+      origin,
+      record,
+      firstOwnerIntent(),
+      credential,
+      signal(),
+    ),
+  ).toEqual(completed);
+  expect(f.state.prepares).toBe(1);
+});
+it("stale preparation acknowledgments cannot erase previously observed dispatch history", async () => {
+  const f = fixture(),
+    saved = prepared(f);
+  f.state.owner = dispatch(saved);
+  f.state.writeReply = [{ owner: saved }];
+  expect(
+    await f.journal.prepare(
+      origin,
+      record,
+      firstOwnerIntent(),
+      credential,
+      signal(),
+    ),
+  ).toEqual(dispatch(saved));
+});
+it("caller-known dispatched history vetoes a new claim despite a regressed remote read", async () => {
+  const f = fixture(),
+    saved = prepared(f);
+  expect(
+    await f.journal.claim(
+      origin,
+      record,
+      dispatch(saved),
+      credential,
+      signal(),
+    ),
+  ).toBeNull();
+  expect(f.state.claims).toBe(0);
+});
+it("a lost committed preparation reply resumes the same reserved identity", async () => {
+  const f = fixture();
+  f.state.onPrepare = async () => {
+    throw new Error("private lost reply");
+  };
+  await expect(
+    f.journal.prepare(origin, record, firstOwnerIntent(), credential, signal()),
+  ).rejects.toThrow(/^retry_later$/);
+  f.state.onPrepare = async () => {};
+  expect(
+    await f
+      .renew()
+      .prepare(origin, record, firstOwnerIntent(), credential, signal()),
+  ).toEqual(firstOwnerRecord());
+});
+it("a lost committed claim reply yields only reconciliation after renewal", async () => {
+  const f = fixture(),
+    saved = prepared(f);
+  f.state.onClaim = async () => {
+    throw new Error("private lost reply");
+  };
+  await expect(
+    f.journal.claim(origin, record, saved, credential, signal()),
+  ).rejects.toThrow(/^retry_later$/);
+  f.state.onClaim = async () => {};
+  expect(
+    await f.renew().claim(origin, record, saved, credential, signal()),
+  ).toBeNull();
+  expect(f.state.claims).toBe(1);
+});
+it("concurrent owners cannot both receive one application dispatch permit", async () => {
+  const f = fixture(),
+    saved = prepared(f),
+    other = f.renew();
+  const results = await Promise.all([
+    f.journal.claim(origin, record, saved, credential, signal()),
+    other.claim(origin, record, saved, credential, signal()),
+  ]);
+  expect(results.filter((result) => result !== null)).toHaveLength(1);
+  expect(f.state.permits).toBe(1);
+});
+it("a confirmed no-permit reply cannot be substituted with a locally constructed dispatched record", async () => {
+  const f = fixture(),
+    saved = prepared(f);
+  f.state.writeReply = [{ owner: null }];
+  expect(
+    await f.journal.claim(origin, record, saved, credential, signal()),
+  ).toBeNull();
+});
+it("foreign committed claim data is refused instead of authorizing a different identity", async () => {
+  const f = fixture(),
+    saved = prepared(f);
+  f.state.writeReply = [
+    {
+      owner: {
+        ...dispatch(saved),
+        userId: "00000000-0000-4000-8000-000000000009",
+      },
+    },
+  ];
+  await expect(
+    f.journal.claim(origin, record, saved, credential, signal()),
+  ).rejects.toThrow("duplicate_request_mismatch");
+});
+it("missing or malformed remote records cannot authorize a claim", async () => {
+  const f = fixture(),
+    saved = firstOwnerRecord();
+  await expect(
+    f.journal.claim(origin, record, saved, credential, signal()),
+  ).rejects.toThrow("not_found");
+  f.state.column = true;
+  f.state.owner = { private: "bad record" };
+  await expect(
+    f.journal.claim(origin, record, saved, credential, signal()),
+  ).rejects.toThrow("capability_unavailable");
+  expect(f.state.claims).toBe(0);
+});
+it("an existing different intent refuses preparation before a write", async () => {
+  const f = fixture();
+  prepared(f);
+  await expect(
+    f.journal.prepare(
+      origin,
+      record,
+      { ...firstOwnerIntent(), email: "different@example.invalid" },
+      credential,
+      signal(),
+    ),
+  ).rejects.toThrow("duplicate_request_mismatch");
+  expect(f.state.prepares).toBe(0);
+});
+it("a replaced remote original is refused before catalog or mutation work", async () => {
+  const f = fixture();
+  f.state.origin.originId = "00000000-0000-4000-8000-000000000009";
+  await expect(
+    f.journal.prepare(origin, record, firstOwnerIntent(), credential, signal()),
+  ).rejects.toThrow("duplicate_request_mismatch");
+  expect(f.calls).toHaveLength(2);
+});
+it("prepare conflicts and malformed acknowledgments retain stable distinct errors", async () => {
+  const f = fixture();
+  f.state.writeReply = [{ owner: null }];
+  await expect(
+    f.journal.prepare(origin, record, firstOwnerIntent(), credential, signal()),
+  ).rejects.toThrow("recovery_required");
+  f.state.writeReply = [{ owner: { private: "bad" } }];
+  await expect(
+    f.journal.prepare(origin, record, firstOwnerIntent(), credential, signal()),
+  ).rejects.toThrow("capability_unavailable");
+});
+it.each([
+  [401, "denied"],
+  [403, "denied"],
+  [429, "retry_later"],
+  [500, "retry_later"],
+] as const)(
+  "write status %s is bounded and never exposes provider diagnostics",
+  async (status, code) => {
+    const f = fixture();
+    f.state.writeStatus = status;
+    f.state.writeReply = { private: "provider-value" };
+    await expect(
+      f.journal.prepare(
+        origin,
+        record,
+        firstOwnerIntent(),
+        credential,
+        signal(),
+      ),
+    ).rejects.toThrow(new RegExp("^" + code + "$"));
+    expect(f.state.prepares).toBe(1);
+  },
+);
+it("a stalled catalog read has one deadline and no write", async () => {
+  const f = fixture({ timeoutMs: 20 });
+  f.state.onCatalog = () => new Promise(() => {});
+  await expect(
+    f.journal.prepare(origin, record, firstOwnerIntent(), credential, signal()),
+  ).rejects.toThrow("retry_later");
+  expect(f.state.prepares).toBe(0);
+  expect(f.calls.every((call) => call.init.signal!.aborted)).toBe(true);
+});
+it.each(["caller", "owner"] as const)(
+  "%s retirement after a committed claim suppresses the permit",
+  async (which) => {
+    const f = fixture(),
+      saved = prepared(f),
+      caller = new AbortController();
+    f.state.onClaim = async () => {
+      (which === "caller" ? caller : f.owner).abort();
+    };
+    await expect(
+      f.journal.claim(origin, record, saved, credential, caller.signal),
+    ).rejects.toThrow("cancelled");
+    expect(f.state.owner).toEqual(dispatch(saved));
+    f.state.onClaim = async () => {};
+    expect(
+      await f.renew().claim(origin, record, saved, credential, signal()),
+    ).toBeNull();
+  },
+);
+it("retirement during outer HTTP cleanup suppresses a completed claim", async () => {
+  const f = fixture(),
+    saved = prepared(f);
+  f.state.onClaim = async () => {
+    f.calls
+      .at(-1)!
+      .init.signal!.addEventListener(
+        "abort",
+        () => queueMicrotask(() => f.owner.abort()),
+        { once: true },
+      );
+  };
+  await expect(
+    f.journal.claim(origin, record, saved, credential, signal()),
+  ).rejects.toThrow("cancelled");
+});
+it("already retired owners and wrong builds cannot start a request", async () => {
+  const f = fixture();
+  f.owner.abort();
+  await expect(
+    f.journal.read(origin, record, credential, signal()),
+  ).rejects.toThrow("cancelled");
+  expect(() =>
+    create(
+      { ...firstOwnerBuild(), buildId: "c".repeat(64) },
+      {},
+      f.effects,
+      signal(),
+    ).prepare(origin, record, firstOwnerIntent(), credential, signal()),
+  ).toThrow("duplicate_request_mismatch");
+  expect(f.calls).toHaveLength(0);
+});

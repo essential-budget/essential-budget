@@ -1,5 +1,41 @@
 # Migration session checkpoint
 
+## 07.2 first-owner journal verified; privileged Auth and finalization next (2026-11-17)
+
+Based on `792ab82c`, branch `feature/schedule-timing`. The
+[journal evidence](evidence/07.2-provisioning-first-owner-journal.md) records immutable server-reserved
+identity, exact original/full-ledger guards, atomic attempt claims and historical recovery. All 5,689
+units/353 files, 387 pure sources at per-file four-metric 100% (10,749/9,020/2,703/9,784), 4,210
+platform cases/245 files, nineteen actual SQL cases, fourteen uncached static/build tasks, ten-service
+Edge build, twenty mutation smoke journeys and 70 artifacts pass. Inventory 2,427; versions 0.0.153 /
+0202 / 0188, backup content 3 unchanged. D2040-D2041 resolve fixture errors with original failures
+retained. Next unused D2042. 07.2 and Phase 07 remain active; continue immediately.
+
+**Exact next action:** implement the privileged first-owner Auth creation/readback policy and guarded
+finalization. Reuse fixed Auth administration transport and stable admission failure parsing. Verify
+public signup is disabled before creation. Only a fresh journal claim authorizes the initial POST;
+loaded markers allow exact-ID reconciliation only. Bind private metadata to requestId, originId and
+instanceId. Never persist passwords, adopt an existing unrelated account or silently reset a password.
+Check current Auth identity/confirmed email/private metadata and active projected user in the same
+transaction as `fn_provision_first_owner`. Its existing history must never re-promote after demotion.
+Separate current sign-in/bootstrap checks from the historical receipt. Explicitly address confirmed
+creation refusal and unknown dispatch with an absent account before accepting the complete user flow.
+Managed custom-ID behavior remains unproved under D1833.
+
+The journal lazily adds private nullable jsonb metadata after exact original and full migration guards,
+with a catalog read for older originals and explicit SQL NULL versus JSON null handling. The initializer
+stays 1,014 bytes. Preparation reserves database UUIDs once; loaded records and prior completion are
+not dispatch authority. Fresh exact CAS plus final owner/caller checks are required for a permit.
+No new endpoint, application migration, mounted UI, Auth creation or finalization exists in this increment.
+
+Use `.local/provisioning-first-owner/`: unit-policy (18), integration-second (23), sql-second (19),
+coverage/report/binding, static/platform/Edge/smoke/artifacts and review. First SQL/integration logs
+retain D2040-D2041 failures. No hosted credentials were loaded. Browser/component/managed/desktop
+checks were not rerun. D2030 remains enabled and failing with original delivery measurements.
+Continue first owner, privileged composition, runtime checks, release packaging and guided remediation.
+Keep desktop/GCP deferred and report phase starts/completions. Commit verified exact staged bytes,
+then proceed directly to the next dependency.
+
 ## 07.2 guarded Vault initialization verified locally; deliberate first owner next (2026-11-17)
 
 Based on `220f9659`, branch `feature/schedule-timing`. The

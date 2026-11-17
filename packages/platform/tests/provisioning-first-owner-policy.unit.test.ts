@@ -1,0 +1,225 @@
+import { expect, it } from "vitest";
+import { markProvisioningFirstOwnerDispatched as dispatch } from "@essential-budget/core/hosted-provisioning-first-owner";
+import { createProvisioningFirstOwnerPolicy as create } from "../src/server/provisioning-first-owner-policy.js";
+import {
+  provisioningFirstOwnerCatalog,
+  provisioningFirstOwnerRead,
+  provisioningFirstOwnerApply,
+  provisioningFirstOwnerPrepare,
+  provisioningFirstOwnerClaim,
+} from "../src/server/provisioning-first-owner-sql.js";
+import {
+  firstOwnerBuild,
+  firstOwnerIntent,
+  firstOwnerRecord,
+  origin,
+  record,
+  credential,
+  instanceId,
+} from "./provisioning-first-owner-fixture.js";
+it("uses fixed catalog and original-bound owner reads with no arbitrary SQL", () => {
+  const p = create(firstOwnerBuild()),
+    catalog = p.catalogRequest(origin, record, credential),
+    read = p.readRequest(origin, record, credential);
+  expect(catalog.url).toBe(
+    "https://api.supabase.com/v1/projects/abcdefghijklmnopqrst/database/query",
+  );
+  expect(catalog.method).toBe("POST");
+  expect(Object.isFrozen(catalog)).toBe(true);
+  expect(Object.isFrozen(catalog.headers)).toBe(true);
+  expect(catalog.headers.Authorization).toBe(
+    "Bearer " + credential.managementToken,
+  );
+  expect(JSON.parse(catalog.body)).toEqual({
+    query: provisioningFirstOwnerCatalog,
+    parameters: [],
+    read_only: true,
+    disable_statement_timeout: false,
+  });
+  expect(JSON.parse(read.body)).toEqual({
+    query: provisioningFirstOwnerRead,
+    parameters: [
+      origin.originId,
+      origin.createdAt,
+      JSON.stringify(record.intent),
+      JSON.stringify(record.project),
+    ],
+    read_only: true,
+    disable_statement_timeout: false,
+  });
+});
+it("distinguishes an older origin without a column from a supported column and malformed schema", () => {
+  const p = create(firstOwnerBuild());
+  expect(p.catalogResult([])).toBe(false);
+  expect(p.catalogResult([{ supported: true }])).toBe(true);
+  for (const input of [
+    null,
+    {},
+    [{}],
+    [{ supported: false }],
+    [{ supported: true }, { supported: true }],
+    [{ supported: true, diagnostic: "private" }],
+  ])
+    expect(() => p.catalogResult(input)).toThrow("capability_unavailable");
+});
+it("distinguishes SQL-null progress from corrupt JSON null and absent original", () => {
+  const p = create(firstOwnerBuild());
+  expect(
+    p.readResult(origin, record, [
+      { owner: null, empty: true, instance_id: instanceId },
+    ]),
+  ).toBeNull();
+  expect(() => p.readResult(origin, record, [])).toThrow(
+    "duplicate_request_mismatch",
+  );
+  for (const input of [
+    null,
+    [{}],
+    [{ owner: null, empty: false, instance_id: instanceId }],
+    [{ owner: firstOwnerRecord(), empty: true, instance_id: instanceId }],
+    [{ owner: firstOwnerRecord(), empty: false, instance_id: "bad" }],
+  ])
+    expect(() => p.readResult(origin, record, input)).toThrow(
+      "capability_unavailable",
+    );
+});
+it("validates stored owner intent against the original and live database instance", () => {
+  const p = create(firstOwnerBuild()),
+    saved = firstOwnerRecord();
+  expect(
+    p.readResult(origin, record, [
+      { owner: saved, empty: false, instance_id: instanceId },
+    ]),
+  ).toEqual(saved);
+  expect(() =>
+    p.readResult(origin, record, [
+      {
+        owner: saved,
+        empty: false,
+        instance_id: "00000000-0000-4000-8000-000000000009",
+      },
+    ]),
+  ).toThrow("duplicate_request_mismatch");
+  expect(() =>
+    p.readResult(origin, record, [
+      {
+        owner: {
+          ...saved,
+          intent: {
+            ...saved.intent,
+            originId: "00000000-0000-4000-8000-000000000009",
+          },
+        },
+        empty: false,
+        instance_id: instanceId,
+      },
+    ]),
+  ).toThrow("duplicate_request_mismatch");
+});
+it("captures the full build ledger and binds preparation data separately from fixed SQL", () => {
+  const build = firstOwnerBuild(),
+    p = create(build),
+    entries = structuredClone(build.migrations.migrations);
+  build.buildId = "c".repeat(64);
+  build.migrations.migrations[0]!.sha256 = "c".repeat(64);
+  const body = JSON.parse(
+    p.prepareRequest(origin, record, firstOwnerIntent(), credential).body,
+  ) as { query: string; parameters: string[]; read_only: boolean };
+  expect(body.query).toBe(provisioningFirstOwnerApply);
+  expect(body.parameters[0]).toBe(provisioningFirstOwnerPrepare);
+  expect(body.read_only).toBe(false);
+  expect(body.parameters[0]).not.toContain(firstOwnerIntent().email);
+  expect(JSON.parse(body.parameters[1]!)).toEqual({
+    origin,
+    ledger: entries.map((entry, index) => ({
+      id: entry.id,
+      ordinal: index + 1,
+      scope: entry.scope,
+      checksum: entry.sha256,
+    })),
+    intent: firstOwnerIntent(),
+  });
+  expect(p.requireOriginal(origin, record, firstOwnerIntent())).toEqual(
+    firstOwnerIntent(),
+  );
+});
+it("accepts only the intended complete reservation and refuses conflict or malformed acknowledgments", () => {
+  const p = create(firstOwnerBuild()),
+    saved = firstOwnerRecord();
+  expect(
+    p.prepareResult(origin, record, firstOwnerIntent(), [{ owner: saved }]),
+  ).toEqual(saved);
+  expect(() =>
+    p.prepareResult(origin, record, firstOwnerIntent(), [{ owner: null }]),
+  ).toThrow("recovery_required");
+  for (const input of [
+    null,
+    [],
+    [{}],
+    [{ owner: {} }],
+    [{ owner: saved, diagnostic: "private" }],
+  ])
+    expect(() =>
+      p.prepareResult(origin, record, firstOwnerIntent(), input),
+    ).toThrow("capability_unavailable");
+  expect(() =>
+    p.prepareResult(
+      origin,
+      record,
+      { ...firstOwnerIntent(), email: "different@example.invalid" },
+      [{ owner: saved }],
+    ),
+  ).toThrow("duplicate_request_mismatch");
+});
+it("claims only one exact undispatched reservation and carries both prior and next records as values", () => {
+  const p = create(firstOwnerBuild()),
+    saved = firstOwnerRecord(),
+    body = JSON.parse(
+      p.claimRequest(origin, record, saved, credential).body,
+    ) as { query: string; parameters: string[]; read_only: boolean };
+  expect(body.query).toBe(provisioningFirstOwnerApply);
+  expect(body.parameters[0]).toBe(provisioningFirstOwnerClaim);
+  expect(body.read_only).toBe(false);
+  expect(JSON.parse(body.parameters[1]!)).toMatchObject({
+    origin,
+    previous: saved,
+    next: dispatch(saved),
+  });
+  expect(() =>
+    p.claimRequest(origin, record, dispatch(saved), credential),
+  ).toThrow("duplicate_request_mismatch");
+});
+it("a claim permits only an exact committed dispatched result; null grants nothing", () => {
+  const p = create(firstOwnerBuild()),
+    saved = firstOwnerRecord();
+  expect(p.claimResult(saved, [{ owner: dispatch(saved) }])).toEqual(
+    dispatch(saved),
+  );
+  expect(p.claimResult(saved, [{ owner: null }])).toBeNull();
+  for (const changed of [
+    saved,
+    { ...dispatch(saved), userId: "00000000-0000-4000-8000-000000000009" },
+  ])
+    expect(() => p.claimResult(saved, [{ owner: changed }])).toThrow(
+      "duplicate_request_mismatch",
+    );
+});
+it("refuses changed build, unclaimed origin or invalid credential before descriptors can escape", () => {
+  const p = create({ ...firstOwnerBuild(), buildId: "c".repeat(64) });
+  expect(() => p.catalogRequest(origin, record, credential)).toThrow(
+    "duplicate_request_mismatch",
+  );
+  expect(() =>
+    create(firstOwnerBuild()).prepareRequest(
+      { ...origin, intent: null, project: null },
+      record,
+      firstOwnerIntent(),
+      credential,
+    ),
+  ).toThrow("duplicate_request_mismatch");
+  expect(() =>
+    create(firstOwnerBuild()).readRequest(origin, record, {
+      managementToken: "invalid",
+    }),
+  ).toThrow("invalid_input");
+});

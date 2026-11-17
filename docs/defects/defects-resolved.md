@@ -1,5 +1,26 @@
 # Resolved defects
 
+## D2041: owner journal integration fixture compares JSON object key order
+
+The first coordinator integration graph passes eighteen cases and fails five because its synthetic
+compare-and-swap uses serialized object equality. Parsed records and fixture records have different
+key order but equal JSON values; PostgreSQL jsonb equality already accepts that pair. Use structural
+equality in the fixture so it models the actual database comparison. Preserve
+`.local/provisioning-first-owner/integration-first.log`. Keep the permit, concurrency, lost-reply
+and retirement assertions unchanged; all nineteen actual SQL cases already pass.
+
+Resolved 2026-11-17: The fixture now uses structural equality for JSON values. All twenty-three integrations pass with the same permit, concurrency, lost-reply and retirement assertions. Product code is unchanged by this correction. Evidence: `.local/provisioning-first-owner/integration-second.log`.
+
+## D2040: owner journal SQL fixture parses transaction command tags as JSON
+
+The first journal SQL graph passes four cases and fails fifteen. Its zero-parameter read helper
+includes `BEGIN` and `COMMIT` command tags in the string passed to JSON parsing, while its bound
+statement helper already enables quiet output. Enable the same quiet mode for those read-only
+transactions without changing their isolation or assertions. Preserve
+`.local/provisioning-first-owner/sql-first.log`; no product SQL change is required by this finding.
+
+Resolved 2026-11-17: Both SQL helpers now suppress transaction command tags. All nineteen actual SQL cases pass with the original assertions and product SQL unchanged. Evidence: `.local/provisioning-first-owner/sql-second.log`.
+
 ## D2039: Vault database fixtures fail before their intended assertions
 
 The first Vault SQL graph passes thirteen cases and fails two. The conflicting-project fixture

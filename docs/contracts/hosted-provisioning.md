@@ -9,8 +9,9 @@ Staged multipart upload and receipt recovery are implemented with D2030 browser 
 pending. Durable publication claims and complete-set observations extend the original journal;
 complete-set publication transport and resumable Auth/Realtime settings are verified locally.
 Privileged current-original key reads and guarded initial Vault configuration are verified locally.
-First-owner coordination, production composition, runtime verification and complete activation
-acceptance remain pending.
+Protected first-owner reservation and attempt recovery are verified locally. Privileged Auth
+creation/finalization, production composition, runtime verification and complete activation acceptance
+remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
 
@@ -600,6 +601,43 @@ controlled decrypted access. Local SQL tests use the existing synthetic Vault fa
 transactions, permissions and control flow; they do not prove hosted encryption or provider logging.
 The [executed evidence](../plans/migration/evidence/07.2-provisioning-vault.md) distinguishes those
 boundaries. D600/D1833, D2030, production composition and complete setup acceptance remain pending.
+
+## Protected first-owner reservation and attempt recovery
+
+`createProvisioningFirstOwnerJournal` is a privileged server module. A strict intent binds a request
+UUID, canonical email, original nonce/time and exact setup/project. Preparation reserves the live
+instance UUID and a database-generated v4 Auth UUID, once. Passwords, credential digests, Auth responses
+and elevated keys are excluded from durable records. A record also retains its server creation time,
+a dispatched marker and optional historical provisioning time.
+
+Fixed SQL runs through the existing private invoker bridge with bound values. Both preparation and
+claim check the exact protected original, hosted installation and complete ordered build ledger under
+the shared setup lock, then lock the identity serialization row. Preparation lazily adds one ordinary
+nullable jsonb column to private setup metadata; the 1,014-byte creation initializer stays unchanged.
+A fixed catalog read supports older originals without that column. SQL NULL is distinguished from
+corrupt stored JSON null, and malformed or incompatible metadata is refused without replacement.
+
+Preparation is repeatable for the same intent and reserved identity. A conflicting intent, changed
+instance or unrelated existing first owner requires recovery. Previously recorded same-owner
+provisioning synchronizes the historical timestamp only after dispatched history. It never re-grants
+membership. Stale local or remote observations cannot erase dispatch or completion history, substitute
+a reserved identity or replace a completed timestamp.
+
+Only an exact fresh compare-and-swap commit may return a new account-creation permit. The claim
+refuses an existing reserved Auth UUID or prior first owner. Competing claims produce at most one
+permit. A loaded dispatched marker permits reconciliation of the original UUID only; it never permits
+a second account creation. Lost replies remain uncertain and a resumed call reads the original
+journal. A current read and a guarded claim are separate steps, so only the guarded result authorizes
+creation. Bounded ownership checks also suppress success after final transport cleanup.
+
+This increment does not send Auth requests or finalize owner membership. Confirmed Auth refusal and
+unknown dispatch with an absent account still need an explicit supported recovery path; the journal
+must not be treated as a complete user-facing retry flow. Subsequent work must verify disabled signup,
+create only the intended email-confirmed identity with private correlation metadata, and check that
+identity inside the same transaction as final owner provisioning. Historical completion remains
+separate from current sign-in and membership. No new endpoint, application migration, public readiness
+record or browser secret store is introduced. See the
+[executed evidence](../plans/migration/evidence/07.2-provisioning-first-owner-journal.md).
 
 ## Discovery and target verification
 

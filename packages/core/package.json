@@ -523,6 +523,10 @@
     "./hosted-provisioning-keys": {
       "types": "./dist/hosted-provisioning-keys.d.ts",
       "default": "./dist/hosted-provisioning-keys.js"
+    },
+    "./hosted-provisioning-first-owner": {
+      "types": "./dist/hosted-provisioning-first-owner.d.ts",
+      "default": "./dist/hosted-provisioning-first-owner.js"
     }
   },
   "scripts": {
