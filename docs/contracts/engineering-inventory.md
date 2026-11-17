@@ -1,5 +1,14 @@
 # Engineering inventory
 
+Guarded initial migration adds three pure modules, one coordinator effect, one synthetic
+fixture and three test suites, bringing classification to **2,366** sources. All **372 pure
+files** meet per-file four-metric 100% across **5,516 units/341 files**. All **33 PostgreSQL
+cases**, **4,011 platform cases/236 files** and **24 Chromium/WebKit storage journeys** pass.
+Root tooling and platform submission share the portable SQL generator through existing hashing
+dependencies; complete root transactions remain byte-identical. The initializer is now 1,002
+bytes with a private invoker bridge. No dependency or coverage exclusion is added. See the
+[submission evidence](../plans/migration/evidence/07.2-provisioning-migration-submission.md).
+
 The protected remote origin adds three pure modules, one coordinator effect and four test
 suites, bringing classification to **2,358** sources. All **369 pure files** pass per-file
 four-metric 100% across **5,506 units/340 files**. Nineteen actual PostgreSQL cases, all **3,996

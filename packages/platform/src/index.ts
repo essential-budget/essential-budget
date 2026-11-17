@@ -1200,3 +1200,8 @@ export {
   createProvisioningOriginCoordinator,
   type ProvisioningOriginCoordinator,
 } from "./provisioning-origin-coordinator.js";
+
+export {
+  createProvisioningMigrationCoordinator,
+  type ProvisioningMigrationCoordinator,
+} from "./provisioning-migration-coordinator.js";

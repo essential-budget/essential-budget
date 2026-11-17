@@ -2,9 +2,8 @@
 
 Status: 07.2 portable project intent, recovery and discovery verified locally.
 Management reads, atomic public setup storage, creation/recovery coordination, remote origin
-claims and read-only migration reconciliation are verified locally. Guarded migration
-application, complete function deployment, service configuration and first-owner coordination
-remain pending.
+claims, migration reconciliation and guarded initial migration submission are verified locally.
+Complete function deployment, service configuration and first-owner coordination remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
 
@@ -57,9 +56,9 @@ inherits both caller and store/owner cancellation; no automatic polling or creat
 
 An observed project and healthy services do not establish creation ownership, invite-only Auth,
 the intended schema or completed setup. The coordinator exposes no migration, key, Auth owner or
-deletion operation. The remote origin coordinator supplies the current origin/claim check. Guarded migration
-submission remains the next dependency before privileged bootstrap. Native protected credential
-retention is still pending.
+deletion operation. The remote origin coordinator supplies the current origin/claim check. The
+separate migration coordinator guards initial application migration. Complete runtime activation
+and the remaining bootstrap follow. Native protected credential retention is still pending.
 
 Merging progress preserves an observed original through stale prepared/dispatched
 records. Conflicting setup intent or project identity is refused. A known project
@@ -68,7 +67,7 @@ is not evidence of current access, project health or completed setup.
 
 ## Remote setup origin and claim
 
-Project creation now includes a fixed 708-byte initializer in db_sql. It creates a new
+Project creation now includes a fixed 1,002-byte initializer in db_sql. It creates a new
 `eb_setup.origin` table inside one transaction, with a server-generated UUID, creation
 timestamp, protocol version and initially absent public intent/project claim. Existing
 namespaces are refused; the initializer cannot silently replace a prior setup record.
@@ -121,6 +120,51 @@ its lock. The reader does not invoke migration submission or modify database sta
 Management database query remains a Beta contract; see the
 [query reference](https://supabase.com/docs/reference/api/v1-run-a-query). Local PostgreSQL and
 HTTP fixtures do not substitute for current managed-service acceptance.
+
+## Guarded initial migration submission
+
+`packages/core/src/database-migration-sql.ts` owns the existing checksum verification and
+SQL generation shared by root tooling and platform submission. A synchronous checksum port
+uses the existing Node implementation in tooling and the existing audited hashing dependency
+in platform code. The complete local and hosted root transactions remain byte-identical.
+No source, manifest checksum, target rule, history rule or backup requirement is weakened.
+
+The creation initializer also installs `eb_setup.apply_migrations(text,jsonb)`, an explicitly
+SECURITY INVOKER bridge with fixed search_path and standard-conforming strings. Ordinary
+roles have neither schema access nor function execution. It adds no database authority.
+This private helper accepts the release-owned SQL and a separate bound public origin value;
+the feature-facing coordinator accepts neither SQL nor arbitrary commands. Runtime call
+values remain parameters through PostgreSQL's `EXECUTE ... USING` path. The PostgreSQL
+[dynamic command contract](https://www.postgresql.org/docs/17/plpgsql-statements.html#PLPGSQL-STATEMENTS-EXECUTING-DYN)
+and [function security contract](https://www.postgresql.org/docs/17/sql-createfunction.html)
+underlie the locally exercised invocation.
+
+The shared transaction settings and advisory lock precede a locked origin check. It requires
+the original UUID, millisecond-normalized creation time and complete non-null intent/project
+claim. The coordinator requires that claim's creation build to equal its captured release
+build. Existing target, contiguous history, source checksums and data/backup guards then run
+in the same atomic invocation. A failed guard or migration rolls back application changes.
+Existing populated data cannot be upgraded through this initial-setup path. A current exact
+ledger can be replayed without applying pending DDL or changing migration timestamps.
+
+Every coordinator attempt refreshes current Management project/origin and application history.
+An already current ledger returns without another write. Otherwise it submits once, requires
+one exact committed acknowledgment and reads the current application ledger before reporting
+completion. A lost reply or cancellation retains uncertainty; the next attempt reads the
+original before considering another submission. Concurrent submissions serialize through the
+same transaction lock. No provider idempotency header is treated as execute-once protection.
+
+The origin protocol's row shape remains version 1. An origin created without the private
+bridge is not silently repaired or reinitialized; attempted submission fails. The initializer
+is 1,002 ASCII bytes, below the documented 1,024-character db_sql limit. Current service
+acceptance of that initializer, bound multi-statement bridge invocation and complete artifact
+request size still require opt-in hosted evidence. Database-administrator authority can alter
+this metadata; public JSON is not an independent grant of that authority.
+
+Release artifact packaging, typed user-facing remediation for database refusals, later upgrade
+backup/fencing, complete function-set activation and mounted setup controls remain subsequent
+work. The creation claim remains immutable across later upgrades. See the
+[submission evidence](../plans/migration/evidence/07.2-provisioning-migration-submission.md).
 
 ## Discovery and target verification
 

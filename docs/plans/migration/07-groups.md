@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [guarded initial migration submission](evidence/07.2-provisioning-migration-submission.md)
+now binds checked build SQL to the exact remote origin inside one atomic invocation, then
+reconciles committed history after uncertain replies. All **5,516 units/341 files**, **372 pure
+sources** at per-file four-metric 100%, **33 PostgreSQL cases/four files**, **4,011 platform
+cases/236 files**, **24 Chromium/WebKit storage journeys**, fourteen uncached static/build
+tasks, twenty mutation smoke journeys and **69 artifacts** pass. Inventory **2,366**; versions
+**0.0.153 / 0202 / 0188**, backup content 3 unchanged. D2016-D2017 resolve with original failures
+preserved. **07.2 remains active** for complete function deployment/activation and remaining
+bootstrap. Current hosted initializer/query acceptance, D600/D1833 and full R1/R33 remain open.
+Continue website/PWA implementation immediately and report full phase starts/completions separately.
+
 The [protected remote origin](evidence/07.2-provisioning-origin.md) now begins with project
 creation and binds one exact public setup claim through current Management authority and
 parameterized SQL. Lost committed replies recover without another write. All **5,506 units/340

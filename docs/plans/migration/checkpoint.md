@@ -1,5 +1,47 @@
 # Migration session checkpoint
 
+## 07.2 initial migration verified; complete function deployment next (2026-11-16)
+
+Based on `beee1416`, branch `feature/schedule-timing`. The
+[submission evidence](evidence/07.2-provisioning-migration-submission.md) binds checked release
+SQL to the exact remote origin in one parameterized atomic invocation, then reads committed
+application history. A lost committed reply recovers without another submission. Concurrent
+replay preserves ledger timestamps. Existing data still blocks pending migration without a
+verified backup; initial setup is not an upgrade exemption.
+
+All 5,516 units/341 files, 372 pure sources at per-file four-metric 100%
+(10,262/8,678/2,590/9,332), 33 PostgreSQL cases/four files, 4,011 platform cases/236 files,
+24 Chromium/WebKit storage journeys, fourteen uncached static/build tasks, Edge build,
+twenty mutation smoke journeys and 69 artifacts pass. Inventory 2,366. Frontend 0.0.153,
+hosted 0202, local 0188 and backup content 3 unchanged. D2016-D2017 resolve with original
+prototype/schema-wrapper failures retained. Evidence: `.local/provisioning-submission/`.
+Next unused **D2018**.
+
+**Exact next action:** implement complete function-set deployment and version activation.
+Inspect the current Management deploy/bulk-update contracts and existing ten Edge entry points.
+Capture a build-owned complete artifact set and exact remote function observations; reconcile
+uncertain uploads before retrying. Do not infer cross-function activation atomicity from a bulk
+endpoint name or from single-function 00.3 evidence. Design the durable version/fencing and
+runtime routing boundary before switching the active set. Keep all ordinary authorization and
+function gateway settings consistent with their existing handlers. Then continue Auth/Realtime
+settings, keys/Vault and deliberate first-owner initialization.
+
+The portable `database-migration-sql.ts` generator now supplies root tooling and platform
+submission through existing hashing dependencies. Both complete root transaction digests remain
+unchanged. The 1,002-byte initializer adds a private SECURITY INVOKER bridge; bound origin values
+never enter command interpolation. Advisory lock 736298104171 and the origin row lock precede
+application DDL, with exact nonce/time/intent/project, target/history/checksum and backup guards.
+The remote origin remains protocol 1; a missing bridge is refused and never silently installed.
+Current hosted acceptance of db_sql, parameterized invocation and artifact request size is pending.
+
+Release artifact packaging, typed guided remediation for SQL refusals and later upgrade backup/
+fencing remain explicit work before mounted setup acceptance. The original creation build must
+remain immutable across later upgrades. The migration coordinator is not mounted in product UI;
+no complete setup or hosted acceptance is claimed. D600/D1833 and full R1/R33/Phase 07 remain open.
+Native protected credential storage stays deferred. No real Management mutation, paid usage or
+production deployment occurred. Continue website/PWA work immediately through this checkpoint;
+report full phase starts/completions separately from verified dependencies.
+
 ## 07.2 remote origin verified; guarded migration submission next (2026-11-16)
 
 Based on `3cf11f17`, branch `feature/schedule-timing`. The

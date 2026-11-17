@@ -96,3 +96,18 @@ export function requireProvisioningOriginClaim(
     throw new DomainError("duplicate_request_mismatch");
   return observed;
 }
+
+/** Initial migration belongs to the already claimed creation build, never a later upgrade. */
+export function provisioningMigrationOrigin(
+  originInput: unknown,
+  recordInput: unknown,
+  buildId: string,
+) {
+  const { origin, record } = provisioningOriginClaimInput(
+    originInput,
+    recordInput,
+  );
+  if (origin.intent === null || record.intent.buildId !== buildId)
+    throw new DomainError("duplicate_request_mismatch");
+  return origin;
+}

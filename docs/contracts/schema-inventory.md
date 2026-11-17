@@ -9,11 +9,16 @@ is runtime-owned installation metadata, separate from the public/eb_private appl
 catalogs and portable financial content. The application migration count, database versions
 and backup content version do not change.
 
-PUBLIC, anon, authenticated and service_role have no schema or table privileges. The
+PUBLIC, anon, authenticated and service_role have no schema, table or function privileges. The
 Management database boundary binds a claim through parameters and the same advisory lock
 used by migrations. A conflicting run/build cannot replace the first claim. Initialization
 requires a new namespace; replay cannot erase existing origin evidence. No credentials,
-financial data, exposed function or ordinary application API is added. See the
+financial data or ordinary application API is added. The initializer also installs the private
+`eb_setup.apply_migrations(text,jsonb)` SECURITY INVOKER helper. It runs release-owned migration
+SQL with bound claim data and grants no extra database authority. The initializer remains one
+atomic 1,002-byte command; an absent bridge in an existing origin is not silently installed.
+The shared migration lock and an origin row lock bind initial migration to its original claim.
+See the
 [hosted provisioning contract](hosted-provisioning.md#remote-setup-origin-and-claim).
 
 ## Protected instance email configuration

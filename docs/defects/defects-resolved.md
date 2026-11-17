@@ -1,5 +1,32 @@
 # Resolved defects
 
+## D2017: migration submission reads an object shape through its readonly schema wrapper
+
+The first focused migration submission run fails three units and all fifteen coordinator
+controls before dispatch. The shared provisioning intent is a readonly Zod schema, so its
+object shape is available only after unwrapping that schema. Preserve
+`.local/provisioning-submission/unit-first.log` and `integration-first.log`. Use the existing
+readonly schema's public unwrap operation; retain release-fingerprint validation and rerun
+the same controls before recording a fix.
+
+Resolution: the readonly schema is unwrapped through its existing public API. All 32 focused
+units, fifteen coordinator controls, 5,516 full units, 4,011 platform cases and fourteen
+uncached static/build tasks pass with release-fingerprint validation retained.
+
+## D2016: disposable migration bridge prototype rewrites SQL dollar delimiters
+
+The first ignored bridge prototype fails before application migration. A string replacement
+interprets `$$` in its replacement text as a literal single dollar, corrupting the prototype's
+function delimiter. Preserve `.local/provisioning-submission/bridge-probe.log` and
+`bridge-probe-diagnostic.log`. A replacement callback preserves the SQL text; the second
+prototype applies and replays all 202 hosted migrations. Production initialization uses a
+literal SQL constant and must retain actual PostgreSQL verification rather than adopting
+the prototype's text replacement.
+
+Resolution: production initialization uses literal SQL and all 33 PostgreSQL cases pass,
+including complete hosted migration and concurrent replay through bound invocation. The
+prototype failure remains recorded and its original logs are preserved.
+
 ## D2015: remote-origin lost-reply fixture assigns a deliberately discarded result
 
 The first uncached origin graph stops at root lint after three successful tasks. The

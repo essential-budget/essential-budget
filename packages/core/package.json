@@ -499,6 +499,10 @@
     "./hosted-provisioning-origin": {
       "types": "./dist/hosted-provisioning-origin.d.ts",
       "default": "./dist/hosted-provisioning-origin.js"
+    },
+    "./database-migration-sql": {
+      "types": "./dist/database-migration-sql.d.ts",
+      "default": "./dist/database-migration-sql.js"
     }
   },
   "scripts": {

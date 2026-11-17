@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import {
   parseProvisioningOrigin as parse,
+  provisioningMigrationOrigin as migrationOrigin,
   provisioningOriginClaimInput as claim,
   requireProvisioningOriginClaim as requireClaim,
 } from "../src/hosted-provisioning-origin.js";
@@ -92,6 +93,17 @@ it.each([
   { ...observed, project: { ...project, reference: "bcdefghijklmnopqrstu" } },
 ])("refuses an unclaimed, replaced or unrelated acknowledgment %#", (input) => {
   expect(() => requireClaim(remote(), record, [input])).toThrow(
+    "duplicate_request_mismatch",
+  );
+});
+
+it("binds initial migration to a complete original claim and the release build", () => {
+  const original = parse([observed]);
+  expect(migrationOrigin(original, record, intent.buildId)).toEqual(original);
+  expect(() => migrationOrigin(remote(), record, intent.buildId)).toThrow(
+    "duplicate_request_mismatch",
+  );
+  expect(() => migrationOrigin(original, record, "b".repeat(64))).toThrow(
     "duplicate_request_mismatch",
   );
 });

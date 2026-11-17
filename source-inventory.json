@@ -9430,5 +9430,37 @@
   "packages/platform/tests/provisioning-origin-coordinator.integration.test.ts": {
     "kind": "test",
     "reason": "Current Management authority, independent remote origin, claim conflicts, lifetime retirement and input capture controls."
+  },
+  "packages/core/src/database-migration-sql.ts": {
+    "kind": "pure",
+    "reason": "Portable build-owned SQL verification and shared transactional migration guards."
+  },
+  "packages/platform/src/provisioning-migration-sql.ts": {
+    "kind": "pure",
+    "reason": "Fixed parameterized migration invocation and exact remote-origin transaction guard."
+  },
+  "packages/platform/src/provisioning-migration-submission.ts": {
+    "kind": "pure",
+    "reason": "Build-owned checked SQL compilation, scoped parameterized request construction and committed acknowledgment validation."
+  },
+  "packages/platform/src/provisioning-migration-coordinator.ts": {
+    "kind": "effect",
+    "reason": "Fresh remote origin and ledger reconciliation, one bounded atomic submission and committed-history readback."
+  },
+  "packages/platform/tests/provisioning-migration-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic original setup claim and checksummed build sources shared by migration controls."
+  },
+  "packages/platform/tests/provisioning-migration-submission.unit.test.ts": {
+    "kind": "test",
+    "reason": "Unit controls for checked build capture, parameterized submission and exact commit acknowledgment."
+  },
+  "packages/platform/tests/provisioning-migration-coordinator.integration.test.ts": {
+    "kind": "test",
+    "reason": "Migration lifecycle, original reconciliation, current authorization and cancellation controls."
+  },
+  "scripts/tests/provisioning-submission.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL bound initial migration, authority, rollback, concurrent replay and lost-reply reconciliation controls."
   }
 }

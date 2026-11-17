@@ -14,6 +14,8 @@ pg_catalog.jsonb_typeof(intent)='object' AND pg_catalog.jsonb_typeof(project)='o
 );
 REVOKE ALL ON eb_setup.origin FROM PUBLIC,anon,authenticated,service_role;
 INSERT INTO eb_setup.origin(singleton) VALUES(true);
+CREATE FUNCTION eb_setup.apply_migrations(q text,b jsonb)RETURNS void LANGUAGE plpgsql SECURITY INVOKER SET search_path=pg_catalog SET standard_conforming_strings=on AS $$BEGIN EXECUTE q USING b;END$$;
+REVOKE ALL ON ALL FUNCTIONS IN SCHEMA eb_setup FROM PUBLIC,anon,authenticated,service_role;
 COMMIT;`;
 
 export const provisioningOriginRead = `SELECT format, origin_id, created_at, intent, project
