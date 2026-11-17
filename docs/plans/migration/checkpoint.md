@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## 07.2 reviewed creation verified; remote ownership and migrations next (2026-11-16)
+
+Based on `16c3c58e`, branch `feature/schedule-timing`. The
+[creation evidence](evidence/07.2-provisioning-project-creation.md) binds exact fresh public
+review, one POST after committed storage, transient credentials and original-only recovery.
+Competing real browser tabs and reload after a lost response preserve one original. Healthy
+services are observations, not permission to migrate or proof of completed setup.
+
+All 24 Chromium/WebKit storage journeys, 5,441 units/336 files, 364 pure sources at per-file
+four-metric 100% (10,164/8,618/2,568/9,239), 3,973 platform cases/233 files, fourteen uncached
+static/build tasks, final script lint/types, Edge build, twenty mutation smoke journeys and
+69 artifacts pass. Inventory 2,343. Frontend 0.0.153, hosted 0202, local 0188 and backup
+content 3 unchanged. D2009-D2012 resolve with original logs retained. Evidence and bindings:
+`.local/provisioning-creation/`. Next unused **D2013**.
+
+**Exact next action:** establish independent remote setup ownership and build-owned migration
+reconciliation before privileged bootstrap. Reuse `scripts/policy/migrations.ts` manifest,
+checksum, order, database-major and application-ledger rules through an appropriate portable
+boundary. Existing data still requires a fresh verified backup. Current Management database
+query supports parameterized `parameters`, `read_only` and bounded statement timeout; parse
+`.local/provisioning-contract/management-openapi.json` for exact current contracts. Do not print
+its single large line. Initial creation `db_sql` is documented with a 1 KiB limit, but is not
+implemented or experimentally validated in this increment. A matching project name remains
+only a discovery candidate. Design a concrete ownership proof before migration/key/owner work;
+do not silently treat a local dispatch marker or current health as that proof.
+
+Preserve exact intent/build and observed identity. Unknown outcomes never authorize another
+creation POST. The creation coordinator refreshes a known plan and selected available region
+before claiming; future retained UX must show that explicit review and cost acceptance. Public
+progress contains no credentials. Native protected storage remains deferred. Local IndexedDB
+exclusion is not a cross-device lock; authorized reconnection must use durable remote setup and
+version state without the original browser.
+
+Then continue complete function deployment/activation, service settings/Vault and deliberate
+first-owner initialization. D600/D1833 remain explicit and do not prevent independent website
+implementation. No unapproved proxy, application server, paid usage or desktop prerequisite.
+R1/R33 and full Phase 07 remain open. Report each phase start/completion separately from these
+verified dependencies and continue immediately through the website/PWA track.
+
 ## 07.2 atomic setup storage verified; creation coordination next (2026-11-16)
 
 Based on `db058566`, branch `feature/schedule-timing`. The

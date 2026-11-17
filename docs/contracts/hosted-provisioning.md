@@ -1,8 +1,8 @@
 # Hosted provisioning
 
 Status: 07.2 portable project intent, recovery and discovery verified locally.
-Management reads and atomic public setup storage are verified locally.
-Creation/readiness coordination, migrations, complete function deployment,
+Management reads, atomic public setup storage and creation/recovery coordination
+are verified locally. Creation ownership, migrations, complete function deployment,
 service configuration and first-owner coordination remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
@@ -22,12 +22,42 @@ its nested values are detached and frozen. Strict shapes reject extra fields.
 Project responses project only reference, organization, name, region, normalized
 creation time and status; unrelated response fields never enter recovery state.
 
-The forthcoming platform coordinator must atomically claim and persist dispatch
-before sending project creation. A single loaded `dispatched` record permits only
+The platform coordinator atomically claims and persists dispatch before sending
+project creation. A single loaded `dispatched` record permits only
 original discovery or verification. Cancellation, an absent list result, timeout,
 expired credentials and a lost response cannot reset that marker or authorize a
 second creation request. Competing sessions must share durable claim ownership.
 Public record helpers alone do not provide cross-session exclusion.
+
+## Reviewed creation and original recovery
+
+`createProvisioningProjectCoordinator` reads the selected organization and available
+regions concurrently. Its public review captures exact intent, organization identity/name,
+known or unknown plan, and selected region/provider. Creation requires explicit acceptance
+of a known plan. Paid plans remain supported through that acceptance; missing plan information
+never becomes free usage. The coordinator refreshes the review before preparing and claiming.
+Changed plan, organization metadata, region or build requires a fresh review. This is a
+current service observation, not a transactional guarantee against a later upstream billing
+change. Creation never supplies a larger size, high-availability option or deprecated plan.
+
+Only the call that receives a committed claim sends the creation POST. Its generated database
+password uses the platform CSPRNG and stays transient with the scoped token. Response identity
+must match the exact claimed intent. The public store retains only the original observation.
+HTTP errors, cancellation, timeout, lost response, lost claim acknowledgment and failed observation
+storage preserve dispatch; none authorizes another POST. The existing HTTP boundary is shared
+by discovery and creation, including exact URLs, redirect refusal, bounded bodies and cleanup.
+
+Reconciliation reads the original public record. A prepared intent remains prepared. A dispatched
+intent without identity uses complete discovery and a direct project read. Missing, ambiguous or
+mismatched candidates are distinct results. Known identity cannot be replaced by a new reference
+or creation time. A correlated observation is saved before checking all requested health services,
+so a subsequent health failure does not erase it. Each operation has one bounded lifetime and
+inherits both caller and store/owner cancellation; no automatic polling or creation retry occurs.
+
+An observed project and healthy services do not establish creation ownership, invite-only Auth,
+the intended schema or completed setup. The coordinator exposes no migration, key, Auth owner or
+deletion operation. Independent creation ownership and build-owned schema reconciliation are the
+next dependency before privileged bootstrap. Native protected credential retention is still pending.
 
 Merging progress preserves an observed original through stale prepared/dispatched
 records. Conflicting setup intent or project identity is refused. A known project

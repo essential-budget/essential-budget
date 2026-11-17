@@ -1185,3 +1185,8 @@ export {
   openProvisioningProjectStore,
   type ProvisioningProjectStore,
 } from "./provisioning-project-store.js";
+
+export {
+  createProvisioningProjectCoordinator,
+  type ProvisioningProjectCoordinator,
+} from "./provisioning-project-coordinator.js";

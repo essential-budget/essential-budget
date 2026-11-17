@@ -1,5 +1,49 @@
 # Resolved defects
 
+## D2012: coordinator store fixture declares unused port arguments
+
+The first uncached creation graph stops at platform lint after six successful tasks.
+The new in-memory store fixture declares six unused scope/cancellation parameters;
+underscore prefixes are not exempt from this repository's rule. Preserve
+`.local/provisioning-creation/static-first.log`. Exercise the supplied cancellation
+signals and assert the expected run/intent at the fixture boundary, then rerun the
+full uncached graph without altering lint rules.
+
+Resolution: The fixture now checks supplied signals and expected run/intent. All fourteen uncached static/build tasks and all 3,973 platform cases pass, with no lint exemptions or assertion removals.
+
+## D2011: provisioning coordinator republishes an unvalidated exception code
+
+The coordinator recreates any DomainError using its runtime code. A modified exception
+can therefore leak an arbitrary diagnostic through the public result. The new regression
+fails while the other 29 coordinator cases pass; preserve
+`.local/provisioning-creation/error-regression-first.log`. Reuse the strict public storage
+failure projection with an explicit denied case; unknown codes must become retry_later.
+
+Resolution: The coordinator reuses the existing strict storage-failure projection and permits denied explicitly. The original arbitrary-code regression and all 3,973 platform cases pass; raw diagnostics are not republished.
+
+## D2010: ambiguous-project coordinator fixture uses an invalid reference
+
+The first composed creation run passes 52 cases and fails its ambiguous-project control
+before candidate selection. The fixture's second reference has 21 characters; the real
+API contract requires 20. Preserve `.local/provisioning-creation/integration-first.log`.
+Correct the synthetic reference and retain exact project-reference validation.
+
+Resolution: The second synthetic reference is corrected to exactly twenty characters. Ambiguity, absence, mismatch and direct-read correlation controls pass in the complete platform graph; validation remains intact.
+
+## D2009: creation HTTP and entropy types do not match the shared runtime declarations
+
+The first creation type check rejects an explicitly undefined optional request body under
+exact optional-property checking, and the shared runtime does not declare a global `Crypto`
+type. Preserve `.local/provisioning-creation/types-first.log`. Omit the absent body and
+derive the entropy provider type from `globalThis.crypto`, following the existing platform
+token generator. Keep runtime behavior and compiler checks intact.
+
+Follow-up: production types then pass; the fixture attempts to mutate a structured clone
+whose inferred type remains readonly. Build an explicitly mutable caller input for the
+capture test. Preserve `types-second.log`; do not remove the mutation assertion.
+
+Resolution: Absent request bodies are omitted and entropy types come from the existing global provider declaration. The capture fixture creates a mutable caller input. All fourteen uncached static/build tasks, including source/test/script types and declarations, pass without suppressions or target changes.
+
 ## D2008: provisioning-store declaration output cannot name the inferred signal type
 
 The first uncached storage graph passes the unit gate and six static tasks, then

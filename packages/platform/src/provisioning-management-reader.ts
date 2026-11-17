@@ -3,13 +3,9 @@ import {
   advanceProvisioningProjectDiscovery,
   type ProvisioningProjectDiscovery,
 } from "@essential-budget/core/hosted-provisioning-discovery";
-import { interruptible } from "./async-request.js";
-import { boundedBody } from "./response-body.js";
+import { createProvisioningManagementHttp } from "./provisioning-management-http.js";
 import {
-  provisioningManagementConfiguration,
-  provisioningManagementCredential,
   provisioningManagementRead,
-  requireProvisioningManagementResponse,
   type ProvisioningManagementRead,
 } from "./provisioning-management-policy.js";
 import {
@@ -30,92 +26,16 @@ export function createProvisioningManagementReader(
     ): Promise<Response>;
   },
 ) {
-  const configuration = provisioningManagementConfiguration(configurationInput),
-    fetch = effects.fetch.bind(effects);
-
-  async function send(
+  const { perform, send: exchange } = createProvisioningManagementHttp(
+    configurationInput,
+    effects,
+  );
+  function send(
     request: ProvisioningManagementRead,
     credential: unknown,
     signal: AbortSignal,
-  ): Promise<unknown> {
-    const descriptor = provisioningManagementRead(request, credential);
-    let received: Response | undefined;
-    try {
-      if (signal.aborted) throw new DomainError("cancelled");
-      const response = await interruptible(
-        fetch(descriptor.url, {
-          method: descriptor.method,
-          headers: descriptor.headers,
-          redirect: "error",
-          credentials: "omit",
-          cache: "no-store",
-          referrerPolicy: "no-referrer",
-          signal,
-        }).then((response) => {
-          if (signal.aborted) void response.body?.cancel().catch(() => {});
-          return response;
-        }),
-        signal,
-      );
-      received = response;
-      if (
-        response.redirected ||
-        response.url !== descriptor.url ||
-        (response.status >= 300 && response.status < 400)
-      )
-        throw new DomainError("capability_unavailable");
-      requireProvisioningManagementResponse(
-        response.status,
-        response.headers.get("content-type"),
-      );
-      const bytes = await boundedBody(response, 2 * 1024 * 1024, signal);
-      try {
-        return JSON.parse(
-          new TextDecoder("utf-8", { fatal: true }).decode(bytes),
-        ) as unknown;
-      } finally {
-        bytes.fill(0);
-      }
-    } finally {
-      if (received?.body && !received.body.locked)
-        void received.body.cancel().catch(() => {});
-    }
-  }
-
-  async function perform<T>(
-    credentialInput: unknown,
-    caller: AbortSignal,
-    work: (
-      credential: ReturnType<typeof provisioningManagementCredential>,
-      signal: AbortSignal,
-    ) => Promise<T>,
-  ): Promise<T> {
-    const credential = provisioningManagementCredential(credentialInput),
-      cleanup = new AbortController(),
-      timeout = AbortSignal.timeout(configuration.timeoutMs),
-      signal = AbortSignal.any([caller, cleanup.signal, timeout]);
-    try {
-      const result = await work(credential, signal);
-      if (signal.aborted) throw new DomainError("cancelled");
-      return result;
-    } catch (error) {
-      if (caller.aborted) throw new DomainError("cancelled");
-      if (timeout.aborted) throw new DomainError("retry_later");
-      if (
-        error instanceof DomainError &&
-        [
-          "invalid_input",
-          "denied",
-          "not_found",
-          "retry_later",
-          "capability_unavailable",
-        ].includes(error.code)
-      )
-        throw new DomainError(error.code);
-      throw new DomainError("retry_later");
-    } finally {
-      cleanup.abort();
-    }
+  ) {
+    return exchange(provisioningManagementRead(request, credential), signal);
   }
 
   return {

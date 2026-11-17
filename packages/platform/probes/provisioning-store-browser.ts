@@ -9,6 +9,7 @@ import type {
   ArchiveIndexTransaction,
   ArchiveIndexRequest,
 } from "../src/browser-archive-index-ports.js";
+import { createProvisioningProjectCoordinator } from "../src/provisioning-project-coordinator.js";
 
 export interface ProvisioningStoreFault {
   mode: "none" | "abort-write" | "fail-write" | "lose-commit";
@@ -185,7 +186,12 @@ async function raw(
     };
   });
 }
-const probe = { open: openProvisioningProjectStore, wrapFactory, raw };
+const probe = {
+  open: openProvisioningProjectStore,
+  wrapFactory,
+  raw,
+  coordinate: createProvisioningProjectCoordinator,
+};
 export type ProvisioningStoreBrowserProbe = typeof probe;
 Object.defineProperty(globalThis, "__EB_PROVISIONING_STORE__", {
   value: probe,

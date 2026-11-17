@@ -9338,5 +9338,37 @@
   "scripts/browser/provisioning-project-store.spec.ts": {
     "kind": "test",
     "reason": "Actual Chromium and WebKit storage, competing tabs, reload, commit, cancellation and corruption controls"
+  },
+  "packages/core/src/hosted-provisioning-review.ts": {
+    "kind": "pure",
+    "reason": "Exact public provisioning selection, plan acceptance and fresh review correlation."
+  },
+  "packages/core/tests/hosted-provisioning-review.unit.test.ts": {
+    "kind": "test",
+    "reason": "Provisioning plan, selection and stale-review unit controls."
+  },
+  "packages/platform/src/provisioning-creation-policy.ts": {
+    "kind": "pure",
+    "reason": "Fixed project creation request and exact result correlation."
+  },
+  "packages/platform/tests/provisioning-creation-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Creation request and response boundary controls."
+  },
+  "packages/platform/src/provisioning-management-http.ts": {
+    "kind": "effect",
+    "reason": "Shared bounded transient Management HTTP exchange and cancellation."
+  },
+  "packages/platform/src/provisioning-project-creation.ts": {
+    "kind": "effect",
+    "reason": "CSPRNG password generation and single-attempt Management creation."
+  },
+  "packages/platform/src/provisioning-project-coordinator.ts": {
+    "kind": "effect",
+    "reason": "Fresh selection reads, durable dispatch ownership and original-only reconciliation."
+  },
+  "packages/platform/tests/provisioning-project-coordinator.integration.test.ts": {
+    "kind": "test",
+    "reason": "Composed creation and recovery with real Management policies, durable-claim boundary, failures and retirement."
   }
 }

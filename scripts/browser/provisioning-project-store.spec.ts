@@ -2,6 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync } from "node:fs";
 import type { ProvisioningProjectStore } from "../../packages/platform/src/provisioning-project-store.js";
+import type { ProvisioningProjectCoordinator } from "../../packages/platform/src/provisioning-project-coordinator.js";
 import type {
   ProvisioningStoreBrowserProbe,
   ProvisioningStoreFault,
@@ -13,6 +14,7 @@ declare const window: {
   store: ProvisioningProjectStore;
   owner: AbortController | undefined;
   fault: ProvisioningStoreFault;
+  coordinator: ProvisioningProjectCoordinator;
 };
 const intent = {
   runId: "00000000-0000-4000-8000-000000000001",
@@ -79,8 +81,171 @@ async function open(page: Page) {
       window.__EB_PROVISIONING_STORE__.wrapFactory(indexedDB, window.fault),
       owner.signal,
     );
+    window.coordinator = window.__EB_PROVISIONING_STORE__.coordinate(
+      {},
+      {
+        store: window.store,
+        fetch: globalThis.fetch.bind(globalThis),
+        random: globalThis.crypto,
+      },
+      owner.signal,
+    );
   });
 }
+
+for (const loseResponse of [false, true])
+  test(`coordinated competing tabs send one POST and reload the original (lost response: ${loseResponse})`, async ({
+    context,
+    page,
+  }) => {
+    let posts = 0;
+    const wire = {
+      ref: identity.reference,
+      organization_slug: intent.organizationSlug,
+      name: identity.name,
+      region: intent.region,
+      created_at: identity.createdAt,
+      status: "COMING_UP",
+    };
+    await context.route("https://api.supabase.com/**", async (route) => {
+      const request = route.request(),
+        url = request.url();
+      const headers = {
+        "access-control-allow-origin": origin,
+        "access-control-allow-headers":
+          "authorization,content-type,cache-control",
+        "access-control-allow-methods": "GET,POST,OPTIONS",
+      };
+      if (request.method() === "OPTIONS") {
+        await route.fulfill({ status: 204, headers });
+        return;
+      }
+      let json: unknown;
+      if (request.method() === "POST") {
+        posts++;
+        // Independent read in another connection must already see committed dispatch.
+        expect(
+          await page.evaluate(
+            (runId) => window.__EB_PROVISIONING_STORE__.raw(indexedDB, runId),
+            intent.runId,
+          ),
+        ).toMatchObject({ dispatched: true });
+        expect(request.postDataJSON()).toMatchObject({
+          name: identity.name,
+          organization_slug: intent.organizationSlug,
+          db_pass: expect.stringMatching(/^[a-f0-9]{64}$/),
+        });
+        if (loseResponse) {
+          await route.abort();
+          return;
+        }
+        json = wire;
+      } else if (url.endsWith("/organizations/" + intent.organizationSlug))
+        json = {
+          id: "synthetic-id",
+          name: "Synthetic organization",
+          plan: "free",
+        };
+      else if (url.includes("available-regions"))
+        json = {
+          all: {
+            specific: [
+              {
+                code: intent.region,
+                name: "East US",
+                type: "specific",
+                provider: "AWS",
+              },
+            ],
+          },
+        };
+      else if (url.includes("/projects?"))
+        json = {
+          projects: [{ ...wire, is_branch: false }],
+          pagination: { offset: 0, limit: 100, count: 1 },
+        };
+      else if (url.includes("/health?"))
+        json = ["auth", "db", "rest", "storage", "realtime"].map((name) => ({
+          name,
+          status: "ACTIVE_HEALTHY",
+        }));
+      else json = wire;
+      await route.fulfill({
+        status: request.method() === "POST" ? 201 : 200,
+        headers,
+        json,
+      });
+    });
+    const other = await context.newPage();
+    await open(page);
+    await open(other);
+    const results = await Promise.all(
+      [page, other].map((tab) =>
+        tab.evaluate(async (intent) => {
+          const credential = { managementToken: "sbp_fc_synthetic_only" },
+            signal = new AbortController().signal;
+          const review = await window.coordinator.review(
+            intent,
+            credential,
+            signal,
+          );
+          try {
+            return {
+              record: await window.coordinator.create(
+                { review, acceptOrganizationPlan: true },
+                credential,
+                signal,
+              ),
+            };
+          } catch (error) {
+            return {
+              error: error instanceof Error ? error.message : String(error),
+            };
+          }
+        }, intent),
+      ),
+    );
+    expect(results.filter((value) => value.record !== undefined)).toHaveLength(
+      loseResponse ? 0 : 1,
+    );
+    expect(
+      results.filter((value) => value.error === "retry_later"),
+    ).toHaveLength(loseResponse ? 1 : 0);
+    expect(
+      results.filter((value) => value.error === "duplicate_request_mismatch"),
+    ).toHaveLength(1);
+    expect(posts).toBe(1);
+    expect(
+      await page.evaluate(
+        (runId) => window.__EB_PROVISIONING_STORE__.raw(indexedDB, runId),
+        intent.runId,
+      ),
+    ).toEqual(loseResponse ? dispatched : observed);
+    await open(page);
+    expect(
+      await page.evaluate(
+        (intent) =>
+          window.coordinator.reconcile(
+            intent,
+            { managementToken: "sbp_fc_synthetic_only" },
+            new AbortController().signal,
+          ),
+        intent,
+      ),
+    ).toMatchObject({
+      status: "observed",
+      record: observed,
+      health: { ready: true },
+    });
+    expect(
+      await page.evaluate(
+        (runId) => window.__EB_PROVISIONING_STORE__.raw(indexedDB, runId),
+        intent.runId,
+      ),
+    ).toEqual(observed);
+    expect(posts).toBe(1);
+    await other.close();
+  });
 test("committed public progress survives reload and stale preparation preserves the original", async ({
   page,
 }) => {

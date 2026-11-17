@@ -1,5 +1,15 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [reviewed creation coordinator](evidence/07.2-provisioning-project-creation.md) now
+refreshes organization/cost/region selection, sends once from a committed claim and reconciles
+only the original after uncertain outcomes. All **24 Chromium/WebKit storage journeys**,
+**5,441 units/336 files**, **364 pure sources** at per-file four-metric 100%, **3,973 platform
+cases/233 files**, fourteen uncached static/build tasks, twenty mutation smoke journeys and
+**69 artifacts** pass. Inventory **2,343**; versions **0.0.153 / 0202 / 0188**, backup content 3
+unchanged. D2009-D2012 resolve with original failures retained. **07.2 remains active** for
+independent remote setup ownership, migration reconciliation and remaining bootstrap. D600/D1833
+and full R1/R33 acceptance remain open. Continue website/PWA work immediately.
+
 The [atomic provisioning store](evidence/07.2-provisioning-project-store.md) now persists
 exact public intent, grants one committed creation claim across tabs and preserves original
 observations through reload or lost acknowledgment. All **twenty Chromium/WebKit storage
@@ -1072,7 +1082,8 @@ pass. D1694-D1696 close with failed controls retained. Versions are **0.0.141 /
 scoped durable mutation ownership, invitations, personal/shared transitions and
 retained sharing UI. No whole acceptance row advances; GCP/desktop remain nonblocking.
 
-Status: In progress for website/PWA **07.1 sharing and identity lifecycle**. Accepted-member
+Status: In progress for website/PWA **07.2 resumable provisioning**. The local 07.1 feature
+scope has completed its recorded implementation checks. Accepted-member
 reads/commands, pending invitation issuance/role/binding/cancellation, recipient consent/private
 blocking, durable recovery, browser composition and retained sharing/notification/join UI are verified
 within their individual local evidence scopes. Administrator invitation controls, copied delivery and configured email consent/recovery are locally

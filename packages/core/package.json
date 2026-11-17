@@ -487,6 +487,10 @@
     "./hosted-provisioning-discovery": {
       "types": "./dist/hosted-provisioning-discovery.d.ts",
       "default": "./dist/hosted-provisioning-discovery.js"
+    },
+    "./hosted-provisioning-review": {
+      "types": "./dist/hosted-provisioning-review.d.ts",
+      "default": "./dist/hosted-provisioning-review.js"
     }
   },
   "scripts": {

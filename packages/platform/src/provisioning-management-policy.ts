@@ -105,6 +105,7 @@ export function provisioningManagementRead(
 export function requireProvisioningManagementResponse(
   status: number,
   contentType: string | null,
+  expectedStatus: 200 | 201 = 200,
 ): void {
   if (status === 401 || status === 403) throw new DomainError("denied");
   if (status === 404) throw new DomainError("not_found");
@@ -114,7 +115,7 @@ export function requireProvisioningManagementResponse(
   )
     throw new DomainError("retry_later");
   if (
-    status !== 200 ||
+    status !== expectedStatus ||
     !/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(contentType ?? "")
   )
     throw new DomainError("capability_unavailable");

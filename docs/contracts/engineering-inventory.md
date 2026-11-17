@@ -1,5 +1,12 @@
 # Engineering inventory
 
+Reviewed provisioning creation adds two pure modules, three orchestration effects and three
+test suites, bringing classification to **2,343** sources. All **364 pure files** pass per-file
+four-metric 100% across **5,441 units/336 files**. All **3,973 platform cases/233 files** and
+24 actual Chromium/WebKit storage journeys pass. The bounded Management HTTP effect is
+shared by reads and single-attempt creation. No dependency or coverage exclusion is added.
+See the [creation evidence](../plans/migration/evidence/07.2-provisioning-project-creation.md).
+
 Atomic provisioning storage adds one IndexedDB effect, one test-only browser probe and
 one actual-browser suite, bringing classification to **2,335** sources. All **362 pure
 files** pass per-file four-metric 100% across **5,402 units/334 files**. Twenty Chromium/
