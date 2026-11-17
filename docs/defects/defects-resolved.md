@@ -1,5 +1,29 @@
 # Resolved defects
 
+## D2023: function observations reject null optional metadata supported by the provider client
+
+Current provider deployment-client compatibility handling accepts null gateway, import-map,
+entry-point and compiled-bundle metadata as absent optional values. The initial reader accepts
+only omitted values, so a valid current response fails instead of reporting those settings as
+unknown. A synthetic null-bearing response reproduces `capability_unavailable`; preserve
+`.local/provisioning-function-reader/nullable-first.log` and the failing regression control.
+Accept null optionals without inventing values or changing required identity/version/status
+validation. Verify both the portable projection and fixed Management HTTP read.
+
+Resolution: a new regression fails on the original null-bearing input and passes after optional fields accept null. Portable and HTTP controls preserve unknown values and explicit false without inventing gateway or bundle settings. Final 5,553 units, thirteen focused reader integration cases and all 4,024 platform cases pass.
+
+## D2022: function-metadata ambiguity fixtures exercise the wrong input shape
+
+The first full reader coverage run passes all 5,552 units but rejects the new metadata
+module's uncovered duplicate-ID/slug guard: statements 96%, branches 95% and lines 95.65%.
+The three table-driven ambiguity cases pass each array element as a separate callback
+argument, so the callback supplies one object instead of the intended array and only tests
+envelope refusal. Preserve `.local/provisioning-function-reader/coverage.log` and the first
+focused run. Wrap each case in an explicit rows object and assert its one-row prefix is valid
+before rejecting its ambiguous full array. Retain the guard and all per-file thresholds.
+
+Resolution: table cases now wrap rows explicitly and first prove each one-row prefix is valid. The complete duplicate arrays exercise the intended refusal. Final coverage passes all 375 pure files at per-file four-metric 100%; original failing coverage and focused logs are preserved.
+
 ## D2021: staging failure allowed a partial local build-script commit
 
 The function-artifact staging command included a deletion already recorded in the index.

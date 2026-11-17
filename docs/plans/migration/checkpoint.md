@@ -1,5 +1,43 @@
 # Migration session checkpoint
 
+## 07.2 current function observations verified; durable staging progress next (2026-11-17)
+
+Based on `04d40d07`, branch `feature/schedule-timing`. The
+[reader evidence](evidence/07.2-provisioning-function-reader.md) records fixed-scope Management
+reads and immutable complete-build observations. All 5,553 units/344 files, 375 pure sources at
+per-file four-metric 100% (10,329/8,719/2,607/9,395), 4,024 platform cases/237 files, fourteen
+uncached static/build tasks, ten-service Edge build, twenty mutation smoke journeys and 70
+artifacts pass. Inventory 2,374. Frontend 0.0.153, hosted 0202, local 0188 and backup content 3
+unchanged. D2022-D2023 resolve; original coverage and null-compatibility failures remain in
+`.local/provisioning-function-reader/`. Next unused **D2024**.
+
+**Exact next action:** implement durable nonsecret function-staging intent and original receipts,
+bound to the claimed original project/build and complete checked artifact set. Construct only
+fixed complete-set staging requests. Preserve missing receipts as uncertain; no duplicate upload,
+partial activation or guessed provider version may follow from missing metadata. Then implement
+protected dispatch, reconciliation and verified activation. Complete service settings/Vault and
+deliberate first-owner initialization follow. Release packaging and guided SQL refusal remediation
+remain required before mounted setup acceptance.
+
+The reader returns canonical ten-service slots with validated remote identity/version/status/
+timestamps and optional gateway/entry-point/import-map/opaque bundle fields. Missing and null
+optionals mean unknown; explicit false is preserved. Duplicate identities anywhere are refused.
+Unrelated valid functions are not adopted or deleted. ACTIVE metadata is not runtime verification.
+
+Current provider client source is inspected read-only at revision
+`5ca67cb26dc2a7530b196226b42dbefae2421fee`; portable source/hash evidence is saved locally. It
+normalizes null optional metadata and documents bundle-only uploads affecting remote versions
+before final metadata persistence. Do not use its partial-success activation behavior for this
+application's complete-set requirement. A database lease alone cannot cancel a delayed external
+request; durable ownership and original-outcome reconciliation must account for that boundary.
+No current hosted proof of bundle recovery, bulk runtime atomicity or stale-writer fencing exists.
+
+Keep D600/D1833 explicit; neither blocks independent website/PWA implementation. No hosted
+credentials were loaded. Do not restart deferred desktop/GCP validation. Continue immediately
+and report each full phase at its beginning and completion; this checkpoint does not complete
+07.2 or Phase 07. Stage reviewed files and verify exact paths/hashes in one operation; commit
+only in a separate operation after observing success, preserving the D2021 sequencing correction.
+
 ## 07.2 complete function artifacts verified; remote deployment observations next (2026-11-16)
 
 Based on `8992bc22`, branch `feature/schedule-timing`. The

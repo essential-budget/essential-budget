@@ -3,6 +3,7 @@
 Status: 07.2 portable project intent, recovery and discovery verified locally.
 Management reads, atomic public setup storage, creation/recovery coordination, remote origin
 claims, migration reconciliation and guarded initial migration submission are verified locally.
+Complete local artifacts and current function metadata reads are verified locally.
 Complete function deployment, service configuration and first-owner coordination remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
@@ -196,6 +197,31 @@ also documents missing-bundle failures associated with concurrent deployments or
 updates. Complete-set staging, original reconciliation, durable fencing and runtime verification
 remain required; no local test claims provider activation atomicity or current hosted acceptance.
 See the [artifact evidence](../plans/migration/evidence/07.2-provisioning-function-artifacts.md).
+
+## Current function observations
+
+`createProvisioningFunctionReader` captures the complete local artifact manifest and reads the
+fixed project's Management function list once with a transient scoped credential. Existing
+transport bounds, caller cancellation, exact response URL, redirect refusal and sanitized errors
+apply. A late decoded result cannot publish after cancellation. No upload, update, deletion or
+arbitrary URL is exposed by this reader. The current
+[list contract](https://supabase.com/docs/reference/api/v1-list-all-functions) returns one array;
+no pagination parameters are documented for this endpoint.
+
+Required ID, slug, status, positive safe version and ordered valid epoch timestamps are validated.
+Duplicate IDs or slugs anywhere in the response are refused, including unrelated functions. The
+projection preserves explicit false settings and maps omitted or null optional metadata to
+unknown. Current official deployment-client compatibility handling supports null optionals even
+though the OpenAPI properties describe them as optional. Malformed present values remain errors.
+Provider display names and unrelated fields are discarded. Valid unrelated functions are left
+alone; canonical output always contains the ten build-owned slots and their captured artifacts.
+
+Returned values are detached and immutable. Missing rows are unobserved, not proof that staging
+never happened. ACTIVE metadata does not prove executable blobs or complete runtime readiness.
+The provider's compiled-bundle value remains opaque and is never compared with local source
+SHA-256. This is a read prerequisite for later staging and reconciliation, not permission to
+replace functions or recover missing upload receipts by guessing versions. See the
+[reader evidence](../plans/migration/evidence/07.2-provisioning-function-reader.md).
 
 ## Discovery and target verification
 

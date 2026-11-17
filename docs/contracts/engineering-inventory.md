@@ -1,5 +1,12 @@
 # Engineering inventory
 
+Function observations add two pure modules, one bounded read effect and three suites. Inventory
+**2,374**; all **375 pure sources** meet per-file four-metric 100% across **5,553 units/344 files**.
+All **4,024 platform cases/237 files**, fourteen uncached static/build tasks, twenty mutation smoke
+journeys and **70 artifacts** pass. Existing Management transport and artifact contracts are reused;
+no dependency, coverage exclusion, runtime UI or SQL changes. See the
+[reader evidence](../plans/migration/evidence/07.2-provisioning-function-reader.md).
+
 The complete function artifact contract adds one pure module and one unit suite, with the
 existing build effect renamed to typed TypeScript. Inventory **2,368**; all **373 pure sources**
 meet per-file four-metric 100% across **5,528 units/342 files**. All **4,011 platform cases**,

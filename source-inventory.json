@@ -9470,5 +9470,29 @@
   "packages/core/tests/hosted-function-artifacts.unit.test.ts": {
     "kind": "test",
     "reason": "Complete function catalog, source integrity, immutable manifest and gateway/configuration agreement controls."
+  },
+  "packages/core/src/hosted-provisioning-functions.ts": {
+    "kind": "pure",
+    "reason": "Current function metadata validation, exact catalog correlation and immutable source/remote observation separation."
+  },
+  "packages/platform/src/provisioning-function-policy.ts": {
+    "kind": "pure",
+    "reason": "Fixed scoped read-only Management function request construction."
+  },
+  "packages/platform/src/provisioning-function-reader.ts": {
+    "kind": "effect",
+    "reason": "Bounded current remote function metadata reads with captured build manifest and transient authority."
+  },
+  "packages/core/tests/hosted-provisioning-functions.unit.test.ts": {
+    "kind": "test",
+    "reason": "Current function metadata validation, ambiguity, immutable projections and incomplete-observation controls."
+  },
+  "packages/platform/tests/provisioning-function-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Fixed scoped function-read descriptor and credential validation controls."
+  },
+  "packages/platform/tests/provisioning-function-reader.integration.test.ts": {
+    "kind": "test",
+    "reason": "Bounded function observations, captured inputs, refusal and cancellation controls."
   }
 }

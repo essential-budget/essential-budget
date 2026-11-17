@@ -1,5 +1,15 @@
 # Acceptance and evidence matrix
 
+The [current function reader](evidence/07.2-provisioning-function-reader.md) now captures
+validated Management metadata beside all ten checked build artifacts. Unknown or absent metadata
+never becomes upload authority or runtime readiness. All **5,553 units/344 files**, **375 pure
+sources** at per-file four-metric 100%, **4,024 platform cases/237 files**, fourteen uncached
+static/build tasks, twenty mutation smoke journeys and **70 artifacts** pass. Inventory **2,374**;
+versions **0.0.153 / 0202 / 0188**, backup content 3 unchanged. D2022-D2023 resolve with the
+original coverage and compatibility failures preserved. **07.2 remains active** for durable
+staging progress, complete-set submission, reconciliation and activation. D600/D1833 and full
+R1/R33 remain open. Continue website/PWA work and report full phase starts/completions separately.
+
 The [complete function artifacts](evidence/07.2-provisioning-function-artifacts.md) now bind
 all ten runtime services to checked build outputs, deployment configuration and a canonical
 checksum/byte manifest. D2018 fixes the missing admission declaration; D2019 retains and

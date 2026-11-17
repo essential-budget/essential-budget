@@ -507,6 +507,10 @@
     "./hosted-function-artifacts": {
       "types": "./dist/hosted-function-artifacts.d.ts",
       "default": "./dist/hosted-function-artifacts.js"
+    },
+    "./hosted-provisioning-functions": {
+      "types": "./dist/hosted-provisioning-functions.d.ts",
+      "default": "./dist/hosted-provisioning-functions.js"
     }
   },
   "scripts": {

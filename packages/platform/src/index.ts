@@ -1205,3 +1205,8 @@ export {
   createProvisioningMigrationCoordinator,
   type ProvisioningMigrationCoordinator,
 } from "./provisioning-migration-coordinator.js";
+
+export {
+  createProvisioningFunctionReader,
+  type ProvisioningFunctionReader,
+} from "./provisioning-function-reader.js";
