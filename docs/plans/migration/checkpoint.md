@@ -1,5 +1,40 @@
 # Migration session checkpoint
 
+## 07.2 Management reads verified; atomic dispatch storage next (2026-11-16)
+
+Based on `948a1442`, branch `feature/schedule-timing`. The
+[reader evidence](evidence/07.2-provisioning-management-reader.md) binds fixed-origin
+structured reads, transient detached credentials, public result projections, complete
+pagination, shared deadlines and late-cancellation retirement. D2005-D2006 resolve with
+all original failures retained. No project mutation, credential persistence or setup UI
+is mounted. 07.2 remains active; report each phase start/completion distinctly.
+
+All 5,400 units/334 files, 362 pure sources at per-file four-metric 100%
+(10,113/8,575/2,558/9,192), 3,943 platform cases/232 files, fourteen uncached static/build
+tasks, Edge build, twenty mutation smoke journeys and 69 artifacts pass. Inventory 2,332.
+Frontend 0.0.153, hosted 0202, local 0188 and backup content 3 unchanged. Logs and bindings:
+`.local/provisioning-management-reader/`. Next unused defect **D2007**.
+
+**Exact next action:** implement durable atomic public provisioning storage with actual
+browser transaction evidence. Store prepared intent, claim dispatch exactly once and
+preserve original observations. Return a successful claim only after commit, never merely
+a request's success event. Simultaneous tabs must not both claim. A lost claim acknowledgment
+or cancellation cannot clear a dispatch marker; an absent original never authorizes another
+POST. Keep credentials and their digests out of this store. Test reloads, competing tabs,
+transaction abort, commit acknowledgment loss, corrupt records and owner retirement.
+
+Reuse core record/merge/dispatch/observation rules. Existing archive IndexedDB lifecycle
+and browser journal probes are inspected references; do not reuse archive-specific locks
+or namespace for setup. Capture exact intent before awaits, keep bounded operation lifetimes,
+close late-opened databases and resolve only after transaction completion. Preserve evidence
+on corruption. Native protected credential storage remains deferred.
+
+Then connect creation/readiness using the exact current Management contract, cost/organization
+review and deliberate ownership verification. Continue migration reconciliation, complete
+function activation, service settings/Vault and first-owner coordination. D600/D1833 and
+managed acceptance remain explicit; no unapproved proxy, application server or desktop
+prerequisite is introduced. Continue independent website/PWA work through gates and commits.
+
 ## 07.2 portable project contracts verified; Management effects next (2026-11-16)
 
 Based on `b18bfeb5`, branch `feature/schedule-timing`. The

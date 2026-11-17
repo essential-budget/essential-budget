@@ -1,7 +1,9 @@
 # Hosted provisioning
 
-Status: 07.2 portable project intent, recovery and discovery verified locally. Transport, durable dispatch ownership, readiness, migrations, complete
-function deployment, service configuration and first-owner coordination remain pending.
+Status: 07.2 portable project intent, recovery and discovery verified locally.
+Management reads are verified locally. Durable dispatch
+ownership, creation/readiness coordination, migrations, complete function deployment,
+service configuration and first-owner coordination remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
 
@@ -47,6 +49,35 @@ Absence means not observed; it never means the original creation did not occur.
 A unique candidate still requires a direct project read and an independent check
 of current Management authority and creation ownership before any privileged write.
 Do not adopt an existing project or migrate its data based on a name match.
+
+## Management read boundary
+
+`createProvisioningManagementReader` in `packages/platform` exposes organization
+listing, organization plan, available regions, complete project discovery, exact
+project reads and requested-service health. It accepts a transient scoped token for
+each operation. The token prefix and input shape do not establish permission; the
+service must authorize every request. The reader retains no credential in its public
+object or results. Public projection discards service diagnostics and unrelated data.
+
+Requests are constructed only for fixed HTTPS Management endpoints. Callers cannot
+supply arbitrary destinations, bodies, methods, size selections or project filters.
+Project discovery requests every status in creation order and follows all pages.
+Redirects, changed response URLs, unexpected statuses/content types, oversized bodies,
+invalid UTF-8 and malformed JSON are refused. Requests suppress cache, cookies and
+referrer forwarding. They use the existing interruptible request and bounded-body
+helpers; response byte buffers are cleared after decoding.
+
+One deadline covers each complete operation, including every project page. Caller
+cancellation and timeout remain distinct, and cancellation is checked again before
+returning a completed projection. Uncooperative fetches are interrupted; their late
+responses are canceled. The reader performs no automatic retries or writes. Stable
+public errors omit upstream bodies, messages and credential-bearing cause chains.
+
+Organization plans may be unknown; a missing plan never implies free usage. Regions
+come from current discovery with explicit unavailable reasons. Health requires all
+five requested services (Auth, database, REST, Storage and Realtime), exactly once,
+with current status fields. Deprecated healthy booleans do not override those fields.
+Health does not establish invite-only configuration, ownership or completed setup.
 
 ## Refreshed service contracts
 

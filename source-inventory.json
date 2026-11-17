@@ -9306,5 +9306,25 @@
   "packages/core/tests/hosted-provisioning-discovery.unit.test.ts": {
     "kind": "test",
     "reason": "Nonproduction provisioning contract, uncertain recovery, malformed input and immutable discovery controls"
+  },
+  "packages/platform/src/provisioning-management-policy.ts": {
+    "kind": "pure",
+    "reason": "Strict Management read descriptors, safe public errors and projected organization, region, project and health results"
+  },
+  "packages/platform/src/provisioning-management-results.ts": {
+    "kind": "pure",
+    "reason": "Strict Management read descriptors, safe public errors and projected organization, region, project and health results"
+  },
+  "packages/platform/src/provisioning-management-reader.ts": {
+    "kind": "effect",
+    "reason": "Transient bounded Management HTTP reads, shared cancellation, response cleanup and complete pagination orchestration"
+  },
+  "packages/platform/tests/provisioning-management-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction Management read policy, response validation, scope, cancellation and credential-lifetime controls"
+  },
+  "packages/platform/tests/provisioning-management-reader.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction Management read policy, response validation, scope, cancellation and credential-lifetime controls"
   }
 }

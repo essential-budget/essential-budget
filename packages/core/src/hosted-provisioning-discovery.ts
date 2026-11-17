@@ -9,7 +9,7 @@ import {
   provisioningRegionSchema,
 } from "./hosted-provisioning-project.js";
 
-const requestSchema = z.strictObject({
+export const provisioningProjectPageRequestSchema = z.strictObject({
   organizationSlug: provisioningOrganizationSchema,
   offset: countSchema,
   limit: z.number().int().min(1).max(100),
@@ -27,7 +27,7 @@ const pageSchema = z.object({
   projects: z.array(itemSchema).max(100).readonly(),
   pagination: z.object({
     count: countSchema,
-    limit: requestSchema.shape.limit,
+    limit: provisioningProjectPageRequestSchema.shape.limit,
     offset: countSchema,
   }),
 });
@@ -54,7 +54,7 @@ export function advanceProvisioningProjectDiscovery(
   requestInput: unknown,
   pageInput: unknown,
 ): ProvisioningProjectDiscovery {
-  const request = requestSchema.safeParse(requestInput),
+  const request = provisioningProjectPageRequestSchema.safeParse(requestInput),
     page = pageSchema.safeParse(pageInput),
     previous = discoverySchema.nullable().safeParse(previousInput);
   if (!request.success || !page.success || !previous.success)

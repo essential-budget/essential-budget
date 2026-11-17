@@ -1,5 +1,33 @@
 # Resolved defects
 
+## D2006: Management reader request options do not match the shared runtime types
+
+The first platform type check rejects the new `cache` option because the shared
+runtime's RequestInit type omits it. Follow-on diagnostics also leave the cleanup
+response possibly undefined. Preserve `.local/provisioning-management-reader/types-first.log`.
+Keep actual fetch cache suppression through an explicit compatible options contract
+and narrow the awaited response separately from the optional cleanup reference.
+Do not suppress the compiler or remove request protections to pass the gate.
+
+Follow-up: with source types corrected, the test compiler reaches the fixture's
+`Promise.withResolvers` calls and reports missing ES2024 declarations. Actual tests
+already execute those calls on the supported runtime. The fixture declares the
+specific promise library locally; production compiler targets remain unchanged.
+Preserve `types-second.log` alongside the first diagnostics.
+
+Resolution: the fetch effect contract explicitly preserves the no-store cache option, and the awaited response has a separate narrowed binding. The fixture alone references the supported promise declarations. Platform types and all fourteen uncached static/build tasks pass; no suppression, production target change or weakened request protection is introduced.
+
+## D2005: Management discovery can publish a result after cancellation
+
+Found 2026-11-16 in the first focused reader suite. Cancellation triggered after
+the response body is received but before public projection still resolves the
+organization list. The unchanged lifecycle control expects `cancelled`; 23 other
+cases pass. Preserve `.local/provisioning-management-reader/integration-first.log`.
+Recheck the owned signal before publishing a completed operation, preserving body
+cleanup and the distinction between caller cancellation and deadline expiry.
+
+Resolution: the operation rechecks its owned signal after projection and before returning. Caller cancellation remains distinct from deadline expiry, and response cleanup remains unconditional. The original regression passes in the focused 24-case suite and the full 3,943-case platform suite.
+
 ## D2004: project discovery accepts an impossible saved continuation cursor
 
 Found 2026-11-16 during 07.2 contract review. A completed discovery collection with

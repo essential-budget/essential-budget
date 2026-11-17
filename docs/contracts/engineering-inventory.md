@@ -1,5 +1,11 @@
 # Engineering inventory
 
+Management discovery adds two pure policies, one HTTP orchestration effect and two test
+suites, for **2,332** classified sources. All **362 pure files** pass per-file four-metric
+100% across **5,400 units/334 files**. All **3,943 platform cases/232 files** pass. The
+existing project-page schema is reused; no new dependency or measurement exclusion is
+introduced. See the [reader evidence](../plans/migration/evidence/07.2-provisioning-management-reader.md).
+
 Portable provisioning adds three pure modules and two unit suites, bringing classified
 source to **2,327**. All **360 pure sources** pass per-file four-metric 100% across
 **5,344 units/333 files**. No dependency or measurement exclusion is added. Explicit

@@ -1175,3 +1175,8 @@ export {
   parseInstanceOwnerRecoveryLookupResult,
   parseInstanceOwnerRecoveryReceipt,
 } from "@essential-budget/core/instance-owner-recovery";
+
+export {
+  createProvisioningManagementReader,
+  type ProvisioningManagementReader,
+} from "./provisioning-management-reader.js";

@@ -1,5 +1,15 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [scoped Management reader](evidence/07.2-provisioning-management-reader.md) now
+provides transient, bounded organization/region/project/health discovery with exact request
+scope, complete pagination and late-cancellation retirement. All **5,400 units/334 files**,
+**362 pure sources** at per-file four-metric 100%, **3,943 platform cases/232 files**,
+fourteen uncached static/build tasks, twenty mutation smoke journeys and **69 artifacts**
+pass. Inventory **2,332**; versions **0.0.153 / 0202 / 0188**, backup content 3 unchanged.
+D2005-D2006 resolve with original failures retained. **07.2 remains active**: durable atomic
+dispatch storage and creation/readiness coordination are next. D600/D1833 remain explicit;
+no browser bootstrap, hosted setup or complete R1/R33 acceptance is claimed.
+
 The [portable provisioning contract](evidence/07.2-provisioning-project-contract.md) starts
 **07.2** with immutable public intent, exact project identity, monotonic original recovery
 and complete paginated discovery. All **5,344 units/333 files**, **360 pure sources** at
