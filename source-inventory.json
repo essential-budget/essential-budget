@@ -9538,5 +9538,13 @@
   "scripts/tests/provisioning-function-stage.database.test.ts": {
     "kind": "test",
     "reason": "Actual PostgreSQL original/history guards, compare-and-swap concurrency, lost acknowledgments, private ACLs and full hosted baseline controls."
+  },
+  "packages/platform/src/provisioning-function-stage-coordinator.ts": {
+    "kind": "effect",
+    "reason": "Bounded current-authority staging reads and committed-only remote prepare/claim/receipt orchestration."
+  },
+  "packages/platform/tests/provisioning-function-stage-coordinator.integration.test.ts": {
+    "kind": "test",
+    "reason": "Current original scope, committed-only claims, lost replies, concurrent owners and cancellation/timeout controls."
   }
 }

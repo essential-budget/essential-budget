@@ -7,6 +7,7 @@ import {
   markProvisioningFunctionStageDispatched,
   mergeProvisioningFunctionStages,
   observeProvisioningFunctionStage,
+  recoverProvisioningFunctionStage,
   type ProvisioningFunctionStageRecord,
 } from "@essential-budget/core/hosted-provisioning-function-stage";
 import type { ArchiveIndexFactory } from "./browser-archive-index-ports.js";
@@ -31,6 +32,27 @@ export async function openProvisioningFunctionStageStore(
     dispose,
     get signal(): AbortSignal {
       return database.signal;
+    },
+    /** A current protected read supplies this observation; recovery never returns a dispatch permit. */
+    async recover(
+      remoteInput: unknown,
+      signal: AbortSignal,
+    ): Promise<ProvisioningFunctionStageRecord> {
+      const remote = parseProvisioningFunctionStageRecord(remoteInput);
+      return transaction("readwrite", signal, (store, result) => {
+        result.watch(store.get(remote.intent.originId), (previous) => {
+          if (previous === undefined) {
+            result.watch(store.add(remote), () => result.value(remote));
+          } else {
+            const current = parseProvisioningFunctionStageRecord(
+                previous,
+                remote.intent.originId,
+              ),
+              recovered = recoverProvisioningFunctionStage(current, remote);
+            result.watch(store.put(recovered), () => result.value(recovered));
+          }
+        });
+      });
     },
     async prepare(
       intent: unknown,

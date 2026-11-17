@@ -13,6 +13,7 @@ import {
   type ProvisioningFunctionStageIntent,
 } from "../../packages/core/src/hosted-provisioning-function-stage.js";
 import { createProvisioningFunctionStagePolicy } from "../../packages/platform/src/provisioning-function-stage-policy.js";
+import { createProvisioningFunctionStageCoordinator } from "../../packages/platform/src/provisioning-function-stage-coordinator.js";
 import {
   provisioningOriginInitializer,
   provisioningOriginRead,
@@ -26,7 +27,10 @@ import {
   stageIntent,
   stageReceipt,
 } from "../../packages/platform/tests/provisioning-function-stage-fixture.js";
-import { migrationBuild } from "../../packages/platform/tests/provisioning-migration-fixture.js";
+import {
+  migrationBuild,
+  currentProject,
+} from "../../packages/platform/tests/provisioning-migration-fixture.js";
 import { readMigrations } from "../database-inputs.js";
 import { migrationTransaction } from "../policy/migrations.js";
 const bodySchema = z.strictObject({
@@ -368,4 +372,111 @@ it("refuses a stored JSON null as corrupted progress without clearing it", async
   expect(await database.sql("SELECT stage::text FROM eb_setup.origin")).toBe(
     "null",
   );
+});
+
+function coordinated() {
+  const state = { writes: 0, afterWrite: async () => {} };
+  const effects = {
+    async fetch(url: string, init: RequestInit & { cache: "no-store" }) {
+      let result: unknown = currentProject;
+      if (init.method !== "GET") {
+        const body = bodySchema.parse(JSON.parse(String(init.body)));
+        if (body.query === provisioningOriginRead) {
+          result = JSON.parse(
+            await database.sql(
+              `SELECT jsonb_agg(row) FROM (${body.query}) row`,
+            ),
+          );
+        } else if (body.read_only) {
+          result = JSON.parse(
+            await database.sql(`\\set QUIET on
+BEGIN READ ONLY;
+PREPARE coordinated_stage_read(uuid,timestamptz,jsonb,jsonb) AS SELECT COALESCE(jsonb_agg(row),'[]'::jsonb) FROM (${body.query}) row;
+EXECUTE coordinated_stage_read(${body.parameters.map(quote).join(",")});
+COMMIT;`),
+          );
+        } else {
+          state.writes++;
+          const committed = await database.sql(`\\set QUIET on
+PREPARE coordinated_stage_write(text,jsonb) AS ${body.query};
+EXECUTE coordinated_stage_write(${body.parameters.map(quote).join(",")});`);
+          expect(committed).toBe("t");
+          await state.afterWrite();
+          result = [{ committed: true }];
+        }
+      }
+      const response = Response.json(result, {
+        status: init.method === "GET" ? 200 : 201,
+      });
+      Object.defineProperty(response, "url", { value: url });
+      return response;
+    },
+  };
+  const create = () =>
+    createProvisioningFunctionStageCoordinator(
+      {
+        buildId: intent.buildId,
+        migrations: migrationBuild().manifest,
+        functions: functionManifest(),
+      },
+      {},
+      effects,
+      new AbortController().signal,
+    );
+  return { state, create };
+}
+it("the coordinator recovers a genuinely committed SQL claim after a lost HTTP reply without repeating it", async () => {
+  await boot();
+  const f = coordinated(),
+    coordinator = f.create(),
+    signal = new AbortController().signal;
+  expect((await coordinator.read(record, credential, signal)).stage).toBeNull();
+  await coordinator.prepare(deployment, credential, signal);
+  f.state.afterWrite = async () => {
+    throw new Error("lost committed response");
+  };
+  await expect(
+    coordinator.claim(deployment, "images", credential, signal),
+  ).rejects.toThrow("retry_later");
+  const renewed = f.create();
+  expect(
+    await renewed.claim(deployment, "images", credential, signal),
+  ).toBeNull();
+  expect(f.state.writes).toBe(2);
+  f.state.afterWrite = async () => {};
+  const saved = await renewed.observe(
+    deployment,
+    stageReceipt(),
+    credential,
+    signal,
+  );
+  expect(await read()).toEqual(saved);
+  expect((await renewed.read(record, credential, signal)).stage).toEqual(saved);
+  expect(f.state.writes).toBe(3);
+});
+it("independent coordinators receive at most one claim from competing actual SQL transactions", async () => {
+  await boot();
+  const f = coordinated(),
+    one = f.create(),
+    two = f.create(),
+    signal = new AbortController().signal;
+  await one.prepare(deployment, credential, signal);
+  const results = await Promise.allSettled([
+    one.claim(deployment, "images", credential, signal),
+    two.claim(deployment, "images", credential, signal),
+  ]);
+  expect(
+    results.filter(
+      (result) => result.status === "fulfilled" && result.value !== null,
+    ),
+  ).toHaveLength(1);
+  expect((await read())!.stages.images).toEqual({
+    dispatched: true,
+    receipt: null,
+  });
+  const writes = f.state.writes;
+  expect(
+    await f.create().claim(deployment, "images", credential, signal),
+  ).toBeNull();
+  expect(f.state.writes).toBe(writes);
 });

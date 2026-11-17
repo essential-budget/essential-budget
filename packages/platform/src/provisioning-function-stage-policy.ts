@@ -57,6 +57,21 @@ export function createProvisioningFunctionStagePolicy(build: {
         throw new DomainError("duplicate_request_mismatch");
     }
   }
+  function bindOriginal(
+    origin: ReturnType<typeof provisioningMigrationOrigin>,
+    target: ReturnType<typeof provisioningOriginTarget>,
+    stage: ProvisioningFunctionStageRecord,
+  ) {
+    if (
+      stage.intent.originId !== origin.originId ||
+      stage.intent.originCreatedAt !== origin.createdAt ||
+      JSON.stringify(stage.intent.setup) !== JSON.stringify(target.intent) ||
+      JSON.stringify(stage.intent.project) !== JSON.stringify(target.project)
+    )
+      throw new DomainError("duplicate_request_mismatch");
+    requireBuild(stage);
+    return stage;
+  }
   function request(
     reference: string,
     credentialInput: unknown,
@@ -101,6 +116,19 @@ export function createProvisioningFunctionStagePolicy(build: {
     );
   }
   return Object.freeze({
+    requireOriginal(
+      originInput: unknown,
+      recordInput: unknown,
+      stageInput: unknown,
+    ) {
+      const target = provisioningOriginTarget(recordInput),
+        origin = provisioningMigrationOrigin(originInput, target, buildId);
+      return bindOriginal(
+        origin,
+        target,
+        parseProvisioningFunctionStageRecord(stageInput),
+      );
+    },
     readRequest(
       originInput: unknown,
       recordInput: unknown,
@@ -143,15 +171,7 @@ export function createProvisioningFunctionStagePolicy(build: {
       } catch {
         throw new DomainError("capability_unavailable");
       }
-      if (
-        stage.intent.originId !== origin.originId ||
-        stage.intent.originCreatedAt !== origin.createdAt ||
-        JSON.stringify(stage.intent.setup) !== JSON.stringify(target.intent) ||
-        JSON.stringify(stage.intent.project) !== JSON.stringify(target.project)
-      )
-        throw new DomainError("duplicate_request_mismatch");
-      requireBuild(stage);
-      return stage;
+      return bindOriginal(origin, target, stage);
     },
     prepareRequest(intent: unknown, credential: unknown) {
       return write(null, prepareProvisioningFunctionStage(intent), credential);

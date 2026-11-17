@@ -1,5 +1,41 @@
 # Migration session checkpoint
 
+## 07.2 stage coordination and recovery verified; upload transport next (2026-11-17)
+
+Based on `eaa2277e`, branch `feature/schedule-timing`. The
+[coordinator evidence](evidence/07.2-provisioning-function-coordinator.md) records bounded current
+origin/stage coordination and explicit remote-to-local recovery. All 5,594 units/346 files,
+378 pure sources at per-file four-metric 100% (10,474/8,803/2,638/9,530), 22 PostgreSQL cases,
+4,046 platform cases/238 files, 58 Chromium/WebKit journeys, fourteen uncached static/build tasks,
+ten-service Edge build, twenty mutation smoke journeys and 70 artifacts pass. Inventory 2,387.
+Frontend 0.0.153, hosted 0202, local 0188 and backup content 3 unchanged. D2027 resolves with
+original failed fixture/source preserved in `.local/provisioning-function-coordinator/`.
+Next unused **D2028**.
+
+**Exact next action:** implement release-owned multipart staging requests and strict provider
+upload receipt parsing using the checked complete function artifacts. Reuse bounded Management
+HTTP handling while supporting multipart bodies without manually setting their boundary. The
+upload operation must obtain a fresh remote claim itself and check cancellation before dispatch;
+public records and recovered markers cannot grant permission. Preserve known receipts locally
+and remotely, and reconcile the original before any retry. Unknown upload outcomes must not
+cause a repeated dispatch. Complete-set activation/runtime verification follows, then service
+settings/Vault, deliberate first owner, release packaging and guided SQL refusal remediation.
+
+The coordinator captures release manifests and effects, refreshes authority/origin/stage and
+checks exact original identity even when progress is absent. SQL still rechecks the ledger and
+compare-and-swap record under its lock. Lost commit replies never yield a claim on recovery.
+The browser store can import a remote original or adopt its winner before any local dispatch,
+while preserving uncertain dispatched candidates and immutable receipts. All local publication
+waits for actual transaction completion. These boundaries are not mounted setup or upload proof.
+
+Use `unit-second.log` (41), `integration-first.log` (22), `database.log` (22), `browser.log` (58),
+`coverage.log`, `static.log`, `platform-full.log`, `edge.log`, `smoke.log`, `artifacts.log` and final
+source/format/review bindings. The earlier 33 origin/migration SQL cases were not rerun; no SQL
+changed. No hosted credentials were loaded. D600/D1833 and real bundle recovery/atomicity/stale-
+writer proof remain pending without blocking independent website/PWA work. Do not restart deferred
+desktop/GCP checks. Continue immediately and report full phase starts/completions; neither 07.2
+nor Phase 07 is complete. Verify staged paths/hashes before a separate commit operation.
+
 ## 07.2 protected remote staging SQL verified; Management coordination next (2026-11-17)
 
 Based on `69b914b2`, branch `feature/schedule-timing`. The

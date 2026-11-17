@@ -3,8 +3,8 @@
 Status: 07.2 portable project intent, recovery and discovery verified locally.
 Management reads, atomic public setup storage, creation/recovery coordination, remote origin
 claims, migration reconciliation and guarded initial migration submission are verified locally.
-Complete local artifacts, current function metadata reads and atomic browser staging progress
-and protected remote staging SQL are verified locally.
+Complete local artifacts, current function metadata reads, atomic browser staging progress,
+protected remote staging SQL and its bounded coordinator are verified locally.
 Complete function deployment, service configuration and first-owner coordination remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
@@ -290,11 +290,39 @@ Ordinary anonymous, authenticated and service-key roles retain no access, includ
 with BYPASSRLS. A database administrator still controls the database; public recovery JSON is not
 an independent authority grant.
 
-These are locally verified SQL and descriptor primitives. The bounded Management coordinator,
-remote-to-local synchronization, actual staged upload and complete activation/runtime proof remain
-subsequent work. Claims must be granted only by that call's committed response. Current hosted
-initializer/query support and the provider's external bundle semantics still need service evidence.
+These SQL primitives are used by the bounded coordinator below. Actual staged upload and complete
+activation/runtime proof remain subsequent work. Current hosted initializer/query support and the
+provider's external bundle semantics still need service evidence.
 See the [remote staging evidence](../plans/migration/evidence/07.2-provisioning-function-remote.md).
+
+## Coordinated staging and local recovery
+
+`createProvisioningFunctionStageCoordinator` captures the release build, migration/function
+manifests and fetch effect. Each operation rechecks current project authority and the exact
+protected origin before reading its stage. Writes validate the original nonce/time and complete
+intent even when the remote stage is absent. The existing SQL transaction rechecks current
+origin, ledger and prior progress before committing. A different remote deployment may be read
+for explicit recovery; mutation methods refuse to adopt it implicitly.
+
+Prepare and receipt replay reconcile already committed originals without another write. Only
+an exact acknowledgment from the current claim call returns a fresh claim. Loaded dispatch
+markers, malformed acknowledgments, lost responses and retired owners return no claim. Caller,
+owner and bounded request lifetimes cover every exchange; responses and diagnostics are handled
+through the shared Management boundary. There is no automatic write retry.
+
+`recoverProvisioningFunctionStage` and the browser store's `recover` operation accept a current
+protected remote observation. A fresh local store can import that original. An existing matching
+intent merges progress monotonically. A different local candidate may yield only before any
+local dispatch and only with the same origin, setup, project and artifact set. An uncertain
+local dispatch cannot be erased. Known receipts remain immutable, including when competing tabs
+recover stale snapshots. All local writes publish only after transaction completion; recovery
+returns evidence, never an upload permit.
+
+The SQL coordinator and IndexedDB recovery are verified independently and through actual local
+transactions. Composition must obtain the remote observation before recovery and use a fresh
+coordinated claim inside the later upload operation. A public record alone is no authority.
+External uploads, provider bundle recovery and complete activation/runtime proof remain pending.
+See the [coordinator evidence](../plans/migration/evidence/07.2-provisioning-function-coordinator.md).
 
 ## Discovery and target verification
 

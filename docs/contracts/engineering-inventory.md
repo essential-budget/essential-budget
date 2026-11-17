@@ -1,5 +1,14 @@
 # Engineering inventory
 
+Function staging coordination adds one effect module and its integration suite. The existing
+pure stage policy gains original binding and remote-to-local recovery; browser and database
+suites exercise the real transaction boundaries. Inventory **2,387**; **378 pure sources** at
+per-file four-metric 100% across **5,594 units/346 files**. All **4,046 platform cases/238 files**,
+**22 PostgreSQL cases**, **58 browser journeys**, fourteen uncached static/build tasks, twenty
+mutation smoke journeys and **70 artifacts** pass. No dependency, SQL, migration, mounted UI,
+version or coverage exclusion changes. See the
+[coordinator evidence](../plans/migration/evidence/07.2-provisioning-function-coordinator.md).
+
 Protected remote staging adds two pure modules, one synthetic fixture and unit/PostgreSQL suites.
 Inventory **2,385**; all **378 pure sources** meet per-file four-metric 100% across **5,586 units/346
 files**. All **53 PostgreSQL cases/five files**, **4,024 platform cases/237 files**, **46 browser

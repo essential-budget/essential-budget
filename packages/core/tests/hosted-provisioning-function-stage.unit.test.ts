@@ -14,6 +14,7 @@ import {
   mergeProvisioningFunctionStages as merge,
   provisioningFunctionStageAction as action,
   completeProvisioningFunctionStageReceipts as complete,
+  recoverProvisioningFunctionStage as recover,
 } from "../src/hosted-provisioning-function-stage.js";
 const setup = {
   runId: "00000000-0000-4000-8000-000000000001",
@@ -311,4 +312,57 @@ it("requires all ten receipts and preserves their canonical immutable set withou
   ).toBe(false);
   expect(JSON.stringify(record)).not.toContain("managementToken");
   expect(() => parse({ ...record, reset: true })).toThrow("invalid_input");
+});
+
+it("recovers protected original progress on a fresh device and preserves newer local observations", () => {
+  const before = prepared(),
+    known = observe(dispatch(before, "images"), receipt());
+  expect(recover(null, known)).toEqual(known);
+  expect(recover(before, known)).toEqual(known);
+  expect(recover(known, before)).toEqual(known);
+  expect(Object.isFrozen(recover(null, known))).toBe(true);
+});
+it("lets a never-dispatched local candidate adopt the protected remote winner", () => {
+  const local = prepared(),
+    winner = prepare({
+      ...local.intent,
+      deploymentId: "00000000-0000-4000-8000-000000000004",
+    });
+  const known = observe(dispatch(winner, "images"), receipt());
+  expect(recover(local, known)).toEqual(known);
+  expect(local.stages.images.dispatched).toBe(false);
+  expect(() => recover(dispatch(local, "images"), known)).toThrow(
+    "duplicate_request_mismatch",
+  );
+  expect(() =>
+    recover(observe(dispatch(local, "images"), receipt()), known),
+  ).toThrow("duplicate_request_mismatch");
+});
+it.each([
+  { originId: "00000000-0000-4000-8000-000000000004" },
+  { originCreatedAt: "2026-11-17T12:00:01.000Z" },
+  { setup: { ...setup, groupName: "Changed group" } },
+  { project: { ...project, reference: "bcdefghijklmnopqrstu" } },
+])("refuses remote recovery from a different original scope %#", (change) => {
+  const local = prepared(),
+    remote = prepare({ ...local.intent, ...change });
+  expect(() => recover(local, remote)).toThrow("duplicate_request_mismatch");
+});
+it("refuses another artifact set or malformed progress during recovery", () => {
+  const local = prepared(),
+    remote = prepare({
+      ...local.intent,
+      manifest: {
+        ...local.intent.manifest,
+        functions: local.intent.manifest.functions.map((entry) => ({
+          ...entry,
+          byteSize: 2,
+        })),
+      },
+    });
+  expect(() => recover(local, remote)).toThrow("duplicate_request_mismatch");
+  expect(() => recover(undefined, local)).toThrow("invalid_input");
+  expect(() => recover(null, { ...local, managementToken: "private" })).toThrow(
+    "invalid_input",
+  );
 });

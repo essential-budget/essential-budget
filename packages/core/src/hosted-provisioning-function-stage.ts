@@ -283,3 +283,28 @@ export function completeProvisioningFunctionStageReceipts(input: unknown) {
     }),
   );
 }
+
+/** Use only after a current protected remote read. A competing candidate may yield before any local dispatch. */
+export function recoverProvisioningFunctionStage(
+  localInput: unknown,
+  remoteInput: unknown,
+) {
+  const remote = parseProvisioningFunctionStageRecord(remoteInput);
+  if (localInput === null) return remote;
+  const local = parseProvisioningFunctionStageRecord(localInput);
+  if (JSON.stringify(local.intent) === JSON.stringify(remote.intent))
+    return mergeProvisioningFunctionStages(local, remote);
+  if (
+    local.intent.originId !== remote.intent.originId ||
+    local.intent.originCreatedAt !== remote.intent.originCreatedAt ||
+    JSON.stringify(local.intent.setup) !==
+      JSON.stringify(remote.intent.setup) ||
+    JSON.stringify(local.intent.project) !==
+      JSON.stringify(remote.intent.project) ||
+    JSON.stringify(local.intent.manifest) !==
+      JSON.stringify(remote.intent.manifest) ||
+    Object.values(local.stages).some((stage) => stage.dispatched)
+  )
+    throw new DomainError("duplicate_request_mismatch");
+  return remote;
+}

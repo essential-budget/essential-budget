@@ -1,5 +1,17 @@
 # Resolved defects
 
+## D2027: recovery scope fixture uses an invalid project reference
+
+The first coordinator unit run passes forty cases and fails the different-project recovery control
+before reaching its intended identity refusal. An extra character makes the synthetic reference
+21 letters instead of the required twenty. Preserve `unit-first.log` and `unit-first-source.ts`
+under `.local/provisioning-function-coordinator/`. Restore a valid distinct reference and retain
+the exact original-scope refusal assertion; do not relax the production schema.
+
+Resolution: the distinct reference again has exactly twenty letters. All 41 focused units pass,
+including the original scope-refusal assertion. Production parsing and recovery policy are
+unchanged; the original failed log and fixture remain retained.
+
 ## D2026: remote staging reads conflate a stored JSON null with absent progress
 
 The first read selects only the stage value. PostgreSQL serializes both SQL NULL and JSON null

@@ -1215,3 +1215,8 @@ export {
   openProvisioningFunctionStageStore,
   type ProvisioningFunctionStageStore,
 } from "./provisioning-function-stage-store.js";
+
+export {
+  createProvisioningFunctionStageCoordinator,
+  type ProvisioningFunctionStageCoordinator,
+} from "./provisioning-function-stage-coordinator.js";

@@ -5,6 +5,8 @@ import { hostedFunctionCatalog } from "../../packages/core/src/hosted-function-a
 import {
   createProvisioningFunctionStageIntent,
   prepareProvisioningFunctionStage,
+  markProvisioningFunctionStageDispatched,
+  observeProvisioningFunctionStage,
 } from "../../packages/core/src/hosted-provisioning-function-stage.js";
 import type { ProvisioningFunctionStageStore } from "../../packages/platform/src/provisioning-function-stage-store.js";
 import type { ProvisioningFunctionStageBrowserProbe } from "../../packages/platform/probes/provisioning-function-stage-browser.js";
@@ -446,3 +448,130 @@ for (const scope of ["project", "functions"] as const)
     }, scope);
     expect(result).toEqual({ error: "cancelled", aborted: true });
   });
+
+async function recover(page: Page, remote: unknown) {
+  return page.evaluate(
+    (value) => window.store.recover(value, new AbortController().signal),
+    remote,
+  );
+}
+const known = observeProvisioningFunctionStage(
+  markProvisioningFunctionStageDispatched(prepared, "images"),
+  receipt,
+);
+test("a fresh device recovers remote progress without granting another local dispatch", async ({
+  page,
+}) => {
+  await open(page);
+  expect(await recover(page, known)).toEqual(known);
+  await open(page);
+  expect(await prepare(page)).toEqual(known);
+  expect(
+    await page.evaluate(
+      (intent) =>
+        window.store.claim(intent, "images", new AbortController().signal),
+      intent,
+    ),
+  ).toBeNull();
+});
+test("an untouched candidate yields to the protected remote winner and rejects its old intent", async ({
+  page,
+}) => {
+  await open(page);
+  await prepare(page);
+  const winner = prepareProvisioningFunctionStage({
+    ...intent,
+    deploymentId: "00000000-0000-4000-8000-000000000004",
+  });
+  expect(await recover(page, winner)).toEqual(winner);
+  const error = await page.evaluate(async (intent) => {
+    try {
+      await window.store.claim(intent, "images", new AbortController().signal);
+      return "none";
+    } catch (error) {
+      return error instanceof Error ? error.message : String(error);
+    }
+  }, intent);
+  expect(error).toBe("duplicate_request_mismatch");
+  expect(
+    await page.evaluate(
+      (id) => window.store.read(id, new AbortController().signal),
+      intent.originId,
+    ),
+  ).toEqual(winner);
+});
+test("an uncertain dispatched candidate cannot be erased by a different remote winner", async ({
+  page,
+}) => {
+  await open(page);
+  await prepare(page);
+  const claimed = await page.evaluate(
+    (intent) =>
+      window.store.claim(intent, "images", new AbortController().signal),
+    intent,
+  );
+  const winner = prepareProvisioningFunctionStage({
+    ...intent,
+    deploymentId: "00000000-0000-4000-8000-000000000004",
+  });
+  const error = await page.evaluate(async (winner) => {
+    try {
+      await window.store.recover(winner, new AbortController().signal);
+      return "none";
+    } catch (error) {
+      return error instanceof Error ? error.message : String(error);
+    }
+  }, winner);
+  expect(error).toBe("duplicate_request_mismatch");
+  expect(await prepare(page)).toEqual(claimed);
+});
+test("remote receipts merge monotonically and stale snapshots cannot erase them", async ({
+  page,
+}) => {
+  await open(page);
+  await prepare(page);
+  expect(await recover(page, known)).toEqual(known);
+  expect(await recover(page, prepared)).toEqual(known);
+  await open(page);
+  expect(await prepare(page)).toEqual(known);
+});
+test("concurrent tabs merge independent observations through committed transactions", async ({
+  page,
+  context,
+}) => {
+  const other = await context.newPage();
+  await open(page);
+  await open(other);
+  const second = observeProvisioningFunctionStage(
+    markProvisioningFunctionStageDispatched(prepared, "image-cleanup"),
+    {
+      ...receipt,
+      service: "image-cleanup",
+      id: "synthetic-image-cleanup",
+      slug: "eb-image-cleanup",
+      verifyJwt: false,
+    },
+  );
+  await Promise.all([recover(page, known), recover(other, second)]);
+  const saved = await prepare(page);
+  expect(saved.stages.images).toEqual(known.stages.images);
+  expect(saved.stages["image-cleanup"]).toEqual(second.stages["image-cleanup"]);
+  await other.close();
+});
+test("lost recovery acknowledgment preserves the committed remote original on reload", async ({
+  page,
+}) => {
+  await open(page);
+  const error = await page.evaluate(async (remote) => {
+    window.fault.mode = "lose-commit";
+    try {
+      await window.store.recover(remote, new AbortController().signal);
+      return "none";
+    } catch (error) {
+      return error instanceof Error ? error.message : String(error);
+    }
+  }, known);
+  expect(error).toBe("cancelled");
+  await open(page);
+  expect(await prepare(page)).toEqual(known);
+});

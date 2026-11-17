@@ -222,3 +222,19 @@ it("refuses stored JSON null and inconsistent SQL-null observations", () => {
     "capability_unavailable",
   );
 });
+
+it("binds a local record to the freshly read original before a coordinated mutation", () => {
+  const policy = create(stageBuild()),
+    prepared = prepare(stageIntent());
+  expect(policy.requireOriginal(origin, record, prepared)).toEqual(prepared);
+  expect(() =>
+    policy.requireOriginal(
+      { ...origin, originId: "00000000-0000-4000-8000-000000000004" },
+      record,
+      prepared,
+    ),
+  ).toThrow("duplicate_request_mismatch");
+  expect(() => policy.requireOriginal(origin, record, null)).toThrow(
+    "invalid_input",
+  );
+});

@@ -1,5 +1,17 @@
 # Website and PWA execution track
 
+The [function staging coordinator](evidence/07.2-provisioning-function-coordinator.md) now
+refreshes current authority and the original remote record before each transition. Only a fresh
+committed claim can grant dispatch; lost replies recover the original. Browser recovery preserves
+known receipts across devices and competing tabs. All **5,594 units/346 files**, **378 pure sources**
+at per-file four-metric 100%, **22 PostgreSQL cases**, **4,046 platform cases/238 files** and
+**58 Chromium/WebKit journeys** pass, with fourteen uncached static/build tasks, twenty mutation
+smoke journeys and **70 artifacts**. Inventory **2,387**; versions **0.0.153 / 0202 / 0188** and
+backup content 3 unchanged. D2027 resolves with the original fixture failure retained. **07.2
+remains active** for release-owned staging transport, receipt validation, reconciliation and
+verified activation. D600/D1833 and full R1/R33 remain open. Continue the website/PWA track
+immediately and report full phase starts/completions separately.
+
 The [protected function staging SQL](evidence/07.2-provisioning-function-remote.md) now checks
 the original setup identity and exact application ledger under the shared migration lock before
 committing monotonic progress. Stale records cannot overwrite another owner. All **5,586 units/346
