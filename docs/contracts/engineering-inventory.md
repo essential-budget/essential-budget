@@ -1,5 +1,14 @@
 # Engineering inventory
 
+Bounded complete-set reconciliation adds one effect and its integration suite. Inventory **2,396**;
+all **379 pure sources** are byte-identical to the prior 5,633-unit/347-file four-metric 100%
+coverage binding. Fifteen focused cases, **4,080 platform cases/240 files**, fourteen uncached
+static/build tasks, twenty mutation smoke journeys and **70 artifacts** pass. A removed-guard
+negative control rejects late owner retirement; the guard is restored before final verification.
+D2030 remains open and the upload browser gate is not rerun or waived. No dependency, SQL, UI,
+version or coverage exclusion changes. See the
+[reconciler evidence](../plans/migration/evidence/07.2-provisioning-function-reconciler.md).
+
 Complete-set reconciliation extends the existing pure function metadata module and unit suite.
 Inventory remains **2,394** with **379 pure sources** at per-file four-metric 100% across **5,633
 units/347 files**. Fourteen uncached static/build tasks, twenty mutation smoke journeys and

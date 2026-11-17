@@ -388,6 +388,29 @@ The next effect boundary must fetch current metadata with captured authority and
 release and protected original before any activation. D2030 and full deployment acceptance remain
 pending. See the [reconciliation evidence](../plans/migration/evidence/07.2-provisioning-function-reconciliation.md).
 
+## Bounded current-set comparison
+
+`createProvisioningFunctionReconciler` captures the release manifests, HTTP effect and owner
+lifetime. The original setup read and function-list request start independently in parallel.
+The setup read also refreshes project authority and the protected origin. The final result must
+match the expected origin UUID/time, complete setup/project identity, original deployment intent
+and captured function artifact set. Only the protected remote receipt set feeds the comparison;
+a caller-supplied or locally recovered receipt cannot substitute for it.
+
+A missing preparation remains `not_found`. An incomplete protected receipt set remains
+`recovery_required`, distinct from malformed metadata, scope mismatch, denied authority, timeout
+and cancellation. The bounded HTTP lifetime covers both reads and retires sibling work on failure.
+A final owner/caller check after transport completion prevents publishing a comparison after
+retirement during the outer asynchronous continuation. A negative control removing that check
+proves the dedicated timing regression rejects its absence.
+
+These are current observations across separate service reads, not an atomic provider snapshot
+or activation authority. No function upload, metadata write, deletion or local progress write
+occurs. Exact current SQL history and external stale-writer behavior still require the later
+activation boundary. Matching metadata still requires runtime verification. D2030 and full
+provisioning acceptance remain pending. See the
+[reconciler evidence](../plans/migration/evidence/07.2-provisioning-function-reconciler.md).
+
 ## Discovery and target verification
 
 Organization project pages validate their requested offset and limit, exact counts,

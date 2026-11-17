@@ -9574,5 +9574,13 @@
   "scripts/browser/provisioning-function-upload.spec.ts": {
     "kind": "test",
     "reason": "Chromium/WebKit native multipart claims and committed receipt recovery"
+  },
+  "packages/platform/src/provisioning-function-reconciler.ts": {
+    "kind": "effect",
+    "reason": "Bounded parallel Management original/function reads with captured release scope and portable complete-set comparison"
+  },
+  "packages/platform/tests/provisioning-function-reconciler.integration.test.ts": {
+    "kind": "test",
+    "reason": "Current original/release binding, parallel read cancellation and complete-set comparison orchestration"
   }
 }

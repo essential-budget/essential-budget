@@ -1,5 +1,40 @@
 # Migration session checkpoint
 
+## 07.2 bounded set reconciler verified; guarded activation next (2026-11-17)
+
+Based on `4939e3d4`, branch `feature/schedule-timing`. The
+[reconciler evidence](evidence/07.2-provisioning-function-reconciler.md) records parallel current
+original/function reads, exact captured-release binding and late-retirement refusal. Fifteen
+focused cases, 4,080 platform cases/240 files, fourteen uncached static/build tasks, twenty mutation
+smoke journeys and 70 artifacts pass. The intentionally removed final guard makes its exact late-
+retirement case fail; restored source passes all fifteen. Inventory 2,396; frontend 0.0.153,
+hosted 0202, local 0188 and backup content 3 unchanged. All 379 pure source hashes retain the prior
+5,633-unit/347-file four-metric 100% binding (10,528/8,874/2,651/9,581); no coverage rerun is claimed.
+Next unused **D2032**. D2030 remains open with its enabled failing upload browser regression.
+
+**Exact next action:** implement explicit original activation progress and guarded complete-set
+publication policy/coordination. Use only complete protected remote receipts and fresh origin/
+ledger checks; keep metadata comparison distinct from runtime proof. The new reconciler validates
+origin UUID/time, full claim, deployment and captured artifact set while using only fixed reads.
+Missing preparation stays not_found and incomplete receipts stay recovery_required. Reads are
+separate observations, not an atomic provider snapshot or write authority. Later activation must
+preserve uncertain outcomes and cannot silently repeat or overwrite another original.
+
+Preserve D2030: one Chromium application fetch yielded three deliveries after a zero-header reset,
+while reload sent none. Do not weaken, skip or mark the exact single-delivery regression as expected
+failure. Investigate supported provider idempotency/recovery or a proven transport boundary while
+continuing independent settings/Vault/first-owner work. No new application server or credential
+proxy is authorized. D600/D1833, full R1/R33 and Phase 07 remain unaccepted. Runtime verification,
+release packaging and guided SQL refusal remediation remain required before mounted setup.
+
+Use `integration-final.log` (15), `retirement-positive.log`, `retirement-negative.log`, restored
+source digest in `retirement-control.json`, `static.log`, `platform-full.log`, `smoke.log`,
+`artifacts.log` and final bindings under `.local/provisioning-function-reconciler/`. Retained
+coverage derives from `.local/provisioning-function-reconciliation/`; unchanged Edge artifacts
+from the preceding upload build. Upload/storage browser and SQL graphs were not rerun. No hosted
+credentials were loaded. Continue immediately, report full phase starts/completions, keep desktop/
+GCP deferred and verify staged paths/hashes before a separate commit operation.
+
 ## 07.2 complete-set comparison verified; bounded reconciliation next (2026-11-17)
 
 Based on `c2a76994`, branch `feature/schedule-timing`. The

@@ -1225,3 +1225,8 @@ export {
   createProvisioningFunctionUploader,
   type ProvisioningFunctionUploader,
 } from "./provisioning-function-uploader.js";
+
+export {
+  createProvisioningFunctionReconciler,
+  type ProvisioningFunctionReconciler,
+} from "./provisioning-function-reconciler.js";

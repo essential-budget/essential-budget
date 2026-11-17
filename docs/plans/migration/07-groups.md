@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [bounded function reconciler](evidence/07.2-provisioning-function-reconciler.md) now reads
+current setup authority and function metadata concurrently, validates the captured release and
+original, and publishes a complete-set comparison only while its owner remains current. All
+**fifteen focused cases**, **4,080 platform cases/240 files**, fourteen uncached static/build tasks,
+twenty mutation smoke journeys and **70 artifacts** pass. A negative control confirms the final
+retirement guard. The prior **5,633-unit/347-file coverage** remains valid for all **379 unchanged
+pure sources** by exact source hashes. Inventory **2,396**; versions **0.0.153 / 0202 / 0188** and
+backup content 3 unchanged. **D2030 and its failing upload delivery regression remain open**.
+**07.2 and Phase 07 remain active** for guarded activation and remaining bootstrap. Continue
+website/PWA work and report full phase starts/completions separately; full R1/R33 stays unaccepted.
+
 The [complete-set reconciliation policy](evidence/07.2-provisioning-function-reconciliation.md)
 now requires all ten original receipts and classifies current metadata as unpublished, partial,
 matched, unknown or diverged. Matching metadata remains a prerequisite for runtime checks.
