@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [atomic provisioning store](evidence/07.2-provisioning-project-store.md) now persists
+exact public intent, grants one committed creation claim across tabs and preserves original
+observations through reload or lost acknowledgment. All **twenty Chromium/WebKit storage
+journeys**, **5,402 units/334 files**, **362 pure sources** at per-file four-metric 100%,
+**3,943 platform cases/232 files**, fourteen uncached static/build tasks, twenty mutation
+smoke journeys and **69 artifacts** pass. Inventory **2,335**; versions **0.0.153 / 0202 / 0188**,
+backup content 3 unchanged. D2007-D2008 resolve with original failures retained. **07.2 remains
+active** for project creation/readiness and the remaining coordinator. D600/D1833 and full
+R1/R33 acceptance remain open. Continue website/PWA work immediately.
+
 The [scoped Management reader](evidence/07.2-provisioning-management-reader.md) now
 provides transient, bounded organization/region/project/health discovery with exact request
 scope, complete pagination and late-cancellation retirement. All **5,400 units/334 files**,

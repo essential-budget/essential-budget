@@ -1,8 +1,8 @@
 # Hosted provisioning
 
 Status: 07.2 portable project intent, recovery and discovery verified locally.
-Management reads are verified locally. Durable dispatch
-ownership, creation/readiness coordination, migrations, complete function deployment,
+Management reads and atomic public setup storage are verified locally.
+Creation/readiness coordination, migrations, complete function deployment,
 service configuration and first-owner coordination remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
@@ -78,6 +78,34 @@ come from current discovery with explicit unavailable reasons. Health requires a
 five requested services (Auth, database, REST, Storage and Realtime), exactly once,
 with current status fields. Deprecated healthy booleans do not override those fields.
 Health does not establish invite-only configuration, ownership or completed setup.
+
+## Atomic public setup storage
+
+`openProvisioningProjectStore` uses a separate IndexedDB database and the existing
+platform IndexedDB ports. Prepare, claim and observation use read/write transactions
+on the same object store. A claim returns only after transaction completion, and only
+one competing tab receives it. Request success alone never grants dispatch. Reads and
+resume listing validate stored records and their keys; corrupt evidence is retained.
+No operation deletes an original or resets its dispatch marker.
+
+Preparation captures exact intent before waiting. Repeating it preserves a known
+original. A claim requires an existing matching intent. Observation requires a real
+project identity and a prior dispatch marker; conflicting identity or intent is refused.
+Stored/public results are detached and frozen. No credential or credential digest is
+accepted by the public record shape.
+
+Owner retirement, caller cancellation, database closure and version changes invalidate
+operations. Open and transaction waits are bounded. Aborted writes grant no claim; if
+a commit succeeds but its acknowledgment is lost, reload retains the marker and refuses
+a second claim. The store never infers rollback merely because abort was requested.
+Strict durability is requested. This is a durability hint, and the browser tests do not
+simulate power loss. See the [IndexedDB transaction contract](https://www.w3.org/TR/IndexedDB/#transaction-durability).
+
+Exclusion applies to cooperating tabs using this browser profile's store. It is not a
+cross-device lock, proof of remote project creation, or a substitute for the forthcoming
+server version/upgrade ledger. Clearing browser data does not delete a hosted project.
+Recovery on another device must inspect authorized remote state. An uncertain creation
+must not be replayed solely because its public local progress is absent.
 
 ## Refreshed service contracts
 

@@ -1,5 +1,40 @@
 # Migration session checkpoint
 
+## 07.2 atomic setup storage verified; creation coordination next (2026-11-16)
+
+Based on `db058566`, branch `feature/schedule-timing`. The
+[store evidence](evidence/07.2-provisioning-project-store.md) binds prepared public intent,
+one committed dispatch claim across tabs, strict original observations, reload recovery,
+corruption retention and retirement. D2007-D2008 resolve with original failures preserved.
+The store has no credential, delete or reset operation. 07.2 remains active.
+
+All twenty Chromium/WebKit storage journeys, 5,402 units/334 files, 362 pure sources at
+per-file four-metric 100% (10,119/8,585/2,559/9,197), 3,943 platform cases/232 files,
+fourteen uncached static/build tasks, Edge build, twenty mutation smoke journeys and
+69 artifacts pass. Inventory 2,335. Frontend 0.0.153, hosted 0202, local 0188 and backup
+content 3 unchanged. Evidence: `.local/provisioning-project-store/`. Next unused **D2009**.
+
+**Exact next action:** implement current organization/cost/region review and one project
+creation attempt from a committed store claim. Keep credentials transient. Current
+OpenAPI is saved in `.local/provisioning-contract/management-openapi.json`; parse it as
+JSON rather than printing its single large line. Use current organization_slug and
+region_selection fields, omit paid size/HA options, and never infer free usage from a
+missing plan. No live paid or customer resources are authorized. No project creation
+idempotency key is documented; unknown outcomes remain original-only reconciliation.
+
+A matching project name is a candidate, not creation ownership. Build a concrete target
+verification path before migrations, keys or first-owner effects. Preserve exact reviewed
+intent/build, original identity, fresh authority checks, cancellation and cleanup. A lost
+claim acknowledgment or absent remote observation cannot authorize another POST. Local
+storage excludes competing tabs in one profile, not other devices; later remote setup and
+version state must support authorized reconnection without the original browser.
+
+Then compose readiness, build-owned migration reconciliation, complete function activation,
+service configuration/Vault and deliberate owner initialization. Keep D600/D1833 explicit;
+no unapproved proxy, application server or desktop prerequisite. Native protected storage
+and desktop validation remain deferred. Report each phase start/completion, distinguish
+verified dependencies from phase completion and continue website/PWA through checkpoints.
+
 ## 07.2 Management reads verified; atomic dispatch storage next (2026-11-16)
 
 Based on `948a1442`, branch `feature/schedule-timing`. The

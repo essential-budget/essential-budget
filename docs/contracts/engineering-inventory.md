@@ -1,5 +1,11 @@
 # Engineering inventory
 
+Atomic provisioning storage adds one IndexedDB effect, one test-only browser probe and
+one actual-browser suite, bringing classification to **2,335** sources. All **362 pure
+files** pass per-file four-metric 100% across **5,402 units/334 files**. Twenty Chromium/
+WebKit storage cases and all 3,943 platform cases pass. Existing IndexedDB ports and core
+recovery rules are reused. See the [store evidence](../plans/migration/evidence/07.2-provisioning-project-store.md).
+
 Management discovery adds two pure policies, one HTTP orchestration effect and two test
 suites, for **2,332** classified sources. All **362 pure files** pass per-file four-metric
 100% across **5,400 units/334 files**. All **3,943 platform cases/232 files** pass. The

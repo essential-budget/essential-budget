@@ -1,5 +1,27 @@
 # Resolved defects
 
+## D2008: provisioning-store declaration output cannot name the inferred signal type
+
+The first uncached storage graph passes the unit gate and six static tasks, then
+the platform declaration build reports TS4058 on the exported store factory.
+Its inferred signal getter refers to a runtime declaration's private AbortSignal
+name. Preserve `.local/provisioning-project-store/static-first.log`. Declare the
+public getter's AbortSignal return type explicitly, as in the existing archive
+storage boundary, and rerun the complete graph without suppressing declaration checks.
+
+Resolution: the getter explicitly returns the public AbortSignal type. All fourteen uncached static/build tasks, including emitted declarations, pass. No compiler suppression or target change is used; the initial declaration failure is retained.
+
+## D2007: project observation accepts null through the surrounding recovery-record schema
+
+Found 2026-11-16 while connecting atomic setup storage. The record shape permits an
+absent historical project, and the observation helper relies on a TypeScript-only
+non-null argument. At runtime an explicit null observation is accepted, even for a
+prepared record. The new boundary regression fails (48 pass, one fails); preserve
+`.local/provisioning-project-store/observation-regression-first.log`. Validate the
+observation itself as project identity before merging or writing any progress.
+
+Resolution: observation now validates a non-null project identity independently before constructing a recovery record. Atomic storage uses that same guard. The original unit regression and actual Chromium/WebKit null-observation controls pass; an observation cannot bypass the prior dispatch claim.
+
 ## D2006: Management reader request options do not match the shared runtime types
 
 The first platform type check rejects the new `cache` option because the shared

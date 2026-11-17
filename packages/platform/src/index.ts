@@ -1180,3 +1180,8 @@ export {
   createProvisioningManagementReader,
   type ProvisioningManagementReader,
 } from "./provisioning-management-reader.js";
+
+export {
+  openProvisioningProjectStore,
+  type ProvisioningProjectStore,
+} from "./provisioning-project-store.js";

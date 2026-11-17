@@ -4,7 +4,6 @@ import {
   matchesProvisioningProject,
   provisioningIntentSchema,
   provisioningProjectIdentitySchema,
-  type ProvisioningProjectIdentity,
 } from "./hosted-provisioning-project.js";
 
 const recordSchema = z
@@ -24,10 +23,31 @@ const recordSchema = z
 export type ProvisioningProjectRecord = z.infer<typeof recordSchema>;
 
 /** Public progress carries no token, database password, service key or credential digest. */
-export function parseProvisioningProjectRecord(input: unknown) {
+export function parseProvisioningProjectRecord(
+  input: unknown,
+  expectedRunId?: string,
+) {
   const parsed = recordSchema.safeParse(input);
   if (!parsed.success) throw new DomainError("invalid_input");
+  if (expectedRunId !== undefined && parsed.data.intent.runId !== expectedRunId)
+    throw new DomainError("invalid_input");
   return parsed.data;
+}
+
+/** Storage exceptions cannot expose native diagnostics or impersonate arbitrary product errors. */
+export function provisioningStorageFailure(input: unknown) {
+  return new DomainError(
+    input instanceof DomainError &&
+      [
+        "invalid_input",
+        "duplicate_request_mismatch",
+        "not_found",
+        "cancelled",
+        "capability_unavailable",
+      ].includes(input.code)
+      ? input.code
+      : "retry_later",
+  );
 }
 
 /** Persist atomically before dispatch; a loaded dispatch marker permits reads only. */
@@ -38,14 +58,13 @@ export function markProvisioningProjectDispatched(input: unknown) {
 }
 
 /** Historical identity is not current Management authority or a database ownership proof. */
-export function observeProvisioningProject(
-  input: unknown,
-  identity: ProvisioningProjectIdentity,
-) {
+export function observeProvisioningProject(input: unknown, identity: unknown) {
   const record = parseProvisioningProjectRecord(input);
+  const project = provisioningProjectIdentitySchema.safeParse(identity);
+  if (!project.success) throw new DomainError("invalid_input");
   const observed = parseProvisioningProjectRecord({
     ...record,
-    project: identity,
+    project: project.data,
   });
   return mergeProvisioningProjectRecords(record, observed);
 }

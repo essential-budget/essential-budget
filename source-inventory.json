@@ -9326,5 +9326,17 @@
   "packages/platform/tests/provisioning-management-reader.integration.test.ts": {
     "kind": "test",
     "reason": "Nonproduction Management read policy, response validation, scope, cancellation and credential-lifetime controls"
+  },
+  "packages/platform/src/provisioning-project-store.ts": {
+    "kind": "effect",
+    "reason": "Native IndexedDB lifecycle and atomic public provisioning intent, dispatch claim and project-observation transactions"
+  },
+  "packages/platform/probes/provisioning-store-browser.ts": {
+    "kind": "fixture",
+    "reason": "Test-only wrappers preserve real browser transactions while injecting abort, refused write and lost acknowledgment timing"
+  },
+  "scripts/browser/provisioning-project-store.spec.ts": {
+    "kind": "test",
+    "reason": "Actual Chromium and WebKit storage, competing tabs, reload, commit, cancellation and corruption controls"
   }
 }

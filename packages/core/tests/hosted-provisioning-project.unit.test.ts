@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+import { DomainError } from "../src/primitives.js";
 import {
   parseProvisioningIntent,
   parseProvisioningProject,
@@ -11,6 +12,7 @@ import {
   markProvisioningProjectDispatched as dispatch,
   observeProvisioningProject as observe,
   provisioningProjectRecoveryAction as action,
+  provisioningStorageFailure,
 } from "../src/hosted-provisioning-recovery.js";
 
 const intent = {
@@ -40,6 +42,41 @@ const identity = {
 const prepared = { format: 1, intent, dispatched: false, project: null },
   dispatched = { ...prepared, dispatched: true },
   observed = { ...dispatched, project: identity };
+
+it("rejects a missing project observation even when the surrounding record permits no result", () => {
+  expect(() => observe(dispatched, null)).toThrow("invalid_input");
+  expect(() => observe(prepared, null)).toThrow("invalid_input");
+});
+
+it("correlates stored records to the selected key and sanitizes storage diagnostics", () => {
+  expect(parse(prepared, intent.runId)).toEqual(prepared);
+  expect(() => parse(prepared, "00000000-0000-4000-8000-000000000002")).toThrow(
+    "invalid_input",
+  );
+  for (const code of [
+    "invalid_input",
+    "duplicate_request_mismatch",
+    "not_found",
+    "cancelled",
+    "capability_unavailable",
+  ] as const)
+    expect(provisioningStorageFailure(new DomainError(code))).toMatchObject({
+      code,
+      message: code,
+    });
+  for (const value of [
+    null,
+    new Error("synthetic-private-storage-path"),
+    new DomainError("secret_required"),
+    Object.assign(new DomainError("denied"), {
+      code: "synthetic-private-code",
+    }),
+  ])
+    expect(provisioningStorageFailure(value)).toMatchObject({
+      code: "retry_later",
+      message: "retry_later",
+    });
+});
 
 it("separates a public immutable intent and project projection from transient response details", () => {
   const input = structuredClone(intent),

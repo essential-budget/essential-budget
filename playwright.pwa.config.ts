@@ -15,6 +15,7 @@ export default defineConfig({
     "instance-member-reset-transport.spec.ts",
     "instance-member-reset-journal.spec.ts",
     "instance-owner-recovery-journal.spec.ts",
+    "provisioning-project-store.spec.ts",
     "instance-owner-recovery-transport.spec.ts",
     "instance-owner-recovery-browser.spec.ts",
     "instance-owner-recovery-controls.spec.ts",
