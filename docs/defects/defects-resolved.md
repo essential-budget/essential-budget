@@ -1,5 +1,29 @@
 # Resolved defects
 
+## D2048: Concurrent runtime reply fixture can mask an intended mismatch
+
+Found during review of the complete-set runtime reader on 2026-11-17. Its first focused
+integration graph passes all 55 cases, including 39 reader cases, but each mismatch callback
+writes one shared reply before concurrent requests resume. Another service's reply can therefore
+supply an unintended service/nonce mismatch, allowing a dimension-specific refusal assertion to
+pass for the wrong reason. The production reader is not implicated by this fixture finding.
+Preserve the original fixture and passing log under `.local/provisioning-runtime-reader/`
+(`reader-fixture-first.ts`, `integration-first.log`). Replace shared per-request mutation with a
+request-local observation transform, exercise an identity transform, and change exactly one field
+of exactly one service for each mismatch before accepting the verification evidence.
+
+Resolved: request-local transforms and a neutral control pass all 56 focused integrations and the complete 4,352-case platform graph. Each mismatch changes exactly one field on one service; the original source and first passing graph remain retained.
+
+## D2049: Runtime reader fixture declares unused default callback parameters
+
+The first reader static/build graph completes five tasks before lint rejects three unused
+parameters in its no-op fixture callbacks. The earlier focused runtime tests pass, but that
+does not satisfy the lint gate. Original failure: `.local/provisioning-runtime-reader/static-first.log`.
+Use explicit callback function types with parameter-free default implementations; do not add
+unused-variable exemptions or suppressions. Rerun the unchanged full static/build graph.
+
+Resolved: typed callback slots with parameter-free defaults pass all fourteen uncached static/build tasks. No lint exemption, assertion, timeout or production source was changed for this finding.
+
 ## D2047: Executable fixture is absent from the unused-code entrypoint inventory
 
 After the runtime global binding is corrected, the second static graph stops at `check:unused`:

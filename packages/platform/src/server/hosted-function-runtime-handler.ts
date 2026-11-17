@@ -2,11 +2,11 @@ import { z } from "zod";
 import { DomainError } from "@essential-budget/core/primitives";
 import { fileServiceFailure } from "@essential-budget/core/file-service";
 import { hostedConnectionSchema } from "@essential-budget/core/hosted-connection";
+import { hostedFunctionServiceSchema } from "@essential-budget/core/hosted-function-artifacts";
 import {
-  hostedFunctionCatalog,
-  hostedFunctionServiceSchema,
-} from "@essential-budget/core/hosted-function-artifacts";
-import { hostedFunctionRuntimeObservation } from "@essential-budget/core/hosted-function-runtime";
+  hostedFunctionRuntimeObservation,
+  hostedFunctionRuntimePath,
+} from "@essential-budget/core/hosted-function-runtime";
 import {
   hostedServiceSecretKeySchema,
   requireServiceKey,
@@ -38,13 +38,13 @@ export function createHostedFunctionRuntimeHandler(
       typeof input.deploymentId === "string" ? input.deploymentId : undefined,
     secretKeys =
       typeof input.secretKeys === "string" ? input.secretKeys : undefined,
-    slug = hostedFunctionCatalog.find(
-      (entry) => entry.service === service,
-    )!.slug,
-    path = `/${slug}/__eb_runtime`;
+    path = hostedFunctionRuntimePath(service);
   return async (request: Request): Promise<Response> => {
     const url = new URL(request.url);
-    if (url.pathname !== path && url.pathname !== "/functions/v1" + path)
+    if (
+      url.pathname !== path &&
+      url.pathname !== path.slice("/functions/v1".length)
+    )
       return handler(request);
     try {
       if (request.signal.aborted) throw new DomainError("cancelled");

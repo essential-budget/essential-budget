@@ -1,5 +1,15 @@
 # Website and PWA execution track
 
+The [complete-set runtime reader](evidence/07.2-provisioning-runtime-reader.md) now validates ten
+fresh function observations against the original build and current deployment metadata, checking
+originals and keys before and after probes. All **5,733 units/357 files**, **392 pure sources at
+four-metric 100%**, **4,352 platform cases/248 files**, **31 executing function scenarios**, fourteen
+uncached static/build tasks, ten-service Edge build, twenty mutation smoke journeys and **71 artifacts**
+pass. Inventory **2,444**; versions **0.0.153 / 0202 / 0188**, backup content 3 unchanged. D2048-D2049
+resolve with original evidence retained. **07.2 and Phase 07 remain active** for production composition,
+ordinary sign-in/bootstrap, guided recovery and remaining acceptance. D2030 remains enabled and failing.
+Continue website/PWA work and report phase starts/completions.
+
 The [initialized function runtime boundary](evidence/07.2-provisioning-function-runtime.md) now
 embeds one complete-build fingerprint, preserves final source hashes, and exposes private observations
 only after each service initializes. **31 actual Deno scenarios across all ten built functions** pass.

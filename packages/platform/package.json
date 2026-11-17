@@ -203,6 +203,10 @@
     "./server/provisioning-first-owner-coordinator": {
       "types": "./dist/server/provisioning-first-owner-coordinator.d.ts",
       "default": "./dist/server/provisioning-first-owner-coordinator.js"
+    },
+    "./server/provisioning-runtime-reader": {
+      "types": "./dist/server/provisioning-runtime-reader.d.ts",
+      "default": "./dist/server/provisioning-runtime-reader.js"
     }
   },
   "scripts": {

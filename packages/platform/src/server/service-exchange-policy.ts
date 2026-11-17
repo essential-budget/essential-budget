@@ -6,6 +6,8 @@ import { z } from "zod";
 import { DomainError, uuidSchema } from "@essential-budget/core/primitives";
 import { hostedFileOrigin } from "@essential-budget/core/file-access";
 import { requireServiceJson } from "./hosted-service-policy.js";
+import { hostedFunctionServiceSchema } from "@essential-budget/core/hosted-function-artifacts";
+import { hostedFunctionRuntimePath } from "@essential-budget/core/hosted-function-runtime";
 
 export const serviceResponsePolicySchema = z.discriminatedUnion("kind", [
   z.strictObject({
@@ -31,9 +33,27 @@ export const serviceResponsePolicySchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("admission-database") }),
   z.strictObject({ kind: z.literal("configuration-database") }),
   z.strictObject({ kind: z.literal("database-metrics") }),
+  z.strictObject({
+    kind: z.literal("function-runtime"),
+    service: hostedFunctionServiceSchema,
+    nonce: uuidSchema,
+  }),
   z.strictObject({ kind: z.literal("image-read"), mimeType: imageMimeSchema }),
 ]);
 export type ServiceResponsePolicy = z.infer<typeof serviceResponsePolicySchema>;
+
+export function requireFunctionRuntimeDestination(
+  reference: string,
+  service: unknown,
+  method: string,
+  url: string,
+): void {
+  if (
+    method !== "GET" ||
+    url !== hostedFileOrigin(reference) + hostedFunctionRuntimePath(service)
+  )
+    throw new DomainError("invalid_input");
+}
 
 /** Admission can create a reserved account or read it; it never updates credentials. */
 export function requireAdmissionAuthDestination(
@@ -105,6 +125,16 @@ export function serviceResponsePlan(
   status: number,
   contentType: string | null,
 ) {
+  if (policy.kind === "function-runtime") {
+    if (
+      ![200, 400, 401, 403, 404, 405, 409, 429, 500, 502, 503, 504].includes(
+        status,
+      )
+    )
+      throw new DomainError("transport_outcome_unknown");
+    requireServiceJson(contentType);
+    return { maximum: 4096, format: "json" as const };
+  }
   if (
     policy.kind === "auth-administration" ||
     policy.kind === "auth-reset" ||

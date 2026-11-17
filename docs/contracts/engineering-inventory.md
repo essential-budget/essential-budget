@@ -1,5 +1,13 @@
 # Engineering inventory
 
+The complete-set runtime reader adds one pure expectations/response contract, a privileged reader
+and its integration suite. Inventory **2,444**; **392 pure sources** meet four-metric per-file 100%
+across **5,733 units/357 files**. All **4,352 platform cases/248 files**, **31 actual built-function
+scenarios**, fourteen uncached static/build tasks, ten-service Edge build, twenty mutation smoke
+journeys and **71 artifacts** pass. D2048-D2049 resolve fixture verification findings; D2030 remains
+open. No initializer, application migration, UI/version, coverage exclusion or ordinary client export
+changes. See the [reader evidence](../plans/migration/evidence/07.2-provisioning-runtime-reader.md).
+
 Function runtime identity adds one pure build/observation contract, a private request handler, unit/
 integration controls, an executable Deno harness and its fixture. Inventory **2,441**; **391 pure
 sources** meet per-file four-metric 100% across **5,726 units/357 files**. All **4,312 platform cases/247

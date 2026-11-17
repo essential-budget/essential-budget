@@ -539,6 +539,10 @@
     "./hosted-function-runtime": {
       "types": "./dist/hosted-function-runtime.d.ts",
       "default": "./dist/hosted-function-runtime.js"
+    },
+    "./hosted-provisioning-runtime": {
+      "types": "./dist/hosted-provisioning-runtime.d.ts",
+      "default": "./dist/hosted-provisioning-runtime.js"
     }
   },
   "scripts": {

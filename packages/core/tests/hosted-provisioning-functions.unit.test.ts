@@ -1,4 +1,8 @@
 import {
+  provisioningFunctionRuntimeResponse as runtimeResponse,
+  provisioningFunctionRuntimeExpectations as runtimeExpectations,
+} from "../src/hosted-provisioning-runtime.js";
+import {
   prepareProvisioningFunctionStage as prepare,
   markProvisioningFunctionStageDispatched as dispatch,
   observeProvisioningFunctionStage as observeStage,
@@ -611,4 +615,130 @@ it("validates the complete original publication reply without treating malformed
   expect(() =>
     publicationResponse(completeRecord(), { functions: publishedRows() }),
   ).toThrow("duplicate_request_mismatch");
+});
+
+function runtimeRecord() {
+  const value = completeRecord();
+  return {
+    ...value,
+    stages: Object.fromEntries(
+      hostedFunctionCatalog.map(({ service }, index) => [
+        service,
+        {
+          ...value.stages[service],
+          receipt: {
+            ...value.stages[service].receipt!,
+            id:
+              "00000000-0000-4000-8000-" + String(index + 10).padStart(12, "0"),
+          },
+        },
+      ]),
+    ),
+  };
+}
+const runtimeNonces = () =>
+  hostedFunctionCatalog.map(
+    (_, index) =>
+      "00000000-0000-4000-8000-" + String(index + 30).padStart(12, "0"),
+  );
+it("binds ten runtime expectations to the exact complete original, release fingerprint and independent nonces", () => {
+  const record = runtimeRecord(),
+    binding = {
+      format: 1,
+      fingerprint: "c".repeat(64),
+      manifest: record.intent.manifest,
+    },
+    nonces = runtimeNonces(),
+    values = runtimeExpectations(record, binding, nonces);
+  expect(values).toHaveLength(10);
+  expect(Object.isFrozen(values)).toBe(true);
+  for (const [index, { service }] of hostedFunctionCatalog.entries())
+    expect(values[index]).toEqual({
+      format: 1,
+      service,
+      fingerprint: binding.fingerprint,
+      projectReference: record.intent.project.reference,
+      functionId: record.stages[service]!.receipt.id,
+      version: 2,
+      nonce: nonces[index],
+    });
+  nonces[0] = "changed";
+  expect(values[0]!.nonce).toBe(runtimeNonces()[0]);
+});
+it("runtime expectations refuse missing receipts, a different artifact set and unsupported deployment identities", () => {
+  const record = runtimeRecord(),
+    binding = {
+      format: 1,
+      fingerprint: "c".repeat(64),
+      manifest: record.intent.manifest,
+    };
+  expect(() =>
+    runtimeExpectations(prepare(record.intent), binding, runtimeNonces()),
+  ).toThrow("recovery_required");
+  expect(() =>
+    runtimeExpectations(
+      record,
+      {
+        ...binding,
+        manifest: {
+          ...binding.manifest,
+          functions: binding.manifest.functions.map((value) => ({
+            ...value,
+            byteSize: value.byteSize + 1,
+          })),
+        },
+      },
+      runtimeNonces(),
+    ),
+  ).toThrow("duplicate_request_mismatch");
+  expect(() =>
+    runtimeExpectations(completeRecord(), binding, runtimeNonces()),
+  ).toThrow("capability_unavailable");
+});
+it("runtime expectations reject malformed, repeated or incomplete request nonces", () => {
+  const record = runtimeRecord(),
+    binding = {
+      format: 1,
+      fingerprint: "c".repeat(64),
+      manifest: record.intent.manifest,
+    };
+  for (const nonces of [
+    null,
+    [],
+    runtimeNonces().slice(1),
+    [...runtimeNonces(), runtimeNonces()[0]],
+    Array(10).fill(runtimeNonces()[0]),
+    ["bad", ...runtimeNonces().slice(1)],
+  ])
+    expect(() => runtimeExpectations(record, binding, nonces)).toThrow(
+      "invalid_input",
+    );
+});
+
+it("runtime replies require exact current observations and never expose provider diagnostics", () => {
+  const record = runtimeRecord(),
+    binding = {
+      format: 1,
+      fingerprint: "c".repeat(64),
+      manifest: record.intent.manifest,
+    },
+    expected = runtimeExpectations(record, binding, runtimeNonces())[0]!;
+  expect(runtimeResponse(expected, 200, expected)).toEqual(expected);
+  expect(() =>
+    runtimeResponse(expected, 200, { ...expected, version: 3 }),
+  ).toThrow("recovery_required");
+  expect(() => runtimeResponse(expected, 200, {})).toThrow(
+    "capability_unavailable",
+  );
+  for (const status of [400, 401, 403, 404, 405, 503])
+    expect(() =>
+      runtimeResponse(expected, status, { message: "private diagnostic" }),
+    ).toThrow(/^capability_unavailable$/);
+  expect(() => runtimeResponse(expected, 409, {})).toThrow(
+    /^recovery_required$/,
+  );
+  for (const status of [429, 500, 502, 504])
+    expect(() => runtimeResponse(expected, status, {})).toThrow(
+      /^retry_later$/,
+    );
 });

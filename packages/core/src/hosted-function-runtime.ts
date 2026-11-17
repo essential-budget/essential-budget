@@ -22,6 +22,13 @@ const bindingSchema = z
   })
   .readonly();
 export type HostedFunctionRuntimeBinding = z.infer<typeof bindingSchema>;
+export function hostedFunctionRuntimePath(serviceInput: unknown): string {
+  const service = hostedFunctionServiceSchema.parse(serviceInput),
+    definition = hostedFunctionCatalog.find(
+      (entry) => entry.service === service,
+    )!;
+  return `/functions/v1/${definition.slug}/__eb_runtime`;
+}
 /** Hash the complete unsealed bundle set, then embed that identity and measure the final upload bytes. */
 export function createHostedFunctionRuntimeBuild(
   input: unknown,

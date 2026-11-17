@@ -1,5 +1,35 @@
 # Migration session checkpoint
 
+## 07.2 complete-set runtime reader verified; production composition next (2026-11-17)
+
+Based on `bb320541`, branch `feature/schedule-timing`. The
+[reader evidence](evidence/07.2-provisioning-runtime-reader.md) records fresh complete-set runtime
+observations bracketed by current original/metadata/key reads. All 5,733 units/357 files, 392 pure
+sources at per-file four-metric 100%, 4,352 platform cases/248 files, 31 actual Deno scenarios,
+fourteen uncached static/build tasks, ten-service Edge build, twenty mutation smoke journeys and
+71 artifacts pass. Inventory 2,444; versions 0.0.153 / 0202 / 0188, backup content 3 unchanged.
+D2048-D2049 resolve with original evidence retained; next unused D2050. 07.2 and Phase 07 remain
+active. Continue immediately and report phase starts/completions.
+
+**Exact next action:** compose the verified provisioning stages using one immutable release and
+owned operation lifetime. Reuse existing project/origin/migration/function/service/Vault/owner
+coordinators; do not duplicate their business logic or convert stored observations into mutation
+permits. Capture build sources, effects and store methods before awaits, preserve deliberate plan
+and owner choices, and return only nonsecret progress. Follow with ordinary owner sign-in/bootstrap,
+guided recovery, release packaging and SQL refusal remediation. Keep D600/D1833 and D2030 visible;
+local composition cannot establish a supported browser Management path or managed activation.
+
+The new reader remains server-only. It requires ten distinct request nonces, fixed bounded private
+GETs, exact identity replies and unchanged current originals/metadata/keys afterward. It writes no
+readiness or authority. The fixture now changes only one field on one service, avoiding shared reply
+races. All rebuilt artifacts are bound to the final executable evidence. No hosted credentials loaded.
+
+Use `.local/provisioning-runtime-reader/`: focused units (94), original integration (55), corrected
+integration (56), original fixture, first static failure (5 tasks), final static (14), coverage/report/
+binding, platform (4,352), Edge, runtime (31), smoke/artifacts and review. Preserve the earlier runtime
+reports. D2030 remains enabled and failing with original wire-delivery measurements. Keep full R1/R33
+pending and desktop/GCP deferred; commit verified staged bytes and continue immediately.
+
 ## 07.2 executing function identity verified locally; complete-set reader next (2026-11-17)
 
 Based on `c5ae129a`, branch `feature/schedule-timing`. The

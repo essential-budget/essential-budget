@@ -5,6 +5,7 @@ import {
   createHostedFunctionManifest,
 } from "../src/hosted-function-artifacts.js";
 import {
+  hostedFunctionRuntimePath as runtimePath,
   hostedFunctionRuntimePlaceholder as placeholder,
   createHostedFunctionRuntimeBuild as build,
   requireHostedFunctionRuntimeBinding as bind,
@@ -140,4 +141,10 @@ it("requires an exact fresh service, build, project, function, version and nonce
     expect(() =>
       requireObservation(value, { ...value, ...difference }),
     ).toThrow("recovery_required");
+});
+
+it("constructs only catalog-owned runtime paths", () => {
+  for (const { service, slug } of hostedFunctionCatalog)
+    expect(runtimePath(service)).toBe(`/functions/v1/${slug}/__eb_runtime`);
+  expect(() => runtimePath("../private")).toThrow();
 });

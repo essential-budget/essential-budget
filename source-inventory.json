@@ -9762,5 +9762,17 @@
   "scripts/tests/fixtures/hosted-function-runtime-deno.mjs": {
     "kind": "fixture",
     "reason": "Nonproduction ephemeral loopback binding for the actual compiled hosted function entrypoint"
+  },
+  "packages/core/src/hosted-provisioning-runtime.ts": {
+    "kind": "pure",
+    "reason": "Complete original artifact binding, independent nonce validation and exact executing-function expectations"
+  },
+  "packages/platform/src/server/provisioning-runtime-reader.ts": {
+    "kind": "effect",
+    "reason": "Bounded privileged complete-set runtime observations with fresh original/key/metadata checks and cancellation ownership"
+  },
+  "packages/platform/tests/provisioning-runtime-reader.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction complete-set probe concurrency, scope/nonce/build binding, current metadata/key drift and bounded cleanup controls"
   }
 }

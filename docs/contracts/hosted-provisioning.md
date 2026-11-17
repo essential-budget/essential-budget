@@ -13,7 +13,8 @@ Protected first-owner reservation, attempt recovery and guarded finalization are
 Privileged Auth creation/readback and explicit different-identity replacement are also verified locally.
 Bounded history discovery and deliberate completion of a selected prior attempt are verified locally.
 Private initialized-runtime observations and execution of all built functions are verified locally.
-The complete remote runtime reader, production composition and activation acceptance remain pending.
+The complete remote runtime reader is verified locally. Production composition and activation
+acceptance remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
 
@@ -527,6 +528,29 @@ cases and owner recovery without probe credentials are exercised. This verifies 
 wire behavior, not managed routing/JWT enforcement, live database access, email delivery or instantaneous
 complete-set activation. The bounded fresh remote reader and current sign-in/bootstrap remain next.
 See the [executed evidence](../plans/migration/evidence/07.2-provisioning-function-runtime.md).
+
+## Complete-set runtime reader
+
+`createProvisioningRuntimeReader` is a privileged read-only boundary. Its captured release binding
+must match the caller-known original artifact manifest before network access. Current project/origin,
+complete staged receipts, exact published metadata and default project keys are read afresh. Stored
+publication progress does not substitute for current metadata. Ten unique canonical UUID nonces bind
+fixed private GETs to their individual services; the shared route helper is also used by handlers.
+
+All ten probes start concurrently. Each request carries only the current secret apikey and its nonce,
+uses no-store and no cookies/referrer, refuses redirects, and accepts at most 4 KiB of JSON within a
+bounded deadline. Body, upload flags, user tokens and alternate destinations cannot enter this purpose.
+Success requires exact service/build/project/function UUID/version/nonce correlation. Provider
+errors remain sanitized and distinguish unsupported capability, changed evidence and retryable reads.
+
+After every function matches, a second fresh read must still find the same original, complete matched
+publication metadata and unchanged default keys. The reader returns detached public observations and
+merged stage history, never keys or tokens. It performs no mutation and records no readiness flag.
+Caller/owner retirement, including during final cleanup, suppresses delivery; operation cleanup retires
+outstanding requests. These separate observations cannot establish a transactional deployment snapshot,
+future readiness or activation atomicity. Managed gateway/runtime acceptance remains separate from
+local transport fixtures and actual local Deno execution. See the
+[reader evidence](../plans/migration/evidence/07.2-provisioning-runtime-reader.md).
 
 ## Resumable service configuration
 

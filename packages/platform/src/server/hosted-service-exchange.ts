@@ -9,6 +9,7 @@ import {
   requireServiceDestination,
   requireAdmissionAuthDestination,
   requireResetAuthDestination,
+  requireFunctionRuntimeDestination,
   serviceResponsePlan,
   serviceResponsePolicySchema,
   type ServiceResponsePolicy,
@@ -47,6 +48,20 @@ export function createHostedServiceExchange(
       const checked = serviceResponsePolicySchema.safeParse(request.response);
       if (!checked.success) throw new DomainError("invalid_input");
       const policy = checked.data;
+      if (policy.kind === "function-runtime") {
+        requireFunctionRuntimeDestination(
+          config.projectReference,
+          policy.service,
+          request.method,
+          url,
+        );
+        if (
+          request.body !== undefined ||
+          request.contentType !== undefined ||
+          request.immutableUpload !== undefined
+        )
+          throw new DomainError("invalid_input");
+      }
       if (request.method === "PUT" && policy.kind !== "auth-reset")
         throw new DomainError("invalid_input");
       if (policy.kind === "auth-reset" || policy.kind === "auth-health") {
@@ -135,9 +150,23 @@ export function createHostedServiceExchange(
                       ...(request.immutableUpload === true
                         ? { "x-upsert": "false" }
                         : {}),
+                      ...(policy.kind === "function-runtime"
+                        ? {
+                            "x-eb-runtime-nonce": policy.nonce,
+                            "Cache-Control": "no-store",
+                            Accept: "application/json",
+                          }
+                        : {}),
                     }),
               },
               ...(body === undefined ? {} : { body }),
+              ...(policy.kind === "function-runtime"
+                ? ({
+                    cache: "no-store",
+                    credentials: "omit",
+                    referrerPolicy: "no-referrer",
+                  } as const)
+                : {}),
               redirect: "error",
               signal: controller.signal,
             })

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   requireServiceDestination,
+  requireFunctionRuntimeDestination,
   requireAdmissionAuthDestination,
   requireResetAuthDestination,
   serviceResponsePlan,
@@ -346,4 +347,48 @@ it("bounds protected configuration JSON separately for valid maximum-length Unic
   expect(() =>
     serviceResponsePlan({ kind: "configuration-database" }, 200, "text/html"),
   ).toThrow("invalid_input");
+});
+
+it("runtime exchanges use only their fixed service GET route", () => {
+  const url = origin + "/functions/v1/eb-images/__eb_runtime";
+  expect(() =>
+    requireFunctionRuntimeDestination(reference, "images", "GET", url),
+  ).not.toThrow();
+  for (const [method, target] of [
+    ["POST", url],
+    ["GET", origin + "/functions/v1/job-dispatch/__eb_runtime"],
+    ["GET", url + "?nonce=bad"],
+    ["GET", url + "/"],
+    ["GET", "https://example.invalid/functions/v1/eb-images/__eb_runtime"],
+  ])
+    expect(() =>
+      requireFunctionRuntimeDestination(reference, "images", method!, target!),
+    ).toThrow("invalid_input");
+});
+it("runtime observations require a known service, a strict nonce and bounded JSON response", () => {
+  const policy = {
+    kind: "function-runtime" as const,
+    service: "images" as const,
+    nonce: "00000000-0000-4000-8000-000000000001",
+  };
+  expect(serviceResponsePolicySchema.parse(policy)).toEqual(policy);
+  for (const invalid of [
+    { ...policy, nonce: "bad" },
+    { ...policy, service: "unknown" },
+    { ...policy, maximum: 8192 },
+  ])
+    expect(serviceResponsePolicySchema.safeParse(invalid).success).toBe(false);
+  for (const status of [
+    200, 400, 401, 403, 404, 405, 409, 429, 500, 502, 503, 504,
+  ])
+    expect(serviceResponsePlan(policy, status, "application/json")).toEqual({
+      maximum: 4096,
+      format: "json",
+    });
+  expect(() => serviceResponsePlan(policy, 201, "application/json")).toThrow(
+    "transport_outcome_unknown",
+  );
+  expect(() => serviceResponsePlan(policy, 200, "text/html")).toThrow(
+    "invalid_input",
+  );
 });
