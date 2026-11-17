@@ -7,6 +7,8 @@ import {
   parseRetiredProvisioningFirstOwner,
   requireProvisioningFirstOwnerReplacement,
   requireProvisioningFirstOwnerReplacementResult,
+  requireProvisioningFirstOwnerSelection,
+  requireProvisioningFirstOwnerSelectionResult,
 } from "@essential-budget/core/hosted-provisioning-first-owner-recovery";
 import { z } from "zod";
 import { DomainError, uuidSchema } from "@essential-budget/core/primitives";
@@ -36,6 +38,8 @@ import {
   provisioningFirstOwnerHistoryList,
   provisioningFirstOwnerReplacementApply,
   provisioningFirstOwnerReplace,
+  provisioningFirstOwnerSelectionApply,
+  provisioningFirstOwnerSelect,
 } from "./provisioning-first-owner-sql.js";
 const catalogSchema = z
   .array(z.strictObject({ supported: z.literal(true) }))
@@ -75,6 +79,19 @@ const historyPageSchema = z
       entries: z
         .array(z.strictObject({ requestId: uuidSchema, retired: z.unknown() }))
         .max(provisioningFirstOwnerHistoryPageSize + 1),
+    }),
+  )
+  .length(1);
+const selectionWriteSchema = z
+  .array(
+    z.strictObject({
+      selection: z
+        .strictObject({
+          retired: z.unknown(),
+          selected: z.unknown(),
+          current: z.unknown(),
+        })
+        .nullable(),
     }),
   )
   .length(1);
@@ -496,6 +513,54 @@ export function createProvisioningFirstOwnerPolicy(build: {
         previous,
         intent,
         observedRetired(value.retired),
+        observed(value.current),
+      );
+    },
+    selectionRequest(
+      originInput: unknown,
+      recordInput: unknown,
+      previousInput: unknown,
+      selectedInput: unknown,
+      credential: unknown,
+    ) {
+      const origin = provisioningMigrationOrigin(
+          originInput,
+          recordInput,
+          buildId,
+        ),
+        previous = parseProvisioningFirstOwnerRecord(previousInput),
+        selected = requireProvisioningFirstOwnerSelection(
+          previous,
+          selectedInput,
+        );
+      requireProvisioningFirstOwnerOriginal(
+        origin,
+        recordInput,
+        previous.intent,
+        buildId,
+      );
+      return request(
+        origin,
+        recordInput,
+        credential,
+        provisioningFirstOwnerSelectionApply,
+        [
+          provisioningFirstOwnerSelect,
+          JSON.stringify({ origin, ledger, previous, selected }),
+        ],
+        false,
+      );
+    },
+    selectionResult(previous: unknown, selected: unknown, input: unknown) {
+      const parsed = selectionWriteSchema.safeParse(input);
+      if (!parsed.success) throw new DomainError("capability_unavailable");
+      const value = parsed.data[0]!.selection;
+      if (value === null) throw new DomainError("recovery_required");
+      return requireProvisioningFirstOwnerSelectionResult(
+        previous,
+        selected,
+        observedRetired(value.retired),
+        observedRetired(value.selected),
         observed(value.current),
       );
     },

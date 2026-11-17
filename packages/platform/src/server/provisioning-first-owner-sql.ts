@@ -29,7 +29,7 @@ DO $first_owner_setup$
 DECLARE request jsonb:=pg_catalog.current_setting('eb_setup.first_owner_request')::jsonb;
   expected jsonb:=request->'origin'; current_origin eb_setup.origin%ROWTYPE;
   history jsonb; installation jsonb; identity eb_private.identity_state%ROWTYPE;
-  saved jsonb; completed jsonb;
+  saved jsonb; completed jsonb; selected jsonb; retired jsonb;
 BEGIN
   PERFORM pg_catalog.set_config('eb_setup.first_owner_result','null',true);
   SELECT * INTO STRICT current_origin FROM eb_setup.origin WHERE singleton FOR UPDATE;
@@ -103,14 +103,7 @@ export const provisioningFirstOwnerClaim = transaction(
 `,
 );
 
-/** Auth correlation and the one-time initial grant are verified in one protected transaction. */
-export const provisioningFirstOwnerFinalize = transaction(
-  columnGuard +
-    `
-  IF saved IS DISTINCT FROM request->'previous'
-    OR saved->'dispatched' IS DISTINCT FROM 'true'::jsonb
-    OR identity.instance_id::text IS DISTINCT FROM saved->>'instanceId'
-    OR (identity.first_owner_id IS NOT NULL AND identity.first_owner_id::text IS DISTINCT FROM saved->>'userId') THEN RETURN; END IF;
+const completeOwner = `
   IF identity.first_owner_id IS NULL THEN
     IF saved->'provisionedAt' IS DISTINCT FROM 'null'::jsonb
       OR NOT EXISTS(SELECT 1 FROM auth.users a JOIN public.users u ON u.id=a.id
@@ -136,7 +129,17 @@ export const provisioningFirstOwnerFinalize = transaction(
     RAISE EXCEPTION 'EB_PROVISIONING_OWNER_UNCONFIRMED';
   END IF;
   PERFORM pg_catalog.set_config('eb_setup.first_owner_result',saved::text,true);
-`,
+`;
+/** Auth correlation and the one-time initial grant are verified in one protected transaction. */
+export const provisioningFirstOwnerFinalize = transaction(
+  columnGuard +
+    `
+  IF saved IS DISTINCT FROM request->'previous'
+    OR saved->'dispatched' IS DISTINCT FROM 'true'::jsonb
+    OR identity.instance_id::text IS DISTINCT FROM saved->>'instanceId'
+    OR (identity.first_owner_id IS NOT NULL AND identity.first_owner_id::text IS DISTINCT FROM saved->>'userId') THEN RETURN; END IF;
+` +
+    completeOwner,
 );
 
 export const provisioningFirstOwnerHistoryCatalog = `SELECT c.relkind='r' AND c.relpersistence='p'
@@ -212,3 +215,55 @@ COALESCE((SELECT pg_catalog.jsonb_agg(pg_catalog.jsonb_build_object('requestId',
 FROM eb_setup.origin WHERE singleton AND format=1 AND origin_id=$1::uuid
 AND pg_catalog.date_trunc('milliseconds',created_at)=$2::timestamptz
 AND intent=$3::jsonb AND project=$4::jsonb`;
+
+export const provisioningFirstOwnerSelectionApply =
+  "SELECT pg_catalog.current_setting('eb_setup.first_owner_selection')::jsonb AS selection FROM eb_setup.apply_migrations($1::text,$2::jsonb)";
+/** Explicit prior-attempt completion preserves both archives and never creates or resets an Auth account. */
+export const provisioningFirstOwnerSelect = transaction(
+  `
+  PERFORM pg_catalog.set_config('eb_setup.first_owner_selection','null',true);
+` +
+    columnGuard +
+    `
+  IF (SELECT supported FROM (${provisioningFirstOwnerHistoryCatalog}) metadata) IS DISTINCT FROM true THEN
+    RAISE EXCEPTION 'EB_PROVISIONING_OWNER_HISTORY_SCHEMA';
+  END IF;
+  SELECT record INTO selected FROM eb_setup.first_owner_history
+    WHERE request_id=(request->'selected'->'owner'->'intent'->>'requestId')::uuid;
+  IF selected IS DISTINCT FROM request->'selected'
+    OR selected->'owner'->'dispatched' IS DISTINCT FROM 'true'::jsonb
+    OR selected->'owner'->'provisionedAt' IS DISTINCT FROM 'null'::jsonb
+    OR selected->'owner'->>'instanceId' IS DISTINCT FROM identity.instance_id::text
+    OR request->'previous'->>'instanceId' IS DISTINCT FROM identity.instance_id::text
+    OR request->'previous'->'provisionedAt' IS DISTINCT FROM 'null'::jsonb
+    OR selected->'owner'->>'userId' IS NOT DISTINCT FROM request->'previous'->>'userId'
+    OR selected->'owner'->'intent'->>'requestId' IS NOT DISTINCT FROM request->'previous'->'intent'->>'requestId'
+    OR ((selected->'owner'->'intent')-'requestId'-'email') IS DISTINCT FROM ((request->'previous'->'intent')-'requestId'-'email')
+    OR (identity.first_owner_id IS NOT NULL AND identity.first_owner_id::text IS DISTINCT FROM selected->'owner'->>'userId') THEN RETURN; END IF;
+  IF saved->'intent'=selected->'owner'->'intent' THEN
+    SELECT record INTO retired FROM eb_setup.first_owner_history
+      WHERE request_id=(request->'previous'->'intent'->>'requestId')::uuid;
+    IF retired->'owner' IS DISTINCT FROM request->'previous'
+      OR (saved-'provisionedAt') IS DISTINCT FROM ((selected->'owner')-'provisionedAt')
+      OR identity.first_owner_id::text IS DISTINCT FROM saved->>'userId'
+      OR saved->'provisionedAt' IS DISTINCT FROM pg_catalog.to_jsonb(pg_catalog.to_char(identity.provisioned_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')) THEN RETURN; END IF;
+    PERFORM pg_catalog.set_config('eb_setup.first_owner_selection',pg_catalog.jsonb_build_object('retired',retired,'selected',selected,'current',saved)::text,true);
+    RETURN;
+  END IF;
+  IF saved IS DISTINCT FROM request->'previous'
+    OR EXISTS(SELECT 1 FROM eb_setup.first_owner_history WHERE request_id=(saved->'intent'->>'requestId')::uuid) THEN RETURN; END IF;
+  retired:=pg_catalog.jsonb_build_object('format',1,'owner',saved,
+    'retiredAt',pg_catalog.to_char(pg_catalog.clock_timestamp() AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'));
+  saved:=selected->'owner';
+` +
+    completeOwner +
+    `
+  INSERT INTO eb_setup.first_owner_history(request_id,record) VALUES((retired->'owner'->'intent'->>'requestId')::uuid,retired);
+  IF (SELECT record FROM eb_setup.first_owner_history WHERE request_id=(retired->'owner'->'intent'->>'requestId')::uuid) IS DISTINCT FROM retired
+    OR (SELECT record FROM eb_setup.first_owner_history WHERE request_id=(selected->'owner'->'intent'->>'requestId')::uuid) IS DISTINCT FROM selected
+    OR (SELECT first_owner FROM eb_setup.origin WHERE singleton) IS DISTINCT FROM saved THEN
+    RAISE EXCEPTION 'EB_PROVISIONING_OWNER_SELECTION_UNCONFIRMED';
+  END IF;
+  PERFORM pg_catalog.set_config('eb_setup.first_owner_selection',pg_catalog.jsonb_build_object('retired',retired,'selected',selected,'current',saved)::text,true);
+`,
+);

@@ -8,6 +8,7 @@ import {
   parseProvisioningOrigin,
   type ProvisioningOrigin,
 } from "../../packages/core/src/hosted-provisioning-origin.js";
+import { type RetiredProvisioningFirstOwner } from "../../packages/core/src/hosted-provisioning-first-owner-recovery.js";
 import { type ProvisioningFirstOwnerRecord } from "../../packages/core/src/hosted-provisioning-first-owner.js";
 import { createProvisioningFirstOwnerPolicy } from "../../packages/platform/src/server/provisioning-first-owner-policy.js";
 import { createProvisioningFirstOwnerJournal } from "../../packages/platform/src/server/provisioning-first-owner-journal.js";
@@ -18,6 +19,7 @@ import {
   provisioningFirstOwnerHistoryRead,
   provisioningFirstOwnerHistoryList,
   provisioningFirstOwnerReplacementApply,
+  provisioningFirstOwnerSelectionApply,
 } from "../../packages/platform/src/server/provisioning-first-owner-sql.js";
 import {
   provisioningOriginInitializer,
@@ -100,6 +102,7 @@ BEGIN READ ONLY; SELECT COALESCE(jsonb_agg(row),'[]'::jsonb) FROM (${body.query}
     expect([
       provisioningFirstOwnerApply,
       provisioningFirstOwnerReplacementApply,
+      provisioningFirstOwnerSelectionApply,
     ]).toContain(body.query);
   return JSON.parse(
     await database.sql(`\\set QUIET on
@@ -1318,3 +1321,404 @@ it.each(["original", "instance"] as const)(
     await expect(historyPage()).rejects.toThrow("duplicate_request_mismatch");
   },
 );
+
+async function selectionSetup() {
+  const old = (await claim(await prepare()))!,
+    replacement = await replaceOwner(old);
+  await insertReservedAuth(old);
+  return { current: replacement.current, selected: replacement.retired };
+}
+async function selectOwner(
+  previous: ProvisioningFirstOwnerRecord,
+  selected: RetiredProvisioningFirstOwner,
+) {
+  return policy.selectionResult(
+    previous,
+    selected,
+    await execute(
+      policy.selectionRequest(origin, record, previous, selected, credential),
+    ),
+  );
+}
+async function archivedOwner(requestId: string) {
+  return policy.historyResult(
+    origin,
+    record,
+    requestId,
+    await execute(policy.historyRequest(origin, record, requestId, credential)),
+  );
+}
+async function unchangedSelection(
+  current: ProvisioningFirstOwnerRecord,
+  selected: RetiredProvisioningFirstOwner,
+) {
+  expect(await read()).toEqual(current);
+  expect(await archivedOwner(selected.owner.intent.requestId)).toEqual(
+    selected,
+  );
+  expect(
+    await database.sql("SELECT count(*) FROM eb_setup.first_owner_history"),
+  ).toBe("1");
+  expect(
+    await database.sql("SELECT count(*) FROM public.instance_members"),
+  ).toBe("0");
+}
+it("completes a deliberately selected late original while preserving both Auth accounts, passwords and archives", async () => {
+  const setup = await selectionSetup(),
+    current = (await claim(setup.current))!,
+    selected = setup.selected;
+  await insertReservedAuth(current);
+  await database.sql(
+    "UPDATE auth.users SET encrypted_password='synthetic-unchanged-password'",
+  );
+  const completed = await selectOwner(current, selected);
+  expect(completed.selected).toEqual(selected);
+  expect(completed.retired.owner).toEqual(current);
+  expect(completed.current).toEqual({
+    ...selected.owner,
+    provisionedAt: completed.current.provisionedAt,
+  });
+  expect(completed.current.provisionedAt).not.toBeNull();
+  expect(await read()).toEqual(completed.current);
+  expect(await archivedOwner(selected.owner.intent.requestId)).toEqual(
+    selected,
+  );
+  expect(await archivedOwner(current.intent.requestId)).toEqual(
+    completed.retired,
+  );
+  expect(
+    await database.sql(
+      "SELECT count(*) FROM auth.users WHERE encrypted_password='synthetic-unchanged-password'",
+    ),
+  ).toBe("2");
+  expect(
+    await database.sql(
+      "SELECT user_id FROM public.instance_members WHERE role='administrator'",
+    ),
+  ).toBe(selected.owner.userId);
+  expect(await selectOwner(current, selected)).toEqual(completed);
+  await expect(finalize(current)).rejects.toThrow("recovery_required");
+});
+it.each([
+  ["missing account", "DELETE FROM auth.users"],
+  ["wrong email", "UPDATE auth.users SET email='foreign@example.invalid'"],
+  ["missing marker", "UPDATE auth.users SET raw_app_meta_data='{}'"],
+  ["unconfirmed email", "UPDATE auth.users SET email_confirmed_at=NULL"],
+  ["deleted account", "UPDATE auth.users SET deleted_at=CURRENT_TIMESTAMP"],
+  [
+    "banned account",
+    "UPDATE auth.users SET banned_until=CURRENT_TIMESTAMP+interval '1 hour'",
+  ],
+  [
+    "disabled projection",
+    "UPDATE public.users SET disabled_at=CURRENT_TIMESTAMP",
+  ],
+])(
+  "selected completion refuses %s without archiving current progress",
+  async (_name, sql) => {
+    const { current, selected } = await selectionSetup();
+    await database.sql(sql!);
+    await expect(selectOwner(current, selected)).rejects.toThrow(
+      "recovery_required",
+    );
+    await unchangedSelection(current, selected);
+  },
+);
+it.each(["retirement time", "dispatch", "missing", "corrupt"] as const)(
+  "selected completion refuses changed archive %s inside the transaction",
+  async (kind) => {
+    const { current, selected } = await selectionSetup();
+    const sql =
+      kind === "retirement time"
+        ? "UPDATE eb_setup.first_owner_history SET record=jsonb_set(record,'{retiredAt}','\"2026-11-17T12:00:04.000Z\"')"
+        : kind === "dispatch"
+          ? "UPDATE eb_setup.first_owner_history SET record=jsonb_set(record,'{owner,dispatched}','false')"
+          : kind === "missing"
+            ? "DELETE FROM eb_setup.first_owner_history"
+            : "UPDATE eb_setup.first_owner_history SET record='null'::jsonb";
+    await database.sql(sql);
+    await expect(selectOwner(current, selected)).rejects.toThrow(
+      "recovery_required",
+    );
+    expect(await read()).toEqual(current);
+    expect(
+      await database.sql("SELECT count(*) FROM public.instance_members"),
+    ).toBe("0");
+  },
+);
+it("concurrent identical selections converge on one completion and unchanged archives", async () => {
+  const { current, selected } = await selectionSetup();
+  const results = await Promise.all([
+    selectOwner(current, selected),
+    selectOwner(current, selected),
+  ]);
+  expect(results[0]).toEqual(results[1]);
+  expect(
+    await database.sql("SELECT count(*) FROM eb_setup.first_owner_history"),
+  ).toBe("2");
+  expect(
+    await database.sql("SELECT count(*) FROM public.instance_members"),
+  ).toBe("1");
+});
+it("competing different prior selections grant only the first committed identity", async () => {
+  const { current: second, selected: first } = await selectionSetup(),
+    claimed = (await claim(second))!,
+    thirdIntent = {
+      ...second.intent,
+      requestId: "00000000-0000-4000-8000-000000000088",
+      email: "third@example.invalid",
+    },
+    replacement = await replaceOwner(claimed, thirdIntent);
+  await insertReservedAuth(claimed);
+  const results = await Promise.allSettled([
+    selectOwner(replacement.current, first),
+    selectOwner(replacement.current, replacement.retired),
+  ]);
+  expect(results.filter((value) => value.status === "fulfilled")).toHaveLength(
+    1,
+  );
+  expect(results.filter((value) => value.status === "rejected")).toHaveLength(
+    1,
+  );
+  expect(
+    await database.sql("SELECT count(*) FROM public.instance_members"),
+  ).toBe("1");
+  expect(
+    await database.sql("SELECT count(*) FROM eb_setup.first_owner_history"),
+  ).toBe("3");
+  expect(await archivedOwner(first.owner.intent.requestId)).toEqual(first);
+  expect(await archivedOwner(claimed.intent.requestId)).toEqual(
+    replacement.retired,
+  );
+});
+it.each(["demotion", "deletion"] as const)(
+  "selection replay after owner %s does not restore membership",
+  async (kind) => {
+    const { current, selected } = await selectionSetup(),
+      completed = await selectOwner(current, selected);
+    await database.sql(
+      "INSERT INTO auth.users(id,email) VALUES('00000000-0000-4000-8000-000000000099','successor@example.invalid');INSERT INTO public.instance_members(user_id,role) VALUES('00000000-0000-4000-8000-000000000099','administrator');",
+    );
+    await database.sql(
+      kind === "demotion"
+        ? `UPDATE public.instance_members SET role='member' WHERE user_id=${quote(selected.owner.userId)}`
+        : `DELETE FROM auth.users WHERE id=${quote(selected.owner.userId)}`,
+    );
+    expect(await selectOwner(current, selected)).toEqual(completed);
+    expect(
+      await database.sql(
+        `SELECT count(*) FROM public.instance_members WHERE user_id=${quote(selected.owner.userId)} AND role='administrator'`,
+      ),
+    ).toBe("0");
+  },
+);
+it("a historical selected first owner can be recorded without granting a second role", async () => {
+  const { current, selected } = await selectionSetup();
+  await database.sql(`SELECT public.fn_provision_first_owner(${quote(selected.owner.userId)});
+INSERT INTO auth.users(id,email) VALUES('00000000-0000-4000-8000-000000000099','successor@example.invalid');
+INSERT INTO public.instance_members(user_id,role) VALUES('00000000-0000-4000-8000-000000000099','administrator');
+UPDATE public.instance_members SET role='member' WHERE user_id=${quote(selected.owner.userId)};`);
+  expect(
+    (await selectOwner(current, selected)).current.provisionedAt,
+  ).not.toBeNull();
+  expect(
+    await database.sql(
+      `SELECT role FROM public.instance_members WHERE user_id=${quote(selected.owner.userId)}`,
+    ),
+  ).toBe("member");
+});
+it("another completed first owner freezes prior-attempt selection", async () => {
+  const { current, selected } = await selectionSetup();
+  await database.sql(
+    "UPDATE eb_private.identity_state SET first_owner_id='00000000-0000-4000-8000-000000000099',provisioned_at=CURRENT_TIMESTAMP",
+  );
+  await expect(selectOwner(current, selected)).rejects.toThrow(
+    "recovery_required",
+  );
+  await unchangedSelection(current, selected);
+});
+it("a newer current dispatch makes a stale selection CAS fail without discarding its evidence", async () => {
+  const { current, selected } = await selectionSetup(),
+    claimed = (await claim(current))!;
+  await expect(selectOwner(current, selected)).rejects.toThrow(
+    "recovery_required",
+  );
+  await unchangedSelection(claimed, selected);
+});
+it.each(["origin", "ledger", "instance"] as const)(
+  "selection rechecks changed %s transactionally",
+  async (kind) => {
+    const { current, selected } = await selectionSetup();
+    await database.sql(
+      kind === "origin"
+        ? "UPDATE eb_setup.origin SET origin_id='00000000-0000-4000-8000-000000000099'"
+        : kind === "ledger"
+          ? "UPDATE eb_private.schema_migrations SET checksum=repeat('c',64) WHERE ordinal=1"
+          : "UPDATE eb_private.identity_state SET instance_id='00000000-0000-4000-8000-000000000099'",
+    );
+    if (kind === "instance")
+      await expect(selectOwner(current, selected)).rejects.toThrow(
+        "recovery_required",
+      );
+    else
+      await refused(
+        policy.selectionRequest(origin, record, current, selected, credential),
+        kind === "origin"
+          ? "EB_PROVISIONING_ORIGIN_MISMATCH"
+          : "EB_PROVISIONING_LEDGER_MISMATCH",
+      );
+    expect(
+      await database.sql("SELECT count(*) FROM public.instance_members"),
+    ).toBe("0");
+    expect(
+      await database.sql("SELECT count(*) FROM eb_setup.first_owner_history"),
+    ).toBe("1");
+  },
+);
+it.each(["grant", "current", "archive", "selected archive"] as const)(
+  "a false %s acknowledgment rolls back the entire selection",
+  async (kind) => {
+    const { current, selected } = await selectionSetup();
+    const sql =
+      kind === "grant"
+        ? "CREATE OR REPLACE FUNCTION public.fn_provision_first_owner(target_user_id uuid) RETURNS uuid LANGUAGE sql AS $$SELECT target_user_id$$"
+        : kind === "current"
+          ? "CREATE FUNCTION eb_setup.synthetic_selection() RETURNS trigger LANGUAGE plpgsql AS $$BEGIN NEW.first_owner:=OLD.first_owner;RETURN NEW;END$$;CREATE TRIGGER synthetic_selection BEFORE UPDATE ON eb_setup.origin FOR EACH ROW EXECUTE FUNCTION eb_setup.synthetic_selection();"
+          : kind === "archive"
+            ? "CREATE FUNCTION eb_setup.synthetic_selection() RETURNS trigger LANGUAGE plpgsql AS $$BEGIN NEW.record:='null'::jsonb;RETURN NEW;END$$;CREATE TRIGGER synthetic_selection BEFORE INSERT ON eb_setup.first_owner_history FOR EACH ROW EXECUTE FUNCTION eb_setup.synthetic_selection();"
+            : `CREATE FUNCTION eb_setup.synthetic_selection() RETURNS trigger LANGUAGE plpgsql AS $$BEGIN UPDATE eb_setup.first_owner_history SET record=jsonb_set(record,'{retiredAt}','"2026-11-17T12:00:04.000Z"') WHERE request_id=${quote(selected.owner.intent.requestId)};RETURN NEW;END$$;CREATE TRIGGER synthetic_selection BEFORE INSERT ON eb_setup.first_owner_history FOR EACH ROW EXECUTE FUNCTION eb_setup.synthetic_selection();`;
+    await database.sql(sql);
+    await refused(
+      policy.selectionRequest(origin, record, current, selected, credential),
+      kind === "grant" || kind === "current"
+        ? "EB_PROVISIONING_OWNER_UNCONFIRMED"
+        : "EB_PROVISIONING_OWNER_SELECTION_UNCONFIRMED",
+    );
+    await unchangedSelection(current, selected);
+    expect(
+      await database.sql(
+        "SELECT first_owner_id IS NULL FROM eb_private.identity_state",
+      ),
+    ).toBe("t");
+  },
+);
+it("the actual journal recovers a lost selected-completion reply without creating another account or grant", async () => {
+  const { current, selected } = await selectionSetup(),
+    build = readMigrations(process.cwd()),
+    lifetime = new AbortController();
+  let lose = true,
+    writes = 0;
+  const journal = createProvisioningFirstOwnerJournal(
+    { buildId: intent.buildId, migrations: build.manifest },
+    {},
+    {
+      async fetch(url, init) {
+        let value: unknown, status: number;
+        if (init.method === "GET") {
+          value = currentProject;
+          status = 200;
+        } else {
+          const body = bodySchema.parse(JSON.parse(String(init.body)));
+          value = await execute({ body: JSON.stringify(body) });
+          status = 201;
+          if (body.query === provisioningFirstOwnerSelectionApply) {
+            writes++;
+            if (lose) throw new Error("synthetic lost selection reply");
+          }
+        }
+        const response = Response.json(value, { status });
+        Object.defineProperty(response, "url", { value: url });
+        return response;
+      },
+    },
+    lifetime.signal,
+  );
+  try {
+    await expect(
+      journal.completeAttempt(
+        origin,
+        record,
+        current,
+        selected,
+        credential,
+        new AbortController().signal,
+      ),
+    ).rejects.toThrow("retry_later");
+    lose = false;
+    const completed = await journal.completeAttempt(
+      origin,
+      record,
+      current,
+      selected,
+      credential,
+      new AbortController().signal,
+    );
+    expect(completed.current).toEqual(await read());
+    expect(completed.selected).toEqual(selected);
+    expect(writes).toBe(2);
+    expect(await database.sql("SELECT count(*) FROM auth.users")).toBe("1");
+    expect(
+      await database.sql("SELECT count(*) FROM public.instance_members"),
+    ).toBe("1");
+    expect(
+      await database.sql("SELECT count(*) FROM eb_setup.first_owner_history"),
+    ).toBe("2");
+  } finally {
+    lifetime.abort();
+  }
+});
+it("selected completion serializes a concurrent private Auth marker change before granting access", async () => {
+  const { current, selected } = await selectionSetup();
+  let control: Promise<string> | undefined,
+    attempt: Promise<string> | undefined;
+  async function waitFor(query: string) {
+    for (let n = 0; n < 100; n++) {
+      if ((await database.sql(query)) === "1") return;
+      await setTimeout(25);
+    }
+    throw new Error("Owner selection serialization barrier timed out");
+  }
+  try {
+    control =
+      database.sql(`SET application_name='synthetic-selection-control';BEGIN;
+UPDATE auth.users SET raw_app_meta_data='{}' WHERE id=${quote(selected.owner.userId)};
+SELECT pg_sleep(4);COMMIT;`);
+    await waitFor(
+      "SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() AND application_name='synthetic-selection-control' AND wait_event='PgSleep'",
+    );
+    const body = bodySchema.parse(
+      JSON.parse(
+        policy.selectionRequest(origin, record, current, selected, credential)
+          .body,
+      ),
+    );
+    attempt = database.sql(`\\set QUIET on
+SET application_name='synthetic-selection-grant';BEGIN;
+PREPARE select_owner(text,jsonb) AS SELECT jsonb_agg(row) FROM (${body.query}) row;
+EXECUTE select_owner(${body.parameters.map(quote).join(",")});COMMIT;`);
+    await waitFor(
+      "SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() AND application_name='synthetic-selection-grant' AND wait_event_type='Lock'",
+    );
+    const [, response] = await Promise.all([control, attempt]);
+    expect(JSON.parse(String(response))).toEqual([{ selection: null }]);
+    await unchangedSelection(current, selected);
+  } finally {
+    await Promise.allSettled(
+      [control, attempt].filter((task) => task !== undefined),
+    );
+  }
+});
+it("selection refuses an incompatible private history table without changing the active reservation", async () => {
+  const { current, selected } = await selectionSetup();
+  await database.sql(
+    "ALTER TABLE eb_setup.first_owner_history ADD COLUMN incompatible text",
+  );
+  await refused(
+    policy.selectionRequest(origin, record, current, selected, credential),
+    "EB_PROVISIONING_OWNER_HISTORY_SCHEMA",
+  );
+  expect(await read()).toEqual(current);
+  expect(
+    await database.sql("SELECT count(*) FROM public.instance_members"),
+  ).toBe("0");
+});

@@ -16,6 +16,8 @@ import {
   provisioningFirstOwnerHistoryList,
   provisioningFirstOwnerReplacementApply,
   provisioningFirstOwnerReplace,
+  provisioningFirstOwnerSelectionApply,
+  provisioningFirstOwnerSelect,
 } from "../src/server/provisioning-first-owner-sql.js";
 import {
   firstOwnerBuild,
@@ -46,6 +48,10 @@ function fixture(configuration: unknown = {}) {
     retired: null as unknown,
     historyRows: [] as { requestId: string; retired: unknown }[],
     onHistoryPage: async () => {},
+    selections: 0,
+    grants: 0,
+    superseded: null as unknown,
+    onSelect: async () => {},
     replacements: 0,
     allocations: 0,
     owner: null as unknown,
@@ -106,7 +112,9 @@ function fixture(configuration: unknown = {}) {
           const retired =
             body.parameters[4] === firstOwnerIntent().requestId
               ? state.retired
-              : null;
+              : body.parameters[4] === firstOwnerReplacementIntent().requestId
+                ? state.superseded
+                : null;
           result = [
             { retired, empty: retired === null, instance_id: state.instanceId },
           ];
@@ -115,6 +123,43 @@ function fixture(configuration: unknown = {}) {
           result = [
             { instance_id: state.instanceId, entries: state.historyRows },
           ];
+        } else if (body.query === provisioningFirstOwnerSelectionApply) {
+          expect(body.read_only).toBe(false);
+          expect(body.parameters[0]).toBe(provisioningFirstOwnerSelect);
+          const data = JSON.parse(body.parameters[1]!) as {
+            previous: unknown;
+            selected: unknown;
+          };
+          state.selections++;
+          if (
+            state.writeStatus === 201 &&
+            isDeepStrictEqual(state.owner, data.previous) &&
+            isDeepStrictEqual(state.retired, data.selected)
+          ) {
+            state.superseded = firstOwnerRetiredRecord(data.previous);
+            state.owner = {
+              ...dispatch(firstOwnerRecord()),
+              provisionedAt: "2026-11-17T12:00:03.000Z",
+            };
+            state.grants++;
+          }
+          await state.onSelect();
+          result =
+            state.writeReply === undefined
+              ? [
+                  {
+                    selection:
+                      state.superseded === null
+                        ? null
+                        : {
+                            retired: state.superseded,
+                            selected: state.retired,
+                            current: state.owner,
+                          },
+                  },
+                ]
+              : state.writeReply;
+          status = state.writeStatus;
         } else if (body.query === provisioningFirstOwnerReplacementApply) {
           expect(body.read_only).toBe(false);
           expect(body.parameters[0]).toBe(provisioningFirstOwnerReplace);
@@ -1029,4 +1074,266 @@ it("history data returned after owner retirement cannot escape its lifetime", as
   await expect(
     f.journal.history(origin, record, null, credential, signal()),
   ).rejects.toThrow("cancelled");
+});
+function selectionFixture() {
+  const f = fixture(),
+    previous = firstOwnerReplacementRecord(),
+    selected = firstOwnerRetiredRecord();
+  f.state.column = true;
+  f.state.historyColumn = true;
+  f.state.owner = previous;
+  f.state.retired = selected;
+  return {
+    ...f,
+    previous,
+    selected,
+    complete: (caller = signal()) =>
+      f.journal.completeAttempt(
+        origin,
+        record,
+        previous,
+        selected,
+        credential,
+        caller,
+      ),
+  };
+}
+it("explicit prior completion freshly reads the exact archive and returns both committed archives", async () => {
+  const f = selectionFixture(),
+    completed = await f.complete();
+  expect(completed.current.provisionedAt).not.toBeNull();
+  expect(completed.selected).toEqual(f.selected);
+  expect(completed.retired.owner).toEqual(f.previous);
+  expect(f.state.selections).toBe(1);
+  expect(f.state.grants).toBe(1);
+  expect(f.state.allocations).toBe(0);
+  expect(f.state.claims).toBe(0);
+  expect(
+    f.calls.every((call) => call.url.startsWith("https://api.supabase.com/")),
+  ).toBe(true);
+});
+it("a lost selected-completion reply replays the same transition without another grant", async () => {
+  const f = selectionFixture();
+  f.state.onSelect = async () => {
+    throw new Error("synthetic lost reply");
+  };
+  await expect(f.complete()).rejects.toThrow("retry_later");
+  f.state.onSelect = async () => {};
+  const completed = await f
+    .renew()
+    .completeAttempt(
+      origin,
+      record,
+      f.previous,
+      f.selected,
+      credential,
+      signal(),
+    );
+  expect(completed.current).toEqual(f.state.owner);
+  expect(f.state.grants).toBe(1);
+  expect(f.state.selections).toBe(2);
+});
+it("selection retains newer current dispatch evidence in the archive", async () => {
+  const f = selectionFixture();
+  f.state.owner = dispatch(f.previous);
+  expect((await f.complete()).retired.owner.dispatched).toBe(true);
+});
+it("selection cannot erase caller-known current dispatch evidence", async () => {
+  const f = selectionFixture();
+  await expect(
+    f.journal.completeAttempt(
+      origin,
+      record,
+      dispatch(f.previous),
+      f.selected,
+      credential,
+      signal(),
+    ),
+  ).rejects.toThrow("recovery_required");
+  expect(f.state.grants).toBe(0);
+});
+it.each([
+  "missing active",
+  "missing selected",
+  "changed retirement",
+  "undispatched selected",
+] as const)("selection refuses %s before a write", async (kind) => {
+  const f = selectionFixture();
+  if (kind === "missing active") f.state.owner = null;
+  else if (kind === "missing selected") f.state.retired = null;
+  else if (kind === "changed retirement")
+    f.state.retired = { ...f.selected, retiredAt: "2026-11-17T12:00:04.000Z" };
+  else f.state.retired = firstOwnerRetiredRecord(firstOwnerRecord());
+  await expect(f.complete()).rejects.toThrow(
+    kind === "missing active"
+      ? "not_found"
+      : kind === "missing selected"
+        ? "recovery_required"
+        : "duplicate_request_mismatch",
+  );
+  expect(f.state.selections).toBe(0);
+});
+it.each([
+  "uncompleted selected",
+  "missing superseded",
+  "regressed superseded",
+  "foreign active",
+] as const)(
+  "selection replay refuses %s evidence before another write",
+  async (kind) => {
+    const f = selectionFixture();
+    await f.complete();
+    if (kind === "uncompleted selected") f.state.owner = f.selected.owner;
+    else if (kind === "missing superseded") f.state.superseded = null;
+    else if (kind === "regressed superseded") {
+      await expect(
+        f.journal.completeAttempt(
+          origin,
+          record,
+          dispatch(f.previous),
+          f.selected,
+          credential,
+          signal(),
+        ),
+      ).rejects.toThrow("duplicate_request_mismatch");
+      expect(f.state.selections).toBe(1);
+      return;
+    } else
+      f.state.owner = {
+        ...dispatch(f.previous),
+        intent: {
+          ...f.previous.intent,
+          requestId: "00000000-0000-4000-8000-000000000099",
+        },
+      };
+    await expect(f.complete()).rejects.toThrow(
+      kind === "foreign active"
+        ? "duplicate_request_mismatch"
+        : "recovery_required",
+    );
+    expect(f.state.selections).toBe(1);
+  },
+);
+it("invalid prior selections cannot start I/O", () => {
+  const f = selectionFixture();
+  expect(() =>
+    f.journal.completeAttempt(
+      origin,
+      record,
+      f.previous,
+      firstOwnerRetiredRecord(firstOwnerRecord()),
+      credential,
+      signal(),
+    ),
+  ).toThrow("recovery_required");
+  expect(f.calls).toHaveLength(0);
+});
+it("competing identical journal selections converge without another grant", async () => {
+  const f = selectionFixture(),
+    [first, second] = await Promise.all([f.complete(), f.complete()]);
+  expect(first).toEqual(second);
+  expect(f.state.grants).toBe(1);
+});
+it.each(["refused", "malformed", "changed archive", "uncompleted"] as const)(
+  "selection rejects a %s acknowledgment",
+  async (kind) => {
+    const f = selectionFixture();
+    const completed = {
+      ...f.selected.owner,
+      provisionedAt: "2026-11-17T12:00:03.000Z",
+    };
+    f.state.writeReply =
+      kind === "refused"
+        ? [{ selection: null }]
+        : kind === "malformed"
+          ? [{}]
+          : [
+              {
+                selection: {
+                  retired: firstOwnerRetiredRecord(f.previous),
+                  selected:
+                    kind === "changed archive"
+                      ? { ...f.selected, retiredAt: "2026-11-17T12:00:04.000Z" }
+                      : f.selected,
+                  current:
+                    kind === "uncompleted" ? f.selected.owner : completed,
+                },
+              },
+            ];
+    await expect(f.complete()).rejects.toThrow(
+      kind === "malformed"
+        ? "capability_unavailable"
+        : kind === "changed archive"
+          ? "duplicate_request_mismatch"
+          : "recovery_required",
+    );
+  },
+);
+it("selection replay refuses a changed completed timestamp rather than losing historical knowledge", async () => {
+  const f = selectionFixture(),
+    completed = await f.complete();
+  f.state.writeReply = [
+    {
+      selection: {
+        ...completed,
+        current: {
+          ...completed.current,
+          provisionedAt: "2026-11-17T12:00:04.000Z",
+        },
+      },
+    },
+  ];
+  await expect(f.complete()).rejects.toThrow("duplicate_request_mismatch");
+});
+it.each(["caller", "owner"] as const)(
+  "%s retirement during selection suppresses its committed reply",
+  async (kind) => {
+    const f = selectionFixture(),
+      caller = new AbortController();
+    f.state.onSelect = async () => {
+      (kind === "caller" ? caller : f.owner).abort();
+    };
+    await expect(f.complete(caller.signal)).rejects.toThrow("cancelled");
+  },
+);
+it("selection cancellation while waiting for archive data cannot issue a write", async () => {
+  const f = selectionFixture(),
+    caller = new AbortController();
+  f.state.onHistory = async () => {
+    caller.abort();
+  };
+  await expect(f.complete(caller.signal)).rejects.toThrow("cancelled");
+  expect(f.state.selections).toBe(0);
+});
+it("retirement during selection transport cleanup suppresses its completed result", async () => {
+  const f = selectionFixture();
+  f.state.onSelect = async () => {
+    f.calls
+      .at(-1)!
+      .init.signal!.addEventListener(
+        "abort",
+        () => queueMicrotask(() => f.owner.abort()),
+        { once: true },
+      );
+  };
+  await expect(f.complete()).rejects.toThrow("cancelled");
+});
+it("a stalled selected archive read has a bounded deadline and cannot write", async () => {
+  const f = fixture({ timeoutMs: 20 });
+  f.state.column = true;
+  f.state.historyColumn = true;
+  f.state.owner = firstOwnerReplacementRecord();
+  f.state.retired = firstOwnerRetiredRecord();
+  f.state.onHistory = () => new Promise<void>(() => {});
+  await expect(
+    f.journal.completeAttempt(
+      origin,
+      record,
+      firstOwnerReplacementRecord(),
+      firstOwnerRetiredRecord(),
+      credential,
+      signal(),
+    ),
+  ).rejects.toThrow("retry_later");
+  expect(f.state.selections).toBe(0);
 });

@@ -6,6 +6,9 @@ import {
   requireProvisioningFirstOwnerReplacement,
   requireRetiredProvisioningFirstOwner,
   requireProvisioningFirstOwnerReplacementResult,
+  requireExactRetiredProvisioningFirstOwner,
+  requireProvisioningFirstOwnerSelection,
+  requireProvisioningFirstOwnerSelectionResult,
 } from "@essential-budget/core/hosted-provisioning-first-owner-recovery";
 import { DomainError, uuidSchema } from "@essential-budget/core/primitives";
 import { provisioningIntentSchema } from "@essential-budget/core/hosted-provisioning-project";
@@ -319,6 +322,88 @@ export function createProvisioningFirstOwnerJournal(
                 ),
               )
             : replacement;
+        },
+      );
+    },
+    completeAttempt(
+      origin: unknown,
+      record: unknown,
+      previousInput: unknown,
+      selectedInput: unknown,
+      credential: unknown,
+      caller: AbortSignal,
+    ) {
+      const expected = parseProvisioningFirstOwnerRecord(previousInput),
+        selected = requireProvisioningFirstOwnerSelection(
+          expected,
+          selectedInput,
+        );
+      policy.requireOriginal(origin, record, expected.intent);
+      return perform(
+        origin,
+        record,
+        credential,
+        caller,
+        async (observed, target, captured, owned) => {
+          if (observed.owner === null) throw new DomainError("not_found");
+          const archived = await readRetired(
+            observed.origin,
+            target,
+            selected.owner.intent.requestId,
+            captured,
+            owned,
+          );
+          if (archived === null) throw new DomainError("recovery_required");
+          requireExactRetiredProvisioningFirstOwner(selected, archived);
+          let previous: ReturnType<typeof parseProvisioningFirstOwnerRecord>;
+          if (observed.owner.intent.requestId === expected.intent.requestId) {
+            previous = mergeProvisioningFirstOwnerRecords(
+              expected,
+              observed.owner,
+            );
+          } else {
+            mergeProvisioningFirstOwnerRecords(selected.owner, observed.owner);
+            if (observed.owner.provisionedAt === null)
+              throw new DomainError("recovery_required");
+            const retired = await readRetired(
+              observed.origin,
+              target,
+              expected.intent.requestId,
+              captured,
+              owned,
+            );
+            if (retired === null) throw new DomainError("recovery_required");
+            previous = requireRetiredProvisioningFirstOwner(
+              expected,
+              retired,
+            ).owner;
+          }
+          const response = await http.send(
+            policy.selectionRequest(
+              observed.origin,
+              target,
+              previous,
+              selected,
+              captured,
+            ),
+            owned,
+            201,
+          );
+          owned.throwIfAborted();
+          const result = policy.selectionResult(previous, selected, response);
+          return observed.owner.intent.requestId ===
+            selected.owner.intent.requestId
+            ? requireProvisioningFirstOwnerSelectionResult(
+                previous,
+                selected,
+                result.retired,
+                result.selected,
+                mergeProvisioningFirstOwnerRecords(
+                  observed.owner,
+                  result.current,
+                ),
+              )
+            : result;
         },
       );
     },

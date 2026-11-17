@@ -1,5 +1,15 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [explicit prior-owner completion](evidence/07.2-provisioning-first-owner-selection.md) now
+atomically retires the active uncompleted reservation and finalizes a selected known archived identity.
+Both archives remain intact; lost replies recover the same receipt without a second grant. All
+**5,721 units/356 files**, **390 pure sources** at per-file four-metric 100%, **4,296 platform cases/246
+files**, **98 PostgreSQL cases**, fourteen uncached static/build tasks, ten-service Edge build, twenty
+mutation smoke journeys and **70 artifacts** pass. Inventory **2,435**; versions **0.0.153 / 0202 / 0188**,
+backup content 3 unchanged. **07.2 and Phase 07 remain active** for executable runtime verification,
+production composition, sign-in/bootstrap and guided recovery. D2030 remains open with its enabled
+failing upload regression. Continue immediately and report phase starts/completions.
+
 The [bounded first-owner history reader](evidence/07.2-provisioning-first-owner-history.md) now
 finds retired attempts from the current original across reloads and devices, with strict cursor,
 archive and instance validation. All **5,716 units/356 files**, **390 pure sources** at per-file

@@ -1,5 +1,36 @@
 # Migration session checkpoint
 
+## 07.2 selected prior-owner completion verified; executable runtime verification next (2026-11-17)
+
+Based on `5cdd934f`, branch `feature/schedule-timing`. The
+[selection evidence](evidence/07.2-provisioning-first-owner-selection.md) records atomic completion of
+a known archived identity with immutable history, exact replay and no re-promotion. All 5,721 units/356
+files, 390 pure sources at per-file four-metric 100%, 4,296 platform cases/246 files, 98 actual SQL
+cases (96-case graph plus two added focused controls), fourteen uncached static/build tasks, ten-service
+Edge build, twenty mutation smoke journeys and 70 artifacts pass. Inventory 2,435; versions 0.0.153 /
+0202 / 0188, backup content 3 unchanged. No new defect; next unused D2044. 07.2 and Phase 07 remain
+active. Continue immediately and report phase starts/completions.
+
+**Exact next action:** inspect existing Edge entrypoints, build manifests and authentication contracts;
+implement executable runtime verification for all ten services, bound to expected release/service
+identity. Use bounded fixed observations that distinguish matching metadata from initialized executing
+code. Preserve existing authentication and service behavior, and do not expose privileged keys or add
+an application server. Record local executable evidence separately from managed acceptance. Then
+compose provisioning stages, verify ordinary owner sign-in/bootstrap, and finish guided recovery,
+release packaging and SQL refusal remediation. D600/D1833 and D2030 remain explicit pending boundaries.
+
+`completeAttempt` now selects only a known dispatched archive with exact retirement evidence and a
+different current uncompleted request/Auth identity. The guarded original/full-ledger/identity transaction
+checks selected Auth state, retires current progress and completes the chosen identity atomically.
+Both archives are verified and preserved. Lost replies return the same completion without another grant;
+a different completed owner blocks selection, and historical demotion/deletion is not undone. Current
+accounts and passwords remain unchanged. Selection does not itself establish current sign-in access.
+
+Use `.local/provisioning-first-owner-selection/`: unit-core (10), unit-policy (21), integration-first (74),
+sql-first (96), sql-extra (2 of 98), coverage/report/binding, static/platform/Edge/smoke/artifacts and
+review. No hosted credentials loaded. D2030 remains enabled and failing with original wire-delivery
+evidence. Keep desktop/GCP deferred, commit verified staged bytes and continue immediately.
+
 ## 07.2 bounded first-owner history verified; prior completion next (2026-11-17)
 
 Based on `6a2e1325`, branch `feature/schedule-timing`. The

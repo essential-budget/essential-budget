@@ -11,8 +11,8 @@ complete-set publication transport and resumable Auth/Realtime settings are veri
 Privileged current-original key reads and guarded initial Vault configuration are verified locally.
 Protected first-owner reservation, attempt recovery and guarded finalization are verified locally.
 Privileged Auth creation/readback and explicit different-identity replacement are also verified locally.
-Bounded history discovery is verified locally. Deliberate completion of a prior attempt, production
-composition, runtime verification and complete activation acceptance remain pending.
+Bounded history discovery and deliberate completion of a selected prior attempt are verified locally.
+Production composition, runtime verification and complete activation acceptance remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
 
@@ -746,9 +746,31 @@ existing caller/owner lifetime and transport limits. No archive is changed by di
 [history evidence](../plans/migration/evidence/07.2-provisioning-first-owner-history.md) and
 [replacement evidence](../plans/migration/evidence/07.2-provisioning-first-owner-replacement.md).
 
-Deliberate transactional completion of an explicitly selected prior attempt remains next, including
-the case where a late old account owns the intended email. No automatic retry, archive adoption or
-complete user-facing remediation is claimed.
+The journal also supports deliberate completion of a selected archived attempt, including a late
+original account that now owns the intended email. It requires a previously dispatched archive from
+the same original/setup/project/instance, a different current request and Auth ID, and an uncompleted
+current reservation. The whole selected archive, including retirement time, is captured and re-read
+exactly before submission. Known newer current dispatch history is retained, never cleared.
+
+The guarded transaction rechecks the original, full hosted ledger, live instance, exact current record
+and exact selected archive under the existing identity lock. A different completed first owner blocks
+selection. For a new grant, the existing shared completion logic checks the selected Auth ID, email,
+confirmation, private setup marker and active Auth/projected user before calling the one-time owner
+function. It archives the superseded active reservation, records the selected completion and verifies
+both archives plus the active record before success. Failed or false writes roll back the entire
+transition. The selected archive is never overwritten and stays visible in history; completion belongs
+to the active record. A current reservation with an existing account may be superseded explicitly,
+without deleting or resetting either account or password.
+
+Replay requires the same selected archive, the superseded archive matching prior progress, and the
+active completed selected record matching persistent first-owner identity/time. It returns the same
+receipt without another account or role grant. A matching historical owner can also be recorded after
+an earlier external completion. Neither path re-promotes a later-demoted owner or recreates a deleted
+account. Current sign-in and bootstrap access remain separate requirements. Results after caller/owner
+retirement are suppressed, including transport cleanup. No selection authorizes an Auth retry.
+
+This completes the protected prior-selection transition locally, not production composition or guided
+recovery. See the [selection evidence](../plans/migration/evidence/07.2-provisioning-first-owner-selection.md).
 
 ## Discovery and target verification
 

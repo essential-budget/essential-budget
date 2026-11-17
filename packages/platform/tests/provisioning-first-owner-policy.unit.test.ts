@@ -13,6 +13,8 @@ import {
   provisioningFirstOwnerHistoryList,
   provisioningFirstOwnerReplacementApply,
   provisioningFirstOwnerReplace,
+  provisioningFirstOwnerSelectionApply,
+  provisioningFirstOwnerSelect,
 } from "../src/server/provisioning-first-owner-sql.js";
 import {
   firstOwnerBuild,
@@ -576,4 +578,83 @@ it("history page responses cannot hide changed originals, malformed rows or curs
       [{ instance_id: instanceId, entries: [row] }],
     ),
   ).toThrow("capability_unavailable");
+});
+it("binds explicit prior completion to fixed guarded SQL, the full ledger and both captured identities", () => {
+  const p = create(firstOwnerBuild()),
+    previous = firstOwnerReplacementRecord(),
+    selected = firstOwnerRetiredRecord(),
+    body = JSON.parse(
+      p.selectionRequest(origin, record, previous, selected, credential).body,
+    );
+  expect(body.query).toBe(provisioningFirstOwnerSelectionApply);
+  expect(body.read_only).toBe(false);
+  expect(body.parameters[0]).toBe(provisioningFirstOwnerSelect);
+  const request = JSON.parse(body.parameters[1]);
+  expect(request.previous).toEqual(previous);
+  expect(request.selected).toEqual(selected);
+  expect(request.origin).toEqual(origin);
+  expect(request.ledger).toHaveLength(
+    firstOwnerBuild().migrations.migrations.length,
+  );
+  expect(() =>
+    p.selectionRequest(
+      { ...origin, originId: "00000000-0000-4000-8000-000000000099" },
+      record,
+      previous,
+      selected,
+      credential,
+    ),
+  ).toThrow("duplicate_request_mismatch");
+  expect(() =>
+    p.selectionRequest(
+      origin,
+      record,
+      previous,
+      firstOwnerRetiredRecord(firstOwnerRecord()),
+      credential,
+    ),
+  ).toThrow("recovery_required");
+});
+it("requires an actual completed selection response and exact unchanged selected archive", () => {
+  const p = create(firstOwnerBuild()),
+    previous = firstOwnerReplacementRecord(),
+    selected = firstOwnerRetiredRecord(),
+    value = {
+      retired: firstOwnerRetiredRecord(previous),
+      selected,
+      current: { ...selected.owner, provisionedAt: "2026-11-17T12:00:03.000Z" },
+    };
+  expect(p.selectionResult(previous, selected, [{ selection: value }])).toEqual(
+    value,
+  );
+  for (const input of [
+    null,
+    [],
+    [{}],
+    [{ selection: {} }],
+    [{ selection: { ...value, retired: null } }],
+    [{ selection: { ...value, selected: null } }],
+    [{ selection: { ...value, current: null } }],
+  ])
+    expect(() => p.selectionResult(previous, selected, input)).toThrow(
+      "capability_unavailable",
+    );
+  expect(() =>
+    p.selectionResult(previous, selected, [{ selection: null }]),
+  ).toThrow("recovery_required");
+  expect(() =>
+    p.selectionResult(previous, selected, [
+      { selection: { ...value, current: selected.owner } },
+    ]),
+  ).toThrow("recovery_required");
+  expect(() =>
+    p.selectionResult(previous, selected, [
+      {
+        selection: {
+          ...value,
+          selected: { ...selected, retiredAt: "2026-11-17T12:00:04.000Z" },
+        },
+      },
+    ]),
+  ).toThrow("duplicate_request_mismatch");
 });

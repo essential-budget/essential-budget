@@ -1,5 +1,8 @@
 import { expect, it } from "vitest";
 import {
+  requireExactRetiredProvisioningFirstOwner as exact,
+  requireProvisioningFirstOwnerSelection as selection,
+  requireProvisioningFirstOwnerSelectionResult as selectionResult,
   parseRetiredProvisioningFirstOwner as parse,
   requireProvisioningFirstOwnerReplacement as replacement,
   requireRetiredProvisioningFirstOwner as requireRetired,
@@ -159,4 +162,80 @@ it("observed later progress on the replacement remains recovery evidence, never 
   expect(
     result(previous(), nextIntent(), retired(), completed).current,
   ).toEqual(completed);
+});
+
+it("requires the entire selected archive, including its immutable retirement time", () => {
+  expect(exact(retired(), retired())).toEqual(retired());
+  for (const value of [
+    { ...retired(), retiredAt: "2026-11-17T12:00:03.000Z" },
+    { ...retired(), owner: { ...previous(), dispatched: false } },
+  ])
+    expect(() => exact(retired(), value)).toThrow("duplicate_request_mismatch");
+});
+it("selects only a previously dispatched different identity in the same setup", () => {
+  expect(selection(next(), retired())).toEqual(retired());
+  expect(() =>
+    selection(next(), { ...retired(), owner: firstOwnerRecord() }),
+  ).toThrow("recovery_required");
+  expect(() => selection(previous(), retired())).toThrow(
+    "duplicate_request_mismatch",
+  );
+  expect(() =>
+    selection(
+      { ...dispatch(next()), provisionedAt: "2026-11-17T12:00:03.000Z" },
+      retired(),
+    ),
+  ).toThrow("recovery_required");
+  for (const value of [
+    { ...next(), instanceId: "00000000-0000-4000-8000-000000000099" },
+    { ...next(), userId: previous().userId },
+    {
+      ...next(),
+      intent: {
+        ...nextIntent(),
+        originId: "00000000-0000-4000-8000-000000000099",
+      },
+    },
+  ])
+    expect(() => selection(value, retired())).toThrow(
+      "duplicate_request_mismatch",
+    );
+});
+it("binds selected completion to both archives and the exact completed identity", () => {
+  const current = { ...previous(), provisionedAt: "2026-11-17T12:00:03.000Z" },
+    superseded = {
+      ...retired(),
+      owner: next(),
+      retiredAt: "2026-11-17T12:00:03.000Z",
+    },
+    value = selectionResult(next(), retired(), superseded, retired(), current);
+  expect(value).toEqual({ retired: superseded, selected: retired(), current });
+  expect(Object.isFrozen(value)).toBe(true);
+  expect(() =>
+    selectionResult(next(), retired(), superseded, retired(), previous()),
+  ).toThrow("recovery_required");
+  expect(() =>
+    selectionResult(next(), retired(), superseded, retired(), {
+      ...current,
+      userId: next().userId,
+    }),
+  ).toThrow("duplicate_request_mismatch");
+  expect(() =>
+    selectionResult(
+      next(),
+      retired(),
+      superseded,
+      { ...retired(), retiredAt: "2026-11-17T12:00:04.000Z" },
+      current,
+    ),
+  ).toThrow("duplicate_request_mismatch");
+  expect(() =>
+    selectionResult(
+      dispatch(next()),
+      retired(),
+      superseded,
+      retired(),
+      current,
+    ),
+  ).toThrow("duplicate_request_mismatch");
 });

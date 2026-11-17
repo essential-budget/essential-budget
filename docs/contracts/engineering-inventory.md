@@ -1,5 +1,13 @@
 # Engineering inventory
 
+Deliberate completion of a selected archived first owner extends existing recovery contracts, guarded
+SQL, policy and journal. Inventory remains **2,435**; **390 pure sources** meet per-file four-metric
+100% across **5,721 units/356 files**. All **4,296 platform cases/246 files**, **98 actual SQL cases**,
+fourteen uncached static/build tasks, ten-service Edge build, twenty mutation smoke journeys and
+**70 artifacts** pass. D2030 remains open. No initializer, application migration, frontend version or
+coverage exclusion changes. See the
+[selection evidence](../plans/migration/evidence/07.2-provisioning-first-owner-selection.md).
+
 Bounded first-owner history discovery adds one pure cursor/page contract and its unit suite. Inventory
 **2,435**; **390 pure sources** meet per-file four-metric 100% across **5,716 units/356 files**. All
 **4,272 platform cases/246 files**, **69 actual SQL cases**, fourteen uncached static/build tasks,

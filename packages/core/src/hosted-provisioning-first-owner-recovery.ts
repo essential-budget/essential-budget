@@ -75,3 +75,49 @@ export function requireProvisioningFirstOwnerReplacementResult(
     throw new DomainError("duplicate_request_mismatch");
   return Object.freeze({ retired, current });
 }
+
+/** A deliberate selection binds the whole immutable archive, including retirement time. */
+export function requireExactRetiredProvisioningFirstOwner(
+  expectedInput: unknown,
+  observedInput: unknown,
+) {
+  const expected = parseRetiredProvisioningFirstOwner(expectedInput),
+    observed = parseRetiredProvisioningFirstOwner(observedInput);
+  if (JSON.stringify(expected) !== JSON.stringify(observed))
+    throw new DomainError("duplicate_request_mismatch");
+  return observed;
+}
+export function requireProvisioningFirstOwnerSelection(
+  previousInput: unknown,
+  selectedInput: unknown,
+) {
+  const previous = parseProvisioningFirstOwnerRecord(previousInput),
+    selected = parseRetiredProvisioningFirstOwner(selectedInput);
+  requireProvisioningFirstOwnerReplacement(previous, selected.owner.intent);
+  if (!selected.owner.dispatched) throw new DomainError("recovery_required");
+  if (
+    previous.instanceId !== selected.owner.instanceId ||
+    previous.userId === selected.owner.userId
+  )
+    throw new DomainError("duplicate_request_mismatch");
+  return selected;
+}
+/** Completion preserves the selected archive and retires the superseded active reservation. */
+export function requireProvisioningFirstOwnerSelectionResult(
+  previousInput: unknown,
+  selectedInput: unknown,
+  retiredInput: unknown,
+  observedSelectedInput: unknown,
+  currentInput: unknown,
+) {
+  const selected = requireExactRetiredProvisioningFirstOwner(
+      requireProvisioningFirstOwnerSelection(previousInput, selectedInput),
+      observedSelectedInput,
+    ),
+    retired = requireRetiredProvisioningFirstOwner(previousInput, retiredInput),
+    current = parseProvisioningFirstOwnerRecord(currentInput);
+  mergeProvisioningFirstOwnerRecords(selected.owner, current);
+  if (current.provisionedAt === null)
+    throw new DomainError("recovery_required");
+  return Object.freeze({ retired, selected, current });
+}
