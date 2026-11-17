@@ -3,7 +3,8 @@
 Status: 07.2 portable project intent, recovery and discovery verified locally.
 Management reads, atomic public setup storage, creation/recovery coordination, remote origin
 claims, migration reconciliation and guarded initial migration submission are verified locally.
-Complete local artifacts and current function metadata reads are verified locally.
+Complete local artifacts, current function metadata reads and atomic browser staging progress
+are verified locally.
 Complete function deployment, service configuration and first-owner coordination remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
@@ -222,6 +223,41 @@ The provider's compiled-bundle value remains opaque and is never compared with l
 SHA-256. This is a read prerequisite for later staging and reconciliation, not permission to
 replace functions or recover missing upload receipts by guessing versions. See the
 [reader evidence](../plans/migration/evidence/07.2-provisioning-function-reader.md).
+
+## Original function staging progress
+
+`hosted-provisioning-function-stage.ts` defines an initial deployment intent bound to the
+claimed original origin UUID/time, exact public setup/project identity, generated deployment
+UUID, requested time, complete artifact manifest and baseline function identities/versions.
+It requires a claimed creation build; later upgrades use a separate verified-backup/version
+protocol. Canonical manifest order prevents a harmless input reorder from changing the intent.
+Every supported service has a dispatch marker and an optional immutable receipt. All ten slots
+are required. Strict stored shapes exclude credentials, sources, diagnostics and reset fields.
+
+Dispatch must advance through an atomic store. Missing receipts after dispatch mean reconcile
+the original, not upload again. A receipt requires prior dispatch, the expected service/slug and
+any known gateway setting; existing function identity must remain the same and its version must
+advance. Duplicate identities are refused. Unknown optional metadata remains unknown. Conflicting
+attempts or receipts fail; stale prepared/dispatched progress cannot erase known outcomes.
+The complete receipt set is only a prerequisite for later remote verification and activation.
+
+`openProvisioningFunctionStageStore` uses a separate IndexedDB database, keyed by original
+origin UUID so a new deployment UUID cannot overwrite an uncertain original. Prepare, claim and
+observe operations check and mutate in one transaction; only that call's committed claim can
+reserve local dispatch. Loaded markers return no claim. Failed transactions do not publish
+success, while lost commit acknowledgments recover the committed original after reopening.
+The existing project store shares its bounded opening, transaction and cleanup implementation.
+Both factories recheck owner cancellation after the shared open resolves. The
+[transaction completion event](https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/complete_event)
+and explicit [strict durability hint](https://developer.mozilla.org/en-US/docs/Web/API/IDBDatabase/transaction)
+remain the browser boundary; a request-success event alone is insufficient.
+
+This journal contains public recovery evidence, not Management authority or a server lock.
+Browser profile eviction, a new device or an unrelated browser context cannot be treated as
+permission to repeat an upload. A protected remote deployment journal and current origin/build
+checks must coordinate cross-device claims before any staging transport is exposed. Missing
+provider receipts remain uncertain. See the
+[staging evidence](../plans/migration/evidence/07.2-provisioning-function-stage.md).
 
 ## Discovery and target verification
 

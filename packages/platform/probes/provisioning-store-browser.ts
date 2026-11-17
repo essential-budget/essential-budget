@@ -12,11 +12,11 @@ import type {
 import { createProvisioningProjectCoordinator } from "../src/provisioning-project-coordinator.js";
 
 export interface ProvisioningStoreFault {
-  mode: "none" | "abort-write" | "fail-write" | "lose-commit";
+  mode: "none" | "abort-write" | "fail-write" | "lose-commit" | "cancel-open";
   cancel(): void;
   durabilities: string[];
 }
-function wrapFactory(
+export function wrapFactory(
   factory: ArchiveIndexFactory,
   fault: ProvisioningStoreFault,
 ): ArchiveIndexFactory {
@@ -128,7 +128,10 @@ function wrapFactory(
           return request.onsuccess;
         },
         set onsuccess(value) {
-          request.onsuccess = value;
+          request.onsuccess = (event) => {
+            value?.(event);
+            if (fault.mode === "cancel-open") queueMicrotask(fault.cancel);
+          };
         },
         get onerror() {
           return request.onerror;

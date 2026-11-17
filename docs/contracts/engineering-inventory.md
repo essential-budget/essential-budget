@@ -1,5 +1,14 @@
 # Engineering inventory
 
+Initial function staging adds one pure module, two effect modules, a unit suite, a browser
+fixture and a browser suite. Inventory **2,380**; all **376 pure sources** meet per-file
+four-metric 100% across **5,573 units/345 files**. All **4,024 platform cases/237 files** and
+**46 Chromium/WebKit storage journeys** pass, along with fourteen uncached static/build tasks,
+twenty mutation smoke journeys and **70 artifacts**. The existing project store shares its
+bounded commit-confirmed database lifetime with the new journal; original storage format and
+API remain intact. No dependency, SQL, coverage exclusion or mounted UI change. See the
+[staging evidence](../plans/migration/evidence/07.2-provisioning-function-stage.md).
+
 Function observations add two pure modules, one bounded read effect and three suites. Inventory
 **2,374**; all **375 pure sources** meet per-file four-metric 100% across **5,553 units/344 files**.
 All **4,024 platform cases/237 files**, fourteen uncached static/build tasks, twenty mutation smoke

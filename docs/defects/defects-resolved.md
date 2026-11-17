@@ -1,5 +1,21 @@
 # Resolved defects
 
+## D2024: shared setup database opening publishes a retired store after an added await
+
+Extracting the shared IndexedDB lifetime introduces an outer await in both setup store factories.
+If owner cancellation runs after the database helper resolves but before that outer continuation,
+the factories return a store whose lifetime has already ended. Actual Chromium/WebKit probes
+reproduce all four project/function-store cases returning success with an aborted signal.
+Preserve `.local/provisioning-function-stage/open-cancellation-first.log` and its browser traces.
+Recheck the captured store lifetime after the outer await and reject cancellation before
+publishing the facade. Keep the original competing-tab and committed-recovery assertions.
+
+Resolution: both factories recheck the captured database lifetime immediately after their outer
+await and reject cancellation before publishing a store. All four unchanged opening controls now
+pass; the complete 46-journey Chromium/WebKit run preserves the existing project-creation and
+commit-recovery behavior. Final static/build, platform, smoke and artifact checks pass. Original
+failed logs and traces remain retained; no deadline or assertion changed.
+
 ## D2023: function observations reject null optional metadata supported by the provider client
 
 Current provider deployment-client compatibility handling accepts null gateway, import-map,

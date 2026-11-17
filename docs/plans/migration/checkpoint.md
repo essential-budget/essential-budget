@@ -1,5 +1,43 @@
 # Migration session checkpoint
 
+## 07.2 local function staging journal verified; protected remote claims next (2026-11-17)
+
+Based on `b13f4cc2`, branch `feature/schedule-timing`. The
+[staging evidence](evidence/07.2-provisioning-function-stage.md) records original-bound complete
+intents, monotonic dispatch/receipts and commit-confirmed browser storage. All 5,573 units/345
+files, 376 pure sources at per-file four-metric 100% (10,414/8,769/2,623/9,472), 4,024 platform
+cases/237 files, 46 Chromium/WebKit storage journeys, fourteen uncached static/build tasks,
+ten-service Edge build, twenty mutation smoke journeys and 70 artifacts pass. Inventory 2,380.
+Frontend 0.0.153, hosted 0202, local 0188 and backup content 3 unchanged. D2024 resolves with
+four original opening-cancellation failures retained in `.local/provisioning-function-stage/`.
+Next unused **D2025**.
+
+**Exact next action:** implement protected remote initial function deployment intent, claims and
+receipts. Recheck original origin UUID/time, exact creation claim/build and current migration
+history in the same database transaction as every mutation. Serialize competing owners through
+that durable original; browser profile loss or another computer must not create a replacement
+attempt. Add explicit remote-to-local progress recovery without granting a new dispatch from a
+loaded marker. Then implement fixed release-owned multipart upload and original receipt capture,
+complete-set reconciliation and verified activation. Preserve uncertain missing receipts and the
+provider's separate bundle/metadata effects. Do not guess versions or allow an expired local
+lease to authorize an external duplicate. Service settings/Vault and deliberate first-owner
+initialization follow; release packaging and guided SQL refusal remediation remain required.
+
+The current local journal is keyed by origin UUID and accepts only the exact first deployment
+intent. It records all ten artifact slots and baseline IDs/versions; receipts require prior
+dispatch and exact service/slug/known gateway agreement. Complete receipts are only a prerequisite,
+not runtime or activation evidence. The new `provisioning-database.ts` shares bounded native
+IndexedDB opening/transactions between project and function-stage stores. Both factories check
+cancellation again after the outer await; keep D2024's real-browser microtask controls intact.
+The original project database format/API are unchanged. No HTTP upload transport exists yet.
+
+Current provider contracts/revision and local evidence remain described in the preceding
+checkpoint. D600/D1833 and live bundle recovery/atomicity/fencing acceptance remain open; they do
+not block independent website/PWA implementation. No hosted credentials were loaded. Do not
+restart deferred desktop/GCP checks. Continue immediately and report full phase starts/completions;
+this checkpoint completes neither 07.2 nor Phase 07. Verify staged paths/hashes before a separate
+commit operation, preserving D2021's sequencing correction.
+
 ## 07.2 current function observations verified; durable staging progress next (2026-11-17)
 
 Based on `04d40d07`, branch `feature/schedule-timing`. The

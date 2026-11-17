@@ -1,0 +1,285 @@
+import { z } from "zod";
+import {
+  DomainError,
+  instantSchema,
+  uuidSchema,
+  versionSchema,
+} from "./primitives.js";
+import {
+  hostedFunctionCatalog,
+  hostedFunctionManifestSchema,
+  hostedFunctionServiceSchema,
+} from "./hosted-function-artifacts.js";
+import {
+  matchesProvisioningProject,
+  provisioningIntentSchema,
+  provisioningProjectIdentitySchema,
+} from "./hosted-provisioning-project.js";
+import {
+  provisioningMigrationOrigin,
+  provisioningOriginTarget,
+} from "./hosted-provisioning-origin.js";
+
+const functionIdSchema = z.string().min(1).max(256);
+const baselineSchema = z
+  .record(
+    hostedFunctionServiceSchema,
+    z
+      .strictObject({
+        id: functionIdSchema,
+        version: versionSchema,
+      })
+      .readonly()
+      .nullable(),
+  )
+  .readonly();
+const intentSchema = z
+  .strictObject({
+    deploymentId: uuidSchema,
+    requestedAt: instantSchema,
+    originId: uuidSchema,
+    originCreatedAt: instantSchema,
+    setup: provisioningIntentSchema,
+    project: provisioningProjectIdentitySchema,
+    manifest: hostedFunctionManifestSchema,
+    baseline: baselineSchema,
+  })
+  .refine((value) => matchesProvisioningProject(value.setup, value.project))
+  .readonly();
+export type ProvisioningFunctionStageIntent = z.infer<typeof intentSchema>;
+
+/** Public correlation only; the remote origin and deployment lock must be checked before writes. */
+export function parseProvisioningFunctionStageIntent(
+  input: unknown,
+): ProvisioningFunctionStageIntent {
+  const parsed = intentSchema.safeParse(input);
+  if (!parsed.success) throw new DomainError("invalid_input");
+  const ids = new Set<string>();
+  for (const { service } of hostedFunctionCatalog) {
+    const baseline = parsed.data.baseline[service];
+    if (baseline !== null) {
+      if (ids.has(baseline.id)) throw new DomainError("invalid_input");
+      ids.add(baseline.id);
+    }
+  }
+  return Object.freeze({
+    ...parsed.data,
+    manifest: Object.freeze({
+      format: 1,
+      functions: Object.freeze(
+        hostedFunctionCatalog.map(({ service }) =>
+          parsed.data.manifest.functions.find(
+            (entry) => entry.service === service,
+          )!,
+        ),
+      ),
+    }),
+  });
+}
+const creationSchema = z.strictObject({
+  deploymentId: uuidSchema,
+  requestedAt: instantSchema,
+  origin: z.unknown(),
+  record: z.unknown(),
+  manifest: hostedFunctionManifestSchema,
+  baseline: baselineSchema,
+});
+export function createProvisioningFunctionStageIntent(input: unknown) {
+  const checked = creationSchema.safeParse(input);
+  if (!checked.success) throw new DomainError("invalid_input");
+  const value = checked.data,
+    record = provisioningOriginTarget(value.record),
+    origin = provisioningMigrationOrigin(
+      value.origin,
+      record,
+      record.intent.buildId,
+    );
+  return parseProvisioningFunctionStageIntent({
+    deploymentId: value.deploymentId,
+    requestedAt: value.requestedAt,
+    originId: origin.originId,
+    originCreatedAt: origin.createdAt,
+    setup: record.intent,
+    project: record.project,
+    manifest: value.manifest,
+    baseline: value.baseline,
+  });
+}
+
+const receiptSchema = z
+  .strictObject({
+    service: hostedFunctionServiceSchema,
+    id: functionIdSchema,
+    version: versionSchema,
+    slug: z.string().regex(/^[A-Za-z][A-Za-z0-9_-]*$/),
+    createdAt: instantSchema.nullable(),
+    verifyJwt: z.boolean().nullable(),
+    entrypointPath: z.string().min(1).max(2048).nullable(),
+    importMap: z.boolean().nullable(),
+    importMapPath: z.string().min(1).max(2048).nullable(),
+    bundleSha256: z.string().min(1).max(256).nullable(),
+  })
+  .readonly();
+export type ProvisioningFunctionStageReceipt = z.infer<typeof receiptSchema>;
+export function parseProvisioningFunctionStageReceipt(
+  input: unknown,
+): ProvisioningFunctionStageReceipt {
+  const parsed = receiptSchema.safeParse(input);
+  if (!parsed.success) throw new DomainError("invalid_input");
+  return parsed.data;
+}
+const recordSchema = z
+  .strictObject({
+    format: z.literal(1),
+    intent: intentSchema,
+    stages: z
+      .record(
+        hostedFunctionServiceSchema,
+        z
+          .strictObject({
+            dispatched: z.boolean(),
+            receipt: receiptSchema.nullable(),
+          })
+          .readonly(),
+      )
+      .readonly(),
+  })
+  .readonly();
+export type ProvisioningFunctionStageRecord = z.infer<typeof recordSchema>;
+
+export function parseProvisioningFunctionStageRecord(
+  input: unknown,
+  expectedOriginId?: string,
+): ProvisioningFunctionStageRecord {
+  const parsed = recordSchema.safeParse(input);
+  if (!parsed.success) throw new DomainError("invalid_input");
+  const record = parsed.data,
+    intent = parseProvisioningFunctionStageIntent(record.intent);
+  if (expectedOriginId !== undefined && intent.originId !== expectedOriginId)
+    throw new DomainError("invalid_input");
+  const ids = new Set<string>();
+  for (const { service, slug, verifyJwt } of hostedFunctionCatalog) {
+    const { dispatched, receipt } = record.stages[service],
+      baseline = intent.baseline[service];
+    if (receipt === null) continue;
+    if (
+      !dispatched ||
+      receipt.service !== service ||
+      receipt.slug !== slug ||
+      (receipt.verifyJwt !== null && receipt.verifyJwt !== verifyJwt) ||
+      (baseline !== null &&
+        (receipt.id !== baseline.id || receipt.version <= baseline.version)) ||
+      ids.has(receipt.id)
+    )
+      throw new DomainError("invalid_input");
+    ids.add(receipt.id);
+  }
+  return Object.freeze({ ...record, intent });
+}
+
+/** One initial deployment per original; no token, source, error text or retry-reset field is persisted. */
+export function prepareProvisioningFunctionStage(input: unknown) {
+  const intent = parseProvisioningFunctionStageIntent(input);
+  return parseProvisioningFunctionStageRecord({
+    format: 1,
+    intent,
+    stages: Object.fromEntries(
+      hostedFunctionCatalog.map(({ service }) => [
+        service,
+        { dispatched: false, receipt: null },
+      ]),
+    ),
+  });
+}
+
+/** This transition must commit in an atomic store before its single dispatch permit is returned. */
+export function markProvisioningFunctionStageDispatched(
+  input: unknown,
+  serviceInput: unknown,
+) {
+  const record = parseProvisioningFunctionStageRecord(input),
+    service = hostedFunctionServiceSchema.parse(serviceInput);
+  if (record.stages[service].dispatched)
+    throw new DomainError("duplicate_request_mismatch");
+  return parseProvisioningFunctionStageRecord({
+    ...record,
+    stages: {
+      ...record.stages,
+      [service]: { dispatched: true, receipt: null },
+    },
+  });
+}
+
+export function mergeProvisioningFunctionStages(
+  leftInput: unknown,
+  rightInput: unknown,
+) {
+  const left = parseProvisioningFunctionStageRecord(leftInput),
+    right = parseProvisioningFunctionStageRecord(rightInput);
+  if (JSON.stringify(left.intent) !== JSON.stringify(right.intent))
+    throw new DomainError("duplicate_request_mismatch");
+  const stages = Object.fromEntries(
+    hostedFunctionCatalog.map(({ service }) => {
+      const a = left.stages[service],
+        b = right.stages[service];
+      if (
+        a.receipt !== null &&
+        b.receipt !== null &&
+        JSON.stringify(a.receipt) !== JSON.stringify(b.receipt)
+      )
+        throw new DomainError("duplicate_request_mismatch");
+      return [
+        service,
+        {
+          dispatched: a.dispatched || b.dispatched,
+          receipt: a.receipt ?? b.receipt,
+        },
+      ];
+    }),
+  );
+  return parseProvisioningFunctionStageRecord({ ...left, stages });
+}
+
+/** Only a validated response from the claimed original upload can supply this receipt. */
+export function observeProvisioningFunctionStage(
+  input: unknown,
+  receiptInput: unknown,
+) {
+  const record = parseProvisioningFunctionStageRecord(input),
+    receipt = parseProvisioningFunctionStageReceipt(receiptInput);
+  if (!record.stages[receipt.service].dispatched)
+    throw new DomainError("duplicate_request_mismatch");
+  const observation = parseProvisioningFunctionStageRecord({
+    ...record,
+    stages: {
+      ...record.stages,
+      [receipt.service]: { dispatched: true, receipt },
+    },
+  });
+  return mergeProvisioningFunctionStages(record, observation);
+}
+
+export function provisioningFunctionStageAction(
+  input: unknown,
+  serviceInput: unknown,
+) {
+  const record = parseProvisioningFunctionStageRecord(input),
+    service = hostedFunctionServiceSchema.parse(serviceInput);
+  const stage = record.stages[service];
+  if (stage.receipt !== null) return "verify-staged" as const;
+  return stage.dispatched
+    ? ("reconcile-original" as const)
+    : ("claim-upload" as const);
+}
+
+/** Complete receipts are a prerequisite for later remote checks, never proof of activation. */
+export function completeProvisioningFunctionStageReceipts(input: unknown) {
+  const record = parseProvisioningFunctionStageRecord(input);
+  return Object.freeze(
+    hostedFunctionCatalog.map(({ service }) => {
+      const receipt = record.stages[service].receipt;
+      if (receipt === null) throw new DomainError("recovery_required");
+      return receipt;
+    }),
+  );
+}

@@ -472,3 +472,5 @@ export * from "./database-migration-sql.js";
 export * from "./hosted-function-artifacts.js";
 
 export * from "./hosted-provisioning-functions.js";
+
+export * from "./hosted-provisioning-function-stage.js";

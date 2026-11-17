@@ -9494,5 +9494,29 @@
   "packages/platform/tests/provisioning-function-reader.integration.test.ts": {
     "kind": "test",
     "reason": "Bounded function observations, captured inputs, refusal and cancellation controls."
+  },
+  "packages/core/src/hosted-provisioning-function-stage.ts": {
+    "kind": "pure",
+    "reason": "Original-bound nonsecret initial function staging intents, monotonic dispatch/receipts and complete-set recovery decisions."
+  },
+  "packages/core/tests/hosted-provisioning-function-stage.unit.test.ts": {
+    "kind": "test",
+    "reason": "Staging intent correlation, immutable receipts, stale progress, conflicting originals and complete-set prerequisite controls."
+  },
+  "packages/platform/src/provisioning-database.ts": {
+    "kind": "effect",
+    "reason": "Shared bounded native IndexedDB setup lifetime and commit-confirmed transaction execution."
+  },
+  "packages/platform/src/provisioning-function-stage-store.ts": {
+    "kind": "effect",
+    "reason": "Atomic browser staging claims and original receipt retention without credentials or retry reset."
+  },
+  "packages/platform/probes/provisioning-function-stage-browser.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic actual-IndexedDB staging storage access and controlled failure timing."
+  },
+  "scripts/browser/provisioning-function-stage.spec.ts": {
+    "kind": "test",
+    "reason": "Chromium/WebKit competing claims, crash recovery, lost acknowledgments and corrupt staging state controls."
   }
 }

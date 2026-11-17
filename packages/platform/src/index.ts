@@ -1210,3 +1210,8 @@ export {
   createProvisioningFunctionReader,
   type ProvisioningFunctionReader,
 } from "./provisioning-function-reader.js";
+
+export {
+  openProvisioningFunctionStageStore,
+  type ProvisioningFunctionStageStore,
+} from "./provisioning-function-stage-store.js";
