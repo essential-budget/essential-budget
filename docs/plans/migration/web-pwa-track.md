@@ -1,5 +1,15 @@
 # Website and PWA execution track
 
+The [portable provisioning contract](evidence/07.2-provisioning-project-contract.md) starts
+**07.2** with immutable public intent, exact project identity, monotonic original recovery
+and complete paginated discovery. All **5,344 units/333 files**, **360 pure sources** at
+per-file four-metric 100%, fourteen uncached static/build tasks, twenty mutation smoke
+journeys and **69 artifacts** pass. Inventory **2,327**; versions **0.0.153 / 0202 / 0188**,
+backup content 3 unchanged. D2004 resolves with its original regression retained. D600
+is rechecked credential-free and remains open. Continue structured Management effects,
+durable dispatch ownership and the remaining provisioning coordinator. This dependency
+does not complete 07.2, establish browser bootstrap or advance full R1/R33 acceptance.
+
 The [retained email settings controls](evidence/07.1-instance-email-configuration-controls.md) now
 configure Resend/SMTP, replace credentials, disable delivery and recover original saves in English
 and Spanish. All **322 components/38 files**, **12 new Chromium/WebKit configuration journeys**,

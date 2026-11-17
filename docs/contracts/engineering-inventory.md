@@ -1,5 +1,11 @@
 # Engineering inventory
 
+Portable provisioning adds three pure modules and two unit suites, bringing classified
+source to **2,327**. All **360 pure sources** pass per-file four-metric 100% across
+**5,344 units/333 files**. No dependency or measurement exclusion is added. Explicit
+core exports expose project intent, public recovery and complete discovery. See the
+[provisioning evidence](../plans/migration/evidence/07.2-provisioning-project-contract.md).
+
 The retained email settings add four UI effect sources and one component test, for **2,322** classified
 files. Shared modal form association, scoped ownership and native input validation are exercised by
 322 components, 12 configuration browsers, 24 existing email browsers and six shared-dialog browsers.

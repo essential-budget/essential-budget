@@ -1,5 +1,23 @@
 # Resolved defects
 
+## D2004: project discovery accepts an impossible saved continuation cursor
+
+Found 2026-11-16 during 07.2 contract review. A completed discovery collection with
+`nextOffset` incorrectly set to its total count is accepted when an empty next
+page repairs the result. The saved-state boundary checks scalar shapes but omits
+cursor/count consistency. A focused regression fails before correction (22 pass,
+one fails); preserve `.local/provisioning-contract/cursor-regression-first.log`.
+The same boundary must reject an empty collection claiming an unfinished cursor.
+Add intrinsic complete/partial progress invariants, preserve page correlation and
+verify the unchanged regression plus complete pure coverage before closing.
+
+Resolved: discovery state now requires a complete collection to have no continuation,
+and an unfinished collection to have a positive cursor equal to its received length
+strictly below the total. Impossible states are rejected before another page is read.
+The unchanged regression passes with the complete 5,344-unit suite and all 360 pure
+files at per-file four-metric 100%. A 201-project traversal also confirms the API
+page size does not become a resource quota. Original failure evidence is retained.
+
 ## D2003: Reloaded settings can disappear during invitation-list refresh
 
 The first Chromium configuration journey saves an uncertain original, reloads and clicks Email settings, but its dialog disappears while the invitation list remains available. Other configuration/provider journeys pass. The new panel is mounted only while the independent invitation reader is ready; its loading state can unmount the settings lifetime. Preserve `browser-first.log`, the original browser trace and panel sources under `.local/instance-email-configuration-controls/`. Add a controlled pending invitation-refresh regression before changing that ownership. Keep current administrator retirement authoritative; do not relax browser assertions or insert waits to conceal the lost click.

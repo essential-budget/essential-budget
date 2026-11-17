@@ -1,0 +1,94 @@
+# Hosted provisioning
+
+Status: 07.2 portable project intent, recovery and discovery verified locally. Transport, durable dispatch ownership, readiness, migrations, complete
+function deployment, service configuration and first-owner coordination remain pending.
+The [phase plan](../plans/migration/07-groups.md) and
+[website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
+
+## Project creation and recovery
+
+`packages/core/src/hosted-provisioning-project.ts` defines an immutable public setup
+intent: generated run UUID, selected organization slug, discovered region code,
+display group name, explicit request time and build fingerprint. Internal project
+names include the run UUID so a lost response can be searched without asking the
+user to enter an identifier. The marker is correlation information, not authority.
+
+The public recovery record contains the exact intent, a dispatch marker and an
+optional observed project identity. No token, database password, project secret key,
+credential digest or provider configuration belongs in this record. The record and
+its nested values are detached and frozen. Strict shapes reject extra fields.
+Project responses project only reference, organization, name, region, normalized
+creation time and status; unrelated response fields never enter recovery state.
+
+The forthcoming platform coordinator must atomically claim and persist dispatch
+before sending project creation. A single loaded `dispatched` record permits only
+original discovery or verification. Cancellation, an absent list result, timeout,
+expired credentials and a lost response cannot reset that marker or authorize a
+second creation request. Competing sessions must share durable claim ownership.
+Public record helpers alone do not provide cross-session exclusion.
+
+Merging progress preserves an observed original through stale prepared/dispatched
+records. Conflicting setup intent or project identity is refused. A known project
+cannot silently become another reference or creation identity. Historical progress
+is not evidence of current access, project health or completed setup.
+
+## Discovery and target verification
+
+Organization project pages validate their requested offset and limit, exact counts,
+unique project references and progress through every page. The API's maximum of
+100 items is a page size, not an application project quota. A changed count,
+duplicate reference, incomplete page or foreign organization fails the traversal.
+API offset pagination does not establish a transactional snapshot: equal-count
+concurrent changes can still occur. Discovery supplies candidates only.
+
+Only a complete collection may yield a candidate. A matching name in multiple
+projects is ambiguous. A branch, removed project or wrong region is refused.
+Absence means not observed; it never means the original creation did not occur.
+A unique candidate still requires a direct project read and an independent check
+of current Management authority and creation ownership before any privileged write.
+Do not adopt an existing project or migrate its data based on a name match.
+
+## Refreshed service contracts
+
+The public Management OpenAPI snapshot was retrieved on 2026-11-17 UTC
+(2026-11-16 local planning date), SHA-256
+`a6f60730993a7b13fd65d44f3001a7781e223865a12e5bce0685454e048db577`.
+It describes 116 paths. The raw snapshot and credential-free preflight observations
+are local evidence in `.local/provisioning-contract/`.
+
+The current project API uses `ref` and `organization_slug`; their deprecated ID
+aliases do not substitute for those fields. Creation selects `region_selection`
+using a discovered code and omits `desired_instance_size` to avoid requesting a
+larger instance. Organization plan and explicit cost consent remain coordinator
+preconditions; omission of instance size alone is not proof of free usage.
+No project-creation idempotency key is documented. See the
+[current OpenAPI contract](https://api.supabase.com/api/v1-json) and
+[project creation reference](https://supabase.com/docs/reference/api/v1-create-a-project).
+
+Migration submission's `Idempotency-Key` tracks migration history; it must not be
+treated as a guarantee that SQL executes once. The earlier
+[hosted preflight](../plans/migration/evidence/00.3-hosted-preflight.md) measured
+repeat SQL execution with one history row. Resume must verify the application's
+build-owned migration ledger and schema invariants before retrying. The
+[migration reference](https://supabase.com/docs/reference/api/v1-apply-a-migration)
+does not replace that observed behavior. Existing data still requires a fresh
+verified backup before migration.
+
+The first owner follows the [identity bootstrap contract](identity-bootstrap.md):
+disable public signup and verify it, deliberately create the intended Auth account,
+then use the protected one-time owner transaction. An observed project is not a
+working group until runtime, version, ownership and ordinary sign-in checks pass.
+
+## Outstanding runtime boundary
+
+D600 remains open: the Management API preflight does not allow the static app's
+origin. Credential-free checks were repeated during this increment, with the
+Supabase website origin as a positive control. No authenticated service access or
+project mutation was performed. Portable contracts and local effects can proceed;
+they do not establish a deployable browser setup path. No application server,
+unapproved credential proxy or desktop prerequisite is introduced.
+
+Protected credential storage, production composition, complete function-set
+activation, upgrade fencing, cancellation, first-owner setup and actual managed
+acceptance remain explicit subsequent work. Native storage and desktop validation
+stay deferred while the website/PWA track proceeds.

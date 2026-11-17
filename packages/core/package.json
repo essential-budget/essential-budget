@@ -475,6 +475,18 @@
     "./instance-email-configuration-recovery": {
       "types": "./dist/instance-email-configuration-recovery.d.ts",
       "default": "./dist/instance-email-configuration-recovery.js"
+    },
+    "./hosted-provisioning-project": {
+      "types": "./dist/hosted-provisioning-project.d.ts",
+      "default": "./dist/hosted-provisioning-project.js"
+    },
+    "./hosted-provisioning-recovery": {
+      "types": "./dist/hosted-provisioning-recovery.d.ts",
+      "default": "./dist/hosted-provisioning-recovery.js"
+    },
+    "./hosted-provisioning-discovery": {
+      "types": "./dist/hosted-provisioning-discovery.d.ts",
+      "default": "./dist/hosted-provisioning-discovery.js"
     }
   },
   "scripts": {

@@ -1071,6 +1071,14 @@ claim direct browser provisioning works, reintroduce a desktop prerequisite,
 forward tokens through an unapproved proxy, or add an application server silently.
 Continue independent web/PWA work while preparing a concrete setup solution.
 
+07.2 follow-up (2026-11-16): A new credential-free OPTIONS check still returns
+204 without Access-Control-Allow-Origin for `https://budget.example.test` and
+`http://127.0.0.1:4173`. The `https://supabase.com` positive control is explicitly
+allowed. Preserve `.local/provisioning-contract/management-cors-preflight.json`.
+The current public OpenAPI snapshot and metadata are saved alongside it. No
+authenticated request, project creation or deployment was performed. Portable
+recovery contracts and local effects continue while browser bootstrap remains open.
+
 ## D579: overlapping library builds leave the first dispatcher bundle failure unexplained
 
 The first dispatcher verification launches two task graphs that both rebuild the

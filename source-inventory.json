@@ -9286,5 +9286,25 @@
   "apps/web/tests/group-email-settings.component.test.tsx": {
     "kind": "test",
     "reason": "Configuration controls exercise reviewed writes, original recovery, storage refusal, exact credentials and administrator retirement."
+  },
+  "packages/core/src/hosted-provisioning-project.ts": {
+    "kind": "pure",
+    "reason": "Portable provisioning identity, public recovery or complete project discovery validation and deterministic decisions"
+  },
+  "packages/core/src/hosted-provisioning-recovery.ts": {
+    "kind": "pure",
+    "reason": "Portable provisioning identity, public recovery or complete project discovery validation and deterministic decisions"
+  },
+  "packages/core/src/hosted-provisioning-discovery.ts": {
+    "kind": "pure",
+    "reason": "Portable provisioning identity, public recovery or complete project discovery validation and deterministic decisions"
+  },
+  "packages/core/tests/hosted-provisioning-project.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction provisioning contract, uncertain recovery, malformed input and immutable discovery controls"
+  },
+  "packages/core/tests/hosted-provisioning-discovery.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction provisioning contract, uncertain recovery, malformed input and immutable discovery controls"
   }
 }

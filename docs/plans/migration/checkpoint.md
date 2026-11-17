@@ -1,5 +1,35 @@
 # Migration session checkpoint
 
+## 07.2 portable project contracts verified; Management effects next (2026-11-16)
+
+Based on `b18bfeb5`, branch `feature/schedule-timing`. The
+[provisioning evidence](evidence/07.2-provisioning-project-contract.md) records public
+intent, exact identity, persistent dispatch semantics, monotonic recovery and complete
+organization-project discovery. D2004 resolves with the original cursor regression
+preserved. D600's new credential-free HTTP observation remains open.
+
+All 5,344 units/333 files, 360 pure sources at per-file four-metric 100%
+(10,021/8,523/2,538/9,112), fourteen uncached static/build tasks, Edge build,
+twenty mutation smoke journeys and 69 artifacts pass. Inventory 2,327;
+frontend 0.0.153, hosted 0202, local 0188 and backup content 3 unchanged.
+Logs, current public OpenAPI snapshot, preflight and source/coverage bindings:
+`.local/provisioning-contract/`. Next unused defect **D2005**.
+
+**Exact next action:** implement structured Management request/response policies and
+bounded transient HTTP effects, then durable atomic dispatch ownership. Reuse existing
+credential validation, interruptible requests and bounded-body helpers. Preserve exact
+organization/project scope, refuse redirects, sanitize transport errors and distinguish
+read failures from uncertain writes. No implicit retry of project creation. Persist no
+credentials in public progress; original absence never permits a second POST.
+
+Then compose readiness, build-owned migration reconciliation, complete function-set
+activation, service settings/Vault and deliberate first-owner setup. A candidate name
+match is not creation ownership or current Management authority. Check the exact target
+before privileged effects. Keep D600/D1833 and managed acceptance explicit. No proxy,
+application server or desktop prerequisite is authorized by these contracts. Native
+storage remains deferred. 07.2 remains active; report each phase start/completion and
+continue website/PWA work through gates, commits and compaction.
+
 ## 07.1 retained email settings verified; portable provisioning next (2026-11-16)
 
 Based on `c4e02963`, branch `feature/schedule-timing`. The

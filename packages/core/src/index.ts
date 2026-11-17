@@ -457,3 +457,6 @@ export {
   type InstanceEmailConfigurationRecoveryScope,
   type InstanceEmailConfigurationRecord,
 } from "./instance-email-configuration-recovery.js";
+export * from "./hosted-provisioning-project.js";
+export * from "./hosted-provisioning-recovery.js";
+export * from "./hosted-provisioning-discovery.js";
