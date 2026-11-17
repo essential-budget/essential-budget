@@ -9254,5 +9254,17 @@
   "packages/platform/tests/instance-email-configuration-journal.integration.test.ts": {
     "kind": "test",
     "reason": "Public configuration journal persistence, corruption, ownership and storage refusal controls."
+  },
+  "packages/platform/src/instance-email-configuration-session.ts": {
+    "kind": "effect",
+    "reason": "Scoped configuration mutation, current reads, original recovery and lifecycle ownership; integration controls."
+  },
+  "packages/platform/tests/instance-email-configuration-session.integration.test.ts": {
+    "kind": "test",
+    "reason": "Configuration state ownership, public persistence, original recovery, current status and retirement controls."
+  },
+  "packages/platform/tests/browser-instance-email-configuration.integration.test.ts": {
+    "kind": "test",
+    "reason": "Lazy configuration composition, bootstrap role changes, sign-out and shared administrator lifetime controls."
   }
 }

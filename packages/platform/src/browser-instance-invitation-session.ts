@@ -14,6 +14,9 @@ import { instanceInvitationEmailChoiceSchema } from "@essential-budget/core/inst
 import { createHostedInstanceInvitationEmail } from "./hosted-instance-invitation-email.js";
 import { createBrowserInstanceInvitationEmailJournal } from "./instance-invitation-email-journal.js";
 import { createInstanceInvitationEmailSession } from "./instance-invitation-email-session.js";
+import { createHostedInstanceEmailConfiguration } from "./hosted-instance-email-configuration.js";
+import { createBrowserInstanceEmailConfigurationJournal } from "./instance-email-configuration-journal.js";
+import { createInstanceEmailConfigurationSession } from "./instance-email-configuration-session.js";
 import type { DataAdapter } from "./data-adapter.js";
 import type { ReadBatches } from "./read-batches.js";
 import { createInstanceInvitationSession } from "./instance-invitation-session.js";
@@ -83,6 +86,31 @@ export function createBrowserInstanceInvitationSession(input: {
         invalidated: retire,
       })
     : undefined;
+  const emailSettings = emailConfiguration
+    ? createInstanceEmailConfigurationSession({
+        scope: {
+          projectReference: input.projectReference,
+          instanceId: context.instanceId,
+          actorId: context.userId,
+        },
+        lifetime: lifetime.signal,
+        journal: createBrowserInstanceEmailConfigurationJournal(input.storage, {
+          projectReference: input.projectReference,
+          instanceId: context.instanceId,
+          actorId: context.userId,
+        }),
+        transport: createHostedInstanceEmailConfiguration({
+          connection: emailConfiguration.connection,
+          context,
+          sessionId: emailConfiguration.sessionId,
+          lifetime: lifetime.signal,
+          credentials: emailConfiguration.credentials.bind(emailConfiguration),
+          fetch: emailConfiguration.fetch.bind(emailConfiguration),
+        }),
+        readBatches: input.readBatches,
+        invalidated: retire,
+      })
+    : undefined;
   const now = emailConfiguration?.now.bind(emailConfiguration);
   const owner = createInstanceInvitationSession({
     context,
@@ -118,6 +146,7 @@ export function createBrowserInstanceInvitationSession(input: {
     stop();
     lifetime.abort();
     email?.dispose();
+    emailSettings?.dispose();
     owner.dispose();
   }
   parent.addEventListener("abort", dispose, { once: true });
@@ -128,6 +157,7 @@ export function createBrowserInstanceInvitationSession(input: {
     recover() {
       const result = owner.recover();
       email?.recover();
+      emailSettings?.recover();
       return result;
     },
     ...(email && now
@@ -186,6 +216,7 @@ export function createBrowserInstanceInvitationSession(input: {
           }),
         }
       : {}),
+    ...(emailSettings ? { emailConfiguration: emailSettings } : {}),
     issue: owner.issue,
     revoke: owner.revoke,
     retry: owner.retry,
@@ -212,6 +243,7 @@ export function createBrowserInstanceInvitationSession(input: {
       if (closed) return;
       observed = false;
       email?.close();
+      emailSettings?.close();
       owner.close();
     },
     dispose,

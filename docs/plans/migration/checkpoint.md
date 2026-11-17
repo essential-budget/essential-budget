@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## 07.1 scoped configuration owner verified; retained controls next (2026-11-16)
+
+Based on `904b7705`, branch `feature/schedule-timing`. The
+[state evidence](evidence/07.1-instance-email-configuration-state.md) binds current reviewed versions,
+fresh UUIDs, persistence before dispatch, exact original reads, monotonic current-version observation,
+late-read retirement, receipt-save recovery and lazy `owner.emailConfiguration` composition. Shared
+administration retires on role loss while ordinary membership remains. No configuration form is mounted.
+
+All 30 composed SQL cases, 5,274 units/331 files, 357 pure sources at per-file four-metric 100%
+(9,933/8,444/2,522/9,032), 3,919 platform cases/231 files, 307 components/37 files, six focused native
+browser journeys, fourteen uncached static/build tasks, twenty mutation smoke journeys and 69 artifacts
+pass. Inventory 2,317; frontend 0.0.152, hosted 0202, local 0188, backup content 3 unchanged. D1999
+resolves with original failures retained. D1914/D1971/D1989 remain open; next unused D2000. Logs/bindings:
+`.local/instance-email-configuration-state/`. Managed services, broader unchanged SQL, remaining feature
+browsers, deployment and desktop were not rerun. No whole acceptance row advances.
+
+**Exact next action:** implement retained bilingual configuration controls. Read
+`.local/instance-email-configuration-controls/next.md` for inspected UI boundaries and remaining
+investigation. Use StandardModalLayout and the selected owner/connection/appOrigin lifetime. Lazy
+settings open recovers public originals and refreshes current status. Close only configuration view
+when dismissing settings; route/sign-out/role loss closes shared administration. Keep copied invitation
+material available. Include configuration work in peer-action busy gating and advance the frontend
+once for mounted changes.
+
+Expose current none/deployment/instance/disabled status separately from historical saves. Provide
+explicit configure/replace and disable confirmation, current refresh, original read and local receipt
+persistence retry. No test message is implicit. Use shared SMTP/Resend validation and exact credentials;
+prefill only public connection/context values, never show manual UUID/project keys. Credentials are
+blank when opening/replacing and cleared on settled attempts, close and scope loss. Require a fresh
+request UUID and current reviewed version for every new decision; uncertain and absent originals
+cannot authorize an old-ID resend. Avoid stale callbacks clearing a newer form.
+
+Add English/Spanish component and actual Chromium/WebKit controls through the protected handler/SQL
+fixture, including no provider send on configuration, later explicit delivery with saved settings,
+disable without fallback, reload recovery, secret-free browser storage, narrow layouts and keyboard
+use. Revisit D1989 causally; keep its immediate-reopen assertion and original diagnostic intact.
+Continue website/PWA through passing gates, commits and compaction. Managed validation, native
+provisioning, GCP and desktop remain nonblocking.
+
 ## 07.1 configuration client boundary verified; scoped state next (2026-11-16)
 
 Based on `bccb03f1`, branch `feature/schedule-timing`. The

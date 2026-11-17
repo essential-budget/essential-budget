@@ -1,5 +1,27 @@
 # Resolved defects
 
+## D1999: In-flight configuration status can restore an older version after a committed write
+
+Review of the new scoped state finds that receipt handling invalidates current settings only when a
+nonnull current snapshot is older. A pending status read has already cleared that snapshot to null,
+so it can survive the write receipt and later publish a pre-write version. Preserve
+`session-before-current-fence.ts` under `.local/instance-email-configuration-state/`. Add a controlled
+pending-write/pending-status regression before correcting receipt invalidation and the monotonic
+observed-version floor. Older historical receipts must still preserve a newer current snapshot.
+Do not relax lifecycle assertions or infer current settings directly from a receipt.
+
+D1999 reproduction: The controlled rerun passes the original 19 cases and fails both added regressions.
+The in-flight read publishes version zero after the write receipt, and a subsequent current read also
+accepts version zero. Preserve `session-race-first.log`. Track the highest observed version within the
+view, invalidate pending older reads when that floor advances, and recover the floor from stored
+receipts. Closing clears the view; reopening can reestablish its floor from public originals.
+
+Resolution: The observed version floor now advances from current status and exact public receipts,
+retires older pending reads, rejects lower versions and restores its floor from recovered originals.
+The original two failing controls pass alongside all 75 focused composition controls, 30 SQL cases,
+3,919 platform cases and remaining recorded gates. Older receipts still preserve a newer current
+snapshot. Evidence: `.local/instance-email-configuration-state/`.
+
 ## D1998: New client fixtures assume Error messages and a newer Promise type baseline
 
 After the package export correction, all 40 transport controls and ten journal controls pass; seven

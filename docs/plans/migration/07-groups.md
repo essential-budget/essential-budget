@@ -1,5 +1,15 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [scoped configuration owner](evidence/07.1-instance-email-configuration-state.md) now requires
+fresh reviewed writes, preserves public original recovery, fences stale status and joins the selected
+administrator lifetime. All **30 composed SQL cases**, **5,274 units/331 files**, **3,919 platform
+cases/231 files**, **307 components/37 files**, six focused Chromium/WebKit journeys, fourteen uncached
+static/build tasks, twenty mutation smoke journeys and **69 artifacts** pass. All **357 pure sources**
+remain at per-file four-metric 100%. Inventory **2,317**; versions **0.0.152 / 0202 / 0188**, backup
+content 3 unchanged. D1999 resolves with its two original ordering failures preserved. Retained
+bilingual configuration controls are next; D1989 remains assigned to the email panel lifecycle.
+No configuration form, hosted deployment or complete acceptance row is claimed. Continue immediately.
+
 The [configuration client boundary](evidence/07.1-instance-email-configuration-client.md) now binds
 transient authenticated writes, separate current status, exact original reads and durable public-only
 records. All **28 composed SQL cases**, **5,274 units/331 files**, **3,888 platform cases/229 files**,

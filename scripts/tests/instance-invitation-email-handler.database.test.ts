@@ -7,6 +7,7 @@ import { createInstanceEmailConfigurationHandler } from "../../packages/platform
 import { instanceEmailConfigurationIntent } from "../../packages/core/src/instance-email-configuration.js";
 import { instanceInvitationTokenDigest } from "../../packages/platform/src/instance-invitation-digest.js";
 import { instanceInvitationEmailReceiptSchema } from "../../packages/core/src/instance-invitation-email.js";
+import { createInstanceEmailConfigurationSession } from "../../packages/platform/src/instance-email-configuration-session.js";
 import { createHostedInstanceEmailConfiguration } from "../../packages/platform/src/hosted-instance-email-configuration.js";
 import { createBrowserInstanceEmailConfigurationJournal } from "../../packages/platform/src/instance-email-configuration-journal.js";
 import { createHostedInstanceInvitationEmail } from "../../packages/platform/src/hosted-instance-invitation-email.js";
@@ -770,6 +771,14 @@ describe("invitation email handler with real reservation transactions", () => {
       transport,
       reopen,
       journal: reopen(),
+      reopenOwner: () =>
+        createInstanceEmailConfigurationSession({
+          scope,
+          lifetime: lifetime.signal,
+          journal: reopen(),
+          transport,
+          invalidated() {},
+        }),
       scope,
       lifetime,
       options: {
@@ -888,6 +897,96 @@ describe("invitation email handler with real reservation transactions", () => {
       ).toBe(1);
       expect(h.sends()).toBe(0);
     } finally {
+      b.lifetime.abort();
+    }
+  });
+  it("configuration state reopens a lost committed original and requires a fresh credential decision", async () => {
+    const h = setup({ deployment: false, lose: "configuration" }),
+      b = await configurationBrowser(h),
+      first = b.reopenOwner();
+    let restored: ReturnType<typeof b.reopenOwner> | undefined;
+    try {
+      await first.refresh();
+      await expect(first.write(configure)).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+      });
+      first.dispose();
+      restored = b.reopenOwner();
+      restored.recover();
+      expect(await restored.checkOriginal(configure.requestId)).toMatchObject({
+        version: 1,
+      });
+      expect(restored.getSnapshot().configuration).toBeNull();
+      await restored.refresh();
+      expect(restored.getSnapshot().configuration?.version).toBe(1);
+      const replacement = {
+        ...configure,
+        expectedVersion: 1,
+        configuration: {
+          ...configure.configuration,
+          provider: {
+            ...configure.configuration.provider,
+            apiKey: "re_replacement",
+          },
+        },
+      };
+      await expect(restored.write(replacement)).rejects.toMatchObject({
+        code: "duplicate_request_mismatch",
+      });
+      expect(
+        await restored.write({ ...replacement, requestId: id(2813) }),
+      ).toMatchObject({ version: 2 });
+      expect(restored.getSnapshot().configuration).toBeNull();
+      await restored.refresh();
+      expect(restored.getSnapshot().configuration?.version).toBe(2);
+      expect(
+        await query(
+          "(SELECT count(*) FROM eb_private.instance_email_configuration_receipts)",
+        ),
+      ).toBe(2);
+      expect(await query("(SELECT count(*) FROM vault.secrets)")).toBe(1);
+      expect(h.sends()).toBe(0);
+      for (const raw of b.values.values())
+        expect(raw).not.toMatch(
+          /apiKey|re_synthetic|re_replacement|credentialDigest/,
+        );
+      expect(JSON.stringify(restored.getSnapshot())).not.toMatch(
+        /apiKey|re_synthetic|re_replacement|credentialDigest/,
+      );
+    } finally {
+      first.dispose();
+      restored?.dispose();
+      b.lifetime.abort();
+    }
+  });
+  it("configuration state cannot resend an absent original but permits a fresh reviewed request", async () => {
+    const h = setup({ deployment: false }),
+      b = await configurationBrowser(h),
+      owner = b.reopenOwner();
+    try {
+      b.journal.put(instanceEmailConfigurationIntent(configure));
+      owner.recover();
+      expect(await owner.checkOriginal(configure.requestId)).toBeNull();
+      await owner.refresh();
+      await expect(owner.write(configure)).rejects.toMatchObject({
+        code: "duplicate_request_mismatch",
+      });
+      expect(
+        await query(
+          "(SELECT count(*) FROM eb_private.instance_email_configuration_receipts)",
+        ),
+      ).toBe(0);
+      expect(
+        await owner.write({ ...configure, requestId: id(2814) }),
+      ).toMatchObject({ version: 1 });
+      expect(
+        await query(
+          "(SELECT count(*) FROM eb_private.instance_email_configuration_receipts)",
+        ),
+      ).toBe(1);
+      expect(h.sends()).toBe(0);
+    } finally {
+      owner.dispose();
       b.lifetime.abort();
     }
   });

@@ -1,9 +1,9 @@
 # Guided optional email configuration
 
-Status: portable contracts, protected SQL/handlers and the authenticated transport/public journal
-are implemented locally. The [client evidence](../plans/migration/evidence/07.1-instance-email-configuration-client.md)
-records current verification. Scoped configuration state, administrator composition and retained guided
-controls remain next. No hosted deployment or additional email flow is enabled here.
+Status: portable contracts, protected SQL/handlers, authenticated transport/public journal and scoped
+administrator ownership are implemented locally. The [state evidence](../plans/migration/evidence/07.1-instance-email-configuration-state.md)
+records current verification. Retained guided controls remain next. No hosted deployment or additional
+email flow is enabled here.
 
 ## Existing provider behavior
 
@@ -115,9 +115,14 @@ The authenticated transport captures selected connection/user/session ownership,
 input before credential acquisition, and validates no-store responses at the selected endpoint. Writes
 are bounded at 32 KiB and public replies at 16 KiB. Interrupted dispatched writes remain unknown;
 status and original reads never dispatch replacements. The public journal preserves an original
-after a failed receipt save. Scoped ownership must persist intent before dispatch and require a fresh
-UUID for every new credential decision, because public intent cannot prove credential equality.
-Next add the existing platform mutation lifecycle, private transient ownership, bilingual retained
+after a failed receipt save. Scoped ownership persists intent before dispatch and requires a fresh
+UUID and current reviewed version for every new credential decision, because public intent cannot
+prove credential equality. Known IDs permit original reads only. The view retains its highest observed
+version and rejects stale current replies, while older historical receipts preserve newer settings.
+Failed receipt persistence can be retried locally without dispatch. Current-read failures clear stale
+settings. Configuration shares the selected administrator lifetime, stays lazy at bootstrap, and
+retires with role/session loss, sign-out or group changes. Closing retains only public recovery.
+Next add bilingual retained
 controls, current read/receipt/storage errors and real browser evidence. D1989 records an existing
 email-form reopen candidate to revisit with that UI. Copied invitations and no-email member recovery
 remain available independently of configuration.
