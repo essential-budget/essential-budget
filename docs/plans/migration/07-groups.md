@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [complete-set reconciliation policy](evidence/07.2-provisioning-function-reconciliation.md)
+now requires all ten original receipts and classifies current metadata as unpublished, partial,
+matched, unknown or diverged. Matching metadata remains a prerequisite for runtime checks.
+All **5,633 units/347 files**, **379 pure sources** at per-file four-metric 100%, fourteen uncached
+static/build tasks, twenty mutation smoke journeys and **70 artifacts** pass. Inventory **2,394**;
+versions **0.0.153 / 0202 / 0188**, backup content 3 unchanged. **D2030 and the previously failing
+upload browser gate remain open and were not rerun or waived.** This pure policy introduces no
+activation write. **07.2 and Phase 07 remain active** for bounded current-set reconciliation,
+activation and remaining bootstrap. Continue the website/PWA track and report full phase
+starts/completions separately; D600/D1833 and full R1/R33 remain unaccepted.
+
 The [staged upload implementation](evidence/07.2-provisioning-function-upload.md) now binds
 multipart requests to checked release artifacts, obtains a fresh remote claim, and saves original
 receipts locally before remote synchronization. All **5,613 units/347 files**, **379 pure sources**

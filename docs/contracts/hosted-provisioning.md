@@ -365,6 +365,29 @@ An independent idempotent provider/transport boundary remains necessary before c
 acceptance. Complete-set activation, runtime verification and later upgrade fencing remain work.
 See the [upload evidence](../plans/migration/evidence/07.2-provisioning-function-upload.md).
 
+## Complete-set metadata reconciliation
+
+`reconcileProvisioningFunctionSet` requires the complete immutable original receipt set before
+comparing a current function list. It reuses the validated list parser and canonical ten-service
+catalog. A missing service is unpublished only when no baseline identity existed; a disappeared
+prior identity diverges. Only the exact baseline ID/version is classified as still unpublished.
+A candidate publication must match its original receipt ID/version, ACTIVE status, expected gateway
+policy and all known entry-point/import-map/bundle metadata. The compiled-bundle value stays opaque.
+
+Known contradictory metadata produces `diverged`, even when other fields are unknown. Missing
+current or original entry-point/import-map/bundle information produces `unknown`. Map paths are
+required and compared only when the original uses an import map. A non-null path is irrelevant
+when both sides explicitly disable maps. Current gateway configuration must be known and match
+the catalog. Unrelated functions are preserved outside the result; ambiguous IDs/slugs are refused.
+
+The set result uses this precedence: any diverged service means `diverged`; otherwise any unknown
+means `unknown`; all matched means `matched`; all unpublished means `unpublished`; a mixture of
+matched and unpublished means `partial`. Results are canonical, detached and immutable. They are
+observations, not write authority, proof of source bytes executing remotely, or runtime readiness.
+The next effect boundary must fetch current metadata with captured authority and bind the exact
+release and protected original before any activation. D2030 and full deployment acceptance remain
+pending. See the [reconciliation evidence](../plans/migration/evidence/07.2-provisioning-function-reconciliation.md).
+
 ## Discovery and target verification
 
 Organization project pages validate their requested offset and limit, exact counts,

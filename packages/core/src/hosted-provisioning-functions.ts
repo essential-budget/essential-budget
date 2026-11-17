@@ -11,6 +11,8 @@ import {
 import {
   parseProvisioningFunctionStageRecord,
   observeProvisioningFunctionStage,
+  completeProvisioningFunctionStageReceipts,
+  type ProvisioningFunctionStageReceipt,
 } from "./hosted-provisioning-function-stage.js";
 
 const epochSchema = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
@@ -147,3 +149,103 @@ export function provisioningFunctionUploadReceipt(
     throw new DomainError("capability_unavailable");
   }
 }
+
+type FunctionObservation = ReturnType<typeof functionObservation>;
+function knownMetadataDiffers(
+  expected: string | boolean | null,
+  actual: string | boolean | null,
+) {
+  return expected !== null && actual !== null && expected !== actual;
+}
+function comparePublishedFunction(
+  receipt: ProvisioningFunctionStageReceipt,
+  observed: FunctionObservation | null,
+  baseline: { readonly id: string; readonly version: number } | null,
+  verifyJwt: boolean,
+) {
+  if (observed === null)
+    return baseline === null ? ("unpublished" as const) : ("diverged" as const);
+  if (
+    baseline !== null &&
+    observed.id === baseline.id &&
+    observed.version === baseline.version
+  )
+    return "unpublished" as const;
+  if (
+    observed.id !== receipt.id ||
+    observed.version !== receipt.version ||
+    observed.status !== "ACTIVE" ||
+    knownMetadataDiffers(verifyJwt, observed.verifyJwt) ||
+    knownMetadataDiffers(receipt.entrypointPath, observed.entrypointPath) ||
+    knownMetadataDiffers(receipt.importMap, observed.importMap) ||
+    knownMetadataDiffers(receipt.bundleSha256, observed.bundleSha256) ||
+    (receipt.importMap === true &&
+      knownMetadataDiffers(receipt.importMapPath, observed.importMapPath))
+  )
+    return "diverged" as const;
+  if (
+    observed.verifyJwt === null ||
+    receipt.entrypointPath === null ||
+    observed.entrypointPath === null ||
+    receipt.importMap === null ||
+    observed.importMap === null ||
+    receipt.bundleSha256 === null ||
+    observed.bundleSha256 === null ||
+    (receipt.importMap === true &&
+      (receipt.importMapPath === null || observed.importMapPath === null))
+  )
+    return "unknown" as const;
+  return "matched" as const;
+}
+
+/** Compares a complete original receipt set with current metadata. Matching metadata still requires runtime verification. */
+export function reconcileProvisioningFunctionSet(
+  recordInput: unknown,
+  responseInput: unknown,
+) {
+  const record = parseProvisioningFunctionStageRecord(recordInput),
+    receipts = completeProvisioningFunctionStageReceipts(record),
+    current = observeProvisioningFunctions(
+      record.intent.project.reference,
+      record.intent.manifest,
+      responseInput,
+    );
+  const functions = Object.freeze(
+    current.functions.map((entry) => {
+      const receipt = receipts.find(
+        (value) => value.service === entry.service,
+      )!;
+      return Object.freeze({
+        service: entry.service,
+        slug: entry.slug,
+        receipt,
+        observed: entry.observed,
+        status: comparePublishedFunction(
+          receipt,
+          entry.observed,
+          record.intent.baseline[entry.service],
+          entry.verifyJwt,
+        ),
+      });
+    }),
+  );
+  const statuses = new Set(functions.map((entry) => entry.status));
+  const status = statuses.has("diverged")
+    ? "diverged"
+    : statuses.has("unknown")
+      ? "unknown"
+      : statuses.size === 1
+        ? statuses.has("matched")
+          ? "matched"
+          : "unpublished"
+        : "partial";
+  return Object.freeze({
+    deploymentId: record.intent.deploymentId,
+    projectReference: current.projectReference,
+    status,
+    functions,
+  });
+}
+export type ProvisioningFunctionSetReconciliation = ReturnType<
+  typeof reconcileProvisioningFunctionSet
+>;

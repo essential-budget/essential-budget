@@ -8,6 +8,7 @@ import { hostedFunctionCatalog } from "../src/hosted-function-artifacts.js";
 import {
   observeProvisioningFunctions as observe,
   provisioningFunctionUploadReceipt as uploadReceipt,
+  reconcileProvisioningFunctionSet as reconcile,
 } from "../src/hosted-provisioning-functions.js";
 const reference = "abcdefghijklmnopqrst";
 const manifest = () => ({
@@ -284,4 +285,201 @@ it("requires prior dispatch and refuses replacing an existing original receipt",
   expect(() =>
     uploadReceipt(known, "images", { ...uploadRow(), version: 3 }),
   ).toThrow("capability_unavailable");
+});
+
+function completeRecord(
+  baselineImages: { id: string; version: number } | null = null,
+) {
+  const original = claimed().intent;
+  let record = prepare({
+    ...original,
+    baseline: { ...original.baseline, images: baselineImages },
+  });
+  for (const { service, slug, verifyJwt } of hostedFunctionCatalog)
+    record = observeStage(dispatch(record, service), {
+      service,
+      id: "synthetic-" + service,
+      slug,
+      version: 2,
+      createdAt: null,
+      verifyJwt,
+      entrypointPath: "index.js",
+      importMap: false,
+      importMapPath: null,
+      bundleSha256: "opaque-" + service,
+    });
+  return record;
+}
+function publishedRows() {
+  return hostedFunctionCatalog.map(({ service, slug, verifyJwt }) => ({
+    id: "synthetic-" + service,
+    slug,
+    name: "discarded label",
+    status: "ACTIVE",
+    version: 2,
+    created_at: 0,
+    updated_at: 1000,
+    verify_jwt: verifyJwt,
+    entrypoint_path: "index.js",
+    import_map: false,
+    import_map_path: null as string | null,
+    ezbr_sha256: "opaque-" + service,
+  }));
+}
+it("compares all ten original receipts with current metadata without claiming runtime readiness", () => {
+  const record = completeRecord(),
+    rows = publishedRows(),
+    result = reconcile(record, rows);
+  expect(result.status).toBe("matched");
+  expect(result.functions.map((entry) => entry.service)).toEqual(
+    hostedFunctionCatalog.map((entry) => entry.service),
+  );
+  expect(result.functions.every((entry) => entry.status === "matched")).toBe(
+    true,
+  );
+  expect(Object.isFrozen(result)).toBe(true);
+  expect(Object.isFrozen(result.functions)).toBe(true);
+  expect(result.functions.every(Object.isFrozen)).toBe(true);
+  rows[0]!.version = 3;
+  expect(result.functions[0]!.observed!.version).toBe(2);
+  expect(
+    reconcile(record, [
+      ...publishedRows(),
+      { ...row(), id: "unrelated", slug: "unrelated" },
+    ]).status,
+  ).toBe("matched");
+});
+it("distinguishes an unpublished set from partial publication and requires every original receipt", () => {
+  const record = completeRecord();
+  expect(reconcile(record, []).status).toBe("unpublished");
+  const partial = reconcile(record, publishedRows().slice(0, 1));
+  expect(partial.status).toBe("partial");
+  expect(partial.functions[0]!.status).toBe("matched");
+  expect(partial.functions[1]!.status).toBe("unpublished");
+  expect(() => reconcile(claimed(), publishedRows())).toThrow(
+    "recovery_required",
+  );
+});
+it("recognizes only the exact baseline identity/version as still unpublished", () => {
+  const record = completeRecord({ id: "synthetic-images", version: 1 }),
+    rows = publishedRows();
+  rows[0]!.version = 1;
+  expect(reconcile(record, rows).status).toBe("partial");
+  expect(reconcile(record, rows).functions[0]!.status).toBe("unpublished");
+  expect(reconcile(record, []).status).toBe("diverged");
+  expect(
+    reconcile(record, [{ ...rows[0]!, id: "different" }, ...rows.slice(1)])
+      .status,
+  ).toBe("diverged");
+  expect(reconcile(record, publishedRows()).status).toBe("matched");
+});
+it.each([
+  { id: "different" },
+  { version: 3 },
+  { status: "REMOVED" },
+  { status: "THROTTLED" },
+  { verify_jwt: false },
+  { entrypoint_path: "other.js" },
+  { import_map: true },
+  { ezbr_sha256: "different" },
+])(
+  "refuses conflicting published metadata without downgrading it to an absent function %#",
+  (change) => {
+    const rows = publishedRows();
+    const result = reconcile(completeRecord(), [
+      { ...rows[0]!, ...change },
+      ...rows.slice(1),
+    ]);
+    expect(result.status).toBe("diverged");
+    expect(result.functions[0]!.status).toBe("diverged");
+  },
+);
+it.each(["verify_jwt", "entrypoint_path", "import_map", "ezbr_sha256"])(
+  "missing current %s remains unknown",
+  (key) => {
+    const rows = publishedRows();
+    expect(
+      reconcile(completeRecord(), [
+        { ...rows[0]!, [key]: null },
+        ...rows.slice(1),
+      ]).status,
+    ).toBe("unknown");
+  },
+);
+it.each(["entrypointPath", "importMap", "bundleSha256"])(
+  "missing original %s cannot be inferred from newer metadata",
+  (key) => {
+    const record = completeRecord(),
+      receipt = record.stages.images.receipt!;
+    const incomplete = {
+      ...record,
+      stages: {
+        ...record.stages,
+        images: { dispatched: true, receipt: { ...receipt, [key]: null } },
+      },
+    };
+    expect(reconcile(incomplete, publishedRows()).status).toBe("unknown");
+  },
+);
+it("requires matching known import-map paths only when that original uses a map", () => {
+  const record = completeRecord(),
+    receipt = {
+      ...record.stages.images.receipt!,
+      importMap: true,
+      importMapPath: "imports.json",
+    },
+    withMap = {
+      ...record,
+      stages: { ...record.stages, images: { dispatched: true, receipt } },
+    };
+  const rows = publishedRows(),
+    mapped = [
+      { ...rows[0]!, import_map: true, import_map_path: "imports.json" },
+      ...rows.slice(1),
+    ];
+  expect(reconcile(withMap, mapped).status).toBe("matched");
+  expect(
+    reconcile(withMap, [
+      { ...mapped[0]!, import_map_path: "different.json" },
+      ...mapped.slice(1),
+    ]).status,
+  ).toBe("diverged");
+  expect(
+    reconcile(withMap, [
+      { ...mapped[0]!, import_map_path: null },
+      ...mapped.slice(1),
+    ]).status,
+  ).toBe("unknown");
+  expect(
+    reconcile(
+      {
+        ...withMap,
+        stages: {
+          ...withMap.stages,
+          images: {
+            dispatched: true,
+            receipt: { ...receipt, importMapPath: null },
+          },
+        },
+      },
+      mapped,
+    ).status,
+  ).toBe("unknown");
+  rows[0]!.import_map_path = "unused.json";
+  expect(reconcile(record, rows).status).toBe("matched");
+});
+it("gives known conflicts priority over unknown and partially published entries", () => {
+  const rows = publishedRows();
+  expect(
+    reconcile(completeRecord(), [
+      { ...rows[0]!, verify_jwt: null },
+      { ...rows[1]!, version: 3 },
+    ]).status,
+  ).toBe("diverged");
+  expect(
+    reconcile(completeRecord(), [{ ...rows[0]!, verify_jwt: null }]).status,
+  ).toBe("unknown");
+  expect(() => reconcile(completeRecord(), [rows[0], rows[0]])).toThrow(
+    "capability_unavailable",
+  );
 });

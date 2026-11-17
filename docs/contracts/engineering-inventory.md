@@ -1,5 +1,13 @@
 # Engineering inventory
 
+Complete-set reconciliation extends the existing pure function metadata module and unit suite.
+Inventory remains **2,394** with **379 pure sources** at per-file four-metric 100% across **5,633
+units/347 files**. Fourteen uncached static/build tasks, twenty mutation smoke journeys and
+**70 artifacts** pass. No effect, dependency, SQL, UI, version or coverage exclusion changes.
+The D2030 upload browser failure remains pending; its suite and the full platform/SQL graphs
+were not rerun for this pure addition. See the
+[reconciliation evidence](../plans/migration/evidence/07.2-provisioning-function-reconciliation.md).
+
 Function upload adds one pure descriptor module, one effect, a shared synthetic fixture, unit and
 integration suites, a browser probe and a browser suite. Inventory **2,394**; **379 pure sources**
 meet per-file four-metric 100% across **5,613 units/347 files**. All **4,065 platform cases/239 files**,

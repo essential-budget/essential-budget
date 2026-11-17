@@ -1,5 +1,36 @@
 # Migration session checkpoint
 
+## 07.2 complete-set comparison verified; bounded reconciliation next (2026-11-17)
+
+Based on `c2a76994`, branch `feature/schedule-timing`. The
+[reconciliation evidence](evidence/07.2-provisioning-function-reconciliation.md) records a pure
+comparison requiring all ten original receipts and classifying current metadata without claiming
+activation or runtime readiness. All 5,633 units/347 files, 379 pure sources at per-file four-metric
+100% (10,528/8,874/2,651/9,581), fourteen uncached static/build tasks, twenty mutation smoke journeys
+and 70 artifacts pass. Inventory 2,394; frontend 0.0.153, hosted 0202, local 0188 and backup content
+3 unchanged. Next unused **D2032**. No effect, SQL, dependency, UI or coverage exclusion changes.
+
+**Exact next action:** compose bounded current-set reconciliation around the pure comparison,
+binding the captured release and protected remote original before later activation. Require the
+complete original receipt set before publication decisions. The comparison returns unpublished,
+partial, matched, unknown or diverged; known conflicts outrank missing metadata. Current and
+original entry-point/import-map/bundle metadata must be known and equal, with map paths relevant
+only when the original uses a map. Metadata matched is not runtime ready or write authority.
+
+**D2030 and the upload browser gate remain failing and were not rerun or waived.** Preserve the
+exact single-delivery regression, its seven passing companions, the one-dispatch/three-delivery
+counters and traces in `.local/provisioning-function-upload/`. The portable comparison cannot
+fence browser retransmission. Continue supported provider idempotency/recovery investigation and
+independent settings/Vault/first-owner work without introducing an application server or proxy.
+D600/D1833 remain open. Neither 07.2 nor Phase 07 is complete.
+
+Use `unit-first.log` (59), `coverage.log`, `static.log`, `smoke.log`, `artifacts.log` and final
+bindings under `.local/provisioning-function-reconciliation/`. The full platform, browser and SQL
+graphs were not rerun for the pure addition. Edge artifacts retain the prior ten-function build's
+exact bytes. No real credentials were loaded. Runtime verification, release packaging and guided
+SQL refusal remediation remain required. Continue immediately, report full phase starts/completions,
+keep desktop/GCP deferred and verify staged paths/hashes before a separate commit operation.
+
 ## 07.2 upload implementation recorded; D2030 delivery gate failing (2026-11-17)
 
 Based on `f63f0b6a`, branch `feature/schedule-timing`. The
