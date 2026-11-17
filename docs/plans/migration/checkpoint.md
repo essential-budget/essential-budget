@@ -1,5 +1,45 @@
 # Migration session checkpoint
 
+## 07.1 protected email configuration verified; handler/runtime next (2026-11-16)
+
+Based on `160078e6`, branch `feature/schedule-timing`. The
+[SQL evidence](evidence/07.1-instance-email-configuration-sql.md) binds separate instance settings,
+Vault replacement/disable, current authority before exact replay, version conflicts, public original
+reads and protected consumption tied to an active invitation dispatch reservation. Disabled settings
+retain their positive version and cannot reactivate deployment fallback. Historical receipts do not
+establish current settings. The migration has not been deployed.
+
+All 297 SQL cases/seven files, 5,210 units/329 files, 355 pure files at per-file four-metric 100%
+(9,828/8,354/2,502/8,938), fourteen uncached static/build tasks, twenty mutation smoke journeys and
+68 artifacts pass. Inventory 2,302; frontend 0.0.151, hosted 0202, local 0188, backup content 3.
+D1990-D1992 resolve with original SQL/parity/inventory failures preserved. D1914/D1971/D1989 remain
+open; next unused D1993. Logs/bindings: `.local/instance-email-configuration-sql/`. Full platform,
+components, feature browsers, actual Auth/Management/Vault, hosted deployment and desktop were not
+rerun for this SQL-only increment. No whole acceptance row advances.
+
+**Exact next action:** implement the protected handler/runtime dependency. Read
+`.local/instance-email-configuration-sql/runtime-next.md` for inspected boundaries and size analysis.
+Add strict configure/disable/status/original-read operation input and sanitized public correlation.
+Derive actor/instance/session from authenticated identity; keep current admin metadata checks and
+service logging readiness before transmitting credentials, with repeated SQL authority/readiness.
+Use the existing bounded service exchange and cleanup lifecycle. Complete valid Unicode credentials
+can exceed its existing 16 KiB response limit, so add a bounded 32 KiB protected configuration mode
+with boundary tests. Do not lower the portable limits or expose secret-bearing diagnostics.
+
+Update actual invitation delivery after its original dispatch reservation to call the protected
+reader. Positive-version saved settings override deployment configuration; positive null is disabled;
+only version zero can select optional legacy deployment settings. Service/project/key remain
+captured server values. Keep provider sends, ambiguity, original finish, DNS/TLS/redirect bounds and
+copied invitation behavior intact. Service environment alone must start the configuration/runtime
+handlers without requiring manual email JSON. Existing factory callers must respect saved overrides;
+no hidden legacy bypass. Add Edge entry/build/config/inventory wiring and 100% pure-policy coverage,
+then handler/integration and actual SQL composition evidence. No actual mail or deployment is needed.
+
+Continue transport/journal/session ownership and retained bilingual guided controls afterward.
+Revisit D1989 when editing the email panel. Managed validation remains deferred; 07.2 native
+provisioning, GCP and desktop are nonblocking. A passing checkpoint, local commit or compaction is a
+continuation point, not a reason to stop. Preserve the website/PWA priority.
+
 ## 07.1 guided email contracts verified; protected configuration next (2026-11-16)
 
 Based on `1b2998a9`, branch `feature/schedule-timing`. The

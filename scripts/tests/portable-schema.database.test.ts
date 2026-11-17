@@ -60,6 +60,15 @@ describe("portable inventory against the actual hosted catalog", () => {
       "invitation_blocks",
       "personal_secret_bindings",
       "personal_secret_authorizations",
+      "instance_email_settings",
+      "instance_email_configuration_receipts",
+      "instance_credential_generations",
+      "instance_credential_statements",
+      "instance_invitation_emails",
+      "instance_invitation_enrollments",
+      "instance_member_reset_attempts",
+      "instance_member_resets",
+
       "push_subscriptions",
       "jobs",
       "mutation_receipts",
@@ -139,6 +148,6 @@ describe("portable inventory against the actual hosted catalog", () => {
     }
     expect(
       verifyPortableSchemaInventory(inventory, await catalog()).tables,
-    ).toHaveLength(106);
+    ).toHaveLength(114);
   });
 });

@@ -9198,5 +9198,13 @@
   "packages/core/tests/instance-email-configuration.unit.test.ts": {
     "kind": "test",
     "reason": "Portable configuration boundaries, malformed inputs, credential privacy, immutable values and exact historical correlation."
+  },
+  "supabase/migrations/0202_instance_email_configuration.sql": {
+    "kind": "effect",
+    "reason": "Instance-admin Vault configuration and disable with live authority, versioned original receipts and reserved email consumption."
+  },
+  "scripts/tests/instance-email-configuration.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable SQL configuration authority, credentials, replay, rollback, version concurrency and reservation-bound consumption controls."
   }
 }

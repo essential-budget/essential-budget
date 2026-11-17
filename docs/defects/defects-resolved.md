@@ -1,5 +1,62 @@
 # Resolved defects
 
+## D1990: Email configuration original read has an ambiguous intent reference
+
+Found in the first guided-email configuration SQL graph: 77 of 80 cases pass; three original-read
+cases fail at the disposable SQL boundary. A focused synthetic diagnostic captures SQLSTATE 42702,
+`column reference "intent" is ambiguous`. The function's local `intent` variable conflicts with the
+receipt table column in its request lookup, affecting missing, matching and mismatched originals.
+Preserve `database-first.log`, `database-first.ts`, `migration-first.sql` and `diagnose.log` under
+`.local/instance-email-configuration-sql/`. Rename the local normalized input and rerun exact original,
+replay and absence controls without weakening assertions. No hosted deployment used this migration.
+
+Resolved 2026-11-16. The corrected transaction/text validator and complete metadata inventories pass
+all 297 database cases, 5,210 units with full pure coverage, static/build and mutation smoke gates.
+Original failures remain preserved. See the
+[email configuration SQL evidence](../plans/migration/evidence/07.1-instance-email-configuration-sql.md).
+
+## D1991: Complete recovery and privilege inventories omit existing identity protocols
+
+Found while verifying the new email configuration migration against the complete schema. All 80
+configuration cases and eight baseline cases pass; three of four portable-inventory cases fail
+`Unclassified portable table`. The actual catalog identifies six existing private tables absent from
+`portable-inventory.json`: invitation enrollment/email, credential generations/statements and member
+reset grants/attempts. The exact privilege matrix also omits their table classifications and 41
+existing routines, although the maintained resource inventory lists their current owners and grants.
+The portable test's final count is still 106. Preserve `database-second.log`, the actual catalogs and
+`unclassified-tables.json` / `unclassified-routines.json` under `.local/instance-email-configuration-sql/`.
+Reconcile these metadata inventories as part of the new migration's required complete-schema gate:
+explicitly exclude private identity/recovery records from portable data and preserve every existing
+grant/runtime owner. Do not change product SQL, weaken exhaustive enumeration or silently drop checks.
+The runtime budget serializer uses explicit retained sources; this finding does not establish a
+credential export. Verify its schema guard and backup capture with the corrected complete inventory.
+
+D1991 follow-up: The corrected portable inventory and backup capture pass. The broader 285-case
+run has 283 passes and two exact matrix failures: four existing private invitation/notification
+helpers were marked hosted-only despite also existing locally. Add their local presence with no
+execution grant; preserve `database-regression.log`. No routine implementation or privilege changes.
+
+Resolved 2026-11-16. The corrected transaction/text validator and complete metadata inventories pass
+all 297 database cases, 5,210 units with full pure coverage, static/build and mutation smoke gates.
+Original failures remain preserved. See the
+[email configuration SQL evidence](../plans/migration/evidence/07.1-instance-email-configuration-sql.md).
+
+## D1992: Configuration SQL text limits differ from portable input boundaries
+
+Review of the new SQL input validator identifies code-point limits where the portable contract uses
+UTF-16 lengths, no group-name format-control exclusion, and a refusal of canonical HTTPS port zero.
+Five focused parity controls reproduce the differences: four over-limit/control values are accepted
+and the valid inclusive-limit/port-zero value is rejected. Preserve `text-boundaries-first.log` and
+`migration-text-first.sql` under `.local/instance-email-configuration-sql/`. Add a private bounded-text
+predicate matching the existing portable control and length rules, retain exact credentials, and
+accept canonical port zero. Run the same controls and the complete database regression graph. This
+migration has not been deployed; the protected runtime still must use the shared canonical URL parser.
+
+Resolved 2026-11-16. The corrected transaction/text validator and complete metadata inventories pass
+all 297 database cases, 5,210 units with full pure coverage, static/build and mutation smoke gates.
+Original failures remain preserved. See the
+[email configuration SQL evidence](../plans/migration/evidence/07.1-instance-email-configuration-sql.md).
+
 ## D1982: Composed mode review exceeds existing adapter read admission
 
 Found 2026-11-16 in the first composed sharing database run: all seven cases fail

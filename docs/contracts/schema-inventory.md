@@ -1,5 +1,17 @@
 # Effective schema and target invariants
 
+## Protected instance email configuration
+
+Hosted migration `0202` adds two private instance configuration/receipt tables and eight routines.
+Current administration, live sessions, exact original input and reviewed versions guard replacement
+and disable; protected consumption additionally binds an invitation reservation. Exact resource/grant
+inventories and generated hosted types agree. Local schema remains `0188`; portable content remains
+version 3. All 114 current tables have explicit portable classifications, including credential/recovery
+exclusions. Previously omitted private identity records and routine/runtime entries are reconciled in
+D1991 without altering implementation grants. See the
+[configuration contract](instance-email-configuration.md) and
+[executed SQL evidence](../plans/migration/evidence/07.1-instance-email-configuration-sql.md).
+
 ## Atomic explicit sharing mode
 
 Hosted migration `0201` adds `public.fn_budget_sharing_mode_set(jsonb)` with authenticated-only

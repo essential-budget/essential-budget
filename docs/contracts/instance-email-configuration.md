@@ -1,10 +1,10 @@
 # Guided optional email configuration
 
-Status: portable provider/settings/request/status/receipt contracts are implemented. All 5,210 unit
-cases, complete per-file pure coverage, 3,781 platform cases, static/build, smoke and artifact gates pass.
-See the [contract evidence](../plans/migration/evidence/07.1-instance-email-configuration-contract.md).
-Protected storage, runtime selection, browser ownership and guided controls remain subsequent work.
-This contract does not yet expose a new configuration endpoint or enable another email flow.
+Status: portable contracts and protected SQL storage/status/original/use boundaries are implemented.
+The [SQL evidence](../plans/migration/evidence/07.1-instance-email-configuration-sql.md) records 297
+passing database cases, current coverage and regression gates. Protected request handling, runtime
+selection, browser ownership and guided controls remain subsequent work. No hosted deployment or
+additional email flow is enabled by this local increment.
 
 ## Existing provider behavior
 
@@ -71,15 +71,24 @@ requires a fresh explicit decision against the current reviewed version. The pro
 must serialize that choice against late originals and reject conflicting intent under the same ID.
 A server-private input fingerprint can bind credential material without exposing it to public state.
 
-## Protected implementation still required
+## Protected storage and runtime continuation
 
-Reuse the existing Vault and logging-readiness contract in
-[File and secret boundaries](files-and-secrets.md). Separate instance-admin bindings from personal
-provider ownership. Check actual service readiness before sending credential parameters and recheck
-it in the transaction; store only protected Vault content and nonsecret public metadata. No secret
-belongs in ordinary receipts, audit, notices, logs, client storage or application backups. Supabase
-Vault documents encrypted storage and a separately permissioned decrypted view; that view is not a
-browser API. See [Vault](https://supabase.com/docs/guides/database/vault).
+Migration `0202` implements separate instance-admin bindings using the existing Vault and logging
+readiness contract in [File and secret boundaries](files-and-secrets.md). Service-only set/use calls
+recheck actual readiness; the protected caller must preflight before sending credentials. Configuration
+writes serialize current authority, live session, expected version and exact original intent in one
+transaction. A deferred Vault reference validates the final replacement/disable; instance settings
+survive the configuring administrator's removal. Strict public status/original reads expose no
+credentials or fingerprint. The provider-use reader additionally requires the original current
+invitation dispatch reservation and grants no new send permit.
+
+Initial Vault creation receives only a nonsecret placeholder before protected update. Public metadata,
+private fingerprints and receipts stay separate; no raw secret enters ordinary receipts, audit,
+notices, logs, browser storage or application backups. The complete portable inventory explicitly
+excludes settings and configuration receipts. Supabase Vault documents encrypted storage and a
+separately permissioned decrypted view; that view is not a browser API. The disposable fixture checks
+calls and invariants, with actual managed encryption outside this increment's evidence. See
+[Vault](https://supabase.com/docs/guides/database/vault).
 
 The existing protected `EB_INVITATION_EMAIL` deployment setting remains an initial configuration
 source. Its runtime availability does not provide application version-conflict or original-recovery
@@ -94,9 +103,10 @@ application delivery path; optional Auth mail, magic links and later digests ret
 implementation/acceptance scope. See
 [Auth SMTP configuration](https://supabase.com/docs/guides/auth/auth-smtp).
 
-Before mounting controls, verify actual transaction authorization, current-role loss, concurrent
+The disposable SQL controls verify transaction authorization, current-role/session loss, concurrent
 administrators, version overflow rollback, identical and conflicting requests, safe logging refusal,
-rotation/disable/fallback, original receipt recovery and absence of secrets in all public projections.
+rotation/disable, original receipt recovery and public projections. Next implement protected handlers
+and the actual runtime fallback selection, preserving those invariants through transport failures.
 Then add the existing platform mutation lifecycle, private transient ownership, bilingual retained
 controls, current read/receipt/storage errors and real browser evidence. D1989 records an existing
 email-form reopen candidate to revisit with that UI. Copied invitations and no-email member recovery

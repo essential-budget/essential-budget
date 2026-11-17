@@ -1,5 +1,15 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [protected email configuration transaction](evidence/07.1-instance-email-configuration-sql.md)
+now stores instance-owned provider settings through Vault, preserves versioned disable and exact
+original results, and restricts credential use to an existing invitation reservation. All **297 SQL
+cases/seven files**, **5,210 units/329 files**, fourteen uncached static/build tasks, twenty mutation
+smoke journeys and 68 artifacts pass. All **355 pure sources** meet per-file four-metric 100%.
+Inventory **2,302**; versions **0.0.151 / 0202 / 0188**, backup content 3. D1990-D1992 resolve with
+original failures retained, including the complete private-table/grant inventory reconciliation.
+Protected handler/runtime selection and retained guided controls remain next. No hosted deployment
+or whole acceptance row advances. Continue the website/PWA track immediately.
+
 The [guided email configuration contracts](evidence/07.1-instance-email-configuration-contract.md)
 now share existing SMTP/Resend validation and separate transient credentials from public reviewed
 settings, original intent, current status and correlated historical receipts. All **5,210 units/329

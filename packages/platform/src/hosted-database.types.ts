@@ -168,6 +168,22 @@ export type Database = {
         changes: number;
         logout_seen: boolean;
       };
+      instance_email_configuration_receipts: {
+        actor_id: string;
+        request_id: string;
+        instance_id: string;
+        intent: DatabaseJson;
+        input_sha256: string;
+        version: string;
+        committed_at: string;
+      };
+      instance_email_settings: {
+        instance_id: string;
+        version: string;
+        configuration: DatabaseJson | null;
+        vault_id: string | null;
+        updated_at: string;
+      };
       instance_invitation_emails: {
         actor_id: string;
         request_id: string;
@@ -1073,6 +1089,34 @@ export type Database = {
           input: DatabaseJson | null;
         };
         Returns: DatabaseJson | null;
+      };
+      fn_instance_email_configuration_authority: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: string | null;
+      };
+      fn_instance_email_configuration_input: {
+        Args: {
+          request: DatabaseJson | null;
+          with_credentials: boolean | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_email_configuration_receipt: {
+        Args: {
+          target_actor: string | null;
+          target_request: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_email_text_valid: {
+        Args: {
+          value: DatabaseJson | null;
+          maximum: number | null;
+          reject_format: boolean | null;
+        };
+        Returns: boolean | null;
       };
       fn_instance_invitation_email_intent: {
         Args: {
@@ -3402,6 +3446,30 @@ export type Database = {
         Returns: string | null;
       };
       fn_instance_admission_identity: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_email_configuration_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_email_configuration_set: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_email_configuration_status: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_instance_email_configuration_use: {
         Args: {
           request: DatabaseJson | null;
         };

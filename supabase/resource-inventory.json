@@ -375,6 +375,16 @@
       "scopeRule": "private-transaction-observations-with-deferred-current-authority-and-original-terminal-fencing",
       "test": "scripts/tests/instance-member-reset-fence.database.test.ts",
       "tables": ["instance_credential_statements"]
+    },
+    {
+      "family": "instance-email-configuration",
+      "schema": "eb_private",
+      "scopeRule": "private-instance-administrator-metadata-vault-binding-and-original-receipts",
+      "test": "scripts/tests/instance-email-configuration.database.test.ts",
+      "tables": [
+        "instance_email_settings",
+        "instance_email_configuration_receipts"
+      ]
     }
   ],
   "functions": [
@@ -2402,6 +2412,46 @@
       "name": "public.fn_budget_sharing_mode_set",
       "test": "scripts/tests/budget-sharing-mode.database.test.ts",
       "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_instance_email_configuration_input",
+      "test": "scripts/tests/instance-email-configuration.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_instance_email_configuration_authority",
+      "test": "scripts/tests/instance-email-configuration.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_instance_email_configuration_receipt",
+      "test": "scripts/tests/instance-email-configuration.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_instance_email_configuration_set",
+      "test": "scripts/tests/instance-email-configuration.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_instance_email_configuration_use",
+      "test": "scripts/tests/instance-email-configuration.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_instance_email_configuration_status",
+      "test": "scripts/tests/instance-email-configuration.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_instance_email_configuration_read",
+      "test": "scripts/tests/instance-email-configuration.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_instance_email_text_valid",
+      "test": "scripts/tests/instance-email-configuration.database.test.ts",
+      "hostedExecute": []
     }
   ]
 }
