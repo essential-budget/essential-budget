@@ -1,5 +1,14 @@
 # Engineering inventory
 
+Deliberate owner composition adds one pure handoff/access contract, its unit suite, a privileged
+orchestrator, synthetic fixture and integration suite. The existing password outcome enum moves to
+core without changing its values. Inventory **2,452**; **393 pure sources** meet per-file four-metric
+100% across **5,743 units/358 files**. All **4,413 platform cases/250 files**, fourteen uncached
+static/build tasks, ten-service Edge build, twenty mutation smoke journeys and **71 artifacts** pass.
+Byte-identical artifacts retain prior **31 actual executable scenarios**. D2053-D2055 resolve;
+D2030 remains open. No new dependency, SQL migration, UI/version, ordinary client export of privileged
+code or coverage exclusion. See the [owner composition evidence](../plans/migration/evidence/07.2-provisioning-owner-setup.md).
+
 Existing-project initialization adds one orchestration effect, a synthetic HTTP/store fixture and an
 integration suite. Inventory **2,447**. **36 initializer controls** pass; the complete **4,386-case
 platform graph/249 files** plus two added focused controls verifies **4,388 current cases**. Fourteen

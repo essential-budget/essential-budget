@@ -488,3 +488,5 @@ export * from "./hosted-provisioning-first-owner-history.js";
 export * from "./hosted-function-runtime.js";
 
 export * from "./hosted-provisioning-runtime.js";
+
+export * from "./hosted-provisioning-owner-handoff.js";

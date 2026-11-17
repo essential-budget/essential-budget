@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [deliberate owner composition](evidence/07.2-provisioning-owner-setup.md) now connects verified
+initialization to exact owner provisioning or explicit archived-attempt completion, ending at a public
+sign-in-required handoff. All **5,743 units/358 files**, **393 pure sources at four-metric 100%**,
+**4,413 platform cases/250 files**, fourteen uncached static/build tasks, ten-service Edge build,
+twenty mutation smoke journeys and **71 artifacts** pass. Byte-identical artifacts retain the prior
+**31 actual runtime scenarios**. Inventory **2,452**; versions **0.0.153 / 0202 / 0188**, backup
+content 3 unchanged. D2053-D2055 resolve with originals retained. **07.2 and Phase 07 remain active**
+for ordinary browser sign-in/fresh bootstrap, guided recovery and managed acceptance. D2030 remains
+enabled and failing. Continue website/PWA work and report phase starts/completions.
+
 The [existing-project initializer](evidence/07.2-provisioning-initializer.md) now composes original
 claim, migration, function staging/publication, settings, Vault and runtime checks with bounded owned
 resumption. **36 initializer controls** pass; the full **4,386-case platform graph/249 files** plus

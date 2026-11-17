@@ -211,6 +211,10 @@
     "./server/provisioning-initializer": {
       "types": "./dist/server/provisioning-initializer.d.ts",
       "default": "./dist/server/provisioning-initializer.js"
+    },
+    "./server/provisioning-owner-setup": {
+      "types": "./dist/server/provisioning-owner-setup.d.ts",
+      "default": "./dist/server/provisioning-owner-setup.js"
     }
   },
   "scripts": {

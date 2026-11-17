@@ -147,3 +147,13 @@ export function provisioningFirstOwnerAction(input: unknown) {
 
 /** Shared validated shape for protected setup history; passwords are excluded. */
 export const provisioningFirstOwnerRecordSchema = recordSchema;
+
+/** Shared result contract; none of these historical outcomes proves the current password works. */
+export const provisioningFirstOwnerPasswordOutcomeSchema = z.enum([
+  "accepted",
+  "unchanged",
+  "uncertain",
+]);
+export type ProvisioningFirstOwnerPasswordOutcome = z.infer<
+  typeof provisioningFirstOwnerPasswordOutcomeSchema
+>;

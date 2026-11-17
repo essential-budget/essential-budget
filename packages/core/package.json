@@ -543,6 +543,10 @@
     "./hosted-provisioning-runtime": {
       "types": "./dist/hosted-provisioning-runtime.d.ts",
       "default": "./dist/hosted-provisioning-runtime.js"
+    },
+    "./hosted-provisioning-owner-handoff": {
+      "types": "./dist/hosted-provisioning-owner-handoff.d.ts",
+      "default": "./dist/hosted-provisioning-owner-handoff.js"
     }
   },
   "scripts": {

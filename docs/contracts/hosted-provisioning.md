@@ -14,9 +14,35 @@ Privileged Auth creation/readback and explicit different-identity replacement ar
 Bounded history discovery and deliberate completion of a selected prior attempt are verified locally.
 Private initialized-runtime observations and execution of all built functions are verified locally.
 The complete remote runtime reader and existing-project initialization composition are verified locally.
-Deliberate owner composition, ordinary sign-in/bootstrap and managed activation acceptance remain pending.
+Deliberate owner composition and public sign-in handoff are verified locally.
+Ordinary browser sign-in/fresh bootstrap and managed activation acceptance remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
+
+## Deliberate owner composition and sign-in handoff
+
+`createProvisioningOwnerSetup` accepts a deliberately selected immutable owner intent or an explicit
+archived attempt. Choice/setup/project/build correlation is validated before effects. It initializes
+the selected original through the existing composition, checks the actual current original, then
+uses the existing owner coordinator or protected archived-selection journal. No replacement request,
+archive choice or password update is inferred from a retry. Current original/key readback precedes
+the public result. Independent bounded steps retain caller/store/owner cancellation, a busy guard and
+post-cleanup retirement checks.
+
+The result state is `sign-in-required`. Its strict shape contains only public connection metadata,
+request ID, expected instance/user, canonical email and the shared historical password outcome.
+An accepted, unchanged or uncertain outcome does not prove the submitted password currently works.
+Original completion is historical: replay never restores administrator access that was later removed.
+Management credentials, project secrets, passwords and Auth sessions cannot enter the handoff.
+
+`requireProvisioningOwnerAccess` correlates that handoff with the actual selected connection and
+hosted bootstrap. Instance and user must match and current administrator access must be present;
+missing membership, demotion, a different restored instance/account or local/malformed bootstrap is
+refused. An email change on the same user ID is allowed. This pure helper does not authenticate or
+establish freshness: browser composition must perform ordinary sign-in, obtain its actual fresh
+session-wide bootstrap and retain the connection/session lifetime before reporting setup completion.
+A loaded public handoff is never a mutation permit or current-access proof. See the
+[owner composition evidence](../plans/migration/evidence/07.2-provisioning-owner-setup.md).
 
 ## Existing-project initialization
 

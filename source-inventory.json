@@ -9786,5 +9786,25 @@
   "packages/platform/tests/provisioning-initializer.integration.test.ts": {
     "kind": "test",
     "reason": "Composed initial setup ordering, durable progress recovery, uncertain delivery, identity and operation lifetime controls."
+  },
+  "packages/core/src/hosted-provisioning-owner-handoff.ts": {
+    "kind": "pure",
+    "reason": "Deliberate owner/project correlation, public sign-in handoff and exact current-bootstrap identity/administrator checks."
+  },
+  "packages/core/tests/hosted-provisioning-owner-handoff.unit.test.ts": {
+    "kind": "test",
+    "reason": "Public owner handoff, immutable deliberate choice and exact current hosted administrator bootstrap controls."
+  },
+  "packages/platform/src/server/provisioning-owner-setup.ts": {
+    "kind": "effect",
+    "reason": "Composes current initialization with deliberate owner provisioning or archived selection and a nonsecret sign-in handoff."
+  },
+  "packages/platform/tests/provisioning-owner-setup-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic first-owner Auth/journal HTTP layered over the real initialization composition fixture."
+  },
+  "packages/platform/tests/provisioning-owner-setup.integration.test.ts": {
+    "kind": "test",
+    "reason": "Deliberate composed owner completion, historical selection, public handoff and bounded lifetime/recovery controls."
   }
 }

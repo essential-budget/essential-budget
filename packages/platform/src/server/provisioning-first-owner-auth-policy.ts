@@ -1,7 +1,10 @@
 import { z } from "zod";
 import { DomainError, uuidSchema } from "@essential-budget/core/primitives";
 import { passwordSignInSchema } from "@essential-budget/core/hosted-connection";
-import { parseProvisioningFirstOwnerRecord } from "@essential-budget/core/hosted-provisioning-first-owner";
+import {
+  parseProvisioningFirstOwnerRecord,
+  provisioningFirstOwnerPasswordOutcomeSchema as passwordOutcomeSchema,
+} from "@essential-budget/core/hosted-provisioning-first-owner";
 import { admissionAuthFailure } from "./instance-admission-policy.js";
 
 const markerSchema = z.strictObject({
@@ -16,10 +19,7 @@ const authUserSchema = z.object({
   email_confirmed_at: z.iso.datetime({ offset: true }),
   app_metadata: z.object({ essential_budget_setup_owner: markerSchema }),
 });
-const passwordOutcomeSchema = z.enum(["accepted", "unchanged", "uncertain"]);
-export type ProvisioningFirstOwnerPasswordOutcome = z.infer<
-  typeof passwordOutcomeSchema
->;
+export type { ProvisioningFirstOwnerPasswordOutcome } from "@essential-budget/core/hosted-provisioning-first-owner";
 
 /** Capture transient input before a claim; provider strength policy can still refuse it. */
 export function provisioningFirstOwnerPassword(input: unknown) {

@@ -1,5 +1,37 @@
 # Migration session checkpoint
 
+## 07.2 deliberate owner composition verified; browser sign-in handoff next (2026-11-17)
+
+Based on `670c112c`, branch `feature/schedule-timing`. The
+[owner composition evidence](evidence/07.2-provisioning-owner-setup.md) records fresh initialization,
+explicit owner creation or archived selection and a strict public sign-in-required handoff. All 5,743
+units/358 files, 393 pure files at four-metric 100%, 4,413 platform cases/250 files, fourteen uncached
+static/build tasks, ten-service Edge build, twenty mutation smoke journeys and 71 artifacts pass.
+Inventory 2,452; versions 0.0.153 / 0202 / 0188, backup content 3 unchanged. Unchanged final bundle
+hashes retain prior 31 actual Deno scenarios. D2053-D2055 resolve with original failures retained;
+next unused D2056. 07.2 and Phase 07 remain active. Continue and report phase starts/completions.
+
+**Exact next action:** integrate ordinary browser owner sign-in and fresh bootstrap with the public
+handoff. Use the existing Auth client and session-wide bootstrap owner in `browser-session.ts`;
+no alternate Auth implementation or privileged credential enters the browser result. A repeated
+SIGNED_IN/token refresh deliberately does not reload prerequisites, so do not infer freshness from
+that event or an already cached ready snapshot. Establish a fresh owned bootstrap generation for the
+handoff, bind the actual selected connection/current user/instance/administrator role, and suppress
+selection changes, sign-out, concurrent operations and stale cleanup callbacks. Ordinary sign-in
+failure must remain retryable without changing the completed owner or claiming setup completion.
+Then guided recovery, release packaging, SQL refusal remediation and remaining website/PWA slices.
+
+The new server-only owner factory reuses initialization/coordinator/journal and requires fresh
+original/key readback. Archived completion is explicit and preserves both histories. The public
+handoff carries no password, management/project secret, session or current authority. The shared
+access helper performs pure correlation only; browser freshness/authentication remains unimplemented.
+
+Use `.local/provisioning-owner-setup/`: original unit15/1, fixed/final16, original integration1/1,
+unchanged repeated1/1, corrected2, expanded60 (25 new +35 existing), first static4, final14, full
+platform4,413, coverage/report/binding, Edge/smoke/artifacts, retained runtime and review. No hosted
+credentials loaded. D2030 remains enabled/failing with unchanged measurements. D600/D1833 and full
+R1/R33 remain pending; desktop/GCP deferred. Commit verified bytes and continue immediately.
+
 ## 07.2 existing-project initialization verified; deliberate owner composition next (2026-11-17)
 
 Based on `00c4c6f5`, branch `feature/schedule-timing`. The

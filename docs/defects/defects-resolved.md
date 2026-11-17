@@ -1,5 +1,40 @@
 # Resolved defects
 
+## D2053: Owner handoff mutation control starts from an already frozen intent
+
+The first focused handoff/auth-policy unit graph passes 15 cases and fails one because its mutation
+control assigns to the frozen email returned by the existing owner-intent parser. That tests the
+fixture's existing immutability instead of the new handoff's input capture. Preserve
+`.local/provisioning-owner-setup/unit-first.log`. Supply an independently mutable intent copy to the
+handoff, retain the post-call mutation assertions, and rerun the focused and coverage gates.
+
+Resolved: an independently mutable caller intent now changes after handoff creation while the detached result remains unchanged. The focused 16-case graph and full coverage pass.
+
+## D2054: Composed owner fixture applies the claim payload schema to finalization
+
+The first composed owner graph passes archived selection and fails new-owner finalization with a
+sanitized retryable error. The synthetic SQL decoder incorrectly requires `next` on both claim and
+finalize requests, but the existing finalize contract carries only the original, ledger and previous
+record. Preserve `.local/provisioning-owner-setup/integration-first.log`. Decode each operation's
+actual contract and assert the finalization previous record explicitly; do not change production SQL
+or relax the claim's required next record.
+
+A guarded corrective edit did not apply; the unchanged fixture repeats the same 1/1 result in
+`integration-first-fixed.log`. The subsequent operation-specific decoder passes both cases in
+`integration-corrected.log`; all three logs remain retained.
+
+Resolved: claim decoding still requires next, while finalization decodes and compares its actual previous record. Corrected and expanded composed integrations, full platform tests and static checks pass; original and unchanged-repeat failures remain retained.
+
+## D2055: Choice mutation control retains a readonly inferred type
+
+The first owner-setup static graph completes four tasks before core test type checking refuses an
+email assignment on a structured clone whose inferred intent type remains readonly. Runtime tests
+pass, but the type gate is incomplete. Preserve `.local/provisioning-owner-setup/static-first.log`.
+Use a mutable top-level intent copy for the mutation control; preserve the input-capture assertion
+and all production readonly types. Rerun focused units and the full static/build graph.
+
+Resolved: a mutable top-level caller intent copy preserves the capture test and all production readonly contracts. Final focused units and all fourteen uncached static/build tasks pass without casts or suppressed errors.
+
 ## D2050: Initialization composition imports an unexported date utility subpath
 
 The first initializer integration suite cannot collect any tests because the new composition imports
