@@ -9706,5 +9706,21 @@
   "packages/platform/tests/provisioning-first-owner-journal.integration.test.ts": {
     "kind": "test",
     "reason": "Nonproduction bounded owner journal recovery, concurrent claims, finalization and retirement controls"
+  },
+  "packages/platform/src/server/provisioning-first-owner-auth-policy.ts": {
+    "kind": "pure",
+    "reason": "Fixed original Auth creation payload, private correlation and explicit transient password outcomes"
+  },
+  "packages/platform/tests/provisioning-first-owner-auth-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction first-owner Auth payload, correlation, error and password-outcome controls"
+  },
+  "packages/platform/src/server/provisioning-first-owner-coordinator.ts": {
+    "kind": "effect",
+    "reason": "Bounded privileged first-owner Auth creation, exact-ID reconciliation and guarded finalization"
+  },
+  "packages/platform/tests/provisioning-first-owner-coordinator.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction first-owner Auth dispatch, original recovery, password outcome and lifetime controls"
   }
 }

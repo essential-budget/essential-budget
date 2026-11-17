@@ -1,5 +1,14 @@
 # Resolved defects
 
+## D2043: first-owner Auth integration fixture omits the source directory in an import
+
+The first coordinator integration graph cannot load its suite because the new fixture imports the
+origin SQL module one directory too high. No cases execute. Correct the fixture's relative source
+import without changing production behavior. Preserve
+`.local/provisioning-first-owner-auth/integration-first.log` and rerun the original suite.
+
+Resolved 2026-11-17: The fixture uses the correct relative source import. All 35 coordinator integrations and 43 database cases pass with production behavior and assertions unchanged. See the [Auth evidence](../plans/migration/evidence/07.2-provisioning-first-owner-auth.md).
+
 ## D2042: finalization policy fixture expects an incomplete synthetic migration ledger
 
 The first policy run passes ten cases and fails one. Its new finalization assertion expects a

@@ -199,6 +199,10 @@
     "./server/provisioning-first-owner-journal": {
       "types": "./dist/server/provisioning-first-owner-journal.d.ts",
       "default": "./dist/server/provisioning-first-owner-journal.js"
+    },
+    "./server/provisioning-first-owner-coordinator": {
+      "types": "./dist/server/provisioning-first-owner-coordinator.d.ts",
+      "default": "./dist/server/provisioning-first-owner-coordinator.js"
     }
   },
   "scripts": {

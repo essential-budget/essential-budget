@@ -1,3 +1,4 @@
+import { createProvisioningFirstOwnerCoordinator } from "../../packages/platform/src/server/provisioning-first-owner-coordinator.js";
 import { setTimeout } from "node:timers/promises";
 import { beforeEach, afterEach, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
@@ -13,6 +14,7 @@ import { createProvisioningFirstOwnerJournal } from "../../packages/platform/src
 import {
   provisioningFirstOwnerRead,
   provisioningFirstOwnerApply,
+  provisioningFirstOwnerFinalize,
 } from "../../packages/platform/src/server/provisioning-first-owner-sql.js";
 import {
   provisioningOriginInitializer,
@@ -663,6 +665,142 @@ it.each(["marker", "confirmation"] as const)(
       await Promise.allSettled(
         [control, attempt].filter((task) => task !== undefined),
       );
+    }
+  },
+);
+it.each(["lost replies", "changed Auth marker"] as const)(
+  "the full first-owner coordinator preserves transactional identity after %s",
+  async (scenario) => {
+    const build = readMigrations(process.cwd()),
+      lifetime = new AbortController();
+    const createSchema = z.strictObject({
+      id: z.uuid(),
+      email: z.email(),
+      password: z.string(),
+      email_confirm: z.literal(true),
+      app_metadata: z.record(z.string(), z.unknown()),
+    });
+    let authPosts = 0,
+      authReads = 0,
+      loseFinalization = true;
+    const coordinator = createProvisioningFirstOwnerCoordinator(
+      { buildId: intent.buildId, migrations: build.manifest },
+      {},
+      {
+        async fetch(url, init) {
+          let result: unknown, status: number;
+          if (url.includes(".supabase.co/auth/v1/admin/users")) {
+            if (init.method === "POST") {
+              authPosts++;
+              const input = createSchema.parse(JSON.parse(String(init.body)));
+              await database.sql(
+                `INSERT INTO auth.users(id,email,email_confirmed_at,raw_app_meta_data) VALUES(${quote(input.id)},${quote(input.email)},CURRENT_TIMESTAMP,${quote(JSON.stringify(input.app_metadata))}::jsonb)`,
+              );
+              const confirmed = {
+                id: input.id,
+                email: input.email,
+                role: "authenticated",
+                email_confirmed_at: "2026-11-17T12:00:01Z",
+                app_metadata: input.app_metadata,
+              };
+              if (scenario === "lost replies")
+                throw new Error("synthetic lost Auth commit reply");
+              await database.sql(
+                "UPDATE auth.users SET raw_app_meta_data='{}'",
+              );
+              result = confirmed;
+              status = 200;
+            } else {
+              authReads++;
+              const id = url.split("/").at(-1)!;
+              expect(z.uuid().safeParse(id).success).toBe(true);
+              result = JSON.parse(
+                await database.sql(
+                  `SELECT COALESCE((SELECT jsonb_build_object('id',id,'email',email,'role','authenticated','email_confirmed_at',email_confirmed_at,'app_metadata',raw_app_meta_data) FROM auth.users WHERE id=${quote(id)}),'null'::jsonb)`,
+                ),
+              );
+              status = result === null ? 404 : 200;
+              if (result === null) result = { code: "user_not_found" };
+            }
+          } else if (init.method === "GET") {
+            status = 200;
+            if (url.endsWith("/api-keys?reveal=true"))
+              result = [
+                {
+                  name: "default",
+                  type: "publishable",
+                  api_key: "sb_publishable_" + "p".repeat(24),
+                },
+                {
+                  name: "default",
+                  type: "secret",
+                  api_key: "sb_secret_" + "s".repeat(24),
+                },
+              ];
+            else if (url.endsWith("/config/auth"))
+              result = { disable_signup: true };
+            else result = currentProject;
+          } else {
+            const body = bodySchema.parse(JSON.parse(String(init.body)));
+            result = await execute({ body: JSON.stringify(body) });
+            status = 201;
+            if (
+              scenario === "lost replies" &&
+              loseFinalization &&
+              body.parameters[0] === provisioningFirstOwnerFinalize
+            )
+              throw new Error("synthetic lost finalization reply");
+          }
+          const response = Response.json(result, { status });
+          Object.defineProperty(response, "url", { value: url });
+          return response;
+        },
+      },
+      lifetime.signal,
+    );
+    try {
+      await expect(
+        coordinator.provision(
+          origin,
+          record,
+          ownerIntent,
+          credential,
+          "Synthetic original password",
+          new AbortController().signal,
+        ),
+      ).rejects.toThrow(
+        scenario === "lost replies" ? "retry_later" : "recovery_required",
+      );
+      expect(authPosts).toBe(1);
+      expect(await database.sql("SELECT count(*) FROM auth.users")).toBe("1");
+      if (scenario === "lost replies") {
+        loseFinalization = false;
+        const completed = await coordinator.provision(
+          origin,
+          record,
+          ownerIntent,
+          credential,
+          "A different synthetic password",
+          new AbortController().signal,
+        );
+        expect(completed.passwordOutcome).toBe("unchanged");
+        expect(completed.owner.provisionedAt).not.toBeNull();
+        expect(completed.owner).toEqual(await read());
+        expect(authPosts).toBe(1);
+        expect(authReads).toBe(2);
+        expect(
+          await database.sql(
+            "SELECT count(*) FROM public.instance_members WHERE role='administrator'",
+          ),
+        ).toBe("1");
+      } else {
+        expect((await read())!.provisionedAt).toBeNull();
+        expect(
+          await database.sql("SELECT count(*) FROM public.instance_members"),
+        ).toBe("0");
+      }
+    } finally {
+      lifetime.abort();
     }
   },
 );

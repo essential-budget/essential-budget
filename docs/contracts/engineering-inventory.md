@@ -1,5 +1,13 @@
 # Engineering inventory
 
+Privileged first-owner Auth creation/readback adds one pure policy, one coordinator and focused
+unit/integration suites, plus two actual SQL journeys. Inventory **2,431**; **388 pure sources** meet
+per-file four-metric 100% across **5,697 units/354 files**. All **4,253 platform cases/246 files**,
+**43 actual SQL cases**, fourteen uncached static/build tasks, ten-service Edge build, twenty mutation
+smoke journeys and **70 artifacts** pass. D2043 resolves a fixture import; D2030 remains open.
+Application migrations, initializer, frontend version and coverage exclusions are unchanged. See the
+[Auth coordinator evidence](../plans/migration/evidence/07.2-provisioning-first-owner-auth.md).
+
 Protected first-owner finalization extends the existing SQL, descriptor and journal modules. Inventory
 remains **2,427**; **387 pure sources** meet per-file four-metric 100% across **5,691 units/353 files**.
 All **4,218 platform cases/245 files**, **41 actual SQL cases**, fourteen uncached static/build tasks,

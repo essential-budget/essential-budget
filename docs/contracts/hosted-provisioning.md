@@ -10,8 +10,8 @@ pending. Durable publication claims and complete-set observations extend the ori
 complete-set publication transport and resumable Auth/Realtime settings are verified locally.
 Privileged current-original key reads and guarded initial Vault configuration are verified locally.
 Protected first-owner reservation, attempt recovery and guarded finalization are verified locally.
-Privileged Auth creation/readback, production composition, runtime verification and complete activation
-acceptance remain pending.
+Privileged Auth creation/readback is also verified locally. Explicit owner recovery remediation,
+production composition, runtime verification and complete activation acceptance remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
 
@@ -662,6 +662,45 @@ success; the next explicit call reads the completed record and repeats the guard
 No password, Auth response or elevated key is stored or returned. This module does not create Auth
 accounts, verify sign-in, activate hosted scheduling or provide a production endpoint. See the
 [executed evidence](../plans/migration/evidence/07.2-provisioning-first-owner-finalization.md).
+
+## Privileged first-owner account creation and readback
+
+`createProvisioningFirstOwnerCoordinator` captures strict original intent, optional transient password,
+build, configuration and effects. It prepares the protected journal first. Completed history returns
+through guarded finalization without keys or Auth access. Otherwise current-original key discovery and
+Auth signup settings are read concurrently. Public signup must be confirmed disabled before Auth work
+and refreshed again immediately before a new claim. These are current provider observations, not an
+atomic cross-service lock against later external setting changes.
+
+The coordinator reads only the reserved Auth UUID. A loaded dispatch marker allows exact-ID
+reconciliation and guarded finalization; an absent account remains recovery-required. An existing
+account cannot be adopted through an undispatched reservation, even if its metadata appears to match.
+A valid transient password is required before claiming. Only a fresh committed journal claim permits
+one application POST to the fixed privileged Auth create endpoint. A null claim recovers current
+progress and never substitutes a locally constructed permit.
+
+The payload contains only reserved ID/email, the transient password, email confirmation and private
+`essential_budget_setup_owner` correlation. The shared service exchange validates fixed destinations,
+rejects redirects and bounds response bodies and deadlines. Modern project secret keys remain inside
+the server module. Successful creation requires matching ID/email, authenticated role, confirmation
+and exact private marker. An uncertain or refused POST can trigger one exact-ID read, never a second
+POST. A matching account then uses the existing guarded SQL finalizer, which rechecks current Auth
+identity and lifecycle inside the grant transaction. Lost final replies recover historical completion.
+
+The nonsecret result contains the completed record and `passwordOutcome`: `accepted` only after an
+exact successful create acknowledgment; `unchanged` when recovering an existing account or completed
+history; `uncertain` after an unconfirmed create reply followed by exact-ID reconciliation. Recovery
+never claims that a newly supplied password replaced an existing password. Ordinary sign-in and current
+bootstrap access still need separate verification. Passwords are neither stored nor included in results.
+
+Provider input refusals remain distinct from capability/rate-limit errors. Duplicate identities and
+unresolved creation outcomes require recovery; no unrelated account is adopted or reset. Confirmed
+refusal and unknown dispatch with an absent account still need explicit supported remediation before
+complete user-facing acceptance. The module does not reset its durable marker, retry an Auth POST,
+create a public endpoint or claim managed custom-ID/idempotency proof. The provider documents
+[privileged account creation](https://supabase.com/docs/reference/javascript/auth-admin-createuser)
+and [ID-based readback](https://supabase.com/docs/reference/javascript/auth-admin-getuserbyid).
+See the [executed evidence](../plans/migration/evidence/07.2-provisioning-first-owner-auth.md).
 
 ## Discovery and target verification
 

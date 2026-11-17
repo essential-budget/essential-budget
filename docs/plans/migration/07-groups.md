@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [privileged first-owner coordinator](evidence/07.2-provisioning-first-owner-auth.md) now creates
+only the reserved account after a fresh claim, reconciles exact identity after lost replies and uses
+guarded finalization. Password outcomes distinguish confirmed creation from unchanged or uncertain
+credentials. All **5,697 units/354 files**, **388 pure sources** at per-file four-metric 100%, **4,253
+platform cases/246 files**, **43 PostgreSQL cases**, fourteen uncached static/build tasks, ten-service
+Edge build, twenty mutation smoke journeys and **70 artifacts** pass. D2043 resolves a fixture import
+with the failed run retained. Inventory **2,431**; versions **0.0.153 / 0202 / 0188**, backup content 3
+unchanged. **07.2 and Phase 07 remain active** for explicit owner recovery remediation, production
+composition and runtime acceptance. D2030 remains open with its enabled failing upload regression.
+Continue immediately and report phase starts/completions.
+
 The [protected first-owner finalizer](evidence/07.2-provisioning-first-owner-finalization.md) now
 checks the reserved Auth identity and grants the initial administrator role in one guarded transaction.
 Historical recovery never re-promotes a demoted or deleted account. All **5,691 units/353 files**,

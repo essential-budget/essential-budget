@@ -1,5 +1,40 @@
 # Migration session checkpoint
 
+## 07.2 first-owner Auth coordinator verified; explicit recovery remediation next (2026-11-17)
+
+Based on `e835d4ef`, branch `feature/schedule-timing`. The
+[Auth evidence](evidence/07.2-provisioning-first-owner-auth.md) records current signup/original checks,
+one fresh claimed creation attempt, exact-ID recovery, guarded finalization and explicit password
+outcomes. All 5,697 units/354 files, 388 pure sources at per-file four-metric 100%, 4,253 platform
+cases/246 files, forty-three actual SQL cases, fourteen uncached static/build tasks, ten-service Edge
+build, twenty mutation smoke journeys and 70 artifacts pass. Inventory 2,431; versions 0.0.153 /
+0202 / 0188, backup content 3 unchanged. D2043 resolves a fixture import with original failure retained.
+Next unused D2044. 07.2 and Phase 07 remain active; continue immediately.
+
+**Exact next action:** implement a deliberate supported recovery path for confirmed first-owner Auth
+creation refusal and absent Auth after unknown dispatch before full user-facing setup acceptance.
+Review the existing durable original journal and private credential-generation tombstones. A read of
+absence or deletion history cannot alone fence a later Auth request across services. Do not silently
+reset a marker, recreate a deleted identity, adopt an unrelated email or change an existing password.
+Preserve original history and use guarded database authorization for every transition. No speculative
+retry solution or new locked product choice is already accepted. Continue independent production
+composition/runtime work if a particular hosted proof remains unavailable; D600/D1833 and D2030 are
+not reasons to stop the website/PWA track.
+
+The new coordinator uses the existing service exchange and fixed Auth admin GET/POST destinations.
+Only a fresh journal claim permits creation; loaded markers reconcile exact ID. A strict matching POST
+acknowledgment yields passwordOutcome accepted, loaded accounts/history yield unchanged, and lost
+reply plus exact-ID reconciliation yields uncertain. No password is stored or returned. Finalization
+rechecks current Auth correlation in the transaction. Completed history does not assert current access.
+Current sign-in/bootstrap and deployed custom-ID behavior remain separate requirements.
+
+Use `.local/provisioning-first-owner-auth/`: unit-first (6), integration-second (35), sql-first (43),
+coverage/report/binding, static/platform/Edge/smoke/artifacts and review. `integration-first.log` retains
+the import failure with zero executed cases. No hosted credentials were loaded and no browser,
+component, managed or desktop graph was rerun. D2030 remains enabled and failing with original
+wire-delivery evidence. Keep desktop/GCP deferred, report phase starts/completions, commit verified
+staged bytes and continue immediately.
+
 ## 07.2 protected first-owner finalization verified; privileged Auth transport next (2026-11-17)
 
 Based on `a7c208d8`, branch `feature/schedule-timing`. The
