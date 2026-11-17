@@ -1,5 +1,15 @@
 # Website and PWA execution track
 
+The [complete function artifacts](evidence/07.2-provisioning-function-artifacts.md) now bind
+all ten runtime services to checked build outputs, deployment configuration and a canonical
+checksum/byte manifest. D2018 fixes the missing admission declaration; D2019 retains and
+resolves the rename/dependency verification failures; D2020 corrects the citation location. All **5,528 units/342 files**, **373 pure
+sources** at per-file four-metric 100%, **4,011 platform cases/236 files**, fourteen uncached
+static/build tasks, twenty mutation smoke journeys and **70 artifacts** pass. Inventory
+**2,368**; versions **0.0.153 / 0202 / 0188**, backup content 3 unchanged. **07.2 remains active**
+for current remote function observations, complete staging, reconciliation and activation.
+D600/D1833 and full R1/R33 remain open. Continue website/PWA work immediately.
+
 The [guarded initial migration submission](evidence/07.2-provisioning-migration-submission.md)
 now binds checked build SQL to the exact remote origin inside one atomic invocation, then
 reconciles committed history after uncertain replies. All **5,516 units/341 files**, **372 pure

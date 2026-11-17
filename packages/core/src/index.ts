@@ -468,3 +468,5 @@ export * from "./database-migrations.js";
 export * from "./hosted-provisioning-origin.js";
 
 export * from "./database-migration-sql.js";
+
+export * from "./hosted-function-artifacts.js";

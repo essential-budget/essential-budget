@@ -503,6 +503,10 @@
     "./database-migration-sql": {
       "types": "./dist/database-migration-sql.d.ts",
       "default": "./dist/database-migration-sql.js"
+    },
+    "./hosted-function-artifacts": {
+      "types": "./dist/hosted-function-artifacts.d.ts",
+      "default": "./dist/hosted-function-artifacts.js"
     }
   },
   "scripts": {

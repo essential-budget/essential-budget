@@ -1,5 +1,52 @@
 # Migration session checkpoint
 
+## 07.2 complete function artifacts verified; remote deployment observations next (2026-11-16)
+
+Based on `8992bc22`, branch `feature/schedule-timing`. The
+[artifact evidence](evidence/07.2-provisioning-function-artifacts.md) binds all ten supported
+functions, existing slugs/gateway settings, production entry points and actual built file bytes.
+The original missing instance-admission configuration is fixed and causally rejected by the
+new complete-set build guard. Its signed-out token handler keeps its existing authorization.
+
+All 5,528 units/342 files, 373 pure sources at per-file four-metric 100%
+(10,299/8,697/2,601/9,368), 4,011 platform cases/236 files, fourteen uncached static/build tasks,
+actual ten-service Edge build, twenty mutation smoke journeys and 70 artifacts pass. Inventory
+2,368. Frontend 0.0.153, hosted 0202, local 0188 and backup content 3 unchanged. D2018-D2019
+resolve with original omission, two static failures, six coverage import failures and smoke
+server failure preserved. D2020 resolves the later citation-rule refusal through the provider
+changelog source, with no new hygiene exception. The authorized script rename must be staged for the existing hygiene
+scanner; rebuild dependencies after an interrupted graph before tests consume generated exports.
+Evidence: `.local/provisioning-functions/`. D2021 records the partial script-only commit
+`b83b7cd1` after a staging failure; the verified increment is completed by the following commit.
+Do not use that intermediate revision as a buildable checkpoint or rewrite its history. Next unused **D2022**.
+
+**Exact next action:** implement captured current Management function observations and their
+correlation with the complete build set. Reuse the portable artifact catalog/manifest, validate
+remote ID/slug/version/status/gateway/entry-point/bundle metadata and distinguish local source
+hashes from provider-compiled bundle hashes. No automatic deployment or deletion follows from
+an observation alone. Then implement complete staged upload and original-result reconciliation,
+durable deployment fencing and runtime verification before activation.
+
+Current OpenAPI remains in `.local/provisioning-contract/management-openapi.json`; selected
+function contracts are in `.local/provisioning-functions/management-contract.json`. Deploy
+accepts multipart metadata/files and optional bundleOnly; bulk update accepts full function
+metadata records. The official provider announcement describes bundleOnly=1 then atomic bulk
+metadata update. Its current error guide also documents missing bundles after concurrent deploy
+or failed bulk updates. ACTIVE metadata and local source hashes cannot establish runtime success.
+No current managed atomicity, missing-bundle recovery or stale-writer fencing proof exists yet.
+
+The build script is now `scripts/build-image-services.ts`, run by the pinned Bun runtime with
+its real TOML parser. It validates configuration and production entry points, compiles the full
+set before replacing its owned output, and writes `packages/platform/edge/dist/function-artifacts.json`
+after the ten checked source files. All checksums and byte counts match independently. The
+manifest is an artifact-integrity boundary, not a release fingerprint or remote deployment receipt.
+
+Keep subsequent Auth/Realtime settings, keys/Vault and deliberate first-owner initialization in
+order. Release packaging, guided SQL refusal remediation and later upgrade backup/fencing remain
+explicit. D600/D1833 and full R1/R33/Phase 07 remain open; native credential retention and desktop
+validation stay deferred. No Management mutation, paid usage or production deployment occurred.
+Continue website/PWA immediately and report full phase starts/completions separately.
+
 ## 07.2 initial migration verified; complete function deployment next (2026-11-16)
 
 Based on `beee1416`, branch `feature/schedule-timing`. The

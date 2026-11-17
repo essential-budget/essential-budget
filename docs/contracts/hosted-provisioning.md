@@ -166,6 +166,37 @@ backup/fencing, complete function-set activation and mounted setup controls rema
 work. The creation claim remains immutable across later upgrades. See the
 [submission evidence](../plans/migration/evidence/07.2-provisioning-migration-submission.md).
 
+## Complete local function artifacts
+
+`packages/core/src/hosted-function-artifacts.ts` defines the complete ten-service runtime
+catalog, existing endpoint slugs and deliberate JWT gateway settings. The build checks all
+production Edge entry points and parsed deployment configuration against that catalog before
+compiling. Missing, duplicate, unexpected or misconfigured functions cannot become a successful
+complete-set build. `instance-admission` now has its previously missing deployment declaration;
+its signed-out token flow reaches the existing invitation-validation handler without requiring
+a gateway JWT. Protected operations retain their handler and database authorization.
+
+The typed build script uses the pinned Bun runtime and its TOML parser, retains existing
+bundling and pinned dependency substitution, and collects all compiled sources before replacing
+its owned output directory. It writes a canonical `function-artifacts.json` only with the
+complete set. Each entry records the service, SHA-256 and actual UTF-8 byte count. Shared
+verification rejects missing, extra, changed, empty or binary sources and mismatched manifests.
+Returned manifests are detached and immutable. No hosted secrets or machine paths enter them.
+
+These hashes describe local JavaScript source bytes. The Management API's optional
+`ezbr_sha256` describes its compiled bundle and is a separate value. Neither local integrity
+nor remote ACTIVE metadata establishes that all deployed functions can be loaded and invoked.
+
+The [provider announcement](https://supabase.com/changelog/33720-deploy-and-update-edge-functions-using-the-management-api) describes
+staging with `bundleOnly=1`, then a bulk metadata update. The current
+[deploy](https://supabase.com/docs/reference/api/v1-deploy-a-function) and
+[bulk-update](https://supabase.com/docs/reference/api/v1-bulk-update-functions) contracts
+retain those operations. The current [error guide](https://supabase.com/docs/guides/functions/error-codes)
+also documents missing-bundle failures associated with concurrent deployments or failed bulk
+updates. Complete-set staging, original reconciliation, durable fencing and runtime verification
+remain required; no local test claims provider activation atomicity or current hosted acceptance.
+See the [artifact evidence](../plans/migration/evidence/07.2-provisioning-function-artifacts.md).
+
 ## Discovery and target verification
 
 Organization project pages validate their requested offset and limit, exact counts,

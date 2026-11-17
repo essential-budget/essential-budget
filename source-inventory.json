@@ -1271,10 +1271,6 @@
     "kind": "effect",
     "reason": "Hosted runtime environment and private HTTP entry composition; pure request/auth policy is separately covered"
   },
-  "scripts/build-image-services.mjs": {
-    "kind": "effect",
-    "reason": "Deterministic workspace build orchestration for pinned hosted runtime bundles; no deployment or credentials"
-  },
   "packages/feasibility/probes/hosted-image-services.py": {
     "kind": "effect",
     "reason": "Opt-in guarded disposable hosted proof of actual built image HTTP services; no default credentials or network"
@@ -9462,5 +9458,17 @@
   "scripts/tests/provisioning-submission.database.test.ts": {
     "kind": "test",
     "reason": "Disposable PostgreSQL bound initial migration, authority, rollback, concurrent replay and lost-reply reconciliation controls."
+  },
+  "scripts/build-image-services.ts": {
+    "kind": "effect",
+    "reason": "Complete checked Edge service compilation, runtime configuration validation and measured artifact output."
+  },
+  "packages/core/src/hosted-function-artifacts.ts": {
+    "kind": "pure",
+    "reason": "Complete hosted service catalog, immutable local artifact manifest and deployment configuration agreement."
+  },
+  "packages/core/tests/hosted-function-artifacts.unit.test.ts": {
+    "kind": "test",
+    "reason": "Complete function catalog, source integrity, immutable manifest and gateway/configuration agreement controls."
   }
 }

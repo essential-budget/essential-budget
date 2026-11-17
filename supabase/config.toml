@@ -20,6 +20,10 @@ entrypoint = "../packages/platform/edge/dist/backup-download.js"
 verify_jwt = true
 entrypoint = "../packages/platform/edge/dist/restore-image.js"
 
+[functions.instance-admission]
+verify_jwt = false
+entrypoint = "../packages/platform/edge/dist/instance-admission.js"
+
 [functions.instance-invitation-email]
 verify_jwt = true
 entrypoint = "../packages/platform/edge/dist/instance-invitation-email.js"

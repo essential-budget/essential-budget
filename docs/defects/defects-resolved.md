@@ -1,5 +1,75 @@
 # Resolved defects
 
+## D2021: staging failure allowed a partial local build-script commit
+
+The function-artifact staging command included a deletion already recorded in the index.
+Git refused the absent old script path, but subsequent shell commands continued and created
+`b83b7cd1` with only the build-script rename. The remaining verified core/configuration/docs
+stayed in the working tree. That intermediate revision lacks the new core dependency and is
+not a complete buildable increment. Preserve `.local/provisioning-functions/staging-failure.log`
+and `review-before-staging.json`. Complete the verified change in a follow-up commit without
+rewriting history. Validate staged paths and hashes before a separately sequenced commit;
+a staging failure must prevent that dependent commit command from running.
+
+Resolution in this follow-up: the remaining verified core, configuration, tests and evidence
+complete the artifact build. Staging validates exact reviewed file hashes and the staged path
+set before a separate commit operation. The earlier partial revision remains explicit in the
+checkpoint; no history is rewritten and no passing test is attributed to that revision alone.
+
+## D2020: provider announcement citations trigger the repository's GitHub URL rule
+
+The final source gate rejects two documentation citations to the provider's organizational
+announcement page under the repository-wide github-account-url rule. The citations describe
+supported deployment behavior and identify no developer account, but still require a compliant
+source location. Preserve `.local/provisioning-functions/source-final.log`. The provider publishes
+the same announcement on its own changelog domain; use that verified primary page without
+adding a hygiene exception or changing the rule, then rerun source and artifact checks.
+
+Resolution: both citations now use the verified primary announcement on the provider's
+changelog domain. The complete source gate passes with all seven existing exact exceptions
+unchanged; no new exception or relaxed identity rule is introduced.
+
+## D2019: unstaged build-script rename leaves the hygiene gate pointing at a removed file
+
+The first function-artifact graph stops after four successful tasks because the hygiene
+scanner enumerates the old tracked `scripts/build-image-services.mjs` path from the Git
+index, then lstat reports ENOENT. The script has moved to the typed `.ts` entry point.
+Preserve `.local/provisioning-functions/static-first.log`. Stage this authorized rename
+before rerunning the unchanged scanner; no source omission or hygiene exemption is needed.
+The interrupted graph may leave incomplete generated package output, which must be rebuilt
+before tests that consume those package exports.
+
+Follow-up: the second graph reached the same unstaged deletion before the rename was staged.
+The intervening coverage run passed 5,442 units but could not import six web suites because the
+interrupted platform build had removed its generated entry point. Preserve `static-second.log`
+and `coverage-second.log`. The sequential runner continued after those failed prerequisites; later commands must be
+assessed individually. Rebuild the dependency graph after staging the rename, then rerun
+complete coverage without counting those import failures as passes. The later full platform
+graph passed all 4,011 cases, but smoke could not start its server for the same missing generated
+package entry; preserve `smoke.log` and rerun it after the dependency rebuild.
+
+Resolution: the authorized script rename is staged and the complete dependency graph passes
+all fourteen uncached tasks. Final coverage passes all 5,528 units at per-file four-metric 100%,
+and all twenty smoke journeys pass after the rebuild. Original static/import/server failures
+remain preserved; no scanner exception or test weakening is introduced.
+
+## D2018: deployment configuration omits the built instance-admission function
+
+The complete-function inventory finds ten production Edge entry points but only nine entries
+in `supabase/config.toml`. `instance-admission` is built and called by the invitation flow,
+but has no deployment configuration or explicit gateway setting. Its token-based signed-out
+enrollment must reach the existing handler without a JWT gateway requirement; the handler
+still validates the invitation and performs protected enrollment/admission. Preserve
+`.local/provisioning-functions/catalog-before.json`. Add the missing declaration and enforce
+agreement among the complete service catalog, build outputs and deployment configuration.
+Do not infer hosted deployment or gateway acceptance from local configuration checks.
+
+Resolution: instance-admission now has an explicit verify_jwt=false deployment declaration
+consistent with its existing token-based signed-out handler. A complete portable catalog and
+build guard reject the original omission, enforce gateway/entry-point agreement and emit all
+ten checked artifacts. Twelve focused controls, the complete unit/static/platform graphs and
+twenty mutation smoke journeys pass. Hosted deployment acceptance remains pending.
+
 ## D2017: migration submission reads an object shape through its readonly schema wrapper
 
 The first focused migration submission run fails three units and all fifteen coordinator

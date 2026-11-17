@@ -1,5 +1,13 @@
 # Engineering inventory
 
+The complete function artifact contract adds one pure module and one unit suite, with the
+existing build effect renamed to typed TypeScript. Inventory **2,368**; all **373 pure sources**
+meet per-file four-metric 100% across **5,528 units/342 files**. All **4,011 platform cases**,
+fourteen uncached static/build tasks, twenty mutation smoke journeys and **70 artifacts** pass.
+The ten-service catalog checks production entry points, gateway configuration and local source
+integrity; no dependency or coverage exclusion is added. See the
+[artifact evidence](../plans/migration/evidence/07.2-provisioning-function-artifacts.md).
+
 Guarded initial migration adds three pure modules, one coordinator effect, one synthetic
 fixture and three test suites, bringing classification to **2,366** sources. All **372 pure
 files** meet per-file four-metric 100% across **5,516 units/341 files**. All **33 PostgreSQL
