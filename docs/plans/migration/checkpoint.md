@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## 07.2 first-owner replacement verified; history discovery/prior completion next (2026-11-17)
+
+Based on `c61d4a5a`, branch `feature/schedule-timing`. The
+[replacement evidence](evidence/07.2-provisioning-first-owner-replacement.md) records atomic private
+archival and different-identity reservation, exact replay and fencing of retired finalization. All
+5,709 units/355 files, 389 pure sources at per-file four-metric 100%, 4,267 platform cases/246 files,
+sixty-four actual SQL cases, fourteen uncached static/build tasks, ten-service Edge build, twenty
+mutation smoke journeys and 70 artifacts pass. Inventory 2,433; versions 0.0.153 / 0202 / 0188,
+backup content 3 unchanged. No new defect; next unused D2044. 07.2 and Phase 07 remain active.
+Continue immediately.
+
+**Exact next action:** add bounded private history enumeration for reload, then deliberate completion
+of a selected archived first-owner attempt. A late old Auth account may own the intended email after
+replacement. Its exact known archived ID/email/confirmation/private marker/active user must be checked
+inside the same original/full-ledger/identity transaction that archives the current uncompleted
+reservation and finalizes the chosen original. Never silently adopt unrelated accounts, reuse retired
+IDs for creation, reset passwords or re-promote completed historical owners. Keep archive records
+immutable; represent activation/completion without destroying retirement evidence. Completed first
+owner history prevents new replacement/grant transitions. Test lost replies and competing selections.
+
+Replacement currently supports a known old record and new immutable intent. The guarded transaction
+requires no existing old Auth account or first owner/admin, archives once and reserves a different
+UUID. A late old finalizer cannot match active progress; an Auth insertion that commits first causes
+replacement refusal. Replay validates archived original and exact new intent, returning the same UUID
+and later observed progress. Reads distinguish no history from corrupt JSON null. No history list,
+prior-attempt activation/grant, recovery UI or new endpoint is implemented in this increment.
+
+Use `.local/provisioning-first-owner-replacement/`: unit-core (16), unit-policy (16), integration-first
+(45), sql-first (62), sql-final (64), coverage/report/binding, static/platform/Edge/smoke/artifacts and
+review. No hosted credentials were loaded and no browser/component/managed/desktop graph was rerun.
+D2030 remains enabled and failing with original wire-delivery evidence. Keep desktop/GCP deferred,
+report phase starts/completions, commit verified staged bytes and continue immediately.
+
 ## 07.2 first-owner Auth coordinator verified; explicit recovery remediation next (2026-11-17)
 
 Based on `e835d4ef`, branch `feature/schedule-timing`. The

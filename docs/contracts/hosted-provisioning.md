@@ -10,8 +10,9 @@ pending. Durable publication claims and complete-set observations extend the ori
 complete-set publication transport and resumable Auth/Realtime settings are verified locally.
 Privileged current-original key reads and guarded initial Vault configuration are verified locally.
 Protected first-owner reservation, attempt recovery and guarded finalization are verified locally.
-Privileged Auth creation/readback is also verified locally. Explicit owner recovery remediation,
-production composition, runtime verification and complete activation acceptance remain pending.
+Privileged Auth creation/readback and explicit different-identity replacement are also verified locally.
+History discovery, deliberate completion of a prior attempt, production composition, runtime verification
+and complete activation acceptance remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
 
@@ -701,6 +702,40 @@ create a public endpoint or claim managed custom-ID/idempotency proof. The provi
 [privileged account creation](https://supabase.com/docs/reference/javascript/auth-admin-createuser)
 and [ID-based readback](https://supabase.com/docs/reference/javascript/auth-admin-getuserbyid).
 See the [executed evidence](../plans/migration/evidence/07.2-provisioning-first-owner-auth.md).
+
+## Explicit first-owner replacement and retired history
+
+The protected journal now supports deliberate replacement of an uncompleted reservation. The caller
+selects a different request intent bound to the same original/setup/project, optionally correcting the
+intended email. The transaction reserves a new server-generated Auth UUID. It never clears the old
+dispatch marker, reuses the retired identity for creation or grants an Auth dispatch permit.
+
+The existing setup transaction verifies the exact original, full hosted ledger and current instance,
+then locks identity state. Current progress must exactly match the expected original, with no completed
+first owner, administrator or existing Auth row for the old reserved UUID. An existing account directs
+recovery of that original; it is not silently replaced. New and old request IDs cannot already be
+archived. The transaction lazily creates a private permanent history table with a strict UUID primary
+key and nonnull JSON record, validates its shape, and revokes all client/service-role table access.
+It archives the old record with server retirement time and writes a new unclaimed reservation. Exact
+readback of both records precedes success; failed or false writes roll back both changes.
+
+A lost response replays against the exact new intent and archived prior identity. It returns the same
+new UUID, including later observed progress, without another allocation. Archive reads remain bound
+to the current original/request/instance and distinguish absence from corrupt JSON null. Known newer
+history cannot regress. Completion of a first owner prevents further replacement. A successful replay
+of an earlier replacement can still observe the already-completed new owner without changing roles.
+
+Identity serialization orders an in-flight Auth insert against replacement. If insertion commits first,
+replacement observes that account and refuses retirement. If replacement commits first, a late old Auth
+request may leave an unclaimed account, but old claims/finalization cannot act on the different current
+journal. Existing accounts and passwords are never reset or deleted by this operation. The initializer,
+application migrations and financial backup content stay unchanged; this is private setup metadata.
+
+The current API reads a retired attempt by known request UUID. Bounded history discovery and deliberate
+transactional completion of an explicitly selected prior attempt remain next, including the case where
+a late old account owns the intended email. No automatic retry, archive adoption or complete user-facing
+remediation is claimed. See the
+[executed evidence](../plans/migration/evidence/07.2-provisioning-first-owner-replacement.md).
 
 ## Discovery and target verification
 

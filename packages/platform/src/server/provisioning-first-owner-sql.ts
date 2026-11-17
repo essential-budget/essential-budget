@@ -137,3 +137,64 @@ export const provisioningFirstOwnerFinalize = transaction(
   PERFORM pg_catalog.set_config('eb_setup.first_owner_result',saved::text,true);
 `,
 );
+
+export const provisioningFirstOwnerHistoryCatalog = `SELECT c.relkind='r' AND c.relpersistence='p'
+AND (SELECT count(*) FROM pg_catalog.pg_attribute a WHERE a.attrelid=c.oid AND a.attnum>0 AND NOT a.attisdropped)=2
+AND EXISTS(SELECT 1 FROM pg_catalog.pg_attribute a WHERE a.attrelid=c.oid AND a.attname='request_id' AND a.attnum>0 AND NOT a.attisdropped
+  AND a.atttypid='pg_catalog.uuid'::regtype AND a.attnotnull AND a.attgenerated='' AND a.attidentity=''
+  AND EXISTS(SELECT 1 FROM pg_catalog.pg_constraint p WHERE p.conrelid=c.oid AND p.contype='p' AND p.conkey=ARRAY[a.attnum]))
+AND EXISTS(SELECT 1 FROM pg_catalog.pg_attribute a WHERE a.attrelid=c.oid AND a.attname='record' AND a.attnum>0 AND NOT a.attisdropped
+  AND a.atttypid='pg_catalog.jsonb'::regtype AND a.attnotnull AND a.attgenerated='' AND a.attidentity='') AS supported
+FROM pg_catalog.pg_class c WHERE c.oid=pg_catalog.to_regclass('eb_setup.first_owner_history')`;
+export const provisioningFirstOwnerHistoryRead = `SELECT h.record AS retired,h.request_id IS NULL AS empty,
+(SELECT instance_id FROM eb_private.identity_state WHERE singleton) AS instance_id
+FROM eb_setup.origin o LEFT JOIN eb_setup.first_owner_history h ON h.request_id=$5::uuid
+WHERE o.singleton AND o.format=1 AND o.origin_id=$1::uuid AND pg_catalog.date_trunc('milliseconds',o.created_at)=$2::timestamptz
+AND o.intent=$3::jsonb AND o.project=$4::jsonb`;
+export const provisioningFirstOwnerReplacementApply =
+  "SELECT pg_catalog.current_setting('eb_setup.first_owner_replacement')::jsonb AS replacement FROM eb_setup.apply_migrations($1::text,$2::jsonb)";
+/** Explicitly retires an uncompleted attempt and reserves a different identity; it grants no Auth permit. */
+export const provisioningFirstOwnerReplace = transaction(
+  `
+  PERFORM pg_catalog.set_config('eb_setup.first_owner_replacement','null',true);
+` +
+    columnGuard +
+    `
+  CREATE TABLE IF NOT EXISTS eb_setup.first_owner_history(request_id uuid PRIMARY KEY,record jsonb NOT NULL);
+  IF (SELECT supported FROM (${provisioningFirstOwnerHistoryCatalog}) metadata) IS DISTINCT FROM true THEN
+    RAISE EXCEPTION 'EB_PROVISIONING_OWNER_HISTORY_SCHEMA';
+  END IF;
+  REVOKE ALL ON eb_setup.first_owner_history FROM PUBLIC,anon,authenticated,service_role;
+  IF saved->'intent'=request->'intent' THEN
+    SELECT record INTO history FROM eb_setup.first_owner_history WHERE request_id=(request->'previous'->'intent'->>'requestId')::uuid;
+    IF history->'owner' IS DISTINCT FROM request->'previous'
+      OR saved->>'instanceId' IS DISTINCT FROM identity.instance_id::text
+      OR saved->>'instanceId' IS DISTINCT FROM history->'owner'->>'instanceId'
+      OR saved->>'userId' IS NOT DISTINCT FROM history->'owner'->>'userId'
+      OR (identity.first_owner_id IS NOT NULL AND identity.first_owner_id::text IS DISTINCT FROM saved->>'userId') THEN RETURN; END IF;
+    PERFORM pg_catalog.set_config('eb_setup.first_owner_replacement',pg_catalog.jsonb_build_object('retired',history,'current',saved)::text,true);
+    RETURN;
+  END IF;
+  IF saved IS DISTINCT FROM request->'previous'
+    OR saved->>'instanceId' IS DISTINCT FROM identity.instance_id::text
+    OR saved->'provisionedAt' IS DISTINCT FROM 'null'::jsonb
+    OR identity.first_owner_id IS NOT NULL
+    OR EXISTS(SELECT 1 FROM public.instance_members WHERE role='administrator')
+    OR EXISTS(SELECT 1 FROM auth.users WHERE id::text=saved->>'userId')
+    OR request->'intent'->>'requestId' IS NOT DISTINCT FROM saved->'intent'->>'requestId'
+    OR ((request->'intent')-'requestId'-'email') IS DISTINCT FROM ((saved->'intent')-'requestId'-'email')
+    OR EXISTS(SELECT 1 FROM eb_setup.first_owner_history WHERE request_id IN
+      ((saved->'intent'->>'requestId')::uuid,(request->'intent'->>'requestId')::uuid)) THEN RETURN; END IF;
+  history:=pg_catalog.jsonb_build_object('format',1,'owner',saved,
+    'retiredAt',pg_catalog.to_char(pg_catalog.clock_timestamp() AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'));
+  INSERT INTO eb_setup.first_owner_history(request_id,record) VALUES((saved->'intent'->>'requestId')::uuid,history);
+  completed:=pg_catalog.jsonb_build_object('format',1,'intent',request->'intent','instanceId',identity.instance_id,
+    'userId',pg_catalog.gen_random_uuid(),'createdAt',history->'retiredAt','dispatched',false,'provisionedAt',NULL);
+  UPDATE eb_setup.origin SET first_owner=completed WHERE singleton;
+  IF (SELECT first_owner FROM eb_setup.origin WHERE singleton) IS DISTINCT FROM completed
+    OR (SELECT record FROM eb_setup.first_owner_history WHERE request_id=(saved->'intent'->>'requestId')::uuid) IS DISTINCT FROM history THEN
+    RAISE EXCEPTION 'EB_PROVISIONING_OWNER_REPLACEMENT_UNCONFIRMED';
+  END IF;
+  PERFORM pg_catalog.set_config('eb_setup.first_owner_replacement',pg_catalog.jsonb_build_object('retired',history,'current',completed)::text,true);
+`,
+);

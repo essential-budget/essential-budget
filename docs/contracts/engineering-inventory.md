@@ -1,5 +1,13 @@
 # Engineering inventory
 
+Explicit first-owner retirement/replacement adds one pure core contract and its unit suite, and extends
+the existing SQL, policy, journal and tests. Inventory **2,433**; **389 pure sources** meet per-file
+four-metric 100% across **5,709 units/355 files**. All **4,267 platform cases/246 files**, **64 actual
+SQL cases**, fourteen uncached static/build tasks, ten-service Edge build, twenty mutation smoke
+journeys and **70 artifacts** pass. D2030 remains open. Application migrations, initializer, frontend
+version and coverage exclusions are unchanged. See the
+[replacement evidence](../plans/migration/evidence/07.2-provisioning-first-owner-replacement.md).
+
 Privileged first-owner Auth creation/readback adds one pure policy, one coordinator and focused
 unit/integration suites, plus two actual SQL journeys. Inventory **2,431**; **388 pure sources** meet
 per-file four-metric 100% across **5,697 units/354 files**. All **4,253 platform cases/246 files**,

@@ -144,3 +144,6 @@ export function provisioningFirstOwnerAction(input: unknown) {
       ? ("reconcile-auth" as const)
       : ("claim-auth" as const);
 }
+
+/** Shared validated shape for protected setup history; passwords are excluded. */
+export const provisioningFirstOwnerRecordSchema = recordSchema;

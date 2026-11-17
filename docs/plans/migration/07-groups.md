@@ -1,5 +1,15 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [explicit first-owner replacement](evidence/07.2-provisioning-first-owner-replacement.md) now
+archives an uncompleted attempt and reserves a different account ID in one guarded transaction. Lost
+replies recover the same replacement; retired attempts cannot finalize. All **5,709 units/355 files**,
+**389 pure sources** at per-file four-metric 100%, **4,267 platform cases/246 files**, **64 PostgreSQL
+cases**, fourteen uncached static/build tasks, ten-service Edge build, twenty mutation smoke journeys
+and **70 artifacts** pass. Inventory **2,433**; versions **0.0.153 / 0202 / 0188**, backup content 3
+unchanged. **07.2 and Phase 07 remain active** for history discovery, deliberate completion of a prior
+attempt, production composition and runtime acceptance. D2030 remains open with its enabled failing
+upload regression. Continue immediately and report phase starts/completions.
+
 The [privileged first-owner coordinator](evidence/07.2-provisioning-first-owner-auth.md) now creates
 only the reserved account after a fresh claim, reconciles exact identity after lost replies and uses
 guarded finalization. Password outcomes distinguish confirmed creation from unchanged or uncertain

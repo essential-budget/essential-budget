@@ -8,11 +8,18 @@ import {
   provisioningFirstOwnerPrepare,
   provisioningFirstOwnerClaim,
   provisioningFirstOwnerFinalize,
+  provisioningFirstOwnerHistoryCatalog,
+  provisioningFirstOwnerHistoryRead,
+  provisioningFirstOwnerReplacementApply,
+  provisioningFirstOwnerReplace,
 } from "../src/server/provisioning-first-owner-sql.js";
 import {
   firstOwnerBuild,
   firstOwnerIntent,
   firstOwnerRecord,
+  firstOwnerReplacementIntent,
+  firstOwnerRetiredRecord,
+  firstOwnerReplacementRecord,
   origin,
   record,
   credential,
@@ -298,4 +305,176 @@ it("requires a committed completion receipt without replacing immutable or prior
       { owner: { ...complete, password: "private" } },
     ]),
   ).toThrow("capability_unavailable");
+});
+it("reads only an exact retired request under the original and current instance", () => {
+  const p = create(firstOwnerBuild()),
+    owner = dispatch(firstOwnerRecord()),
+    catalog = p.historyCatalogRequest(origin, record, credential),
+    request = p.historyRequest(
+      origin,
+      record,
+      owner.intent.requestId,
+      credential,
+    );
+  expect(JSON.parse(catalog.body)).toMatchObject({
+    query: provisioningFirstOwnerHistoryCatalog,
+    parameters: [],
+    read_only: true,
+  });
+  expect(JSON.parse(request.body)).toMatchObject({
+    query: provisioningFirstOwnerHistoryRead,
+    parameters: [
+      origin.originId,
+      origin.createdAt,
+      JSON.stringify(record.intent),
+      JSON.stringify(record.project),
+      owner.intent.requestId,
+    ],
+    read_only: true,
+  });
+  expect(
+    p.historyResult(origin, record, owner.intent.requestId, [
+      {
+        retired: firstOwnerRetiredRecord(),
+        empty: false,
+        instance_id: instanceId,
+      },
+    ]),
+  ).toEqual(firstOwnerRetiredRecord());
+  expect(() => p.historyRequest(origin, record, "bad", credential)).toThrow(
+    "invalid_input",
+  );
+  expect(() => p.historyResult(origin, record, "bad", [])).toThrow(
+    "invalid_input",
+  );
+});
+it("distinguishes absent retirement from corrupt null, changed original and malformed history rows", () => {
+  const p = create(firstOwnerBuild()),
+    id = firstOwnerIntent().requestId;
+  expect(
+    p.historyResult(origin, record, id, [
+      { retired: null, empty: true, instance_id: instanceId },
+    ]),
+  ).toBeNull();
+  expect(() => p.historyResult(origin, record, id, [])).toThrow(
+    "duplicate_request_mismatch",
+  );
+  for (const input of [
+    null,
+    [{}],
+    [{ retired: null, empty: false, instance_id: instanceId }],
+    [
+      {
+        retired: firstOwnerRetiredRecord(),
+        empty: true,
+        instance_id: instanceId,
+      },
+    ],
+    [
+      {
+        retired: { private: "invalid" },
+        empty: false,
+        instance_id: instanceId,
+      },
+    ],
+  ])
+    expect(() => p.historyResult(origin, record, id, input)).toThrow(
+      "capability_unavailable",
+    );
+});
+it("refuses foreign retirement request and live instance bindings", () => {
+  const p = create(firstOwnerBuild()),
+    id = firstOwnerIntent().requestId,
+    row = {
+      retired: firstOwnerRetiredRecord(),
+      empty: false,
+      instance_id: instanceId,
+    };
+  expect(() =>
+    p.historyResult(origin, record, "00000000-0000-4000-8000-000000000099", [
+      row,
+    ]),
+  ).toThrow("duplicate_request_mismatch");
+  expect(() =>
+    p.historyResult(origin, record, id, [
+      { ...row, instance_id: "00000000-0000-4000-8000-000000000099" },
+    ]),
+  ).toThrow("duplicate_request_mismatch");
+  expect(() =>
+    p.historyResult(
+      { ...origin, originId: "00000000-0000-4000-8000-000000000099" },
+      record,
+      id,
+      [row],
+    ),
+  ).toThrow("duplicate_request_mismatch");
+});
+it("binds explicit replacement to fixed SQL and only a different original-bound intent", () => {
+  const p = create(firstOwnerBuild()),
+    previous = dispatch(firstOwnerRecord()),
+    intent = firstOwnerReplacementIntent(),
+    request = p.replacementRequest(
+      origin,
+      record,
+      previous,
+      intent,
+      credential,
+    ),
+    body = JSON.parse(request.body);
+  expect(body.query).toBe(provisioningFirstOwnerReplacementApply);
+  expect(body.read_only).toBe(false);
+  expect(body.parameters[0]).toBe(provisioningFirstOwnerReplace);
+  expect(JSON.parse(body.parameters[1])).toMatchObject({
+    origin,
+    previous,
+    intent,
+  });
+  expect(() =>
+    p.replacementRequest(origin, record, previous, previous.intent, credential),
+  ).toThrow("duplicate_request_mismatch");
+  expect(() =>
+    p.replacementRequest(
+      origin,
+      record,
+      { ...previous, provisionedAt: "2026-11-17T12:00:02.000Z" },
+      intent,
+      credential,
+    ),
+  ).toThrow("recovery_required");
+});
+it("requires strict committed archive and different-ID replacement evidence", () => {
+  const p = create(firstOwnerBuild()),
+    previous = dispatch(firstOwnerRecord()),
+    intent = firstOwnerReplacementIntent(),
+    value = {
+      retired: firstOwnerRetiredRecord(),
+      current: firstOwnerReplacementRecord(),
+    };
+  expect(
+    p.replacementResult(previous, intent, [{ replacement: value }]),
+  ).toEqual(value);
+  expect(() =>
+    p.replacementResult(previous, intent, [{ replacement: null }]),
+  ).toThrow("recovery_required");
+  for (const response of [
+    null,
+    [],
+    [{}],
+    [{ replacement: { ...value, private: "unexpected" } }],
+    [{ replacement: { ...value, retired: null } }],
+    [{ replacement: { ...value, current: { private: "invalid" } } }],
+  ])
+    expect(() => p.replacementResult(previous, intent, response)).toThrow(
+      "capability_unavailable",
+    );
+  expect(() =>
+    p.replacementResult(previous, intent, [
+      {
+        replacement: {
+          ...value,
+          current: { ...value.current, userId: previous.userId },
+        },
+      },
+    ]),
+  ).toThrow("duplicate_request_mismatch");
 });

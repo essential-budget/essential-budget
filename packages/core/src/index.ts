@@ -480,3 +480,5 @@ export * from "./hosted-provisioning-services.js";
 export * from "./hosted-provisioning-keys.js";
 
 export * from "./hosted-provisioning-first-owner.js";
+
+export * from "./hosted-provisioning-first-owner-recovery.js";

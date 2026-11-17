@@ -1,4 +1,9 @@
-import { DomainError } from "@essential-budget/core/primitives";
+import {
+  requireProvisioningFirstOwnerReplacement,
+  requireRetiredProvisioningFirstOwner,
+  requireProvisioningFirstOwnerReplacementResult,
+} from "@essential-budget/core/hosted-provisioning-first-owner-recovery";
+import { DomainError, uuidSchema } from "@essential-budget/core/primitives";
 import { provisioningIntentSchema } from "@essential-budget/core/hosted-provisioning-project";
 import {
   provisioningOriginTarget,
@@ -72,6 +77,30 @@ export function createProvisioningFirstOwnerJournal(
       : null;
     signal.throwIfAborted();
     return Object.freeze({ origin, owner });
+  }
+  async function readRetired(
+    origin: ReturnType<typeof provisioningMigrationOrigin>,
+    target: ReturnType<typeof provisioningOriginTarget>,
+    requestId: string,
+    credential: unknown,
+    signal: AbortSignal,
+  ) {
+    const exists = policy.catalogResult(
+      await http.send(
+        policy.historyCatalogRequest(origin, target, credential),
+        signal,
+        201,
+      ),
+    );
+    signal.throwIfAborted();
+    if (!exists) return null;
+    const value = await http.send(
+      policy.historyRequest(origin, target, requestId, credential),
+      signal,
+      201,
+    );
+    signal.throwIfAborted();
+    return policy.historyResult(origin, target, requestId, value);
   }
   async function perform<T>(
     originInput: unknown,
@@ -149,6 +178,97 @@ export function createProvisioningFirstOwnerJournal(
           return observed.owner === null
             ? prepared
             : mergeProvisioningFirstOwnerRecords(observed.owner, prepared);
+        },
+      );
+    },
+    readAttempt(
+      origin: unknown,
+      record: unknown,
+      requestIdInput: unknown,
+      credential: unknown,
+      caller: AbortSignal,
+    ) {
+      const parsed = uuidSchema.safeParse(requestIdInput);
+      if (!parsed.success) throw new DomainError("invalid_input");
+      return perform(
+        origin,
+        record,
+        credential,
+        caller,
+        async (observed, target, captured, owned) =>
+          readRetired(observed.origin, target, parsed.data, captured, owned),
+      );
+    },
+    replace(
+      origin: unknown,
+      record: unknown,
+      previousInput: unknown,
+      intentInput: unknown,
+      credential: unknown,
+      caller: AbortSignal,
+    ) {
+      const expected = parseProvisioningFirstOwnerRecord(previousInput),
+        intent = requireProvisioningFirstOwnerReplacement(
+          expected,
+          intentInput,
+        );
+      policy.requireOriginal(origin, record, expected.intent);
+      return perform(
+        origin,
+        record,
+        credential,
+        caller,
+        async (observed, target, captured, owned) => {
+          if (observed.owner === null) throw new DomainError("not_found");
+          let previous: ReturnType<typeof parseProvisioningFirstOwnerRecord>;
+          if (observed.owner.intent.requestId === expected.intent.requestId) {
+            previous = mergeProvisioningFirstOwnerRecords(
+              expected,
+              observed.owner,
+            );
+          } else {
+            requireProvisioningFirstOwnerIntent(observed.owner, intent);
+            const retired = await readRetired(
+              observed.origin,
+              target,
+              expected.intent.requestId,
+              captured,
+              owned,
+            );
+            if (retired === null) throw new DomainError("recovery_required");
+            previous = requireRetiredProvisioningFirstOwner(
+              expected,
+              retired,
+            ).owner;
+          }
+          const response = await http.send(
+            policy.replacementRequest(
+              observed.origin,
+              target,
+              previous,
+              intent,
+              captured,
+            ),
+            owned,
+            201,
+          );
+          owned.throwIfAborted();
+          const replacement = policy.replacementResult(
+            previous,
+            intent,
+            response,
+          );
+          return observed.owner.intent.requestId === intent.requestId
+            ? requireProvisioningFirstOwnerReplacementResult(
+                previous,
+                intent,
+                replacement.retired,
+                mergeProvisioningFirstOwnerRecords(
+                  observed.owner,
+                  replacement.current,
+                ),
+              )
+            : replacement;
         },
       );
     },

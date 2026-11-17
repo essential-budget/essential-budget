@@ -9681,7 +9681,7 @@
   },
   "packages/platform/src/server/provisioning-first-owner-sql.ts": {
     "kind": "pure",
-    "reason": "Fixed original/ledger-guarded owner reservation, dispatch claim and transactional finalization SQL"
+    "reason": "Fixed original/ledger-guarded owner reservation, claim, finalization, retirement and replacement SQL"
   },
   "packages/platform/src/server/provisioning-first-owner-policy.ts": {
     "kind": "pure",
@@ -9689,11 +9689,11 @@
   },
   "packages/platform/src/server/provisioning-first-owner-journal.ts": {
     "kind": "effect",
-    "reason": "Bounded privileged original recovery, owner reservation, fresh claims and finalization coordination"
+    "reason": "Bounded privileged owner reservation, claims, finalization, retired history and explicit replacement"
   },
   "packages/platform/tests/provisioning-first-owner-fixture.ts": {
     "kind": "fixture",
-    "reason": "Synthetic first-owner origin, intent and reservation shared by setup tests"
+    "reason": "Synthetic first-owner original, reservation and retirement/replacement records"
   },
   "packages/platform/tests/provisioning-first-owner-policy.unit.test.ts": {
     "kind": "test",
@@ -9701,7 +9701,7 @@
   },
   "scripts/tests/provisioning-first-owner.database.test.ts": {
     "kind": "test",
-    "reason": "Disposable PostgreSQL first-owner reservation, grant authorization, concurrency and lost-reply recovery"
+    "reason": "Disposable PostgreSQL first-owner authorization, concurrency, retirement, replacement and lost-reply recovery"
   },
   "packages/platform/tests/provisioning-first-owner-journal.integration.test.ts": {
     "kind": "test",
@@ -9722,5 +9722,13 @@
   "packages/platform/tests/provisioning-first-owner-coordinator.integration.test.ts": {
     "kind": "test",
     "reason": "Nonproduction first-owner Auth dispatch, original recovery, password outcome and lifetime controls"
+  },
+  "packages/core/src/hosted-provisioning-first-owner-recovery.ts": {
+    "kind": "pure",
+    "reason": "Strict retired first-owner history and explicit different-identity replacement correlation"
+  },
+  "packages/core/tests/hosted-provisioning-first-owner-recovery.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction first-owner retirement, original binding and replacement identity controls"
   }
 }

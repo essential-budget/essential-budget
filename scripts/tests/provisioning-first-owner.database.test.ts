@@ -15,6 +15,8 @@ import {
   provisioningFirstOwnerRead,
   provisioningFirstOwnerApply,
   provisioningFirstOwnerFinalize,
+  provisioningFirstOwnerHistoryRead,
+  provisioningFirstOwnerReplacementApply,
 } from "../../packages/platform/src/server/provisioning-first-owner-sql.js";
 import {
   provisioningOriginInitializer,
@@ -23,6 +25,7 @@ import {
 } from "../../packages/platform/src/provisioning-origin-sql.js";
 import {
   firstOwnerIntent,
+  firstOwnerReplacementIntent,
   record,
   credential,
   intent,
@@ -87,8 +90,14 @@ BEGIN READ ONLY; SELECT COALESCE(jsonb_agg(row),'[]'::jsonb) FROM (${body.query}
   const types =
     body.query === provisioningFirstOwnerRead
       ? "uuid,timestamptz,jsonb,jsonb"
-      : "text,jsonb";
-  if (!body.read_only) expect(body.query).toBe(provisioningFirstOwnerApply);
+      : body.query === provisioningFirstOwnerHistoryRead
+        ? "uuid,timestamptz,jsonb,jsonb,uuid"
+        : "text,jsonb";
+  if (!body.read_only)
+    expect([
+      provisioningFirstOwnerApply,
+      provisioningFirstOwnerReplacementApply,
+    ]).toContain(body.query);
   return JSON.parse(
     await database.sql(`\\set QUIET on
  ${body.read_only ? "BEGIN READ ONLY;" : "BEGIN;"}
@@ -804,3 +813,401 @@ it.each(["lost replies", "changed Auth marker"] as const)(
     }
   },
 );
+async function retiredAttempt(requestId = ownerIntent.requestId) {
+  if (
+    !policy.catalogResult(
+      await execute(policy.historyCatalogRequest(origin, record, credential)),
+    )
+  )
+    return null;
+  return policy.historyResult(
+    origin,
+    record,
+    requestId,
+    await execute(policy.historyRequest(origin, record, requestId, credential)),
+  );
+}
+async function replaceOwner(
+  previous: ProvisioningFirstOwnerRecord,
+  nextIntent = firstOwnerReplacementIntent(ownerIntent),
+) {
+  return policy.replacementResult(
+    previous,
+    nextIntent,
+    await execute(
+      policy.replacementRequest(
+        origin,
+        record,
+        previous,
+        nextIntent,
+        credential,
+      ),
+    ),
+  );
+}
+it("explicit replacement archives an unconfirmed attempt and reserves one different server identity", async () => {
+  const old = (await claim(await prepare()))!;
+  expect(await retiredAttempt()).toBeNull();
+  const replacement = await replaceOwner(old);
+  expect(replacement.retired.owner).toEqual(old);
+  expect(replacement.current.userId).not.toBe(old.userId);
+  expect(replacement.current.userId[14]).toBe("4");
+  expect(replacement.current.instanceId).toBe(old.instanceId);
+  expect(replacement.current.intent).toEqual(
+    firstOwnerReplacementIntent(ownerIntent),
+  );
+  expect(replacement.current.dispatched).toBe(false);
+  expect(replacement.current.provisionedAt).toBeNull();
+  expect(replacement.current.createdAt).toBe(replacement.retired.retiredAt);
+  expect(await read()).toEqual(replacement.current);
+  expect(await retiredAttempt()).toEqual(replacement.retired);
+  expect(await replaceOwner(old)).toEqual(replacement);
+  expect(
+    await database.sql("SELECT count(*) FROM eb_setup.first_owner_history"),
+  ).toBe("1");
+  expect(await database.sql("SELECT count(*) FROM auth.users")).toBe("0");
+});
+it("an undispatched intent can be deliberately corrected without clearing its original record", async () => {
+  const old = await prepare(),
+    replacement = await replaceOwner(old);
+  expect(replacement.retired.owner.dispatched).toBe(false);
+  expect(await retiredAttempt()).toEqual(replacement.retired);
+});
+it("identical concurrent replacements recover one archive and one new reservation", async () => {
+  const old = (await claim(await prepare()))!,
+    values = await Promise.all([replaceOwner(old), replaceOwner(old)]);
+  expect(values[0]).toEqual(values[1]);
+  expect(
+    await database.sql("SELECT count(*) FROM eb_setup.first_owner_history"),
+  ).toBe("1");
+});
+it("different concurrent replacement intents cannot both replace the original", async () => {
+  const old = (await claim(await prepare()))!,
+    other = {
+      ...firstOwnerReplacementIntent(ownerIntent),
+      requestId: "00000000-0000-4000-8000-000000000019",
+      email: "other@example.invalid",
+    };
+  const results = await Promise.allSettled([
+    replaceOwner(old),
+    replaceOwner(old, other),
+  ]);
+  expect(results.filter((value) => value.status === "fulfilled")).toHaveLength(
+    1,
+  );
+  expect(
+    await database.sql("SELECT count(*) FROM eb_setup.first_owner_history"),
+  ).toBe("1");
+});
+it("late old Auth creation and finalization cannot grant the retired identity", async () => {
+  const initial = await prepare(),
+    old = (await claim(initial))!,
+    replacement = await replaceOwner(old);
+  await insertReservedAuth(old);
+  await expect(finalize(old)).rejects.toThrow("recovery_required");
+  expect(await claim(initial)).toBeNull();
+  expect(await read()).toEqual(replacement.current);
+  const current = (await claim(replacement.current))!;
+  await insertReservedAuth(current);
+  const complete = await finalize(current);
+  expect(complete.userId).toBe(replacement.current.userId);
+  expect(
+    await database.sql(
+      `SELECT count(*) FROM public.instance_members WHERE user_id=${quote(old.userId)}`,
+    ),
+  ).toBe("0");
+  expect(await retiredAttempt()).toEqual(replacement.retired);
+});
+it("an existing original Auth account requires original recovery instead of replacement", async () => {
+  const old = await readyForFinalization();
+  await expect(replaceOwner(old)).rejects.toThrow("recovery_required");
+  expect(await read()).toEqual(old);
+  expect(await retiredAttempt()).toBeNull();
+});
+it.each(["first owner", "administrator"] as const)(
+  "recorded %s prevents a replacement reservation",
+  async (kind) => {
+    const old = (await claim(await prepare()))!;
+    if (kind === "first owner")
+      await database.sql(
+        `UPDATE eb_private.identity_state SET first_owner_id=${quote(old.userId)},provisioned_at=CURRENT_TIMESTAMP`,
+      );
+    else
+      await database.sql(
+        "INSERT INTO auth.users(id) VALUES('00000000-0000-4000-8000-000000000099');INSERT INTO public.instance_members(user_id,role) VALUES('00000000-0000-4000-8000-000000000099','administrator')",
+      );
+    await expect(replaceOwner(old)).rejects.toThrow("recovery_required");
+    expect(await read()).toEqual(old);
+    expect(await retiredAttempt()).toBeNull();
+  },
+);
+it("archive reads distinguish missing requests from corrupt stored JSON null", async () => {
+  const old = await prepare(),
+    replacement = await replaceOwner(old);
+  expect(
+    await retiredAttempt("00000000-0000-4000-8000-000000000099"),
+  ).toBeNull();
+  await database.sql(
+    "UPDATE eb_setup.first_owner_history SET record='null'::jsonb",
+  );
+  await expect(retiredAttempt()).rejects.toThrow("capability_unavailable");
+  await expect(replaceOwner(old)).rejects.toThrow("recovery_required");
+  expect(await read()).toEqual(replacement.current);
+});
+it("missing archival evidence cannot allocate another identity on replacement replay", async () => {
+  const old = await prepare(),
+    replacement = await replaceOwner(old);
+  await database.sql("DELETE FROM eb_setup.first_owner_history");
+  await expect(replaceOwner(old)).rejects.toThrow("recovery_required");
+  expect(await read()).toEqual(replacement.current);
+});
+it("an already retired request UUID cannot be reused for a new reservation", async () => {
+  const old = await prepare(),
+    replacement = await replaceOwner(old);
+  await expect(replaceOwner(replacement.current, ownerIntent)).rejects.toThrow(
+    "recovery_required",
+  );
+  expect(await read()).toEqual(replacement.current);
+  expect(await retiredAttempt()).toEqual(replacement.retired);
+});
+it("wrong existing history shape is refused without rewriting current progress", async () => {
+  const old = await prepare();
+  await database.sql(
+    "CREATE TABLE eb_setup.first_owner_history(request_id uuid PRIMARY KEY,record text NOT NULL)",
+  );
+  await expect(retiredAttempt()).rejects.toThrow("capability_unavailable");
+  await refused(
+    policy.replacementRequest(
+      origin,
+      record,
+      old,
+      firstOwnerReplacementIntent(ownerIntent),
+      credential,
+    ),
+    "EB_PROVISIONING_OWNER_HISTORY_SCHEMA",
+  );
+  expect(await read()).toEqual(old);
+});
+it("a false current-record acknowledgment rolls back archive creation and reservation", async () => {
+  const old = await prepare();
+  await database.sql(
+    `CREATE FUNCTION eb_setup.synthetic_refuse_replacement() RETURNS trigger LANGUAGE plpgsql AS $$BEGIN RETURN OLD;END$$;CREATE TRIGGER synthetic_refuse_replacement BEFORE UPDATE ON eb_setup.origin FOR EACH ROW EXECUTE FUNCTION eb_setup.synthetic_refuse_replacement();`,
+  );
+  await refused(
+    policy.replacementRequest(
+      origin,
+      record,
+      old,
+      firstOwnerReplacementIntent(ownerIntent),
+      credential,
+    ),
+    "EB_PROVISIONING_OWNER_REPLACEMENT_UNCONFIRMED",
+  );
+  expect(await read()).toEqual(old);
+  expect(await retiredAttempt()).toBeNull();
+  expect(
+    await database.sql(
+      "SELECT to_regclass('eb_setup.first_owner_history') IS NULL",
+    ),
+  ).toBe("t");
+});
+it("a false archive acknowledgment preserves both earlier history and current reservation", async () => {
+  const old = await prepare(),
+    replacement = await replaceOwner(old),
+    third = {
+      ...firstOwnerReplacementIntent(ownerIntent),
+      requestId: "00000000-0000-4000-8000-000000000019",
+    };
+  await database.sql(
+    `CREATE FUNCTION eb_setup.synthetic_wrong_archive() RETURNS trigger LANGUAGE plpgsql AS $$BEGIN NEW.record:='null'::jsonb;RETURN NEW;END$$;CREATE TRIGGER synthetic_wrong_archive BEFORE INSERT ON eb_setup.first_owner_history FOR EACH ROW EXECUTE FUNCTION eb_setup.synthetic_wrong_archive();`,
+  );
+  await refused(
+    policy.replacementRequest(
+      origin,
+      record,
+      replacement.current,
+      third,
+      credential,
+    ),
+    "EB_PROVISIONING_OWNER_REPLACEMENT_UNCONFIRMED",
+  );
+  expect(await read()).toEqual(replacement.current);
+  expect(await retiredAttempt()).toEqual(replacement.retired);
+  expect(
+    await database.sql("SELECT count(*) FROM eb_setup.first_owner_history"),
+  ).toBe("1");
+});
+it.each(["origin", "ledger", "instance"] as const)(
+  "replacement guards changed %s inside its transaction",
+  async (kind) => {
+    const old = await prepare();
+    if (kind === "origin")
+      await database.sql(
+        "UPDATE eb_setup.origin SET origin_id='00000000-0000-4000-8000-000000000099'",
+      );
+    else if (kind === "ledger")
+      await database.sql(
+        "UPDATE eb_private.schema_migrations SET checksum=repeat('c',64) WHERE ordinal=1",
+      );
+    else
+      await database.sql(
+        "UPDATE eb_private.identity_state SET instance_id='00000000-0000-4000-8000-000000000099'",
+      );
+    if (kind === "instance")
+      await expect(replaceOwner(old)).rejects.toThrow("recovery_required");
+    else
+      await refused(
+        policy.replacementRequest(
+          origin,
+          record,
+          old,
+          firstOwnerReplacementIntent(ownerIntent),
+          credential,
+        ),
+        kind === "origin"
+          ? "EB_PROVISIONING_ORIGIN_MISMATCH"
+          : "EB_PROVISIONING_LEDGER_MISMATCH",
+      );
+    expect(
+      await database.sql(`SELECT first_owner->>'userId' FROM eb_setup.origin`),
+    ).toBe(old.userId);
+  },
+);
+it("retired history remains private to setup authority", async () => {
+  await replaceOwner(await prepare());
+  for (const role of ["anon", "authenticated", "service_role"])
+    expect(
+      await database.sql(
+        `SELECT has_any_column_privilege('${role}','eb_setup.first_owner_history','SELECT,INSERT,UPDATE,REFERENCES')`,
+      ),
+    ).toBe("f");
+});
+it("the actual journal resumes a lost replacement reply without another reservation", async () => {
+  const old = (await claim(await prepare()))!,
+    build = readMigrations(process.cwd()),
+    lifetime = new AbortController();
+  let lose = true,
+    writes = 0;
+  const journal = createProvisioningFirstOwnerJournal(
+    { buildId: intent.buildId, migrations: build.manifest },
+    {},
+    {
+      async fetch(url, init) {
+        let value: unknown, status: number;
+        if (init.method === "GET") {
+          value = currentProject;
+          status = 200;
+        } else {
+          const body = bodySchema.parse(JSON.parse(String(init.body)));
+          value = await execute({ body: JSON.stringify(body) });
+          status = 201;
+          if (body.query === provisioningFirstOwnerReplacementApply) {
+            writes++;
+            if (lose) throw new Error("synthetic lost replacement reply");
+          }
+        }
+        const response = Response.json(value, { status });
+        Object.defineProperty(response, "url", { value: url });
+        return response;
+      },
+    },
+    lifetime.signal,
+  );
+  try {
+    await expect(
+      journal.replace(
+        origin,
+        record,
+        old,
+        firstOwnerReplacementIntent(ownerIntent),
+        credential,
+        new AbortController().signal,
+      ),
+    ).rejects.toThrow("retry_later");
+    const saved = await read();
+    lose = false;
+    const replacement = await journal.replace(
+      origin,
+      record,
+      old,
+      firstOwnerReplacementIntent(ownerIntent),
+      credential,
+      new AbortController().signal,
+    );
+    expect(replacement.current).toEqual(saved);
+    expect(
+      await journal.readAttempt(
+        origin,
+        record,
+        old.intent.requestId,
+        credential,
+        new AbortController().signal,
+      ),
+    ).toEqual(replacement.retired);
+    expect(writes).toBe(2);
+    expect(
+      await database.sql("SELECT count(*) FROM eb_setup.first_owner_history"),
+    ).toBe("1");
+  } finally {
+    lifetime.abort();
+  }
+});
+it("replacement replay observes later completed new-owner history without another reservation", async () => {
+  const old = await prepare(),
+    replacement = await replaceOwner(old),
+    current = (await claim(replacement.current))!;
+  await insertReservedAuth(current);
+  const completed = await finalize(current);
+  const replay = await replaceOwner(old);
+  expect(replay.retired).toEqual(replacement.retired);
+  expect(replay.current).toEqual(completed);
+  expect(
+    await database.sql("SELECT count(*) FROM eb_setup.first_owner_history"),
+  ).toBe("1");
+});
+it("replacement waits for an in-flight original Auth insertion and then refuses retirement", async () => {
+  const old = (await claim(await prepare()))!;
+  let control: Promise<string> | undefined,
+    attempt: Promise<string> | undefined;
+  async function waitFor(query: string) {
+    for (let n = 0; n < 100; n++) {
+      if ((await database.sql(query)) === "1") return;
+      await setTimeout(25);
+    }
+    throw new Error("Owner replacement serialization barrier timed out");
+  }
+  try {
+    control = database.sql(
+      `SET application_name='synthetic-owner-insert-control';BEGIN;INSERT INTO auth.users(id,email) VALUES(${quote(old.userId)},${quote(old.intent.email)});SELECT pg_sleep(4);COMMIT;`,
+    );
+    await waitFor(
+      "SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() AND application_name='synthetic-owner-insert-control' AND wait_event='PgSleep'",
+    );
+    const body = bodySchema.parse(
+      JSON.parse(
+        policy.replacementRequest(
+          origin,
+          record,
+          old,
+          firstOwnerReplacementIntent(ownerIntent),
+          credential,
+        ).body,
+      ),
+    );
+    attempt = database.sql(`\\set QUIET on
+   SET application_name='synthetic-owner-replace';BEGIN;
+   PREPARE replace_owner(text,jsonb) AS SELECT jsonb_agg(row) FROM (${body.query}) row;
+   EXECUTE replace_owner(${body.parameters.map(quote).join(",")});COMMIT;`);
+    await waitFor(
+      "SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() AND application_name='synthetic-owner-replace' AND wait_event_type='Lock'",
+    );
+    const [, result] = await Promise.all([control, attempt]);
+    expect(JSON.parse(result)).toEqual([{ replacement: null }]);
+    expect(await read()).toEqual(old);
+    expect(await retiredAttempt()).toBeNull();
+  } finally {
+    await Promise.allSettled(
+      [control, attempt].filter((task) => task !== undefined),
+    );
+  }
+});

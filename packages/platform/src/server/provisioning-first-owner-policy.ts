@@ -1,3 +1,8 @@
+import {
+  parseRetiredProvisioningFirstOwner,
+  requireProvisioningFirstOwnerReplacement,
+  requireProvisioningFirstOwnerReplacementResult,
+} from "@essential-budget/core/hosted-provisioning-first-owner-recovery";
 import { z } from "zod";
 import { DomainError, uuidSchema } from "@essential-budget/core/primitives";
 import { selectMigrations } from "@essential-budget/core/database-migrations";
@@ -21,6 +26,10 @@ import {
   provisioningFirstOwnerPrepare,
   provisioningFirstOwnerClaim,
   provisioningFirstOwnerFinalize,
+  provisioningFirstOwnerHistoryCatalog,
+  provisioningFirstOwnerHistoryRead,
+  provisioningFirstOwnerReplacementApply,
+  provisioningFirstOwnerReplace,
 } from "./provisioning-first-owner-sql.js";
 const catalogSchema = z
   .array(z.strictObject({ supported: z.literal(true) }))
@@ -35,6 +44,36 @@ const readSchema = z
   )
   .length(1);
 const writeSchema = z.array(z.strictObject({ owner: z.unknown() })).length(1);
+const historyReadSchema = z
+  .array(
+    z.strictObject({
+      retired: z.unknown(),
+      empty: z.boolean(),
+      instance_id: uuidSchema,
+    }),
+  )
+  .length(1);
+const replacementWriteSchema = z
+  .array(
+    z.strictObject({
+      replacement: z
+        .strictObject({ retired: z.unknown(), current: z.unknown() })
+        .nullable(),
+    }),
+  )
+  .length(1);
+function observedRetired(input: unknown) {
+  try {
+    return parseRetiredProvisioningFirstOwner(input);
+  } catch {
+    throw new DomainError("capability_unavailable");
+  }
+}
+function historyRequestId(input: unknown) {
+  const parsed = uuidSchema.safeParse(input);
+  if (!parsed.success) throw new DomainError("invalid_input");
+  return parsed.data;
+}
 function observed(input: unknown) {
   try {
     return parseProvisioningFirstOwnerRecord(input);
@@ -274,6 +313,122 @@ export function createProvisioningFirstOwnerPolicy(build: {
       if (value.provisionedAt === null)
         throw new DomainError("capability_unavailable");
       return mergeProvisioningFirstOwnerRecords(previous, value);
+    },
+    historyCatalogRequest(
+      origin: unknown,
+      record: unknown,
+      credential: unknown,
+    ) {
+      return request(
+        origin,
+        record,
+        credential,
+        provisioningFirstOwnerHistoryCatalog,
+        [],
+        true,
+      );
+    },
+    historyRequest(
+      originInput: unknown,
+      recordInput: unknown,
+      requestIdInput: unknown,
+      credential: unknown,
+    ) {
+      const target = provisioningOriginTarget(recordInput),
+        origin = provisioningMigrationOrigin(originInput, target, buildId),
+        requestId = historyRequestId(requestIdInput);
+      return request(
+        origin,
+        target,
+        credential,
+        provisioningFirstOwnerHistoryRead,
+        [
+          origin.originId,
+          origin.createdAt,
+          JSON.stringify(target.intent),
+          JSON.stringify(target.project),
+          requestId,
+        ],
+        true,
+      );
+    },
+    historyResult(
+      origin: unknown,
+      record: unknown,
+      requestIdInput: unknown,
+      input: unknown,
+    ) {
+      const requestId = historyRequestId(requestIdInput);
+      if (Array.isArray(input) && input.length === 0)
+        throw new DomainError("duplicate_request_mismatch");
+      const parsed = historyReadSchema.safeParse(input);
+      if (!parsed.success) throw new DomainError("capability_unavailable");
+      const row = parsed.data[0]!;
+      if (row.empty) {
+        if (row.retired !== null)
+          throw new DomainError("capability_unavailable");
+        return null;
+      }
+      const retired = observedRetired(row.retired);
+      requireProvisioningFirstOwnerOriginal(
+        origin,
+        record,
+        retired.owner.intent,
+        buildId,
+      );
+      if (
+        retired.owner.intent.requestId !== requestId ||
+        retired.owner.instanceId !== row.instance_id
+      )
+        throw new DomainError("duplicate_request_mismatch");
+      return retired;
+    },
+    replacementRequest(
+      originInput: unknown,
+      recordInput: unknown,
+      previousInput: unknown,
+      intentInput: unknown,
+      credential: unknown,
+    ) {
+      const origin = provisioningMigrationOrigin(
+          originInput,
+          recordInput,
+          buildId,
+        ),
+        previous = parseProvisioningFirstOwnerRecord(previousInput),
+        intent = requireProvisioningFirstOwnerReplacement(
+          previous,
+          intentInput,
+        );
+      requireProvisioningFirstOwnerOriginal(
+        origin,
+        recordInput,
+        previous.intent,
+        buildId,
+      );
+      return request(
+        origin,
+        recordInput,
+        credential,
+        provisioningFirstOwnerReplacementApply,
+        [
+          provisioningFirstOwnerReplace,
+          JSON.stringify({ origin, ledger, previous, intent }),
+        ],
+        false,
+      );
+    },
+    replacementResult(previous: unknown, intent: unknown, input: unknown) {
+      const parsed = replacementWriteSchema.safeParse(input);
+      if (!parsed.success) throw new DomainError("capability_unavailable");
+      const value = parsed.data[0]!.replacement;
+      if (value === null) throw new DomainError("recovery_required");
+      return requireProvisioningFirstOwnerReplacementResult(
+        previous,
+        intent,
+        observedRetired(value.retired),
+        observed(value.current),
+      );
     },
     claimResult(previous: unknown, input: unknown) {
       const expected = markProvisioningFirstOwnerDispatched(previous),

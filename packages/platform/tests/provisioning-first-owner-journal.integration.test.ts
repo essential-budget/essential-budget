@@ -11,11 +11,18 @@ import {
   provisioningFirstOwnerPrepare,
   provisioningFirstOwnerClaim,
   provisioningFirstOwnerFinalize,
+  provisioningFirstOwnerHistoryCatalog,
+  provisioningFirstOwnerHistoryRead,
+  provisioningFirstOwnerReplacementApply,
+  provisioningFirstOwnerReplace,
 } from "../src/server/provisioning-first-owner-sql.js";
 import {
   firstOwnerBuild,
   firstOwnerIntent,
   firstOwnerRecord,
+  firstOwnerReplacementIntent,
+  firstOwnerRetiredRecord,
+  firstOwnerReplacementRecord,
   origin,
   record,
   credential,
@@ -34,6 +41,10 @@ function fixture(configuration: unknown = {}) {
     calls: { url: string; init: RequestInit }[] = [];
   const state = {
     column: false,
+    historyColumn: false,
+    retired: null as unknown,
+    replacements: 0,
+    allocations: 0,
     owner: null as unknown,
     origin: { ...origin },
     instanceId,
@@ -49,6 +60,8 @@ function fixture(configuration: unknown = {}) {
     onPrepare: async () => {},
     onClaim: async () => {},
     onFinalize: async () => {},
+    onHistory: async () => {},
+    onReplace: async () => {},
   };
   const effects = {
     async fetch(url: string, init: RequestInit & { cache: "no-store" }) {
@@ -83,6 +96,50 @@ function fixture(configuration: unknown = {}) {
               instance_id: state.instanceId,
             },
           ];
+        } else if (body.query === provisioningFirstOwnerHistoryCatalog) {
+          result = state.historyColumn ? [{ supported: true }] : [];
+        } else if (body.query === provisioningFirstOwnerHistoryRead) {
+          await state.onHistory();
+          const retired =
+            body.parameters[4] === firstOwnerIntent().requestId
+              ? state.retired
+              : null;
+          result = [
+            { retired, empty: retired === null, instance_id: state.instanceId },
+          ];
+        } else if (body.query === provisioningFirstOwnerReplacementApply) {
+          expect(body.read_only).toBe(false);
+          expect(body.parameters[0]).toBe(provisioningFirstOwnerReplace);
+          const data = JSON.parse(body.parameters[1]!) as {
+            previous: unknown;
+            intent: unknown;
+          };
+          state.replacements++;
+          if (
+            state.writeStatus === 201 &&
+            isDeepStrictEqual(state.owner, data.previous)
+          ) {
+            state.historyColumn = true;
+            state.retired = firstOwnerRetiredRecord(data.previous);
+            state.owner = {
+              ...firstOwnerReplacementRecord(),
+              intent: data.intent,
+            };
+            state.allocations++;
+          }
+          await state.onReplace();
+          result =
+            state.writeReply === undefined
+              ? [
+                  {
+                    replacement:
+                      state.retired === null
+                        ? null
+                        : { retired: state.retired, current: state.owner },
+                  },
+                ]
+              : state.writeReply;
+          status = state.writeStatus;
         } else {
           expect(body.query).toBe(provisioningFirstOwnerApply);
           expect(body.read_only).toBe(false);
@@ -560,5 +617,355 @@ it("finalization retirement during final transport cleanup suppresses the result
   };
   await expect(
     f.journal.finalize(origin, record, saved, credential, signal()),
+  ).rejects.toThrow("cancelled");
+});
+it("reads missing or exact archived attempts without creating metadata", async () => {
+  const f = fixture(),
+    id = firstOwnerIntent().requestId;
+  expect(
+    await f.journal.readAttempt(origin, record, id, credential, signal()),
+  ).toBeNull();
+  f.state.historyColumn = true;
+  f.state.retired = firstOwnerRetiredRecord();
+  expect(
+    await f.journal.readAttempt(origin, record, id, credential, signal()),
+  ).toEqual(firstOwnerRetiredRecord());
+  expect(
+    await f.journal.readAttempt(
+      origin,
+      record,
+      "00000000-0000-4000-8000-000000000099",
+      credential,
+      signal(),
+    ),
+  ).toBeNull();
+  expect(f.state.replacements).toBe(0);
+});
+it("invalid historical request IDs fail before I/O and corrupt history stays distinct from absence", async () => {
+  const f = fixture();
+  expect(() =>
+    f.journal.readAttempt(origin, record, "bad", credential, signal()),
+  ).toThrow("invalid_input");
+  expect(f.calls).toHaveLength(0);
+  f.state.historyColumn = true;
+  f.state.retired = { private: "bad" };
+  await expect(
+    f.journal.readAttempt(
+      origin,
+      record,
+      firstOwnerIntent().requestId,
+      credential,
+      signal(),
+    ),
+  ).rejects.toThrow("capability_unavailable");
+});
+it("explicit replacement returns the archived original and a different unclaimed identity", async () => {
+  const f = fixture(),
+    old = prepared(f),
+    nextIntent = firstOwnerReplacementIntent();
+  const result = await f.journal.replace(
+    origin,
+    record,
+    old,
+    nextIntent,
+    credential,
+    signal(),
+  );
+  expect(result).toEqual({
+    retired: firstOwnerRetiredRecord(old),
+    current: firstOwnerReplacementRecord(),
+  });
+  expect(f.state.allocations).toBe(1);
+  expect(f.state.claims).toBe(0);
+  expect(
+    await f.journal.replace(
+      origin,
+      record,
+      old,
+      nextIntent,
+      credential,
+      signal(),
+    ),
+  ).toEqual(result);
+  expect(f.state.allocations).toBe(1);
+});
+it("a lost committed replacement reply recovers the same archive and new identity", async () => {
+  const f = fixture(),
+    old = prepared(f);
+  f.state.onReplace = async () => {
+    throw new Error("private lost replacement reply");
+  };
+  await expect(
+    f.journal.replace(
+      origin,
+      record,
+      old,
+      firstOwnerReplacementIntent(),
+      credential,
+      signal(),
+    ),
+  ).rejects.toThrow("retry_later");
+  f.state.onReplace = async () => {};
+  expect(
+    (
+      await f
+        .renew()
+        .replace(
+          origin,
+          record,
+          old,
+          firstOwnerReplacementIntent(),
+          credential,
+          signal(),
+        )
+    ).current,
+  ).toEqual(firstOwnerReplacementRecord());
+  expect(f.state.allocations).toBe(1);
+});
+it("replacement archives newer remote dispatch history rather than the stale caller snapshot", async () => {
+  const f = fixture(),
+    old = prepared(f);
+  f.state.owner = dispatch(old);
+  expect(
+    (
+      await f.journal.replace(
+        origin,
+        record,
+        old,
+        firstOwnerReplacementIntent(),
+        credential,
+        signal(),
+      )
+    ).retired.owner,
+  ).toEqual(dispatch(old));
+});
+it("a replacement replay preserves later observed new-account progress", async () => {
+  const f = fixture(),
+    old = prepared(f);
+  f.state.retired = firstOwnerRetiredRecord(old);
+  f.state.historyColumn = true;
+  f.state.owner = {
+    ...dispatch(firstOwnerReplacementRecord()),
+    provisionedAt: "2026-11-17T12:00:03.000Z",
+  };
+  f.state.writeReply = [
+    {
+      replacement: {
+        retired: f.state.retired,
+        current: firstOwnerReplacementRecord(),
+      },
+    },
+  ];
+  expect(
+    (
+      await f.journal.replace(
+        origin,
+        record,
+        old,
+        firstOwnerReplacementIntent(),
+        credential,
+        signal(),
+      )
+    ).current,
+  ).toEqual(f.state.owner);
+  expect(f.state.allocations).toBe(0);
+});
+it("missing or regressed archival evidence refuses replacement replay before a write", async () => {
+  const f = fixture(),
+    old = dispatch(prepared(f));
+  f.state.owner = firstOwnerReplacementRecord();
+  await expect(
+    f.journal.replace(
+      origin,
+      record,
+      old,
+      firstOwnerReplacementIntent(),
+      credential,
+      signal(),
+    ),
+  ).rejects.toThrow("recovery_required");
+  f.state.historyColumn = true;
+  f.state.retired = firstOwnerRetiredRecord(firstOwnerRecord());
+  await expect(
+    f.journal.replace(
+      origin,
+      record,
+      old,
+      firstOwnerReplacementIntent(),
+      credential,
+      signal(),
+    ),
+  ).rejects.toThrow("duplicate_request_mismatch");
+  expect(f.state.replacements).toBe(0);
+});
+it("a missing or foreign current reservation cannot be replaced", async () => {
+  const f = fixture(),
+    old = firstOwnerRecord();
+  await expect(
+    f.journal.replace(
+      origin,
+      record,
+      old,
+      firstOwnerReplacementIntent(),
+      credential,
+      signal(),
+    ),
+  ).rejects.toThrow("not_found");
+  prepared(f);
+  f.state.owner = {
+    ...firstOwnerReplacementRecord(),
+    intent: {
+      ...firstOwnerReplacementIntent(),
+      email: "foreign@example.invalid",
+    },
+  };
+  await expect(
+    f.journal.replace(
+      origin,
+      record,
+      old,
+      firstOwnerReplacementIntent(),
+      credential,
+      signal(),
+    ),
+  ).rejects.toThrow("duplicate_request_mismatch");
+  expect(f.state.replacements).toBe(0);
+});
+it("completed input and reused intent cannot start a replacement request", () => {
+  const f = fixture();
+  expect(() =>
+    f.journal.replace(
+      origin,
+      record,
+      {
+        ...dispatch(firstOwnerRecord()),
+        provisionedAt: "2026-11-17T12:00:02.000Z",
+      },
+      firstOwnerReplacementIntent(),
+      credential,
+      signal(),
+    ),
+  ).toThrow("recovery_required");
+  expect(() =>
+    f.journal.replace(
+      origin,
+      record,
+      firstOwnerRecord(),
+      firstOwnerIntent(),
+      credential,
+      signal(),
+    ),
+  ).toThrow("duplicate_request_mismatch");
+  expect(f.calls).toHaveLength(0);
+});
+it("concurrent identical replacement requests observe one new reservation", async () => {
+  const f = fixture(),
+    old = prepared(f),
+    other = f.renew(),
+    values = await Promise.all([
+      f.journal.replace(
+        origin,
+        record,
+        old,
+        firstOwnerReplacementIntent(),
+        credential,
+        signal(),
+      ),
+      other.replace(
+        origin,
+        record,
+        old,
+        firstOwnerReplacementIntent(),
+        credential,
+        signal(),
+      ),
+    ]);
+  expect(values[0]).toEqual(values[1]);
+  expect(f.state.allocations).toBe(1);
+});
+it("refused and malformed replacement acknowledgments cannot fabricate a new reservation", async () => {
+  const f = fixture(),
+    old = prepared(f);
+  f.state.writeReply = [{ replacement: null }];
+  await expect(
+    f.journal.replace(
+      origin,
+      record,
+      old,
+      firstOwnerReplacementIntent(),
+      credential,
+      signal(),
+    ),
+  ).rejects.toThrow("recovery_required");
+  f.state.writeReply = [{ replacement: { private: "bad" } }];
+  await expect(
+    f.journal.replace(
+      origin,
+      record,
+      old,
+      firstOwnerReplacementIntent(),
+      credential,
+      signal(),
+    ),
+  ).rejects.toThrow("capability_unavailable");
+});
+it.each(["caller", "owner"] as const)(
+  "%s retirement after replacement suppresses delivery while preserving remote recovery",
+  async (who) => {
+    const f = fixture(),
+      old = prepared(f),
+      caller = new AbortController();
+    f.state.onReplace = async () => {
+      (who === "caller" ? caller : f.owner).abort();
+    };
+    await expect(
+      f.journal.replace(
+        origin,
+        record,
+        old,
+        firstOwnerReplacementIntent(),
+        credential,
+        caller.signal,
+      ),
+    ).rejects.toThrow("cancelled");
+    f.state.onReplace = async () => {};
+    expect(
+      (
+        await f
+          .renew()
+          .replace(
+            origin,
+            record,
+            old,
+            firstOwnerReplacementIntent(),
+            credential,
+            signal(),
+          )
+      ).current,
+    ).toEqual(firstOwnerReplacementRecord());
+    expect(f.state.allocations).toBe(1);
+  },
+);
+it("retirement during replacement transport cleanup prevents successful delivery", async () => {
+  const f = fixture(),
+    old = prepared(f);
+  f.state.onReplace = async () => {
+    f.calls
+      .at(-1)!
+      .init.signal!.addEventListener(
+        "abort",
+        () => queueMicrotask(() => f.owner.abort()),
+        { once: true },
+      );
+  };
+  await expect(
+    f.journal.replace(
+      origin,
+      record,
+      old,
+      firstOwnerReplacementIntent(),
+      credential,
+      signal(),
+    ),
   ).rejects.toThrow("cancelled");
 });
