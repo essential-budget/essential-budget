@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [privileged key reader](evidence/07.2-provisioning-key-reader.md) now checks current
+original/project authority and retrieves the default modern keys used by the hosted runtime.
+Keys remain transient within the server module; no browser connection or progress record gains
+an elevated key. All **5,665 units/350 files**, **382 pure sources** at per-file four-metric 100%,
+**4,167 platform cases/243 files**, fourteen uncached static/build tasks, ten-service Edge build,
+twenty mutation smoke journeys and **70 artifacts** pass. D2037-D2038 resolve test-fixture findings
+with failures retained. Inventory **2,412**; versions **0.0.153 / 0202 / 0188**, backup content 3
+unchanged. **D2030 remains open with its enabled failing upload regression.** **07.2 and Phase 07
+remain active** for Vault initialization, deliberate first owner, composition and runtime checks.
+Continue the website/PWA track and report each phase when it begins and completes.
+
 The [resumable service coordinator](evidence/07.2-provisioning-service-configuration.md) now
 sets Auth signup disablement and private-only Realtime through fixed patches, with current-original
 checks and fresh readback of both settings after changes. Lost replies resume from observed settings.

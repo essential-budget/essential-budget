@@ -1,5 +1,14 @@
 # Engineering inventory
 
+Privileged key discovery adds one pure core policy/unit suite and one server reader/integration
+suite. The existing service secret-key schema moves unchanged to the portable provider contract;
+its server export remains compatible. Inventory **2,412**; **382 pure sources** meet per-file
+four-metric 100% across **5,665 units/350 files**. All **4,167 platform cases/243 files**, fourteen
+uncached static/build tasks, ten-service Edge build, twenty mutation smoke journeys and **70
+artifacts** pass. D2037-D2038 resolve fixture findings; D2030 remains open. Browser/SQL suites
+retain prior evidence and are not rerun. See the
+[key-reader evidence](../plans/migration/evidence/07.2-provisioning-key-reader.md).
+
 Service configuration adds two pure policies, their unit suites, one coordinator/integration suite
 and a browser probe/suite. Inventory **2,408**; **381 pure sources** meet per-file four-metric 100%
 across **5,656 units/349 files**. All **4,146 platform cases/242 files**, **14 service browser

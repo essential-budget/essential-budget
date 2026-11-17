@@ -1,5 +1,43 @@
 # Migration session checkpoint
 
+## 07.2 privileged key discovery verified locally; Vault initialization next (2026-11-17)
+
+Based on `5f7fe637`, branch `feature/schedule-timing`. The
+[key-reader evidence](evidence/07.2-provisioning-key-reader.md) records current-original-bound modern
+default keys confined to a transient server boundary. All 5,665 units/350 files, 382 pure sources at
+per-file four-metric 100% (10,610/8,944/2,669/9,657), 4,167 platform cases/243 files, fourteen uncached
+static/build tasks, ten-service Edge build, twenty mutation smoke journeys and 70 artifacts pass.
+Inventory 2,412; versions 0.0.153 / 0202 / 0188, backup content 3 unchanged. D2037-D2038 resolve
+fixture findings with original failures preserved. Next unused D2039. 07.2 and Phase 07 stay active.
+
+**Exact next action:** implement original-bound Vault initialization through the existing
+`eb_private.fn_hosted_dispatch_configure` routine. Read a credential-free logging preflight before
+sending secret parameters. Bind the transaction to the exact protected original and complete
+build-owned hosted ledger with the shared transaction lock/preparation. Use bound parameters and
+return only nonsecret readback. Distinguish absent initial configuration from conflicting or already
+active configuration; never silently rotate/disable a working instance during setup resumption.
+Use the existing hosted-dispatch and Vault fixtures for real disposable PostgreSQL checks. Current
+Vault documentation was inspected; actual hosted Vault behavior is not inferred from the fixture.
+
+`createProvisioningKeyReader` lives under `platform/server` and is not imported by ordinary browser
+composition. It reuses the fixed Management key request and protected original coordinators, and
+checks lifetime after HTTP cleanup. The portable core policy selects one modern default per type,
+matching existing runtime names, rejects hidden/malformed/ambiguous/custom-template defaults and
+discards unrelated material. It reacquires keys each time. The common service secret format moved
+unchanged to core with its old server export retained. These are reads, not write authority or a new
+hosted endpoint. Privileged composition and first-owner coordination remain required.
+
+Use `.local/provisioning-key-reader/`: `unit-final.log` (20), `integration-final.log` (21), coverage/
+report/binding, final static/platform/Edge/smoke/artifacts and review. The first integration/static
+failures retain D2037/D2038. The initial focused unit command matched only nine cases; the corrected
+three-file command supplies the reported twenty. Pure hashes bind coverage after fixture corrections.
+Prior browser/SQL checks were not rerun. No hosted credentials or paid resources were used.
+
+D2030 remains enabled and failing, with its exact delivery evidence preserved. D600/D1833 and full
+R1/R33 stay pending. Continue Vault, first owner, privileged composition, runtime checks, release
+packaging and guided SQL refusal remediation. Keep desktop/GCP deferred, report phase starts and
+completions, verify staged hashes and commit separately before continuing.
+
 ## 07.2 service configuration verified locally; keys/Vault next (2026-11-17)
 
 Based on `744440b9`, branch `feature/schedule-timing`. The

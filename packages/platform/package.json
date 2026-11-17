@@ -187,6 +187,10 @@
     "./browser/report-export.worker": {
       "types": "./dist/browser/report-export.worker.d.ts",
       "default": "./dist/browser/report-export.worker.js"
+    },
+    "./server/provisioning-key-reader": {
+      "types": "./dist/server/provisioning-key-reader.d.ts",
+      "default": "./dist/server/provisioning-key-reader.js"
     }
   },
   "scripts": {

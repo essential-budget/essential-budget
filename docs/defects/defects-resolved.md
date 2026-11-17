@@ -1,5 +1,24 @@
 # Resolved defects
 
+## D2037: key-reader fixture expects the wrong existing identity refusal
+
+The first key-reader integration graph passes twenty cases and fails one because its changed-project
+case expects `duplicate_request_mismatch`. The existing project recovery parser rejects a project
+whose name does not match the setup intent with `invalid_input` before merge comparison. The
+privileged read correctly refuses to return keys. Preserve `.local/provisioning-key-reader/integration-first.log`;
+correct the test to assert that established refusal without changing the shared recovery policy.
+
+Resolved 2026-11-17: The changed-project fixture now asserts the existing invalid_input refusal; all 21 key-reader integrations and 4,167 platform cases pass. Shared identity behavior is unchanged. See the [key-reader evidence](../plans/migration/evidence/07.2-provisioning-key-reader.md).
+
+## D2038: key-reader fixture initializes an overwritten status value
+
+The first uncached key-reader static graph stops on `no-useless-assignment`: every response branch
+assigns a status, so the fixture's initial status value is never used. Preserve
+`.local/provisioning-key-reader/static-first.log`. Declare the numeric status without its redundant
+initializer and rerun the graph with the lint rule unchanged.
+
+Resolved 2026-11-17: The fixture declares the status without an overwritten initial value. All fourteen uncached static/build tasks pass with the lint rule unchanged. See the [key-reader evidence](../plans/migration/evidence/07.2-provisioning-key-reader.md).
+
 ## D2034: service setup can return an earlier configured observation after a sibling change
 
 The first service coordinator refreshes only a setting it changes. A setting that was already

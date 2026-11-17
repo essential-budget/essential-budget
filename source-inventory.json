@@ -9630,5 +9630,21 @@
   "scripts/browser/provisioning-service.spec.ts": {
     "kind": "test",
     "reason": "Native PATCH and empty 204 handling, partial setup reload and concurrent desired-state configuration"
+  },
+  "packages/core/src/hosted-provisioning-keys.ts": {
+    "kind": "pure",
+    "reason": "Portable default modern key selection and shared secret-key format validation"
+  },
+  "packages/core/tests/hosted-provisioning-keys.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test"
+  },
+  "packages/platform/src/server/provisioning-key-reader.ts": {
+    "kind": "effect",
+    "reason": "Privileged bounded current-original and transient Management key reads"
+  },
+  "packages/platform/tests/provisioning-key-reader.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction privileged setup integration test"
   }
 }

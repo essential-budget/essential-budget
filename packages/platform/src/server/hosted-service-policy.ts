@@ -1,11 +1,8 @@
 import { timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { DomainError } from "@essential-budget/core/primitives";
-
-export const hostedServiceSecretKeySchema = z
-  .string()
-  .max(512)
-  .regex(/^sb_secret_[A-Za-z0-9_-]{20,}$/);
+import { hostedServiceSecretKeySchema } from "@essential-budget/core/hosted-provisioning-keys";
+export { hostedServiceSecretKeySchema } from "@essential-budget/core/hosted-provisioning-keys";
 const configurationSchema = z.strictObject({
   projectReference: z.string().regex(/^[a-z]{20}$/),
   publishableKey: z

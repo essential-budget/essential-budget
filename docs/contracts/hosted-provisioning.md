@@ -8,7 +8,8 @@ protected remote staging SQL and its bounded coordinator are verified locally.
 Staged multipart upload and receipt recovery are implemented with D2030 browser delivery acceptance
 pending. Durable publication claims and complete-set observations extend the original journal;
 complete-set publication transport and resumable Auth/Realtime settings are verified locally.
-Keys/Vault, first-owner coordination, runtime verification and complete activation acceptance
+Privileged current-original key reads are verified locally. Vault initialization, first-owner
+coordination, production composition, runtime verification and complete activation acceptance
 remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
@@ -521,6 +522,46 @@ The current provider reference allows null for the required fields returned by b
 fixtures include synthetic CORS responses and do not establish authenticated Management access.
 D600, D1833 and D2030 remain open. See the
 [executed evidence](../plans/migration/evidence/07.2-provisioning-service-configuration.md).
+
+## Privileged current key discovery
+
+`createProvisioningKeyReader` is exported only through `platform/server/provisioning-key-reader`.
+Repository import boundaries prohibit ordinary browser modules from importing it. It captures the
+build/effects/lifetime, validates the expected original and starts current project, protected-origin
+and fixed Management key reads concurrently. Current authority must match the exact setup/project,
+origin nonce/time and creation build before the result can return. These separate reads do not
+constitute an atomic provider snapshot or authorize a subsequent write.
+
+The existing scoped Management request builder supplies
+`GET /v1/projects/{ref}/api-keys?reveal=true`. The
+[key endpoint reference](https://supabase.com/docs/reference/api/v1-get-project-api-keys) describes
+modern and legacy entries with optional nullable key material. Setup selects exactly one modern
+publishable and one modern secret entry named `default`, matching the names already used by the
+hosted runtime configuration. Additional named keys are permitted and ignored. Missing, renamed or
+duplicate defaults require recovery; order and legacy entries cannot choose an alternative silently.
+Masked, absent or malformed selected material is refused. A customized default secret JWT template
+is unsupported by this initial setup boundary and is refused rather than presumed to have the
+built-in service role. Actual service authorization still comes from the operation using the key.
+
+The existing secret-key schema is shared unchanged through the portable core provider contract;
+server imports remain compatible. Only the selected key pair is projected. Unrelated descriptions,
+hashes, templates and key material are discarded. The pair is immutable and transient inside the
+privileged setup boundary, never a public connection or setup-progress value. Every call reads keys
+again, so rotation is not hidden by a cache. No key is created, renamed, rotated or persisted by this
+reader, and no new hosted endpoint is introduced here.
+
+The existing bounded HTTP layer owns destination/redirect checks, response size/UTF-8 validation,
+byte-buffer clearing and stable errors. Current caller/owner retirement is checked after outer HTTP
+cleanup before secret material can return. This controls result delivery and references; immutable
+JavaScript strings cannot promise physical memory erasure. Privileged composition must consume the
+pair only for the original-bound setup action and release it afterward. Ordinary browser storage
+receives only the separately validated public connection metadata.
+
+The [current API key guide](https://supabase.com/docs/guides/getting-started/api-keys) documents
+modern publishable/secret roles and named runtime key dictionaries. The reader is a local privileged
+module, not a browser workaround for D600. Vault initialization, deliberate first-owner handling,
+production composition and authenticated runtime acceptance remain required. See the
+[executed evidence](../plans/migration/evidence/07.2-provisioning-key-reader.md).
 
 ## Discovery and target verification
 

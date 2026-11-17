@@ -519,6 +519,10 @@
     "./hosted-provisioning-services": {
       "types": "./dist/hosted-provisioning-services.d.ts",
       "default": "./dist/hosted-provisioning-services.js"
+    },
+    "./hosted-provisioning-keys": {
+      "types": "./dist/hosted-provisioning-keys.d.ts",
+      "default": "./dist/hosted-provisioning-keys.js"
     }
   },
   "scripts": {
