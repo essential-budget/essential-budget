@@ -1,5 +1,13 @@
 # Engineering inventory
 
+Protected first-owner finalization extends the existing SQL, descriptor and journal modules. Inventory
+remains **2,427**; **387 pure sources** meet per-file four-metric 100% across **5,691 units/353 files**.
+All **4,218 platform cases/245 files**, **41 actual SQL cases**, fourteen uncached static/build tasks,
+ten-service Edge build, twenty mutation smoke journeys and **70 artifacts** pass. D2042 resolves a
+fixture expectation; D2030 remains open. Application migrations, initializer, frontend version and
+coverage exclusions are unchanged. See the
+[finalization evidence](../plans/migration/evidence/07.2-provisioning-first-owner-finalization.md).
+
 First-owner recovery adds three pure policies, one privileged journal, focused unit/integration/SQL
 suites and a synthetic fixture. Inventory **2,427**; **387 pure sources** meet per-file four-metric
 100% across **5,689 units/353 files**. All **4,210 platform cases/245 files**, **19 actual SQL cases**,

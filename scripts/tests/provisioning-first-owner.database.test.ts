@@ -1,3 +1,4 @@
+import { setTimeout } from "node:timers/promises";
 import { beforeEach, afterEach, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { z } from "zod";
@@ -317,7 +318,7 @@ it("first-owner progress keeps the original stage and private client grants inta
       ),
     ).toBe("f");
 });
-it("the real journal recovers lost committed preparation and claim replies without another permit", async () => {
+it("the real journal recovers lost preparation, claim and completion replies without another permit", async () => {
   const build = readMigrations(process.cwd()),
     owner = new AbortController();
   let lose = "prepare",
@@ -388,7 +389,280 @@ it("the real journal recovers lost committed preparation and claim replies witho
     ).toBeNull();
     expect(writes).toBe(3);
     expect((await read())!.dispatched).toBe(true);
+    const dispatched = (await read())!;
+    await insertReservedAuth(dispatched);
+    lose = "finalize";
+    await expect(
+      journal.finalize(
+        origin,
+        record,
+        dispatched,
+        credential,
+        new AbortController().signal,
+      ),
+    ).rejects.toThrow("retry_later");
+    lose = "";
+    const completed = await journal.finalize(
+      origin,
+      record,
+      dispatched,
+      credential,
+      new AbortController().signal,
+    );
+    expect(completed.provisionedAt).not.toBeNull();
+    expect(completed).toEqual(await read());
+    expect(writes).toBe(5);
   } finally {
     owner.abort();
   }
 });
+async function readyForFinalization() {
+  const saved = (await claim(await prepare()))!;
+  await insertReservedAuth(saved);
+  return saved;
+}
+async function insertReservedAuth(saved: ProvisioningFirstOwnerRecord) {
+  const metadata = {
+    essential_budget_setup_owner: {
+      requestId: saved.intent.requestId,
+      originId: saved.intent.originId,
+      instanceId: saved.instanceId,
+    },
+  };
+  await database.sql(
+    `INSERT INTO auth.users(id,email,email_confirmed_at,raw_app_meta_data) VALUES(${quote(saved.userId)},${quote(saved.intent.email)},CURRENT_TIMESTAMP,${quote(JSON.stringify(metadata))}::jsonb)`,
+  );
+}
+async function finalize(previous: ProvisioningFirstOwnerRecord) {
+  return policy.finalizeResult(
+    previous,
+    await execute(policy.finalizeRequest(origin, record, previous, credential)),
+  );
+}
+it("finalizes the exact confirmed reserved Auth identity and recovers one historical receipt", async () => {
+  const saved = await readyForFinalization(),
+    completed = await finalize(saved);
+  expect(completed.provisionedAt).not.toBeNull();
+  expect(completed).toEqual(await read());
+  expect(
+    await database.sql(
+      `SELECT role FROM public.instance_members WHERE user_id=${quote(saved.userId)}`,
+    ),
+  ).toBe("administrator");
+  expect(await finalize(completed)).toEqual(completed);
+  await expect(finalize(saved)).rejects.toThrow("recovery_required");
+  expect(await prepare()).toEqual(completed);
+});
+it.each([
+  ["missing marker", "UPDATE auth.users SET raw_app_meta_data='{}'"],
+  [
+    "wrong private marker",
+    "UPDATE auth.users SET raw_app_meta_data=jsonb_set(raw_app_meta_data,'{essential_budget_setup_owner,requestId}','\"00000000-0000-4000-8000-000000000099\"')",
+  ],
+  [
+    "editable user marker",
+    "UPDATE auth.users SET raw_user_meta_data=raw_app_meta_data,raw_app_meta_data='{}'",
+  ],
+  [
+    "different email",
+    "UPDATE auth.users SET email='different@example.invalid'",
+  ],
+  ["unconfirmed email", "UPDATE auth.users SET email_confirmed_at=NULL"],
+  [
+    "banned account",
+    "UPDATE auth.users SET banned_until=CURRENT_TIMESTAMP+interval '1 hour'",
+  ],
+  ["deleted account", "UPDATE auth.users SET deleted_at=CURRENT_TIMESTAMP"],
+  ["disabled user", "UPDATE public.users SET disabled_at=CURRENT_TIMESTAMP"],
+  ["absent account", "DELETE FROM auth.users"],
+] as const)(
+  "refuses a new grant for %s without recording completion",
+  async (_, change) => {
+    const saved = await readyForFinalization();
+    await database.sql(change);
+    await expect(finalize(saved)).rejects.toThrow("recovery_required");
+    expect((await read())!.provisionedAt).toBeNull();
+    expect(
+      await database.sql(
+        "SELECT count(*) FROM public.instance_members WHERE role='administrator'",
+      ),
+    ).toBe("0");
+  },
+);
+it("refuses an undispatched journal even when Auth metadata matches", async () => {
+  const saved = await readyForFinalization();
+  await database.sql(
+    "UPDATE eb_setup.origin SET first_owner=jsonb_set(first_owner,'{dispatched}','false')",
+  );
+  await expect(finalize(saved)).rejects.toThrow("recovery_required");
+  expect(
+    await database.sql(
+      "SELECT first_owner_id IS NULL FROM eb_private.identity_state",
+    ),
+  ).toBe("t");
+});
+it("existing completion survives demotion and later account deletion without another grant", async () => {
+  const saved = await readyForFinalization(),
+    completed = await finalize(saved);
+  await database.sql(`INSERT INTO auth.users(id) VALUES('00000000-0000-4000-8000-000000000099');
+ INSERT INTO public.instance_members(user_id,role) VALUES('00000000-0000-4000-8000-000000000099','administrator');
+ UPDATE public.instance_members SET role='member' WHERE user_id=${quote(saved.userId)};`);
+  expect(await finalize(completed)).toEqual(completed);
+  expect(
+    await database.sql(
+      `SELECT role FROM public.instance_members WHERE user_id=${quote(saved.userId)}`,
+    ),
+  ).toBe("member");
+  await database.sql(`DELETE FROM auth.users WHERE id=${quote(saved.userId)}`);
+  expect(await finalize(completed)).toEqual(completed);
+  expect(
+    await database.sql(
+      `SELECT count(*) FROM public.instance_members WHERE user_id=${quote(saved.userId)}`,
+    ),
+  ).toBe("0");
+});
+it("simultaneous finalizations commit one original timestamp and no replacement membership", async () => {
+  const saved = await readyForFinalization(),
+    results = await Promise.allSettled([finalize(saved), finalize(saved)]);
+  expect(results.filter((value) => value.status === "fulfilled")).toHaveLength(
+    1,
+  );
+  const completed = (await read())!;
+  expect(await finalize(completed)).toEqual(completed);
+  expect(
+    await database.sql(
+      `SELECT count(*) FROM public.instance_members WHERE user_id=${quote(saved.userId)}`,
+    ),
+  ).toBe("1");
+});
+it("owner finalization rolls back the role and history if journal persistence fails", async () => {
+  const saved = await readyForFinalization();
+  await database.sql(`CREATE FUNCTION eb_setup.synthetic_fail_completion() RETURNS trigger LANGUAGE plpgsql AS $$BEGIN RAISE EXCEPTION 'synthetic completion failure';END$$;
+ CREATE TRIGGER synthetic_fail_completion BEFORE UPDATE ON eb_setup.origin FOR EACH ROW EXECUTE FUNCTION eb_setup.synthetic_fail_completion();`);
+  await refused(
+    policy.finalizeRequest(origin, record, saved, credential),
+    "synthetic completion failure",
+  );
+  expect(
+    await database.sql(
+      "SELECT first_owner_id IS NULL FROM eb_private.identity_state",
+    ),
+  ).toBe("t");
+  expect(
+    await database.sql("SELECT count(*) FROM public.instance_members"),
+  ).toBe("0");
+  expect(await read()).toEqual(saved);
+});
+it("a false provisioning acknowledgment cannot produce a completed journal", async () => {
+  const saved = await readyForFinalization();
+  await database.sql(
+    "CREATE OR REPLACE FUNCTION public.fn_provision_first_owner(target_user_id uuid) RETURNS uuid LANGUAGE sql AS $$SELECT target_user_id$$",
+  );
+  await refused(
+    policy.finalizeRequest(origin, record, saved, credential),
+    "EB_PROVISIONING_OWNER_UNCONFIRMED",
+  );
+  expect(await read()).toEqual(saved);
+});
+it.each(["origin", "ledger", "instance"] as const)(
+  "finalization checks changed %s inside the transaction",
+  async (kind) => {
+    const saved = await readyForFinalization();
+    if (kind === "origin")
+      await database.sql(
+        "UPDATE eb_setup.origin SET origin_id='00000000-0000-4000-8000-000000000099'",
+      );
+    else if (kind === "ledger")
+      await database.sql(
+        "UPDATE eb_private.schema_migrations SET checksum=repeat('c',64) WHERE ordinal=1",
+      );
+    else
+      await database.sql(
+        "UPDATE eb_private.identity_state SET instance_id='00000000-0000-4000-8000-000000000099'",
+      );
+    if (kind === "instance")
+      await expect(finalize(saved)).rejects.toThrow("recovery_required");
+    else
+      await refused(
+        policy.finalizeRequest(origin, record, saved, credential),
+        kind === "origin"
+          ? "EB_PROVISIONING_ORIGIN_MISMATCH"
+          : "EB_PROVISIONING_LEDGER_MISMATCH",
+      );
+    expect(
+      await database.sql("SELECT count(*) FROM public.instance_members"),
+    ).toBe("0");
+  },
+);
+it("a false journal acknowledgment rolls back the initial role and owner identity", async () => {
+  const saved = await readyForFinalization();
+  await database.sql(`CREATE FUNCTION eb_setup.synthetic_wrong_completion() RETURNS trigger LANGUAGE plpgsql AS $$BEGIN NEW.first_owner:=jsonb_set(NEW.first_owner,'{provisionedAt}','null');RETURN NEW;END$$;
+ CREATE TRIGGER synthetic_wrong_completion BEFORE UPDATE ON eb_setup.origin FOR EACH ROW EXECUTE FUNCTION eb_setup.synthetic_wrong_completion();`);
+  await refused(
+    policy.finalizeRequest(origin, record, saved, credential),
+    "EB_PROVISIONING_OWNER_UNCONFIRMED",
+  );
+  expect(
+    await database.sql(
+      "SELECT first_owner_id IS NULL FROM eb_private.identity_state",
+    ),
+  ).toBe("t");
+  expect(
+    await database.sql("SELECT count(*) FROM public.instance_members"),
+  ).toBe("0");
+  expect(await read()).toEqual(saved);
+});
+it("another recorded first owner cannot be adopted by finalization", async () => {
+  const saved = await readyForFinalization();
+  await database.sql(
+    "UPDATE eb_private.identity_state SET first_owner_id='00000000-0000-4000-8000-000000000099',provisioned_at=CURRENT_TIMESTAMP",
+  );
+  await expect(finalize(saved)).rejects.toThrow("recovery_required");
+  expect(await read()).toEqual(saved);
+});
+it.each(["marker", "confirmation"] as const)(
+  "serializes Auth %s changes with the final grant",
+  async (kind) => {
+    const saved = await readyForFinalization();
+    let control: Promise<string> | undefined,
+      attempt: Promise<unknown> | undefined;
+    async function waitFor(query: string) {
+      for (let n = 0; n < 100; n++) {
+        if ((await database.sql(query)) === "1") return;
+        await setTimeout(25);
+      }
+      throw new Error("Owner finalization serialization barrier timed out");
+    }
+    try {
+      control =
+        database.sql(`SET application_name='synthetic-owner-control';BEGIN;
+   UPDATE auth.users SET ${kind === "marker" ? "raw_app_meta_data='{}'" : "email_confirmed_at=NULL"} WHERE id=${quote(saved.userId)};
+   SELECT pg_sleep(4);COMMIT;`);
+      await waitFor(
+        "SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() AND application_name='synthetic-owner-control' AND wait_event='PgSleep'",
+      );
+      const body = bodySchema.parse(
+        JSON.parse(
+          policy.finalizeRequest(origin, record, saved, credential).body,
+        ),
+      );
+      attempt = database.sql(`\\set QUIET on
+   SET application_name='synthetic-owner-finalize';BEGIN;
+   PREPARE finalize_owner(text,jsonb) AS SELECT jsonb_agg(row) FROM (${body.query}) row;
+   EXECUTE finalize_owner(${body.parameters.map(quote).join(",")});COMMIT;`);
+      await waitFor(
+        "SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() AND application_name='synthetic-owner-finalize' AND wait_event_type='Lock'",
+      );
+      const [, result] = await Promise.all([control, attempt]);
+      expect(JSON.parse(String(result))).toEqual([{ owner: null }]);
+      expect(await read()).toEqual(saved);
+      expect(
+        await database.sql("SELECT count(*) FROM public.instance_members"),
+      ).toBe("0");
+    } finally {
+      await Promise.allSettled(
+        [control, attempt].filter((task) => task !== undefined),
+      );
+    }
+  },
+);

@@ -11,6 +11,7 @@ import {
   requireProvisioningFirstOwnerOriginal,
   requireProvisioningFirstOwnerIntent,
   markProvisioningFirstOwnerDispatched,
+  mergeProvisioningFirstOwnerRecords,
 } from "@essential-budget/core/hosted-provisioning-first-owner";
 import { provisioningManagementCredential } from "../provisioning-management-policy.js";
 import {
@@ -19,6 +20,7 @@ import {
   provisioningFirstOwnerApply,
   provisioningFirstOwnerPrepare,
   provisioningFirstOwnerClaim,
+  provisioningFirstOwnerFinalize,
 } from "./provisioning-first-owner-sql.js";
 const catalogSchema = z
   .array(z.strictObject({ supported: z.literal(true) }))
@@ -234,6 +236,44 @@ export function createProvisioningFirstOwnerPolicy(build: {
         ],
         false,
       );
+    },
+    finalizeRequest(
+      originInput: unknown,
+      recordInput: unknown,
+      ownerInput: unknown,
+      credential: unknown,
+    ) {
+      const origin = provisioningMigrationOrigin(
+          originInput,
+          recordInput,
+          buildId,
+        ),
+        previous = parseProvisioningFirstOwnerRecord(ownerInput);
+      requireProvisioningFirstOwnerOriginal(
+        origin,
+        recordInput,
+        previous.intent,
+        buildId,
+      );
+      if (!previous.dispatched) throw new DomainError("invalid_input");
+      return request(
+        origin,
+        recordInput,
+        credential,
+        provisioningFirstOwnerApply,
+        [
+          provisioningFirstOwnerFinalize,
+          JSON.stringify({ origin, ledger, previous }),
+        ],
+        false,
+      );
+    },
+    finalizeResult(previous: unknown, input: unknown) {
+      const value = written(input);
+      if (value === null) throw new DomainError("recovery_required");
+      if (value.provisionedAt === null)
+        throw new DomainError("capability_unavailable");
+      return mergeProvisioningFirstOwnerRecords(previous, value);
     },
     claimResult(previous: unknown, input: unknown) {
       const expected = markProvisioningFirstOwnerDispatched(previous),

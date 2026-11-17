@@ -1,5 +1,42 @@
 # Migration session checkpoint
 
+## 07.2 protected first-owner finalization verified; privileged Auth transport next (2026-11-17)
+
+Based on `a7c208d8`, branch `feature/schedule-timing`. The
+[finalization evidence](evidence/07.2-provisioning-first-owner-finalization.md) records transactional
+Auth correlation, initial administrator grant, exact completion readback and historical recovery.
+All 5,691 units/353 files, 387 pure sources at per-file four-metric 100%, 4,218 platform cases/245
+files, forty-one actual SQL cases, fourteen uncached static/build tasks, ten-service Edge build,
+twenty mutation smoke journeys and 70 artifacts pass. Inventory 2,427; versions 0.0.153 / 0202 /
+0188, backup content 3 unchanged. D2042 resolves its fixture expectation with original failure
+retained. Next unused D2043. 07.2 and Phase 07 remain active; continue immediately.
+
+**Exact next action:** implement privileged first-owner Auth creation/readback with the shared fixed
+`auth-administration` GET/POST transport and existing admission failure parsing. Capture/validate
+transient password input before claiming. Check current original authority and disabled signup before
+creation. Only a fresh journal claim authorizes POST; loaded markers reconcile the reserved UUID only.
+Private `essential_budget_setup_owner` metadata must contain exact requestId, originId and instanceId.
+A confirmed matching account can now be finalized through the journal's guarded `finalize` operation.
+Never persist passwords, adopt an unrelated email account, silently reset a password or re-promote a
+historical owner. Keep current sign-in/bootstrap verification separate. Implement explicit supported
+recovery for confirmed creation refusal and uncertainty with an absent account before full acceptance.
+Managed custom-ID behavior remains pending D1833.
+
+Finalization checks current Auth correlation/confirmation/lifecycle and active projected user in the
+same transaction as the initial grant, then verifies role/history and persisted journal readback.
+Existing same-owner history is returned without any new grant. Actual concurrent barriers verify
+Auth marker/confirmation changes serialize with the grant. False acknowledgments roll back the entire
+initial provisioning. The actual coordinator-to-SQL test now loses preparation, claim and completion
+replies and recovers the original history. The 1,014-byte initializer and migrations remain unchanged.
+
+Use `.local/provisioning-first-owner-finalization/`: unit-second (11), integration-first (31), sql-first
+(37), sql-final (41), coverage/report/binding, static/platform/Edge/smoke/artifacts and review.
+`unit-first.log` retains D2042's ten-pass/one-failure fixture graph. No hosted credentials were loaded.
+No browser/component/managed/desktop graph was rerun. D2030 remains enabled and failing with original
+delivery measurements. Continue privileged Auth, production composition, runtime checks, release
+packaging and guided remediation. Keep desktop/GCP deferred, report phase starts/completions, commit
+verified staged bytes and continue immediately.
+
 ## 07.2 first-owner journal verified; privileged Auth and finalization next (2026-11-17)
 
 Based on `792ab82c`, branch `feature/schedule-timing`. The

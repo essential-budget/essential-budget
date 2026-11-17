@@ -9,9 +9,9 @@ Staged multipart upload and receipt recovery are implemented with D2030 browser 
 pending. Durable publication claims and complete-set observations extend the original journal;
 complete-set publication transport and resumable Auth/Realtime settings are verified locally.
 Privileged current-original key reads and guarded initial Vault configuration are verified locally.
-Protected first-owner reservation and attempt recovery are verified locally. Privileged Auth
-creation/finalization, production composition, runtime verification and complete activation acceptance
-remain pending.
+Protected first-owner reservation, attempt recovery and guarded finalization are verified locally.
+Privileged Auth creation/readback, production composition, runtime verification and complete activation
+acceptance remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
 
@@ -630,7 +630,8 @@ a second account creation. Lost replies remain uncertain and a resumed call read
 journal. A current read and a guarded claim are separate steps, so only the guarded result authorizes
 creation. Bounded ownership checks also suppress success after final transport cleanup.
 
-This increment does not send Auth requests or finalize owner membership. Confirmed Auth refusal and
+The original journal increment did not send Auth requests or finalize owner membership. Finalization
+is now implemented below; privileged Auth transport remains pending. Confirmed Auth refusal and
 unknown dispatch with an absent account still need an explicit supported recovery path; the journal
 must not be treated as a complete user-facing retry flow. Subsequent work must verify disabled signup,
 create only the intended email-confirmed identity with private correlation metadata, and check that
@@ -638,6 +639,29 @@ identity inside the same transaction as final owner provisioning. Historical com
 separate from current sign-in and membership. No new endpoint, application migration, public readiness
 record or browser secret store is introduced. See the
 [executed evidence](../plans/migration/evidence/07.2-provisioning-first-owner-journal.md).
+
+## Protected first-owner finalization
+
+The journal's `finalize` operation uses fixed SQL with the same original/full-ledger guards and identity
+serialization lock as reservation. It requires an exact dispatched record and current instance. Before
+a new grant, the reserved Auth UUID must have the intended email, confirmed email status, no deletion
+or current ban, an active projected user and exact private `essential_budget_setup_owner` metadata
+containing requestId, originId and instanceId. User-editable metadata cannot authorize provisioning.
+Auth correlation and lifecycle changes use existing identity serialization triggers, so the check and
+`fn_provision_first_owner` grant occur inside one transaction.
+
+The transaction reads back the initial administrator role and identity history, then writes and checks
+the exact completed journal. A failed write or false acknowledgment rolls back the entire initial grant.
+A different historical owner, changed reservation or conflicting completed timestamp is refused.
+Already recorded same-owner history returns the original receipt without re-granting membership,
+even after later demotion or account deletion. Historical success does not assert current access.
+
+The coordinator requires a nonnull committed completion receipt and binds it to the immutable reserved
+identity. A stale CAS requires fresh recovery. Lost replies and retirement cannot publish unconfirmed
+success; the next explicit call reads the completed record and repeats the guarded observation.
+No password, Auth response or elevated key is stored or returned. This module does not create Auth
+accounts, verify sign-in, activate hosted scheduling or provide a production endpoint. See the
+[executed evidence](../plans/migration/evidence/07.2-provisioning-first-owner-finalization.md).
 
 ## Discovery and target verification
 

@@ -101,3 +101,39 @@ export const provisioningFirstOwnerClaim = transaction(
   PERFORM pg_catalog.set_config('eb_setup.first_owner_result',saved::text,true);
 `,
 );
+
+/** Auth correlation and the one-time initial grant are verified in one protected transaction. */
+export const provisioningFirstOwnerFinalize = transaction(
+  columnGuard +
+    `
+  IF saved IS DISTINCT FROM request->'previous'
+    OR saved->'dispatched' IS DISTINCT FROM 'true'::jsonb
+    OR identity.instance_id::text IS DISTINCT FROM saved->>'instanceId'
+    OR (identity.first_owner_id IS NOT NULL AND identity.first_owner_id::text IS DISTINCT FROM saved->>'userId') THEN RETURN; END IF;
+  IF identity.first_owner_id IS NULL THEN
+    IF saved->'provisionedAt' IS DISTINCT FROM 'null'::jsonb
+      OR NOT EXISTS(SELECT 1 FROM auth.users a JOIN public.users u ON u.id=a.id
+        WHERE a.id::text=saved->>'userId' AND lower(a.email)=saved->'intent'->>'email'
+          AND a.email_confirmed_at IS NOT NULL AND a.deleted_at IS NULL
+          AND (a.banned_until IS NULL OR a.banned_until<=pg_catalog.clock_timestamp())
+          AND u.disabled_at IS NULL
+          AND a.raw_app_meta_data->'essential_budget_setup_owner'=pg_catalog.jsonb_build_object(
+            'requestId',saved->'intent'->>'requestId','originId',saved->'intent'->>'originId',
+            'instanceId',saved->>'instanceId')) THEN RETURN; END IF;
+    PERFORM public.fn_provision_first_owner((saved->>'userId')::uuid);
+    SELECT * INTO STRICT identity FROM eb_private.identity_state WHERE singleton;
+    IF identity.first_owner_id::text IS DISTINCT FROM saved->>'userId' OR identity.provisioned_at IS NULL
+      OR NOT EXISTS(SELECT 1 FROM public.instance_members WHERE user_id=identity.first_owner_id AND role='administrator') THEN
+      RAISE EXCEPTION 'EB_PROVISIONING_OWNER_UNCONFIRMED';
+    END IF;
+  END IF;
+  completed:=pg_catalog.to_jsonb(pg_catalog.to_char(identity.provisioned_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'));
+  IF saved->'provisionedAt' IS DISTINCT FROM 'null'::jsonb AND saved->'provisionedAt' IS DISTINCT FROM completed THEN RETURN; END IF;
+  saved:=pg_catalog.jsonb_set(saved,'{provisionedAt}',completed);
+  UPDATE eb_setup.origin SET first_owner=saved WHERE singleton AND first_owner IS DISTINCT FROM saved;
+  IF (SELECT first_owner FROM eb_setup.origin WHERE singleton) IS DISTINCT FROM saved THEN
+    RAISE EXCEPTION 'EB_PROVISIONING_OWNER_UNCONFIRMED';
+  END IF;
+  PERFORM pg_catalog.set_config('eb_setup.first_owner_result',saved::text,true);
+`,
+);

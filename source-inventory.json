@@ -9681,7 +9681,7 @@
   },
   "packages/platform/src/server/provisioning-first-owner-sql.ts": {
     "kind": "pure",
-    "reason": "Fixed original/ledger-guarded owner reservation and atomic dispatch claim SQL"
+    "reason": "Fixed original/ledger-guarded owner reservation, dispatch claim and transactional finalization SQL"
   },
   "packages/platform/src/server/provisioning-first-owner-policy.ts": {
     "kind": "pure",
@@ -9689,7 +9689,7 @@
   },
   "packages/platform/src/server/provisioning-first-owner-journal.ts": {
     "kind": "effect",
-    "reason": "Bounded privileged original recovery, owner reservation and fresh claim coordination"
+    "reason": "Bounded privileged original recovery, owner reservation, fresh claims and finalization coordination"
   },
   "packages/platform/tests/provisioning-first-owner-fixture.ts": {
     "kind": "fixture",
@@ -9701,10 +9701,10 @@
   },
   "scripts/tests/provisioning-first-owner.database.test.ts": {
     "kind": "test",
-    "reason": "Disposable PostgreSQL first-owner reservation, concurrency and uncertain-claim recovery"
+    "reason": "Disposable PostgreSQL first-owner reservation, grant authorization, concurrency and lost-reply recovery"
   },
   "packages/platform/tests/provisioning-first-owner-journal.integration.test.ts": {
     "kind": "test",
-    "reason": "Nonproduction bounded owner journal recovery, concurrent claims and retirement controls"
+    "reason": "Nonproduction bounded owner journal recovery, concurrent claims, finalization and retirement controls"
   }
 }

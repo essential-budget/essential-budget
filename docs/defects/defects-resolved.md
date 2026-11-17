@@ -1,5 +1,14 @@
 # Resolved defects
 
+## D2042: finalization policy fixture expects an incomplete synthetic migration ledger
+
+The first policy run passes ten cases and fails one. Its new finalization assertion expects a
+one-entry ledger with an invented migration ID, but the shared synthetic build contains two entries.
+Assert both actual build entries without changing production ledger capture or comparison. Preserve
+`.local/provisioning-first-owner-finalization/unit-first.log`; the SQL graph has not run yet.
+
+Resolved 2026-11-17: The descriptor fixture asserts both actual synthetic migration entries and checksums. All eleven focused policy units and forty-one actual SQL cases pass with production ledger capture and comparison unchanged. See the [finalization evidence](../plans/migration/evidence/07.2-provisioning-first-owner-finalization.md).
+
 ## D2041: owner journal integration fixture compares JSON object key order
 
 The first coordinator integration graph passes eighteen cases and fails five because its synthetic

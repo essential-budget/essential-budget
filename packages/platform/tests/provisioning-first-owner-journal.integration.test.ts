@@ -10,6 +10,7 @@ import {
   provisioningFirstOwnerApply,
   provisioningFirstOwnerPrepare,
   provisioningFirstOwnerClaim,
+  provisioningFirstOwnerFinalize,
 } from "../src/server/provisioning-first-owner-sql.js";
 import {
   firstOwnerBuild,
@@ -38,6 +39,7 @@ function fixture(configuration: unknown = {}) {
     instanceId,
     prepares: 0,
     claims: 0,
+    finalizes: 0,
     permits: 0,
     writeStatus: 201,
     writeReply: undefined as unknown,
@@ -46,6 +48,7 @@ function fixture(configuration: unknown = {}) {
     onRead: async () => {},
     onPrepare: async () => {},
     onClaim: async () => {},
+    onFinalize: async () => {},
   };
   const effects = {
     async fetch(url: string, init: RequestInit & { cache: "no-store" }) {
@@ -95,6 +98,21 @@ function fixture(configuration: unknown = {}) {
             }
             await state.onPrepare();
             result = [{ owner: state.owner }];
+          } else if (body.parameters[0] === provisioningFirstOwnerFinalize) {
+            state.finalizes++;
+            let completed: unknown = null;
+            if (
+              state.writeStatus === 201 &&
+              isDeepStrictEqual(state.owner, data.previous)
+            ) {
+              state.owner = {
+                ...dispatch(firstOwnerRecord()),
+                provisionedAt: "2026-11-17T12:00:02.000Z",
+              };
+              completed = state.owner;
+            }
+            await state.onFinalize();
+            result = [{ owner: completed }];
           } else {
             expect(body.parameters[0]).toBe(provisioningFirstOwnerClaim);
             state.claims++;
@@ -427,4 +445,120 @@ it("already retired owners and wrong builds cannot start a request", async () =>
     ).prepare(origin, record, firstOwnerIntent(), credential, signal()),
   ).toThrow("duplicate_request_mismatch");
   expect(f.calls).toHaveLength(0);
+});
+it("finalizes only a committed dispatched reservation and returns the database completion", async () => {
+  const f = fixture(),
+    saved = dispatch(prepared(f));
+  f.state.owner = saved;
+  const completed = await f.journal.finalize(
+    origin,
+    record,
+    saved,
+    credential,
+    signal(),
+  );
+  expect(completed.provisionedAt).toBe("2026-11-17T12:00:02.000Z");
+  expect(completed).toEqual(f.state.owner);
+  expect(f.state.finalizes).toBe(1);
+  expect(f.state.claims).toBe(0);
+  expect(
+    await f.journal.finalize(origin, record, saved, credential, signal()),
+  ).toEqual(completed);
+});
+it("a lost finalization reply resumes the stored receipt", async () => {
+  const f = fixture(),
+    saved = dispatch(prepared(f));
+  f.state.owner = saved;
+  f.state.onFinalize = async () => {
+    throw new Error("private lost completion");
+  };
+  await expect(
+    f.journal.finalize(origin, record, saved, credential, signal()),
+  ).rejects.toThrow(/^retry_later$/);
+  f.state.onFinalize = async () => {};
+  expect(
+    (await f.renew().finalize(origin, record, saved, credential, signal()))
+      .provisionedAt,
+  ).not.toBeNull();
+});
+it("missing owner progress and unrelated completed history cannot finalize", async () => {
+  const f = fixture(),
+    saved = dispatch(firstOwnerRecord());
+  await expect(
+    f.journal.finalize(origin, record, saved, credential, signal()),
+  ).rejects.toThrow("not_found");
+  prepared(f);
+  f.state.owner = {
+    ...saved,
+    userId: "00000000-0000-4000-8000-000000000099",
+    provisionedAt: "2026-11-17T12:00:02.000Z",
+  };
+  await expect(
+    f.journal.finalize(origin, record, saved, credential, signal()),
+  ).rejects.toThrow("duplicate_request_mismatch");
+  expect(f.state.finalizes).toBe(0);
+});
+it("finalization refuses undispatched input without network access", () => {
+  const f = fixture();
+  expect(() =>
+    f.journal.finalize(
+      origin,
+      record,
+      firstOwnerRecord(),
+      credential,
+      signal(),
+    ),
+  ).toThrow("invalid_input");
+  expect(f.calls).toHaveLength(0);
+});
+it("a refused or incomplete final commit cannot be substituted with known local history", async () => {
+  const f = fixture(),
+    saved = dispatch(prepared(f)),
+    complete = { ...saved, provisionedAt: "2026-11-17T12:00:02.000Z" };
+  f.state.owner = complete;
+  f.state.writeReply = [{ owner: null }];
+  await expect(
+    f.journal.finalize(origin, record, complete, credential, signal()),
+  ).rejects.toThrow("recovery_required");
+  f.state.writeReply = [{ owner: saved }];
+  await expect(
+    f.journal.finalize(origin, record, complete, credential, signal()),
+  ).rejects.toThrow("capability_unavailable");
+});
+it.each(["caller", "owner"] as const)(
+  "%s retirement after finalization keeps the receipt but suppresses successful delivery",
+  async (who) => {
+    const f = fixture(),
+      saved = dispatch(prepared(f)),
+      caller = new AbortController();
+    f.state.owner = saved;
+    f.state.onFinalize = async () => {
+      (who === "caller" ? caller : f.owner).abort();
+    };
+    await expect(
+      f.journal.finalize(origin, record, saved, credential, caller.signal),
+    ).rejects.toThrow("cancelled");
+    f.state.onFinalize = async () => {};
+    expect(
+      (await f.renew().finalize(origin, record, saved, credential, signal()))
+        .provisionedAt,
+    ).not.toBeNull();
+  },
+);
+it("finalization retirement during final transport cleanup suppresses the result", async () => {
+  const f = fixture(),
+    saved = dispatch(prepared(f));
+  f.state.owner = saved;
+  f.state.onFinalize = async () => {
+    f.calls
+      .at(-1)!
+      .init.signal!.addEventListener(
+        "abort",
+        () => queueMicrotask(() => f.owner.abort()),
+        { once: true },
+      );
+  };
+  await expect(
+    f.journal.finalize(origin, record, saved, credential, signal()),
+  ).rejects.toThrow("cancelled");
 });

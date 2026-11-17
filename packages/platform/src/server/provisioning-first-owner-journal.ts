@@ -152,6 +152,42 @@ export function createProvisioningFirstOwnerJournal(
         },
       );
     },
+    finalize(
+      origin: unknown,
+      record: unknown,
+      ownerInput: unknown,
+      credential: unknown,
+      caller: AbortSignal,
+    ) {
+      const expected = parseProvisioningFirstOwnerRecord(ownerInput);
+      policy.requireOriginal(origin, record, expected.intent);
+      if (!expected.dispatched) throw new DomainError("invalid_input");
+      return perform(
+        origin,
+        record,
+        credential,
+        caller,
+        async (observed, target, captured, owned) => {
+          if (observed.owner === null) throw new DomainError("not_found");
+          const previous = mergeProvisioningFirstOwnerRecords(
+              expected,
+              observed.owner,
+            ),
+            response = await http.send(
+              policy.finalizeRequest(
+                observed.origin,
+                target,
+                previous,
+                captured,
+              ),
+              owned,
+              201,
+            );
+          owned.throwIfAborted();
+          return policy.finalizeResult(previous, response);
+        },
+      );
+    },
     claim(
       origin: unknown,
       record: unknown,

@@ -7,6 +7,7 @@ import {
   provisioningFirstOwnerApply,
   provisioningFirstOwnerPrepare,
   provisioningFirstOwnerClaim,
+  provisioningFirstOwnerFinalize,
 } from "../src/server/provisioning-first-owner-sql.js";
 import {
   firstOwnerBuild,
@@ -222,4 +223,79 @@ it("refuses changed build, unclaimed origin or invalid credential before descrip
       managementToken: "invalid",
     }),
   ).toThrow("invalid_input");
+});
+it("binds finalization to the same dispatched identity and captured build ledger", () => {
+  const p = create(firstOwnerBuild()),
+    previous = dispatch(firstOwnerRecord()),
+    request = p.finalizeRequest(origin, record, previous, credential),
+    body = JSON.parse(request.body);
+  expect(body.query).toBe(provisioningFirstOwnerApply);
+  expect(body.read_only).toBe(false);
+  expect(body.parameters[0]).toBe(provisioningFirstOwnerFinalize);
+  expect(JSON.parse(body.parameters[1])).toMatchObject({
+    origin,
+    previous,
+    ledger: [
+      {
+        id: "0001_probe",
+        ordinal: 1,
+        scope: "shared",
+        checksum:
+          "99d744849abafa0a12ad87bdafe6426a38d3189d0175605e175b7f09950228b4",
+      },
+      {
+        id: "0002_probe",
+        ordinal: 2,
+        scope: "hosted",
+        checksum:
+          "9f7a850bc403423b94134eadbb86e515bda0a5d61bf14d112d3f327f9624b7fa",
+      },
+    ],
+  });
+  expect(() =>
+    p.finalizeRequest(origin, record, firstOwnerRecord(), credential),
+  ).toThrow("invalid_input");
+  expect(() =>
+    p.finalizeRequest(
+      origin,
+      record,
+      {
+        ...previous,
+        intent: {
+          ...previous.intent,
+          originId: "00000000-0000-4000-8000-000000000099",
+        },
+      },
+      credential,
+    ),
+  ).toThrow("duplicate_request_mismatch");
+});
+it("requires a committed completion receipt without replacing immutable or prior completed history", () => {
+  const p = create(firstOwnerBuild()),
+    previous = dispatch(firstOwnerRecord()),
+    complete = { ...previous, provisionedAt: "2026-11-17T12:00:02.000Z" };
+  expect(p.finalizeResult(previous, [{ owner: complete }])).toEqual(complete);
+  expect(() => p.finalizeResult(previous, [{ owner: null }])).toThrow(
+    "recovery_required",
+  );
+  expect(() => p.finalizeResult(complete, [{ owner: previous }])).toThrow(
+    "capability_unavailable",
+  );
+  expect(() =>
+    p.finalizeResult(previous, [
+      {
+        owner: { ...complete, userId: "00000000-0000-4000-8000-000000000099" },
+      },
+    ]),
+  ).toThrow("duplicate_request_mismatch");
+  expect(() =>
+    p.finalizeResult(complete, [
+      { owner: { ...complete, provisionedAt: "2026-11-17T12:00:03.000Z" } },
+    ]),
+  ).toThrow("duplicate_request_mismatch");
+  expect(() =>
+    p.finalizeResult(previous, [
+      { owner: { ...complete, password: "private" } },
+    ]),
+  ).toThrow("capability_unavailable");
 });
