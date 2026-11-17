@@ -1,5 +1,46 @@
 # Migration session checkpoint
 
+## 07.2 upload implementation recorded; D2030 delivery gate failing (2026-11-17)
+
+Based on `f63f0b6a`, branch `feature/schedule-timing`. The
+[upload evidence](evidence/07.2-provisioning-function-upload.md) records fixed checked-source
+multipart upload, committed remote/local claims and original receipt recovery. All 5,613 units/
+347 files, 379 pure sources at per-file four-metric 100% (10,507/8,831/2,645/9,561), 4,065 platform
+cases/239 files, fourteen uncached static/build tasks, ten-service Edge build, twenty mutation
+smoke journeys and 70 artifacts pass. **The upload browser gate fails: seven pass, one Chromium
+single-delivery regression fails.** D2030 remains open and enabled. Inventory 2,394; frontend
+0.0.153, hosted 0202, local 0188 and backup content 3 unchanged. D2028-D2029/D2031 resolve with
+original failures preserved. Next unused **D2032**.
+
+**Exact next action:** continue complete-set receipt reconciliation and activation policy while
+preserving the D2030 acceptance boundary. The owned loopback receiver observes three POSTs from
+one Chromium fetch after a zero-header connection reset. Reload issues zero new dispatches.
+Do not weaken, skip or mark the exact one-delivery regression as expected failure. Provider
+idempotency/recovery or a proven transport boundary is required before upload acceptance; the
+remote SQL claim alone cannot fence network retransmissions. Investigate supported mechanisms,
+and proceed with independent settings/Vault and deliberate first-owner work as dependencies allow.
+No new application server or credential proxy is authorized. Real hosted checks remain limited
+by D600/D1833 and do not block independent website/PWA implementation.
+
+The submission factory captures/validates all ten source artifacts. The uploader owns the fresh
+claim, persists its local marker before one application fetch, saves a valid receipt locally,
+then synchronizes remotely. Unknown outcomes never trigger an application retry. The local server
+receives exact source bytes in both engines; routed WebKit request inspection was insufficient.
+The browser fixture maps Management URLs to loopback and restores response identity only for
+synthetic testing. It does not prove hosted CORS, SQL, bundle recovery or activation.
+
+Use `unit-final.log` (42), `integration-first.log` (19), `coverage-first.log`, `static-second.log`,
+`platform-full.log`, `edge.log`, `smoke.log`, `artifacts.log` and final bindings under
+`.local/provisioning-function-upload/`. Keep `browser-first.log` (undiscovered), `browser-second.log`
+(WebKit routed body), `browser-third.log` and `browser-diagnostic.log` (D2030), original traces,
+`delivery-observations.json` (1/3/0/3/1), `static-first.log` and `unit-second.log`. Coverage precedes
+only a fixture unused-binding cleanup; production pure sources are unchanged and focused units
+were rerun. The preceding 22 SQL and 58 storage browser cases were not rerun. No hosted credentials
+were loaded. Complete runtime verification, release packaging and guided SQL refusal remediation
+remain required. Continue immediately; neither this partial checkpoint, 07.2 nor Phase 07 is
+complete. Report full phase starts/completions, preserve deferred desktop/GCP scope, and verify
+staged paths/hashes before a separate commit operation.
+
 ## 07.2 stage coordination and recovery verified; upload transport next (2026-11-17)
 
 Based on `eaa2277e`, branch `feature/schedule-timing`. The

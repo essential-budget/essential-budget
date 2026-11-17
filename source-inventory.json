@@ -9546,5 +9546,33 @@
   "packages/platform/tests/provisioning-function-stage-coordinator.integration.test.ts": {
     "kind": "test",
     "reason": "Current original scope, committed-only claims, lost replies, concurrent owners and cancellation/timeout controls."
+  },
+  "packages/platform/src/provisioning-function-submission.ts": {
+    "kind": "pure",
+    "reason": "Captured release artifact validation and fixed multipart descriptor policy; unit-only per-file coverage"
+  },
+  "packages/platform/src/provisioning-function-uploader.ts": {
+    "kind": "effect",
+    "reason": "Bounded single-dispatch Management upload with protected remote claims and committed local receipt recovery"
+  },
+  "packages/platform/tests/provisioning-function-upload-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic checked release sources and provider responses for upload tests"
+  },
+  "packages/platform/tests/provisioning-function-submission.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction descriptor and release-binding unit controls"
+  },
+  "packages/platform/tests/provisioning-function-uploader.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction claim/upload/receipt orchestration and uncertain-outcome controls"
+  },
+  "packages/platform/probes/provisioning-function-upload-browser.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic native multipart and actual IndexedDB upload recovery browser composition"
+  },
+  "scripts/browser/provisioning-function-upload.spec.ts": {
+    "kind": "test",
+    "reason": "Chromium/WebKit native multipart claims and committed receipt recovery"
   }
 }

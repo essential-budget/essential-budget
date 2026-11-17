@@ -1,5 +1,18 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [staged upload implementation](evidence/07.2-provisioning-function-upload.md) now binds
+multipart requests to checked release artifacts, obtains a fresh remote claim, and saves original
+receipts locally before remote synchronization. All **5,613 units/347 files**, **379 pure sources**
+at per-file four-metric 100%, **4,065 platform cases/239 files**, fourteen uncached static/build tasks,
+twenty mutation smoke journeys and **70 artifacts** pass. **The upload browser gate fails: seven
+pass and one Chromium regression fails. D2030 remains open** because one application dispatch can
+produce three deliveries after a connection reset; reload itself sends none. The exact failing
+assertion is retained. Inventory **2,394**; versions **0.0.153 / 0202 / 0188**, backup content 3
+unchanged. D2028-D2029/D2031 resolve their fixture/verification issues. **07.2 and Phase 07 remain
+active**, with upload acceptance, complete-set activation and remaining bootstrap unfinished.
+Continue independent website/PWA work; D600/D1833 and full R1/R33 stay open. Report full phase
+starts/completions separately and never treat this partial checkpoint as a passing slice gate.
+
 The [function staging coordinator](evidence/07.2-provisioning-function-coordinator.md) now
 refreshes current authority and the original remote record before each transition. Only a fresh
 committed claim can grant dispatch; lost replies recover the original. Browser recovery preserves

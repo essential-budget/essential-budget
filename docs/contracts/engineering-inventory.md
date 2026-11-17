@@ -1,5 +1,14 @@
 # Engineering inventory
 
+Function upload adds one pure descriptor module, one effect, a shared synthetic fixture, unit and
+integration suites, a browser probe and a browser suite. Inventory **2,394**; **379 pure sources**
+meet per-file four-metric 100% across **5,613 units/347 files**. All **4,065 platform cases/239 files**,
+fourteen uncached static/build tasks, twenty mutation smoke journeys and **70 artifacts** pass.
+The new browser graph has **seven passes and one failure**: D2030 preserves Chromium redelivery
+of one claimed POST. The gate remains failing; no complete upload acceptance is claimed. Existing
+SQL, dependencies, mounted UI, versions and coverage exclusions are unchanged. See the
+[upload evidence](../plans/migration/evidence/07.2-provisioning-function-upload.md).
+
 Function staging coordination adds one effect module and its integration suite. The existing
 pure stage policy gains original binding and remote-to-local recovery; browser and database
 suites exercise the real transaction boundaries. Inventory **2,387**; **378 pure sources** at

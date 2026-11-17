@@ -5,7 +5,8 @@ Management reads, atomic public setup storage, creation/recovery coordination, r
 claims, migration reconciliation and guarded initial migration submission are verified locally.
 Complete local artifacts, current function metadata reads, atomic browser staging progress,
 protected remote staging SQL and its bounded coordinator are verified locally.
-Complete function deployment, service configuration and first-owner coordination remain pending.
+Staged multipart upload and receipt recovery are implemented with D2030 browser delivery acceptance
+pending. Complete activation, service configuration and first-owner coordination remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
 
@@ -323,6 +324,46 @@ transactions. Composition must obtain the remote observation before recovery and
 coordinated claim inside the later upload operation. A public record alone is no authority.
 External uploads, provider bundle recovery and complete activation/runtime proof remain pending.
 See the [coordinator evidence](../plans/migration/evidence/07.2-provisioning-function-coordinator.md).
+
+## Staged upload and original receipts
+
+`createProvisioningFunctionSubmission` captures the complete release-owned source set, validates
+every source hash and UTF-8 byte count, and binds requests to the original creation build and
+artifact manifest. Feature methods cannot supply source text, alternate destinations, names,
+entry points or gateway settings. Each request targets the catalog slug on the fixed Management
+[deployment endpoint](https://supabase.com/docs/reference/api/v1-deploy-a-function), uses
+`bundleOnly=1`, and sends `index.js` with explicit catalog metadata. Native FormData provides the
+multipart boundary; the request does not manually set its Content-Type, following the
+[browser serialization contract](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest_API/Using_FormData_Objects).
+
+`createProvisioningFunctionUploader` owns the remote coordinator and local store methods. It
+refreshes the original, merges local observations, and synchronizes an already known receipt
+before considering a new claim. Only a fresh committed remote claim permits one application
+fetch. The local dispatch marker must commit before that fetch. Unknown prior dispatch returns
+recovery evidence rather than sending again. A valid response is parsed into the strict public
+receipt, committed locally, then synchronized remotely; a failed remote receipt write can resume
+from the local receipt without another application upload. Owner/caller/store lifetimes retire
+requests and prevent late publication. No automatic application retry is introduced.
+
+Upload response parsing shares required identity/version/status and optional metadata contracts
+with current function observations. It validates the expected slug/name and ACTIVE response,
+valid optional dates, known gateway settings, prior dispatch and immutable original identity.
+Unknown settings remain null. Extra provider fields and diagnostics are discarded. The provider's
+compiled-bundle value stays opaque and is never compared with the local source hash. ACTIVE
+metadata is not runtime or complete-set activation evidence.
+
+**Delivery acceptance remains pending under D2030.** An actual loopback test observes Chromium
+send three POSTs after a connection closes without response headers, despite one application
+fetch and one committed claim. Reload causes zero new application dispatches. The exact failing
+single-delivery regression remains enabled; no expected-failure marker or weakened assertion
+hides it. WebKit source bytes require actual server observation because routed request inspection
+reports an empty file. Both engines send the expected bytes to the owned local server.
+
+This fixture uses an explicit local transport mapping and synthetic response identities; it does
+not establish hosted CORS, provider idempotency, bundle recovery or external stale-writer fencing.
+An independent idempotent provider/transport boundary remains necessary before complete deployment
+acceptance. Complete-set activation, runtime verification and later upgrade fencing remain work.
+See the [upload evidence](../plans/migration/evidence/07.2-provisioning-function-upload.md).
 
 ## Discovery and target verification
 

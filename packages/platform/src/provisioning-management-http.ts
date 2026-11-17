@@ -25,7 +25,7 @@ export function createProvisioningManagementHttp(
       url: string;
       method: "GET" | "POST";
       headers: Readonly<Record<string, string>>;
-      body?: string;
+      body?: string | InstanceType<typeof FormData>;
     },
     signal: AbortSignal,
     expectedStatus: 200 | 201 = 200,

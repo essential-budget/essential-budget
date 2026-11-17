@@ -1,5 +1,41 @@
 # Resolved defects
 
+## D2031: optional upload metadata fixture retains unused destructured bindings
+
+The first upload static graph stops on two unused destructured timestamp bindings in the
+new optional-field unit fixture. Preserve `static-first.log` and `unit-before-lint.ts` under
+`.local/provisioning-function-upload/`. Construct the same required-field fixture without unused
+bindings, preserving its omitted/null metadata assertions and the existing lint rules.
+The complete 5,613-unit coverage run already passes all 379 pure sources at four-metric 100%.
+
+The interrupted static graph also leaves the core output incomplete. A premature focused rerun
+passes 39 core cases but cannot import the platform submission suite; retain `unit-second.log`.
+Rebuild the dependency before rerunning consumers, then complete the corrected static graph.
+No source export, assertion or deadline is removed to mask the missing generated output.
+
+Resolution: the fixture removes optional timestamps from a typed copy without unused bindings. Core is rebuilt after the interrupted graph; all 42 focused units and all fourteen uncached static/build tasks pass. The original lint/import failures and fixture remain retained. Production policy and lint/coverage requirements are unchanged.
+
+## D2029: WebKit routed request inspection reports an empty multipart file
+
+The first discovered upload browser graph passes seven cases and fails WebKit source equality:
+the inspected multipart file has its name but no bytes, while Chromium reports the expected source.
+Preserve `browser-second.log`, its trace and the original suite under
+`.local/provisioning-function-upload/`. The cause is initially unconfirmed. Compare the bytes
+received by an owned loopback HTTP server using the same native FormData upload; do not weaken
+the exact source assertion or infer a runtime fix from another engine passing.
+
+Resolution: the owned loopback HTTP server receives the exact source bytes in both Chromium and WebKit with unchanged production FormData code. The routed inspection was insufficient evidence for file payloads. The exact source assertion is preserved against received bytes; its two browser cases pass. D2030 separately retains the connection-reset redelivery failure.
+
+## D2028: new multipart browser suite is omitted from the PWA test list
+
+The first upload browser command exits with no tests found because the PWA configuration lists
+individual suites and does not yet include the new upload file. Preserve `browser-first.log`
+under `.local/provisioning-function-upload/`. Add the suite to the existing Chromium/WebKit graph
+and run its original cases without changing assertions or deadlines. No browser case ran before
+this correction; the 42 focused units and nineteen integration cases already pass.
+
+Resolution: the suite is included in the unchanged Chromium/WebKit configuration. All eight cases execute. Separate browser findings remain recorded as D2029 and D2030; discovery is fixed without claiming the complete browser gate passes.
+
 ## D2027: recovery scope fixture uses an invalid project reference
 
 The first coordinator unit run passes forty cases and fails the different-project recovery control

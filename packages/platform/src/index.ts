@@ -1220,3 +1220,8 @@ export {
   createProvisioningFunctionStageCoordinator,
   type ProvisioningFunctionStageCoordinator,
 } from "./provisioning-function-stage-coordinator.js";
+
+export {
+  createProvisioningFunctionUploader,
+  type ProvisioningFunctionUploader,
+} from "./provisioning-function-uploader.js";

@@ -1,5 +1,29 @@
 # Open defects
 
+## D2030: Chromium can redeliver one claimed upload after a connection reset
+
+The actual loopback multipart graph passes seven cases but fails the exact single-delivery
+regression in Chromium: after the server reads the complete POST and closes the connection
+without response headers, it receives three uploads. The application has one remote claim
+and issues one fetch; reload recovers the marker rather than initiating another upload.
+Preserve `browser-third.log`, the original suite and trace under
+`.local/provisioning-function-upload/`. Keep the exact one-delivery assertion failing until
+a supported idempotent provider operation or a proven transport boundary resolves it.
+A database claim alone cannot fence retransmissions inside a browser network stack.
+The instrumented repeat records one initial application dispatch, three initial deliveries,
+zero resumed application dispatches, three final deliveries and one remote claim write.
+`browser-diagnostic.log`, its trace attachment and `delivery-observations.json` preserve the
+measurements. The same exact one-delivery assertion remains enabled and failing.
+
+The current Chromium network implementation can resend a request on a reused connection
+before receiving a response, without checking the method in `ShouldResendRequest`. See the
+[network transaction implementation](https://chromium.googlesource.com/chromium/src/+/HEAD/net/http/http_network_transaction.cc).
+This explains a plausible mechanism, not measured hosted behavior. Provider recovery and
+exactly-once delivery remain unaccepted. Continue independent provisioning work without
+weakening the regression, treating an expected failure as passing, or introducing an application
+server. Add direct application-dispatch counts and server-delivery counts to the regression
+evidence and preserve both the failing original and any later resolution.
+
 ## D1989: Existing email component cannot reopen a form immediately after the first send
 
 Found in the mode refresh-copy full component rerun. All 25 sharing controls and 306 total cases pass; one existing email control cannot find its new dialog immediately after the first successful send closes the prior dialog. The rendered original result is accepted and the email action remains present. The cause is unconfirmed. Preserve `components-refresh-first.log` and `email-components-first.tsx` under `.local/budget-sharing-mode-composition/`. The previous full 306-case graph passed before adding the mode refresh-copy control; no email implementation or test changed. Repeat the unchanged full component graph alone, retaining the original failure and deadlines. Investigate any outstanding busy/close lifetime when the authorized guided-email work reaches that panel; do not infer a fix from nonreproduction.
