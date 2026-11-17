@@ -11,8 +11,8 @@ complete-set publication transport and resumable Auth/Realtime settings are veri
 Privileged current-original key reads and guarded initial Vault configuration are verified locally.
 Protected first-owner reservation, attempt recovery and guarded finalization are verified locally.
 Privileged Auth creation/readback and explicit different-identity replacement are also verified locally.
-History discovery, deliberate completion of a prior attempt, production composition, runtime verification
-and complete activation acceptance remain pending.
+Bounded history discovery is verified locally. Deliberate completion of a prior attempt, production
+composition, runtime verification and complete activation acceptance remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
 
@@ -731,11 +731,24 @@ request may leave an unclaimed account, but old claims/finalization cannot act o
 journal. Existing accounts and passwords are never reset or deleted by this operation. The initializer,
 application migrations and financial backup content stay unchanged; this is private setup metadata.
 
-The current API reads a retired attempt by known request UUID. Bounded history discovery and deliberate
-transactional completion of an explicitly selected prior attempt remain next, including the case where
-a late old account owns the intended email. No automatic retry, archive adoption or complete user-facing
-remediation is claimed. See the
-[executed evidence](../plans/migration/evidence/07.2-provisioning-first-owner-replacement.md).
+The API reads a retired attempt by known request UUID and discovers bounded pages from the current
+original. Each page exposes at most thirty entries plus a nullable continuation cursor. Fixed SQL reads
+at most thirty-one archive rows in descending canonical retirement time and UUID order; the extra row
+only indicates another page. A continuation reads strictly older coordinates, avoiding offset shifts
+when a newer attempt is archived. New entries require refreshing the first page. This is not a frozen
+multi-page snapshot, and cursor data does not confer authority or select an owner.
+
+Every returned envelope must match its actual table key, current original/setup/project and live
+instance. All returned records, including the sentinel, pass strict archive parsing and ordering checks;
+malformed or mismatched evidence is refused. A missing history table means an empty initial page for
+older installations, but disappearance during continuation requires recovery. Reads are bounded by the
+existing caller/owner lifetime and transport limits. No archive is changed by discovery. See the
+[history evidence](../plans/migration/evidence/07.2-provisioning-first-owner-history.md) and
+[replacement evidence](../plans/migration/evidence/07.2-provisioning-first-owner-replacement.md).
+
+Deliberate transactional completion of an explicitly selected prior attempt remains next, including
+the case where a late old account owns the intended email. No automatic retry, archive adoption or
+complete user-facing remediation is claimed.
 
 ## Discovery and target verification
 

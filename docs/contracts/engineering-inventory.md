@@ -1,5 +1,12 @@
 # Engineering inventory
 
+Bounded first-owner history discovery adds one pure cursor/page contract and its unit suite. Inventory
+**2,435**; **390 pure sources** meet per-file four-metric 100% across **5,716 units/356 files**. All
+**4,272 platform cases/246 files**, **69 actual SQL cases**, fourteen uncached static/build tasks,
+ten-service Edge build, twenty mutation smoke journeys and **70 artifacts** pass. D2030 remains open.
+Application migrations, initializer, frontend version and coverage exclusions are unchanged. See the
+[history evidence](../plans/migration/evidence/07.2-provisioning-first-owner-history.md).
+
 Explicit first-owner retirement/replacement adds one pure core contract and its unit suite, and extends
 the existing SQL, policy, journal and tests. Inventory **2,433**; **389 pure sources** meet per-file
 four-metric 100% across **5,709 units/355 files**. All **4,267 platform cases/246 files**, **64 actual

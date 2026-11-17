@@ -1,4 +1,8 @@
 import {
+  parseProvisioningFirstOwnerHistoryCursor,
+  provisioningFirstOwnerHistoryPage,
+} from "@essential-budget/core/hosted-provisioning-first-owner-history";
+import {
   requireProvisioningFirstOwnerReplacement,
   requireRetiredProvisioningFirstOwner,
   requireProvisioningFirstOwnerReplacementResult,
@@ -178,6 +182,52 @@ export function createProvisioningFirstOwnerJournal(
           return observed.owner === null
             ? prepared
             : mergeProvisioningFirstOwnerRecords(observed.owner, prepared);
+        },
+      );
+    },
+    history(
+      origin: unknown,
+      record: unknown,
+      cursorInput: unknown,
+      credential: unknown,
+      caller: AbortSignal,
+    ) {
+      const cursor = parseProvisioningFirstOwnerHistoryCursor(cursorInput);
+      return perform(
+        origin,
+        record,
+        credential,
+        caller,
+        async (observed, target, captured, owned) => {
+          const exists = policy.catalogResult(
+            await http.send(
+              policy.historyCatalogRequest(observed.origin, target, captured),
+              owned,
+              201,
+            ),
+          );
+          owned.throwIfAborted();
+          if (!exists) {
+            if (cursor !== null) throw new DomainError("recovery_required");
+            return provisioningFirstOwnerHistoryPage([], null);
+          }
+          const response = await http.send(
+            policy.historyPageRequest(
+              observed.origin,
+              target,
+              cursor,
+              captured,
+            ),
+            owned,
+            201,
+          );
+          owned.throwIfAborted();
+          return policy.historyPageResult(
+            observed.origin,
+            target,
+            cursor,
+            response,
+          );
         },
       );
     },

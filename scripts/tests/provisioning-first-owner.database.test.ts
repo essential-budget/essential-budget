@@ -16,6 +16,7 @@ import {
   provisioningFirstOwnerApply,
   provisioningFirstOwnerFinalize,
   provisioningFirstOwnerHistoryRead,
+  provisioningFirstOwnerHistoryList,
   provisioningFirstOwnerReplacementApply,
 } from "../../packages/platform/src/server/provisioning-first-owner-sql.js";
 import {
@@ -92,7 +93,9 @@ BEGIN READ ONLY; SELECT COALESCE(jsonb_agg(row),'[]'::jsonb) FROM (${body.query}
       ? "uuid,timestamptz,jsonb,jsonb"
       : body.query === provisioningFirstOwnerHistoryRead
         ? "uuid,timestamptz,jsonb,jsonb,uuid"
-        : "text,jsonb";
+        : body.query === provisioningFirstOwnerHistoryList
+          ? "uuid,timestamptz,jsonb,jsonb,jsonb"
+          : "text,jsonb";
   if (!body.read_only)
     expect([
       provisioningFirstOwnerApply,
@@ -1144,6 +1147,15 @@ it("the actual journal resumes a lost replacement reply without another reservat
         new AbortController().signal,
       ),
     ).toEqual(replacement.retired);
+    expect(
+      await journal.history(
+        origin,
+        record,
+        null,
+        credential,
+        new AbortController().signal,
+      ),
+    ).toEqual({ entries: [replacement.retired], nextCursor: null });
     expect(writes).toBe(2);
     expect(
       await database.sql("SELECT count(*) FROM eb_setup.first_owner_history"),
@@ -1211,3 +1223,98 @@ it("replacement waits for an in-flight original Auth insertion and then refuses 
     );
   }
 });
+async function historyPage(cursor: unknown = null) {
+  return policy.historyPageResult(
+    origin,
+    record,
+    cursor,
+    await execute(
+      policy.historyPageRequest(origin, record, cursor, credential),
+    ),
+  );
+}
+it("actual history pages use bounded stable timestamp/UUID keysets without repeating older entries", async () => {
+  const replacement = await replaceOwner(await prepare()),
+    base = replacement.retired;
+  const rows = Array.from({ length: 31 }, (_, index) => ({
+    ...base,
+    owner: {
+      ...base.owner,
+      intent: {
+        ...base.owner.intent,
+        requestId:
+          "00000000-0000-4000-8000-" + String(100 + index).padStart(12, "0"),
+      },
+      userId:
+        "00000000-0000-4000-8000-" + String(200 + index).padStart(12, "0"),
+    },
+  }));
+  await database.sql(
+    "INSERT INTO eb_setup.first_owner_history(request_id,record) VALUES " +
+      rows
+        .map(
+          (row) =>
+            `(${quote(row.owner.intent.requestId)},${quote(JSON.stringify(row))}::jsonb)`,
+        )
+        .join(","),
+  );
+  const first = await historyPage();
+  expect(first.entries).toEqual([...rows].reverse().slice(0, 30));
+  expect(first.nextCursor).toEqual({
+    retiredAt: base.retiredAt,
+    requestId: rows[1]!.owner.intent.requestId,
+  });
+  const added = {
+    ...rows[0]!,
+    owner: {
+      ...rows[0]!.owner,
+      intent: {
+        ...rows[0]!.owner.intent,
+        requestId: "00000000-0000-4000-8000-000000000999",
+      },
+    },
+  };
+  await database.sql(
+    `INSERT INTO eb_setup.first_owner_history VALUES(${quote(added.owner.intent.requestId)},${quote(JSON.stringify(added))}::jsonb)`,
+  );
+  const second = await historyPage(first.nextCursor);
+  expect(second).toEqual({ entries: [rows[0], base], nextCursor: null });
+  expect((await historyPage()).entries[0]).toEqual(added);
+  expect(
+    await historyPage({
+      retiredAt: base.retiredAt,
+      requestId: base.owner.intent.requestId,
+    }),
+  ).toEqual({ entries: [], nextCursor: null });
+});
+it("history pages refuse a record whose request identity differs from its table key", async () => {
+  await replaceOwner(await prepare());
+  await database.sql(
+    `UPDATE eb_setup.first_owner_history SET record=jsonb_set(record,'{owner,intent,requestId}','"00000000-0000-4000-8000-000000000099"')`,
+  );
+  await expect(historyPage()).rejects.toThrow("duplicate_request_mismatch");
+});
+it("history pages retain corrupt JSON-null evidence instead of silently skipping it", async () => {
+  await replaceOwner(await prepare());
+  await database.sql(
+    "UPDATE eb_setup.first_owner_history SET record='null'::jsonb",
+  );
+  await expect(historyPage()).rejects.toThrow("capability_unavailable");
+  expect(
+    await database.sql(
+      "SELECT record='null'::jsonb FROM eb_setup.first_owner_history",
+    ),
+  ).toBe("t");
+});
+it.each(["original", "instance"] as const)(
+  "history enumeration refuses a changed %s",
+  async (kind) => {
+    await replaceOwner(await prepare());
+    await database.sql(
+      kind === "original"
+        ? "UPDATE eb_setup.origin SET origin_id='00000000-0000-4000-8000-000000000099'"
+        : "UPDATE eb_private.identity_state SET instance_id='00000000-0000-4000-8000-000000000099'",
+    );
+    await expect(historyPage()).rejects.toThrow("duplicate_request_mismatch");
+  },
+);

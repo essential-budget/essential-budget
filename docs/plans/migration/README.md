@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [bounded first-owner history reader](evidence/07.2-provisioning-first-owner-history.md) now
+finds retired attempts from the current original across reloads and devices, with strict cursor,
+archive and instance validation. All **5,716 units/356 files**, **390 pure sources** at per-file
+four-metric 100%, **4,272 platform cases/246 files**, **69 PostgreSQL cases**, fourteen uncached
+static/build tasks, ten-service Edge build, twenty mutation smoke journeys and **70 artifacts** pass.
+Inventory **2,435**; versions **0.0.153 / 0202 / 0188**, backup content 3 unchanged. **07.2 and Phase 07
+remain active**. Next: deliberate completion of a selected archived attempt, then production composition
+and runtime acceptance. D2030 remains open with its enabled failing upload regression. Continue
+immediately and report phase starts/completions.
+
 The [explicit first-owner replacement](evidence/07.2-provisioning-first-owner-replacement.md) now
 archives an uncompleted attempt and reserves a different account ID in one guarded transaction. Lost
 replies recover the same replacement; retired attempts cannot finalize. All **5,709 units/355 files**,

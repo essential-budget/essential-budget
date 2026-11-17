@@ -13,6 +13,7 @@ import {
   provisioningFirstOwnerFinalize,
   provisioningFirstOwnerHistoryCatalog,
   provisioningFirstOwnerHistoryRead,
+  provisioningFirstOwnerHistoryList,
   provisioningFirstOwnerReplacementApply,
   provisioningFirstOwnerReplace,
 } from "../src/server/provisioning-first-owner-sql.js";
@@ -43,6 +44,8 @@ function fixture(configuration: unknown = {}) {
     column: false,
     historyColumn: false,
     retired: null as unknown,
+    historyRows: [] as { requestId: string; retired: unknown }[],
+    onHistoryPage: async () => {},
     replacements: 0,
     allocations: 0,
     owner: null as unknown,
@@ -106,6 +109,11 @@ function fixture(configuration: unknown = {}) {
               : null;
           result = [
             { retired, empty: retired === null, instance_id: state.instanceId },
+          ];
+        } else if (body.query === provisioningFirstOwnerHistoryList) {
+          await state.onHistoryPage();
+          result = [
+            { instance_id: state.instanceId, entries: state.historyRows },
           ];
         } else if (body.query === provisioningFirstOwnerReplacementApply) {
           expect(body.read_only).toBe(false);
@@ -967,5 +975,58 @@ it("retirement during replacement transport cleanup prevents successful delivery
       credential,
       signal(),
     ),
+  ).rejects.toThrow("cancelled");
+});
+it("an older original has an empty history page without querying an absent table", async () => {
+  const f = fixture();
+  expect(
+    await f.journal.history(origin, record, null, credential, signal()),
+  ).toEqual({ entries: [], nextCursor: null });
+  expect(
+    f.calls.some((call) => String(call.init.body).includes("LIMIT 31")),
+  ).toBe(false);
+});
+it("history continuation refuses a disappeared table rather than silently ending the list", async () => {
+  const f = fixture(),
+    cursor = {
+      retiredAt: firstOwnerRetiredRecord().retiredAt,
+      requestId: firstOwnerIntent().requestId,
+    };
+  await expect(
+    f.journal.history(origin, record, cursor, credential, signal()),
+  ).rejects.toThrow("recovery_required");
+});
+it("a bounded history page exposes only validated current-original archival entries", async () => {
+  const f = fixture(),
+    retired = firstOwnerRetiredRecord();
+  f.state.historyColumn = true;
+  f.state.historyRows = [
+    { requestId: retired.owner.intent.requestId, retired },
+  ];
+  expect(
+    await f.journal.history(origin, record, null, credential, signal()),
+  ).toEqual({ entries: [retired], nextCursor: null });
+  f.state.historyRows = [
+    { requestId: retired.owner.intent.requestId, retired: null },
+  ];
+  await expect(
+    f.journal.history(origin, record, null, credential, signal()),
+  ).rejects.toThrow("capability_unavailable");
+});
+it("invalid history cursors cannot start network work", () => {
+  const f = fixture();
+  expect(() =>
+    f.journal.history(origin, record, { page: 2 }, credential, signal()),
+  ).toThrow("invalid_input");
+  expect(f.calls).toHaveLength(0);
+});
+it("history data returned after owner retirement cannot escape its lifetime", async () => {
+  const f = fixture();
+  f.state.historyColumn = true;
+  f.state.onHistoryPage = async () => {
+    f.owner.abort();
+  };
+  await expect(
+    f.journal.history(origin, record, null, credential, signal()),
   ).rejects.toThrow("cancelled");
 });

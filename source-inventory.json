@@ -9730,5 +9730,13 @@
   "packages/core/tests/hosted-provisioning-first-owner-recovery.unit.test.ts": {
     "kind": "test",
     "reason": "Nonproduction first-owner retirement, original binding and replacement identity controls"
+  },
+  "packages/core/src/hosted-provisioning-first-owner-history.ts": {
+    "kind": "pure",
+    "reason": "Bounded immutable retired-owner keyset pages and strict continuation cursor validation"
+  },
+  "packages/core/tests/hosted-provisioning-first-owner-history.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction retired-owner history pagination, ordering, bounds and corruption controls"
   }
 }

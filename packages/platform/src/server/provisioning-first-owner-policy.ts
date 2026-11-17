@@ -1,4 +1,9 @@
 import {
+  parseProvisioningFirstOwnerHistoryCursor,
+  provisioningFirstOwnerHistoryPage,
+  provisioningFirstOwnerHistoryPageSize,
+} from "@essential-budget/core/hosted-provisioning-first-owner-history";
+import {
   parseRetiredProvisioningFirstOwner,
   requireProvisioningFirstOwnerReplacement,
   requireProvisioningFirstOwnerReplacementResult,
@@ -28,6 +33,7 @@ import {
   provisioningFirstOwnerFinalize,
   provisioningFirstOwnerHistoryCatalog,
   provisioningFirstOwnerHistoryRead,
+  provisioningFirstOwnerHistoryList,
   provisioningFirstOwnerReplacementApply,
   provisioningFirstOwnerReplace,
 } from "./provisioning-first-owner-sql.js";
@@ -59,6 +65,16 @@ const replacementWriteSchema = z
       replacement: z
         .strictObject({ retired: z.unknown(), current: z.unknown() })
         .nullable(),
+    }),
+  )
+  .length(1);
+const historyPageSchema = z
+  .array(
+    z.strictObject({
+      instance_id: uuidSchema,
+      entries: z
+        .array(z.strictObject({ requestId: uuidSchema, retired: z.unknown() }))
+        .max(provisioningFirstOwnerHistoryPageSize + 1),
     }),
   )
   .length(1);
@@ -382,6 +398,59 @@ export function createProvisioningFirstOwnerPolicy(build: {
       )
         throw new DomainError("duplicate_request_mismatch");
       return retired;
+    },
+    historyPageRequest(
+      originInput: unknown,
+      recordInput: unknown,
+      cursorInput: unknown,
+      credential: unknown,
+    ) {
+      const target = provisioningOriginTarget(recordInput),
+        origin = provisioningMigrationOrigin(originInput, target, buildId),
+        cursor = parseProvisioningFirstOwnerHistoryCursor(cursorInput);
+      return request(
+        origin,
+        target,
+        credential,
+        provisioningFirstOwnerHistoryList,
+        [
+          origin.originId,
+          origin.createdAt,
+          JSON.stringify(target.intent),
+          JSON.stringify(target.project),
+          JSON.stringify(cursor),
+        ],
+        true,
+      );
+    },
+    historyPageResult(
+      origin: unknown,
+      record: unknown,
+      cursorInput: unknown,
+      input: unknown,
+    ) {
+      const cursor = parseProvisioningFirstOwnerHistoryCursor(cursorInput);
+      if (Array.isArray(input) && input.length === 0)
+        throw new DomainError("duplicate_request_mismatch");
+      const parsed = historyPageSchema.safeParse(input);
+      if (!parsed.success) throw new DomainError("capability_unavailable");
+      const row = parsed.data[0]!,
+        entries = row.entries.map((value) => {
+          const retired = observedRetired(value.retired);
+          requireProvisioningFirstOwnerOriginal(
+            origin,
+            record,
+            retired.owner.intent,
+            buildId,
+          );
+          if (
+            retired.owner.instanceId !== row.instance_id ||
+            retired.owner.intent.requestId !== value.requestId
+          )
+            throw new DomainError("duplicate_request_mismatch");
+          return retired;
+        });
+      return provisioningFirstOwnerHistoryPage(entries, cursor);
     },
     replacementRequest(
       originInput: unknown,

@@ -1,3 +1,4 @@
+import { provisioningFirstOwnerHistoryPageSize } from "@essential-budget/core/hosted-provisioning-first-owner-history";
 import { migrationTransactionPreparation } from "@essential-budget/core/database-migration-sql";
 
 export const provisioningFirstOwnerCatalog = `SELECT a.atttypid='pg_catalog.jsonb'::regtype
@@ -198,3 +199,16 @@ export const provisioningFirstOwnerReplace = transaction(
   PERFORM pg_catalog.set_config('eb_setup.first_owner_replacement',pg_catalog.jsonb_build_object('retired',history,'current',completed)::text,true);
 `,
 );
+
+export const provisioningFirstOwnerHistoryList = `SELECT
+(SELECT instance_id FROM eb_private.identity_state WHERE singleton) AS instance_id,
+COALESCE((SELECT pg_catalog.jsonb_agg(pg_catalog.jsonb_build_object('requestId',h.request_id,'retired',h.record)
+ ORDER BY (h.record->>'retiredAt') COLLATE "C" DESC,h.request_id DESC)
+ FROM (SELECT request_id,record FROM eb_setup.first_owner_history
+   WHERE $5::jsonb='null'::jsonb OR ((record->>'retiredAt') COLLATE "C",request_id)<
+     (($5::jsonb->>'retiredAt') COLLATE "C",($5::jsonb->>'requestId')::uuid)
+   ORDER BY (record->>'retiredAt') COLLATE "C" DESC,request_id DESC
+   LIMIT ${provisioningFirstOwnerHistoryPageSize + 1}) h),'[]'::jsonb) AS entries
+FROM eb_setup.origin WHERE singleton AND format=1 AND origin_id=$1::uuid
+AND pg_catalog.date_trunc('milliseconds',created_at)=$2::timestamptz
+AND intent=$3::jsonb AND project=$4::jsonb`;

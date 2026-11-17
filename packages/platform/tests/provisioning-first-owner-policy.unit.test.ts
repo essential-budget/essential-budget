@@ -10,6 +10,7 @@ import {
   provisioningFirstOwnerFinalize,
   provisioningFirstOwnerHistoryCatalog,
   provisioningFirstOwnerHistoryRead,
+  provisioningFirstOwnerHistoryList,
   provisioningFirstOwnerReplacementApply,
   provisioningFirstOwnerReplace,
 } from "../src/server/provisioning-first-owner-sql.js";
@@ -477,4 +478,102 @@ it("requires strict committed archive and different-ID replacement evidence", ()
       },
     ]),
   ).toThrow("duplicate_request_mismatch");
+});
+it("binds bounded history pages to the original and a validated continuation cursor", () => {
+  const p = create(firstOwnerBuild()),
+    cursor = {
+      retiredAt: firstOwnerRetiredRecord().retiredAt,
+      requestId: firstOwnerIntent().requestId,
+    };
+  for (const selected of [null, cursor]) {
+    const body = JSON.parse(
+      p.historyPageRequest(origin, record, selected, credential).body,
+    );
+    expect(body.query).toBe(provisioningFirstOwnerHistoryList);
+    expect(body.read_only).toBe(true);
+    expect(body.parameters).toEqual([
+      origin.originId,
+      origin.createdAt,
+      JSON.stringify(record.intent),
+      JSON.stringify(record.project),
+      JSON.stringify(selected),
+    ]);
+    expect(body.query).toContain("LIMIT 31");
+  }
+  expect(() => p.historyPageRequest(origin, record, {}, credential)).toThrow(
+    "invalid_input",
+  );
+  expect(() => p.historyPageResult(origin, record, {}, [])).toThrow(
+    "invalid_input",
+  );
+});
+it("validates every archive envelope against its table key, original and live instance", () => {
+  const p = create(firstOwnerBuild()),
+    retired = firstOwnerRetiredRecord(),
+    row = { requestId: retired.owner.intent.requestId, retired },
+    body = [{ instance_id: instanceId, entries: [row] }];
+  expect(p.historyPageResult(origin, record, null, body)).toEqual({
+    entries: [retired],
+    nextCursor: null,
+  });
+  expect(
+    p.historyPageResult(origin, record, null, [
+      { instance_id: instanceId, entries: [] },
+    ]),
+  ).toEqual({ entries: [], nextCursor: null });
+  expect(() =>
+    p.historyPageResult(origin, record, null, [
+      { instance_id: "00000000-0000-4000-8000-000000000099", entries: [row] },
+    ]),
+  ).toThrow("duplicate_request_mismatch");
+  expect(() =>
+    p.historyPageResult(origin, record, null, [
+      {
+        instance_id: instanceId,
+        entries: [
+          { ...row, requestId: "00000000-0000-4000-8000-000000000099" },
+        ],
+      },
+    ]),
+  ).toThrow("duplicate_request_mismatch");
+  expect(() =>
+    p.historyPageResult(
+      { ...origin, originId: "00000000-0000-4000-8000-000000000099" },
+      record,
+      null,
+      body,
+    ),
+  ).toThrow("duplicate_request_mismatch");
+});
+it("history page responses cannot hide changed originals, malformed rows or cursor violations", () => {
+  const p = create(firstOwnerBuild()),
+    retired = firstOwnerRetiredRecord(),
+    row = { requestId: retired.owner.intent.requestId, retired };
+  expect(() => p.historyPageResult(origin, record, null, [])).toThrow(
+    "duplicate_request_mismatch",
+  );
+  for (const input of [
+    null,
+    [{}],
+    [{ instance_id: instanceId, entries: null }],
+    [{ instance_id: instanceId, entries: [{ ...row, private: "bad" }] }],
+    [{ instance_id: instanceId, entries: [{ ...row, retired: null }] }],
+    [
+      {
+        instance_id: instanceId,
+        entries: Array.from({ length: 32 }, () => row),
+      },
+    ],
+  ])
+    expect(() => p.historyPageResult(origin, record, null, input)).toThrow(
+      "capability_unavailable",
+    );
+  expect(() =>
+    p.historyPageResult(
+      origin,
+      record,
+      { retiredAt: retired.retiredAt, requestId: row.requestId },
+      [{ instance_id: instanceId, entries: [row] }],
+    ),
+  ).toThrow("capability_unavailable");
 });

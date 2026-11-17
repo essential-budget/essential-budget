@@ -1,5 +1,35 @@
 # Migration session checkpoint
 
+## 07.2 bounded first-owner history verified; prior completion next (2026-11-17)
+
+Based on `6a2e1325`, branch `feature/schedule-timing`. The
+[history evidence](evidence/07.2-provisioning-first-owner-history.md) records strict bounded remote
+archive discovery across reloads/devices. All 5,716 units/356 files, 390 pure sources at per-file
+four-metric 100%, 4,272 platform cases/246 files, sixty-nine actual SQL cases, fourteen uncached
+static/build tasks, ten-service Edge build, twenty mutation smoke journeys and 70 artifacts pass.
+Inventory 2,435; versions 0.0.153 / 0202 / 0188, backup content 3 unchanged. No new defect; next unused
+D2044. 07.2 and Phase 07 remain active. Continue immediately and report phase starts/completions.
+
+**Exact next action:** implement deliberate completion of a selected archived first-owner attempt.
+Require a known dispatched original and exact immutable archive, with different current request/Auth
+IDs in the same original/setup/project/instance. In the same protected full-ledger/identity transaction,
+validate current progress and selected archive, check the selected current Auth identity, archive the
+current uncompleted reservation and finalize the selected identity. Preserve the selected archive;
+never overwrite retirement evidence. Replay after a lost response must recover the same completion
+without allocating an account or granting a role again. A different completed first owner blocks
+selection. Test competing choices, changed markers/accounts, false writes, rollback and cancellation.
+
+History now returns at most thirty validated entries plus a nullable timestamp/UUID cursor, using one
+sentinel. It is read-only, not a frozen snapshot or an authority token. Missing initial history is empty;
+a disappeared continuation table requires recovery. This increment adds no prior-attempt completion,
+recovery UI or production composition. The existing Auth coordinator still finalizes only the active
+reservation, so selection must have its own explicit guarded transition.
+
+Use `.local/provisioning-first-owner-history/`: unit-core (4), unit-policy (19), integration-first (50),
+sql-first (69), coverage/report/binding, static/platform/Edge/smoke/artifacts and review. No hosted
+credentials were loaded. D2030 remains enabled and failing with original wire-delivery evidence.
+Keep desktop/GCP deferred, commit verified staged bytes and continue immediately.
+
 ## 07.2 first-owner replacement verified; history discovery/prior completion next (2026-11-17)
 
 Based on `c61d4a5a`, branch `feature/schedule-timing`. The

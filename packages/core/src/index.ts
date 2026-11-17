@@ -482,3 +482,5 @@ export * from "./hosted-provisioning-keys.js";
 export * from "./hosted-provisioning-first-owner.js";
 
 export * from "./hosted-provisioning-first-owner-recovery.js";
+
+export * from "./hosted-provisioning-first-owner-history.js";
