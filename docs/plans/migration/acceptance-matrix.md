@@ -1,5 +1,17 @@
 # Acceptance and evidence matrix
 
+The [protected function staging SQL](evidence/07.2-provisioning-function-remote.md) now checks
+the original setup identity and exact application ledger under the shared migration lock before
+committing monotonic progress. Stale records cannot overwrite another owner. All **5,586 units/346
+files**, **378 pure sources** at per-file four-metric 100%, **53 PostgreSQL cases/five files**,
+**4,024 platform cases/237 files**, **46 Chromium/WebKit journeys**, fourteen uncached static/build
+tasks, twenty mutation smoke journeys and **70 artifacts** pass. Inventory **2,385**; versions
+**0.0.153 / 0202 / 0188**, backup content 3 unchanged. The initializer is **1,014 bytes**; complete
+application migration transactions stay byte-identical. D2025-D2026 resolve with original failures
+retained. **07.2 remains active** for the bounded Management coordinator, remote-to-local recovery,
+staging transport and verified activation. D600/D1833 and full R1/R33 remain open. Continue the
+website/PWA track immediately and report full phase starts/completions separately.
+
 The [function staging journal](evidence/07.2-provisioning-function-stage.md) now preserves the
 original project/build, complete artifact set, per-service dispatch and exact upload receipts
 through atomic browser commits. All **5,573 units/345 files**, **376 pure sources** at per-file

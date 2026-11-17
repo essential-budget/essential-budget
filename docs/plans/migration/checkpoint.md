@@ -1,5 +1,50 @@
 # Migration session checkpoint
 
+## 07.2 protected remote staging SQL verified; Management coordination next (2026-11-17)
+
+Based on `69b914b2`, branch `feature/schedule-timing`. The
+[remote staging evidence](evidence/07.2-provisioning-function-remote.md) records fixed descriptors
+and an atomic original/history/previous-record guard. All 5,586 units/346 files, 378 pure sources
+at per-file four-metric 100% (10,460/8,791/2,634/9,517), 53 PostgreSQL cases/five files, 4,024
+platform cases/237 files, 46 Chromium/WebKit journeys, fourteen uncached static/build tasks,
+ten-service Edge build, twenty mutation smoke journeys and 70 artifacts pass. Inventory 2,385.
+Frontend 0.0.153, hosted 0202, local 0188 and backup content 3 unchanged. D2025-D2026 resolve with
+original failed SQL assertions and JSON-null ambiguity retained in
+`.local/provisioning-function-remote/`. Next unused **D2027**.
+
+**Exact next action:** add a bounded Management coordinator using the protected remote stage
+policy. Refresh current original origin and remote stage, validate the captured release build,
+and grant a dispatch permit only after that call's exact committed claim acknowledgment. A
+loaded dispatched marker, lost reply or late cancelled response grants none. Reconcile the remote
+original before retrying a database transition; no absent local record authorizes a new upload.
+Add remote-to-local recovery, including a competing local candidate that never dispatched, while
+preserving uncertain dispatched records and immutable known receipts. Then implement fixed
+release-owned multipart staging, original response validation and complete-set activation/runtime
+verification. Service settings/Vault and deliberate first-owner initialization follow. Release
+packaging and guided SQL refusal remediation remain required before mounted setup acceptance.
+
+The initializer is now 1,014 ASCII bytes: `eb_setup.origin.stage` is nullable operational state.
+The origin read shape stays version 1; old origins missing the column fail rather than being
+silently altered. Application migrations and complete root transaction bytes are unchanged.
+`migrationTransactionPreparation` exports the existing settings/lock text. The guarded stage SQL
+runs through the existing invoker bridge, takes the shared lock before fresh origin/history reads,
+locks the origin row and compares the exact previous stage before writing the next one. All
+values are bound. The read returns `stage` and an `empty` SQL-null flag, refusing stored JSON null.
+Ordinary application/service roles have no access. The policy is a private descriptor boundary;
+no Management stage coordinator or upload transport is mounted yet.
+
+Use `database-final.log` (20) plus `database-regression.log` (33), `coverage-final.log`,
+`static-final.log`, `platform-full.log`, `browser.log`, `edge.log`, `smoke.log` and
+`artifacts-final.log`. The broader unaffected suites predate only the final private read-flag
+correction; its SQL/coverage/static/artifact checks were rerun. Preserve both original failing
+SQL logs and the exact server-side refusal checks. Full transaction before/after bindings remain
+in the same local evidence directory. No hosted credentials were loaded.
+
+Keep D600/D1833 and real bundle recovery/atomicity/stale-writer proof pending. They do not block
+independent website/PWA implementation. Do not restart deferred desktop/GCP checks. Continue
+immediately and report full phase starts/completions; this checkpoint completes neither 07.2
+nor Phase 07. Verify staged paths/hashes before a separate commit operation.
+
 ## 07.2 local function staging journal verified; protected remote claims next (2026-11-17)
 
 Based on `b13f4cc2`, branch `feature/schedule-timing`. The

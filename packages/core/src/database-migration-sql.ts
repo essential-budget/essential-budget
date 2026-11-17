@@ -5,6 +5,18 @@ import {
   type MigrationTarget,
 } from "./database-migrations.js";
 
+export const migrationTransactionPreparation = `SET LOCAL standard_conforming_strings = on;
+SET LOCAL search_path = pg_catalog;
+SET LOCAL lock_timeout = '10s';
+SET LOCAL statement_timeout = '60s';
+SELECT pg_catalog.pg_advisory_xact_lock(736298104171::bigint);
+DO $guard$ BEGIN
+  IF current_setting('server_version_num')::integer / 10000 <> 17 THEN
+    RAISE EXCEPTION 'EB_UNSUPPORTED_DATABASE_MAJOR';
+  END IF;
+END $guard$;
+`;
+
 export function verifyMigration(
   migration: Migration,
   sql: string,
@@ -53,17 +65,7 @@ export function migrationStatements(
       VALUES (${quote(migration.id)}, ${ordinal + 1}, ${quote(migration.scope)}, ${quote(migration.sha256)});
     END IF;`;
   });
-  const prepare = `SET LOCAL standard_conforming_strings = on;
-SET LOCAL search_path = pg_catalog;
-SET LOCAL lock_timeout = '10s';
-SET LOCAL statement_timeout = '60s';
-SELECT pg_catalog.pg_advisory_xact_lock(736298104171::bigint);
-DO $guard$ BEGIN
-  IF current_setting('server_version_num')::integer / 10000 <> 17 THEN
-    RAISE EXCEPTION 'EB_UNSUPPORTED_DATABASE_MAJOR';
-  END IF;
-END $guard$;
-`;
+  const prepare = migrationTransactionPreparation;
   const apply = `CREATE SCHEMA IF NOT EXISTS eb_private;
 REVOKE ALL ON SCHEMA eb_private FROM PUBLIC;
 CREATE TABLE IF NOT EXISTS eb_private.installation (

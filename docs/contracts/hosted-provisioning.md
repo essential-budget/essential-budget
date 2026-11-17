@@ -4,7 +4,7 @@ Status: 07.2 portable project intent, recovery and discovery verified locally.
 Management reads, atomic public setup storage, creation/recovery coordination, remote origin
 claims, migration reconciliation and guarded initial migration submission are verified locally.
 Complete local artifacts, current function metadata reads and atomic browser staging progress
-are verified locally.
+and protected remote staging SQL are verified locally.
 Complete function deployment, service configuration and first-owner coordination remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
@@ -69,7 +69,7 @@ is not evidence of current access, project health or completed setup.
 
 ## Remote setup origin and claim
 
-Project creation now includes a fixed 1,002-byte initializer in db_sql. It creates a new
+Project creation now includes a fixed 1,014-byte initializer in db_sql. It creates a new
 `eb_setup.origin` table inside one transaction, with a server-generated UUID, creation
 timestamp, protocol version and initially absent public intent/project claim. Existing
 namespaces are refused; the initializer cannot silently replace a prior setup record.
@@ -158,7 +158,7 @@ same transaction lock. No provider idempotency header is treated as execute-once
 
 The origin protocol's row shape remains version 1. An origin created without the private
 bridge is not silently repaired or reinitialized; attempted submission fails. The initializer
-is 1,002 ASCII bytes, below the documented 1,024-character db_sql limit. Current service
+is 1,014 ASCII bytes, below the documented 1,024-character db_sql limit. Current service
 acceptance of that initializer, bound multi-statement bridge invocation and complete artifact
 request size still require opt-in hosted evidence. Database-administrator authority can alter
 this metadata; public JSON is not an independent grant of that authority.
@@ -258,6 +258,43 @@ permission to repeat an upload. A protected remote deployment journal and curren
 checks must coordinate cross-device claims before any staging transport is exposed. Missing
 provider receipts remain uncertain. See the
 [staging evidence](../plans/migration/evidence/07.2-provisioning-function-stage.md).
+
+## Guarded remote function progress
+
+New project initialization adds a nullable `stage` column to the existing private origin table.
+The initializer is 1,014 ASCII bytes, below the documented 1,024-character limit; its origin read
+wire shape remains version 1. Operational setup state stays outside financial content. Existing
+origins without this capability are refused by staging reads/writes, not silently altered or
+reinitialized. Application migration files, checksums and complete generated transactions do
+not change.
+
+`createProvisioningFunctionStagePolicy` captures the exact release build, function manifest and
+complete hosted migration history. It constructs only fixed parameterized reads and monotonic
+prepare/claim/receipt writes. Wrong build, changed function digest/size, malformed progress or an
+unclaimed original cannot create an accepted descriptor. Values remain bound data, including
+apostrophes and parameter-like strings. No feature-facing arbitrary SQL surface is added.
+
+The write runs inside the existing private SECURITY INVOKER bridge. Shared transaction settings
+and the migration advisory lock precede fresh reads. It locks and checks the original UUID/time,
+complete non-null setup/project claim, hosted installation singleton and the exact complete ledger
+of migration ID/order/scope/checksum. The stored stage must equal the expected prior record before
+the whole next record can replace it. Competing initial intents or upload claims therefore have
+one successful transition. Stale writes cannot erase another service's progress. A lost response
+is reconciled from the original; a loaded dispatch marker cannot grant a new upload.
+
+The read checks original scope and returns an explicit SQL-null flag alongside the stored value.
+Only a matched original with actual SQL NULL means no stage is recorded. Missing rows, malformed
+records, a stored JSON null or inconsistent flags fail distinctly. Current data from another
+origin/build is refused. Strict parsing projects no credentials or provider diagnostics.
+Ordinary anonymous, authenticated and service-key roles retain no access, including service_role
+with BYPASSRLS. A database administrator still controls the database; public recovery JSON is not
+an independent authority grant.
+
+These are locally verified SQL and descriptor primitives. The bounded Management coordinator,
+remote-to-local synchronization, actual staged upload and complete activation/runtime proof remain
+subsequent work. Claims must be granted only by that call's committed response. Current hosted
+initializer/query support and the provider's external bundle semantics still need service evidence.
+See the [remote staging evidence](../plans/migration/evidence/07.2-provisioning-function-remote.md).
 
 ## Discovery and target verification
 

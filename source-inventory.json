@@ -9518,5 +9518,25 @@
   "scripts/browser/provisioning-function-stage.spec.ts": {
     "kind": "test",
     "reason": "Chromium/WebKit competing claims, crash recovery, lost acknowledgments and corrupt staging state controls."
+  },
+  "packages/platform/src/provisioning-function-stage-sql.ts": {
+    "kind": "pure",
+    "reason": "Fixed protected staging read and compare-and-swap transaction with original origin and exact application history guards."
+  },
+  "packages/platform/src/provisioning-function-stage-policy.ts": {
+    "kind": "pure",
+    "reason": "Captured release manifests and fixed parameterized remote staging requests with strict original response validation."
+  },
+  "packages/platform/tests/provisioning-function-stage-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic initial deployment, artifact, migration and receipt fixtures."
+  },
+  "packages/platform/tests/provisioning-function-stage-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Release binding, fixed scoped SQL descriptors, monotonic transitions and current original result controls."
+  },
+  "scripts/tests/provisioning-function-stage.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual PostgreSQL original/history guards, compare-and-swap concurrency, lost acknowledgments, private ACLs and full hosted baseline controls."
   }
 }

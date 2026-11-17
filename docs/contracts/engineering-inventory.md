@@ -1,5 +1,15 @@
 # Engineering inventory
 
+Protected remote staging adds two pure modules, one synthetic fixture and unit/PostgreSQL suites.
+Inventory **2,385**; all **378 pure sources** meet per-file four-metric 100% across **5,586 units/346
+files**. All **53 PostgreSQL cases/five files**, **4,024 platform cases/237 files**, **46 browser
+journeys**, fourteen uncached static/build tasks, twenty mutation smoke journeys and **70 artifacts**
+pass. The shared migration preparation text is exported unchanged; both complete application
+transactions stay byte-identical. A nullable operational stage column extends only new private
+setup origins; the initializer remains within its measured limit. No dependency, application
+migration, UI version or coverage exclusion changes. See the
+[remote staging evidence](../plans/migration/evidence/07.2-provisioning-function-remote.md).
+
 Initial function staging adds one pure module, two effect modules, a unit suite, a browser
 fixture and a browser suite. Inventory **2,380**; all **376 pure sources** meet per-file
 four-metric 100% across **5,573 units/345 files**. All **4,024 platform cases/237 files** and

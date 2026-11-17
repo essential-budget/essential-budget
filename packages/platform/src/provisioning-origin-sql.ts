@@ -7,7 +7,7 @@ singleton boolean PRIMARY KEY CHECK(singleton),
 format smallint NOT NULL DEFAULT 1 CHECK(format=1),
 origin_id uuid NOT NULL DEFAULT pg_catalog.gen_random_uuid(),
 created_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP,
-intent jsonb, project jsonb,
+intent jsonb, project jsonb,stage jsonb,
 CHECK((intent IS NULL AND project IS NULL) OR
 (intent IS NOT NULL AND project IS NOT NULL AND
 pg_catalog.jsonb_typeof(intent)='object' AND pg_catalog.jsonb_typeof(project)='object'))

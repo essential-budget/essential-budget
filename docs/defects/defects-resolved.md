@@ -1,5 +1,29 @@
 # Resolved defects
 
+## D2026: remote staging reads conflate a stored JSON null with absent progress
+
+The first read selects only the stage value. PostgreSQL serializes both SQL NULL and JSON null
+as a null JSON field, so a corrupted non-null stage is reported as a never-started original.
+A disposable database probe reproduces this with `stage IS NULL` false and the reader returning
+null. Preserve `.local/provisioning-function-remote/null-observation-first.json` and its probe.
+Return an explicit SQL-null observation and validate it with the stage value; reject a stored
+JSON null or inconsistent response. Keep the write compare-and-swap refusal, which already
+prevents overwriting this corrupted state, and add actual PostgreSQL regression coverage.
+
+Resolution: the fixed query returns both stage and its SQL-null flag. The policy rejects stored JSON null, missing/inconsistent flags and malformed records. The actual database regression preserves the corrupt value and confirms the write guard still refuses replacement. Final thirteen focused units, all 5,586 units and twenty new PostgreSQL cases pass.
+
+## D2025: remote staging SQL controls expect diagnostics intentionally hidden by the disposable wrapper
+
+The first remote-stage PostgreSQL run passes five cases and fails fourteen assertions that expect
+specific SQL refusal messages. The disposable database boundary deliberately returns only a
+sanitized execution error, so those assertions cannot inspect the intended server guard. Preserve
+`.local/provisioning-function-remote/database-first.log`. Check each exact expected refusal inside
+a disposable PostgreSQL subtransaction and return only a boolean result. Keep all rollback,
+unchanged-state, concurrency and deadline assertions; do not expose native diagnostics or replace
+specific guard checks with a generic rejection assertion.
+
+Resolution: the disposable test checks each exact expected SQL refusal inside a PostgreSQL subtransaction and returns only a boolean. All rollback/state/concurrency assertions remain. The corrected nineteen-case run and final twenty-case run pass; original first and unchanged repeated failing logs are retained. The wrapper continues hiding native diagnostics.
+
 ## D2024: shared setup database opening publishes a retired store after an added await
 
 Extracting the shared IndexedDB lifetime introduces an outer await in both setup store factories.
