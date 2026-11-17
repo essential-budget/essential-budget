@@ -1,5 +1,22 @@
 # Resolved defects
 
+## D2033: publication ignores newer local dispatch history after a stale remote read
+
+The new publication coordinator recovers remote progress into its monotonic local store but
+uses only the earlier remote snapshot to decide whether to claim publication. If that snapshot
+lacks a marker already known locally, the caller can obtain another claim and issue a PUT.
+The targeted regression resolves successfully instead of refusing the stale authority. Preserve
+`stale-first.log` and `publisher-before-stale-recovery.ts` under
+`.local/provisioning-function-publisher/`. Use the recovered local marker as a dispatch veto;
+it must never supply positive write authority. Verify fresh remote reconciliation, zero new PUTs
+or claims, and actual browser reload behavior without weakening the failing assertion.
+
+Resolution: publication uses the monotonic recovered local marker to veto a fresh claim while
+still requiring protected remote authority for every positive action. All 23 integration cases
+and 14 Chromium/WebKit journeys pass, including the unchanged targeted refusal and reload with
+regressed remote progress. Neither a new PUT nor a claim is issued. The original failing log
+and source remain preserved; no assertion or deadline changes.
+
 ## D2032: staging coordinator can return a permit after retirement during HTTP cleanup
 
 The publication progress regression passes 35 cases and fails the late-retirement case: an

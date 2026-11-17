@@ -1230,3 +1230,8 @@ export {
   createProvisioningFunctionReconciler,
   type ProvisioningFunctionReconciler,
 } from "./provisioning-function-reconciler.js";
+
+export {
+  createProvisioningFunctionPublisher,
+  type ProvisioningFunctionPublisher,
+} from "./provisioning-function-publisher.js";

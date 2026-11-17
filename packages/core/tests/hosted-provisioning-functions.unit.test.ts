@@ -11,6 +11,8 @@ import {
   provisioningFunctionUploadReceipt as uploadReceipt,
   reconcileProvisioningFunctionSet as reconcile,
   observeProvisioningFunctionPublication as observePublication,
+  provisioningFunctionPublicationMetadata as publicationMetadata,
+  provisioningFunctionPublicationResponse as publicationResponse,
 } from "../src/hosted-provisioning-functions.js";
 const reference = "abcdefghijklmnopqrst";
 const manifest = () => ({
@@ -515,4 +517,98 @@ it("records only a complete current metadata match for the claimed original publ
   expect(() => observePublication(claimed, null)).toThrow(
     "capability_unavailable",
   );
+});
+
+it("constructs exactly ten immutable bulk metadata entries with the original versions and known fields", () => {
+  const record = completeRecord(),
+    entries = publicationMetadata(record);
+  expect(entries).toEqual(
+    hostedFunctionCatalog.map(({ service, slug, verifyJwt }) => ({
+      id: "synthetic-" + service,
+      slug,
+      name: slug,
+      status: "ACTIVE",
+      version: 2,
+      verify_jwt: verifyJwt,
+      entrypoint_path: "index.js",
+      import_map: false,
+      ezbr_sha256: "opaque-" + service,
+    })),
+  );
+  expect(Object.isFrozen(entries)).toBe(true);
+  expect(entries.every(Object.isFrozen)).toBe(true);
+  expect(record).not.toHaveProperty("publication");
+  const withMap = {
+    ...record,
+    stages: {
+      ...record.stages,
+      images: {
+        dispatched: true,
+        receipt: {
+          ...record.stages.images.receipt!,
+          createdAt: "2026-11-17T12:00:00.000Z",
+          importMap: true,
+          importMapPath: "imports.json",
+          verifyJwt: null,
+        },
+      },
+    },
+  };
+  const mapped = publicationMetadata(withMap);
+  expect(mapped[0]).toEqual({
+    ...entries[0],
+    created_at: 1794916800000,
+    import_map: true,
+    import_map_path: "imports.json",
+  });
+  withMap.stages.images.receipt.version = 3;
+  expect(mapped[0]!.version).toBe(2);
+  expect(() => publicationMetadata(claimed())).toThrow("recovery_required");
+});
+it.each([
+  { entrypointPath: null },
+  { importMap: null },
+  { bundleSha256: null },
+  { importMap: true, importMapPath: null },
+])(
+  "requires known original execution metadata before constructing any publication body %#",
+  (change) => {
+    const record = completeRecord();
+    expect(() =>
+      publicationMetadata({
+        ...record,
+        stages: {
+          ...record.stages,
+          images: {
+            dispatched: true,
+            receipt: { ...record.stages.images.receipt!, ...change },
+          },
+        },
+      }),
+    ).toThrow("recovery_required");
+  },
+);
+it("validates the complete original publication reply without treating malformed or incomplete metadata as success", () => {
+  const record = publish(completeRecord());
+  expect(
+    publicationResponse(record, {
+      functions: publishedRows(),
+      private: "discarded diagnostics",
+    }),
+  ).toEqual(observePublication(record, publishedRows()));
+  for (const response of [null, [], { functions: null }, { functions: [null] }])
+    expect(() => publicationResponse(record, response)).toThrow(
+      "capability_unavailable",
+    );
+  expect(() =>
+    publicationResponse(record, { functions: publishedRows().slice(0, 1) }),
+  ).toThrow("recovery_required");
+  expect(() =>
+    publicationResponse(record, {
+      functions: publishedRows().map((entry) => ({ ...entry, version: 3 })),
+    }),
+  ).toThrow("recovery_required");
+  expect(() =>
+    publicationResponse(completeRecord(), { functions: publishedRows() }),
+  ).toThrow("duplicate_request_mismatch");
 });

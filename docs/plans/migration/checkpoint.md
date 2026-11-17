@@ -1,5 +1,48 @@
 # Migration session checkpoint
 
+## 07.2 complete-set publication verified locally; service configuration next (2026-11-17)
+
+Based on `dcb47cd5`, branch `feature/schedule-timing`. The
+[publisher evidence](evidence/07.2-provisioning-function-publisher.md) records complete original
+metadata PUTs, fresh claims, current readback and monotonic local dispatch vetoes. All 5,646 units/
+347 files, 379 pure sources at per-file four-metric 100% (10,565/8,911/2,660/9,616), 4,117 platform
+cases/241 files, fourteen Chromium/WebKit publication journeys, fourteen uncached static/build
+tasks, ten-service Edge build, twenty mutation smoke journeys and 70 artifacts pass. Inventory
+2,400; versions 0.0.153 / 0202 / 0188, backup content 3 unchanged. D2033 resolves the reproduced
+stale-remote/local-history defect. Next unused D2034. 07.2 and Phase 07 remain active.
+
+**Exact next action:** implement resumable Auth/Realtime service configuration with current
+protected-original binding, fixed desired settings and explicit readback. Existing feasibility
+behavior uses `PATCH /config/auth` with `disable_signup: true` and `PATCH /config/realtime` with
+`private_only: true`, then GET readback. Check current public contracts before implementation and
+reuse the existing bounded Management/origin boundaries. Continue keys/Vault, deliberate first
+owner, executable runtime checks, release packaging and guided SQL refusal remediation afterward.
+Runtime verification may depend on initialized service settings and the first authorized identity;
+matching function metadata alone never establishes runtime readiness.
+
+The publisher captures release/effects/store/lifetime. It requires known original execution
+metadata before the fresh claim, persists the remote permit locally, sends the exact ten-entry PUT,
+validates its reply and obtains a fresh current-set comparison before matched history is committed.
+A recovered local marker vetoes a new claim despite stale remote state, but cannot authorize writes.
+The shared HTTP sender now supports PUT. Loaded claims never trigger automatic replay; lost claims
+or unconfirmed delivery without a current match stay recovery-required. Supported idempotency/
+recovery proof remains required before adding replay. Provider metadata atomicity is documented,
+not measured hosted runtime atomicity or external stale-writer fencing.
+
+Use `.local/provisioning-function-publisher/`: `unit-first.log` (70), `integration-final.log` (23),
+`browser-final.log` (14), coverage/report, final static/platform/Edge/smoke/artifacts and bindings.
+D2033's `stale-first.log` and pre-fix source are retained. Final-source retirement negative control
+fails with its guard removed, restores exact bytes and passes again. Earlier broad checks are
+retained under `*-before-stale.log`. Pure source hashes are unchanged after the D2033 effect fix.
+SQL/storage graphs were not rerun; their prior 25/66 results remain prior scoped evidence. Browser
+service routing is synthetic and does not measure hosted CORS or network retransmission.
+
+D2030's enabled upload regression remains failing and unmodified. Keep its one-dispatch/three-
+delivery measurements and traces; do not skip, expect-fail or weaken its assertion. No application
+server or proxy is authorized. D600/D1833 and full R1/R33 stay pending. No real credentials were
+loaded. Continue immediately, report phase starts/completions, keep desktop/GCP deferred and verify
+staged paths/hashes before a separate commit operation.
+
 ## 07.2 durable publication progress verified; bulk transport next (2026-11-17)
 
 Based on `6ad2933e`, branch `feature/schedule-timing`. The

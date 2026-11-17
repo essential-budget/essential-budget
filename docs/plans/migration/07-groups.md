@@ -1,5 +1,18 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [complete-set publisher](evidence/07.2-provisioning-function-publisher.md) now constructs
+one original ten-function metadata PUT after a fresh guarded claim, validates its reply and reads
+current metadata before recording a match. Lost replies reconcile without automatic resubmission;
+newer local dispatch history prevents a stale remote read from granting another attempt. All
+**5,646 units/347 files**, **379 pure sources** at per-file four-metric 100%, **4,117 platform
+cases/241 files**, **14 Chromium/WebKit publication journeys**, fourteen uncached static/build tasks,
+ten-service Edge build, twenty mutation smoke journeys and **70 artifacts** pass. D2033 resolves
+with its original failure preserved. Inventory **2,400**; versions **0.0.153 / 0202 / 0188**, backup
+content 3 unchanged. **D2030 remains open with its enabled failing upload regression.** **07.2
+and Phase 07 remain active** for service configuration, keys/Vault, first owner and runtime checks.
+Continue the website/PWA track and report phase starts/completions separately; full acceptance
+remains pending.
+
 The [durable publication journal](evidence/07.2-provisioning-function-publication.md) now
 requires all ten receipts, a current unpublished set and a fresh guarded commit before returning
 a publication permit. Lost replies and stale recovery retain the original progress. All **5,638

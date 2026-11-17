@@ -1,5 +1,15 @@
 # Engineering inventory
 
+Complete-set publication adds one effect, integration suite, browser probe and browser suite;
+existing pure function metadata/request policies own serialization and response validation.
+Inventory **2,400**; **379 pure sources** meet per-file four-metric 100% across **5,646 units/347
+files**. All **4,117 platform cases/241 files**, **14 browser publication journeys**, fourteen
+uncached static/build tasks, ten-service Edge build, twenty mutation smoke journeys and **70
+artifacts** pass. D2033 resolves the reproduced stale-remote/local-history defect; D2030 remains
+open. SQL and storage suites retain their prior scope and are not rerun. No dependency, SQL,
+application migration, mounted UI/version or coverage exclusion changes. See the
+[publisher evidence](../plans/migration/evidence/07.2-provisioning-function-publisher.md).
+
 Durable function publication extends existing pure schemas/policies, the stage coordinator and
 its SQL/browser suites. Inventory remains **2,396**; **379 pure sources** meet per-file four-metric
 100% across **5,638 units/347 files**. All **25 PostgreSQL cases**, **66 Chromium/WebKit storage

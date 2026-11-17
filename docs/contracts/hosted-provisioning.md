@@ -7,7 +7,8 @@ Complete local artifacts, current function metadata reads, atomic browser stagin
 protected remote staging SQL and its bounded coordinator are verified locally.
 Staged multipart upload and receipt recovery are implemented with D2030 browser delivery acceptance
 pending. Durable publication claims and complete-set observations extend the original journal;
-actual activation transport, service configuration and first-owner coordination remain pending.
+complete-set publication transport is verified locally. Service configuration, first-owner
+coordination, runtime verification and complete activation acceptance remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
 
@@ -443,6 +444,44 @@ mint remote publication authority. Current function reads and the guarded SQL co
 provider operations; the database lock does not fence unrelated external deployments. This
 increment adds no bulk metadata PUT, runtime probe or upgrade activation path. D2030 remains open.
 See the [publication progress evidence](../plans/migration/evidence/07.2-provisioning-function-publication.md).
+
+## Complete-set publication transport
+
+`createProvisioningFunctionPublisher` captures the release manifests, HTTP effect, local store and
+owner lifetime. It refreshes the protected original and merges its exact remote receipt set into
+local progress before deciding whether to claim. Newer local dispatch history vetoes a new attempt;
+it never provides positive authority. The payload requires all ten original receipts with known
+entry-point/import-map/compiled-bundle metadata, including a map path when maps are enabled.
+Unknown execution metadata fails before consuming a publication claim.
+
+The fixed `PUT /v1/projects/{ref}/functions` body contains the canonical ten entries with their
+original IDs, slugs and versions, catalog gateway settings, ACTIVE status and known original
+bundle metadata. Known creation timestamps use the shared instant conversion; absent timestamps
+and unused map paths are omitted. The code never increments the version returned by bundle staging,
+substitutes a local source checksum for the provider bundle hash, accepts a partial caller list or
+deletes unrelated functions. The descriptor alone is not a permit.
+
+The [bulk endpoint reference](https://supabase.com/docs/reference/api/v1-bulk-update-functions)
+documents an idempotent metadata update with explicit versions. The
+[deployment announcement](https://supabase.com/changelog/33720-deploy-and-update-edge-functions-using-the-management-api)
+describes collecting bundle-only receipts before the atomic bulk metadata update. These documented
+properties are not measured runtime atomicity, stale-writer fencing or upload idempotency. The
+implementation currently issues one application PUT per fresh claim and does not automatically
+replay a loaded marker. An unconfirmed outcome without a current complete match remains
+`recovery_required`; supported replay/recovery still needs its separate proof.
+
+The fresh claim and local marker commit precede the PUT. A valid complete reply is followed by a
+fresh current-set read through the guarded coordinator before remote matched history and local
+recovery are committed. Loaded claims, lost PUT replies and lost observation replies reconcile
+current metadata without another PUT. Malformed/partial replies never record success. The bounded
+owner/caller/store lifetime retires all work and rejects late results, including retirement during
+outer HTTP cleanup. Tokens remain transient; no raw provider diagnostics enter persisted state.
+
+Browser fixtures exercise native fetch/JSON serialization and real IndexedDB reloads against routed
+synthetic service responses. They do not measure hosted CORS, provider metadata/bundle atomicity,
+network-stack retransmission or runtime behavior. D2030 remains open. Service settings, keys/Vault,
+first owner and executable runtime verification remain required. See the
+[publisher evidence](../plans/migration/evidence/07.2-provisioning-function-publisher.md).
 
 ## Discovery and target verification
 

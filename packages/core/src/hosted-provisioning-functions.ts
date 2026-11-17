@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { DomainError } from "./primitives.js";
-import { toISO } from "./dates.js";
+import { fromISO, toISO } from "./dates.js";
 import { hostedConnectionSchema } from "./hosted-connection.js";
 import {
   hostedFunctionCatalog,
@@ -266,4 +266,51 @@ export function observeProvisioningFunctionPublication(
     ...record,
     publication: { dispatched: true, matched: true },
   });
+}
+
+/** Exact original versions and bundle metadata; constructing this payload grants no dispatch authority. */
+export function provisioningFunctionPublicationMetadata(recordInput: unknown) {
+  return Object.freeze(
+    completeProvisioningFunctionStageReceipts(recordInput).map(
+      (receipt, index) => {
+        if (
+          receipt.entrypointPath === null ||
+          receipt.importMap === null ||
+          receipt.bundleSha256 === null ||
+          (receipt.importMap && receipt.importMapPath === null)
+        )
+          throw new DomainError("recovery_required");
+        return Object.freeze({
+          id: receipt.id,
+          slug: receipt.slug,
+          name: receipt.slug,
+          status: "ACTIVE" as const,
+          version: receipt.version,
+          verify_jwt: hostedFunctionCatalog[index]!.verifyJwt,
+          entrypoint_path: receipt.entrypointPath,
+          import_map: receipt.importMap,
+          ...(receipt.importMap
+            ? { import_map_path: receipt.importMapPath! }
+            : {}),
+          ezbr_sha256: receipt.bundleSha256,
+          ...(receipt.createdAt === null
+            ? {}
+            : { created_at: fromISO(receipt.createdAt).getTime() }),
+        });
+      },
+    ),
+  );
+}
+
+/** A valid PUT reply is a metadata observation; orchestration still refreshes current state before committing progress. */
+export function provisioningFunctionPublicationResponse(
+  recordInput: unknown,
+  responseInput: unknown,
+) {
+  const parsed = z.object({ functions: z.unknown() }).safeParse(responseInput);
+  if (!parsed.success) throw new DomainError("capability_unavailable");
+  return observeProvisioningFunctionPublication(
+    recordInput,
+    parsed.data.functions,
+  );
 }

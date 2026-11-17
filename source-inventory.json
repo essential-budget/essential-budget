@@ -9582,5 +9582,21 @@
   "packages/platform/tests/provisioning-function-reconciler.integration.test.ts": {
     "kind": "test",
     "reason": "Current original/release binding, parallel read cancellation and complete-set comparison orchestration"
+  },
+  "packages/platform/src/provisioning-function-publisher.ts": {
+    "kind": "effect",
+    "reason": "Fresh original publication claim, complete-set Management PUT, current metadata reconciliation and committed local recovery"
+  },
+  "packages/platform/tests/provisioning-function-publisher.integration.test.ts": {
+    "kind": "test",
+    "reason": "Complete publication ordering, original binding, lost replies, competing owners and lifetime controls"
+  },
+  "packages/platform/probes/provisioning-function-publisher-browser.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic publication transport and actual browser stage storage composition"
+  },
+  "scripts/browser/provisioning-function-publisher.spec.ts": {
+    "kind": "test",
+    "reason": "Native browser JSON PUT serialization, complete publication and actual IndexedDB reload/concurrency recovery against routed provider fixtures"
   }
 }

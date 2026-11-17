@@ -18,6 +18,7 @@ export default defineConfig({
     "provisioning-project-store.spec.ts",
     "provisioning-function-stage.spec.ts",
     "provisioning-function-upload.spec.ts",
+    "provisioning-function-publisher.spec.ts",
     "instance-owner-recovery-transport.spec.ts",
     "instance-owner-recovery-browser.spec.ts",
     "instance-owner-recovery-controls.spec.ts",

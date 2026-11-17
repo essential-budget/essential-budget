@@ -23,7 +23,7 @@ export function createProvisioningManagementHttp(
   async function send(
     descriptor: {
       url: string;
-      method: "GET" | "POST";
+      method: "GET" | "POST" | "PUT";
       headers: Readonly<Record<string, string>>;
       body?: string | InstanceType<typeof FormData>;
     },
