@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [initialized function runtime boundary](evidence/07.2-provisioning-function-runtime.md) now
+embeds one complete-build fingerprint, preserves final source hashes, and exposes private observations
+only after each service initializes. **31 actual Deno scenarios across all ten built functions** pass.
+All **5,726 units/357 files**, **391 pure sources** at per-file four-metric 100%, **4,312 platform cases/247
+files**, fourteen uncached static/build tasks, ten-service Edge build, twenty mutation smoke journeys
+and **71 artifacts** pass. Inventory **2,441**; versions **0.0.153 / 0202 / 0188**, backup content 3
+unchanged. D2044-D2047 resolve with original failures retained. **07.2 and Phase 07 remain active**:
+next, verify the complete remote function set through bounded fresh probes, then finish production
+composition, sign-in/bootstrap and guided recovery. D2030 remains open with its enabled failing upload
+regression. Continue immediately and report phase starts/completions.
+
 The [explicit prior-owner completion](evidence/07.2-provisioning-first-owner-selection.md) now
 atomically retires the active uncompleted reservation and finalizes a selected known archived identity.
 Both archives remain intact; lost replies recover the same receipt without a second grant. All

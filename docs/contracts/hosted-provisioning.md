@@ -12,7 +12,8 @@ Privileged current-original key reads and guarded initial Vault configuration ar
 Protected first-owner reservation, attempt recovery and guarded finalization are verified locally.
 Privileged Auth creation/readback and explicit different-identity replacement are also verified locally.
 Bounded history discovery and deliberate completion of a selected prior attempt are verified locally.
-Production composition, runtime verification and complete activation acceptance remain pending.
+Private initialized-runtime observations and execution of all built functions are verified locally.
+The complete remote runtime reader, production composition and activation acceptance remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
 
@@ -487,6 +488,45 @@ network-stack retransmission or runtime behavior. D2030 remains open. The follow
 implement service settings, privileged key reads and guarded Vault initialization. First owner,
 production composition and executable runtime verification remain required. See the
 [publisher evidence](../plans/migration/evidence/07.2-provisioning-function-publisher.md).
+
+## Initialized function runtime observations
+
+The complete-set artifact builder now computes a fingerprint from the canonical manifest of all ten
+unsealed bundles. Each bundle must contain exactly one runtime placeholder. The builder embeds that
+fingerprint into every bundle, then measures the final upload bytes with the unchanged artifact-manifest
+format. `function-runtime.json` binds the fingerprint to that exact final manifest. A changed service
+changes the complete fingerprint; source or byte-size mismatches prevent binding it to a setup original.
+This preserves existing durable manifest contracts and avoids treating a self-reported version alone
+as a source-integrity check.
+
+Each entrypoint installs its private runtime handler after its existing configuration and required
+initialization succeed, including image decoder initialization. A fixed GET route at the service's
+`/__eb_runtime` suffix requires the current default secret key in `apikey` and a canonical UUID in
+`x-eb-runtime-nonce`. The response contains only strict format/service/build/project/function/version/
+nonce observations. The function/version comes from validated provider deployment context, bound to
+the configured project. The route has no browser CORS permission and uses `Cache-Control: no-store`.
+It accepts no query, body or alternate method, performs no business operation, and cancels unused bodies.
+Normal routes receive the original request unchanged.
+
+Unsealed source, missing or inconsistent deployment metadata, or unavailable probe credentials cannot
+return a successful runtime observation. Missing probe metadata alone does not disable ordinary service
+operations. In particular, owner recovery still initializes without a project secret key; only its private
+probe is unavailable in that case. A service that fails its original initialization continues through its
+existing unavailable handler, so it cannot claim initialized runtime identity.
+
+The provider documents `DENO_DEPLOYMENT_ID` as project/function/version context and modern secret keys
+in the `apikey` header. Its current header reference describes API-key compatibility at the gateway.
+The existing per-service JWT flags remain unchanged. These references guide the implementation, not a
+claim of measured managed gateway behavior. See the [environment reference](https://supabase.com/docs/guides/functions/secrets)
+and [authorization reference](https://supabase.com/docs/guides/functions/auth-headers).
+
+The new `bun run check:function-runtime` gate executes the actual built artifacts under local Deno
+with synthetic configuration, isolated cache/environment, loopback-only runtime network permission and
+bounded owned subprocesses. All ten initialized services, missing-deployment cases, failed initialization
+cases and owner recovery without probe credentials are exercised. This verifies local initialization and
+wire behavior, not managed routing/JWT enforcement, live database access, email delivery or instantaneous
+complete-set activation. The bounded fresh remote reader and current sign-in/bootstrap remain next.
+See the [executed evidence](../plans/migration/evidence/07.2-provisioning-function-runtime.md).
 
 ## Resumable service configuration
 

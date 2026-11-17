@@ -1,5 +1,14 @@
 # Engineering inventory
 
+Function runtime identity adds one pure build/observation contract, a private request handler, unit/
+integration controls, an executable Deno harness and its fixture. Inventory **2,441**; **391 pure
+sources** meet per-file four-metric 100% across **5,726 units/357 files**. All **4,312 platform cases/247
+files**, **31 actual built-function scenarios**, fourteen uncached static/build tasks, ten-service Edge
+build, twenty mutation smoke journeys and **71 artifacts** pass. D2044-D2047 resolve; D2030 remains
+open. The exact external fixture joins the analysis entrypoints; no coverage exclusion, application
+migration, initializer or frontend version change. See the
+[runtime evidence](../plans/migration/evidence/07.2-provisioning-function-runtime.md).
+
 Deliberate completion of a selected archived first owner extends existing recovery contracts, guarded
 SQL, policy and journal. Inventory remains **2,435**; **390 pure sources** meet per-file four-metric
 100% across **5,721 units/356 files**. All **4,296 platform cases/246 files**, **98 actual SQL cases**,

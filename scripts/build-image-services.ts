@@ -1,3 +1,4 @@
+import { createHostedFunctionRuntimeBuild } from "../packages/core/src/hosted-function-runtime.js";
 import {
   readFileSync,
   mkdirSync,
@@ -12,7 +13,6 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 import {
   hostedFunctionCatalog,
-  createHostedFunctionManifest,
   requireHostedFunctionConfiguration,
   requireHostedFunctionEntrypoints,
 } from "../packages/core/src/hosted-function-artifacts.js";
@@ -79,18 +79,23 @@ for (const { service: name } of hostedFunctionCatalog) {
     throw new Error("Missing trusted decoder resource");
   sources[name] = source;
 }
-const artifacts = createHostedFunctionManifest(sources, (text) =>
+const runtime = createHostedFunctionRuntimeBuild(sources, (text) =>
   createHash("sha256").update(text).digest("hex"),
 );
+const artifacts = runtime.binding.manifest;
 rmSync(directory, { recursive: true, force: true });
 mkdirSync(directory, { recursive: true });
 for (const { service } of artifacts.functions) {
-  writeFileSync(join(directory, `${service}.js`), sources[service]!);
+  writeFileSync(join(directory, `${service}.js`), runtime.sources[service]);
   console.log(`Built hosted service: ${service}`);
 }
 writeFileSync(
   join(directory, "function-artifacts.json"),
   JSON.stringify(artifacts, null, 2) + "\n",
+);
+writeFileSync(
+  join(directory, "function-runtime.json"),
+  JSON.stringify(runtime.binding, null, 2) + "\n",
 );
 console.log(
   `Verified complete hosted function set: ${artifacts.functions.length}`,

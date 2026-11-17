@@ -5,7 +5,8 @@
       "entry": [
         "scripts/no-network.mjs",
         "scripts/build-local-baseline.ts",
-        "scripts/tests/**/*.unit.test.ts"
+        "scripts/tests/**/*.unit.test.ts",
+        "scripts/tests/fixtures/hosted-function-runtime-deno.mjs"
       ],
       "project": ["scripts/**/*.{ts,mjs}", "*.{ts,mjs}"],
       "ignoreBinaries": ["openssl"]

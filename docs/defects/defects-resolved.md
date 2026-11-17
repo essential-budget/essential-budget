@@ -1,5 +1,52 @@
 # Resolved defects
 
+## D2047: Executable fixture is absent from the unused-code entrypoint inventory
+
+After the runtime global binding is corrected, the second static graph stops at `check:unused`:
+the Deno fixture is reported as unused because its caller is a Python subprocess harness, outside
+the static import graph. Nine tasks complete and the broader graph is incomplete. Preserve
+`.local/provisioning-function-runtime/static-second.log`. Register this exact executed fixture as a
+root analysis entrypoint, retaining unused-code enforcement for the file and the rest of the project,
+then rerun the complete graph and executable checks.
+
+Resolved 2026-11-17: The exact Python-launched Deno fixture is now a root analysis entrypoint. It remains subject to lint and unused-code analysis. All fourteen uncached static/build tasks and 31 executable scenarios pass; no wildcard exclusion is introduced. See the
+[runtime evidence](../plans/migration/evidence/07.2-provisioning-function-runtime.md).
+
+## D2046: Deno execution fixture omits its runtime global binding
+
+The first static graph stops at root lint with four `no-undef` findings for `Deno` in the new
+execution fixture; three tasks complete and the broader graph is incomplete. The fixture executes
+successfully in Deno, but its shared JavaScript lint environment does not declare that runtime global.
+Preserve `.local/provisioning-function-runtime/static-first.log`. Capture `globalThis.Deno` explicitly
+inside this fixture, without widening global lint exemptions, and rerun the entire static/build graph.
+
+Resolved 2026-11-17: The fixture explicitly captures `globalThis.Deno`; no global lint exemption is added. The final graph passes all fourteen uncached static/build tasks and the executable scenarios pass again. See the
+[runtime evidence](../plans/migration/evidence/07.2-provisioning-function-runtime.md).
+
+## D2045: Executable runtime harness compares HTTP header names case-sensitively
+
+The first actual built-function check reaches HTTP 200 and validates its complete runtime identity,
+then fails the cache-header assertion because the harness converts response headers to an ordinary
+case-sensitive dictionary. HTTP header names are case-insensitive. Preserve
+`.local/provisioning-function-runtime/runtime-first.log`. Normalize names for protocol assertions,
+retain actual response header names in the execution evidence, and rerun all function scenarios without
+weakening the required `no-store` value or private-route CORS refusal.
+
+Resolved 2026-11-17: Protocol assertions now normalize response header names. Actual evidence records `Cache-Control` from Deno, confirming the casing mismatch. All 31 executable scenarios pass with the original no-store and private-route CORS requirements retained. See the
+[runtime evidence](../plans/migration/evidence/07.2-provisioning-function-runtime.md).
+
+## D2044: Runtime correlation fixture uses an invalid project reference
+
+The first runtime contract unit graph passes four cases and fails one. The different-project
+correlation fixture has a malformed project reference, so strict response parsing correctly returns
+`capability_unavailable` before the test's intended `recovery_required` identity comparison. The same
+invalid reference also prevents the environment control from reaching its configured-project mismatch.
+Preserve `.local/provisioning-function-runtime/unit-core.log`. Replace the fixture with a valid different
+20-letter synthetic reference; retain strict production validation and rerun the controls and coverage.
+
+Resolved 2026-11-17: The fixture now uses a valid different 20-letter synthetic reference. All five core controls pass, including the intended project mismatch branch, and all 391 pure files reach per-file four-metric 100%. Strict production validation is unchanged. See the
+[runtime evidence](../plans/migration/evidence/07.2-provisioning-function-runtime.md).
+
 ## D2043: first-owner Auth integration fixture omits the source directory in an import
 
 The first coordinator integration graph cannot load its suite because the new fixture imports the

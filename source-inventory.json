@@ -9738,5 +9738,29 @@
   "packages/core/tests/hosted-provisioning-first-owner-history.unit.test.ts": {
     "kind": "test",
     "reason": "Nonproduction retired-owner history pagination, ordering, bounds and corruption controls"
+  },
+  "packages/core/src/hosted-function-runtime.ts": {
+    "kind": "pure",
+    "reason": "Complete function build fingerprint, final artifact binding and strict runtime deployment/nonce observations"
+  },
+  "packages/core/tests/hosted-function-runtime.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction complete-build fingerprint, artifact correlation and runtime identity validation controls"
+  },
+  "packages/platform/src/server/hosted-function-runtime-handler.ts": {
+    "kind": "effect",
+    "reason": "Private request/response runtime probe boundary, secret-key authentication and unchanged ordinary-handler delegation"
+  },
+  "packages/platform/tests/hosted-function-runtime-handler.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction private runtime route, initialization evidence, authentication, input capture and cancellation controls"
+  },
+  "scripts/check-function-runtime.py": {
+    "kind": "effect",
+    "reason": "Bounded isolated Deno subprocesses and real loopback checks of all final hosted artifacts with synthetic configuration"
+  },
+  "scripts/tests/fixtures/hosted-function-runtime-deno.mjs": {
+    "kind": "fixture",
+    "reason": "Nonproduction ephemeral loopback binding for the actual compiled hosted function entrypoint"
   }
 }

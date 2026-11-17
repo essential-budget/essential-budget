@@ -1,5 +1,37 @@
 # Migration session checkpoint
 
+## 07.2 executing function identity verified locally; complete-set reader next (2026-11-17)
+
+Based on `c5ae129a`, branch `feature/schedule-timing`. The
+[runtime evidence](evidence/07.2-provisioning-function-runtime.md) records complete-build fingerprints,
+private initialized-function observations and 31 actual Deno scenarios across all ten final artifacts.
+All 5,726 units/357 files, 391 pure sources at per-file four-metric 100%, 4,312 platform cases/247 files,
+fourteen uncached static/build tasks, ten-service Edge build, twenty mutation smoke journeys and 71
+artifacts pass. Inventory 2,441; versions 0.0.153 / 0202 / 0188, backup content 3 unchanged. D2044-D2047
+resolve with original failures retained; next unused D2048. 07.2 and Phase 07 remain active. Continue
+immediately and report phase starts/completions.
+
+**Exact next action:** implement the bounded privileged complete-set runtime reader. Bind
+`function-runtime.json` to the original final artifact manifest. Refresh original/project keys and
+published function metadata; require a complete exact match before fixed GET probes. Use independent
+fresh UUID nonces and transient secret-key headers, exact project/function destinations, redirect
+refusal, bounded bodies/deadlines and caller/owner cleanup. Validate all ten service/build/project/
+function/version/nonce responses, then recheck current original/publication metadata. Refuse stale,
+partial, missing or mismatched evidence; do not persist a readiness flag or infer atomic activation.
+Then compose stages, ordinary owner sign-in/bootstrap and guided recovery/release remediation.
+
+Build output now includes `function-runtime.json`; the existing artifact-manifest format is unchanged.
+All ten entrypoints install probes after successful initialization. Probe-only missing metadata does not
+disable ordinary routes, including owner recovery without a project secret. The actual execution harness
+uses synthetic environment, native loopback HTTP and bounded Deno subprocesses; local Deno 2.9.0 proof
+does not establish managed gateway/JWT behavior. The runtime route has no browser CORS permission.
+
+Use `.local/provisioning-function-runtime/`: unit-core (original 4/1), unit-core-fixed (5), integration-first
+(16), runtime-first (header failure), runtime-second/final (31), static-first/second (incomplete), final
+static (14), coverage/report/binding, platform/Edge/smoke/artifacts and review. No hosted credentials
+loaded. D2030 remains enabled and failing. Keep D600/D1833 and full R1/R33 pending, desktop/GCP deferred,
+commit verified staged bytes and continue immediately.
+
 ## 07.2 selected prior-owner completion verified; executable runtime verification next (2026-11-17)
 
 Based on `5cdd934f`, branch `feature/schedule-timing`. The

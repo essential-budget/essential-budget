@@ -92,7 +92,8 @@
     "check:pwa": "playwright test --config playwright.pwa.config.ts",
     "verify:linux-credentials": "node scripts/run-local.mjs check:linux-credentials --filter=@essential-budget/desktop",
     "verify:windows-packaged-lifecycle": "node scripts/run-local.mjs check:windows-packaged-lifecycle --filter=@essential-budget/desktop",
-    "probe:auth-reset": "node scripts/run-local.mjs probe:auth-reset --filter=@essential-budget/feasibility"
+    "probe:auth-reset": "node scripts/run-local.mjs probe:auth-reset --filter=@essential-budget/feasibility",
+    "check:function-runtime": "python3 scripts/check-function-runtime.py"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

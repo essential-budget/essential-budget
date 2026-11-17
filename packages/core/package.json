@@ -535,6 +535,10 @@
     "./hosted-provisioning-first-owner-history": {
       "types": "./dist/hosted-provisioning-first-owner-history.d.ts",
       "default": "./dist/hosted-provisioning-first-owner-history.js"
+    },
+    "./hosted-function-runtime": {
+      "types": "./dist/hosted-function-runtime.d.ts",
+      "default": "./dist/hosted-function-runtime.js"
     }
   },
   "scripts": {

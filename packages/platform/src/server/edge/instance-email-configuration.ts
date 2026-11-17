@@ -1,3 +1,7 @@
+import {
+  createHostedFunctionRuntimeHandler,
+  hostedFunctionBuildFingerprint,
+} from "../hosted-function-runtime-handler.js";
 import { emailRuntimeEnvironment } from "../instance-email-configuration-policy.js";
 import {
   createInstanceEmailConfigurationHandler,
@@ -21,6 +25,16 @@ try {
     fetch,
     now: () => Date.now(),
   });
+  handler = createHostedFunctionRuntimeHandler(
+    {
+      service: "instance-email-configuration",
+      projectReference: configuration.service.projectReference,
+      fingerprint: hostedFunctionBuildFingerprint,
+      deploymentId: Deno.env.get("DENO_DEPLOYMENT_ID"),
+      secretKeys: Deno.env.get("SUPABASE_SECRET_KEYS"),
+    },
+    handler,
+  );
 } catch {
   handler = unavailableInstanceEmailConfigurationHandler;
 }
