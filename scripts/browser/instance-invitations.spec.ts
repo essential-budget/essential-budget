@@ -911,3 +911,359 @@ test("an oversized email recipient is rejected without truncating it into anothe
   expect(state!.emailRequests[0]?.recipient).toBe(canonical);
   expect(state!.emailCalls()).toBe(1);
 });
+
+async function openEmailSettings(page: Page, language: "en" | "es" = "en") {
+  const labels = language === "en" ? commonEn : commonEs;
+  await page
+    .getByRole("button", { name: labels.groupEmailSettingsTitle, exact: true })
+    .click();
+  await expect(
+    modal(page).getByRole("button", {
+      name: labels.groupEmailSettingsRefresh,
+      exact: true,
+    }),
+  ).toBeEnabled();
+}
+async function editEmailSettings(
+  page: Page,
+  language: "en" | "es" = "en",
+  replace = true,
+) {
+  const labels = language === "en" ? commonEn : commonEs;
+  await modal(page)
+    .getByRole("button", {
+      name: replace
+        ? labels.groupEmailSettingsReplace
+        : labels.groupEmailSettingsConfigure,
+      exact: true,
+    })
+    .click();
+  await expect(modal(page).locator("form")).toBeVisible();
+}
+async function fillResendSettings(page: Page, language: "en" | "es" = "en") {
+  const labels = language === "en" ? commonEn : commonEs;
+  await modal(page)
+    .getByRole("textbox", {
+      name: labels.groupEmailSettingsSender,
+      exact: true,
+    })
+    .fill("reviewed@example.test");
+  await modal(page)
+    .getByLabel(labels.groupEmailSettingsApiKey, { exact: true })
+    .fill("re_browser_settings");
+  await modal(page)
+    .getByRole("textbox", { name: labels.groupEmailSettingsGroup, exact: true })
+    .fill("Synthetic reviewed group");
+  await modal(page)
+    .getByRole("textbox", { name: labels.groupEmailSettingsSite, exact: true })
+    .fill("https://budget.example.test");
+}
+async function checkConfigurationPrivacy(page: Page) {
+  const saved = await page.evaluate(() =>
+    Array.from(
+      { length: localStorage.length },
+      (_, index) => localStorage.getItem(localStorage.key(index)!) ?? "",
+    ),
+  );
+  for (const value of saved)
+    expect(value).not.toMatch(
+      /re_browser_settings|synthetic-smtp-user|synthetic-smtp-password/,
+    );
+}
+for (const language of ["en", "es"] as const) {
+  test(`${language} guided email settings validate, save, use and disable the reviewed provider`, async ({
+    page,
+  }, info) => {
+    await page.setViewportSize({
+      width: language === "es" ? 390 : 1280,
+      height: 844,
+    });
+    const { labels } = await start(page, language);
+    await issue(page, language);
+    expect(state!.configurationOperations).toEqual([]);
+    await openEmailSettings(page, language);
+    await expect(modal(page)).toContainText(
+      labels.groupEmailSettingsDeployment,
+    );
+    await editEmailSettings(page, language);
+    const sender = modal(page).getByRole("textbox", {
+      name: labels.groupEmailSettingsSender,
+      exact: true,
+    });
+    await sender.fill("BAD");
+    await sender.press("Tab");
+    await expect(sender).toHaveAttribute("aria-invalid", "true");
+    await expect(
+      modal(page)
+        .getByRole("alert")
+        .filter({ hasText: labels.groupEmailSettingsSender }),
+    ).toBeVisible();
+    await fillResendSettings(page, language);
+    await expect(sender).not.toHaveAttribute("aria-invalid", "true");
+    expect(state!.emailCalls()).toBe(0);
+    expect(
+      state!.configurationOperations.filter(
+        (value) => value.command === "instance-email.configure",
+      ),
+    ).toHaveLength(0);
+    const box = await modal(page).boundingBox(),
+      field = await sender.boundingBox();
+    expect(field!.x).toBeGreaterThanOrEqual(box!.x);
+    expect(field!.x + field!.width).toBeLessThanOrEqual(box!.x + box!.width);
+    await page.screenshot({
+      path: info.outputPath(`settings-${language}-form.png`),
+      fullPage: true,
+    });
+    // The toolbar submit button is associated with the native form through the shared modal.
+    await modal(page)
+      .getByRole("button", { name: labels.groupEmailSettingsSave, exact: true })
+      .first()
+      .press("Enter");
+    await expect(modal(page)).toContainText(labels.groupEmailSettingsActive);
+    await expect(modal(page)).toContainText(labels.groupEmailSettingsRecorded);
+    expect(
+      state!.configurationResults.filter((result) => result.status !== 200),
+    ).toEqual([]);
+    expect(state!.emailCalls()).toBe(0);
+    await editEmailSettings(page, language);
+    await expect(
+      modal(page).getByLabel(labels.groupEmailSettingsApiKey, { exact: true }),
+    ).toHaveValue("");
+    await modal(page)
+      .getByRole("button", { name: labels.close, exact: true })
+      .click();
+    await expect(modal(page)).toHaveCount(0);
+    await expect(
+      page.getByRole("button", {
+        name: labels.groupInvitationViewLink,
+        exact: true,
+      }),
+    ).toBeEnabled();
+    await emailForm(page, language);
+    await confirmEmail(page, language);
+    await expect(modal(page)).toHaveCount(0);
+    await expect(
+      page.getByText(labels.groupInvitationEmailAccepted, { exact: true }),
+    ).toBeVisible();
+    expect(state!.emailCalls()).toBe(1);
+    expect(state!.providerAuthorizations).toEqual([
+      "Bearer re_browser_settings",
+    ]);
+    expect(JSON.stringify(state!.emailMessages[0])).toContain(
+      "Synthetic reviewed group",
+    );
+    await openEmailSettings(page, language);
+    await modal(page)
+      .getByRole("button", {
+        name: labels.groupEmailSettingsDisable,
+        exact: true,
+      })
+      .click();
+    await expect(modal(page)).toContainText(
+      labels.groupEmailSettingsDisableConfirm,
+    );
+    await modal(page)
+      .locator("form")
+      .getByRole("button", {
+        name: labels.groupEmailSettingsDisable,
+        exact: true,
+      })
+      .click();
+    await expect(modal(page)).toContainText(labels.groupEmailSettingsDisabled);
+    await modal(page)
+      .getByRole("button", { name: labels.close, exact: true })
+      .click();
+    await expect(modal(page)).toHaveCount(0);
+    await emailForm(page, language);
+    await confirmEmail(page, language);
+    await expect(modal(page)).toHaveCount(0);
+    await expect(
+      page.getByText(labels.groupInvitationEmailRejected, { exact: true }),
+    ).toBeVisible();
+    expect(state!.emailCalls()).toBe(1);
+    expect(state!.emailRequests).toHaveLength(2);
+    await checkConfigurationPrivacy(page);
+  });
+}
+test("guided email settings preserve SMTP credentials and use them only on a later explicit delivery", async ({
+  page,
+}) => {
+  const { labels } = await start(page);
+  state!.setEmailConfigured(false);
+  await openEmailSettings(page);
+  await expect(modal(page)).toContainText(labels.groupEmailSettingsNone);
+  await editEmailSettings(page, "en", false);
+  await modal(page)
+    .getByRole("radio", { name: "SMTP", exact: true })
+    .press("Space");
+  await modal(page)
+    .getByRole("textbox", {
+      name: labels.groupEmailSettingsSender,
+      exact: true,
+    })
+    .fill("smtp-sender@example.test");
+  await modal(page)
+    .getByRole("textbox", { name: labels.groupEmailSettingsHost, exact: true })
+    .fill("smtp.example.test");
+  await modal(page)
+    .getByRole("textbox", {
+      name: labels.groupEmailSettingsUsername,
+      exact: true,
+    })
+    .fill("  synthetic-smtp-user  ");
+  const password = modal(page).getByLabel(labels.groupEmailSettingsPassword, {
+    exact: true,
+  });
+  await password.fill("  synthetic-smtp-password  ");
+  await modal(page)
+    .getByRole("textbox", { name: labels.groupEmailSettingsSite, exact: true })
+    .fill("https://budget.example.test");
+  await password.press("Enter");
+  await expect(modal(page)).toContainText(labels.groupEmailSettingsActive);
+  expect(state!.emailCalls()).toBe(0);
+  expect(state!.smtpConfigurations).toEqual([]);
+  await modal(page)
+    .getByRole("button", { name: labels.close, exact: true })
+    .click();
+  await expect(modal(page)).toHaveCount(0);
+  await issue(page);
+  await emailForm(page);
+  await confirmEmail(page);
+  await expect(modal(page)).toHaveCount(0);
+  await expect(
+    page.getByText(labels.groupInvitationEmailAccepted, { exact: true }),
+  ).toBeVisible();
+  expect(state!.smtpConfigurations).toHaveLength(1);
+  expect(state!.smtpConfigurations[0]).toMatchObject({
+    port: 465,
+    secure: true,
+    auth: {
+      user: "  synthetic-smtp-user  ",
+      pass: "  synthetic-smtp-password  ",
+    },
+    tls: { servername: "smtp.example.test", rejectUnauthorized: true },
+  });
+  expect(state!.emailCalls()).toBe(1);
+  await checkConfigurationPrivacy(page);
+});
+test("guided email settings recover a lost save after reload without resending credentials", async ({
+  page,
+}) => {
+  const { labels } = await start(page);
+  await openEmailSettings(page);
+  await editEmailSettings(page);
+  await fillResendSettings(page);
+  state!.loseNextConfigurationReply();
+  await modal(page)
+    .locator("form")
+    .getByRole("button", { name: labels.groupEmailSettingsSave, exact: true })
+    .click();
+  await expect(modal(page)).toContainText(labels.groupEmailSettingsUnknown);
+  await expect(modal(page).locator("form")).toHaveCount(0);
+  await modal(page)
+    .getByRole("button", { name: labels.close, exact: true })
+    .click();
+  await page.reload();
+  await expect(
+    page.getByRole("button", {
+      name: labels.groupEmailSettingsTitle,
+      exact: true,
+    }),
+  ).toBeEnabled();
+  await openEmailSettings(page);
+  await expect(modal(page)).toContainText(labels.groupEmailSettingsActive);
+  await modal(page)
+    .getByRole("button", {
+      name: labels.groupEmailSettingsCheckOriginal,
+      exact: true,
+    })
+    .click();
+  await expect(modal(page)).toContainText(labels.groupEmailSettingsRecorded);
+  expect(
+    state!.configurationOperations.filter(
+      (value) => value.command === "instance-email.configure",
+    ),
+  ).toHaveLength(1);
+  expect(
+    state!.configurationOperations.filter(
+      (value) => value.command === "instance-email.read",
+    ),
+  ).toHaveLength(1);
+  expect(state!.emailCalls()).toBe(0);
+  await checkConfigurationPrivacy(page);
+});
+test("guided email settings retain confirmed saves when browser receipt storage fails", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    window.syntheticFailEmailReceipt = true;
+    const set = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (
+        window.syntheticFailEmailReceipt &&
+        key.includes("instance-email-configuration") &&
+        key.endsWith(":receipt")
+      )
+        throw new Error("Synthetic storage full");
+      set.call(this, key, value);
+    };
+  });
+  const { labels } = await start(page);
+  await openEmailSettings(page);
+  await editEmailSettings(page);
+  await fillResendSettings(page);
+  await modal(page)
+    .locator("form")
+    .getByRole("button", { name: labels.groupEmailSettingsSave, exact: true })
+    .click();
+  await expect(modal(page)).toContainText(labels.groupEmailSettingsActive);
+  await expect(modal(page)).toContainText(labels.groupEmailSettingsUnsaved);
+  await page.evaluate(() => {
+    window.syntheticFailEmailReceipt = false;
+  });
+  await modal(page)
+    .getByRole("button", {
+      name: labels.groupEmailSettingsSaveReceipt,
+      exact: true,
+    })
+    .click();
+  await expect(
+    modal(page).getByText(labels.groupEmailSettingsUnsaved, { exact: true }),
+  ).toHaveCount(0);
+  expect(
+    state!.configurationOperations.filter(
+      (value) => value.command === "instance-email.configure",
+    ),
+  ).toHaveLength(1);
+  expect(
+    state!.configurationOperations.filter(
+      (value) => value.command === "instance-email.read",
+    ),
+  ).toHaveLength(0);
+  await checkConfigurationPrivacy(page);
+});
+test("guided email settings remove credentials when current administrator authority is refused", async ({
+  page,
+}) => {
+  const { labels } = await start(page);
+  await openEmailSettings(page);
+  await editEmailSettings(page);
+  await fillResendSettings(page);
+  await state!.query(
+    `UPDATE public.instance_members SET role='member' WHERE user_id='${id(1)}';SELECT 'null'::jsonb;`,
+  );
+  await modal(page)
+    .locator("form")
+    .getByRole("button", { name: labels.groupEmailSettingsSave, exact: true })
+    .click();
+  await expect(modal(page)).toHaveCount(0);
+  await expect(
+    page.getByRole("button", {
+      name: labels.groupEmailSettingsTitle,
+      exact: true,
+    }),
+  ).toHaveCount(0);
+  expect(state!.configurationResults.at(-1)?.status).toBe(403);
+  expect(state!.emailCalls()).toBe(0);
+  await checkConfigurationPrivacy(page);
+});

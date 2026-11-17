@@ -1108,6 +1108,15 @@ export {
 } from "@essential-budget/core/instance-invitation-email";
 
 export {
+  instanceEmailConfigurationRequestSchema,
+  instanceEmailConfigurationOperationSchema,
+  instanceEmailConfigurationStatusSchema,
+  instanceEmailConfigurationReceiptSchema,
+  instanceEmailConfigurationIntent,
+  type InstanceEmailConfigurationStatus,
+} from "@essential-budget/core/instance-email-configuration";
+
+export {
   instanceMemberLookupRequestSchema,
   type InstanceMemberLookupRequest,
   type InstanceMemberLookupResult,

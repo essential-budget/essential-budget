@@ -6,6 +6,9 @@ import type { Page } from "@playwright/test";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { createInstanceAdmissionHandler } from "../../packages/platform/src/server/instance-admission-handler.js";
 import { createInstanceInvitationEmailHandler } from "../../packages/platform/src/server/instance-invitation-email-handler.js";
+import { createInstanceEmailConfigurationHandler } from "../../packages/platform/src/server/instance-email-configuration-handler.js";
+import { parseInstanceEmailConfigurationOperation } from "../../packages/core/src/instance-email-configuration.js";
+import type { SmtpEmailEffects } from "../../packages/platform/src/server/email-smtp.js";
 import {
   parseInstanceInvitationEmailRequest,
   instanceInvitationEmailReceiptSchema,
@@ -132,6 +135,15 @@ export async function createAdmissionBrowserFixture() {
     emailMessages: unknown[] = [],
     emailResults: { status: number; body: unknown }[] = [];
   const activeEmail = new Set<Promise<Response>>();
+  const configurationOperations: ReturnType<
+    typeof parseInstanceEmailConfigurationOperation
+  >[] = [];
+  const configurationResults: { status: number; body: unknown }[] = [];
+  let loseConfiguration = false;
+  const smtpConfigurations: Parameters<
+    SmtpEmailEffects["createTransport"]
+  >[0][] = [];
+  const providerAuthorizations: (string | null)[] = [];
   const activeLogout = new Set<Promise<Response>>();
   let logoutHold: {
     entered(): void;
@@ -172,6 +184,9 @@ export async function createAdmissionBrowserFixture() {
       "fn_instance_invitation_email_finish",
       "fn_secret_service_ready",
       "fn_instance_email_configuration_use",
+      "fn_instance_email_configuration_status",
+      "fn_instance_email_configuration_read",
+      "fn_instance_email_configuration_set",
     ]);
     assert.ok(allowed.has(name));
     const args = ["fn_session_bootstrap", "fn_secret_service_ready"].includes(
@@ -273,15 +288,36 @@ export async function createAdmissionBrowserFixture() {
   };
   const emailEffects = {
     now: Date.now,
+    smtp: {
+      resolve: async () => [{ address: "8.8.8.8", family: 4 }],
+      createTransport(options) {
+        smtpConfigurations.push(options);
+        return {
+          async sendMail(message) {
+            emailCalls++;
+            emailMessages.push(message);
+            return {
+              accepted: message.envelope?.to,
+              rejected: [],
+              response: "250 Synthetic accepted",
+            };
+          },
+          close() {},
+        };
+      },
+    } satisfies SmtpEmailEffects,
     async fetch(url: string, init: RequestInit) {
       let deliberateFailure = false;
       try {
         assert.equal(init.redirect, "error");
         if (url === "https://api.resend.com/emails") {
-          assert.equal(
-            new Headers(init.headers).get("Authorization"),
-            "Bearer re_synthetic",
+          const authorization = new Headers(init.headers).get("Authorization");
+          assert.ok(
+            ["Bearer re_synthetic", "Bearer re_browser_settings"].includes(
+              authorization ?? "",
+            ),
           );
+          providerAuthorizations.push(authorization);
           emailCalls++;
           emailMessages.push(JSON.parse(String(init.body)));
           const held = emailHold;
@@ -311,10 +347,17 @@ export async function createAdmissionBrowserFixture() {
             "fn_instance_invitation_email_finish",
             "fn_secret_service_ready",
             "fn_instance_email_configuration_use",
+            "fn_instance_email_configuration_status",
+            "fn_instance_email_configuration_read",
+            "fn_instance_email_configuration_set",
           ].includes(name),
         );
         const headers = new Headers(init.headers),
-          personal = name === "fn_instance_admission_identity";
+          personal = [
+            "fn_instance_admission_identity",
+            "fn_instance_email_configuration_status",
+            "fn_instance_email_configuration_read",
+          ].includes(name);
         assert.equal(
           headers.get("apikey"),
           personal ? config.publishableKey : config.secretKey,
@@ -356,7 +399,20 @@ export async function createAdmissionBrowserFixture() {
     { service: config },
     emailEffects,
   );
+  const configurationHandler = createInstanceEmailConfigurationHandler(
+    emailConfiguration,
+    emailEffects,
+  );
+  const unconfiguredConfigurationHandler =
+    createInstanceEmailConfigurationHandler({ service: config }, emailEffects);
   return {
+    configurationOperations,
+    configurationResults,
+    smtpConfigurations,
+    providerAuthorizations,
+    loseNextConfigurationReply() {
+      loseConfiguration = true;
+    },
     emailRequests,
     emailMessages,
     emailResults,
@@ -455,6 +511,43 @@ export async function createAdmissionBrowserFixture() {
             browserConnection.publishableKey,
           );
           requests.push(url.pathname);
+          if (url.pathname === "/functions/v1/instance-email-configuration") {
+            assert.equal(request.headers.get("referer"), null);
+            const operation = parseInstanceEmailConfigurationOperation(
+              await request.clone().json(),
+            );
+            configurationOperations.push(operation);
+            const pending = (
+              emailConfigured
+                ? configurationHandler
+                : unconfiguredConfigurationHandler
+            )(request);
+            activeEmail.add(pending);
+            try {
+              const result = await pending;
+              configurationResults.push({
+                status: result.status,
+                body: await result.clone().json(),
+              });
+              if (
+                result.status === 200 &&
+                loseConfiguration &&
+                ["instance-email.configure", "instance-email.disable"].includes(
+                  operation.command,
+                )
+              ) {
+                loseConfiguration = false;
+                return response(
+                  request.url,
+                  { message: "Synthetic lost configuration reply" },
+                  503,
+                );
+              }
+              return result;
+            } finally {
+              activeEmail.delete(pending);
+            }
+          }
           if (url.pathname === "/functions/v1/instance-owner-recovery") {
             assert.equal(request.headers.get("authorization"), null);
             assert.equal(request.headers.get("referer"), null);

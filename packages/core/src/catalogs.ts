@@ -2,6 +2,83 @@ import type { DomainErrorCode } from "./primitives.js";
 import type { TranslationOf } from "./localization.js";
 
 export const commonEn = {
+  groupEmailSettingsResend: "Resend",
+  groupEmailSettingsSmtp: "SMTP",
+  groupEmailSettingsTls: "TLS",
+  groupEmailSettingsStarttls: "STARTTLS",
+  groupEmailSettingsTitle: "Email settings",
+  groupEmailSettingsHelp:
+    "Set up optional group invitation emails. Saving settings does not send a message. Copied invitation links remain available.",
+  groupEmailSettingsCurrent: "Current settings",
+  groupEmailSettingsNone: "Invitation email has not been configured.",
+  groupEmailSettingsDeployment:
+    "Invitation email uses the settings supplied with this group’s hosting.",
+  groupEmailSettingsActive:
+    "Invitation email uses this group’s saved settings.",
+  groupEmailSettingsDisabled: "Invitation email is disabled for this group.",
+  groupEmailSettingsConfigure: "Set up email",
+  groupEmailSettingsReplace: "Replace email settings",
+  groupEmailSettingsSave: "Save email settings",
+  groupEmailSettingsDisable: "Disable invitation email",
+  groupEmailSettingsDisableConfirm:
+    "Disable future invitation emails for this group? Earlier emails are unaffected. Hosting defaults will stay disabled until you explicitly save new settings.",
+  groupEmailSettingsRefresh: "Refresh current settings",
+  groupEmailSettingsRefreshNeeded:
+    "Refresh current settings before making another change.",
+  groupEmailSettingsReadError:
+    "Current settings could not be checked. Refresh to try again.",
+  groupEmailSettingsChanged:
+    "The reviewed settings changed. Go back and refresh before making a new choice.",
+  groupEmailSettingsCredentialsHelp:
+    "Enter the complete provider credentials for this save. Existing credentials are never displayed. The form clears them after each save attempt or when closed.",
+  groupEmailSettingsProvider: "Email provider",
+  groupEmailSettingsSender: "Verified sender email",
+  groupEmailSettingsSenderHelp:
+    "Use a sender verified by your provider. Enter a lowercase email address, up to 254 characters.",
+  groupEmailSettingsGroup: "Group name in emails",
+  groupEmailSettingsGroupHelp:
+    "The name recipients will see, up to 120 characters.",
+  groupEmailSettingsSite: "Invitation website",
+  groupEmailSettingsSiteHelp:
+    "The HTTPS site where recipients open invitations. Use its origin without a path, trailing slash, query or fragment.",
+  groupEmailSettingsApiKey: "Resend API key",
+  groupEmailSettingsApiKeyHelp:
+    "Paste the complete key starting with re_, from 8 to 256 characters. Spaces are not removed.",
+  groupEmailSettingsHost: "SMTP hostname",
+  groupEmailSettingsHostHelp:
+    "Use the provider’s lowercase server name, such as smtp.example.com.",
+  groupEmailSettingsPort: "SMTP port",
+  groupEmailSettingsPortHelp:
+    "Use the provider’s supported port, from 1 to 65535. Ports 25 and 587 are unavailable. TLS commonly uses 465; some providers offer STARTTLS on 2525.",
+  groupEmailSettingsSecurity: "Connection security",
+  groupEmailSettingsUsername: "SMTP username",
+  groupEmailSettingsUsernameHelp:
+    "Enter the exact provider username, up to 1024 characters. Spaces are preserved.",
+  groupEmailSettingsPassword: "SMTP password",
+  groupEmailSettingsPasswordHelp:
+    "Paste the complete provider password, up to 4096 characters. Spaces are preserved.",
+  groupEmailSettingsFieldError: "Check {{field}} using the guidance above.",
+  groupEmailSettingsHistory: "Earlier settings changes",
+  groupEmailSettingsHistoryHelp:
+    "These results describe earlier save attempts. Only Current settings shows what is active now. Checking an original never saves settings again.",
+  groupEmailSettingsNoHistory:
+    "No settings changes are saved for this administrator on this device.",
+  groupEmailSettingsAttempt: "Settings change {{number}}",
+  groupEmailSettingsConfigureAction: "Save provider settings",
+  groupEmailSettingsDisableAction: "Disable invitation email",
+  groupEmailSettingsRecorded: "This original settings change was saved.",
+  groupEmailSettingsRecordedAt: "Saved: {{when}}",
+  groupEmailSettingsUnknown:
+    "The result of this attempt is unknown. Check the original before entering credentials for a new change.",
+  groupEmailSettingsAbsent:
+    "No saved result is recorded for this original yet. A delayed request may still finish. Check again later; a new change requires a fresh review and credential entry.",
+  groupEmailSettingsCheckOriginal: "Check original settings change",
+  groupEmailSettingsUnsaved:
+    "This change was confirmed, but its receipt has not been saved on this device.",
+  groupEmailSettingsSaveReceipt: "Save this receipt",
+  groupEmailSettingsRecoveryError:
+    "Some saved history could not be read or saved. Reload history or save a displayed receipt before making a new change.",
+  groupEmailSettingsReloadHistory: "Reload settings history",
   ownerRecoveryTitle: "Recover group owner access",
   ownerRecoveryIntroduction:
     "Recover an existing group administrator account using your Supabase project management access. You can start without email delivery or an earlier sign-in. This does not create an account or change anyone’s role.",
@@ -1884,6 +1961,87 @@ export const commonEn = {
   plannerRemaining: "Remaining",
 } as const;
 export const commonEs = {
+  groupEmailSettingsResend: "Resend",
+  groupEmailSettingsSmtp: "SMTP",
+  groupEmailSettingsTls: "TLS",
+  groupEmailSettingsStarttls: "STARTTLS",
+  groupEmailSettingsTitle: "Configuración de correo",
+  groupEmailSettingsHelp:
+    "Configura correos opcionales de invitación al grupo. Guardar la configuración no envía ningún mensaje. Los enlaces de invitación copiados siguen disponibles.",
+  groupEmailSettingsCurrent: "Configuración actual",
+  groupEmailSettingsNone: "El correo de invitación no está configurado.",
+  groupEmailSettingsDeployment:
+    "El correo de invitación usa la configuración del alojamiento de este grupo.",
+  groupEmailSettingsActive:
+    "El correo de invitación usa la configuración guardada de este grupo.",
+  groupEmailSettingsDisabled:
+    "El correo de invitación está desactivado para este grupo.",
+  groupEmailSettingsConfigure: "Configurar correo",
+  groupEmailSettingsReplace: "Reemplazar configuración de correo",
+  groupEmailSettingsSave: "Guardar configuración de correo",
+  groupEmailSettingsDisable: "Desactivar correo de invitación",
+  groupEmailSettingsDisableConfirm:
+    "¿Quieres desactivar los futuros correos de invitación de este grupo? Los correos anteriores no cambian. La configuración del alojamiento seguirá desactivada hasta que guardes una nueva configuración.",
+  groupEmailSettingsRefresh: "Actualizar configuración actual",
+  groupEmailSettingsRefreshNeeded:
+    "Actualiza la configuración actual antes de hacer otro cambio.",
+  groupEmailSettingsReadError:
+    "No se pudo consultar la configuración actual. Actualiza para intentarlo de nuevo.",
+  groupEmailSettingsChanged:
+    "La configuración revisada cambió. Vuelve atrás y actualiza antes de elegir de nuevo.",
+  groupEmailSettingsCredentialsHelp:
+    "Introduce las credenciales completas del proveedor para guardarlas. Las credenciales existentes nunca se muestran. El formulario las borra después de cada intento de guardado o al cerrarlo.",
+  groupEmailSettingsProvider: "Proveedor de correo",
+  groupEmailSettingsSender: "Correo del remitente verificado",
+  groupEmailSettingsSenderHelp:
+    "Usa un remitente verificado por tu proveedor. Introduce un correo en minúsculas, de hasta 254 caracteres.",
+  groupEmailSettingsGroup: "Nombre del grupo en los correos",
+  groupEmailSettingsGroupHelp:
+    "El nombre que verán los destinatarios, de hasta 120 caracteres.",
+  groupEmailSettingsSite: "Sitio web de invitaciones",
+  groupEmailSettingsSiteHelp:
+    "El sitio HTTPS donde los destinatarios abren las invitaciones. Usa su origen sin ruta, barra final, parámetros de consulta ni fragmentos.",
+  groupEmailSettingsApiKey: "Clave API de Resend",
+  groupEmailSettingsApiKeyHelp:
+    "Pega la clave completa que empieza por re_, de 8 a 256 caracteres. Los espacios no se eliminan.",
+  groupEmailSettingsHost: "Nombre del servidor SMTP",
+  groupEmailSettingsHostHelp:
+    "Usa el nombre del servidor del proveedor en minúsculas, como smtp.example.com.",
+  groupEmailSettingsPort: "Puerto SMTP",
+  groupEmailSettingsPortHelp:
+    "Usa un puerto compatible del proveedor, de 1 a 65535. Los puertos 25 y 587 no están disponibles. TLS suele usar 465; algunos proveedores ofrecen STARTTLS en 2525.",
+  groupEmailSettingsSecurity: "Seguridad de la conexión",
+  groupEmailSettingsUsername: "Usuario SMTP",
+  groupEmailSettingsUsernameHelp:
+    "Introduce el usuario exacto del proveedor, de hasta 1024 caracteres. Los espacios se conservan.",
+  groupEmailSettingsPassword: "Contraseña SMTP",
+  groupEmailSettingsPasswordHelp:
+    "Pega la contraseña completa del proveedor, de hasta 4096 caracteres. Los espacios se conservan.",
+  groupEmailSettingsFieldError:
+    "Revisa {{field}} siguiendo las indicaciones anteriores.",
+  groupEmailSettingsHistory: "Cambios anteriores de configuración",
+  groupEmailSettingsHistoryHelp:
+    "Estos resultados describen intentos anteriores de guardado. Solo Configuración actual muestra lo que está activo ahora. Consultar un intento original nunca vuelve a guardar la configuración.",
+  groupEmailSettingsNoHistory:
+    "No hay cambios de configuración guardados para este administrador en este dispositivo.",
+  groupEmailSettingsAttempt: "Cambio de configuración {{number}}",
+  groupEmailSettingsConfigureAction: "Guardar configuración del proveedor",
+  groupEmailSettingsDisableAction: "Desactivar correo de invitación",
+  groupEmailSettingsRecorded:
+    "Este cambio original de configuración se guardó.",
+  groupEmailSettingsRecordedAt: "Guardado: {{when}}",
+  groupEmailSettingsUnknown:
+    "El resultado de este intento es desconocido. Consulta el original antes de introducir credenciales para un nuevo cambio.",
+  groupEmailSettingsAbsent:
+    "Aún no hay un resultado guardado para este original. Una solicitud demorada puede completarse. Consulta de nuevo más tarde; un nuevo cambio requiere otra revisión y nuevas credenciales.",
+  groupEmailSettingsCheckOriginal: "Consultar cambio original de configuración",
+  groupEmailSettingsUnsaved:
+    "Este cambio se confirmó, pero su comprobante no se ha guardado en este dispositivo.",
+  groupEmailSettingsSaveReceipt: "Guardar este comprobante",
+  groupEmailSettingsRecoveryError:
+    "No se pudo leer o guardar parte del historial. Vuelve a cargarlo o guarda un comprobante mostrado antes de hacer otro cambio.",
+  groupEmailSettingsReloadHistory:
+    "Volver a cargar el historial de configuración",
   ownerRecoveryTitle: "Recuperar acceso de propietario del grupo",
   ownerRecoveryIntroduction:
     "Recupera una cuenta administradora existente con tu acceso de administración del proyecto de Supabase. Puedes empezar sin recibir correo ni haber iniciado sesión antes. Esto no crea una cuenta ni cambia el rol de nadie.",

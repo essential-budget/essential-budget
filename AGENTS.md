@@ -15,6 +15,8 @@ track before returning to desktop work. A passing checkpoint, completed slice,
 commit, or context compaction is a continuation point, not a reason to stop.
 Proceed directly to the next authorized dependency or numbered slice, preserving
 quality gates and accurate evidence. Keep progress updates concise and current.
+Report each phase when it begins and when it completes. Distinguish completed
+slices from full phase completion, and carry this reporting preference across sessions.
 Stop only for an explicit developer stop or a concrete blocker that requires
 information or authorization not already provided. Do not ask again for existing
 authorization. Preserve this priority and the exact next action across sessions.

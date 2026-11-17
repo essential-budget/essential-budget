@@ -35,6 +35,31 @@ If the app confirms a result but cannot save it in this browser, keep the page o
 **Check original result** to try saving it again. After reloading, you can check saved attempts, but the
 app cannot recreate an invitation link that is no longer available.
 
+## Optional email settings
+
+A group administrator can open **Email settings** from **Group invitations**. **Current settings**
+shows whether invitation email is unconfigured, uses hosting settings, uses saved group settings or
+is disabled. Choose **Set up email** or **Replace email settings** to enter a verified sender and
+Resend API key, or your SMTP hostname, supported port, encrypted connection mode, username and password.
+Review the group name and HTTPS invitation website, then choose **Save email settings**. Saving does
+not send a test email. These settings apply to group invitations; account sign-in and password
+recovery are separate flows.
+
+Existing credentials are never shown. Enter the complete credentials for every replacement; the form
+clears them after an attempt or when closed. SMTP spaces are preserved. Unsupported or oversized
+values are rejected without truncation. Closing settings keeps your available invitation links.
+
+Choose **Disable invitation email** and confirm to stop future invitation emails. Earlier messages
+are unaffected. Disabling also prevents hosting defaults from taking over. Save new settings explicitly
+to enable delivery again. You can continue sharing copied links while email is disabled.
+
+**Earlier settings changes** records individual save attempts, not the currently active settings.
+If a result is unknown, choose **Check original settings change** before making another change.
+This only reads the original; it never sends credentials again. An absent result may still complete
+later. Refresh current settings before a new decision and enter credentials again for a replacement.
+If the change was confirmed but its receipt could not be saved locally, choose **Save this receipt**.
+After reopening or reloading, an administrator can check saved originals without re-entering credentials.
+
 ## Invitar a alguien a tu grupo
 
 Como administrador del grupo, abre el menú y elige **Invitaciones al grupo**. Selecciona
@@ -75,3 +100,32 @@ Si la aplicación confirma un resultado pero no puede guardarlo en este navegado
 abierta y elige **Comprobar resultado original** para intentar guardarlo de nuevo. Después de recargar,
 puedes consultar los intentos guardados, pero la aplicación no puede recrear un enlace que ya no esté
 disponible.
+
+## Configuración opcional de correo
+
+Un administrador del grupo puede abrir **Configuración de correo** desde **Invitaciones al grupo**.
+**Configuración actual** muestra si el correo no está configurado, usa la configuración del alojamiento,
+usa la configuración guardada del grupo o está desactivado. Elige **Configurar correo** o
+**Reemplazar configuración de correo** e introduce un remitente verificado y una clave API de Resend,
+o el servidor SMTP, puerto compatible, modo de conexión cifrada, usuario y contraseña. Revisa el
+nombre del grupo y el sitio HTTPS de invitaciones y elige **Guardar configuración de correo**.
+Guardar no envía un correo de prueba. Esta configuración se aplica a las invitaciones al grupo;
+el inicio de sesión y la recuperación de contraseñas son procesos separados.
+
+Las credenciales existentes nunca se muestran. Introduce las credenciales completas en cada
+reemplazo; el formulario las borra después de un intento o al cerrarlo. Los espacios de las
+credenciales SMTP se conservan. Los valores no compatibles o demasiado largos se rechazan sin
+recortarlos. Cerrar la configuración mantiene disponibles los enlaces de invitación.
+
+Elige **Desactivar correo de invitación** y confirma para detener futuros correos de invitación.
+Los mensajes anteriores no cambian. La desactivación también impide volver a usar los valores del
+alojamiento. Guarda una nueva configuración explícitamente para volver a activar el correo.
+Puedes seguir compartiendo enlaces copiados mientras el correo está desactivado.
+
+**Cambios anteriores de configuración** registra intentos individuales, no la configuración activa.
+Si un resultado es desconocido, elige **Consultar cambio original de configuración** antes de hacer
+otro cambio. Esta acción solo consulta el original; nunca vuelve a enviar credenciales. Un intento
+sin resultado puede completarse más tarde. Actualiza la configuración actual antes de una nueva
+decisión e introduce las credenciales otra vez para reemplazarla. Si el cambio se confirmó pero su
+comprobante no se pudo guardar localmente, elige **Guardar este comprobante**. Después de volver a
+abrir o recargar, un administrador puede consultar originales guardados sin introducir credenciales.

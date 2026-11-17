@@ -20,6 +20,7 @@ import { useLocaleSession } from "./LocaleProvider.js";
 import { GroupInvitationEmailDialog } from "./GroupInvitationEmailDialog.js";
 import { GroupInvitationEmailHistory } from "./GroupInvitationEmailHistory.js";
 import { GroupInvitationLinkDialog } from "./GroupInvitationLinkDialog.js";
+import { GroupEmailSettingsPanel } from "./GroupEmailSettingsPanel.js";
 import "./Sharing.scss";
 import "./GroupInvitations.scss";
 
@@ -34,6 +35,8 @@ type Scope = {
   lifetime: AbortController;
   delivery: ReturnType<typeof createBrowserInvitationDelivery>;
   revision: number;
+  connection: HostedConnection;
+  appOrigin: string;
 };
 type Choice =
   | { kind: "issue"; requestId: string }
@@ -73,7 +76,14 @@ export function GroupInvitationsPanel({
         lifetime: lifetime.signal,
         now: () => new Date().toISOString(),
       });
-      setScope({ owner, lifetime, delivery, revision: ++revision.current });
+      setScope({
+        owner,
+        lifetime,
+        delivery,
+        connection,
+        appOrigin,
+        revision: ++revision.current,
+      });
     } catch (failure) {
       setScope(null);
       setError(failure);
@@ -99,6 +109,10 @@ function CurrentInvitations({ scope }: { scope: Scope }) {
     (listener) => owner.email?.subscribe(listener) ?? (() => {}),
     () => owner.email?.getSnapshot() ?? null,
   );
+  const configurationState = useSyncExternalStore(
+    (listener) => owner.emailConfiguration?.subscribe(listener) ?? (() => {}),
+    () => owner.emailConfiguration?.getSnapshot() ?? null,
+  );
   const { t } = useTranslation(),
     { session, preferences } = useLocaleSession();
   const { requestOrThrow } = useApiRequest();
@@ -120,7 +134,8 @@ function CurrentInvitations({ scope }: { scope: Scope }) {
     return () => clearInterval(timer);
   }, [owner]);
   const rows = state.invitations?.items ?? [];
-  const waiting = busy || state.busy || (emailState?.busy ?? false);
+  const peerBusy = busy || state.busy || (emailState?.busy ?? false);
+  const waiting = peerBusy || (configurationState?.busy ?? false);
   const canWrite = state.status === "ready" && !waiting && !state.recoveryError;
   const changed =
     choice?.kind === "revoke" &&
@@ -236,6 +251,17 @@ function CurrentInvitations({ scope }: { scope: Scope }) {
           {t("groupInvitationsRefresh")}
         </IonButton>
       </div>
+      {owner.emailConfiguration &&
+        state.status !== "denied" &&
+        state.status !== "closed" && (
+          <GroupEmailSettingsPanel
+            owner={owner.emailConfiguration}
+            connection={scope.connection}
+            appOrigin={scope.appOrigin}
+            busy={peerBusy}
+            available={state.status === "ready"}
+          />
+        )}
       {state.status === "loading" && <p role="status">{t("loading")}</p>}
       {state.status === "denied" || state.status === "closed" ? (
         <p role="status">{t("groupInvitationsUnavailable")}</p>

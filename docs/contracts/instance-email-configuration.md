@@ -1,9 +1,9 @@
 # Guided optional email configuration
 
-Status: portable contracts, protected SQL/handlers, authenticated transport/public journal and scoped
-administrator ownership are implemented locally. The [state evidence](../plans/migration/evidence/07.1-instance-email-configuration-state.md)
-records current verification. Retained guided controls remain next. No hosted deployment or additional
-email flow is enabled here.
+Status: portable contracts, protected SQL/handlers, authenticated transport/public journal, scoped
+administrator ownership and retained bilingual controls are implemented locally. The
+[controls evidence](../plans/migration/evidence/07.1-instance-email-configuration-controls.md) records
+current verification. Managed delivery and deployment remain outside this local evidence.
 
 ## Existing provider behavior
 
@@ -122,7 +122,11 @@ version and rejects stale current replies, while older historical receipts prese
 Failed receipt persistence can be retried locally without dispatch. Current-read failures clear stale
 settings. Configuration shares the selected administrator lifetime, stays lazy at bootstrap, and
 retires with role/session loss, sign-out or group changes. Closing retains only public recovery.
-Next add bilingual retained
-controls, current read/receipt/storage errors and real browser evidence. D1989 records an existing
-email-form reopen candidate to revisit with that UI. Copied invitations and no-email member recovery
-remain available independently of configuration.
+The retained English/Spanish settings dialog lazily recovers public history and current status.
+It requires a fresh reviewed version for configure/disable, leaves replacement credentials blank,
+uses exact provider validation and clears private fields after a settled attempt or close. Public
+current settings, historical saves, current-read errors, unknown/absent originals and storage repair
+remain distinct. The shared semantic form uses existing mutation/modal cleanup and native Ionic
+validation. Independent invitation refresh preserves the staged settings form; role/session loss
+still retires shared administration. D1989's earlier email reopen candidate remains unconfirmed and
+documented. Copied invitations and no-email member recovery remain independently available.

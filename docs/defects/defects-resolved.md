@@ -1,5 +1,29 @@
 # Resolved defects
 
+## D2003: Reloaded settings can disappear during invitation-list refresh
+
+The first Chromium configuration journey saves an uncertain original, reloads and clicks Email settings, but its dialog disappears while the invitation list remains available. Other configuration/provider journeys pass. The new panel is mounted only while the independent invitation reader is ready; its loading state can unmount the settings lifetime. Preserve `browser-first.log`, the original browser trace and panel sources under `.local/instance-email-configuration-controls/`. Add a controlled pending invitation-refresh regression before changing that ownership. Keep current administrator retirement authoritative; do not relax browser assertions or insert waits to conceal the lost click.
+
+Resolution: The held invitation-refresh component control reproduces the disappearing settings form before the fix. Settings now stay mounted across independent list loading, while new opening requires a ready list and denied/closed administration still removes the view. All 322 components and all twelve native configuration journeys pass, including the unchanged reload journeys in both engines. Original traces/screenshots and source remain preserved. Evidence: `.local/instance-email-configuration-controls/`.
+
+## D2002: Provider and protocol names bypass the typed UI catalogs
+
+The first uncached static graph rejects eight untranslated labels in the new configuration controls. The affected strings name Resend, SMTP, TLS and STARTTLS. Preserve `static-first.log` under `.local/instance-email-configuration-controls/`. Route these labels through matching English/Spanish catalog keys, keeping provider identifiers unchanged and retaining the localization gate.
+
+Resolution: All provider/protocol display names now use matching typed English/Spanish keys. Both initial failed graph logs are retained; the final full localization/static graph passes with identifiers unchanged. Evidence: `.local/instance-email-configuration-controls/`.
+
+## D2001: New settings blur control does not expose its invalid field immediately
+
+The first focused component run passes 26 cases and fails the new invalid-sender blur assertion: the input still reports `aria-invalid=false` immediately after synthetic `ionBlur`. Shared schema diagnostics correctly identify the sender. Preserve `components-first.log` and the original form/control sources under `.local/instance-email-configuration-controls/`. Establish the Ionic event/render behavior and verify native browser blur before claiming a cause or fix. D1989's independent immediate-reopen assertion remains unchanged and passes this run.
+
+Resolution: The controlled diagnostic proves touched/schema state was correct. Ionic inherits initial ARIA attributes and uses its own validation state; native ion-invalid/ion-touched classes with helper/error text now update the real input. The focused/full component graphs and both Chromium/WebKit blur/correction journeys pass. The assertion now inspects the actual input, retaining its invalid-state requirement. Evidence: `.local/instance-email-configuration-controls/`.
+
+## D2000: New configuration controls violate exact optional property types
+
+The first web type check rejects explicit undefined values for modal save/back/form bindings, input mode and the icon button form association. Preserve `types-first.log` and the original controls under `.local/instance-email-configuration-controls/`. Supply optional props only when present and rerun the web type gate without weakening its strict compiler configuration.
+
+Resolution: Conditional optional props retain exact optional-property enforcement. The corrected web/root type checks and final fourteen-task uncached static/build graph pass. Evidence: `.local/instance-email-configuration-controls/`.
+
 ## D1999: In-flight configuration status can restore an older version after a committed write
 
 Review of the new scoped state finds that receipt handling invalidates current settings only when a

@@ -1,5 +1,17 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [retained email settings controls](evidence/07.1-instance-email-configuration-controls.md) now
+configure Resend/SMTP, replace credentials, disable delivery and recover original saves in English
+and Spanish. All **322 components/38 files**, **12 new Chromium/WebKit configuration journeys**,
+**24 existing email journeys**, six shared-dialog journeys, **30 composed SQL cases**, **3,919 platform
+cases/231 files**, **5,274 units/331 files**, fourteen uncached static/build tasks, twenty mutation smoke
+journeys and **69 artifacts** pass. All **357 pure sources** retain per-file four-metric 100%.
+Inventory **2,322**; frontend advances once to **0.0.153**; hosted **0202**, local **0188**, backup content
+3 unchanged. D2000-D2003 resolve with original failures preserved; D1989 remains unconfirmed.
+This completes the retained configuration feature locally. Phase 07 and managed/native acceptance
+remain open. The local 07.1 feature scope is audited; begin 07.2's portable resumable provisioning work;
+browser bootstrap D600 remains explicit. Announce phase starts/completions and continue immediately.
+
 The [scoped configuration owner](evidence/07.1-instance-email-configuration-state.md) now requires
 fresh reviewed writes, preserves public original recovery, fences stale status and joins the selected
 administrator lifetime. All **30 composed SQL cases**, **5,274 units/331 files**, **3,919 platform
@@ -1035,8 +1047,8 @@ reads/commands, pending invitation issuance/role/binding/cancellation, recipient
 blocking, durable recovery, browser composition and retained sharing/notification/join UI are verified
 within their individual local evidence scopes. Administrator invitation controls, copied delivery and configured email consent/recovery are locally
 verified, as are Personal/Shared transitions, owner-assisted member reset and management-authority
-owner recovery within their recorded local scopes. Guided email configuration and managed join
-proof remain. Existing identity, first-owner and membership
+owner recovery within their recorded local scopes. Guided email configuration is now locally verified. Managed join
+proof, browser provisioning and the remaining phase acceptance retain their explicit pending scope. Existing identity, first-owner and membership
 guards are the foundation. Broader phases 02-06 acceptance, native provisioning and later hosted/release
 gates retain their pending scopes. GCP/deferred desktop do not block website continuation. No complete
 Phase 07 or sharing/identity acceptance pass is claimed.

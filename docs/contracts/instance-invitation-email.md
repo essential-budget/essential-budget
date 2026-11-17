@@ -3,10 +3,10 @@
 Status: portable contracts, atomic hosted reservation/result recovery and configured SMTP/Resend Edge
 orchestration, browser recovery and administrator composition are locally verified in Phase 07.1.
 Mounted English/Spanish send consent and original-result recovery are also locally verified.
-Guided email configuration and managed delivery remain pending. Copied invitations remain usable without email.
+Guided English/Spanish email configuration is locally verified; managed delivery remains pending. Copied invitations remain usable without email.
 
 The [guided configuration contracts](instance-email-configuration.md) now define shared provider
-validation, versioned administration choices and credential-free original recovery. Protected SQL, saved-settings runtime selection, the client boundary and scoped configuration ownership are verified locally; mounted setup remains pending.
+validation, versioned administration choices and credential-free original recovery. Protected SQL, saved-settings runtime selection, the client boundary and scoped configuration ownership are verified locally; mounted configuration controls are also locally verified.
 
 ## Request and recovery
 

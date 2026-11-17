@@ -1,5 +1,37 @@
 # Migration session checkpoint
 
+## 07.1 retained email settings verified; portable provisioning next (2026-11-16)
+
+Based on `c4e02963`, branch `feature/schedule-timing`. The
+[controls evidence](evidence/07.1-instance-email-configuration-controls.md) records guided bilingual
+Resend/SMTP setup, current/history separation, fresh reviewed writes, explicit disable, original-only
+recovery, transient credentials, native form validation and retained settings ownership. A causal
+invitation-refresh unmount defect is fixed without delaying or weakening the browser journey.
+
+All 322 components/38 files, 12 configuration browsers, 24 unchanged email browsers, six shared-dialog
+browsers, 30 composed SQL cases, 3,919 platform cases/231 files, 5,274 units/331 files, 357 pure files
+at per-file four-metric 100% (9,933/8,444/2,522/9,032), fourteen uncached static/build tasks, twenty
+mutation smoke journeys and 69 artifacts pass. Inventory 2,322. Frontend 0.0.153 advances once;
+hosted 0202/local 0188/backup content 3 unchanged. D2000-D2003 move to resolved with original failures
+retained. D1989, D1914/D1971 and deferred D1935 remain open. Next unused ID **D2004**.
+
+Logs, screenshots, traces and bindings: `.local/instance-email-configuration-controls/`.
+No hosted/provider delivery, managed Auth/Management/Vault, broader unchanged SQL, remaining feature
+browsers, native or release acceptance is claimed. Phase 07, R1 and R33 remain open. The user requests
+an explicit report when each phase begins and completes; this persists in `AGENTS.md`. Report slice
+completion separately and keep the continuous website/PWA priority.
+
+**Exact next action:** The local 07.1 scope audit is recorded in
+`.local/instance-email-configuration-controls/07.1-audit.md`. Next begin 07.2 with current official
+Management API contracts and a credential-free check of D600. Implement
+portable, resumable provisioning state and test effects under the approved Supabase/Edge architecture.
+Do not invent a proxy or add an application server to bypass browser bootstrap. First-owner SQL and
+prior feasibility proof remain inputs, not proof of a mounted setup coordinator. Persist public setup
+progress only, preserve exact originals and reconcile uncertain project/migration/function/Auth steps.
+Native provisioning/storage stays deferred; D600/D1833 and managed acceptance remain explicit.
+Continue all independent website/PWA work through checkpoints and commits. Announce the next phase
+when it actually begins, and distinguish local implementation from full phase acceptance.
+
 ## 07.1 scoped configuration owner verified; retained controls next (2026-11-16)
 
 Based on `904b7705`, branch `feature/schedule-timing`. The

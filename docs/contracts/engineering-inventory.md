@@ -1,5 +1,12 @@
 # Engineering inventory
 
+The retained email settings add four UI effect sources and one component test, for **2,322** classified
+files. Shared modal form association, scoped ownership and native input validation are exercised by
+322 components, 12 configuration browsers, 24 existing email browsers and six shared-dialog browsers.
+All **357 pure sources** have fresh per-file four-metric 100% from **5,274 units/331 files**. The catalog
+is the only changed pure source; no new dependency, schema or measurement exclusion is introduced.
+See the [controls evidence](../plans/migration/evidence/07.1-instance-email-configuration-controls.md).
+
 The composed mode controls add four classified files, bringing ownership to **2,296**. The mode panel
 and shared scoped-read coordinator are effects; two new integration suites are tests. All **353 pure
 files** retain fresh per-file four-metric 100% across **5,140 units/327 files**. All **3,781 platform

@@ -23,6 +23,8 @@ interface ModalProps {
   saveDisabled?: boolean;
   saveLabel?: string;
   saveIcon?: string;
+  formId?: string;
+  dismissOnSave?: boolean;
   onBack?: () => void;
   onBeforeClose?: (signal: AbortSignal) => Promise<void>;
   busy?: boolean;
@@ -63,6 +65,8 @@ export function StandardModalLayout({
   saveDisabled = false,
   saveLabel,
   saveIcon = saveOutline,
+  formId,
+  dismissOnSave = true,
   onBack,
   onBeforeClose,
   busy = false,
@@ -168,7 +172,8 @@ export function StandardModalLayout({
       ]);
       if (operation.current !== controller || controller.signal.aborted)
         return false;
-      if (saved) await modal.current?.dismiss(undefined, "saved");
+      if (saved && dismissOnSave)
+        await modal.current?.dismiss(undefined, "saved");
       return true;
     } catch (failure) {
       if (operation.current === controller)
@@ -252,10 +257,12 @@ export function StandardModalLayout({
             {onSave && (
               <IconButton
                 ionIcon={saveIcon}
+                type={formId ? "submit" : "button"}
+                {...(formId ? { form: formId } : {})}
                 ariaLabel={pending ? t("saving") : (saveLabel ?? t("save"))}
                 disabled={busy || pending || confirming || saveDisabled}
                 onClick={() => {
-                  void save();
+                  if (!formId) void save();
                 }}
               />
             )}
@@ -275,7 +282,20 @@ export function StandardModalLayout({
         <div className="calendar-modal-content">{children}</div>
       ) : (
         <IonContent>
-          <div className="modal-content" aria-busy={busy || pending}>
+          <div
+            className="modal-content"
+            aria-busy={busy || pending}
+            onSubmit={(event) => {
+              if (
+                formId &&
+                event.target instanceof HTMLFormElement &&
+                event.target.id === formId
+              ) {
+                event.preventDefault();
+                void save();
+              }
+            }}
+          >
             <fieldset
               disabled={busy || pending || confirming}
               inert={busy || pending || confirming}

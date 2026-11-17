@@ -6,6 +6,11 @@ Found in the mode refresh-copy full component rerun. All 25 sharing controls and
 
 D1989 follow-up: The unchanged full component graph passes all 307 cases across 37 files when repeated alone (12.67 seconds). The original cause remains unconfirmed; retain this candidate for guided-email UI work. Evidence: `components-final.log`.
 
+D1989 guided-settings follow-up: the original immediate-reopen control remains unchanged and passes
+in the focused and both full component runs (321 and 322 cases). The new D2003 settings-only refresh
+unmount is causally reproduced and fixed, but does not prove the older email failure's cause. Retain
+D1989 and its original source/log; no speculative email lifecycle change was made.
+
 ## D1971: Personal export cancellation control observes a remaining timer after a timed-out case
 
 Found during the recovery/PWA lifecycle full platform run on 2026-11-16. The native-append

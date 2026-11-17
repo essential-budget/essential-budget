@@ -10,6 +10,10 @@ import {
   instanceInvitationEmailRequestSchema,
   instanceInvitationEmailIntentSchema,
   instanceInvitationEmailReceiptSchema,
+  instanceEmailConfigurationOperationSchema,
+  instanceEmailConfigurationStatusSchema,
+  instanceEmailConfigurationReceiptSchema,
+  instanceEmailConfigurationIntent,
   platformError,
   type DataTransport,
   type InstanceInvitationItem,
@@ -154,8 +158,77 @@ export function groupInvitationsFixture(options: { email?: boolean } = {}) {
     lost: boolean;
     absent: boolean;
   } = { outcome: "accepted", lost: false, absent: false };
+  const configurationOperations: ReturnType<
+    typeof instanceEmailConfigurationOperationSchema.parse
+  >[] = [];
+  const configurationReceipts = new Map<
+    string,
+    ReturnType<typeof instanceEmailConfigurationReceiptSchema.parse>
+  >();
+  const configurationServer = {
+    lost: false,
+    absent: false,
+    denied: false,
+    readFailure: false,
+    status: instanceEmailConfigurationStatusSchema.parse({
+      actorId: context.userId,
+      instanceId: context.instanceId,
+      version: 0,
+      source: "none",
+      configuration: null,
+      updatedAt: null,
+    }),
+  };
   const emailFetch = vi.fn(async (url: string, init: RequestInit) => {
     const body: unknown = JSON.parse(String(init.body));
+    if (url.endsWith("/functions/v1/instance-email-configuration")) {
+      const operation = instanceEmailConfigurationOperationSchema.parse(body);
+      configurationOperations.push(operation);
+      if (configurationServer.denied)
+        return joinResponse(url, platformError("denied"), 403);
+      if (operation.command === "instance-email.status") {
+        if (configurationServer.readFailure)
+          return joinResponse(url, platformError("retry_later"), 503);
+        return joinResponse(url, configurationServer.status);
+      }
+      if (operation.command === "instance-email.read")
+        return joinResponse(
+          url,
+          configurationServer.absent
+            ? null
+            : (configurationReceipts.get(operation.intent.requestId) ?? null),
+        );
+      if (operation.expectedVersion !== configurationServer.status.version)
+        return joinResponse(url, platformError("version_conflict"), 409);
+      const intent = instanceEmailConfigurationIntent(operation);
+      const receipt = instanceEmailConfigurationReceiptSchema.parse({
+        ...intent,
+        actorId: context.userId,
+        instanceId: context.instanceId,
+        version: intent.expectedVersion + 1,
+        configuration:
+          intent.command === "instance-email.configure"
+            ? intent.configuration
+            : null,
+        committedAt: new Date().toISOString(),
+      });
+      configurationReceipts.set(receipt.requestId, receipt);
+      configurationServer.status = instanceEmailConfigurationStatusSchema.parse(
+        {
+          actorId: receipt.actorId,
+          instanceId: receipt.instanceId,
+          version: receipt.version,
+          source: "instance",
+          configuration: receipt.configuration,
+          updatedAt: receipt.committedAt,
+        },
+      );
+      if (configurationServer.lost) {
+        configurationServer.lost = false;
+        throw new Error("Synthetic lost configuration response");
+      }
+      return joinResponse(url, receipt);
+    }
     if (url.endsWith("/functions/v1/instance-invitation-email")) {
       const request = instanceInvitationEmailRequestSchema.parse(body);
       emailRequests.push(request);
@@ -251,6 +324,9 @@ export function groupInvitationsFixture(options: { email?: boolean } = {}) {
   return {
     ...memory,
     emailRequests,
+    configurationOperations,
+    configurationReceipts,
+    configurationServer,
     emailReads,
     emailReceipts,
     emailServer,

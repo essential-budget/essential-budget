@@ -14,3 +14,29 @@
     resize: vertical;
   }
 }
+
+.email-settings-modal {
+  .email-settings-choices {
+    border: 0;
+
+    ion-radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+  }
+
+  dl {
+    margin-block: 1rem;
+
+    dt {
+      margin-top: 0.75rem;
+      font-weight: 600;
+    }
+
+    dd {
+      margin-inline-start: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+}

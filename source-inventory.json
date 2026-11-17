@@ -9266,5 +9266,25 @@
   "packages/platform/tests/browser-instance-email-configuration.integration.test.ts": {
     "kind": "test",
     "reason": "Lazy configuration composition, bootstrap role changes, sign-out and shared administrator lifetime controls."
+  },
+  "apps/web/src/GroupEmailSettingsPanel.tsx": {
+    "kind": "effect",
+    "reason": "Retained translated instance email configuration controls, transient credentials and scoped current/history lifecycle."
+  },
+  "apps/web/src/GroupEmailSettingsDialog.tsx": {
+    "kind": "effect",
+    "reason": "Retained translated instance email configuration controls, transient credentials and scoped current/history lifecycle."
+  },
+  "apps/web/src/GroupEmailSettingsFields.tsx": {
+    "kind": "effect",
+    "reason": "Retained translated instance email configuration controls, transient credentials and scoped current/history lifecycle."
+  },
+  "apps/web/src/GroupEmailSettingsHistory.tsx": {
+    "kind": "effect",
+    "reason": "Retained translated instance email configuration controls, transient credentials and scoped current/history lifecycle."
+  },
+  "apps/web/tests/group-email-settings.component.test.tsx": {
+    "kind": "test",
+    "reason": "Configuration controls exercise reviewed writes, original recovery, storage refusal, exact credentials and administrator retirement."
   }
 }
