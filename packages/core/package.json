@@ -515,6 +515,10 @@
     "./hosted-provisioning-function-stage": {
       "types": "./dist/hosted-provisioning-function-stage.d.ts",
       "default": "./dist/hosted-provisioning-function-stage.js"
+    },
+    "./hosted-provisioning-services": {
+      "types": "./dist/hosted-provisioning-services.d.ts",
+      "default": "./dist/hosted-provisioning-services.js"
     }
   },
   "scripts": {

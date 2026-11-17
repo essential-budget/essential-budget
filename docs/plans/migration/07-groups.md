@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [resumable service coordinator](evidence/07.2-provisioning-service-configuration.md) now
+sets Auth signup disablement and private-only Realtime through fixed patches, with current-original
+checks and fresh readback of both settings after changes. Lost replies resume from observed settings.
+All **5,656 units/349 files**, **381 pure sources** at per-file four-metric 100%, **4,146 platform
+cases/242 files**, **14 Chromium/WebKit service journeys**, fourteen uncached static/build tasks,
+ten-service Edge build, twenty mutation smoke journeys and **70 artifacts** pass. D2034-D2036
+resolve with original failures retained. Inventory **2,408**; versions **0.0.153 / 0202 / 0188**,
+backup content 3 unchanged. **D2030 remains open with its enabled failing upload regression.**
+**07.2 and Phase 07 remain active** for keys/Vault, deliberate first owner and runtime checks.
+Continue the website/PWA track and report each phase when it starts and completes.
+
 The [complete-set publisher](evidence/07.2-provisioning-function-publisher.md) now constructs
 one original ten-function metadata PUT after a fresh guarded claim, validates its reply and reads
 current metadata before recording a match. Lost replies reconcile without automatic resubmission;

@@ -7,8 +7,9 @@ Complete local artifacts, current function metadata reads, atomic browser stagin
 protected remote staging SQL and its bounded coordinator are verified locally.
 Staged multipart upload and receipt recovery are implemented with D2030 browser delivery acceptance
 pending. Durable publication claims and complete-set observations extend the original journal;
-complete-set publication transport is verified locally. Service configuration, first-owner
-coordination, runtime verification and complete activation acceptance remain pending.
+complete-set publication transport and resumable Auth/Realtime settings are verified locally.
+Keys/Vault, first-owner coordination, runtime verification and complete activation acceptance
+remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
 
@@ -482,6 +483,44 @@ synthetic service responses. They do not measure hosted CORS, provider metadata/
 network-stack retransmission or runtime behavior. D2030 remains open. Service settings, keys/Vault,
 first owner and executable runtime verification remain required. See the
 [publisher evidence](../plans/migration/evidence/07.2-provisioning-function-publisher.md).
+
+## Resumable service configuration
+
+`createProvisioningServiceCoordinator` binds settings to the exact protected original, claimed
+project and creation build. It reads original authority and both settings concurrently. Only the
+required setting is projected; unrelated Auth configuration, including provider credentials, is
+never returned or stored. Missing or malformed fields are refused. Explicit null remains unknown,
+and only literal true establishes the configured state.
+
+Configuration refreshes original authority before each needed fixed PATCH: Auth receives only
+`disable_signup: true`, Realtime only `private_only: true`. Already configured settings are left
+alone. After all changes, both settings and the original are read again; an unconfigured setting
+returns `recovery_required`. D2034's regression prevents returning a stale configured sibling.
+These separate service requests establish observations, not an atomic guarantee against external
+changes after a read. Runtime identity and private-channel tests remain separate acceptance gates.
+
+The [Auth update contract](https://supabase.com/docs/reference/api/v1-update-auth-service-config)
+returns 200 JSON; the [Realtime update contract](https://supabase.com/docs/reference/api/v1-update-realtime-config)
+returns 204 without content. Neither acknowledgment alone establishes the final state. The shared
+bounded HTTP boundary now supports PATCH and checks a 204 response with a zero-byte stream bound,
+including cancellation and timeout. Native Chromium and WebKit expose an empty readable stream,
+so checking that the body property is null would reject valid responses (D2035). Any delivered
+content is refused without parsing or retaining it. Other JSON responses retain their existing
+bounded decoding, clearing, destination checks and stable error projection.
+
+A lost reply is recovered by reading current state on the next explicit call. Only settings still
+requiring change are patched; the call performs no automatic retries. Concurrent tabs can repeat
+the same fixed desired patch, and each must read current settings afterward. This does not claim
+exactly-once transport or provider transactional isolation. No readiness flag or configuration
+response is persisted. Owner/caller retirement and one bounded operation deadline suppress stale
+results, including retirement during final HTTP cleanup.
+
+The current provider reference allows null for the required fields returned by both GET endpoints:
+[Auth configuration](https://supabase.com/docs/reference/api/v1-get-auth-service-config) and
+[Realtime configuration](https://supabase.com/docs/reference/api/v1-get-realtime-config). Browser
+fixtures include synthetic CORS responses and do not establish authenticated Management access.
+D600, D1833 and D2030 remain open. See the
+[executed evidence](../plans/migration/evidence/07.2-provisioning-service-configuration.md).
 
 ## Discovery and target verification
 

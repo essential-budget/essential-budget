@@ -19,6 +19,7 @@ export default defineConfig({
     "provisioning-function-stage.spec.ts",
     "provisioning-function-upload.spec.ts",
     "provisioning-function-publisher.spec.ts",
+    "provisioning-service.spec.ts",
     "instance-owner-recovery-transport.spec.ts",
     "instance-owner-recovery-browser.spec.ts",
     "instance-owner-recovery-controls.spec.ts",

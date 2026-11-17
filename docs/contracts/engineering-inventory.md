@@ -1,5 +1,13 @@
 # Engineering inventory
 
+Service configuration adds two pure policies, their unit suites, one coordinator/integration suite
+and a browser probe/suite. Inventory **2,408**; **381 pure sources** meet per-file four-metric 100%
+across **5,656 units/349 files**. All **4,146 platform cases/242 files**, **14 service browser
+journeys**, fourteen uncached static/build tasks, ten-service Edge build, twenty mutation smoke
+journeys and **70 artifacts** pass. D2034-D2036 resolve; D2030 remains open. No dependency, SQL,
+application migration, mounted UI/version or coverage exclusion changes. See the
+[service configuration evidence](../plans/migration/evidence/07.2-provisioning-service-configuration.md).
+
 Complete-set publication adds one effect, integration suite, browser probe and browser suite;
 existing pure function metadata/request policies own serialization and response validation.
 Inventory **2,400**; **379 pure sources** meet per-file four-metric 100% across **5,646 units/347

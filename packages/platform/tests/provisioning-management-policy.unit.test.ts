@@ -276,3 +276,12 @@ it("requires exactly the requested services and authoritative status for readine
   ])
     expect(() => health(value)).toThrow("capability_unavailable");
 });
+
+it("accepts empty-status acknowledgments only when that exact contract is requested", () => {
+  expect(response(204, null, 204)).toBeUndefined();
+  expect(response(204, "application/json", 204)).toBeUndefined();
+  expect(() => response(200, "application/json", 204)).toThrow(
+    "capability_unavailable",
+  );
+  expect(() => response(204, null)).toThrow("capability_unavailable");
+});

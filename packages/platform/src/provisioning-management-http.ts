@@ -23,12 +23,12 @@ export function createProvisioningManagementHttp(
   async function send(
     descriptor: {
       url: string;
-      method: "GET" | "POST" | "PUT";
+      method: "GET" | "POST" | "PUT" | "PATCH";
       headers: Readonly<Record<string, string>>;
       body?: string | InstanceType<typeof FormData>;
     },
     signal: AbortSignal,
-    expectedStatus: 200 | 201 = 200,
+    expectedStatus: 200 | 201 | 204 = 200,
   ): Promise<unknown> {
     let received: Response | undefined;
     try {
@@ -61,6 +61,15 @@ export function createProvisioningManagementHttp(
         response.headers.get("content-type"),
         expectedStatus,
       );
+      if (expectedStatus === 204) {
+        // Native browsers may expose an empty stream for a bodyless response.
+        try {
+          await boundedBody(response, 0, signal);
+        } catch {
+          throw new DomainError("capability_unavailable");
+        }
+        return null;
+      }
       const bytes = await boundedBody(response, 2 * 1024 * 1024, signal);
       try {
         return JSON.parse(

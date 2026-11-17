@@ -1235,3 +1235,8 @@ export {
   createProvisioningFunctionPublisher,
   type ProvisioningFunctionPublisher,
 } from "./provisioning-function-publisher.js";
+
+export {
+  createProvisioningServiceCoordinator,
+  type ProvisioningServiceCoordinator,
+} from "./provisioning-service-coordinator.js";

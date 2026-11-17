@@ -1,5 +1,45 @@
 # Migration session checkpoint
 
+## 07.2 service configuration verified locally; keys/Vault next (2026-11-17)
+
+Based on `744440b9`, branch `feature/schedule-timing`. The
+[service evidence](evidence/07.2-provisioning-service-configuration.md) records fixed Auth signup
+and private Realtime configuration, exact-original checks and fresh final readback. All 5,656 units/
+349 files, 381 pure sources at per-file four-metric 100% (10,593/8,928/2,666/9,641), 4,146 platform
+cases/242 files, fourteen browser journeys, fourteen uncached static/build tasks, ten-service Edge
+build, twenty mutation smoke journeys and 70 artifacts pass. Inventory 2,408; versions 0.0.153 /
+0202 / 0188, backup content 3 unchanged. D2034-D2036 resolve with original failures preserved.
+Next unused D2037. 07.2 and Phase 07 remain active; continue without a checkpoint stop.
+
+**Exact next action:** implement current-original-bound modern key handling and Vault initialization,
+reusing the existing modern key schemas, hosted dispatch configuration and protected first-owner
+contracts. Current key discovery is `GET /v1/projects/{ref}/api-keys?reveal=true`; its public provider
+schema is already inspected in the local OpenAPI snapshot. Privileged project keys must stay within
+the privileged coordinator, never ordinary browser storage or connection results. The existing owner
+recovery service demonstrates server-side scoped Management proof; the identity bootstrap contract
+requires privileged Auth account creation followed by the exact-ID one-time owner transaction.
+Inspect these boundaries before composition; do not substitute client claims for current authority.
+Then complete executable runtime verification, release packaging and guided SQL refusal remediation.
+
+Service configuration performs parallel initial reads, checks exact original authority before each
+needed fixed patch, and refreshes both settings and original after changes. Loaded progress is not a
+readiness claim. Lost replies use current settings to avoid repeating already applied changes. Shared
+HTTP now supports PATCH and zero-byte bounded 204 stream reads. D2034's stale-sibling regression and
+D2035's browser empty-stream failure are fixed and preserved; D2036's unused fixture parameters are
+corrected with lint unchanged. No SQL, migration, UI or version changes. Separate provider requests
+are not an atomic setup transaction. Browser routing is synthetic, not authenticated hosted proof.
+
+Use `.local/provisioning-service-configuration/`: focused unit/integration logs, `browser-final.log`
+(14), `coverage-final.log`, report/binding, final static/platform/Edge/smoke/artifacts and review.
+D2034's original regression and D2035's first browser graph/native observations remain available.
+`static-first.log` retains D2036. Pure hashes bind final coverage. Prior SQL/storage results remain
+prior scoped evidence, not reruns. No hosted credentials were loaded.
+
+D2030's upload regression remains enabled, failing and unmodified. Keep its exact one-dispatch/three-
+delivery evidence; do not skip, expect-fail or weaken it. D600/D1833 and full R1/R33 remain pending.
+Continue the website/PWA priority, defer desktop/GCP, report phase starts/completions, verify staged
+paths/hashes and commit separately before continuing the next dependency.
+
 ## 07.2 complete-set publication verified locally; service configuration next (2026-11-17)
 
 Based on `dcb47cd5`, branch `feature/schedule-timing`. The

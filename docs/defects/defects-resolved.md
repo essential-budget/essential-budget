@@ -1,5 +1,39 @@
 # Resolved defects
 
+## D2034: service setup can return an earlier configured observation after a sibling change
+
+The first service coordinator refreshes only a setting it changes. A setting that was already
+configured can regress while its sibling is patched, yet the coordinator returns the earlier
+configured value. The targeted regression resolves instead of returning `recovery_required`.
+Preserve `final-read-first.log` and `coordinator-before-final-read.ts` under
+`.local/provisioning-service-configuration/`. Refresh both settings and original authority after
+the requested changes before returning successful configuration. This remains a current snapshot,
+not an atomic guarantee against later external changes.
+
+Resolved 2026-11-17: Both settings and current original authority are refreshed after all changes. The targeted refusal, full 29-case service integration and both browser regressions pass. See the [service evidence](../plans/migration/evidence/07.2-provisioning-service-configuration.md).
+
+## D2035: valid empty browser responses are refused by a null-body check
+
+The first service browser suite passes six cases and fails eight across Chromium and WebKit.
+Every normal Realtime PATCH acknowledgment is rejected as `capability_unavailable` because the
+transport requires `Response.body === null` for status 204. Native browser fetch can expose an
+empty readable stream for that response. Preserve `browser-first.log`, browser traces and
+`http-before-empty-stream.ts` under `.local/provisioning-service-configuration/`. Verify actual
+empty content with a bounded read instead of requiring a particular stream representation.
+
+Resolved 2026-11-17: A zero-byte bounded stream read accepts native empty responses and rejects delivered content. Both engine observations confirm the original representation mismatch; 29 focused integrations and all 14 browser cases pass. See the [service evidence](../plans/migration/evidence/07.2-provisioning-service-configuration.md).
+
+## D2036: service integration fixture has unused typed hook parameters
+
+The first uncached static graph stops after six successful tasks because the new service fixture
+uses underscore-prefixed hook parameters that remain unused under the repository lint policy.
+Both hook signatures need their service discriminant for later replacements. Preserve
+`.local/provisioning-service-configuration/static-first.log`; explicitly consume those arguments
+and rerun the full graph with the existing lint rule intact. Rebuild core before dependent tests
+after the interrupted build graph.
+
+Resolved 2026-11-17: The typed hook arguments are explicitly consumed. The full fourteen-task uncached static/build graph and 4,146 platform cases pass with lint policy unchanged. See the [service evidence](../plans/migration/evidence/07.2-provisioning-service-configuration.md).
+
 ## D2033: publication ignores newer local dispatch history after a stale remote read
 
 The new publication coordinator recovers remote progress into its monotonic local store but

@@ -474,3 +474,5 @@ export * from "./hosted-function-artifacts.js";
 export * from "./hosted-provisioning-functions.js";
 
 export * from "./hosted-provisioning-function-stage.js";
+
+export * from "./hosted-provisioning-services.js";

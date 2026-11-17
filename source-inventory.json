@@ -9598,5 +9598,37 @@
   "scripts/browser/provisioning-function-publisher.spec.ts": {
     "kind": "test",
     "reason": "Native browser JSON PUT serialization, complete publication and actual IndexedDB reload/concurrency recovery against routed provider fixtures"
+  },
+  "packages/core/src/hosted-provisioning-services.ts": {
+    "kind": "pure",
+    "reason": "Fixed initial service settings, secret-free configuration projection and exact original binding"
+  },
+  "packages/core/tests/hosted-provisioning-services.unit.test.ts": {
+    "kind": "test",
+    "reason": "Initial service setting shapes, unknown values, credential exclusion and original identity controls"
+  },
+  "packages/platform/src/provisioning-service-policy.ts": {
+    "kind": "pure",
+    "reason": "Fixed Management Auth/Realtime read and desired-setting PATCH descriptors"
+  },
+  "packages/platform/tests/provisioning-service-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Configuration endpoint, literal patch and credential scope controls"
+  },
+  "packages/platform/src/provisioning-service-coordinator.ts": {
+    "kind": "effect",
+    "reason": "Bounded current-original service configuration, independent observations and explicit remote readback"
+  },
+  "packages/platform/tests/provisioning-service-coordinator.integration.test.ts": {
+    "kind": "test",
+    "reason": "Partial settings recovery, current authority, empty-response protocol and lifetime controls"
+  },
+  "packages/platform/probes/provisioning-service-browser.ts": {
+    "kind": "fixture",
+    "reason": "Synthetic native browser Auth/Realtime configuration composition"
+  },
+  "scripts/browser/provisioning-service.spec.ts": {
+    "kind": "test",
+    "reason": "Native PATCH and empty 204 handling, partial setup reload and concurrent desired-state configuration"
   }
 }
