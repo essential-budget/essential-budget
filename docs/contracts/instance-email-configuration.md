@@ -1,10 +1,9 @@
 # Guided optional email configuration
 
-Status: portable contracts and protected SQL storage/status/original/use boundaries are implemented.
-The [SQL evidence](../plans/migration/evidence/07.1-instance-email-configuration-sql.md) records 297
-passing database cases, current coverage and regression gates. Protected request handling, runtime
-selection, browser ownership and guided controls remain subsequent work. No hosted deployment or
-additional email flow is enabled by this local increment.
+Status: portable contracts, protected SQL and configuration/delivery handlers are implemented locally.
+The [runtime evidence](../plans/migration/evidence/07.1-instance-email-configuration-handler.md) records
+composed SQL, handler, coverage and native-browser verification. Browser ownership, durable recovery
+and guided controls are next. No hosted deployment or additional email flow is enabled here.
 
 ## Existing provider behavior
 
@@ -75,7 +74,7 @@ A server-private input fingerprint can bind credential material without exposing
 
 Migration `0202` implements separate instance-admin bindings using the existing Vault and logging
 readiness contract in [File and secret boundaries](files-and-secrets.md). Service-only set/use calls
-recheck actual readiness; the protected caller must preflight before sending credentials. Configuration
+recheck actual readiness; the protected handler preflights before sending credentials. Configuration
 writes serialize current authority, live session, expected version and exact original intent in one
 transaction. A deferred Vault reference validates the final replacement/disable; instance settings
 survive the configuring administrator's removal. Strict public status/original reads expose no
@@ -92,8 +91,9 @@ calls and invariants, with actual managed encryption outside this increment's ev
 
 The existing protected `EB_INVITATION_EMAIL` deployment setting remains an initial configuration
 source. Its runtime availability does not provide application version-conflict or original-recovery
-guarantees. The new protected reader must prefer a saved instance override, including explicit
-disable, and otherwise preserve configured deployment behavior. Configuration writes do not send a
+guarantees. The invitation handler reads saved settings after the original reservation. A positive-version
+override, including explicit disable, wins over deployment settings. Only version zero can fall back.
+Service environment alone starts both handlers without requiring manual email JSON. Configuration writes do not send a
 test message. Each actual email still needs the current invitation reservation and bounded provider
 path described in [Optional invitation email](instance-invitation-email.md).
 
@@ -105,9 +105,12 @@ implementation/acceptance scope. See
 
 The disposable SQL controls verify transaction authorization, current-role/session loss, concurrent
 administrators, version overflow rollback, identical and conflicting requests, safe logging refusal,
-rotation/disable, original receipt recovery and public projections. Next implement protected handlers
-and the actual runtime fallback selection, preserving those invariants through transport failures.
-Then add the existing platform mutation lifecycle, private transient ownership, bilingual retained
+rotation/disable, original receipt recovery and public projections. Handler composition additionally
+verifies saved-provider selection, service-only setup, explicit disable, lost write responses and
+role loss before protected consumption. Configuration input/protected replies allow bounded 32 KiB
+for valid Unicode credential maxima; public replies remain credential-free. Owned decoded buffers
+are cleared after parsing, without claiming secure erasure of immutable JavaScript strings.
+Next add the existing platform mutation lifecycle, private transient ownership, bilingual retained
 controls, current read/receipt/storage errors and real browser evidence. D1989 records an existing
 email-form reopen candidate to revisit with that UI. Copied invitations and no-email member recovery
 remain available independently of configuration.

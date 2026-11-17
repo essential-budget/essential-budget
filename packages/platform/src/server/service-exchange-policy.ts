@@ -29,6 +29,7 @@ export const serviceResponsePolicySchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("auth-health") }),
   z.strictObject({ kind: z.literal("reset-database") }),
   z.strictObject({ kind: z.literal("admission-database") }),
+  z.strictObject({ kind: z.literal("configuration-database") }),
   z.strictObject({ kind: z.literal("database-metrics") }),
   z.strictObject({ kind: z.literal("image-read"), mimeType: imageMimeSchema }),
 ]);
@@ -109,7 +110,8 @@ export function serviceResponsePlan(
     policy.kind === "auth-reset" ||
     policy.kind === "auth-health" ||
     policy.kind === "reset-database" ||
-    policy.kind === "admission-database"
+    policy.kind === "admission-database" ||
+    policy.kind === "configuration-database"
   ) {
     if (
       ![200, 400, 401, 403, 404, 409, 422, 429, 500, 502, 503, 504].includes(
@@ -118,7 +120,10 @@ export function serviceResponsePlan(
     )
       throw new DomainError("transport_outcome_unknown");
     requireServiceJson(contentType);
-    return { maximum: 16384, format: "json" as const };
+    return {
+      maximum: policy.kind === "configuration-database" ? 32768 : 16384,
+      format: "json" as const,
+    };
   }
   if (policy.kind === "database-metrics") {
     if (

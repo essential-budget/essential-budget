@@ -1,4 +1,4 @@
-import { invitationEmailEnvironment } from "../instance-invitation-email-policy.js";
+import { emailRuntimeEnvironment } from "../instance-email-configuration-policy.js";
 import {
   createInstanceInvitationEmailHandler,
   unavailableInstanceInvitationEmailHandler,
@@ -9,7 +9,7 @@ declare const Deno: {
 };
 let handler: (request: Request) => Promise<Response>;
 try {
-  const configuration = invitationEmailEnvironment({
+  const configuration = emailRuntimeEnvironment({
     service: {
       url: Deno.env.get("SUPABASE_URL"),
       publishableKeys: Deno.env.get("SUPABASE_PUBLISHABLE_KEYS"),

@@ -128,7 +128,8 @@ export const commonEn = {
   groupInvitationEmailAttempting:
     "The original delivery attempt is still in progress. Check its result shortly.",
   groupInvitationEmailAccepted: "The email provider accepted the message.",
-  groupInvitationEmailRejected: "The email provider rejected the message.",
+  groupInvitationEmailRejected:
+    "The email was not sent. Check the email settings or copy the invitation link.",
   groupInvitationEmailUnknown:
     "Delivery could not be confirmed. Check the original result before deciding whether to send again.",
   groupInvitationEmailAbsent:
@@ -2011,7 +2012,8 @@ export const commonEs = {
   groupInvitationEmailAttempting:
     "El intento de envío original sigue en curso. Consulta su resultado en unos momentos.",
   groupInvitationEmailAccepted: "El proveedor de correo aceptó el mensaje.",
-  groupInvitationEmailRejected: "El proveedor de correo rechazó el mensaje.",
+  groupInvitationEmailRejected:
+    "No se envió el correo. Revisa la configuración del correo o copia el enlace de invitación.",
   groupInvitationEmailUnknown:
     "No se pudo confirmar el envío. Consulta el resultado original antes de decidir si quieres volver a enviar.",
   groupInvitationEmailAbsent:

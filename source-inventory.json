@@ -9206,5 +9206,25 @@
   "scripts/tests/instance-email-configuration.database.test.ts": {
     "kind": "test",
     "reason": "Disposable SQL configuration authority, credentials, replay, rollback, version concurrency and reservation-bound consumption controls."
+  },
+  "packages/platform/src/server/instance-email-configuration-policy.ts": {
+    "kind": "pure",
+    "reason": "Validated optional deployment capture, authenticated configuration envelopes, public outcome correlation and reserved delivery selection."
+  },
+  "packages/platform/tests/instance-email-configuration-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Configuration source selection, credential-free public projections, exact historical binding and malformed protected response controls."
+  },
+  "packages/platform/src/server/instance-email-configuration-handler.ts": {
+    "kind": "effect",
+    "reason": "Authenticated administrator configuration, current/original reads, bounded transient credentials and safe-logging preflight."
+  },
+  "packages/platform/src/server/edge/instance-email-configuration.ts": {
+    "kind": "effect",
+    "reason": "Protected Edge entry for optional deployment-aware instance email configuration."
+  },
+  "packages/platform/tests/instance-email-configuration-handler.integration.test.ts": {
+    "kind": "test",
+    "reason": "Configuration HTTP authorization, independent prerequisites, original recovery, bounded secrets and cleanup controls."
   }
 }

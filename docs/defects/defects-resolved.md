@@ -1,5 +1,59 @@
 # Resolved defects
 
+## D1996: New configuration endpoint is missing from the entry-point inventory
+
+The first uncached static/build graph stops at the unused-source gate because the new Edge endpoint
+is wired into the service build and runtime configuration but omitted from the explicit entry list in
+`knip.json`. Preserve `static-first.log` under `.local/instance-email-configuration-handler/`.
+Add the endpoint beside the existing invitation service entry and repeat the complete graph. Keep
+unused-source enforcement enabled and do not classify the file as ignored.
+
+Resolution: The endpoint is explicitly listed beside the existing Edge service entry. All fourteen uncached static/build tasks, the Edge build and 69 artifact checks pass with unused-source enforcement unchanged. Evidence: `.local/instance-email-configuration-handler/`.
+
+## D1995: Email rejection copy incorrectly attributes local refusal to the provider
+
+Runtime review finds that an explicit disabled setting, missing optional configuration or refused
+protected read produces a confirmed rejected original without contacting the provider. The existing
+English and Spanish labels say the provider rejected the message. This is incorrect for those newly
+verified no-send outcomes. Keep the existing rejected/unknown receipt distinction, update both labels
+to explain that the email was not sent and offer settings or copied-link recovery, and advance the
+frontend cache-busting version. Exercise the unconfigured path through the actual browser fixture's
+service-only handler rather than substituting an unavailable endpoint. The prepared-form reopen
+candidate D1989 remains a separate lifecycle finding for the guided-control work.
+
+Resolution: Both translated labels now describe a no-send outcome without attributing it to the provider. Frontend 0.0.152 and all 24 Chromium/WebKit email journeys pass, including the actual service-only unconfigured handler path. Evidence: `.local/instance-email-configuration-handler/`.
+
+## D1994: Saved SMTP effect-capture fixture omits the required acceptance response
+
+The first combined handler graph passes 80 of 81 cases. The added captured-SMTP-effect control expects
+accepted delivery from a synthetic transport result containing accepted/rejected recipients but no
+SMTP response. The existing provider contract correctly classifies that incomplete result as unknown.
+Preserve `handlers-first.log` and `delivery-first.ts` under `.local/instance-email-configuration-handler/`.
+Supply the required synthetic 250 response and retain exact effect-capture, single-send and cleanup
+assertions. Do not relax the provider's uncertainty classifier. Platform and root type checks pass.
+
+Resolution: The required synthetic 250 response fixes the fixture. Captured effects, exactly one send and transport cleanup pass in the 81-case handler graph and full platform suite. Evidence: `.local/instance-email-configuration-handler/`.
+
+## D1993: Configuration handler fixture includes response-consumer decoding and invalid test types
+
+The first configuration handler graph passes 37 of 38 cases; its final buffer assertion observes a
+nonzero decoded buffer after the test has also consumed outgoing public error responses. The spy
+captures every decoder, so it may be including the test's response consumer outside the server-owned
+buffer lifetime. Assert the captured server buffers before consuming each public response, retaining
+the malformed/redirect/oversize cases and cleanup requirement. The first platform type check also
+rejects a value-only `TextDecoder` type reference and explicit undefined request bodies under exact
+optional properties. Use the constructor's instance type and omit bodies for bodyless methods.
+Preserve `handler-first.log`, `handler-first.ts` and `platform-types-second.log` under
+`.local/instance-email-configuration-handler/`. Confirm the cause and rerun without weakening the
+server buffer, effect ordering or timer cleanup assertions.
+
+D1993 follow-up: With the server-buffer assertion before each outgoing response consumer, all 38
+handler controls pass. No server implementation change was needed for that correction. The exact
+optional-body and decoder-instance type corrections also pass platform type checking and lint.
+Preserve `handler-second.log`, `platform-types-third.log` and `platform-lint-first.log`.
+
+Resolution: The corrected server-owned buffer assertions pass with strict fixture types and lint; all 38 configuration handler controls and the full platform graph pass. No server behavior or assertion threshold was relaxed. Evidence: `.local/instance-email-configuration-handler/`.
+
 ## D1990: Email configuration original read has an ambiguous intent reference
 
 Found in the first guided-email configuration SQL graph: 77 of 80 cases pass; three original-read

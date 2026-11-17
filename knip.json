@@ -38,6 +38,7 @@
         "src/server/edge/restore-image.ts",
         "src/server/edge/instance-admission.ts",
         "src/server/edge/instance-invitation-email.ts",
+        "src/server/edge/instance-email-configuration.ts",
         "src/server/edge/instance-member-reset.ts",
         "src/server/edge/instance-owner-recovery.ts"
       ],

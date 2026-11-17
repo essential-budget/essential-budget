@@ -70,6 +70,9 @@ export const emailUrls = {
   identity: emailOrigin + "/rest/v1/rpc/fn_instance_admission_identity",
   reserve: emailOrigin + "/rest/v1/rpc/fn_instance_invitation_email_reserve",
   finish: emailOrigin + "/rest/v1/rpc/fn_instance_invitation_email_finish",
+  ready: emailOrigin + "/rest/v1/rpc/fn_secret_service_ready",
+  configuration:
+    emailOrigin + "/rest/v1/rpc/fn_instance_email_configuration_use",
   provider: "https://api.resend.com/emails",
 };
 export function emailReply(url: string, body: unknown, status = 200) {

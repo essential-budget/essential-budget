@@ -28,6 +28,9 @@ function setup(
     if (custom) return custom;
     if (url === urls.identity) return reply(url, identity);
     if (url === urls.reserve) return reply(url, attempt);
+    if (url === urls.ready) return reply(url, true);
+    if (url === urls.configuration)
+      return reply(url, { version: 0, configuration: null });
     if (url === urls.provider) return reply(url, { id: id(8) });
     if (url === urls.finish)
       return reply(url, {
@@ -96,6 +99,8 @@ describe("protected invitation email handler", () => {
       expect(h.fetch.mock.calls.map(([url]) => url)).toEqual([
         urls.identity,
         urls.reserve,
+        urls.ready,
+        urls.configuration,
         urls.finish,
       ]);
     } finally {
@@ -115,15 +120,18 @@ describe("protected invitation email handler", () => {
     expect(h.fetch.mock.calls.map(([url]) => url)).toEqual([
       urls.identity,
       urls.reserve,
+      urls.ready,
+      urls.configuration,
       urls.provider,
       urls.finish,
     ]);
-    const [self, reserve, send, finish] = h.fetch.mock.calls;
+    const [self, reserve, ready, configuration, send, finish] =
+      h.fetch.mock.calls;
     expect(self?.[1].headers).toMatchObject({
       apikey: service.publishableKey,
       Authorization: "Bearer synthetic.user.signature",
     });
-    for (const call of [reserve, finish]) {
+    for (const call of [reserve, ready, configuration, finish]) {
       expect(call?.[1].headers).toMatchObject({ apikey: service.secretKey });
       expect(String(call?.[1].body)).not.toContain(body.token);
     }
@@ -374,5 +382,197 @@ describe("protected invitation email handler", () => {
     const response = await h.handler(request());
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({ state: "accepted" });
+  });
+  it("uses saved provider credentials and reviewed context with the captured project identity", async () => {
+    const selected = {
+      connectionId: id(90),
+      groupName: "Saved group",
+      appOrigin: "https://saved.example.test",
+      provider: {
+        ...config.provider,
+        sender: "saved@example.test",
+        apiKey: "re_saved",
+      },
+    };
+    const h = setup((url) =>
+      url === urls.configuration
+        ? reply(url, { version: 3, configuration: selected })
+        : undefined,
+    );
+    expect(await (await h.handler(request())).json()).toMatchObject({
+      state: "accepted",
+    });
+    const read = h.fetch.mock.calls.find(
+      ([url]) => url === urls.configuration,
+    )!;
+    expect(JSON.parse(String(read[1].body))).toEqual({
+      request: {
+        authority: {
+          actorId: identity.actorId,
+          instanceId: identity.instanceId,
+          sessionId: identity.sessionId,
+        },
+        requestId: body.requestId,
+        attemptToken: attempt.attemptToken,
+      },
+    });
+    const send = h.fetch.mock.calls.find(([url]) => url === urls.provider)!;
+    expect(new Headers(send[1].headers).get("authorization")).toBe(
+      "Bearer re_saved",
+    );
+    const message = JSON.parse(String(send[1].body));
+    expect(message.from).toBe("saved@example.test");
+    expect(message.text).toContain("https://saved.example.test/#join=");
+    expect(message.text).toContain(service.projectReference);
+  });
+  it("runs with service environment alone after settings have been saved", async () => {
+    const h = setup((url) =>
+      url === urls.configuration
+        ? reply(url, {
+            version: 1,
+            configuration: {
+              connectionId: config.connection.id,
+              groupName: config.connection.name,
+              appOrigin: config.appOrigin,
+              provider: config.provider,
+            },
+          })
+        : undefined,
+    );
+    const handler = createInstanceInvitationEmailHandler(
+      { service },
+      h.effects,
+    );
+    expect(await (await handler(request())).json()).toMatchObject({
+      state: "accepted",
+    });
+    expect(
+      h.fetch.mock.calls.filter(([url]) => url === urls.provider),
+    ).toHaveLength(1);
+  });
+  it("records a rejected original without sending when neither saved nor deployment settings exist", async () => {
+    const h = setup(),
+      handler = createInstanceInvitationEmailHandler({ service }, h.effects);
+    expect(await (await handler(request())).json()).toMatchObject({
+      state: "rejected",
+    });
+    expect(h.fetch.mock.calls.some(([url]) => url === urls.provider)).toBe(
+      false,
+    );
+    expect(
+      h.fetch.mock.calls.filter(([url]) => url === urls.finish),
+    ).toHaveLength(1);
+  });
+  it.each([
+    { version: 2, configuration: null },
+    null,
+    { version: 0, configuration: {} },
+    {
+      version: 1,
+      configuration: {
+        connectionId: id(90),
+        groupName: "Saved",
+        appOrigin: config.appOrigin,
+        provider: { ...config.provider, endpoint: "https://elsewhere.invalid" },
+      },
+    },
+  ])(
+    "never falls back after explicit disable or an invalid protected result (%#)",
+    async (value) => {
+      const h = setup((url) =>
+        url === urls.configuration ? reply(url, value) : undefined,
+      );
+      expect(await (await h.handler(request())).json()).toMatchObject({
+        state: "rejected",
+      });
+      expect(h.fetch.mock.calls.some(([url]) => url === urls.provider)).toBe(
+        false,
+      );
+      expect(
+        h.fetch.mock.calls.filter(([url]) => url === urls.finish),
+      ).toHaveLength(1);
+    },
+  );
+  it.each(["unready", "denied", "unavailable", "lost"])(
+    "does not send when protected configuration cannot be consumed (%s)",
+    async (failure) => {
+      const h = setup((url) => {
+        if (failure === "unready" && url === urls.ready)
+          return reply(url, false);
+        if (url !== urls.configuration) return undefined;
+        if (failure === "lost")
+          throw new Error("Synthetic protected read lost");
+        return reply(
+          url,
+          {
+            code: failure === "denied" ? "42501" : "55000",
+            message:
+              failure === "denied" ? "EB_DENIED" : "EB_SECRET_UNAVAILABLE",
+          },
+          failure === "denied" ? 403 : 500,
+        );
+      });
+      expect(await (await h.handler(request())).json()).toMatchObject({
+        state: "rejected",
+      });
+      expect(h.fetch.mock.calls.some(([url]) => url === urls.provider)).toBe(
+        false,
+      );
+      if (failure === "unready")
+        expect(
+          h.fetch.mock.calls.some(([url]) => url === urls.configuration),
+        ).toBe(false);
+    },
+  );
+  it("captures SMTP effects before selecting a saved provider on a later request", async () => {
+    const h = setup((url) =>
+      url === urls.configuration
+        ? reply(url, {
+            version: 1,
+            configuration: {
+              connectionId: config.connection.id,
+              groupName: config.connection.name,
+              appOrigin: config.appOrigin,
+              provider: {
+                provider: "smtp",
+                sender: config.provider.sender,
+                host: "mail.example.test",
+                port: 465,
+                security: "tls",
+                username: "synthetic-user",
+                password: "synthetic-password",
+                timeoutMs: 100,
+              },
+            },
+          })
+        : undefined,
+    );
+    const close = vi.fn(),
+      resolve = vi.fn(async () => [{ address: "8.8.8.8", family: 4 }]);
+    const createTransport = vi.fn(() => ({
+      sendMail: async () => ({
+        accepted: [body.recipient],
+        rejected: [],
+        response: "250 Synthetic accepted",
+      }),
+      close,
+    }));
+    const smtp = { resolve, createTransport },
+      handler = createInstanceInvitationEmailHandler(
+        { service },
+        { ...h.effects, smtp },
+      );
+    smtp.resolve = vi.fn(async () => []);
+    smtp.createTransport = vi.fn(() => {
+      throw new Error("Uncaptured replacement");
+    });
+    expect(await (await handler(request())).json()).toMatchObject({
+      state: "accepted",
+    });
+    expect(resolve).toHaveBeenCalledWith("mail.example.test");
+    expect(createTransport).toHaveBeenCalledTimes(1);
+    expect(close).toHaveBeenCalledTimes(1);
+    expect(smtp.resolve).not.toHaveBeenCalled();
+    expect(smtp.createTransport).not.toHaveBeenCalled();
   });
 });

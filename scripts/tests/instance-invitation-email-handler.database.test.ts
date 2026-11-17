@@ -3,6 +3,8 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { z } from "zod";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { createInstanceInvitationEmailHandler } from "../../packages/platform/src/server/instance-invitation-email-handler.js";
+import { createInstanceEmailConfigurationHandler } from "../../packages/platform/src/server/instance-email-configuration-handler.js";
+import { instanceEmailConfigurationIntent } from "../../packages/core/src/instance-email-configuration.js";
 import { instanceInvitationTokenDigest } from "../../packages/platform/src/instance-invitation-digest.js";
 import { instanceInvitationEmailReceiptSchema } from "../../packages/core/src/instance-invitation-email.js";
 import { createHostedInstanceInvitationEmail } from "../../packages/platform/src/hosted-instance-invitation-email.js";
@@ -45,6 +47,10 @@ const config = {
     timeoutMs: 10000,
   },
 };
+const safeLogging = `SET LOCAL log_statement='none'; SET LOCAL log_min_duration_statement=-1;
+  SET LOCAL log_min_duration_sample=-1; SET LOCAL log_transaction_sample_rate=0;
+  SET LOCAL log_parameter_max_length_on_error=0; SET LOCAL pgaudit.log='none';
+  SET LOCAL pgaudit.log_parameter='off'; SET LOCAL auto_explain.log_min_duration=-1;`;
 function reply(url: string, value: unknown, status = 200) {
   const response = Response.json(value, { status });
   Object.defineProperty(response, "url", { value: url });
@@ -60,6 +66,27 @@ function request(input: unknown = body) {
     body: JSON.stringify(input),
   });
 }
+function configurationRequest(input: unknown) {
+  return new Request(origin + "/functions/v1/instance-email-configuration", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      authorization: "Bearer synthetic.user.signature",
+    },
+    body: JSON.stringify(input),
+  });
+}
+const configure = {
+  command: "instance-email.configure",
+  requestId: id(2800),
+  expectedVersion: 0,
+  configuration: {
+    connectionId: config.connection.id,
+    groupName: "Saved group",
+    appOrigin: "https://saved.example.invalid",
+    provider: config.provider,
+  },
+};
 describe("invitation email handler with real reservation transactions", () => {
   let database: DisposableDatabase;
   beforeEach(async () => {
@@ -85,11 +112,14 @@ describe("invitation email handler with real reservation transactions", () => {
     );
   function setup(
     options: {
-      lose?: "reserve" | "finish";
+      lose?: "reserve" | "finish" | "configuration";
       outcome?: "accepted" | "rejected" | "unknown";
       actor?: number;
       beforeReserve?: () => Promise<void>;
       afterSend?: () => Promise<void>;
+      beforeUse?: () => Promise<void>;
+      deployment?: false;
+      providerKey?: string;
     } = {},
   ) {
     let sends = 0,
@@ -101,7 +131,7 @@ describe("invitation email handler with real reservation transactions", () => {
         sends++;
         messages.push(JSON.parse(String(init.body)));
         expect(new Headers(init.headers).get("Authorization")).toBe(
-          "Bearer re_synthetic",
+          "Bearer " + (options.providerKey ?? config.provider.apiKey),
         );
         await options.afterSend?.();
         if (options.outcome === "unknown")
@@ -123,22 +153,50 @@ describe("invitation email handler with real reservation transactions", () => {
           origin + "/rest/v1/rpc/fn_instance_invitation_email_finish",
           "fn_instance_invitation_email_finish",
         ],
+        [
+          origin + "/rest/v1/rpc/fn_secret_service_ready",
+          "fn_secret_service_ready",
+        ],
+        [
+          origin + "/rest/v1/rpc/fn_instance_email_configuration_use",
+          "fn_instance_email_configuration_use",
+        ],
+        [
+          origin + "/rest/v1/rpc/fn_instance_email_configuration_status",
+          "fn_instance_email_configuration_status",
+        ],
+        [
+          origin + "/rest/v1/rpc/fn_instance_email_configuration_read",
+          "fn_instance_email_configuration_read",
+        ],
+        [
+          origin + "/rest/v1/rpc/fn_instance_email_configuration_set",
+          "fn_instance_email_configuration_set",
+        ],
       ]).get(url);
       if (!name) throw new Error("Unexpected synthetic destination");
       if (name.endsWith("_reserve")) await options.beforeReserve?.();
+      if (name === "fn_instance_email_configuration_use")
+        await options.beforeUse?.();
+      const userRpc = [
+        "fn_instance_admission_identity",
+        "fn_instance_email_configuration_status",
+        "fn_instance_email_configuration_read",
+      ].includes(name);
       expect(new Headers(init.headers).get("apikey")).toBe(
-        name === "fn_instance_admission_identity"
-          ? service.publishableKey
-          : service.secretKey,
+        userRpc ? service.publishableKey : service.secretKey,
       );
-      const input = z
-        .strictObject({ request: z.unknown() })
-        .parse(JSON.parse(String(init.body))).request;
+      const input =
+        name === "fn_secret_service_ready"
+          ? undefined
+          : z
+              .strictObject({ request: z.unknown() })
+              .parse(JSON.parse(String(init.body))).request;
       const result = z.object({ status: z.number(), body: z.unknown() }).parse(
         JSON.parse(
           (
-            await database.sql(`\\set QUIET on\nBEGIN;${name === "fn_instance_admission_identity" ? claims(options.actor ?? 1) : "SET LOCAL ROLE service_role;"}
-      DO $gateway$ BEGIN BEGIN PERFORM set_config('synthetic.reply',jsonb_build_object('status',200,'body',public.${name}(${json(input)}))::text,true);
+            await database.sql(`\\set QUIET on\nBEGIN;${safeLogging}${userRpc ? claims(options.actor ?? 1) : "SET LOCAL ROLE service_role;"}
+      DO $gateway$ BEGIN BEGIN PERFORM set_config('synthetic.reply',jsonb_build_object('status',200,'body',public.${name}(${input === undefined ? "" : json(input)}))::text,true);
       EXCEPTION WHEN OTHERS THEN PERFORM set_config('synthetic.reply',jsonb_build_object('status',CASE WHEN SQLSTATE='42501' THEN 403 ELSE 400 END,'body',jsonb_build_object('code',SQLSTATE,'message',SQLERRM))::text,true);END;END $gateway$;
       SELECT current_setting('synthetic.reply');COMMIT;`)
           )
@@ -150,7 +208,9 @@ describe("invitation email handler with real reservation transactions", () => {
         !lost &&
         result.status === 200 &&
         ((name.endsWith("_reserve") && options.lose === "reserve") ||
-          (name.endsWith("_finish") && options.lose === "finish"))
+          (name.endsWith("_finish") && options.lose === "finish") ||
+          (name === "fn_instance_email_configuration_set" &&
+            options.lose === "configuration"))
       ) {
         lost = true;
         throw new Error("Synthetic lost committed response");
@@ -158,10 +218,17 @@ describe("invitation email handler with real reservation transactions", () => {
       return reply(url, result.body, result.status);
     };
     return {
-      handler: createInstanceInvitationEmailHandler(config, {
-        fetch,
-        now: Date.now,
-      }),
+      handler: createInstanceInvitationEmailHandler(
+        options.deployment === false ? { service } : config,
+        {
+          fetch,
+          now: Date.now,
+        },
+      ),
+      configurationHandler: createInstanceEmailConfigurationHandler(
+        options.deployment === false ? { service } : config,
+        { fetch, now: Date.now },
+      ),
       sends: () => sends,
       messages,
     };
@@ -457,5 +524,174 @@ describe("invitation email handler with real reservation transactions", () => {
     const h = setup({ actor: 4 });
     expect((await h.handler(request())).status).toBe(403);
     expect(h.sends()).toBe(0);
+  });
+  it("configures a service-only instance and uses its saved sender and message context", async () => {
+    const h = setup({ deployment: false, providerKey: "re_saved" });
+    const initial = await h.configurationHandler(
+      configurationRequest({ command: "instance-email.status" }),
+    );
+    expect(await initial.json()).toMatchObject({
+      version: 0,
+      source: "none",
+      configuration: null,
+    });
+    const command = {
+      ...configure,
+      configuration: {
+        ...configure.configuration,
+        provider: {
+          ...config.provider,
+          sender: "saved@example.test",
+          apiKey: "re_saved",
+        },
+      },
+    };
+    const configured = await h.configurationHandler(
+      configurationRequest(command),
+    );
+    expect(configured.status).toBe(200);
+    const saved = await configured.json();
+    expect(saved).toMatchObject({
+      version: 1,
+      configuration: {
+        groupName: "Saved group",
+        provider: { sender: "saved@example.test" },
+      },
+    });
+    expect(JSON.stringify(saved)).not.toContain("re_saved");
+    const sent = await h.handler(request());
+    expect(sent.status).toBe(200);
+    expect(await sent.json()).toMatchObject({ state: "accepted" });
+    expect(h.sends()).toBe(1);
+    expect(h.messages[0]).toMatchObject({ from: "saved@example.test" });
+    expect(JSON.stringify(h.messages[0])).toContain(
+      "https://saved.example.invalid/#join=",
+    );
+    expect(
+      await query(
+        "(SELECT count(*) FROM eb_private.instance_email_configuration_receipts)",
+      ),
+    ).toBe(1);
+  });
+  it("keeps explicit disable authoritative over deployment fallback and permits fresh reconfiguration", async () => {
+    const h = setup(),
+      disable = {
+        command: "instance-email.disable",
+        requestId: id(2801),
+        expectedVersion: 0,
+      };
+    expect(
+      (await h.configurationHandler(configurationRequest(disable))).status,
+    ).toBe(200);
+    const disabled = await h.configurationHandler(
+      configurationRequest({ command: "instance-email.status" }),
+    );
+    expect(await disabled.json()).toMatchObject({
+      version: 1,
+      source: "instance",
+      configuration: null,
+    });
+    const refused = await h.handler(request());
+    expect(await refused.json()).toMatchObject({ state: "rejected" });
+    expect(h.sends()).toBe(0);
+    expect(await (await h.handler(request())).json()).toMatchObject({
+      state: "rejected",
+    });
+    expect(h.sends()).toBe(0);
+    expect(
+      (
+        await h.configurationHandler(
+          configurationRequest({ ...configure, expectedVersion: 1 }),
+        )
+      ).status,
+    ).toBe(200);
+    const original = await h.configurationHandler(
+      configurationRequest({ command: "instance-email.read", intent: disable }),
+    );
+    expect(await original.json()).toMatchObject({
+      version: 1,
+      configuration: null,
+    });
+    expect(
+      await (
+        await h.configurationHandler(
+          configurationRequest({ command: "instance-email.status" }),
+        )
+      ).json(),
+    ).toMatchObject({
+      version: 2,
+      source: "instance",
+      configuration: { groupName: "Saved group" },
+    });
+    expect(
+      await (await h.handler(request({ ...body, requestId: id(2802) }))).json(),
+    ).toMatchObject({ state: "accepted" });
+    expect(h.sends()).toBe(1);
+  });
+  it("recovers a committed configuration with a lost response without another secret write", async () => {
+    const h = setup({ lose: "configuration", deployment: false });
+    const first = await h.configurationHandler(configurationRequest(configure));
+    expect(first.status).toBe(503);
+    expect(await first.json()).toMatchObject({
+      code: "transport_outcome_unknown",
+    });
+    const original = await h.configurationHandler(
+      configurationRequest({
+        command: "instance-email.read",
+        intent: instanceEmailConfigurationIntent(configure),
+      }),
+    );
+    expect(original.status).toBe(200);
+    expect(await original.json()).toMatchObject({
+      version: 1,
+      requestId: configure.requestId,
+    });
+    expect(
+      await query(
+        "(SELECT count(*) FROM eb_private.instance_email_configuration_receipts)",
+      ),
+    ).toBe(1);
+    expect(await query("(SELECT count(*) FROM vault.secrets)")).toBe(1);
+    expect(await (await h.handler(request())).json()).toMatchObject({
+      state: "accepted",
+    });
+    expect(h.sends()).toBe(1);
+  });
+  it("rejects another administrator's stale reviewed version through the real configuration handler", async () => {
+    const first = setup(),
+      second = setup({ actor: 5 });
+    expect(
+      (await first.configurationHandler(configurationRequest(configure)))
+        .status,
+    ).toBe(200);
+    const stale = await second.configurationHandler(
+      configurationRequest({ ...configure, requestId: id(2803) }),
+    );
+    expect(stale.status).toBe(409);
+    expect(await stale.json()).toMatchObject({ code: "version_conflict" });
+    expect(
+      await query("(SELECT version FROM eb_private.instance_email_settings)"),
+    ).toBe(1);
+    expect(
+      await query(
+        "(SELECT count(*) FROM eb_private.instance_email_configuration_receipts)",
+      ),
+    ).toBe(1);
+  });
+  it("sends nothing when administrator authority disappears between reservation and protected use", async () => {
+    const h = setup({
+      beforeUse: async () => {
+        await database.sql(
+          `UPDATE public.instance_members SET role='member' WHERE user_id='${id(1)}';`,
+        );
+      },
+    });
+    const response = await h.handler(request());
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ state: "rejected" });
+    expect(h.sends()).toBe(0);
+    expect(
+      await query("(SELECT state FROM eb_private.instance_invitation_emails)"),
+    ).toBe("rejected");
   });
 });

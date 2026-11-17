@@ -356,3 +356,43 @@ it("rejects impossible and secret-bearing receipts including unsafe version tran
     ),
   ).toBe(true);
 });
+
+it("separates frozen status and original reads from transient writes", async () => {
+  const {
+    parseInstanceEmailConfigurationOperation: parse,
+    parseInstanceEmailConfigurationIntent: original,
+  } = await import("../src/instance-email-configuration.js");
+  expect(parse(command)).toEqual(
+    parseInstanceEmailConfigurationRequest(command),
+  );
+  expect(parse(disabled)).toEqual(disabled);
+  const status = parse({ command: "instance-email.status" });
+  expect(status).toEqual({ command: "instance-email.status" });
+  expect(Object.isFrozen(status)).toBe(true);
+  const read = parse({ command: "instance-email.read", intent });
+  expect(read).toEqual({ command: "instance-email.read", intent });
+  expect(Object.isFrozen(read)).toBe(true);
+  if (
+    read.command !== "instance-email.read" ||
+    read.intent.command !== "instance-email.configure"
+  )
+    throw new Error("Expected public read");
+  for (const value of [
+    read.intent,
+    read.intent.configuration,
+    read.intent.configuration.provider,
+  ])
+    expect(Object.isFrozen(value)).toBe(true);
+  expect(read.intent.configuration).not.toBe(intent.configuration);
+  expect(original(disabled)).toEqual(disabled);
+  expect(Object.isFrozen(original(disabled))).toBe(true);
+  for (const bad of [
+    null,
+    { command: "instance-email.status", actorId: id(4) },
+    { command: "instance-email.read", intent: command },
+    { command: "instance-email.read" },
+    { command: "instance-email.send" },
+  ])
+    expect(() => parse(bad)).toThrow("invalid_input");
+  expect(() => original(command)).toThrow("invalid_input");
+});

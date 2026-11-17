@@ -169,11 +169,15 @@ export function createHostedServiceExchange(
           return { status: response.status, body: undefined };
         if (plan.format === "bytes")
           return { status: response.status, body: bytes };
-        const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
-        return {
-          status: response.status,
-          body: plan.format === "text" ? text : JSON.parse(text),
-        };
+        try {
+          const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+          return {
+            status: response.status,
+            body: plan.format === "text" ? text : JSON.parse(text),
+          };
+        } finally {
+          bytes.fill(0);
+        }
       } catch {
         throw new DomainError("transport_outcome_unknown");
       } finally {

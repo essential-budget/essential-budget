@@ -320,3 +320,30 @@ describe("protected admission exchange modes", () => {
     ).toThrow("invalid_input");
   });
 });
+
+it("bounds protected configuration JSON separately for valid maximum-length Unicode credentials", () => {
+  expect(
+    serviceResponsePlan(
+      { kind: "configuration-database" },
+      200,
+      "application/json",
+    ),
+  ).toEqual({ maximum: 32768, format: "json" });
+  expect(
+    serviceResponsePlan(
+      { kind: "configuration-database" },
+      403,
+      "application/json",
+    ),
+  ).toEqual({ maximum: 32768, format: "json" });
+  expect(() =>
+    serviceResponsePlan(
+      { kind: "configuration-database" },
+      302,
+      "application/json",
+    ),
+  ).toThrow("transport_outcome_unknown");
+  expect(() =>
+    serviceResponsePlan({ kind: "configuration-database" }, 200, "text/html"),
+  ).toThrow("invalid_input");
+});

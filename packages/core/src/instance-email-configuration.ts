@@ -76,6 +76,18 @@ export type InstanceEmailConfigurationIntent = z.infer<
   typeof instanceEmailConfigurationIntentSchema
 >;
 
+export const instanceEmailConfigurationOperationSchema = z.union([
+  instanceEmailConfigurationRequestSchema,
+  z.strictObject({ command: z.literal("instance-email.status") }),
+  z.strictObject({
+    command: z.literal("instance-email.read"),
+    intent: instanceEmailConfigurationIntentSchema,
+  }),
+]);
+export type InstanceEmailConfigurationOperation = z.infer<
+  typeof instanceEmailConfigurationOperationSchema
+>;
+
 export const instanceEmailConfigurationStatusSchema = z
   .strictObject({
     actorId: uuidSchema,
@@ -148,6 +160,35 @@ export function instanceEmailConfigurationIntent(
       provider: emailProviderSettings(request.configuration.provider),
     }),
   });
+}
+
+/** Reads never accept transient credentials or reconstruct a write. */
+export function parseInstanceEmailConfigurationIntent(input: unknown) {
+  const parsed = instanceEmailConfigurationIntentSchema.safeParse(input);
+  if (!parsed.success) throw new DomainError("invalid_input");
+  const intent = parsed.data;
+  if (intent.command === "instance-email.disable") return Object.freeze(intent);
+  return Object.freeze({
+    ...intent,
+    configuration: Object.freeze({
+      ...intent.configuration,
+      provider: Object.freeze(intent.configuration.provider),
+    }),
+  });
+}
+
+export function parseInstanceEmailConfigurationOperation(input: unknown) {
+  const parsed = instanceEmailConfigurationOperationSchema.safeParse(input);
+  if (!parsed.success) throw new DomainError("invalid_input");
+  const operation = parsed.data;
+  if (operation.command === "instance-email.status")
+    return Object.freeze(operation);
+  if (operation.command === "instance-email.read")
+    return Object.freeze({
+      command: operation.command,
+      intent: parseInstanceEmailConfigurationIntent(operation.intent),
+    });
+  return parseInstanceEmailConfigurationRequest(operation);
 }
 
 /** A matching historical receipt never establishes the currently active configuration. */

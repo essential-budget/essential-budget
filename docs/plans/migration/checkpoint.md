@@ -1,5 +1,38 @@
 # Migration session checkpoint
 
+## 07.1 configuration handler and delivery selection verified; client ownership next (2026-11-16)
+
+Based on `67a44fc0`, branch `feature/schedule-timing`. The
+[handler evidence](evidence/07.1-instance-email-configuration-handler.md) binds authenticated current
+administration, preflight before credential transport, strict original correlation, bounded 32 KiB
+configuration exchanges and saved-settings selection after the existing invitation reservation.
+Service-only runtime works; positive-version disable never falls back. No endpoint is deployed.
+
+All 24 composed SQL cases, 5,251 units/330 files, 356 pure sources at per-file four-metric 100%
+(9,904/8,420/2,515/9,008), 3,831 platform cases/227 files, 307 components/37 files, 24 native browser
+email journeys, fourteen uncached static/build tasks, twenty mutation smoke journeys and 69 artifacts
+pass. Inventory 2,307; frontend 0.0.152, hosted 0202, local 0188, backup content 3. D1993-D1996 resolve;
+D1914/D1971/D1989 remain open, next unused D1997. Logs/bindings:
+`.local/instance-email-configuration-handler/`. Managed services, the broader unchanged SQL graph,
+invitation issue/join-only browser journeys, deployment and desktop were not rerun.
+
+**Exact next action:** implement authenticated configuration transport, public-only durable recovery
+and scoped state. Inspected boundaries and untested drafts are in
+`.local/instance-email-configuration-client/`; read `next.md` before applying them. Add sanitized frozen
+public parsers, strict recovery records and immutable original/receipt journal keys. Keep project,
+instance and actor ownership with selected Auth session lifetime. Persist public intent before a
+transient write; never retain credentials or their digest. Reused uncertain IDs cannot accept new
+credentials. Original recovery only reads; an absent result is not proof that earlier work cannot
+commit. Require a fresh explicit reviewed request for re-entry, with SQL version ordering preserved.
+
+Current status, including optional deployment source, comes through the protected endpoint and stays
+separate from historical receipts. Clear stale current state on failed reads/role loss, fence late
+responses after close/sign-out/switch, and keep storage/transport/refusal errors distinct. Use the
+existing mutation pipeline and read batches with guaranteed cleanup. Then compose lazy current-admin
+ownership and retained English/Spanish controls using StandardModalLayout. Revisit D1989 when changing
+the email panel lifecycle. Continue through verified slices and local commits; website/PWA keeps
+priority. Managed validation, native provisioning, GCP and desktop remain nonblocking.
+
 ## 07.1 protected email configuration verified; handler/runtime next (2026-11-16)
 
 Based on `160078e6`, branch `feature/schedule-timing`. The

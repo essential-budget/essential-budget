@@ -26,10 +26,12 @@ import {
   admissionDatabaseFailure,
   admissionFailure,
 } from "./instance-admission-policy.js";
+import { invitationEmailCompletedReceipt } from "./instance-invitation-email-policy.js";
 import {
-  invitationEmailConfiguration,
-  invitationEmailCompletedReceipt,
-} from "./instance-invitation-email-policy.js";
+  emailRuntimeConfiguration,
+  emailConfigurationUseRequest,
+  emailConfigurationForDelivery,
+} from "./instance-email-configuration-policy.js";
 import { createResendEmailProvider } from "./email-resend.js";
 import {
   createSmtpEmailProvider,
@@ -48,16 +50,20 @@ export function createInstanceInvitationEmailHandler(
   input: unknown,
   effects: HostedServiceHttpEffects & { smtp?: SmtpEmailEffects },
 ) {
-  const configuration = invitationEmailConfiguration(input),
+  const configuration = emailRuntimeConfiguration(input),
     origin = hostedFileOrigin(configuration.service.projectReference);
   const captured = {
     fetch: effects.fetch.bind(effects),
     now: effects.now.bind(effects),
   };
-  const provider =
-    configuration.provider.provider === "resend"
-      ? createResendEmailProvider(configuration.provider, captured)
-      : createSmtpEmailProvider(configuration.provider, effects.smtp);
+  const smtpEffects = effects.smtp;
+  const smtp =
+    smtpEffects === undefined
+      ? undefined
+      : {
+          resolve: smtpEffects.resolve.bind(smtpEffects),
+          createTransport: smtpEffects.createTransport.bind(smtpEffects),
+        };
   return async (request: Request): Promise<Response> => {
     const controller = new AbortController(),
       abort = () => controller.abort();
@@ -142,9 +148,37 @@ export function createInstanceInvitationEmailHandler(
       let outcome: EmailOutcome = "rejected",
         started = false;
       try {
+        const ready = await exchange.send({
+          url: origin + "/rest/v1/rpc/fn_secret_service_ready",
+          method: "POST",
+          body: "{}",
+          contentType: "application/json",
+          response: { kind: "configuration-database" },
+        });
+        if (ready.status !== 200 || ready.body !== true)
+          throw new DomainError("capability_unavailable");
+        const settings = await exchange.send({
+          url: origin + "/rest/v1/rpc/fn_instance_email_configuration_use",
+          method: "POST",
+          body: JSON.stringify({
+            request: emailConfigurationUseRequest(command, attempt.data),
+          }),
+          contentType: "application/json",
+          response: { kind: "configuration-database" },
+        });
+        if (settings.status !== 200)
+          throw admissionDatabaseFailure(settings.status, settings.body);
+        const selected = emailConfigurationForDelivery(
+          settings.body,
+          configuration,
+        );
+        const provider =
+          selected.provider.provider === "resend"
+            ? createResendEmailProvider(selected.provider, captured)
+            : createSmtpEmailProvider(selected.provider, smtp);
         const message = instanceInvitationEmailMessage(descriptor, {
-          connection: configuration.connection,
-          appOrigin: configuration.appOrigin,
+          connection: selected.connection,
+          appOrigin: selected.appOrigin,
           invitation: attempt.data.invitation,
           now: new Date(captured.now()).toISOString(),
         });

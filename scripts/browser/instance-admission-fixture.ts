@@ -5,10 +5,7 @@ import { z } from "zod";
 import type { Page } from "@playwright/test";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { createInstanceAdmissionHandler } from "../../packages/platform/src/server/instance-admission-handler.js";
-import {
-  createInstanceInvitationEmailHandler,
-  unavailableInstanceInvitationEmailHandler,
-} from "../../packages/platform/src/server/instance-invitation-email-handler.js";
+import { createInstanceInvitationEmailHandler } from "../../packages/platform/src/server/instance-invitation-email-handler.js";
 import {
   parseInstanceInvitationEmailRequest,
   instanceInvitationEmailReceiptSchema,
@@ -173,11 +170,21 @@ export async function createAdmissionBrowserFixture() {
       "fn_instance_admission_identity",
       "fn_instance_invitation_email_reserve",
       "fn_instance_invitation_email_finish",
+      "fn_secret_service_ready",
+      "fn_instance_email_configuration_use",
     ]);
     assert.ok(allowed.has(name));
-    const args = name === "fn_session_bootstrap" ? "" : json(value);
+    const args = ["fn_session_bootstrap", "fn_secret_service_ready"].includes(
+      name,
+    )
+      ? ""
+      : json(value);
     return z.strictObject({ status: z.number(), body: z.unknown() }).parse(
       await query(`BEGIN;
+      SET LOCAL log_statement='none'; SET LOCAL log_min_duration_statement=-1;
+      SET LOCAL log_min_duration_sample=-1; SET LOCAL log_transaction_sample_rate=0;
+      SET LOCAL log_parameter_max_length_on_error=0; SET LOCAL pgaudit.log='none';
+      SET LOCAL pgaudit.log_parameter='off'; SET LOCAL auto_explain.log_min_duration=-1;
       ${actor ? claims(actor) : "SET LOCAL ROLE service_role;"}
       DO $capture$ BEGIN BEGIN PERFORM set_config('synthetic.reply',jsonb_build_object('status',200,'body',public.${name}(${args}))::text,true);
       EXCEPTION WHEN OTHERS THEN PERFORM set_config('synthetic.reply',jsonb_build_object('status',CASE WHEN SQLSTATE='42501' THEN 403 ELSE 400 END,'body',jsonb_build_object('code',SQLSTATE,'message',SQLERRM))::text,true);END;END $capture$;
@@ -253,90 +260,101 @@ export async function createAdmissionBrowserFixture() {
       }
     },
   });
-  const emailHandler = createInstanceInvitationEmailHandler(
-    {
-      service: config,
-      connection: browserConnection,
-      appOrigin: "https://budget.example.test",
-      provider: {
-        provider: "resend",
-        sender: "sender@example.test",
-        apiKey: "re_synthetic",
-        timeoutMs: 10000,
-      },
+  const emailConfiguration = {
+    service: config,
+    connection: browserConnection,
+    appOrigin: "https://budget.example.test",
+    provider: {
+      provider: "resend",
+      sender: "sender@example.test",
+      apiKey: "re_synthetic",
+      timeoutMs: 10000,
     },
-    {
-      now: Date.now,
-      async fetch(url, init) {
-        let deliberateFailure = false;
-        try {
-          assert.equal(init.redirect, "error");
-          if (url === "https://api.resend.com/emails") {
-            assert.equal(
-              new Headers(init.headers).get("Authorization"),
-              "Bearer re_synthetic",
-            );
-            emailCalls++;
-            emailMessages.push(JSON.parse(String(init.body)));
-            const held = emailHold;
-            if (held) {
-              held.entered();
-              await held.waiting;
-              if (emailHold === held) emailHold = null;
-            }
-            if (emailOutcome === "unknown") {
-              deliberateFailure = true;
-              throw new Error("Synthetic lost provider response");
-            }
-            return emailOutcome === "rejected"
-              ? response(
-                  url,
-                  { name: "validation_error", message: "Synthetic rejection" },
-                  400,
-                )
-              : response(url, { id: randomUUID() });
-          }
-          assert.equal(new URL(url).origin, browserOrigin);
-          const name = new URL(url).pathname.split("/").at(-1)!;
-          assert.ok(
-            [
-              "fn_instance_admission_identity",
-              "fn_instance_invitation_email_reserve",
-              "fn_instance_invitation_email_finish",
-            ].includes(name),
-          );
-          const headers = new Headers(init.headers),
-            personal = name === "fn_instance_admission_identity";
+  };
+  const emailEffects = {
+    now: Date.now,
+    async fetch(url: string, init: RequestInit) {
+      let deliberateFailure = false;
+      try {
+        assert.equal(init.redirect, "error");
+        if (url === "https://api.resend.com/emails") {
           assert.equal(
-            headers.get("apikey"),
-            personal ? config.publishableKey : config.secretKey,
+            new Headers(init.headers).get("Authorization"),
+            "Bearer re_synthetic",
           );
-          if (!personal) assert.equal(headers.get("authorization"), null);
-          const input = z
-            .strictObject({ request: z.unknown() })
-            .parse(JSON.parse(String(init.body))).request;
-          const result = await rpc(
-            name,
-            input,
-            personal ? identity(headers) : null,
-          );
-          if (
-            result.status === 200 &&
-            ((emailLoss === "reserve" && name.endsWith("_reserve")) ||
-              (emailLoss === "finish" && name.endsWith("_finish")))
-          ) {
-            emailLoss = null;
-            deliberateFailure = true;
-            throw new Error("Synthetic lost email transaction response");
+          emailCalls++;
+          emailMessages.push(JSON.parse(String(init.body)));
+          const held = emailHold;
+          if (held) {
+            held.entered();
+            await held.waiting;
+            if (emailHold === held) emailHold = null;
           }
-          return response(url, result.body, result.status);
-        } catch (error) {
-          if (!deliberateFailure)
-            failures.push(error instanceof Error ? error.stack : error);
-          throw error;
+          if (emailOutcome === "unknown") {
+            deliberateFailure = true;
+            throw new Error("Synthetic lost provider response");
+          }
+          return emailOutcome === "rejected"
+            ? response(
+                url,
+                { name: "validation_error", message: "Synthetic rejection" },
+                400,
+              )
+            : response(url, { id: randomUUID() });
         }
-      },
+        assert.equal(new URL(url).origin, browserOrigin);
+        const name = new URL(url).pathname.split("/").at(-1)!;
+        assert.ok(
+          [
+            "fn_instance_admission_identity",
+            "fn_instance_invitation_email_reserve",
+            "fn_instance_invitation_email_finish",
+            "fn_secret_service_ready",
+            "fn_instance_email_configuration_use",
+          ].includes(name),
+        );
+        const headers = new Headers(init.headers),
+          personal = name === "fn_instance_admission_identity";
+        assert.equal(
+          headers.get("apikey"),
+          personal ? config.publishableKey : config.secretKey,
+        );
+        if (!personal) assert.equal(headers.get("authorization"), null);
+        const input =
+          name === "fn_secret_service_ready"
+            ? undefined
+            : z
+                .strictObject({ request: z.unknown() })
+                .parse(JSON.parse(String(init.body))).request;
+        const result = await rpc(
+          name,
+          input,
+          personal ? identity(headers) : null,
+        );
+        if (
+          result.status === 200 &&
+          ((emailLoss === "reserve" && name.endsWith("_reserve")) ||
+            (emailLoss === "finish" && name.endsWith("_finish")))
+        ) {
+          emailLoss = null;
+          deliberateFailure = true;
+          throw new Error("Synthetic lost email transaction response");
+        }
+        return response(url, result.body, result.status);
+      } catch (error) {
+        if (!deliberateFailure)
+          failures.push(error instanceof Error ? error.stack : error);
+        throw error;
+      }
     },
+  };
+  const emailHandler = createInstanceInvitationEmailHandler(
+    emailConfiguration,
+    emailEffects,
+  );
+  const unconfiguredEmailHandler = createInstanceInvitationEmailHandler(
+    { service: config },
+    emailEffects,
   );
   return {
     emailRequests,
@@ -457,8 +475,6 @@ export async function createAdmissionBrowserFixture() {
             emailRequests.push(
               parseInstanceInvitationEmailRequest(await request.clone().json()),
             );
-            if (!emailConfigured)
-              return unavailableInstanceInvitationEmailHandler(request);
             if (emailLoss === "before") {
               emailLoss = null;
               return response(
@@ -467,7 +483,9 @@ export async function createAdmissionBrowserFixture() {
                 503,
               );
             }
-            const pending = emailHandler(request);
+            const pending = (
+              emailConfigured ? emailHandler : unconfiguredEmailHandler
+            )(request);
             activeEmail.add(pending);
             try {
               const result = await pending,

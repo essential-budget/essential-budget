@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [configuration handler and delivery selection](evidence/07.1-instance-email-configuration-handler.md)
+now expose protected configuration/status/original operations and consume saved settings through the
+existing invitation reservation. Service environment alone works; explicit disable prevents legacy
+fallback. All **24 composed SQL cases**, **5,251 units/330 files**, **3,831 platform cases/227 files**,
+**307 components/37 files**, **24 Chromium/WebKit email journeys**, fourteen uncached static/build
+tasks, twenty mutation smoke journeys and **69 artifacts** pass. All **356 pure sources** meet
+per-file four-metric 100%. Inventory **2,307**; versions **0.0.152 / 0202 / 0188**, backup content 3.
+D1993-D1996 resolve with original diagnostics retained; D1989 remains assigned to the email panel.
+Authenticated client ownership, public-only recovery and guided controls are next. No hosted
+deployment or whole acceptance row advances. Continue website/PWA implementation immediately.
+
 The [protected email configuration transaction](evidence/07.1-instance-email-configuration-sql.md)
 now stores instance-owned provider settings through Vault, preserves versioned disable and exact
 original results, and restricts credential use to an existing invitation reservation. All **297 SQL

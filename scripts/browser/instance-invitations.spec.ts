@@ -783,12 +783,14 @@ test("copying stays available when email delivery is not configured", async ({
   await emailForm(page);
   await confirmEmail(page);
   await expect.poll(() => state!.emailRequests.length).toBe(1);
+  await expect(modal(page)).toHaveCount(0);
   await expect(
-    modal(page).getByRole("button", { name: labels.close, exact: true }),
-  ).toBeEnabled();
-  await modal(page)
-    .getByRole("button", { name: labels.close, exact: true })
-    .click();
+    page.getByText(labels.groupInvitationEmailRejected, { exact: true }),
+  ).toBeVisible();
+  expect(state!.emailResults.at(-1)).toMatchObject({
+    status: 200,
+    body: { state: "rejected" },
+  });
   const link = await copiedLink(page);
   expect(parseHostedInvitationLink(link).connection).toEqual(
     admissionConnection,

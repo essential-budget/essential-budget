@@ -21,6 +21,7 @@ for (const name of [
   "restore-image",
   "instance-admission",
   "instance-invitation-email",
+  "instance-email-configuration",
   "instance-member-reset",
   "instance-owner-recovery",
 ]) {

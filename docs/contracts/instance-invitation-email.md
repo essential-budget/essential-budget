@@ -6,7 +6,7 @@ Mounted English/Spanish send consent and original-result recovery are also local
 Guided email configuration and managed delivery remain pending. Copied invitations remain usable without email.
 
 The [guided configuration contracts](instance-email-configuration.md) now define shared provider
-validation, versioned administration choices and credential-free original recovery. Protected SQL storage is verified locally; runtime selection and mounted setup remain pending.
+validation, versioned administration choices and credential-free original recovery. Protected SQL and saved-settings runtime selection are verified locally; browser ownership and mounted setup remain pending.
 
 ## Request and recovery
 
