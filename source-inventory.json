@@ -9370,5 +9370,33 @@
   "packages/platform/tests/provisioning-project-coordinator.integration.test.ts": {
     "kind": "test",
     "reason": "Composed creation and recovery with real Management policies, durable-claim boundary, failures and retirement."
+  },
+  "packages/core/src/database-migrations.ts": {
+    "kind": "pure",
+    "reason": "Shared build-owned migration identity, selection and exact remote ledger reconciliation."
+  },
+  "packages/core/tests/database-migrations.unit.test.ts": {
+    "kind": "test",
+    "reason": "Portable migration selection and committed-prefix reconciliation controls."
+  },
+  "packages/platform/src/provisioning-migration-policy.ts": {
+    "kind": "pure",
+    "reason": "Fixed read-only Management SQL descriptors and strict application ledger projections."
+  },
+  "packages/platform/src/provisioning-migration-reader.ts": {
+    "kind": "effect",
+    "reason": "Bounded transient Management reads of migration catalog and exact committed ledger."
+  },
+  "packages/platform/tests/provisioning-migration-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Fixed read-only SQL and malformed catalog/ledger response controls."
+  },
+  "scripts/tests/provisioning-migrations.database.test.ts": {
+    "kind": "test",
+    "reason": "Composed Management reader against real disposable PostgreSQL with exact committed history and retained failure evidence."
+  },
+  "packages/platform/tests/provisioning-migration-reader.integration.test.ts": {
+    "kind": "test",
+    "reason": "Composed transient migration-reader lifetime, immutable build capture and refusal controls."
   }
 }

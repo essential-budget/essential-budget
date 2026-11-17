@@ -1,8 +1,9 @@
 # Hosted provisioning
 
 Status: 07.2 portable project intent, recovery and discovery verified locally.
-Management reads, atomic public setup storage and creation/recovery coordination
-are verified locally. Creation ownership, migrations, complete function deployment,
+Management reads, atomic public setup storage, creation/recovery coordination and
+read-only migration reconciliation are verified locally. Creation ownership, migration
+application, complete function deployment,
 service configuration and first-owner coordination remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
@@ -63,6 +64,33 @@ Merging progress preserves an observed original through stale prepared/dispatche
 records. Conflicting setup intent or project identity is refused. A known project
 cannot silently become another reference or creation identity. Historical progress
 is not evidence of current access, project health or completed setup.
+
+## Read-only migration reconciliation
+
+`packages/core/src/database-migrations.ts` owns the shared manifest, migration identity,
+ordering and target selection used by both root migration tooling and platform reads.
+The extraction preserves generated transaction text byte-for-byte for both local and
+hosted manifests. Root tooling retains its existing hash verification and guarded SQL
+transaction. No migration file, checksum, backup requirement or transaction guard changes.
+
+`createProvisioningMigrationReader` reads only the selected project's application catalog
+and ledger. Both requests use fixed SQL with read_only enabled and server timeout disabling
+turned off. The caller cannot supply SQL or an alternate endpoint. One transient credential
+and one deadline cover the complete read. Returned errors retain the shared sanitized boundary.
+
+Both ledger tables absent yield an uninitialized observation. Partial presence, an unsupported
+database major, missing/duplicate installation row, wrong mode or malformed response is refused.
+An existing ledger must exactly match a contiguous prefix of the selected build: ID, ordinal,
+scope and checksum. Unknown history, gaps, reordering or modified checksums cannot become a
+pending migration plan. Results contain only build-owned pending entries and the observed count.
+
+These reads do not establish empty data, creation ownership, a fresh backup or permission to
+apply changes. Catalog and ledger requests are separate service observations. The eventual
+write transaction must recheck authoritative history, ownership and backup requirements under
+its lock. The reader does not invoke migration submission or modify database state. Current
+Management database query remains a Beta contract; see the
+[query reference](https://supabase.com/docs/reference/api/v1-run-a-query). Local PostgreSQL and
+HTTP fixtures do not substitute for current managed-service acceptance.
 
 ## Discovery and target verification
 

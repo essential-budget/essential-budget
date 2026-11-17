@@ -1190,3 +1190,8 @@ export {
   createProvisioningProjectCoordinator,
   type ProvisioningProjectCoordinator,
 } from "./provisioning-project-coordinator.js";
+
+export {
+  createProvisioningMigrationReader,
+  type ProvisioningMigrationReader,
+} from "./provisioning-migration-reader.js";

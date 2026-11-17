@@ -1,5 +1,42 @@
 # Migration session checkpoint
 
+## 07.2 migration reconciliation verified; remote ownership and submission next (2026-11-16)
+
+Based on `4d98fd2e`, branch `feature/schedule-timing`. The
+[migration reader evidence](evidence/07.2-provisioning-migration-reader.md) binds shared core
+manifest/selection policy, fixed read-only Management queries and exact committed-prefix checks.
+Both complete local/hosted transaction strings remain byte-identical to the previous generator.
+An absent ledger is only an observation, not proof of empty data or permission to initialize.
+
+All 5,484 units/338 files, 366 pure sources at per-file four-metric 100%
+(10,199/8,644/2,573/9,271), ten actual PostgreSQL cases/two files, 3,983 platform cases/234 files,
+fourteen uncached static/build tasks, Edge build, twenty mutation smoke journeys and 69 artifact
+checks pass. Inventory 2,350. Frontend 0.0.153, hosted 0202, local 0188 and backup content 3
+unchanged. D2013-D2014 resolve with original logs retained. Evidence and bindings:
+`.local/provisioning-migrations/`. Next unused **D2015**.
+
+**Exact next action:** implement independent remote setup ownership before privileged bootstrap,
+then build-owned migration submission and original-result reconciliation. Keep candidate name,
+local claim, healthy services and absent ledger separate from ownership. Current creation API
+supports initial `db_sql` up to 1 KiB; this field remains unimplemented and unmeasured here.
+The generic Management query endpoint supports parameters and read_only. A protected remote
+setup claim must survive another authorized computer, prevent conflicting runs/builds, and
+retain existing data. No new permanent application server or credential proxy is authorized.
+
+Reuse `packages/core/src/database-migrations.ts` for manifest/selection and ledger matching.
+Root `scripts/policy/migrations.ts` retains hashing and guarded transaction generation through
+the established tooling source seam. The new platform reader inspects catalog and ledger via
+fixed SQL, read_only=true and disable_statement_timeout=false. Its two reads are observations;
+future writes must recheck authoritative state under a lock. Never interpret a provider migration
+Idempotency-Key as suppression of SQL replay. Existing data requires a fresh verified backup.
+
+Then continue complete function deployment/version activation, service settings/Vault and
+deliberate first-owner initialization. Native credential retention remains deferred. D600/D1833
+remain explicit and do not prevent independent website implementation. No hosted mutation, paid
+usage, production deployment or new browser acceptance was performed for this dependency.
+R1/R33 and full Phase 07 remain open. Report phase starts/completions separately from these
+verified increments and continue immediately through the website/PWA track.
+
 ## 07.2 reviewed creation verified; remote ownership and migrations next (2026-11-16)
 
 Based on `16c3c58e`, branch `feature/schedule-timing`. The

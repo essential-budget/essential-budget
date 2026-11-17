@@ -1,43 +1,15 @@
 import { createHash } from "node:crypto";
-import { z } from "zod";
-
-const migrationSchema = z.strictObject({
-  id: z.string().regex(/^\d{4}_[a-z][a-z0-9_]+$/),
-  scope: z.enum(["shared", "hosted"]),
-  file: z.string().regex(/^supabase\/migrations\/\d{4}_[a-z][a-z0-9_]+\.sql$/),
-  sha256: z.string().regex(/^[a-f0-9]{64}$/),
-});
-export const migrationManifestSchema = z.strictObject({
-  format: z.literal(1),
-  postgresMajor: z.literal(17),
-  migrations: z.array(migrationSchema).min(1),
-});
-export type Migration = z.infer<typeof migrationSchema>;
-const migrationTargetSchema = z.enum(["local", "hosted"]);
-type MigrationTarget = z.infer<typeof migrationTargetSchema>;
-
-export function selectMigrations(
-  input: unknown,
-  target: MigrationTarget,
-): Migration[] {
-  migrationTargetSchema.parse(target);
-  const manifest = migrationManifestSchema.parse(input);
-  let previous = "";
-  for (const migration of manifest.migrations) {
-    if (
-      migration.id <= previous ||
-      migration.file !== `supabase/migrations/${migration.id}.sql`
-    )
-      throw new Error("Migration identity/order mismatch");
-    previous = migration.id;
-  }
-  const selected = manifest.migrations.filter(
-    (migration) => target === "hosted" || migration.scope === "shared",
-  );
-  if (!selected.some((migration) => migration.scope === "shared"))
-    throw new Error("No shared baseline selected");
-  return selected;
-}
+import {
+  migrationSchema,
+  selectMigrations,
+  type Migration,
+  type MigrationTarget,
+} from "../../packages/core/src/database-migrations.js";
+export {
+  migrationManifestSchema,
+  selectMigrations,
+  type Migration,
+} from "../../packages/core/src/database-migrations.js";
 
 export function verifyMigration(migration: Migration, sql: string): void {
   migrationSchema.parse(migration);

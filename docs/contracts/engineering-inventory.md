@@ -1,5 +1,13 @@
 # Engineering inventory
 
+Migration reconciliation adds two pure modules, one bounded read effect and four test suites,
+bringing classification to **2,350** sources. All **366 pure files** pass per-file four-metric
+100% across **5,484 units/338 files**. Ten actual PostgreSQL cases and all **3,983 platform
+cases/234 files** pass. Root tooling and platform readers share core manifest/selection rules;
+both complete generated transactions are byte-identical to their previous committed versions.
+No dependency or coverage exclusion is added. See the
+[ledger evidence](../plans/migration/evidence/07.2-provisioning-migration-reader.md).
+
 Reviewed provisioning creation adds two pure modules, three orchestration effects and three
 test suites, bringing classification to **2,343** sources. All **364 pure files** pass per-file
 four-metric 100% across **5,441 units/336 files**. All **3,973 platform cases/233 files** and

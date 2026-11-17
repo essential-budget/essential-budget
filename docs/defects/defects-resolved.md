@@ -1,5 +1,25 @@
 # Resolved defects
 
+## D2014: migration cancellation fixture uses a missing runtime type alias
+
+The first uncached migration-reader graph passes eleven tasks but platform test types
+reject TextDecoder as a type in the new cancellation spy. The shared runtime exposes its
+constructor as a value. Preserve `.local/provisioning-migrations/static-first.log`.
+Derive the instance type from that constructor without changing the cancellation control
+or suppressing the type checker.
+
+Resolution: The fixture uses InstanceType of the existing TextDecoder constructor. All fourteen uncached static/build tasks and all 3,983 platform cases pass, retaining the cancellation boundary and unchanged compiler checks.
+
+## D2013: extracted migration policy assumes a root workspace package link
+
+The first focused migration run passes 43 cases, but the existing root migration suite
+cannot resolve the core package from root tooling. Workspace consumers have that declared
+dependency; root policy scripts use the established relative source seam, as in portable
+schema policy. Preserve `.local/provisioning-migrations/unit-first.log`. Follow that root
+tooling seam while keeping platform consumers on explicit public package exports.
+
+Resolution: Root migration tooling now consumes the same core source through the established relative tooling seam; platform code uses its declared public core export. All 46 focused units, ten PostgreSQL cases and fourteen uncached static/build tasks pass. Both complete local/hosted generated transactions remain byte-for-byte identical to the previous implementation.
+
 ## D2012: coordinator store fixture declares unused port arguments
 
 The first uncached creation graph stops at platform lint after six successful tasks.

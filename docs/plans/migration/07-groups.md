@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [migration ledger reader](evidence/07.2-provisioning-migration-reader.md) now shares
+build manifest/selection rules and reconciles exact committed history through fixed read-only
+Management SQL. Both complete generated migration transactions remain byte-for-byte unchanged.
+All **5,484 units/338 files**, **366 pure sources** at per-file four-metric 100%, **ten PostgreSQL
+cases/two files**, **3,983 platform cases/234 files**, fourteen uncached static/build tasks,
+twenty mutation smoke journeys and **69 artifacts** pass. Inventory **2,350**; versions
+**0.0.153 / 0202 / 0188**, backup content 3 unchanged. D2013-D2014 resolve with original failures
+retained. **07.2 remains active** for independent remote setup ownership, guarded migration
+submission and remaining bootstrap. D600/D1833 and full R1/R33 acceptance remain open.
+Continue website/PWA work immediately.
+
 The [reviewed creation coordinator](evidence/07.2-provisioning-project-creation.md) now
 refreshes organization/cost/region selection, sends once from a committed claim and reconciles
 only the original after uncertain outcomes. All **24 Chromium/WebKit storage journeys**,

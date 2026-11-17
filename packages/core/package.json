@@ -491,6 +491,10 @@
     "./hosted-provisioning-review": {
       "types": "./dist/hosted-provisioning-review.d.ts",
       "default": "./dist/hosted-provisioning-review.js"
+    },
+    "./database-migrations": {
+      "types": "./dist/database-migrations.d.ts",
+      "default": "./dist/database-migrations.js"
     }
   },
   "scripts": {
