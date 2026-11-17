@@ -9226,5 +9226,33 @@
   "packages/platform/tests/instance-email-configuration-handler.integration.test.ts": {
     "kind": "test",
     "reason": "Configuration HTTP authorization, independent prerequisites, original recovery, bounded secrets and cleanup controls."
+  },
+  "packages/platform/src/hosted-instance-email-configuration.ts": {
+    "kind": "effect",
+    "reason": "Configuration transport and durable public recovery boundary with integration controls."
+  },
+  "packages/platform/src/instance-email-configuration-journal.ts": {
+    "kind": "effect",
+    "reason": "Configuration transport and durable public recovery boundary with integration controls."
+  },
+  "packages/core/src/instance-email-configuration-recovery.ts": {
+    "kind": "pure",
+    "reason": "Portable credential-free configuration recovery contracts; strict per-file unit coverage."
+  },
+  "packages/platform/tests/instance-email-configuration-browser-fixture.ts": {
+    "kind": "fixture",
+    "reason": "Configuration transport and durable public recovery boundary with integration controls."
+  },
+  "packages/platform/tests/hosted-instance-email-configuration.integration.test.ts": {
+    "kind": "fixture",
+    "reason": "Configuration transport and durable public recovery boundary with integration controls."
+  },
+  "packages/core/tests/instance-email-configuration-recovery.unit.test.ts": {
+    "kind": "test",
+    "reason": "Pure configuration recovery ownership, immutable originals and credential exclusion controls."
+  },
+  "packages/platform/tests/instance-email-configuration-journal.integration.test.ts": {
+    "kind": "test",
+    "reason": "Public configuration journal persistence, corruption, ownership and storage refusal controls."
   }
 }

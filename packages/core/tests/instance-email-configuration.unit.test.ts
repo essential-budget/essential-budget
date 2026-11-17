@@ -396,3 +396,49 @@ it("separates frozen status and original reads from transient writes", async () 
     expect(() => parse(bad)).toThrow("invalid_input");
   expect(() => original(command)).toThrow("invalid_input");
 });
+
+it("parses detached public status and receipts with frozen nested settings and sanitized failures", async () => {
+  const {
+    parseInstanceEmailConfigurationStatus: parseStatus,
+    parseInstanceEmailConfigurationReceipt: parseReceipt,
+  } = await import("../src/instance-email-configuration.js");
+  const status = {
+    actorId: id(4),
+    instanceId: id(5),
+    version: 1,
+    source: "instance",
+    configuration: structuredClone(settings),
+    updatedAt: committedAt,
+  };
+  const actual = parseStatus(status),
+    confirmed = parseReceipt(receipt);
+  expect(actual).toEqual(status);
+  expect(confirmed).toEqual(receipt);
+  for (const parsed of [actual, confirmed]) {
+    expect(Object.isFrozen(parsed)).toBe(true);
+    expect(Object.isFrozen(parsed.configuration)).toBe(true);
+    expect(Object.isFrozen(parsed.configuration!.provider)).toBe(true);
+  }
+  status.configuration.provider.sender = "changed@example.invalid";
+  expect(actual.configuration!.provider.sender).toBe(settings.provider.sender);
+  expect(
+    parseStatus({ ...status, configuration: null }).configuration,
+  ).toBeNull();
+  expect(parseReceipt(disableReceipt)).toEqual(disableReceipt);
+  for (const parse of [parseStatus, parseReceipt]) {
+    for (const input of [
+      null,
+      {},
+      { ...status, apiKey: "re_private" },
+      { ...receipt, password: "private-password" },
+    ]) {
+      try {
+        parse(input);
+        throw new Error("Accepted private or invalid input");
+      } catch (error) {
+        expect(error).toBeInstanceOf(DomainError);
+        expect(String(error)).toBe("DomainError: invalid_input");
+      }
+    }
+  }
+});

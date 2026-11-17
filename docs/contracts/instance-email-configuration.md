@@ -1,9 +1,9 @@
 # Guided optional email configuration
 
-Status: portable contracts, protected SQL and configuration/delivery handlers are implemented locally.
-The [runtime evidence](../plans/migration/evidence/07.1-instance-email-configuration-handler.md) records
-composed SQL, handler, coverage and native-browser verification. Browser ownership, durable recovery
-and guided controls are next. No hosted deployment or additional email flow is enabled here.
+Status: portable contracts, protected SQL/handlers and the authenticated transport/public journal
+are implemented locally. The [client evidence](../plans/migration/evidence/07.1-instance-email-configuration-client.md)
+records current verification. Scoped configuration state, administrator composition and retained guided
+controls remain next. No hosted deployment or additional email flow is enabled here.
 
 ## Existing provider behavior
 
@@ -46,9 +46,10 @@ are safe nonnegative integers, with zero representing no saved instance override
 
 `instanceEmailConfigurationIntent` preserves the original command, request UUID, expected version
 and public reviewed settings. It contains no raw credentials or credential digest. A browser can
-save this exact public intent before sending transient credential material. The future journal must
-reject private-field-expanded or conflicting records and scope originals to the current project,
-instance and actor. A reload can inspect original results without retaining or reconstructing secrets.
+save this exact public intent before sending transient credential material. The journal rejects
+private-field-expanded or conflicting records and scopes originals to the current project, instance
+and actor. Separate immutable intent/receipt keys preserve observations across older views. Strict
+public parsers freeze detached nested settings and reject private response fields. A reload can inspect original results without retaining or reconstructing secrets.
 
 A committed receipt binds command, request, actor, instance, expected version, resulting version,
 public settings and commit time. Configure has public settings; disable has null settings. Every new
@@ -110,6 +111,12 @@ verifies saved-provider selection, service-only setup, explicit disable, lost wr
 role loss before protected consumption. Configuration input/protected replies allow bounded 32 KiB
 for valid Unicode credential maxima; public replies remain credential-free. Owned decoded buffers
 are cleared after parsing, without claiming secure erasure of immutable JavaScript strings.
+The authenticated transport captures selected connection/user/session ownership, detaches transient
+input before credential acquisition, and validates no-store responses at the selected endpoint. Writes
+are bounded at 32 KiB and public replies at 16 KiB. Interrupted dispatched writes remain unknown;
+status and original reads never dispatch replacements. The public journal preserves an original
+after a failed receipt save. Scoped ownership must persist intent before dispatch and require a fresh
+UUID for every new credential decision, because public intent cannot prove credential equality.
 Next add the existing platform mutation lifecycle, private transient ownership, bilingual retained
 controls, current read/receipt/storage errors and real browser evidence. D1989 records an existing
 email-form reopen candidate to revisit with that UI. Copied invitations and no-email member recovery

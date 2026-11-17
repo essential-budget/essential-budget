@@ -222,3 +222,30 @@ export function matchesInstanceEmailConfigurationReceipt(
         JSON.stringify(expected.configuration))
   );
 }
+
+function frozenInstanceEmailSettings(settings: InstanceEmailSettings | null) {
+  return settings === null
+    ? null
+    : Object.freeze({
+        ...settings,
+        provider: Object.freeze(settings.provider),
+      });
+}
+
+/** Strict detached public data; rejected private fields never enter diagnostics or state. */
+export function parseInstanceEmailConfigurationStatus(input: unknown) {
+  const parsed = instanceEmailConfigurationStatusSchema.safeParse(input);
+  if (!parsed.success) throw new DomainError("invalid_input");
+  return Object.freeze({
+    ...parsed.data,
+    configuration: frozenInstanceEmailSettings(parsed.data.configuration),
+  });
+}
+export function parseInstanceEmailConfigurationReceipt(input: unknown) {
+  const parsed = instanceEmailConfigurationReceiptSchema.safeParse(input);
+  if (!parsed.success) throw new DomainError("invalid_input");
+  return Object.freeze({
+    ...parsed.data,
+    configuration: frozenInstanceEmailSettings(parsed.data.configuration),
+  });
+}

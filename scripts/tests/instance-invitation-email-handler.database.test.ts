@@ -7,6 +7,8 @@ import { createInstanceEmailConfigurationHandler } from "../../packages/platform
 import { instanceEmailConfigurationIntent } from "../../packages/core/src/instance-email-configuration.js";
 import { instanceInvitationTokenDigest } from "../../packages/platform/src/instance-invitation-digest.js";
 import { instanceInvitationEmailReceiptSchema } from "../../packages/core/src/instance-invitation-email.js";
+import { createHostedInstanceEmailConfiguration } from "../../packages/platform/src/hosted-instance-email-configuration.js";
+import { createBrowserInstanceEmailConfigurationJournal } from "../../packages/platform/src/instance-email-configuration-journal.js";
 import { createHostedInstanceInvitationEmail } from "../../packages/platform/src/hosted-instance-invitation-email.js";
 import { createBrowserInstanceInvitationEmailJournal } from "../../packages/platform/src/instance-invitation-email-journal.js";
 import { createInstanceInvitationEmailSession } from "../../packages/platform/src/instance-invitation-email-session.js";
@@ -693,5 +695,200 @@ describe("invitation email handler with real reservation transactions", () => {
     expect(
       await query("(SELECT state FROM eb_private.instance_invitation_emails)"),
     ).toBe("rejected");
+  });
+  async function configurationBrowser(
+    h: ReturnType<typeof setup>,
+    loseBrowserReply = false,
+  ) {
+    const instanceId = z
+      .uuid()
+      .parse(
+        await query(
+          "(SELECT instance_id FROM eb_private.identity_state WHERE singleton)",
+        ),
+      );
+    const scope = {
+        projectReference: service.projectReference,
+        instanceId,
+        actorId: id(1),
+      },
+      storage = storageFixture(),
+      lifetime = new AbortController();
+    const operations: unknown[] = [];
+    let dispatched = 0,
+      lost = false;
+    const accessToken =
+      "e30." +
+      Buffer.from(
+        JSON.stringify({
+          sub: id(1),
+          session_id: id(101),
+          role: "authenticated",
+          iss: origin + "/auth/v1",
+          aud: "authenticated",
+        }),
+      ).toString("base64url") +
+      ".synthetic";
+    const transport = createHostedInstanceEmailConfiguration({
+      connection: config.connection,
+      context: {
+        mode: "hosted",
+        connectionId: config.connection.id,
+        userId: id(1),
+        instanceId,
+        generation: 1,
+      },
+      sessionId: id(101),
+      lifetime: lifetime.signal,
+      credentials: async () => ({ userId: id(1), accessToken }),
+      async fetch(url, init) {
+        expect(url).toBe(origin + "/functions/v1/instance-email-configuration");
+        expect(new Headers(init.headers).get("authorization")).toBe(
+          "Bearer " + accessToken,
+        );
+        const operation = JSON.parse(String(init.body));
+        operations.push(operation);
+        const response = await h.configurationHandler(new Request(url, init));
+        if (
+          loseBrowserReply &&
+          !lost &&
+          operation.command === "instance-email.configure"
+        ) {
+          lost = true;
+          await response.body?.cancel();
+          throw new Error("Synthetic lost configuration browser response");
+        }
+        Object.defineProperty(response, "url", { value: url });
+        return response;
+      },
+    });
+    const reopen = () =>
+      createBrowserInstanceEmailConfigurationJournal(storage.storage, scope);
+    return {
+      ...storage,
+      operations,
+      transport,
+      reopen,
+      journal: reopen(),
+      scope,
+      lifetime,
+      options: {
+        signal: lifetime.signal,
+        dispatched() {
+          dispatched++;
+        },
+      },
+      dispatches: () => dispatched,
+    };
+  }
+  it.each(["none", "configuration", "browser"] as const)(
+    "configuration transport recovers a saved original through SQL after %s response loss",
+    async (loss) => {
+      const h = setup({
+          deployment: false,
+          ...(loss === "configuration"
+            ? { lose: "configuration" as const }
+            : {}),
+        }),
+        b = await configurationBrowser(h, loss === "browser"),
+        intent = instanceEmailConfigurationIntent(configure);
+      try {
+        expect(await b.transport.status(b.options)).toMatchObject({
+          version: 0,
+          source: "none",
+          configuration: null,
+        });
+        b.journal.put(intent);
+        if (loss === "none")
+          b.journal.observe(
+            intent,
+            await b.transport.write(configure, b.options),
+          );
+        else
+          await expect(
+            b.transport.write(configure, b.options),
+          ).rejects.toMatchObject({ code: "transport_outcome_unknown" });
+        const restored = b.reopen(),
+          record = restored.read()[0]!;
+        expect(record.intent).toEqual(intent);
+        const receipt = await b.transport.read(record.intent, b.options);
+        expect(receipt).toMatchObject({
+          version: 1,
+          requestId: configure.requestId,
+        });
+        restored.observe(record.intent, receipt);
+        expect(b.dispatches()).toBe(1);
+        expect(await query("(SELECT count(*) FROM vault.secrets)")).toBe(1);
+        expect(
+          await query(
+            "(SELECT count(*) FROM eb_private.instance_email_configuration_receipts)",
+          ),
+        ).toBe(1);
+        const disable = {
+          command: "instance-email.disable",
+          requestId: id(2811),
+          expectedVersion: 1,
+        };
+        b.journal.put(instanceEmailConfigurationIntent(disable));
+        b.journal.observe(
+          instanceEmailConfigurationIntent(disable),
+          await b.transport.write(disable, b.options),
+        );
+        expect(await b.transport.read(intent, b.options)).toMatchObject({
+          version: 1,
+          configuration: { groupName: "Saved group" },
+        });
+        expect(await b.transport.status(b.options)).toMatchObject({
+          version: 2,
+          source: "instance",
+          configuration: null,
+        });
+        expect(b.dispatches()).toBe(2);
+        expect(h.sends()).toBe(0);
+        expect(await query("(SELECT count(*) FROM vault.secrets)")).toBe(0);
+        for (const raw of b.values.values())
+          expect(raw).not.toMatch(
+            /apiKey|username|password|re_synthetic|credentialDigest/,
+          );
+      } finally {
+        b.lifetime.abort();
+      }
+    },
+  );
+  it("configuration transport refuses current role loss for status, original reads and writes", async () => {
+    const h = setup({ deployment: false }),
+      b = await configurationBrowser(h),
+      intent = instanceEmailConfigurationIntent(configure);
+    try {
+      b.journal.put(intent);
+      b.journal.observe(intent, await b.transport.write(configure, b.options));
+      await database.sql(
+        `UPDATE public.instance_members SET role='member' WHERE user_id='${id(1)}';`,
+      );
+      await expect(b.transport.status(b.options)).rejects.toMatchObject({
+        code: "denied",
+      });
+      await expect(b.transport.read(intent, b.options)).rejects.toMatchObject({
+        code: "denied",
+      });
+      await expect(
+        b.transport.write(
+          {
+            command: "instance-email.disable",
+            requestId: id(2811),
+            expectedVersion: 1,
+          },
+          b.options,
+        ),
+      ).rejects.toMatchObject({ code: "denied" });
+      expect(
+        await query(
+          "(SELECT count(*) FROM eb_private.instance_email_configuration_receipts)",
+        ),
+      ).toBe(1);
+      expect(h.sends()).toBe(0);
+    } finally {
+      b.lifetime.abort();
+    }
   });
 });

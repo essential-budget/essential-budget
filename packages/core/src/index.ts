@@ -444,3 +444,16 @@ export {
   type InstanceEmailConfigurationStatus,
   type InstanceEmailConfigurationReceipt,
 } from "./instance-email-configuration.js";
+
+export {
+  parseInstanceEmailConfigurationStatus,
+  parseInstanceEmailConfigurationReceipt,
+} from "./instance-email-configuration.js";
+export {
+  instanceEmailConfigurationRecoveryScopeSchema,
+  parseInstanceEmailConfigurationRecord,
+  mergeInstanceEmailConfigurationRecords,
+  instanceEmailConfigurationRecordKey,
+  type InstanceEmailConfigurationRecoveryScope,
+  type InstanceEmailConfigurationRecord,
+} from "./instance-email-configuration-recovery.js";

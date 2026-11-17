@@ -1,5 +1,29 @@
 # Resolved defects
 
+## D1998: New client fixtures assume Error messages and a newer Promise type baseline
+
+After the package export correction, all 40 transport controls and ten journal controls pass; seven
+journal assertions reject the thrown structured platform errors because they compare Error message
+strings instead of the required `code`. Platform types also reject test-only `Promise.withResolvers`
+under the repository's existing language library target. Preserve `boundaries-second.log`,
+`platform-types-second.log` and both first test sources under
+`.local/instance-email-configuration-client/`. Assert exact structured error codes and reuse the
+existing deferred test helper. Keep runtime behavior, validation, deadlines and the locked language
+baseline unchanged, then repeat tests and types.
+
+Resolution: Exact structured code assertions retain the original refusal guarantees; the existing deferred helper preserves the language baseline. All 57 focused client controls, platform/root type checks and the full platform graph pass. Runtime behavior and deadlines are unchanged. Evidence: `.local/instance-email-configuration-client/`.
+
+## D1997: Configuration recovery module lacks its explicit package subpath export
+
+The first journal integration run cannot collect its tests because the new core recovery module is
+present in the root export and compiled output but absent from the explicit package subpath exports.
+Platform type checking reports the same missing boundary. Preserve `journal-first.log` and
+`platform-types-first.log` under `.local/instance-email-configuration-client/`. Add the declared
+subpath export, rebuild core, and repeat the journal and type checks without private cross-package
+imports or resolver exceptions. The first 57 focused unit cases and 40 transport cases pass.
+
+Resolution: The explicit core subpath export restores journal collection and platform types. All 57 focused client controls, the full platform graph and fourteen uncached static/build tasks pass without private imports or resolver exceptions. Evidence: `.local/instance-email-configuration-client/`.
+
 ## D1996: New configuration endpoint is missing from the entry-point inventory
 
 The first uncached static/build graph stops at the unused-source gate because the new Edge endpoint

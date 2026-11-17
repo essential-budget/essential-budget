@@ -1,5 +1,15 @@
 # Migration execution guide
 
+The [configuration client boundary](evidence/07.1-instance-email-configuration-client.md) now binds
+transient authenticated writes, separate current status, exact original reads and durable public-only
+records. All **28 composed SQL cases**, **5,274 units/331 files**, **3,888 platform cases/229 files**,
+fourteen uncached static/build tasks, twenty mutation smoke journeys and **69 artifacts** pass.
+All **357 pure sources** meet per-file four-metric 100%. Inventory **2,314**; versions
+**0.0.152 / 0202 / 0188**, backup content 3 unchanged. D1997-D1998 resolve with original diagnostics
+retained. Scoped state, administrator composition and retained bilingual controls are next. Current
+status stays separate from history; credential re-entry requires a fresh request. No mounted setup,
+hosted deployment or complete acceptance row is claimed. Continue website/PWA immediately.
+
 The [configuration handler and delivery selection](evidence/07.1-instance-email-configuration-handler.md)
 now expose protected configuration/status/original operations and consume saved settings through the
 existing invitation reservation. Service environment alone works; explicit disable prevents legacy

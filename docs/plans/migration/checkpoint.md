@@ -1,5 +1,37 @@
 # Migration session checkpoint
 
+## 07.1 configuration client boundary verified; scoped state next (2026-11-16)
+
+Based on `bccb03f1`, branch `feature/schedule-timing`. The
+[client evidence](evidence/07.1-instance-email-configuration-client.md) binds selected Auth ownership,
+transient detached writes, separate current status, exact original reads and immutable credential-free
+journal records. Explicit package exports preserve the core/platform boundary. No controls are mounted.
+
+All 28 composed SQL cases, 5,274 units/331 files, 357 pure sources at per-file four-metric 100%
+(9,933/8,444/2,522/9,032), 3,888 platform cases/229 files, fourteen uncached static/build tasks,
+twenty mutation smoke journeys and 69 artifacts pass. Inventory 2,314; frontend 0.0.152, hosted 0202,
+local 0188, backup content 3 unchanged. D1997-D1998 resolve; D1914/D1971/D1989 remain open, next unused
+D1999. Logs/bindings: `.local/instance-email-configuration-client/`. Components/feature browsers,
+broader unchanged SQL, managed services, deployment and desktop were not rerun for this dependency.
+
+**Exact next action:** implement scoped configuration state with the existing mutation pipeline and
+read batches. Read `.local/instance-email-configuration-client/state-next.md`; the adjacent
+`instance-email-configuration-session.draft.ts` is untested and excluded from source. Inspect before
+applying, then add ownership, persistence, concurrency, lifecycle and original-recovery controls.
+Public intent cannot compare credential equality. A write with any known request UUID must not
+return an old receipt as confirmation of newly entered credentials. Require a fresh UUID and current
+reviewed version for every new explicit decision. Known IDs are inspected by read only, including
+after an absent result; late originals still serialize against fresh writes in SQL.
+
+Persist public intent before dispatch; keep credentials out of journal and snapshots. Separate current
+configuration from history, invalidate stale reads around writes, and never regress a newer current
+status from an older receipt. Test lost response/reload, storage refusal, failed receipt persistence,
+role loss, stale version, duplicate invocation, concurrent reads, caller cancellation, close/sign-out/
+switch and late settlement. Current read failures clear stale settings and expose a bounded retry.
+Then compose lazy administrator ownership and retained English/Spanish controls, revisiting D1989 in
+the actual email panel lifecycle. Continue website/PWA through commits and compaction; managed
+validation, native provisioning, GCP and desktop remain nonblocking.
+
 ## 07.1 configuration handler and delivery selection verified; client ownership next (2026-11-16)
 
 Based on `67a44fc0`, branch `feature/schedule-timing`. The
