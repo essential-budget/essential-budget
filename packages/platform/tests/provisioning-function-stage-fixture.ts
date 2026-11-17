@@ -2,7 +2,12 @@ import {
   hostedFunctionCatalog,
   type HostedFunctionService,
 } from "@essential-budget/core/hosted-function-artifacts";
-import { createProvisioningFunctionStageIntent } from "@essential-budget/core/hosted-provisioning-function-stage";
+import {
+  createProvisioningFunctionStageIntent,
+  prepareProvisioningFunctionStage,
+  markProvisioningFunctionStageDispatched,
+  observeProvisioningFunctionStage,
+} from "@essential-budget/core/hosted-provisioning-function-stage";
 import {
   origin,
   record,
@@ -60,4 +65,31 @@ export function stageReceipt(service: HostedFunctionService = "images") {
     importMapPath: null,
     bundleSha256: "opaque-" + service,
   };
+}
+
+export function completeStage(input = stageIntent()) {
+  let record = prepareProvisioningFunctionStage(input);
+  for (const { service } of hostedFunctionCatalog)
+    record = observeProvisioningFunctionStage(
+      markProvisioningFunctionStageDispatched(record, service),
+      stageReceipt(service),
+    );
+  return record;
+}
+
+export function publishedFunctions() {
+  return hostedFunctionCatalog.map(({ service, slug, verifyJwt }) => ({
+    id: "synthetic-" + service,
+    slug,
+    name: slug,
+    status: "ACTIVE",
+    version: 1,
+    created_at: 0,
+    updated_at: 1000,
+    verify_jwt: verifyJwt,
+    entrypoint_path: "index.js",
+    import_map: false,
+    import_map_path: null,
+    ezbr_sha256: "opaque-" + service,
+  }));
 }

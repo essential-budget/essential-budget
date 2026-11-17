@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## 07.2 durable publication progress verified; bulk transport next (2026-11-17)
+
+Based on `6ad2933e`, branch `feature/schedule-timing`. The
+[publication evidence](evidence/07.2-provisioning-function-publication.md) records strict optional
+publication history, fresh complete-set claims, guarded current observations and stale/lost-reply
+recovery. All 5,638 units/347 files, 379 pure sources at per-file four-metric 100%
+(10,551/8,894/2,656/9,603), 25 PostgreSQL cases, 66 Chromium/WebKit storage journeys, 4,094 platform
+cases/240 files, fourteen uncached static/build tasks, ten-service Edge build, twenty mutation smoke
+journeys and 70 artifacts pass. Inventory 2,396; frontend 0.0.153, hosted 0202, local 0188, backup
+content 3 unchanged. D2032 resolves the observed late-retirement permit failure. Next unused D2033.
+
+**Exact next action:** implement the fixed complete-set bulk publication descriptor and bounded
+transport. Use only the original protected ten receipts and their exact versions. The new stage
+coordinator exposes `claimPublication` and `observePublication`: the former only returns a permit
+from a fresh guarded commit after a current unpublished comparison; loaded markers return null.
+The latter obtains current metadata itself and records only a complete match for a claimed original.
+Lost claim/observation replies preserve progress. A stored matched history still needs current
+checks and runtime proof. No bulk PUT or runtime activation exists yet. Confirm provider-supported
+idempotency/recovery before adding replay; SQL guards alone cannot fence external function writes.
+
+`publication` is optional in format one and requires all ten receipts. Its `dispatched: true` and
+`matched` flag merge monotonically. Older records remain readable; older strict readers refuse
+new fields. The final combined caller/owner check after HTTP cleanup resolves D2032. Preserve the
+original 35-pass/one-failure log and pre-fix source, with the passing 36-case and full platform runs.
+
+D2030's enabled upload delivery regression remains failing and was not rerun or waived. Keep its
+one-dispatch/three-delivery observations and traces; no skip, expected failure, weakened assertion
+or application-server workaround. Continue supported provider recovery investigation and independent
+settings/Vault/first-owner work. D600/D1833 and full R1/R33 remain unaccepted; neither 07.2 nor Phase
+07 is complete. Runtime checks, release packaging and guided SQL refusal remediation remain required.
+
+Logs and bindings are under `.local/provisioning-function-publication/`: `unit-first.log` (105),
+`integration-second.log` (36), `database.log` (25), `browser.log` (42), `project-browser.log` (24),
+coverage/report, static, full platform, Edge build, smoke, artifacts and final review. The stage
+browser command's unmatched project selector was corrected by the separate exact project filename;
+only actually executed cases count. No real credentials were loaded. Continue immediately, report
+phase starts/completions, keep desktop/GCP deferred and verify staged paths/hashes before a separate
+commit operation.
+
 ## 07.2 bounded set reconciler verified; guarded activation next (2026-11-17)
 
 Based on `4939e3d4`, branch `feature/schedule-timing`. The

@@ -1,5 +1,14 @@
 # Engineering inventory
 
+Durable function publication extends existing pure schemas/policies, the stage coordinator and
+its SQL/browser suites. Inventory remains **2,396**; **379 pure sources** meet per-file four-metric
+100% across **5,638 units/347 files**. All **25 PostgreSQL cases**, **66 Chromium/WebKit storage
+journeys**, **4,094 platform cases/240 files**, fourteen uncached static/build tasks, ten-service
+Edge build, twenty mutation smoke journeys and **70 artifacts** pass. D2032 resolves with its
+original failure preserved; D2030 remains open. No source classification, dependency, SQL text,
+application migration, UI/version or coverage exclusion changes. See the
+[publication evidence](../plans/migration/evidence/07.2-provisioning-function-publication.md).
+
 Bounded complete-set reconciliation adds one effect and its integration suite. Inventory **2,396**;
 all **379 pure sources** are byte-identical to the prior 5,633-unit/347-file four-metric 100%
 coverage binding. Fifteen focused cases, **4,080 platform cases/240 files**, fourteen uncached

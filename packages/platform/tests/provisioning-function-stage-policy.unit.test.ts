@@ -4,6 +4,7 @@ import {
   prepareProvisioningFunctionStage as prepare,
   markProvisioningFunctionStageDispatched as dispatch,
   observeProvisioningFunctionStage as observe,
+  markProvisioningFunctionPublicationDispatched as publish,
 } from "@essential-budget/core/hosted-provisioning-function-stage";
 import { createProvisioningFunctionStagePolicy as create } from "../src/provisioning-function-stage-policy.js";
 import {
@@ -18,12 +19,57 @@ import {
   stageBuild,
   stageIntent,
   stageReceipt,
+  completeStage,
+  publishedFunctions,
 } from "./provisioning-function-stage-fixture.js";
 const bodySchema = z.strictObject({
   query: z.string(),
   parameters: z.array(z.string()),
   read_only: z.boolean(),
   disable_statement_timeout: z.literal(false),
+});
+
+it("binds complete publication claims and observations to the same guarded compare-and-swap write", () => {
+  const policy = create(stageBuild()),
+    before = completeStage(),
+    claimed = publish(before);
+  const claim = bodySchema.parse(
+    JSON.parse(policy.claimPublicationRequest(before, credential).body),
+  );
+  expect(claim.query).toBe(provisioningMigrationApply);
+  expect(claim.parameters[0]).toBe(provisioningFunctionStageCommit);
+  expect(JSON.parse(claim.parameters[1]!)).toMatchObject({
+    previous: before,
+    next: claimed,
+  });
+  const match = bodySchema.parse(
+    JSON.parse(
+      policy.observePublicationRequest(
+        claimed,
+        publishedFunctions(),
+        credential,
+      ).body,
+    ),
+  );
+  expect(match.query).toBe(provisioningMigrationApply);
+  expect(match.parameters[0]).toBe(provisioningFunctionStageCommit);
+  expect(JSON.parse(match.parameters[1]!)).toMatchObject({
+    previous: claimed,
+    next: { ...claimed, publication: { dispatched: true, matched: true } },
+  });
+  expect(match.parameters[1]).not.toContain(credential.managementToken);
+  expect(() =>
+    policy.claimPublicationRequest(prepare(stageIntent()), credential),
+  ).toThrow("recovery_required");
+  expect(() => policy.claimPublicationRequest(claimed, credential)).toThrow(
+    "duplicate_request_mismatch",
+  );
+  expect(() =>
+    policy.observePublicationRequest(claimed, [], credential),
+  ).toThrow("recovery_required");
+  expect(() =>
+    policy.observePublicationRequest(before, publishedFunctions(), credential),
+  ).toThrow("duplicate_request_mismatch");
 });
 it("captures exact release manifests and binds all values to one fixed scoped read", () => {
   const build = stageBuild(),

@@ -7,6 +7,8 @@ import {
   prepareProvisioningFunctionStage,
   markProvisioningFunctionStageDispatched,
   observeProvisioningFunctionStage,
+  markProvisioningFunctionPublicationDispatched,
+  parseProvisioningFunctionStageRecord,
 } from "../../packages/core/src/hosted-provisioning-function-stage.js";
 import type { ProvisioningFunctionStageStore } from "../../packages/platform/src/provisioning-function-stage-store.js";
 import type { ProvisioningFunctionStageBrowserProbe } from "../../packages/platform/probes/provisioning-function-stage-browser.js";
@@ -574,4 +576,91 @@ test("lost recovery acknowledgment preserves the committed remote original on re
   expect(error).toBe("cancelled");
   await open(page);
   expect(await prepare(page)).toEqual(known);
+});
+
+function publicationRecords() {
+  let complete = prepared;
+  for (const { service, slug, verifyJwt } of hostedFunctionCatalog)
+    complete = observeProvisioningFunctionStage(
+      markProvisioningFunctionStageDispatched(complete, service),
+      {
+        ...receipt,
+        service,
+        slug,
+        verifyJwt,
+        id: "synthetic-" + service,
+        bundleSha256: "opaque-" + service,
+      },
+    );
+  const claimed = markProvisioningFunctionPublicationDispatched(complete),
+    matched = parseProvisioningFunctionStageRecord({
+      ...claimed,
+      publication: { dispatched: true, matched: true },
+    });
+  return { complete, claimed, matched };
+}
+test("publication uncertainty and matched history survive stale browser recovery and reload", async ({
+  page,
+}) => {
+  const { complete, claimed, matched } = publicationRecords();
+  await open(page);
+  expect(await recover(page, complete)).toEqual(complete);
+  expect(await recover(page, claimed)).toEqual(claimed);
+  expect(await recover(page, prepared)).toEqual(claimed);
+  await open(page);
+  expect(await prepare(page)).toEqual(claimed);
+  expect(await recover(page, matched)).toEqual(matched);
+  expect(await recover(page, claimed)).toEqual(matched);
+  await open(page);
+  expect(await prepare(page)).toEqual(matched);
+});
+test("concurrent tabs cannot erase matched publication with older complete receipts", async ({
+  page,
+  context,
+}) => {
+  const { complete, matched } = publicationRecords(),
+    other = await context.newPage();
+  await open(page);
+  await open(other);
+  await Promise.all([recover(page, matched), recover(other, complete)]);
+  expect(await prepare(page)).toEqual(matched);
+  expect(await prepare(other)).toEqual(matched);
+  await other.close();
+});
+test("a lost publication recovery acknowledgment retains the committed marker on reload", async ({
+  page,
+}) => {
+  const { claimed } = publicationRecords();
+  await open(page);
+  const error = await page.evaluate(async (value) => {
+    window.fault.mode = "lose-commit";
+    try {
+      await window.store.recover(value, new AbortController().signal);
+      return "none";
+    } catch (error) {
+      return error instanceof Error ? error.message : String(error);
+    }
+  }, claimed);
+  expect(error).toBe("cancelled");
+  await open(page);
+  expect(await prepare(page)).toEqual(claimed);
+});
+test("publication recovery rejects malformed progress without corrupting the committed original", async ({
+  page,
+}) => {
+  await open(page);
+  await prepare(page);
+  const error = await page.evaluate(async (value) => {
+    try {
+      await window.store.recover(
+        { ...value, publication: { dispatched: true, matched: true } },
+        new AbortController().signal,
+      );
+      return "none";
+    } catch (error) {
+      return error instanceof Error ? error.message : String(error);
+    }
+  }, prepared);
+  expect(error).toBe("invalid_input");
+  expect(await prepare(page)).toEqual(prepared);
 });

@@ -2,6 +2,7 @@ import {
   prepareProvisioningFunctionStage as prepare,
   markProvisioningFunctionStageDispatched as dispatch,
   observeProvisioningFunctionStage as observeStage,
+  markProvisioningFunctionPublicationDispatched as publish,
 } from "../src/hosted-provisioning-function-stage.js";
 import { expect, it } from "vitest";
 import { hostedFunctionCatalog } from "../src/hosted-function-artifacts.js";
@@ -9,6 +10,7 @@ import {
   observeProvisioningFunctions as observe,
   provisioningFunctionUploadReceipt as uploadReceipt,
   reconcileProvisioningFunctionSet as reconcile,
+  observeProvisioningFunctionPublication as observePublication,
 } from "../src/hosted-provisioning-functions.js";
 const reference = "abcdefghijklmnopqrst";
 const manifest = () => ({
@@ -480,6 +482,37 @@ it("gives known conflicts priority over unknown and partially published entries"
     reconcile(completeRecord(), [{ ...rows[0]!, verify_jwt: null }]).status,
   ).toBe("unknown");
   expect(() => reconcile(completeRecord(), [rows[0], rows[0]])).toThrow(
+    "capability_unavailable",
+  );
+});
+
+it("records only a complete current metadata match for the claimed original publication", () => {
+  const before = completeRecord(),
+    claimed = publish(before),
+    rows = publishedRows();
+  expect(() => observePublication(before, rows)).toThrow(
+    "duplicate_request_mismatch",
+  );
+  const matched = observePublication(claimed, rows);
+  expect(matched.publication).toEqual({ dispatched: true, matched: true });
+  expect(Object.isFrozen(matched.publication)).toBe(true);
+  expect(claimed.publication!.matched).toBe(false);
+  expect(observePublication(matched, rows)).toEqual(matched);
+  rows[0]!.version = 3;
+  expect(matched.stages.images.receipt!.version).toBe(2);
+  expect(() => observePublication(matched, rows)).toThrow("recovery_required");
+  for (const incomplete of [
+    [],
+    publishedRows().slice(0, 1),
+    [
+      { ...publishedRows()[0]!, entrypoint_path: null },
+      ...publishedRows().slice(1),
+    ],
+  ])
+    expect(() => observePublication(claimed, incomplete)).toThrow(
+      "recovery_required",
+    );
+  expect(() => observePublication(claimed, null)).toThrow(
     "capability_unavailable",
   );
 });

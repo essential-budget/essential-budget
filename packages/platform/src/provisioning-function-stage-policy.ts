@@ -11,9 +11,11 @@ import {
   prepareProvisioningFunctionStage,
   parseProvisioningFunctionStageRecord,
   markProvisioningFunctionStageDispatched,
+  markProvisioningFunctionPublicationDispatched,
   observeProvisioningFunctionStage,
   type ProvisioningFunctionStageRecord,
 } from "@essential-budget/core/hosted-provisioning-function-stage";
+import { observeProvisioningFunctionPublication } from "@essential-budget/core/hosted-provisioning-functions";
 import { provisioningManagementCredential } from "./provisioning-management-policy.js";
 import { provisioningMigrationApply } from "./provisioning-migration-sql.js";
 import {
@@ -193,6 +195,26 @@ export function createProvisioningFunctionStagePolicy(build: {
       return write(
         record,
         observeProvisioningFunctionStage(record, receipt),
+        credential,
+      );
+    },
+    claimPublicationRequest(recordInput: unknown, credential: unknown) {
+      const record = parseProvisioningFunctionStageRecord(recordInput);
+      return write(
+        record,
+        markProvisioningFunctionPublicationDispatched(record),
+        credential,
+      );
+    },
+    observePublicationRequest(
+      recordInput: unknown,
+      responseInput: unknown,
+      credential: unknown,
+    ) {
+      const record = parseProvisioningFunctionStageRecord(recordInput);
+      return write(
+        record,
+        observeProvisioningFunctionPublication(record, responseInput),
         credential,
       );
     },

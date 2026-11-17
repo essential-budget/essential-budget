@@ -15,6 +15,8 @@ import {
   provisioningFunctionStageAction as action,
   completeProvisioningFunctionStageReceipts as complete,
   recoverProvisioningFunctionStage as recover,
+  markProvisioningFunctionPublicationDispatched as publish,
+  provisioningFunctionPublicationAction as publicationAction,
 } from "../src/hosted-provisioning-function-stage.js";
 const setup = {
   runId: "00000000-0000-4000-8000-000000000001",
@@ -117,6 +119,78 @@ it("binds a detached initial deployment to the claimed original and canonical co
       }),
     ),
   ).toEqual(prepare(captured));
+});
+
+function fullyStaged() {
+  let record = prepared();
+  for (const { service } of hostedFunctionCatalog)
+    record = observe(dispatch(record, service), receipt(service));
+  return record;
+}
+it("requires every receipt before claiming publication and retains uncertainty without a retry permit", () => {
+  const before = fullyStaged();
+  expect(publicationAction(before)).toBe("claim-publication");
+  const claimed = publish(before);
+  expect(claimed.publication).toEqual({ dispatched: true, matched: false });
+  expect(before).not.toHaveProperty("publication");
+  expect(Object.isFrozen(claimed.publication)).toBe(true);
+  expect(publicationAction(claimed)).toBe("reconcile-publication");
+  expect(() => publish(claimed)).toThrow("duplicate_request_mismatch");
+  expect(() => publish(prepared())).toThrow("recovery_required");
+  expect(() => publicationAction(prepared())).toThrow("recovery_required");
+});
+it("preserves publication progress across stale, reversed and repeated merges", () => {
+  const before = fullyStaged(),
+    claimed = publish(before),
+    matched = parse({
+      ...claimed,
+      publication: { dispatched: true, matched: true },
+    });
+  for (const [older, newer] of [
+    [before, claimed],
+    [before, matched],
+    [claimed, matched],
+    [claimed, claimed],
+    [matched, matched],
+  ] as const) {
+    expect(merge(older, newer)).toEqual(newer);
+    expect(merge(newer, older)).toEqual(newer);
+    expect(recover(older, newer)).toEqual(newer);
+    expect(recover(newer, older)).toEqual(newer);
+  }
+  expect(publicationAction(matched)).toBe("verify-runtime");
+  expect(() => publish(matched)).toThrow("duplicate_request_mismatch");
+  expect(merge(prepared(), matched)).toEqual(matched);
+});
+it("keeps old format-one records readable and rejects malformed or incomplete publication progress", () => {
+  const old = prepared();
+  expect(JSON.stringify(parse(JSON.parse(JSON.stringify(old))))).toBe(
+    JSON.stringify(old),
+  );
+  for (const publication of [
+    null,
+    {},
+    { dispatched: false, matched: false },
+    { dispatched: true, matched: "yes" },
+    { dispatched: true, matched: true, reset: true },
+  ])
+    expect(() => parse({ ...fullyStaged(), publication })).toThrow(
+      "invalid_input",
+    );
+  expect(() =>
+    parse({ ...old, publication: { dispatched: true, matched: false } }),
+  ).toThrow("invalid_input");
+  const complete = fullyStaged(),
+    partial = {
+      ...complete,
+      stages: {
+        ...complete.stages,
+        images: { dispatched: true, receipt: null },
+      },
+    };
+  expect(() =>
+    parse({ ...partial, publication: { dispatched: true, matched: true } }),
+  ).toThrow("invalid_input");
 });
 it("requires a valid creation request and already claimed original", () => {
   expect(() => create(null)).toThrow("invalid_input");

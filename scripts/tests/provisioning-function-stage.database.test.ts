@@ -2,6 +2,7 @@ import { beforeEach, afterEach, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { z } from "zod";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
+import { hostedFunctionCatalog } from "../../packages/core/src/hosted-function-artifacts.js";
 import {
   parseProvisioningOrigin,
   type ProvisioningOrigin,
@@ -10,6 +11,7 @@ import {
   prepareProvisioningFunctionStage,
   markProvisioningFunctionStageDispatched,
   observeProvisioningFunctionStage,
+  markProvisioningFunctionPublicationDispatched,
   type ProvisioningFunctionStageIntent,
 } from "../../packages/core/src/hosted-provisioning-function-stage.js";
 import { createProvisioningFunctionStagePolicy } from "../../packages/platform/src/provisioning-function-stage-policy.js";
@@ -26,6 +28,7 @@ import {
   functionManifest,
   stageIntent,
   stageReceipt,
+  publishedFunctions,
 } from "../../packages/platform/tests/provisioning-function-stage-fixture.js";
 import {
   migrationBuild,
@@ -375,10 +378,16 @@ it("refuses a stored JSON null as corrupted progress without clearing it", async
 });
 
 function coordinated() {
-  const state = { writes: 0, afterWrite: async () => {} };
+  const state = {
+    writes: 0,
+    afterWrite: async () => {},
+    functions: [] as unknown,
+  };
   const effects = {
     async fetch(url: string, init: RequestInit & { cache: "no-store" }) {
-      let result: unknown = currentProject;
+      let result: unknown = url.endsWith("/functions")
+        ? state.functions
+        : currentProject;
       if (init.method !== "GET") {
         const body = bodySchema.parse(JSON.parse(String(init.body)));
         if (body.query === provisioningOriginRead) {
@@ -477,6 +486,91 @@ it("independent coordinators receive at most one claim from competing actual SQL
   const writes = f.state.writes;
   expect(
     await f.create().claim(deployment, "images", credential, signal),
+  ).toBeNull();
+  expect(f.state.writes).toBe(writes);
+});
+
+async function fullyPrepared() {
+  let stage = await prepared();
+  for (const { service } of hostedFunctionCatalog) {
+    await write(policy.claimRequest(stage, service, credential));
+    stage = markProvisioningFunctionStageDispatched(stage, service);
+    const receipt = stageReceipt(service);
+    await write(policy.observeRequest(stage, receipt, credential));
+    stage = observeProvisioningFunctionStage(stage, receipt);
+  }
+  return stage;
+}
+it("persists publication progress with guarded SQL and refuses stale pre-publication writes", async () => {
+  await boot();
+  const before = await fullyPrepared(),
+    request = policy.claimPublicationRequest(before, credential);
+  expect(await write(request)).toBe("t");
+  const claimed = markProvisioningFunctionPublicationDispatched(before);
+  expect(await read()).toEqual(claimed);
+  await refused(request, "EB_PROVISIONING_STAGE_CONFLICT");
+  const observation = policy.observePublicationRequest(
+    claimed,
+    publishedFunctions(),
+    credential,
+  );
+  expect(await write(observation)).toBe("t");
+  expect((await read())!.publication).toEqual({
+    dispatched: true,
+    matched: true,
+  });
+  await refused(observation, "EB_PROVISIONING_STAGE_CONFLICT");
+});
+it("lost SQL publication replies preserve the original claim and later matched observation", async () => {
+  await boot();
+  await fullyPrepared();
+  const f = coordinated(),
+    signal = new AbortController().signal;
+  f.state.afterWrite = async () => {
+    throw new Error("lost committed response");
+  };
+  await expect(
+    f.create().claimPublication(deployment, credential, signal),
+  ).rejects.toThrow("retry_later");
+  expect(
+    await f.create().claimPublication(deployment, credential, signal),
+  ).toBeNull();
+  expect(f.state.writes).toBe(1);
+  expect((await read())!.publication).toEqual({
+    dispatched: true,
+    matched: false,
+  });
+  f.state.functions = publishedFunctions();
+  await expect(
+    f.create().observePublication(deployment, credential, signal),
+  ).rejects.toThrow("retry_later");
+  expect(
+    (await f.create().observePublication(deployment, credential, signal))
+      .publication,
+  ).toEqual({ dispatched: true, matched: true });
+  expect(f.state.writes).toBe(2);
+});
+it("competing actual SQL publication claims grant one owner and preserve the other owner's uncertainty", async () => {
+  await boot();
+  await fullyPrepared();
+  const f = coordinated(),
+    signal = new AbortController().signal;
+  const results = await Promise.allSettled([
+    f.create().claimPublication(deployment, credential, signal),
+    f.create().claimPublication(deployment, credential, signal),
+  ]);
+  expect(
+    results.filter(
+      (value) => value.status === "fulfilled" && value.value !== null,
+    ),
+  ).toHaveLength(1);
+  expect((await read())!.publication).toEqual({
+    dispatched: true,
+    matched: false,
+  });
+  const writes = f.state.writes;
+  expect(
+    await f.create().claimPublication(deployment, credential, signal),
   ).toBeNull();
   expect(f.state.writes).toBe(writes);
 });

@@ -1,5 +1,17 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [durable publication journal](evidence/07.2-provisioning-function-publication.md) now
+requires all ten receipts, a current unpublished set and a fresh guarded commit before returning
+a publication permit. Lost replies and stale recovery retain the original progress. All **5,638
+units/347 files**, **379 pure sources** at per-file four-metric 100%, **25 PostgreSQL cases**,
+**66 Chromium/WebKit storage journeys**, **4,094 platform cases/240 files**, fourteen uncached
+static/build tasks, ten-service Edge build, twenty mutation smoke journeys and **70 artifacts**
+pass. D2032 resolves the observed late-retirement permit failure. Inventory **2,396**; versions
+**0.0.153 / 0202 / 0188** and backup content 3 unchanged. **D2030 remains open with its enabled
+failing upload regression.** **07.2 and Phase 07 remain active** for complete-set publication
+transport, runtime checks and remaining bootstrap. Continue website/PWA work and report phase
+starts/completions separately; no whole R1/R33 acceptance is claimed.
+
 The [bounded function reconciler](evidence/07.2-provisioning-function-reconciler.md) now reads
 current setup authority and function metadata concurrently, validates the captured release and
 original, and publishes a complete-set comparison only while its owner remains current. All

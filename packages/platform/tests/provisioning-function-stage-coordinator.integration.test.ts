@@ -4,6 +4,7 @@ import {
   prepareProvisioningFunctionStage as prepare,
   markProvisioningFunctionStageDispatched as dispatch,
   observeProvisioningFunctionStage as observe,
+  markProvisioningFunctionPublicationDispatched as publish,
 } from "@essential-budget/core/hosted-provisioning-function-stage";
 import { createProvisioningFunctionStageCoordinator as create } from "../src/provisioning-function-stage-coordinator.js";
 import { provisioningOriginRead } from "../src/provisioning-origin-sql.js";
@@ -15,6 +16,8 @@ import {
   stageBuild,
   stageIntent,
   stageReceipt,
+  completeStage,
+  publishedFunctions,
 } from "./provisioning-function-stage-fixture.js";
 import { currentProject } from "./provisioning-migration-fixture.js";
 const signal = () => new AbortController().signal;
@@ -31,6 +34,7 @@ function fixture(configuration: unknown = {}) {
   const build = stageBuild(),
     state = {
       stage: null as unknown,
+      functions: [] as unknown,
       origin: [
         {
           format: 1,
@@ -47,6 +51,7 @@ function fixture(configuration: unknown = {}) {
       stageReply: undefined as unknown,
       onWrite: async () => {},
       onStageRead: async () => {},
+      onFunctionRead: async () => {},
     };
   function reply(url: string, body: unknown, status: number) {
     const response = Response.json(body, { status });
@@ -57,6 +62,10 @@ function fixture(configuration: unknown = {}) {
     async fetch(url: string, init: RequestInit & { cache: "no-store" }) {
       if (init.method === "GET") {
         calls.push({ url, init, write: false });
+        if (url.endsWith("/functions")) {
+          await state.onFunctionRead();
+          return reply(url, state.functions, 200);
+        }
         return reply(url, state.project, state.projectStatus);
       }
       const body = bodySchema.parse(JSON.parse(String(init.body)));
@@ -372,4 +381,209 @@ it("a refused write does not create progress or trigger an automatic SQL retry",
   ).rejects.toThrow("retry_later");
   expect(f.state.stage).toBeNull();
   expect(f.writes()).toHaveLength(1);
+});
+
+it("claims publication once only after complete receipts and a fresh unpublished set observation", async () => {
+  const f = fixture(),
+    before = completeStage();
+  f.state.stage = before;
+  const claimed = await f.coordinator.claimPublication(
+    before.intent,
+    credential,
+    signal(),
+  );
+  expect(claimed).toEqual(publish(before));
+  expect(
+    f.calls.map((call) =>
+      call.url.endsWith("/functions")
+        ? "functions"
+        : call.write
+          ? "write"
+          : "read",
+    ),
+  ).toEqual(["read", "read", "read", "functions", "write"]);
+  expect(
+    await f.coordinator.claimPublication(before.intent, credential, signal()),
+  ).toBeNull();
+  expect(f.writes()).toHaveLength(1);
+  expect(
+    f.calls.filter((call) => call.url.endsWith("/functions")),
+  ).toHaveLength(1);
+});
+it("refuses absent staging and incomplete receipts before publication I/O", async () => {
+  const f = fixture(),
+    input = stageIntent();
+  await expect(
+    f.coordinator.claimPublication(input, credential, signal()),
+  ).rejects.toThrow("not_found");
+  await expect(
+    f.coordinator.observePublication(input, credential, signal()),
+  ).rejects.toThrow("not_found");
+  f.state.stage = prepare(input);
+  await expect(
+    f.coordinator.claimPublication(input, credential, signal()),
+  ).rejects.toThrow("recovery_required");
+  expect(f.writes()).toHaveLength(0);
+  expect(
+    f.calls.filter((call) => call.url.endsWith("/functions")),
+  ).toHaveLength(0);
+});
+it.each(["matched", "partial", "unknown", "diverged"])(
+  "refuses a fresh publication claim over a %s current set",
+  async (status) => {
+    const f = fixture(),
+      before = completeStage(),
+      rows = publishedFunctions();
+    f.state.stage = before;
+    f.state.functions =
+      status === "matched"
+        ? rows
+        : status === "partial"
+          ? rows.slice(0, 1)
+          : [
+              {
+                ...rows[0]!,
+                ...(status === "unknown"
+                  ? { entrypoint_path: null }
+                  : { version: 2 }),
+              },
+              ...rows.slice(1),
+            ];
+    await expect(
+      f.coordinator.claimPublication(before.intent, credential, signal()),
+    ).rejects.toThrow("recovery_required");
+    expect(f.writes()).toHaveLength(0);
+    expect(f.state.stage).toEqual(before);
+  },
+);
+it("recovers a lost publication claim acknowledgment without another permit or write", async () => {
+  const f = fixture(),
+    before = completeStage();
+  f.state.stage = before;
+  f.state.onWrite = async () => {
+    throw new Error("lost commit reply");
+  };
+  await expect(
+    f.coordinator.claimPublication(before.intent, credential, signal()),
+  ).rejects.toThrow("retry_later");
+  const renewed = create(stageBuild(), {}, f.effects, signal());
+  expect(
+    await renewed.claimPublication(before.intent, credential, signal()),
+  ).toBeNull();
+  expect(f.state.stage).toEqual(publish(before));
+  expect(f.writes()).toHaveLength(1);
+});
+it("competing publication owners receive at most one fresh committed claim", async () => {
+  const f = fixture(),
+    before = completeStage();
+  f.state.stage = before;
+  const other = create(stageBuild(), {}, f.effects, signal());
+  const outcomes = await Promise.allSettled([
+    f.coordinator.claimPublication(before.intent, credential, signal()),
+    other.claimPublication(before.intent, credential, signal()),
+  ]);
+  expect(
+    outcomes.filter(
+      (result) => result.status === "fulfilled" && result.value !== null,
+    ),
+  ).toHaveLength(1);
+  expect(f.state.stage).toEqual(publish(before));
+});
+it("records current publication metadata once and reconciles a lost observation acknowledgment", async () => {
+  const f = fixture(),
+    claimed = publish(completeStage());
+  f.state.stage = claimed;
+  f.state.functions = publishedFunctions();
+  f.state.onWrite = async () => {
+    throw new Error("lost observation reply");
+  };
+  await expect(
+    f.coordinator.observePublication(claimed.intent, credential, signal()),
+  ).rejects.toThrow("retry_later");
+  const matched = await f.coordinator.observePublication(
+    claimed.intent,
+    credential,
+    signal(),
+  );
+  expect(matched.publication).toEqual({ dispatched: true, matched: true });
+  expect(f.writes()).toHaveLength(1);
+  expect(
+    f.calls.filter((call) => call.url.endsWith("/functions")),
+  ).toHaveLength(2);
+  f.state.functions = [];
+  await expect(
+    f.coordinator.observePublication(claimed.intent, credential, signal()),
+  ).rejects.toThrow("recovery_required");
+  expect(f.writes()).toHaveLength(1);
+});
+it("does not record unclaimed publication or accept malformed current metadata", async () => {
+  const f = fixture(),
+    before = completeStage();
+  f.state.stage = before;
+  f.state.functions = publishedFunctions();
+  await expect(
+    f.coordinator.observePublication(before.intent, credential, signal()),
+  ).rejects.toThrow("duplicate_request_mismatch");
+  f.state.stage = publish(before);
+  f.state.functions = { private: "unexpected upstream diagnostics" };
+  await expect(
+    f.coordinator.observePublication(before.intent, credential, signal()),
+  ).rejects.toThrow("capability_unavailable");
+  expect(f.writes()).toHaveLength(0);
+});
+it.each(["claim", "observe"] as const)(
+  "retirement during %s function read prevents any publication write",
+  async (action) => {
+    const f = fixture(),
+      before = completeStage();
+    f.state.stage = action === "claim" ? before : publish(before);
+    f.state.functions = action === "claim" ? [] : publishedFunctions();
+    f.state.onFunctionRead = async () => {
+      f.owner.abort();
+    };
+    const run =
+      action === "claim"
+        ? f.coordinator.claimPublication
+        : f.coordinator.observePublication;
+    await expect(run(before.intent, credential, signal())).rejects.toThrow(
+      "cancelled",
+    );
+    expect(f.writes()).toHaveLength(0);
+  },
+);
+it("does not publish a committed publication permit after its owner retires during transport cleanup", async () => {
+  const f = fixture(),
+    before = completeStage();
+  f.state.stage = before;
+  f.state.onWrite = async () => {
+    f.calls
+      .at(-1)!
+      .init.signal!.addEventListener(
+        "abort",
+        () => queueMicrotask(() => f.owner.abort()),
+        { once: true },
+      );
+  };
+  await expect(
+    f.coordinator.claimPublication(before.intent, credential, signal()),
+  ).rejects.toThrow("cancelled");
+  expect(f.state.stage).toEqual(publish(before));
+  expect(
+    await create(stageBuild(), {}, f.effects, signal()).claimPublication(
+      before.intent,
+      credential,
+      signal(),
+    ),
+  ).toBeNull();
+});
+it("bounds an unresponsive publication metadata read and retires its request", async () => {
+  const f = fixture({ timeoutMs: 20 }),
+    before = completeStage();
+  f.state.stage = before;
+  f.state.onFunctionRead = () => new Promise(() => {});
+  await expect(
+    f.coordinator.claimPublication(before.intent, credential, signal()),
+  ).rejects.toThrow("retry_later");
+  expect(f.calls.every((call) => call.init.signal!.aborted)).toBe(true);
+  expect(f.writes()).toHaveLength(0);
 });

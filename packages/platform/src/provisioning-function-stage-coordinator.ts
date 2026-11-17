@@ -8,8 +8,15 @@ import {
   parseProvisioningFunctionStageReceipt,
   mergeProvisioningFunctionStages,
   provisioningFunctionStageAction,
+  markProvisioningFunctionPublicationDispatched,
+  provisioningFunctionPublicationAction,
   type ProvisioningFunctionStageRecord,
 } from "@essential-budget/core/hosted-provisioning-function-stage";
+import {
+  reconcileProvisioningFunctionSet,
+  observeProvisioningFunctionPublication,
+} from "@essential-budget/core/hosted-provisioning-functions";
+import { provisioningFunctionReadRequest } from "./provisioning-function-policy.js";
 import { createProvisioningManagementHttp } from "./provisioning-management-http.js";
 import { createProvisioningOriginCoordinator } from "./provisioning-origin-coordinator.js";
 import { createProvisioningFunctionStagePolicy } from "./provisioning-function-stage-policy.js";
@@ -78,16 +85,22 @@ export function createProvisioningFunctionStageCoordinator(
         project: expected.intent.project,
       }),
       signal = AbortSignal.any([caller, lifetime]);
-    return http.perform(credential, signal, async (captured, owned) => {
-      const observed = await current(target, captured, owned);
-      policy.requireOriginal(observed.origin, target, expected);
-      const record =
-        observed.stage === null
-          ? null
-          : mergeProvisioningFunctionStages(expected, observed.stage);
-      owned.throwIfAborted();
-      return work(expected, record, captured, owned);
-    });
+    const result = await http.perform(
+      credential,
+      signal,
+      async (captured, owned) => {
+        const observed = await current(target, captured, owned);
+        policy.requireOriginal(observed.origin, target, expected);
+        const record =
+          observed.stage === null
+            ? null
+            : mergeProvisioningFunctionStages(expected, observed.stage);
+        owned.throwIfAborted();
+        return work(expected, record, captured, owned);
+      },
+    );
+    if (signal.aborted) throw new DomainError("cancelled");
+    return result;
   }
   return Object.freeze({
     read(recordInput: unknown, credential: unknown, caller: AbortSignal) {
@@ -153,6 +166,73 @@ export function createProvisioningFunctionStageCoordinator(
           const observed = observeProvisioningFunctionStage(record, receipt);
           if (record.stages[receipt.service].receipt !== null) return observed;
           await commit(policy.observeRequest(record, receipt, captured), owned);
+          return observed;
+        },
+      );
+    },
+    claimPublication(
+      intent: unknown,
+      credential: unknown,
+      caller: AbortSignal,
+    ) {
+      return perform(
+        intent,
+        credential,
+        caller,
+        async (_expected, record, captured, owned) => {
+          if (record === null) throw new DomainError("not_found");
+          if (
+            provisioningFunctionPublicationAction(record) !==
+            "claim-publication"
+          )
+            return null;
+          const response = await http.send(
+            provisioningFunctionReadRequest(
+              record.intent.project.reference,
+              captured,
+            ),
+            owned,
+          );
+          owned.throwIfAborted();
+          if (
+            reconcileProvisioningFunctionSet(record, response).status !==
+            "unpublished"
+          )
+            throw new DomainError("recovery_required");
+          const claimed = markProvisioningFunctionPublicationDispatched(record);
+          await commit(policy.claimPublicationRequest(record, captured), owned);
+          return claimed;
+        },
+      );
+    },
+    observePublication(
+      intent: unknown,
+      credential: unknown,
+      caller: AbortSignal,
+    ) {
+      return perform(
+        intent,
+        credential,
+        caller,
+        async (_expected, record, captured, owned) => {
+          if (record === null) throw new DomainError("not_found");
+          const response = await http.send(
+            provisioningFunctionReadRequest(
+              record.intent.project.reference,
+              captured,
+            ),
+            owned,
+          );
+          owned.throwIfAborted();
+          const observed = observeProvisioningFunctionPublication(
+            record,
+            response,
+          );
+          if (record.publication!.matched) return observed;
+          await commit(
+            policy.observePublicationRequest(record, response, captured),
+            owned,
+          );
           return observed;
         },
       );

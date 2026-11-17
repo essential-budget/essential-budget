@@ -6,7 +6,8 @@ claims, migration reconciliation and guarded initial migration submission are ve
 Complete local artifacts, current function metadata reads, atomic browser staging progress,
 protected remote staging SQL and its bounded coordinator are verified locally.
 Staged multipart upload and receipt recovery are implemented with D2030 browser delivery acceptance
-pending. Complete activation, service configuration and first-owner coordination remain pending.
+pending. Durable publication claims and complete-set observations extend the original journal;
+actual activation transport, service configuration and first-owner coordination remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
 
@@ -410,6 +411,38 @@ occurs. Exact current SQL history and external stale-writer behavior still requi
 activation boundary. Matching metadata still requires runtime verification. D2030 and full
 provisioning acceptance remain pending. See the
 [reconciler evidence](../plans/migration/evidence/07.2-provisioning-function-reconciler.md).
+
+## Durable original publication progress
+
+The format-one staging record gains an optional `publication` object. Absence means no claim;
+`dispatched: true, matched: false` preserves an uncertain original attempt; `matched: true`
+records that the complete current metadata set was observed matching its original receipts.
+Publication progress requires all ten valid receipts. This is an additive stored shape: records
+without it remain readable and unchanged. Earlier strict readers refuse the added field instead
+of loading and erasing it. Stale or concurrent merges preserve dispatch and matched history in
+either order. That history never proves current runtime readiness or grants another dispatch.
+
+`claimPublication` refreshes current project authority, original scope and remote staging. A
+loaded publication marker returns no permit. Before a fresh claim, all ten receipts must exist
+and a current function-list read must classify the complete set as unpublished. Partial, matched,
+unknown and diverged observations refuse a fresh claim with `recovery_required`. The exact whole-
+record compare-and-swap write uses the existing transaction guard: original UUID/time and claim,
+installation identity and complete application ledger are checked under the migration lock.
+Only that invocation's exact commit acknowledgment can return a publication permit. A lost reply
+preserves uncertainty; a new owner reads the existing marker without another claim.
+
+`observePublication` obtains its function-list response directly from the bounded Management
+transport. Only a complete current match for the already claimed original can record matched
+history. It rechecks metadata even when history already says matched. A lost observation reply
+recovers the committed history without another write. Caller/owner retirement after transport
+cleanup is checked again before returning mutation results. `recovery_required` remains distinct
+from a retryable transport error and carries no upstream diagnostics.
+
+Browser recovery stores this same strict record only after transaction completion. It does not
+mint remote publication authority. Current function reads and the guarded SQL commit are separate
+provider operations; the database lock does not fence unrelated external deployments. This
+increment adds no bulk metadata PUT, runtime probe or upgrade activation path. D2030 remains open.
+See the [publication progress evidence](../plans/migration/evidence/07.2-provisioning-function-publication.md).
 
 ## Discovery and target verification
 

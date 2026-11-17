@@ -143,6 +143,10 @@ const recordSchema = z
           .readonly(),
       )
       .readonly(),
+    publication: z
+      .strictObject({ dispatched: z.literal(true), matched: z.boolean() })
+      .readonly()
+      .optional(),
   })
   .readonly();
 export type ProvisioningFunctionStageRecord = z.infer<typeof recordSchema>;
@@ -174,6 +178,11 @@ export function parseProvisioningFunctionStageRecord(
       throw new DomainError("invalid_input");
     ids.add(receipt.id);
   }
+  if (
+    record.publication !== undefined &&
+    ids.size !== hostedFunctionCatalog.length
+  )
+    throw new DomainError("invalid_input");
   return Object.freeze({ ...record, intent });
 }
 
@@ -237,7 +246,19 @@ export function mergeProvisioningFunctionStages(
       ];
     }),
   );
-  return parseProvisioningFunctionStageRecord({ ...left, stages });
+  const publication = left.publication ?? right.publication;
+  return parseProvisioningFunctionStageRecord({
+    ...left,
+    stages,
+    ...(publication === undefined
+      ? {}
+      : {
+          publication: {
+            dispatched: true,
+            matched: publication.matched || right.publication?.matched === true,
+          },
+        }),
+  });
 }
 
 /** Only a validated response from the claimed original upload can supply this receipt. */
@@ -282,6 +303,27 @@ export function completeProvisioningFunctionStageReceipts(input: unknown) {
       return receipt;
     }),
   );
+}
+
+/** Only a fresh remote commit grants publication; a loaded marker never grants another dispatch. */
+export function markProvisioningFunctionPublicationDispatched(input: unknown) {
+  const record = parseProvisioningFunctionStageRecord(input);
+  completeProvisioningFunctionStageReceipts(record);
+  if (record.publication !== undefined)
+    throw new DomainError("duplicate_request_mismatch");
+  return parseProvisioningFunctionStageRecord({
+    ...record,
+    publication: { dispatched: true, matched: false },
+  });
+}
+
+export function provisioningFunctionPublicationAction(input: unknown) {
+  const record = parseProvisioningFunctionStageRecord(input);
+  completeProvisioningFunctionStageReceipts(record);
+  if (record.publication === undefined) return "claim-publication" as const;
+  return record.publication.matched
+    ? ("verify-runtime" as const)
+    : ("reconcile-publication" as const);
 }
 
 /** Use only after a current protected remote read. A competing candidate may yield before any local dispatch. */

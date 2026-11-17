@@ -249,3 +249,21 @@ export function reconcileProvisioningFunctionSet(
 export type ProvisioningFunctionSetReconciliation = ReturnType<
   typeof reconcileProvisioningFunctionSet
 >;
+
+/** Records a current complete-set metadata match, never runtime readiness or future write authority. */
+export function observeProvisioningFunctionPublication(
+  recordInput: unknown,
+  responseInput: unknown,
+) {
+  const record = parseProvisioningFunctionStageRecord(recordInput);
+  if (record.publication === undefined)
+    throw new DomainError("duplicate_request_mismatch");
+  if (
+    reconcileProvisioningFunctionSet(record, responseInput).status !== "matched"
+  )
+    throw new DomainError("recovery_required");
+  return parseProvisioningFunctionStageRecord({
+    ...record,
+    publication: { dispatched: true, matched: true },
+  });
+}

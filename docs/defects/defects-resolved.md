@@ -1,5 +1,20 @@
 # Resolved defects
 
+## D2032: staging coordinator can return a permit after retirement during HTTP cleanup
+
+The publication progress regression passes 35 cases and fails the late-retirement case: an
+owner retiring in a microtask triggered by transport cleanup still receives the committed
+publication permit. The remote marker is already committed, but the coordinator does not
+recheck its caller/owner after awaiting the shared HTTP operation. Preserve `integration-first.log`
+and `coordinator-before-retirement.ts` under `.local/provisioning-function-publication/`.
+Check that lifetime at the coordinator return boundary; the retired caller must receive
+`cancelled`, and a renewed owner must recover the marker without another permit or write.
+
+Resolution: the coordinator awaits transport completion and rechecks its combined caller/owner
+signal before returning any mutation result. All 36 focused coordinator cases pass, including
+the unchanged failing regression and recovery by a new owner without another claim. The original
+35-pass/one-failure run and pre-fix source remain retained. No assertion or deadline is weakened.
+
 ## D2031: optional upload metadata fixture retains unused destructured bindings
 
 The first upload static graph stops on two unused destructured timestamp bindings in the
