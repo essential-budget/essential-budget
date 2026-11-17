@@ -1,5 +1,13 @@
 # Engineering inventory
 
+The protected remote origin adds three pure modules, one coordinator effect and four test
+suites, bringing classification to **2,358** sources. All **369 pure files** pass per-file
+four-metric 100% across **5,506 units/340 files**. Nineteen actual PostgreSQL cases, all **3,996
+platform cases/235 files** and 24 Chromium/WebKit storage journeys pass. The 708-byte initializer
+and parameterized origin claim reuse the existing Management HTTP boundary and migration lock.
+No dependency or coverage exclusion is added. See the
+[origin evidence](../plans/migration/evidence/07.2-provisioning-origin.md).
+
 Migration reconciliation adds two pure modules, one bounded read effect and four test suites,
 bringing classification to **2,350** sources. All **366 pure files** pass per-file four-metric
 100% across **5,484 units/338 files**. Ten actual PostgreSQL cases and all **3,983 platform

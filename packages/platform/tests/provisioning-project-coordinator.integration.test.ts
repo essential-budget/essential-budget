@@ -201,6 +201,7 @@ it("refreshes review, commits before POST, persists the original and reads all r
   });
   expect(Object.keys(body as object).sort()).toEqual([
     "db_pass",
+    "db_sql",
     "name",
     "organization_slug",
     "region_selection",

@@ -134,6 +134,7 @@ for (const loseResponse of [false, true])
           name: identity.name,
           organization_slug: intent.organizationSlug,
           db_pass: expect.stringMatching(/^[a-f0-9]{64}$/),
+          db_sql: expect.stringContaining("CREATE SCHEMA eb_setup;"),
         });
         if (loseResponse) {
           await route.abort();

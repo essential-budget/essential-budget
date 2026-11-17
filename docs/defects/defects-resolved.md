@@ -1,5 +1,15 @@
 # Resolved defects
 
+## D2015: remote-origin lost-reply fixture assigns a deliberately discarded result
+
+The first uncached origin graph stops at root lint after three successful tasks. The
+new PostgreSQL/HTTP fixture assigns a committed claim reply to a variable immediately
+before deliberately throwing its lost-reply error. Preserve
+`.local/provisioning-origin/static-first.log`. Await the commit without retaining that
+discarded value; keep the actual transaction, error and original-recovery assertions.
+
+Resolution: the fixture awaits the committed claim without assigning its deliberately discarded reply. All fourteen uncached static/build tasks, 3,996 platform cases and nineteen PostgreSQL cases pass. The original lint failure and lost-reply recovery assertions remain intact.
+
 ## D2014: migration cancellation fixture uses a missing runtime type alias
 
 The first uncached migration-reader graph passes eleven tasks but platform test types

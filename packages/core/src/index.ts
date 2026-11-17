@@ -464,3 +464,5 @@ export * from "./hosted-provisioning-discovery.js";
 export * from "./hosted-provisioning-review.js";
 
 export * from "./database-migrations.js";
+
+export * from "./hosted-provisioning-origin.js";

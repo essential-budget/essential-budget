@@ -1,10 +1,10 @@
 # Hosted provisioning
 
 Status: 07.2 portable project intent, recovery and discovery verified locally.
-Management reads, atomic public setup storage, creation/recovery coordination and
-read-only migration reconciliation are verified locally. Creation ownership, migration
-application, complete function deployment,
-service configuration and first-owner coordination remain pending.
+Management reads, atomic public setup storage, creation/recovery coordination, remote origin
+claims and read-only migration reconciliation are verified locally. Guarded migration
+application, complete function deployment, service configuration and first-owner coordination
+remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
 
@@ -57,13 +57,43 @@ inherits both caller and store/owner cancellation; no automatic polling or creat
 
 An observed project and healthy services do not establish creation ownership, invite-only Auth,
 the intended schema or completed setup. The coordinator exposes no migration, key, Auth owner or
-deletion operation. Independent creation ownership and build-owned schema reconciliation are the
-next dependency before privileged bootstrap. Native protected credential retention is still pending.
+deletion operation. The remote origin coordinator supplies the current origin/claim check. Guarded migration
+submission remains the next dependency before privileged bootstrap. Native protected credential
+retention is still pending.
 
 Merging progress preserves an observed original through stale prepared/dispatched
 records. Conflicting setup intent or project identity is refused. A known project
 cannot silently become another reference or creation identity. Historical progress
 is not evidence of current access, project health or completed setup.
+
+## Remote setup origin and claim
+
+Project creation now includes a fixed 708-byte initializer in db_sql. It creates a new
+`eb_setup.origin` table inside one transaction, with a server-generated UUID, creation
+timestamp, protocol version and initially absent public intent/project claim. Existing
+namespaces are refused; the initializer cannot silently replace a prior setup record.
+Schema and table privileges are revoked from PUBLIC, anon, authenticated and service_role.
+Protected database administration owns this operational state. No credential,
+credential digest or financial content is stored there.
+
+`createProvisioningOriginCoordinator` reads current project identity and the remote origin
+concurrently, then requires exact correlation with the observed original. The Management
+service and database privileges are the authority boundary; public JSON alone is not authority.
+Missing or unreadable origin evidence never triggers creation of an origin table in an existing
+project. The initializer runs only as part of project creation.
+
+The claim uses bound SQL parameters, the shared migration advisory lock and a conditional
+update in one statement. It binds the server's origin UUID to exact intent/build and project
+identity. A competing different claim cannot replace it; exact replay preserves the original
+UUID and timestamp. Replies must match the original nonce, time and complete claim. If a write
+commits but its reply is lost, the next authorized read finds the claim and returns it without
+sending another write. Caller/owner retirement prevents later dispatch and result publication.
+
+This establishes local protocol evidence for the hosted setup origin. Current real-service
+execution of db_sql, browser Management access and complete hosted bootstrap remain pending.
+The record does not bypass migration history checks, required verified backups, complete function
+activation or deliberate first-owner initialization. It is outside portable financial content;
+replacement-device administration reads it through current Management authority.
 
 ## Read-only migration reconciliation
 

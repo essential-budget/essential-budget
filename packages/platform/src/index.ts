@@ -1195,3 +1195,8 @@ export {
   createProvisioningMigrationReader,
   type ProvisioningMigrationReader,
 } from "./provisioning-migration-reader.js";
+
+export {
+  createProvisioningOriginCoordinator,
+  type ProvisioningOriginCoordinator,
+} from "./provisioning-origin-coordinator.js";

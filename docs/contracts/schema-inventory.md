@@ -1,5 +1,21 @@
 # Effective schema and target invariants
 
+## Hosted setup origin
+
+The fixed project-creation initializer creates `eb_setup.origin` before application
+migrations. Its single row contains protocol version, a server-generated origin UUID,
+creation timestamp and an optional exact public setup intent/project claim. The namespace
+is runtime-owned installation metadata, separate from the public/eb_private application
+catalogs and portable financial content. The application migration count, database versions
+and backup content version do not change.
+
+PUBLIC, anon, authenticated and service_role have no schema or table privileges. The
+Management database boundary binds a claim through parameters and the same advisory lock
+used by migrations. A conflicting run/build cannot replace the first claim. Initialization
+requires a new namespace; replay cannot erase existing origin evidence. No credentials,
+financial data, exposed function or ordinary application API is added. See the
+[hosted provisioning contract](hosted-provisioning.md#remote-setup-origin-and-claim).
+
 ## Protected instance email configuration
 
 Hosted migration `0202` adds two private instance configuration/receipt tables and eight routines.

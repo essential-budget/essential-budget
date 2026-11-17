@@ -9398,5 +9398,37 @@
   "packages/platform/tests/provisioning-migration-reader.integration.test.ts": {
     "kind": "test",
     "reason": "Composed transient migration-reader lifetime, immutable build capture and refusal controls."
+  },
+  "packages/core/src/hosted-provisioning-origin.ts": {
+    "kind": "pure",
+    "reason": "Immutable remote provisioning origin parsing, exact claim binding and correlated original verification."
+  },
+  "packages/platform/src/provisioning-origin-sql.ts": {
+    "kind": "pure",
+    "reason": "Build-owned constant project initializer and parameterized remote-origin read/claim statements."
+  },
+  "packages/core/tests/hosted-provisioning-origin.unit.test.ts": {
+    "kind": "test",
+    "reason": "Remote origin normalization, immutable claim capture and exact original acknowledgment controls."
+  },
+  "scripts/tests/provisioning-origin.database.test.ts": {
+    "kind": "test",
+    "reason": "Actual PostgreSQL remote-origin initializer, atomic claims, concurrent replay and hostile-role refusal."
+  },
+  "packages/platform/src/provisioning-origin-policy.ts": {
+    "kind": "pure",
+    "reason": "Fixed parameterized remote-origin requests and exact claim-result correlation."
+  },
+  "packages/platform/src/provisioning-origin-coordinator.ts": {
+    "kind": "effect",
+    "reason": "Concurrent current Management target/origin verification and original-only remote claim recovery."
+  },
+  "packages/platform/tests/provisioning-origin-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Parameterized origin descriptors and original acknowledgment boundary controls."
+  },
+  "packages/platform/tests/provisioning-origin-coordinator.integration.test.ts": {
+    "kind": "test",
+    "reason": "Current Management authority, independent remote origin, claim conflicts, lifetime retirement and input capture controls."
   }
 }

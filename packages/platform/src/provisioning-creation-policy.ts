@@ -7,6 +7,7 @@ import {
 } from "@essential-budget/core/hosted-provisioning-project";
 import { parseProvisioningProjectRecord } from "@essential-budget/core/hosted-provisioning-recovery";
 import { provisioningManagementCredential } from "./provisioning-management-policy.js";
+import { provisioningOriginInitializer } from "./provisioning-origin-sql.js";
 
 /** Only a committed claim may reach this boundary; its durable ownership is enforced by the coordinator. */
 export function provisioningCreationRequest(
@@ -36,6 +37,7 @@ export function provisioningCreationRequest(
       organization_slug: claim.intent.organizationSlug,
       region_selection: { type: "specific", code: claim.intent.region },
       db_pass: password.data,
+      db_sql: provisioningOriginInitializer,
     }),
   });
 }

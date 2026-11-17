@@ -102,6 +102,7 @@ export function createProvisioningManagementHttp(
           "not_found",
           "retry_later",
           "capability_unavailable",
+          "duplicate_request_mismatch",
         ].includes(error.code)
       )
         throw new DomainError(error.code);

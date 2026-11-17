@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [protected remote origin](evidence/07.2-provisioning-origin.md) now begins with project
+creation and binds one exact public setup claim through current Management authority and
+parameterized SQL. Lost committed replies recover without another write. All **5,506 units/340
+files**, **369 pure sources** at per-file four-metric 100%, **nineteen PostgreSQL cases/three files**,
+**3,996 platform cases/235 files**, **24 Chromium/WebKit storage journeys**, fourteen uncached
+static/build tasks, twenty mutation smoke journeys and **69 artifacts** pass. Inventory **2,358**;
+versions **0.0.153 / 0202 / 0188**, backup content 3 unchanged. D2015 resolves with its original
+failure retained. **07.2 remains active** for guarded build-owned migration submission and remaining
+bootstrap. Current hosted db_sql acceptance, D600/D1833 and full R1/R33 remain open. Continue
+website/PWA work immediately.
+
 The [migration ledger reader](evidence/07.2-provisioning-migration-reader.md) now shares
 build manifest/selection rules and reconciles exact committed history through fixed read-only
 Management SQL. Both complete generated migration transactions remain byte-for-byte unchanged.

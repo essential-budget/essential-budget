@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+import { provisioningOriginInitializer } from "../src/provisioning-origin-sql.js";
 import {
   provisioningCreationRequest as request,
   provisioningCreationResult as result,
@@ -40,6 +41,7 @@ it("uses the exact claimed intent and transient secrets without size, billing, H
       organization_slug: intent.organizationSlug,
       region_selection: { type: "specific", code: intent.region },
       db_pass: password,
+      db_sql: provisioningOriginInitializer,
     }),
   });
   expect(Object.isFrozen(value)).toBe(true);

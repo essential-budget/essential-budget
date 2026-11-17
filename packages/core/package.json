@@ -495,6 +495,10 @@
     "./database-migrations": {
       "types": "./dist/database-migrations.d.ts",
       "default": "./dist/database-migrations.js"
+    },
+    "./hosted-provisioning-origin": {
+      "types": "./dist/hosted-provisioning-origin.d.ts",
+      "default": "./dist/hosted-provisioning-origin.js"
     }
   },
   "scripts": {

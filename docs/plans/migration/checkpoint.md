@@ -1,5 +1,49 @@
 # Migration session checkpoint
 
+## 07.2 remote origin verified; guarded migration submission next (2026-11-16)
+
+Based on `3cf11f17`, branch `feature/schedule-timing`. The
+[origin evidence](evidence/07.2-provisioning-origin.md) binds a new private remote initializer,
+current exact Management project identity and one parameterized original claim. Replayed exact
+claims preserve their server-generated UUID/time; lost committed replies recover by reading.
+Public JSON alone is not authority. No application migration, data or credential is added to
+this setup record. The complete hosted baseline and replay preserve it and its restricted ACLs.
+
+All 5,506 units/340 files, 369 pure sources at per-file four-metric 100%
+(10,237/8,672/2,582/9,307), nineteen PostgreSQL cases/three files, 3,996 platform cases/235 files,
+24 Chromium/WebKit storage journeys, fourteen uncached static/build tasks, final fixture
+lint/types, Edge build, twenty mutation smoke journeys and 69 artifacts pass. Inventory 2,358.
+Frontend 0.0.153, hosted 0202, local 0188 and backup content 3 unchanged. D2015 resolves with
+its original root lint failure retained. Evidence: `.local/provisioning-origin/`.
+Next unused **D2016**.
+
+**Exact next action:** build guarded migration submission and original-result reconciliation.
+Bind the current artifact to a freshly verified remote origin and exact initial setup intent/build.
+Recheck origin, project, build, target, committed history and required backup in the authoritative
+SQL transaction under advisory lock 736298104171. Never authorize writes from a caller-supplied
+public claim object. Retain the existing migration transaction protections; source/manifest
+verification must be portable at the platform boundary without duplicating business policy.
+
+The creation descriptor now includes the fixed 708-byte initializer from
+`packages/platform/src/provisioning-origin-sql.ts`. It creates `eb_setup.origin` once, revokes
+all ordinary app/service-key access and stores no secrets. The origin coordinator reads current
+project/origin concurrently, requires exact original correlation and never creates a missing
+origin table in an existing project. Claim data uses bound parameters; conflicting runs/builds
+cannot replace it. The namespace is runtime installation metadata outside portable financial
+content. Actual current hosted db_sql execution remains pending; do not infer it from local SQL.
+
+Reuse `packages/core/src/database-migrations.ts` and the read-only platform ledger reader.
+Provider migration Idempotency-Key tracks history but does not suppress SQL replay. Reconcile
+against the application's committed ledger. Existing data still needs a fresh verified backup;
+initial origin ownership is not an exemption. Full function-set activation, service settings/Vault,
+deliberate first-owner initialization and retained setup controls follow. Later upgrades must
+preserve the original creation claim while owning their separate current build/fence state.
+
+D600/D1833 and full R1/R33/Phase 07 remain open. Native protected credential storage stays deferred.
+No real Management write, paid usage, production deployment or packaged desktop validation was
+performed for this increment. Continue website/PWA work immediately through this checkpoint;
+report full phase starts/completions separately from verified dependencies.
+
 ## 07.2 migration reconciliation verified; remote ownership and submission next (2026-11-16)
 
 Based on `4d98fd2e`, branch `feature/schedule-timing`. The
