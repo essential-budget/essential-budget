@@ -8,9 +8,9 @@ protected remote staging SQL and its bounded coordinator are verified locally.
 Staged multipart upload and receipt recovery are implemented with D2030 browser delivery acceptance
 pending. Durable publication claims and complete-set observations extend the original journal;
 complete-set publication transport and resumable Auth/Realtime settings are verified locally.
-Privileged current-original key reads are verified locally. Vault initialization, first-owner
-coordination, production composition, runtime verification and complete activation acceptance
-remain pending.
+Privileged current-original key reads and guarded initial Vault configuration are verified locally.
+First-owner coordination, production composition, runtime verification and complete activation
+acceptance remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
 
@@ -481,8 +481,9 @@ outer HTTP cleanup. Tokens remain transient; no raw provider diagnostics enter p
 
 Browser fixtures exercise native fetch/JSON serialization and real IndexedDB reloads against routed
 synthetic service responses. They do not measure hosted CORS, provider metadata/bundle atomicity,
-network-stack retransmission or runtime behavior. D2030 remains open. Service settings, keys/Vault,
-first owner and executable runtime verification remain required. See the
+network-stack retransmission or runtime behavior. D2030 remains open. The following boundaries
+implement service settings, privileged key reads and guarded Vault initialization. First owner,
+production composition and executable runtime verification remain required. See the
 [publisher evidence](../plans/migration/evidence/07.2-provisioning-function-publisher.md).
 
 ## Resumable service configuration
@@ -559,9 +560,46 @@ receives only the separately validated public connection metadata.
 
 The [current API key guide](https://supabase.com/docs/guides/getting-started/api-keys) documents
 modern publishable/secret roles and named runtime key dictionaries. The reader is a local privileged
-module, not a browser workaround for D600. Vault initialization, deliberate first-owner handling,
-production composition and authenticated runtime acceptance remain required. See the
+module, not a browser workaround for D600. Guarded initial Vault configuration is implemented below.
+Deliberate first-owner handling, production composition and authenticated runtime acceptance remain
+required. See the
 [executed evidence](../plans/migration/evidence/07.2-provisioning-key-reader.md).
+
+## Guarded initial Vault configuration
+
+`createProvisioningVaultCoordinator` is a privileged server module. It concurrently reads current
+original/project authority and default keys through the existing key reader, plus a credential-free
+SQL logging preflight. The exact positive preflight must arrive before any secret is sent as a SQL
+parameter. The commit uses only fixed build-owned SQL and bound JSON values. Current original
+nonce/time/setup/project, hosted installation and the entire ordered migration ledger are checked
+under the shared setup transaction lock before configuration can change. Logging is checked again
+inside that transaction. Credentials never enter SQL text or a public result.
+
+The transaction takes the existing hosted-dispatch mutex. If configuration exists, project reference,
+publishable key and actual decrypted Vault content must match the current pair. A match is readback
+only: active flags, schedule identifiers, failure state, Vault identity and credential remain unchanged.
+Any mismatch or absent decrypted content yields an explicit recovery-required result. Initial setup
+does not silently rotate a key or disable an existing working instance.
+
+For an absent configuration, the identity serialization row is locked and must have no recorded
+first owner. The existing `eb_private.fn_hosted_dispatch_configure` then creates the nonsecret Vault
+placeholder and updates its value inside the same transaction. Final SQL readback requires the exact
+project/public key/decrypted secret and disabled initial scheduling with no cron identifier. A failed
+write or false helper acknowledgment rolls back all rows. A previously provisioned instance without
+configuration is a recovery case, not a fresh installation.
+
+Only a strict committed configured result returns nonsecret original/public-key evidence. Lost
+responses and owner retirement retain uncertainty; the next explicit call repeats the guarded
+transaction, which observes an exact existing configuration without replacing it. There is no
+automatic retry, local readiness flag, browser secret storage, new hosted endpoint or scheduler
+activation. Current key reads and database commits are separate services, so a later external key
+rotation still requires its explicit recovery/rotation flow and executable runtime verification.
+
+The [Vault API](https://supabase.com/docs/guides/database/vault) supplies encrypted storage and
+controlled decrypted access. Local SQL tests use the existing synthetic Vault facade to prove
+transactions, permissions and control flow; they do not prove hosted encryption or provider logging.
+The [executed evidence](../plans/migration/evidence/07.2-provisioning-vault.md) distinguishes those
+boundaries. D600/D1833, D2030, production composition and complete setup acceptance remain pending.
 
 ## Discovery and target verification
 

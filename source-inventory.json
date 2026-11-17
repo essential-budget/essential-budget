@@ -9646,5 +9646,29 @@
   "packages/platform/tests/provisioning-key-reader.integration.test.ts": {
     "kind": "test",
     "reason": "Nonproduction privileged setup integration test"
+  },
+  "packages/platform/src/server/provisioning-vault-sql.ts": {
+    "kind": "pure",
+    "reason": "Fixed guarded initial Vault SQL with exact original and build ledger checks"
+  },
+  "packages/platform/src/server/provisioning-vault-policy.ts": {
+    "kind": "pure",
+    "reason": "Build-bound Vault descriptors and preflight/commit response validation"
+  },
+  "packages/platform/src/server/provisioning-vault-coordinator.ts": {
+    "kind": "effect",
+    "reason": "Bounded privileged logging preflight, key discovery and initial Vault configuration"
+  },
+  "packages/platform/tests/provisioning-vault-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral unit test"
+  },
+  "packages/platform/tests/provisioning-vault-coordinator.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction privileged setup effect integration"
+  },
+  "scripts/tests/provisioning-vault.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL original-bound Vault initialization and recovery controls"
   }
 }

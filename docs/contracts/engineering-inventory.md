@@ -1,5 +1,13 @@
 # Engineering inventory
 
+Vault initialization adds two pure SQL/descriptor policies, a privileged coordinator, unit/integration
+suites and a disposable SQL suite. Inventory **2,418**; **384 pure sources** meet per-file four-metric
+100% across **5,671 units/351 files**. All **4,187 platform cases/244 files**, **18 actual SQL cases**,
+fourteen uncached static/build tasks, ten-service Edge build, twenty mutation smoke journeys and
+**70 artifacts** pass. D2039 resolves fixture failures; D2030 remains open. No application migration,
+initializer, mounted UI/version, dependency or coverage exclusion changes. See the
+[Vault evidence](../plans/migration/evidence/07.2-provisioning-vault.md).
+
 Privileged key discovery adds one pure core policy/unit suite and one server reader/integration
 suite. The existing service secret-key schema moves unchanged to the portable provider contract;
 its server export remains compatible. Inventory **2,412**; **382 pure sources** meet per-file

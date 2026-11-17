@@ -1,5 +1,46 @@
 # Migration session checkpoint
 
+## 07.2 guarded Vault initialization verified locally; deliberate first owner next (2026-11-17)
+
+Based on `220f9659`, branch `feature/schedule-timing`. The
+[Vault evidence](evidence/07.2-provisioning-vault.md) records safe logging preflight, exact original/
+ledger guards, initial configuration and transaction-verified readback. All 5,671 units/351 files,
+384 pure sources at per-file four-metric 100% (10,638/8,962/2,676/9,682), 4,187 platform cases/244
+files, eighteen actual SQL cases, fourteen uncached static/build tasks, ten-service Edge build,
+twenty mutation smoke journeys and 70 artifacts pass. Inventory 2,418; versions 0.0.153 / 0202 /
+0188, backup content 3 unchanged. D2039 resolves two fixture failures with evidence retained.
+Next unused D2040. 07.2 and Phase 07 remain active; continue immediately.
+
+**Exact next action:** implement the deliberate first-owner original intent and protected recovery
+journal, followed by privileged Auth creation/readback and exact-ID one-time finalization. The
+existing admission policy/handler already demonstrates fixed-ID Auth administration and private
+application metadata correlation; reuse its supported transport and stable failure handling. Verify
+signup remains disabled before Auth creation. Persist the intended identity remotely before dispatch,
+never its password. Reconcile only the original account; do not adopt or reset an unrelated identity.
+`fn_provision_first_owner` serializes one target and preserves historical receipt semantics, but the
+new coordinator still needs exact original/build/journal guards in its final transaction. Current
+membership and ordinary sign-in must be verified separately after historical provisioning.
+
+Vault configuration is server-only and returns only nonsecret original/public-key evidence. Initial
+reads are concurrent; positive credential-free SQL preflight precedes secret parameters. The guarded
+transaction checks current original and full hosted ledger, takes the dispatch mutex, and either
+observes an exact configuration or initializes one while no first owner exists. Matching active state
+is preserved. Conflicting keys/project or a provisioned instance with missing configuration requires
+recovery. Actual decrypted readback and disabled initial schedule are checked before success. Lost
+replies replay without duplicate Vault identity. No schedule activation, new hosted endpoint,
+application migration, initializer or UI change is included.
+
+Use `.local/provisioning-vault/`: `unit-first.log` (6), `integration-first.log` (20), `sql-final.log`
+(18), coverage/report/binding, final static/platform/Edge/smoke/artifacts and review. `sql-first.log`
+retains D2039's thirteen-pass/two-failure fixture graph. The SQL facade is synthetic and proves no
+hosted Vault encryption or logging. Earlier service/storage browser and function-stage SQL graphs
+were not rerun. No hosted credential or paid resource was used.
+
+D2030 remains enabled and failing with its original delivery measurements. D600/D1833 and full
+R1/R33 remain pending. Continue first owner, privileged composition, runtime checks, release packaging
+and guided SQL refusal remediation. Keep desktop/GCP deferred, report phase starts/completions,
+verify staged hashes and commit separately before continuing the next dependency.
+
 ## 07.2 privileged key discovery verified locally; Vault initialization next (2026-11-17)
 
 Based on `5f7fe637`, branch `feature/schedule-timing`. The

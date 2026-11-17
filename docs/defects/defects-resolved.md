@@ -1,5 +1,17 @@
 # Resolved defects
 
+## D2039: Vault database fixtures fail before their intended assertions
+
+The first Vault SQL graph passes thirteen cases and fails two. The conflicting-project fixture
+uses a 21-character reference, which violates the existing 20-character constraint before setup
+can inspect the conflict. The failed-update fixture attaches to `vault.secrets`, whose update also
+runs inside the placeholder creation helper, before the intended wrapped credential update. Use a
+valid different reference and target the separate synthetic value update to exercise the intended
+rollback boundary. Preserve `.local/provisioning-vault/sql-first.log`; production checks and
+constraints remain unchanged.
+
+Resolved 2026-11-17: The fixtures now use a valid different project reference and target the wrapped synthetic credential update. All eighteen SQL cases pass, including exact coordinator recovery after a lost committed reply. Production constraints and SQL remain unchanged by these corrections. See the [Vault evidence](../plans/migration/evidence/07.2-provisioning-vault.md).
+
 ## D2037: key-reader fixture expects the wrong existing identity refusal
 
 The first key-reader integration graph passes twenty cases and fails one because its changed-project

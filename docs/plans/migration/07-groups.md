@@ -1,5 +1,16 @@
 # Phase 07: Sharing, group provisioning, and administration
 
+The [guarded Vault initializer](evidence/07.2-provisioning-vault.md) now checks safe logging,
+current original authority and the complete hosted ledger before initial configuration. Exact replay
+verifies the existing secret without rotation or disabling active settings; conflicts require recovery.
+All **5,671 units/351 files**, **384 pure sources** at per-file four-metric 100%, **4,187 platform
+cases/244 files**, **18 disposable PostgreSQL cases**, fourteen uncached static/build tasks,
+ten-service Edge build, twenty mutation smoke journeys and **70 artifacts** pass. D2039 resolves
+its two fixture failures with evidence retained. Inventory **2,418**; versions **0.0.153 / 0202 /
+0188**, backup content 3 unchanged. **D2030 remains open with its enabled failing upload regression.**
+**07.2 and Phase 07 remain active** for deliberate first owner, production composition and runtime
+checks. Continue the website/PWA track and report phase starts/completions.
+
 The [privileged key reader](evidence/07.2-provisioning-key-reader.md) now checks current
 original/project authority and retrieves the default modern keys used by the hosted runtime.
 Keys remain transient within the server module; no browser connection or progress record gains
