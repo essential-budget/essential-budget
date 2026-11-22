@@ -1,5 +1,18 @@
 # Migration execution guide
 
+## Current handoff (2026-11-22)
+
+Completed phase branches are integrated on `main` and synchronized with the remote. This is not Phase
+07 completion. A fresh `bun run test:unit` passes all **5,743 units/358 files**. No current successful
+full `bun run verify` result is recorded; rerun that gate before release or completion claims.
+
+**Phase 07.2 and Phase 07 remain active.** D2030 remains enabled and failing: Chromium can redeliver a
+claimed upload after a connection reset. Keep the exact assertion enabled. Next, compose ordinary
+browser owner sign-in with a fresh session-wide bootstrap generation for the public handoff, verifying
+the selected connection, current user, instance and administrator access while rejecting stale results.
+Then continue guided recovery, release packaging, SQL-refusal remediation and remaining acceptance.
+Hosted acceptance, D600/D1833, D2030 and full R1/R33 remain unaccepted.
+
 The [deliberate owner composition](evidence/07.2-provisioning-owner-setup.md) now connects verified
 initialization to exact owner provisioning or explicit archived-attempt completion, ending at a public
 sign-in-required handoff. All **5,743 units/358 files**, **393 pure sources at four-metric 100%**,
