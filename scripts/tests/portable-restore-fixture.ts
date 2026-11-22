@@ -214,7 +214,7 @@ export const stage = (
         budget: [
           {
             ...budgetRow,
-            ...(contentVersion === 2 ? { sharing_mode: "personal" } : {}),
+            ...(contentVersion >= 2 ? { sharing_mode: "personal" } : {}),
             id: sourceId,
           },
         ],

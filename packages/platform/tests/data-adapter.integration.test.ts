@@ -1,8 +1,18 @@
+import { populatedOccurrenceSnapshot } from "./budget-occurrence-fixture.js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+  transactionCommandSchema,
+  transactionEntitySchema,
+  transactionMutationResultSchema,
   budgetCommandSchema,
+  budgetOccurrencesSchema,
+  budgetOccurrencePageRequestSchema,
   categoryCommandSchema,
   flowCommandSchema,
+  resolutionCommandSchema,
+  resolutionMutationResultSchema,
+  scheduleEntityToProjection,
+  type ResolutionCommand,
 } from "@essential-budget/core";
 import { platformError } from "@essential-budget/core/errors";
 import { createAdapterScope } from "../src/adapter-scope.js";
@@ -82,6 +92,157 @@ function setup(
   return { scope, connection, session, transport, adapter };
 }
 afterEach(() => vi.useRealTimers());
+
+describe("coherent budget occurrence read adapter", () => {
+  const request = { budgetId: id };
+  const snapshot = {
+    budgetId: id,
+    permission: "view",
+    scopeRevision: 7,
+    accounts: [],
+    categories: [],
+    flows: [],
+    changes: [],
+    openTransactions: [],
+    history: [],
+  };
+  function pageFor(value: unknown, input: unknown) {
+    const snapshot = budgetOccurrencesSchema.safeParse(value);
+    if (!snapshot.success) return value;
+    const target = budgetOccurrencePageRequestSchema.parse(input);
+    const items = snapshot.data[target.family];
+    return {
+      budgetId: snapshot.data.budgetId,
+      permission: snapshot.data.permission,
+      scopeRevision: snapshot.data.scopeRevision,
+      family: target.family,
+      afterId: target.afterId,
+      nextAfterId: null,
+      totalCount: items.length,
+      items,
+    };
+  }
+  it("validates the request and correlates a complete current snapshot", async () => {
+    let response: unknown = snapshot;
+    const state = setup(async (call) => {
+      call.dispatched();
+      return pageFor(response, call.request);
+    });
+    await expect(
+      state.adapter.readBudgetOccurrences(state.session, {
+        ...request,
+        userId: other,
+      }),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(state.transport.execute).not.toHaveBeenCalled();
+    await expect(
+      state.adapter.readBudgetOccurrences(state.session, request),
+    ).resolves.toEqual(snapshot);
+    expect(state.transport.execute.mock.calls[0]?.[0]).toMatchObject({
+      operation: "budget-occurrences.read",
+      request,
+    });
+    for (const invalid of [
+      { ...snapshot, budgetId: other },
+      { ...snapshot, scopeRevision: -1 },
+      { ...snapshot, history: undefined },
+      { ...snapshot, extra: true },
+      { ...snapshot, permission: "administrator" },
+    ]) {
+      response = invalid;
+      await expect(
+        state.adapter.readBudgetOccurrences(state.session, request),
+      ).rejects.toMatchObject({ code: "retry_later" });
+    }
+    response = snapshot;
+    await expect(
+      state.adapter.readBudgetOccurrences(state.session, request),
+    ).resolves.toEqual(snapshot);
+    state.scope.clear();
+  });
+  it.each(["caller", "session", "connection"] as const)(
+    "fences a late snapshot after %s cancellation",
+    async (kind) => {
+      const pending = deferred();
+      const state = setup(async (call) => {
+        call.dispatched();
+        return pending.promise;
+      });
+      const controller = new AbortController();
+      const outcome = expect(
+        state.adapter.readBudgetOccurrences(state.session, request, {
+          signal: controller.signal,
+        }),
+      ).rejects.toMatchObject({ code: "cancelled" });
+      if (kind === "caller") controller.abort();
+      else if (kind === "session") state.scope.clear();
+      else state.scope.select({ connectionId: other, mode: "hosted" });
+      await outcome;
+      expect(state.transport.execute.mock.calls[0]?.[0].signal.aborted).toBe(
+        true,
+      );
+      pending.resolve(snapshot);
+      state.scope.clear();
+    },
+  );
+  it("bounds slow reads and releases admission for an explicit retry", async () => {
+    vi.useFakeTimers();
+    const pending = deferred();
+    let slow = true;
+    const state = setup(async (call) => {
+      call.dispatched();
+      return slow ? pending.promise : pageFor(snapshot, call.request);
+    });
+    const outcome = expect(
+      state.adapter.readBudgetOccurrences(state.session, request),
+    ).rejects.toMatchObject({ code: "retry_later" });
+    await vi.advanceTimersByTimeAsync(1000);
+    await outcome;
+    expect(state.transport.execute.mock.calls[0]?.[0].signal.aborted).toBe(
+      true,
+    );
+    expect(vi.getTimerCount()).toBe(0);
+    slow = false;
+    await expect(
+      state.adapter.readBudgetOccurrences(state.session, request),
+    ).resolves.toEqual(snapshot);
+    pending.resolve(snapshot);
+    state.scope.clear();
+  });
+  it.each(["denied", "unauthenticated", "membership_required"] as const)(
+    "keeps %s distinct from empty collections",
+    async (code) => {
+      const state = setup(async (call) => {
+        call.dispatched();
+        throw platformError(code);
+      });
+      await expect(
+        state.adapter.readBudgetOccurrences(state.session, request),
+      ).rejects.toMatchObject({ code });
+      state.scope.clear();
+    },
+  );
+  it("keeps deferred native dispatch explicitly unavailable", async () => {
+    const scope = createAdapterScope();
+    const connection = scope.select({ connectionId: id, mode: "local" });
+    const session = scope.bind(connection, {
+      ...ready,
+      mode: "local",
+      localRecoveryRequired: true,
+    });
+    const execute = vi.fn();
+    const adapter = createDataAdapter({
+      scope,
+      connection,
+      transport: { execute },
+    });
+    await expect(
+      adapter.readBudgetOccurrences(session, request),
+    ).rejects.toMatchObject({ code: "capability_unavailable" });
+    expect(execute).not.toHaveBeenCalled();
+    scope.clear();
+  });
+});
 
 describe("authorized budget ownership display", () => {
   const request = { budgetId: id };
@@ -542,6 +703,566 @@ describe("authorized flow deletion impact", () => {
     });
     await expect(
       adapter.readFlowDeletionImpact(session, request),
+    ).rejects.toMatchObject({ code: "capability_unavailable" });
+    expect(execute).not.toHaveBeenCalled();
+    scope.clear();
+  });
+});
+
+describe("authorized schedule deletion impact", () => {
+  const scheduleId = "00000000-0000-4000-8000-000000000003";
+  const request = { budgetId: id, flowId: other, scheduleId };
+  const ownership = {
+    budgetId: id,
+    permission: "owner",
+    scopeRevision: 2,
+    flow: {
+      id: other,
+      budgetId: id,
+      version: 2,
+      name: "Synthetic flow",
+      description: null,
+      accountId: id,
+      categoryId: id,
+      transferToAccountId: null,
+      autoPay: false,
+      showProgress: false,
+      spansPeriod: false,
+      bankDescription: null,
+      sortOrder: "1",
+      schedules: [
+        {
+          id: scheduleId,
+          budgetId: id,
+          flowId: other,
+          amount: 125,
+          kind: "one-time",
+          oneTimeDate: "2026-10-18",
+          startDate: null,
+          intervalEvery: null,
+          endDate: null,
+          startingPosition: 1,
+          weekdays: [],
+          monthDays: [],
+          resolvedPositions: [],
+          deletedPositions: [],
+          createdAt: "2026-10-18T00:00:00.000Z",
+          updatedAt: "2026-10-18T00:00:00.000Z",
+          version: 1,
+        },
+      ],
+      createdAt: "2026-10-18T00:00:00.000Z",
+      updatedAt: "2026-10-18T00:00:00.000Z",
+    },
+    scheduleId,
+    affected: {
+      occurrenceChanges: 0,
+      resolvedOccurrences: 0,
+      deletedOccurrences: 0,
+      history: 0,
+      transactions: 0,
+      linkedReceipts: 0,
+      receiptPostings: 0,
+    },
+  };
+  it("validates its target before dispatch and rejects malformed or foreign snapshots", async () => {
+    let response: unknown = ownership;
+    const state = setup(async (call) => {
+      call.dispatched();
+      return response;
+    });
+    await expect(
+      state.adapter.readScheduleDeletionImpact(state.session, {
+        ...request,
+        userId: other,
+      }),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(state.transport.execute).not.toHaveBeenCalled();
+    await expect(
+      state.adapter.readScheduleDeletionImpact(state.session, request),
+    ).resolves.toEqual(ownership);
+    expect(state.transport.execute.mock.calls[0]?.[0]).toMatchObject({
+      operation: "schedule-deletion.read",
+      request,
+    });
+    for (const target of [
+      { ...request, flowId: id },
+      { ...request, scheduleId: other },
+    ])
+      await expect(
+        state.adapter.readScheduleDeletionImpact(state.session, target),
+      ).rejects.toMatchObject({ code: "retry_later" });
+    for (const invalid of [
+      {
+        ...ownership,
+        budgetId: other,
+        flow: {
+          ...ownership.flow,
+          budgetId: other,
+          schedules: ownership.flow.schedules.map((row) => ({
+            ...row,
+            budgetId: other,
+          })),
+        },
+      },
+      { ...ownership, flow: { ...ownership.flow, id } },
+      { ...ownership, affected: { ...ownership.affected, history: -1 } },
+      { ...ownership, owners: [id] },
+    ]) {
+      response = invalid;
+      await expect(
+        state.adapter.readScheduleDeletionImpact(state.session, request),
+      ).rejects.toMatchObject({ code: "retry_later" });
+    }
+    state.scope.clear();
+  });
+  it("fences a late deletion impact read when the session closes", async () => {
+    const pending = deferred();
+    const state = setup(async (call) => {
+      call.dispatched();
+      return pending.promise;
+    });
+    const result = expect(
+      state.adapter.readScheduleDeletionImpact(state.session, request),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    state.scope.clear();
+    await result;
+    pending.resolve(ownership);
+  });
+  it("bounds slow impact analysis and releases its slot for retry", async () => {
+    vi.useFakeTimers();
+    const pending = deferred();
+    let slow = true;
+    const state = setup(async (call) => {
+      call.dispatched();
+      return slow ? pending.promise : ownership;
+    });
+    const outcome = expect(
+      state.adapter.readScheduleDeletionImpact(state.session, request),
+    ).rejects.toMatchObject({ code: "retry_later" });
+    await vi.advanceTimersByTimeAsync(1000);
+    await outcome;
+    expect(state.transport.execute.mock.calls[0]?.[0].signal.aborted).toBe(
+      true,
+    );
+    expect(vi.getTimerCount()).toBe(0);
+    slow = false;
+    await expect(
+      state.adapter.readScheduleDeletionImpact(state.session, request),
+    ).resolves.toEqual(ownership);
+    pending.resolve(ownership);
+    state.scope.clear();
+  });
+  it("cancels an admitted review without accepting a late snapshot", async () => {
+    const pending = deferred();
+    const state = setup(async (call) => {
+      call.dispatched();
+      return pending.promise;
+    });
+    const controller = new AbortController();
+    const outcome = expect(
+      state.adapter.readScheduleDeletionImpact(state.session, request, {
+        signal: controller.signal,
+      }),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    controller.abort();
+    await outcome;
+    expect(state.transport.execute.mock.calls[0]?.[0].signal.aborted).toBe(
+      true,
+    );
+    pending.resolve(ownership);
+    state.scope.clear();
+  });
+  it("keeps deferred native deletion impact reads explicitly unavailable", async () => {
+    const scope = createAdapterScope();
+    const connection = scope.select({ connectionId: id, mode: "local" });
+    const session = scope.bind(connection, {
+      ...ready,
+      mode: "local",
+      localRecoveryRequired: true,
+    });
+    const execute = vi.fn();
+    const adapter = createDataAdapter({
+      scope,
+      connection,
+      transport: { execute },
+    });
+    await expect(
+      adapter.readScheduleDeletionImpact(session, request),
+    ).rejects.toMatchObject({ code: "capability_unavailable" });
+    expect(execute).not.toHaveBeenCalled();
+    scope.clear();
+  });
+});
+
+describe("authorized schedule timing impact", () => {
+  const scheduleId = "00000000-0000-4000-8000-000000000003";
+  const timing = {
+    kind: "one-time",
+    oneTimeDate: "2026-10-19",
+    endDate: null,
+    startingPosition: 1,
+  } as const;
+  const request = { budgetId: id, flowId: other, scheduleId, timing };
+  const ownership = {
+    timing,
+    change: { kind: "reset" },
+    budgetId: id,
+    permission: "owner",
+    scopeRevision: 2,
+    flow: {
+      id: other,
+      budgetId: id,
+      version: 2,
+      name: "Synthetic flow",
+      description: null,
+      accountId: id,
+      categoryId: id,
+      transferToAccountId: null,
+      autoPay: false,
+      showProgress: false,
+      spansPeriod: false,
+      bankDescription: null,
+      sortOrder: "1",
+      schedules: [
+        {
+          id: scheduleId,
+          budgetId: id,
+          flowId: other,
+          amount: 125,
+          kind: "one-time",
+          oneTimeDate: "2026-10-18",
+          startDate: null,
+          intervalEvery: null,
+          endDate: null,
+          startingPosition: 1,
+          weekdays: [],
+          monthDays: [],
+          resolvedPositions: [],
+          deletedPositions: [],
+          createdAt: "2026-10-18T00:00:00.000Z",
+          updatedAt: "2026-10-18T00:00:00.000Z",
+          version: 1,
+        },
+      ],
+      createdAt: "2026-10-18T00:00:00.000Z",
+      updatedAt: "2026-10-18T00:00:00.000Z",
+    },
+    scheduleId,
+    affected: {
+      occurrenceChanges: 0,
+      resolvedOccurrences: 0,
+      deletedOccurrences: 0,
+      history: 0,
+      transactions: 0,
+      linkedReceipts: 0,
+      receiptPostings: 0,
+    },
+  };
+  it("validates its target before dispatch and rejects malformed or foreign snapshots", async () => {
+    let response: unknown = ownership;
+    const state = setup(async (call) => {
+      call.dispatched();
+      return response;
+    });
+    await expect(
+      state.adapter.readScheduleTimingImpact(state.session, {
+        ...request,
+        userId: other,
+      }),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(state.transport.execute).not.toHaveBeenCalled();
+    await expect(
+      state.adapter.readScheduleTimingImpact(state.session, request),
+    ).resolves.toEqual(ownership);
+    expect(state.transport.execute.mock.calls[0]?.[0]).toMatchObject({
+      operation: "schedule-timing.read",
+      request,
+    });
+    for (const target of [
+      { ...request, flowId: id },
+      { ...request, scheduleId: other },
+      { ...request, timing: { ...timing, oneTimeDate: "2026-10-20" } },
+    ])
+      await expect(
+        state.adapter.readScheduleTimingImpact(state.session, target),
+      ).rejects.toMatchObject({ code: "retry_later" });
+    for (const invalid of [
+      {
+        ...ownership,
+        budgetId: other,
+        flow: {
+          ...ownership.flow,
+          budgetId: other,
+          schedules: ownership.flow.schedules.map((row) => ({
+            ...row,
+            budgetId: other,
+          })),
+        },
+      },
+      { ...ownership, flow: { ...ownership.flow, id } },
+      { ...ownership, affected: { ...ownership.affected, history: -1 } },
+      { ...ownership, owners: [id] },
+      { ...ownership, change: { kind: "unchanged" } },
+    ]) {
+      response = invalid;
+      await expect(
+        state.adapter.readScheduleTimingImpact(state.session, request),
+      ).rejects.toMatchObject({ code: "retry_later" });
+    }
+    state.scope.clear();
+  });
+  it("fences a late timing impact read when the session closes", async () => {
+    const pending = deferred();
+    const state = setup(async (call) => {
+      call.dispatched();
+      return pending.promise;
+    });
+    const result = expect(
+      state.adapter.readScheduleTimingImpact(state.session, request),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    state.scope.clear();
+    await result;
+    pending.resolve(ownership);
+  });
+  it("bounds slow impact analysis and releases its slot for retry", async () => {
+    vi.useFakeTimers();
+    const pending = deferred();
+    let slow = true;
+    const state = setup(async (call) => {
+      call.dispatched();
+      return slow ? pending.promise : ownership;
+    });
+    const outcome = expect(
+      state.adapter.readScheduleTimingImpact(state.session, request),
+    ).rejects.toMatchObject({ code: "retry_later" });
+    await vi.advanceTimersByTimeAsync(1000);
+    await outcome;
+    expect(state.transport.execute.mock.calls[0]?.[0].signal.aborted).toBe(
+      true,
+    );
+    expect(vi.getTimerCount()).toBe(0);
+    slow = false;
+    await expect(
+      state.adapter.readScheduleTimingImpact(state.session, request),
+    ).resolves.toEqual(ownership);
+    pending.resolve(ownership);
+    state.scope.clear();
+  });
+  it("cancels an admitted review without accepting a late snapshot", async () => {
+    const pending = deferred();
+    const state = setup(async (call) => {
+      call.dispatched();
+      return pending.promise;
+    });
+    const controller = new AbortController();
+    const outcome = expect(
+      state.adapter.readScheduleTimingImpact(state.session, request, {
+        signal: controller.signal,
+      }),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    controller.abort();
+    await outcome;
+    expect(state.transport.execute.mock.calls[0]?.[0].signal.aborted).toBe(
+      true,
+    );
+    pending.resolve(ownership);
+    state.scope.clear();
+  });
+  it("keeps deferred native timing impact reads explicitly unavailable", async () => {
+    const scope = createAdapterScope();
+    const connection = scope.select({ connectionId: id, mode: "local" });
+    const session = scope.bind(connection, {
+      ...ready,
+      mode: "local",
+      localRecoveryRequired: true,
+    });
+    const execute = vi.fn();
+    const adapter = createDataAdapter({
+      scope,
+      connection,
+      transport: { execute },
+    });
+    await expect(
+      adapter.readScheduleTimingImpact(session, request),
+    ).rejects.toMatchObject({ code: "capability_unavailable" });
+    expect(execute).not.toHaveBeenCalled();
+    scope.clear();
+  });
+});
+
+describe("current reader schedule overview", () => {
+  const scheduleId = "00000000-0000-4000-8000-000000000003";
+  const request = { budgetId: id, flowId: other };
+  const overview = {
+    budgetId: id,
+    permission: "view",
+    scopeRevision: 2,
+    flow: {
+      id: other,
+      budgetId: id,
+      version: 2,
+      name: "Synthetic flow",
+      description: null,
+      accountId: id,
+      categoryId: id,
+      transferToAccountId: null,
+      autoPay: false,
+      showProgress: false,
+      spansPeriod: false,
+      bankDescription: null,
+      sortOrder: "1",
+      schedules: [
+        {
+          id: scheduleId,
+          budgetId: id,
+          flowId: other,
+          amount: 125,
+          kind: "one-time",
+          oneTimeDate: "2026-10-18",
+          startDate: null,
+          intervalEvery: null,
+          endDate: null,
+          startingPosition: 1,
+          weekdays: [],
+          monthDays: [],
+          resolvedPositions: [],
+          deletedPositions: [],
+          createdAt: "2026-10-18T00:00:00.000Z",
+          updatedAt: "2026-10-18T00:00:00.000Z",
+          version: 1,
+        },
+      ],
+      createdAt: "2026-10-18T00:00:00.000Z",
+      updatedAt: "2026-10-18T00:00:00.000Z",
+    },
+    customizationCounts: [{ scheduleId, count: 3 }],
+  };
+  it("validates requests and only accepts a complete current overview for the requested reader target", async () => {
+    let response: unknown = overview;
+    const state = setup(async (call) => {
+      call.dispatched();
+      return response;
+    });
+    await expect(
+      state.adapter.readFlowScheduleOverview(state.session, {
+        ...request,
+        userId: other,
+      }),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(state.transport.execute).not.toHaveBeenCalled();
+    await expect(
+      state.adapter.readFlowScheduleOverview(state.session, request),
+    ).resolves.toEqual(overview);
+    expect(state.transport.execute.mock.calls[0]?.[0]).toMatchObject({
+      operation: "flow-schedule-overview.read",
+      request,
+    });
+    for (const target of [
+      { ...request, flowId: id },
+      { ...request, budgetId: other },
+    ])
+      await expect(
+        state.adapter.readFlowScheduleOverview(state.session, target),
+      ).rejects.toMatchObject({ code: "retry_later" });
+    for (const invalid of [
+      { ...overview, customizationCounts: [] },
+      { ...overview, customizationCounts: [{ scheduleId: other, count: 3 }] },
+      { ...overview, customizationCounts: [{ scheduleId, count: -1 }] },
+      {
+        ...overview,
+        customizationCounts: [
+          { scheduleId, count: 3 },
+          { scheduleId, count: 3 },
+        ],
+      },
+      { ...overview, accepted: true },
+      { ...overview, scopeRevision: -1 },
+    ]) {
+      response = invalid;
+      await expect(
+        state.adapter.readFlowScheduleOverview(state.session, request),
+      ).rejects.toMatchObject({ code: "retry_later" });
+    }
+    response = { ...overview, customizationCounts: [{ scheduleId, count: 0 }] };
+    await expect(
+      state.adapter.readFlowScheduleOverview(state.session, request),
+    ).resolves.toEqual(response);
+    state.scope.clear();
+  });
+  it("fences a late overview read when the session closes", async () => {
+    const pending = deferred();
+    const state = setup(async (call) => {
+      call.dispatched();
+      return pending.promise;
+    });
+    const result = expect(
+      state.adapter.readFlowScheduleOverview(state.session, request),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    state.scope.clear();
+    await result;
+    pending.resolve(overview);
+  });
+  it("bounds slow overview reads and releases its slot for retry", async () => {
+    vi.useFakeTimers();
+    const pending = deferred();
+    let slow = true;
+    const state = setup(async (call) => {
+      call.dispatched();
+      return slow ? pending.promise : overview;
+    });
+    const outcome = expect(
+      state.adapter.readFlowScheduleOverview(state.session, request),
+    ).rejects.toMatchObject({ code: "retry_later" });
+    await vi.advanceTimersByTimeAsync(1000);
+    await outcome;
+    expect(state.transport.execute.mock.calls[0]?.[0].signal.aborted).toBe(
+      true,
+    );
+    expect(vi.getTimerCount()).toBe(0);
+    slow = false;
+    await expect(
+      state.adapter.readFlowScheduleOverview(state.session, request),
+    ).resolves.toEqual(overview);
+    pending.resolve(overview);
+    state.scope.clear();
+  });
+  it("cancels an admitted read without accepting a late snapshot", async () => {
+    const pending = deferred();
+    const state = setup(async (call) => {
+      call.dispatched();
+      return pending.promise;
+    });
+    const controller = new AbortController();
+    const outcome = expect(
+      state.adapter.readFlowScheduleOverview(state.session, request, {
+        signal: controller.signal,
+      }),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    controller.abort();
+    await outcome;
+    expect(state.transport.execute.mock.calls[0]?.[0].signal.aborted).toBe(
+      true,
+    );
+    pending.resolve(overview);
+    state.scope.clear();
+  });
+  it("keeps deferred native overview reads explicitly unavailable", async () => {
+    const scope = createAdapterScope();
+    const connection = scope.select({ connectionId: id, mode: "local" });
+    const session = scope.bind(connection, {
+      ...ready,
+      mode: "local",
+      localRecoveryRequired: true,
+    });
+    const execute = vi.fn();
+    const adapter = createDataAdapter({
+      scope,
+      connection,
+      transport: { execute },
+    });
+    await expect(
+      adapter.readFlowScheduleOverview(session, request),
     ).rejects.toMatchObject({ code: "capability_unavailable" });
     expect(execute).not.toHaveBeenCalled();
     scope.clear();
@@ -1210,6 +1931,117 @@ describe("current-session welcome completion", () => {
   });
 });
 
+describe("current-user account timezone mutation", () => {
+  const command = {
+    command: "timezone.set",
+    requestId: id,
+    expectedVersion: 1,
+    timezone: "Asia/Tokyo",
+  } as const;
+  const receipt = {
+    requestId: id,
+    userId: id,
+    timezone: "Asia/Tokyo",
+    settingsVersion: 2,
+    scopeRevision: 1,
+  };
+  it("refuses client identity and confirms only the exact actor, choice and version", async () => {
+    const state = setup(async (call) => {
+      call.dispatched();
+      return receipt;
+    });
+    const excess = { ...command, userId: other };
+    await expect(
+      state.adapter.setTimezone(state.session, excess),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(state.transport.execute).not.toHaveBeenCalled();
+    await expect(
+      state.adapter.setTimezone(state.session, command),
+    ).resolves.toEqual(receipt);
+    expect(state.transport.execute.mock.calls[0]?.[0]).toMatchObject({
+      operation: "timezone.mutate",
+      request: command,
+      context: state.session,
+    });
+    for (const output of [
+      { ...receipt, requestId: other },
+      { ...receipt, userId: other },
+      { ...receipt, timezone: "UTC" },
+      { ...receipt, settingsVersion: 3 },
+      { ...receipt, scopeRevision: 0 },
+    ]) {
+      state.transport.execute.mockResolvedValueOnce(output);
+      await expect(
+        state.adapter.setTimezone(state.session, command),
+      ).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+        requestId: id,
+      });
+    }
+    state.scope.clear();
+    await expect(
+      state.adapter.setTimezone(state.session, command),
+    ).rejects.toMatchObject({ code: "cancelled" });
+  });
+  it("retains exact intent after a dispatched lost response and rejects a retired session", async () => {
+    const state = setup(async (call) => {
+      call.dispatched();
+      throw Error("Synthetic lost response");
+    });
+    await expect(
+      state.adapter.setTimezone(state.session, command),
+    ).rejects.toMatchObject({
+      code: "transport_outcome_unknown",
+      requestId: id,
+    });
+    state.transport.execute.mockImplementationOnce(async (call) => {
+      call.dispatched();
+      return receipt;
+    });
+    await expect(
+      state.adapter.setTimezone(state.session, command),
+    ).resolves.toEqual(receipt);
+    expect(
+      state.transport.execute.mock.calls.map(([call]) => call.request),
+    ).toEqual([command, command]);
+    state.scope.clear();
+    await expect(
+      state.adapter.setTimezone(state.session, command),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    expect(state.transport.execute).toHaveBeenCalledTimes(2);
+  });
+  it("distinguishes pre-dispatch cancellation and keeps the deferred native protocol unavailable", async () => {
+    const state = setup();
+    const controller = new AbortController();
+    controller.abort();
+    await expect(
+      state.adapter.setTimezone(state.session, command, {
+        signal: controller.signal,
+      }),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    expect(state.transport.execute).not.toHaveBeenCalled();
+    state.scope.clear();
+    const scope = createAdapterScope();
+    const connection = scope.select({ connectionId: id, mode: "local" });
+    const session = scope.bind(connection, {
+      ...ready,
+      mode: "local",
+      localRecoveryRequired: true,
+    });
+    const execute = vi.fn();
+    const adapter = createDataAdapter({
+      connection,
+      scope,
+      transport: { execute },
+    });
+    await expect(adapter.setTimezone(session, command)).rejects.toMatchObject({
+      code: "capability_unavailable",
+    });
+    expect(execute).not.toHaveBeenCalled();
+    scope.clear();
+  });
+});
+
 describe("scoped financial collection reads", () => {
   const request = { budgetId: id };
   const contents = {
@@ -1602,4 +2434,329 @@ describe("flow aggregate receipt correlation", () => {
       state.scope.clear();
     },
   );
+});
+
+describe("resolution transition receipt correlation", () => {
+  function resolutionFixture(action: ResolutionCommand["command"]) {
+    const source = populatedOccurrenceSnapshot();
+    const flow = source.flows[0]!;
+    const schedule = flow.schedules[0]!;
+    const account = source.accounts[0]!;
+    const category = source.categories[0]!;
+    const target = {
+      requestId: id,
+      budgetId: source.budgetId,
+      flowId: flow.id,
+      scheduleId: schedule.id,
+      position: 1,
+      expectedFlowVersion: action === "occurrence.unresolve" ? 2 : 1,
+    };
+    const command = resolutionCommandSchema.parse({
+      ...target,
+      command: action,
+      ...(action === "occurrence.resolve" ? { paidDate: "2026-01-01" } : {}),
+      ...(action === "occurrence.unresolve"
+        ? { historyId: other, expectedVersion: 1, reverseBalance: true }
+        : {}),
+    });
+    const history = {
+      id: other,
+      budgetId: source.budgetId,
+      flowId: flow.id,
+      scheduleId: schedule.id,
+      position: 1,
+      status: action === "occurrence.skip" ? "deleted" : "resolved",
+      dueDate: "2026-01-01",
+      payOnDate: "2026-01-01",
+      paidDate: action === "occurrence.skip" ? null : "2026-01-01",
+      name: flow.name,
+      description: null,
+      amount: -100,
+      budgetedAmount: 100,
+      accountId: account.id,
+      categoryId: category.id,
+      transferToAccountId: null,
+      accountSnapshot: {
+        id: account.id,
+        name: account.name,
+        type: account.type,
+        iconName: account.iconName,
+      },
+      categorySnapshot: {
+        id: category.id,
+        name: category.name,
+        type: category.type,
+        iconName: category.iconName,
+        parent: null,
+        paletteIndex: null,
+      },
+      transferSnapshot: null,
+      scheduleSnapshot: {
+        id: schedule.id,
+        flowId: flow.id,
+        amount: schedule.amount,
+        timing: scheduleEntityToProjection(schedule).timing,
+      },
+      changeId: null,
+      trackActuals: false,
+      transactionIds: [],
+      createdAt: flow.createdAt,
+      updatedAt: flow.createdAt,
+      version: 1,
+    };
+    const result = resolutionMutationResultSchema.parse({
+      requestId: command.requestId,
+      scopeRevision: 8,
+      entities: [
+        {
+          kind: "flow",
+          entity: {
+            ...flow,
+            version: target.expectedFlowVersion + 1,
+            schedules: [
+              {
+                ...schedule,
+                version: target.expectedFlowVersion + 1,
+                resolvedPositions: action === "occurrence.resolve" ? [1] : [],
+                deletedPositions: action === "occurrence.skip" ? [1] : [],
+              },
+            ],
+          },
+        },
+        ...(action === "occurrence.unresolve"
+          ? []
+          : [{ kind: "history", entity: history }]),
+        ...(action === "occurrence.skip"
+          ? []
+          : [
+              {
+                kind: "account",
+                entity: {
+                  ...account,
+                  balance: action === "occurrence.unresolve" ? 1000 : 900,
+                  version: action === "occurrence.unresolve" ? 3 : 2,
+                },
+              },
+            ]),
+      ],
+      deleted:
+        action === "occurrence.unresolve"
+          ? [{ kind: "history", id: other, version: 2 }]
+          : [],
+    });
+    return { command, result };
+  }
+  it.each([
+    "occurrence.resolve",
+    "occurrence.skip",
+    "occurrence.unresolve",
+  ] as const)(
+    "keeps mismatched %s uncertain and accepts its exact replay",
+    async (action) => {
+      const data = resolutionFixture(action);
+      let response: unknown = data.result;
+      const state = setup(async (call) => {
+        call.dispatched();
+        expect(call.operation).toBe("resolution.mutate");
+        return response;
+      });
+      await expect(
+        state.adapter.mutateResolution(state.session, {
+          ...data.command,
+          position: 0,
+        }),
+      ).rejects.toMatchObject({ code: "invalid_input" });
+      expect(state.transport.execute).not.toHaveBeenCalled();
+      await expect(
+        state.adapter.mutateResolution(state.session, data.command),
+      ).resolves.toEqual(data.result);
+      const stale = structuredClone(data.result);
+      stale.entities.find((entry) => entry.kind === "flow")!.entity.version--;
+      for (const invalid of [
+        stale,
+        { ...data.result, requestId: other },
+        { ...data.result, entities: [] },
+      ]) {
+        response = invalid;
+        await expect(
+          state.adapter.mutateResolution(state.session, data.command),
+        ).rejects.toMatchObject({
+          code: "transport_outcome_unknown",
+          requestId: data.command.requestId,
+        });
+      }
+      response = data.result;
+      await expect(
+        state.adapter.mutateResolution(state.session, data.command),
+      ).resolves.toEqual(data.result);
+      state.scope.clear();
+    },
+  );
+});
+
+describe("correlated manual transaction replies", () => {
+  const initial = populatedOccurrenceSnapshot();
+  const flow = initial.flows[0]!;
+  const schedule = flow.schedules[0]!;
+  const account = initial.accounts[0]!;
+  const payment = transactionEntitySchema.parse({
+    id: "00000000-0000-4000-8000-000000000080",
+    budgetId: initial.budgetId,
+    flowId: flow.id,
+    scheduleId: schedule.id,
+    position: 1,
+    date: "2026-01-01",
+    amount: 25,
+    description: null,
+    source: "manual",
+    sourceIdentity: null,
+    receiptId: null,
+    historyId: null,
+    balanceState: "applied",
+    createdAt: flow.createdAt,
+    updatedAt: flow.updatedAt,
+    version: 1,
+  });
+  const target = {
+    requestId: id,
+    budgetId: initial.budgetId,
+    flowId: flow.id,
+    scheduleId: schedule.id,
+    position: 1,
+    expectedFlowVersion: 1,
+  };
+  const command = transactionCommandSchema.parse({
+    ...target,
+    command: "transaction.create",
+    input: { date: payment.date, amount: payment.amount },
+  });
+  if (command.command !== "transaction.create")
+    throw new Error("Synthetic transaction create fixture");
+  function receipt() {
+    return transactionMutationResultSchema.parse({
+      requestId: id,
+      scopeRevision: 5,
+      deleted: [],
+      entities: [
+        { kind: "flow", entity: { ...flow, version: 2 } },
+        { kind: "transaction", entity: payment },
+        { kind: "account", entity: { ...account, balance: 975, version: 2 } },
+      ],
+    });
+  }
+  it("dispatches strict input and accepts actual create, update and delete transitions", async () => {
+    let response: unknown = receipt();
+    const state = setup(async (call) => {
+      call.dispatched();
+      return response;
+    });
+    await expect(
+      state.adapter.mutateTransaction(state.session, command),
+    ).resolves.toEqual(response);
+    expect(state.transport.execute.mock.calls[0]![0]).toMatchObject({
+      operation: "transaction.mutate",
+      request: { ...command, input: { ...command.input, description: null } },
+    });
+    const update = transactionCommandSchema.parse({
+      ...target,
+      command: "transaction.update",
+      transactionId: payment.id,
+      expectedVersion: 1,
+      patch: { description: "" },
+    });
+    response = {
+      ...receipt(),
+      entities: receipt()
+        .entities.filter((entry) => entry.kind !== "account")
+        .map((entry) =>
+          entry.kind === "transaction"
+            ? {
+                ...entry,
+                entity: { ...entry.entity, version: 2, description: "" },
+              }
+            : entry,
+        ),
+    };
+    await expect(
+      state.adapter.mutateTransaction(state.session, update),
+    ).resolves.toEqual(response);
+    response = {
+      ...receipt(),
+      entities: receipt().entities.filter(
+        (entry) => entry.kind !== "transaction",
+      ),
+      deleted: [{ kind: "transaction", id: payment.id, version: 2 }],
+    };
+    await expect(
+      state.adapter.mutateTransaction(state.session, {
+        ...target,
+        command: "transaction.delete",
+        transactionId: payment.id,
+        expectedVersion: 1,
+      }),
+    ).resolves.toEqual(response);
+    state.scope.clear();
+  });
+  it("keeps mismatched committed replies uncertain and releases every request slot for exact retry", async () => {
+    let response: unknown = receipt();
+    const state = setup(async (call) => {
+      call.dispatched();
+      return response;
+    });
+    const original = receipt();
+    for (const patch of [
+      { amount: 26 },
+      { date: "2026-01-02" },
+      { description: "Synthetic foreign" },
+      { version: 2 },
+      { position: 2 },
+      { source: "receipt" },
+      { receiptId: other },
+      { sourceIdentity: other },
+      { historyId: other },
+      { balanceState: "deferred" },
+    ]) {
+      response = {
+        ...original,
+        entities: original.entities.map((entry) =>
+          entry.kind === "transaction"
+            ? { ...entry, entity: { ...entry.entity, ...patch } }
+            : entry,
+        ),
+      };
+      await expect(
+        state.adapter.mutateTransaction(state.session, command),
+      ).rejects.toMatchObject({
+        code: "transport_outcome_unknown",
+        requestId: id,
+      });
+    }
+    response = {
+      ...original,
+      entities: original.entities.filter((entry) => entry.kind !== "account"),
+    };
+    await expect(
+      state.adapter.mutateTransaction(state.session, command),
+    ).rejects.toMatchObject({ code: "transport_outcome_unknown" });
+    response = original;
+    await expect(
+      state.adapter.mutateTransaction(state.session, command),
+    ).resolves.toEqual(original);
+    expect(
+      state.transport.execute.mock.calls.every(([call]) => call.signal.aborted),
+    ).toBe(true);
+    state.scope.clear();
+  });
+  it("refuses forged commands before dispatch", async () => {
+    const state = setup(async () => receipt());
+    const forged = {
+      ...command,
+      input: { ...command.input, source: "manual" },
+    };
+    await expect(
+      state.adapter.mutateTransaction(state.session, forged),
+    ).rejects.toMatchObject({ code: "invalid_input" });
+    expect(state.transport.execute).not.toHaveBeenCalled();
+    state.scope.clear();
+  });
 });

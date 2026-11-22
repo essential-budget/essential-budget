@@ -2,6 +2,7 @@ import type { TFunction } from "i18next";
 import type {} from "./i18next.js";
 import {
   DateUtils,
+  type DateStyle,
   formatSchedulePattern,
   plannerGroupingSchema,
   type PlannerGrouping,
@@ -14,6 +15,7 @@ export function scheduleLabel(
   t: TFunction<"common">,
   language: string,
   formatLocale: string,
+  dateFormat: DateStyle = "medium",
 ): string {
   const list = new Intl.ListFormat(language, { type: "conjunction" });
   const weekday = new Intl.DateTimeFormat(language, {
@@ -22,7 +24,9 @@ export function scheduleLabel(
   });
   return formatSchedulePattern(schedule, {
     oneTime: (date) =>
-      t("oneTime", { date: DateUtils.formatDate(date, formatLocale) }),
+      t("oneTime", {
+        date: DateUtils.formatDate(date, formatLocale, dateFormat),
+      }),
     weekly: (count, days) =>
       t("weekly", {
         count,
@@ -55,8 +59,9 @@ export function plannerHeaderLabel(
   start: string,
   t: TFunction<"common">,
   formatLocale: string,
+  dateFormat: DateStyle = "medium",
 ): string {
   return t(`group_${plannerGroupingSchema.parse(grouping)}`, {
-    date: DateUtils.formatDate(start, formatLocale),
+    date: DateUtils.formatDate(start, formatLocale, dateFormat),
   });
 }

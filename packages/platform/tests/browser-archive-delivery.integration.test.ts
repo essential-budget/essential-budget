@@ -66,17 +66,21 @@ function setup() {
     events,
   };
 }
-it("registers a strict offer only with the current activated app worker", async () => {
-  const s = setup();
-  expect(
-    await s.delivery.register(offer, s.producer.port2, s.owner.signal),
-  ).toBe(archiveDeliveryUrl(base, offer.id));
-  expect(s.worker.postMessage).toHaveBeenCalledWith(
-    { ...offer, operation: "archive-download" },
-    [s.producer.port2, expect.anything()],
-  );
-  expect(s.close).not.toHaveBeenCalled();
-});
+it.each([undefined, "backup", "report"] as const)(
+  "registers a strict %s offer only with the current activated app worker",
+  async (kind) => {
+    const s = setup();
+    const value = { ...offer, ...(kind === undefined ? {} : { kind }) };
+    expect(
+      await s.delivery.register(value, s.producer.port2, s.owner.signal),
+    ).toBe(archiveDeliveryUrl(base, offer.id));
+    expect(s.worker.postMessage).toHaveBeenCalledWith(
+      { ...value, operation: "archive-download" },
+      [s.producer.port2, expect.anything()],
+    );
+    expect(s.close).not.toHaveBeenCalled();
+  },
+);
 it("rejects absent, foreign or changed controllers without handing them a port", async () => {
   for (const mode of [
     "missing",

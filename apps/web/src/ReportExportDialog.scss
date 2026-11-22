@@ -1,0 +1,23 @@
+.report-export-dialog {
+  details {
+    display: block;
+
+    p {
+      margin-top: 0.75rem;
+    }
+
+    summary {
+      cursor: pointer;
+      min-height: 44px;
+      align-content: center;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      padding: 0.75rem;
+      background: var(--ion-color-light);
+      border-radius: 0.5rem;
+    }
+  }
+}

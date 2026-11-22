@@ -1,6 +1,27 @@
+.budget-delete-dialog .modal-content {
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+
 .budget-delete-warning {
   p,
   ol {
     margin-bottom: 1rem;
+  }
+}
+
+.budget-delete-counts {
+  margin-block: 1rem;
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.25rem;
+  }
+
+  dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
   }
 }

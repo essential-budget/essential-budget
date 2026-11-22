@@ -1,5 +1,91 @@
 # Identity, ownership and bootstrap
 
+The [member reset contract](instance-member-recovery.md) now covers protected grant issuance,
+private attempts, atomic credential/session fencing, a version-gated handler, durable original recovery
+and selected-connection/account browser composition. Translated mounted controls now implement
+administrator issuance and member original recovery, with local verification complete. D1906-D1909 retain
+original stable-runtime findings and supported-deployment follow-up; they do not erase the later
+[full-schema candidate controls](../plans/migration/evidence/07.1-instance-member-reset-product-races.md).
+A historical outcome never establishes current access or permission to repeat a reset.
+
+## Bound member reset Auth prerequisite in 07.1
+
+The [Auth transaction contract](instance-member-reset-auth.md) binds the tested source/runtime,
+authority, expiry, generations, credential/session changes and original-only recovery. The handler
+refuses unsupported Auth versions before reserving an attempt. Actual local candidate concurrency
+controls establish transaction behavior; a health version string does not attest a managed deployment.
+Managed validation and operational settlement for interrupted attempts remain pending. Browser
+composition and UI implementation continue under these explicit runtime limits.
+
+## Scoped member recovery selection in 07.1
+
+Authenticated DataAdapter lookup and `createInstanceMemberLookupSession` now bind selection to one
+account/instance lifetime and normalized address. Captured ports, explicit reads, immutable snapshots,
+replacement/retirement and epoch-fenced callbacks suppress stale private selections. Missing/ambiguous
+matches stay distinct from denied and retryable failures. Protected credential changes and reset
+authorization follow the current member reset contract. See the [platform contract](instance-member-recovery.md#authenticated-platform-and-scoped-selection)
+and [executed evidence](../plans/migration/evidence/07.1-instance-member-lookup-platform.md).
+
+## Member recovery target selection in 07.1
+
+A strict administrator-only lookup now returns one current instance member by canonical email, or a
+missing/ambiguous result without a guessed identity. It exposes no credentials or nonmember account
+and grants no reset permit. Current role, active status and safe user/membership versions are display
+evidence only. Hosted schema 0194 owns lookup authority and a coherent statement snapshot; later
+migrations add the separate protected reset protocol. See the
+[member recovery contract](instance-member-recovery.md) and
+[executed evidence](../plans/migration/evidence/07.1-instance-member-lookup.md).
+
+## Fresh browser admission handoff in 07.1
+
+The selected browser project now owns a lazy admission coordinator for the current Auth user/session.
+Signed-out creation and authenticated existing-account joins use separate durable namespaces. Auth,
+selection or session replacement retires the old transient owner, while durable originals survive.
+Sign-out retires admission immediately before waiting for remote logout.
+
+Before each new bootstrap owner's initial read, composition captures saved receipts for the current
+actor from anonymous creation and that user's existing-account journals. Only that owner's actual ready
+context can clear unchanged captured receipts matching project, connection, instance and actor. A
+receipt saved after capture waits for a later generation. Unknown originals and other actors' receipts
+remain retained. Storage failure cannot invalidate otherwise valid ready membership.
+
+Existing-account acceptance uses `reconnectAfterAdmission(requestId)` to validate a saved receipt and
+start a fresh same-group generation. New-account sign-in creates that generation naturally. Cached
+bootstrap retry and already pending refreshes do not establish post-admission access. See
+[the admission contract](instance-invitations.md#browser-auth-and-fresh-bootstrap-composition).
+
+## Admission receipt handoff in 07.1
+
+The scoped admission owner retains historical receipts until the caller supplies its actual current
+bootstrap context. It requires matching project, selected connection, hosted mode, instance and actor
+before removing that recovery record. A lost membership, different account/project or intent-only
+record cannot pass that check. Browser composition still must obtain the fresh proof and fence its
+lifetime; this dependency does not perform bootstrap or expose group access itself. Durable receipts
+allow the new-account Auth handoff to retire the old owner without losing a confirmed result. Unknown
+originals remain available for deliberate replay. See
+[durable admission recovery](instance-invitations.md#scoped-admission-state-and-durable-receipts).
+
+## Browser admission boundary in 07.1
+
+The pre-membership transport binds a public connection and optional current Auth user/session before
+work begins. New-account joins send no user credential; existing-account joins acquire a current token
+and reject a different subject, project or session before dispatch. Credentials remain transient and
+the gateway/SQL establish authenticity. Request and receipt identities are strictly correlated.
+A receipt describes a historical committed admission, not current membership: fresh Auth/bootstrap
+must establish current access before the client exposes it. Scoped join ownership, bootstrap handoff
+and mounted UI remain the next dependency. See [admission recovery](instance-invitations.md#browser-transport-and-original-recovery).
+
+## Instance admission in 07.1
+
+Protected admission now has locally verified enrollment, exact-ID Auth orchestration and atomic
+membership finalization. Account creation grants only default personal rows; current SQL authority
+controls membership. Existing identities require current session proof and are never reset by link
+possession. Historical receipts do not restore removed membership. Managed execution remains pending
+because its initial authorized Management API read returns 401 before resource creation; the stored
+credential needs a secure refresh. Browser joins and the remaining reset/recovery lifecycle are still
+pending. See the [admission contract](instance-invitations.md#protected-single-use-admission) and
+[executed evidence](../plans/migration/evidence/07.1-instance-admission.md).
+
 Status: phase 02.2 database and hosted identity boundary complete. The shared identity
 migration and hosted Auth migration are separate manifest entries. The
 [executed evidence](../plans/migration/evidence/02.2-identity-bootstrap.md)
@@ -74,7 +160,8 @@ credentials. Reset authority must cover that instance member, not merely an
 unrelated budget. The instance owner's recovery uses proven management authority;
 it does not depend on a browser session, email service or original computer.
 Local recovery uses the complete backup set and its passphrase under phase 05.
-These recovery workflows are defined requirements, not implemented UI here.
+The member workflow now has translated mounted controls. Management-authority owner recovery remains
+the next implementation dependency; local backup recovery retains its own evidence.
 
 ## One session response
 
@@ -105,3 +192,18 @@ Local bootstrap currently always requires recovery setup. Phase 05 supplies the
 verified state transition before financial entry. Session generation, sign-out
 and group-switch invalidation, adapter mapping, retries and UI hydration remain
 phases 03/04; a database bootstrap response does not prove those client lifecycles.
+
+## Copied invitation link boundary in 07.1
+
+The [portable copied-link contract](instance-invitations.md) now validates transient fragment data
+using current public connection metadata and origin rules. Generic failures omit raw capability
+material; connection-only storage rejects invitation fields. This performs no account creation,
+membership grant or redemption. The [instance command transaction](instance-invitations.md#transactional-issuance-and-revocation)
+now enforces current administration for issuance and revocation, including retries. The hosted
+platform transport, digest-only original-intent journal and transient CSPRNG/digest boundary are
+verified. The [current administrator reader](instance-invitations.md#current-administrator-lifecycle-reader)
+now returns safe lifecycle pages through the hosted adapter and immutable scoped state. Scoped command
+ownership preserves exact recovery and transient material. Browser composition now follows current
+administration and authenticated lifetimes. Exact single-use admission, protected Auth password setup and
+reset/recovery remain required.
+See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-link.md).

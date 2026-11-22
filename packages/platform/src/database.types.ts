@@ -10,6 +10,14 @@ type DatabaseJson =
 export type Database = {
   eb_private: {
     Tables: {
+      budget_disposals: {
+        budget_id: string;
+        owner_user_id: string;
+        name: string;
+        currency: string;
+        version: string;
+        deleted_at: string;
+      };
       budget_guards: {
         budget_id: string;
         lock_revision: string;
@@ -100,6 +108,21 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_apply_occurrence_save: {
+        Args: {
+          request: DatabaseJson | null;
+          actor: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_archive_removed_payments: {
+        Args: {
+          target_budget: string | null;
+          transaction_ids: (string | null)[] | null;
+          written_at: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_assert_identity_removal: {
         Args: {
           target_user_id: string | null;
@@ -118,6 +141,18 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_budget_disposal_blockers: {
+        Args: {
+          target_budget: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_budget_disposal_token: {
+        Args: {
+          target_budget: string | null;
+        };
+        Returns: string | null;
+      };
       fn_budget_json: {
         Args: {
           target_budget_id: string | null;
@@ -130,6 +165,26 @@ export type Database = {
           actor: string | null;
         };
         Returns: DatabaseJson | null;
+      };
+      fn_budget_occurrence_ids: {
+        Args: {
+          target: string | null;
+          family: string | null;
+        };
+        Returns: (string | null)[];
+      };
+      fn_budget_recovery_allowed: {
+        Args: {
+          target_budget: string | null;
+          actor: string | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_cancel_disposal_job: {
+        Args: {
+          target_job: string | null;
+        };
+        Returns: undefined | null;
       };
       fn_category_command_input: {
         Args: {
@@ -190,6 +245,20 @@ export type Database = {
         };
         Returns: string | null;
       };
+      fn_dispose_budget_contents: {
+        Args: {
+          target_budget: string | null;
+          review: DatabaseJson | null;
+          request_id_value: string | null;
+        };
+        Returns: undefined | null;
+      };
+      fn_dispose_budget_job: {
+        Args: {
+          target_job: string | null;
+        };
+        Returns: undefined | null;
+      };
       fn_file_referenced: {
         Args: {
           target: string | null;
@@ -205,9 +274,28 @@ export type Database = {
         };
         Returns: boolean | null;
       };
+      fn_flow_account_replacement_input: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_flow_category_replacement_input: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_flow_command_input: {
         Args: {
           request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_flow_delete: {
+        Args: {
+          request: DatabaseJson | null;
+          actor: string | null;
         };
         Returns: DatabaseJson | null;
       };
@@ -218,10 +306,37 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_flow_schedule_amount: {
+        Args: {
+          target_budget: string | null;
+          target_flow: string | null;
+          review: DatabaseJson | null;
+        };
+        Returns: undefined | null;
+      };
       fn_flow_schedule_input: {
         Args: {
           input: DatabaseJson | null;
           allow_identity: boolean | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_flow_schedule_remove: {
+        Args: {
+          target_budget: string | null;
+          target_flow: string | null;
+          review: DatabaseJson | null;
+          written_at: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_flow_schedule_timing: {
+        Args: {
+          target_budget: string | null;
+          target_flow: string | null;
+          review: DatabaseJson | null;
+          definitions: DatabaseJson | null;
+          written_at: string | null;
         };
         Returns: DatabaseJson | null;
       };
@@ -231,10 +346,22 @@ export type Database = {
         };
         Returns: boolean | null;
       };
+      fn_history_delete_input: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_history_json: {
         Args: {
           target_budget_id: string | null;
           target_history_id: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_history_search_input: {
+        Args: {
+          request: DatabaseJson | null;
         };
         Returns: DatabaseJson | null;
       };
@@ -262,6 +389,20 @@ export type Database = {
           input: DatabaseJson | null;
         };
         Returns: DatabaseJson | null;
+      };
+      fn_invitation_is_blocked: {
+        Args: {
+          recipient: string | null;
+          inviter: string | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_invitation_preferences_changed: {
+        Args: {
+          actor: string | null;
+          request_id: string | null;
+        };
+        Returns: string | null;
       };
       fn_job_json: {
         Args: {
@@ -344,6 +485,13 @@ export type Database = {
         };
         Returns: boolean | null;
       };
+      fn_last_schedule_position: {
+        Args: {
+          timing_input: DatabaseJson | null;
+          cutoff: string | null;
+        };
+        Returns: string | null;
+      };
       fn_lock_budget: {
         Args: {
           target_budget_id: string | null;
@@ -353,6 +501,31 @@ export type Database = {
       fn_lock_identity: {
         Args: Record<string, never>;
         Returns: string | null;
+      };
+      fn_notification_digest_valid: {
+        Args: {
+          value: DatabaseJson | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_notification_notice_valid: {
+        Args: {
+          kind: string | null;
+          value: DatabaseJson | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_notification_system_valid: {
+        Args: {
+          value: DatabaseJson | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_occurrence_batch_input: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
       };
       fn_occurrence_change_json: {
         Args: {
@@ -367,9 +540,28 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_occurrence_group_mutate: {
+        Args: {
+          normalized: DatabaseJson | null;
+          targets: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_occurrence_move_input: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_occurrence_overrides: {
         Args: {
           input: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_occurrence_save_input: {
+        Args: {
+          request: DatabaseJson | null;
         };
         Returns: DatabaseJson | null;
       };
@@ -439,6 +631,12 @@ export type Database = {
         };
         Returns: string | null;
       };
+      fn_record_budget_disposal: {
+        Args: {
+          target_budget: string | null;
+        };
+        Returns: undefined | null;
+      };
       fn_record_budget_entity_change: {
         Args: {
           target_budget_id: string | null;
@@ -455,6 +653,19 @@ export type Database = {
           target_budget: string | null;
           changes: DatabaseJson | null;
           request_id: string | null;
+        };
+        Returns: string | null;
+      };
+      fn_removed_history_payment: {
+        Args: {
+          target_budget: string | null;
+          target_transaction: string | null;
+        };
+        Returns: boolean | null;
+      };
+      fn_require_budget_recovery_owner: {
+        Args: {
+          target_budget: string | null;
         };
         Returns: string | null;
       };
@@ -495,6 +706,13 @@ export type Database = {
           occurrence_position: DatabaseJson | null;
         };
         Returns: string | null;
+      };
+      fn_schedule_timing_change: {
+        Args: {
+          old_input: DatabaseJson | null;
+          new_input: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
       };
       fn_schedule_timing_input: {
         Args: {
@@ -895,18 +1113,30 @@ export type Database = {
         created_at: string;
         version: string;
       };
+      invitation_blocks: {
+        id: string;
+        owner_user_id: string;
+        blocked_user_id: string;
+        reason: string | null;
+        created_at: string;
+        version: string;
+      };
       invitations: {
         id: string;
-        token_digest: string;
+        token_digest: string | null;
         budget_id: string | null;
         budget_role: string | null;
         created_by: string;
         accepted_by: string | null;
-        expires_at: string;
+        expires_at: string | null;
         accepted_at: string | null;
         revoked_at: string | null;
         created_at: string;
         version: string;
+        recipient_id: string | null;
+        recipient_email: string | null;
+        declined_at: string | null;
+        invitation_kind: string;
       };
       job_attempts: {
         job_id: string;
@@ -1356,7 +1586,7 @@ export type Database = {
         schedule_id: string;
         position: string;
         state: string;
-        history_id: string;
+        history_id: string | null;
       };
       schedules: {
         id: string;
@@ -1567,6 +1797,12 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_budget_deletion_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_budget_mutate: {
         Args: {
           request: DatabaseJson | null;
@@ -1580,6 +1816,12 @@ export type Database = {
         Returns: DatabaseJson | null;
       };
       fn_budget_navigation_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_budget_occurrences_read: {
         Args: {
           request: DatabaseJson | null;
         };
@@ -1639,6 +1881,18 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_flow_account_replace: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_flow_category_replace: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_flow_deletion_read: {
         Args: {
           request: DatabaseJson | null;
@@ -1651,7 +1905,37 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_flow_schedule_overview_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_flows_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_history_delete: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_history_search_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_history_transactions_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_home_dashboard_read: {
         Args: {
           request: DatabaseJson | null;
         };
@@ -1749,7 +2033,37 @@ export type Database = {
         };
         Returns: DatabaseJson | null;
       };
+      fn_notifications_mark_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_notifications_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_occurrence_batch: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_occurrence_move: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_occurrence_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_occurrence_save: {
         Args: {
           request: DatabaseJson | null;
         };
@@ -1762,6 +2076,18 @@ export type Database = {
         Returns: string | null;
       };
       fn_resolution_mutate: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_schedule_deletion_read: {
+        Args: {
+          request: DatabaseJson | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_schedule_timing_read: {
         Args: {
           request: DatabaseJson | null;
         };

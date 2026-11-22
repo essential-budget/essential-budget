@@ -56,8 +56,11 @@ async function rpc(
   name:
     | "fn_session_bootstrap"
     | "fn_budgets_read"
+    | "fn_home_dashboard_read"
     | "fn_budget_navigation_read"
     | "fn_budget_ownership_read"
+    | "fn_budget_deletion_read"
+    | "fn_notifications_read"
     | "fn_budget_mutate"
     | "fn_changes_read",
   request: unknown = {},
@@ -159,8 +162,11 @@ async function connect(page: Page, actor = 1) {
       ![
         "fn_session_bootstrap",
         "fn_budgets_read",
+        "fn_home_dashboard_read",
         "fn_budget_navigation_read",
         "fn_budget_ownership_read",
+        "fn_budget_deletion_read",
+        "fn_notifications_read",
         "fn_budget_mutate",
         "fn_changes_read",
       ].includes(name) ||
@@ -184,8 +190,11 @@ async function connect(page: Page, actor = 1) {
       name as
         | "fn_session_bootstrap"
         | "fn_budgets_read"
+        | "fn_home_dashboard_read"
         | "fn_budget_navigation_read"
         | "fn_budget_ownership_read"
+        | "fn_budget_deletion_read"
+        | "fn_notifications_read"
         | "fn_budget_mutate"
         | "fn_changes_read",
       request,
@@ -250,7 +259,13 @@ test("@mutation-smoke create, rename and delete round trip through the browser a
     "SELECT name || ':' || version::text FROM public.budgets WHERE name='Browser journey';",
   );
   expect(created).toBe("Browser journey:1");
-  const selectBrowserjourney = row(page, "Browser journey").getByRole("button");
+  const selectBrowserjourney = row(page, "Browser journey").getByRole(
+    "button",
+    {
+      name: "Browser journey",
+      exact: true,
+    },
+  );
   if ((await selectBrowserjourney.getAttribute("aria-pressed")) !== "true")
     await selectBrowserjourney.click();
   await expect(selectBrowserjourney).toHaveAttribute("aria-pressed", "true");
@@ -268,7 +283,13 @@ test("@mutation-smoke create, rename and delete round trip through the browser a
     ),
   ).toBe("Browser renamed:2");
   await page.reload();
-  const selectBrowserrenamed = row(page, "Browser renamed").getByRole("button");
+  const selectBrowserrenamed = row(page, "Browser renamed").getByRole(
+    "button",
+    {
+      name: "Browser renamed",
+      exact: true,
+    },
+  );
   if ((await selectBrowserrenamed.getAttribute("aria-pressed")) !== "true")
     await selectBrowserrenamed.click();
   await expect(selectBrowserrenamed).toHaveAttribute("aria-pressed", "true");
@@ -277,7 +298,9 @@ test("@mutation-smoke create, rename and delete round trip through the browser a
     .click();
   const deletion = page.locator("ion-modal.show-modal");
   await expect(deletion).toContainText("This cannot be undone");
-  await deletion.getByRole("button", { name: "Save", exact: true }).click();
+  await deletion
+    .getByRole("button", { name: "Delete Budget", exact: true })
+    .click();
   await expect(deletion).not.toBeVisible();
   await expect(row(page, "Browser renamed")).toHaveCount(0);
   expect(
@@ -287,6 +310,14 @@ test("@mutation-smoke create, rename and delete round trip through the browser a
   ).toBe("0");
   await page.screenshot({ path: ".local/budgets-desktop.png", fullPage: true });
   expect(service.mutations).toHaveLength(3);
+  expect(service.mutations[2]).toMatchObject({
+    command: "budget.delete",
+    expectedVersion: 2,
+    review: {
+      scopeRevision: 2,
+      resourceToken: expect.stringMatching(/^[a-f0-9]{64}$/),
+    },
+  });
   expect(service.unexpected).toEqual([]);
 });
 test("@mutation-smoke a committed response lost before reload retries the original request without a duplicate create", async ({
@@ -341,7 +372,9 @@ test("@mutation-smoke two writers preserve the winning edit and leave the stale 
   page,
 }) => {
   await connect(page);
-  await row(page, "Synthetic original").getByRole("button").click();
+  await row(page, "Synthetic original")
+    .getByRole("button", { name: "Synthetic original", exact: true })
+    .click();
   await page.getByRole("button", { name: "Edit Budget", exact: true }).click();
   const modal = page.locator("ion-modal.budget-form-dialog.show-modal");
   await modal
@@ -488,7 +521,10 @@ test("@mutation-smoke an authorized refresh removes revoked budget access and cl
   const service = await connect(page);
   await expect.poll(service.realtime.count).toBe(1);
   await expect.poll(service.reads).toBeGreaterThan(0);
-  const selectOtherwriter = row(page, "Other writer").getByRole("button");
+  const selectOtherwriter = row(page, "Other writer").getByRole("button", {
+    name: "Other writer",
+    exact: true,
+  });
   if ((await selectOtherwriter.getAttribute("aria-pressed")) !== "true")
     await selectOtherwriter.click();
   await expect(selectOtherwriter).toHaveAttribute("aria-pressed", "true");

@@ -13,6 +13,7 @@ it("binds date-only schedules and planner facts to fixed English/Spanish transla
     resources: { en: { common: commonEn }, es: { common: commonEs } },
     lng: "en",
     defaultNS: "common",
+    interpolation: { escapeValue: false },
   });
   const en = engine.getFixedT("en", "common");
   const es = engine.getFixedT("es", "common");
@@ -25,6 +26,12 @@ it("binds date-only schedules and planner facts to fixed English/Spanish transla
   expect(scheduleLabel(once, en, "en", "en-US")).toBe("Once on Oct 17, 2026");
   expect(scheduleLabel(once, es, "es", "en-US")).toBe(
     "Una vez el Oct 17, 2026",
+  );
+  expect(scheduleLabel(once, en, "en", "en-US", "short")).toBe(
+    "Once on 10/17/26",
+  );
+  expect(plannerHeaderLabel("week", "2026-10-12", es, "es-ES", "long")).toBe(
+    "Inicio de semana: 12 de octubre de 2026",
   );
   const weekly: ScheduleTiming = {
     ...common,
@@ -53,10 +60,10 @@ it("binds date-only schedules and planner facts to fixed English/Spanish transla
     scheduleLabel({ ...monthly, intervalEvery: 2 }, es, "es", "en-US"),
   ).toBe("Cada 2 meses los días 1 y último día");
   expect(plannerHeaderLabel("week", "2026-10-12", en, "en-US")).toBe(
-    "Week of Oct 12, 2026",
+    "Start of Week: Oct 12, 2026",
   );
   expect(plannerHeaderLabel("pay-period", "2026-10-17", es, "es-ES")).toBe(
-    "Período de pago desde el 17 oct 2026",
+    "Inicio del período de pago: 17 oct 2026",
   );
   expect(plannerHeaderLabel("none", "2026-10-17", en, "en-US")).toBe(
     "All dates",

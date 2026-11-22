@@ -19,3 +19,23 @@ entrypoint = "../packages/platform/edge/dist/backup-download.js"
 [functions.eb-restore-image]
 verify_jwt = true
 entrypoint = "../packages/platform/edge/dist/restore-image.js"
+
+[functions.instance-admission]
+verify_jwt = false
+entrypoint = "../packages/platform/edge/dist/instance-admission.js"
+
+[functions.instance-invitation-email]
+verify_jwt = true
+entrypoint = "../packages/platform/edge/dist/instance-invitation-email.js"
+
+[functions.instance-email-configuration]
+verify_jwt = true
+entrypoint = "../packages/platform/edge/dist/instance-email-configuration.js"
+
+[functions.instance-member-reset]
+verify_jwt = false
+entrypoint = "../packages/platform/edge/dist/instance-member-reset.js"
+
+[functions.instance-owner-recovery]
+verify_jwt = false
+entrypoint = "../packages/platform/edge/dist/instance-owner-recovery.js"

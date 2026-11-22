@@ -2,6 +2,7 @@ import { expect, it } from "vitest";
 import {
   createDefaultCategoryColor,
   defaultCategoryColor,
+  categoryTileTextColor,
 } from "../src/category-color.js";
 import type { CategoryViewRow } from "../src/category-state.js";
 const base: CategoryViewRow = {
@@ -16,6 +17,15 @@ const base: CategoryViewRow = {
   version: 1,
   pending: null,
 };
+
+it("chooses retained black or white tile text and refuses non-palette CSS", () => {
+  expect(categoryTileTextColor("#000000")).toBe("#ffffff");
+  expect(categoryTileTextColor("#FFFFFF")).toBe("#000000");
+  expect(categoryTileTextColor("#0EA774")).toBe("#000000");
+  expect(categoryTileTextColor("#000009")).toBe("#ffffff");
+  for (const color of ["red", "#fff", "#aabbccff", "url(example)"])
+    expect(() => categoryTileTextColor(color)).toThrow();
+});
 
 it("preserves default income and child contrast colors in both themes", () => {
   const income = { ...base, type: "income" as const };

@@ -4,6 +4,7 @@ import { defineConfig, type UserConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 import { runtimeSchema, type Runtime } from "@essential-budget/platform";
+import { dependencyDocumentation } from "./dependency-documentation.js";
 
 export function frontendConfig(runtime: Runtime, outDir: string): UserConfig {
   const version: unknown = JSON.parse(
@@ -22,6 +23,7 @@ export function frontendConfig(runtime: Runtime, outDir: string): UserConfig {
     // an operation starts, so cold development optimization cannot reload it.
     optimizeDeps: { include: ["@essential-budget/platform > age-encryption"] },
     plugins: [
+      dependencyDocumentation(),
       react(),
       ...(runtime === "web"
         ? [
@@ -65,6 +67,7 @@ export function frontendConfig(runtime: Runtime, outDir: string): UserConfig {
       ),
       "import.meta.env.VITE_APP_VERSION": JSON.stringify(version.version),
     },
+    worker: { plugins: () => [dependencyDocumentation()] },
     build: { outDir, emptyOutDir: true, sourcemap: false },
   };
 }

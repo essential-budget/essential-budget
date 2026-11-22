@@ -123,6 +123,50 @@ function run(page: Page, operation: string, runId = randomUUID()) {
     { operation, runId },
   );
 }
+test("report archive stages encrypted bytes and verifies full native readback", async ({
+  page,
+}) => {
+  expect(await run(page, "report-archive-roundtrip")).toEqual({
+    state: "ok",
+    plaintextBytes: 16777217,
+    exact: true,
+    protectedIdentity: true,
+    invalidated: true,
+    cleanup: true,
+  });
+});
+for (const operation of [
+  "report-archive-cancel",
+  "report-archive-stage-quota",
+  "report-archive-zip-quota",
+  "report-archive-readback-tamper",
+])
+  test(operation + " discards the owned native archive", async ({ page }) => {
+    expect(await run(page, operation)).toEqual({
+      state: "ok",
+      refused: true,
+      cleanup: true,
+    });
+  });
+
+test("report streaming encrypts exact large documents in a disposable Worker", async ({
+  page,
+}) => {
+  expect(await run(page, "report-stream-roundtrip")).toEqual({
+    state: "ok",
+    sizes: [1, 65536, 65537, 4194305, 16777217],
+    maxWrite: 65536,
+    exact: true,
+    tamperingRejected: true,
+  });
+});
+test("report streaming cancels reads and writes with bounded read-ahead", async ({
+  page,
+}) => {
+  const result = await run(page, "report-stream-cancel");
+  expect(result).toMatchObject({ state: "ok", boundaries: 2, cleared: true });
+  expect(result).toHaveProperty("maxReadAhead", expect.any(Number));
+});
 test("writes and fully reads an actual OPFS archive", async ({ page }) => {
   expect(await run(page, "roundtrip")).toMatchObject({
     state: "ok",
@@ -351,6 +395,8 @@ for (const operation of [
   "job-late-remove",
   "sweep-late-remove",
   "writer-late-acquire",
+  "report-archive-late-close",
+  "report-archive-late-close-tamper",
 ]) {
   test(
     operation +

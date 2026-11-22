@@ -3,6 +3,7 @@ import {
   budgetPortableKinds,
   personalPortableKinds,
   portableEntityKindSchema,
+  portableCurrentContentVersion,
 } from "../../packages/core/src/portable-manifest.js";
 import { databaseCatalogSchema } from "./database-types.js";
 const name = z.string().regex(/^[a-z][a-z0-9_]*$/);
@@ -15,6 +16,7 @@ const identityColumnType = z.enum(["uuid", "uuid?"]);
 const reason = z.enum([
   "authentication",
   "access-grants",
+  "identity-policy",
   "built-in-catalog",
   "recovery-material",
   "credentials",
@@ -29,7 +31,7 @@ const base = {
 };
 export const portableSchemaInventorySchema = z.strictObject({
   format: z.literal(1),
-  contentVersion: z.literal(2),
+  contentVersion: z.literal(portableCurrentContentVersion),
   tables: z
     .array(
       z.discriminatedUnion("scope", [

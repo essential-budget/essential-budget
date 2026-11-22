@@ -9,6 +9,7 @@ import {
 import { IonButton, IonContent, IonPage } from "@ionic/react";
 import {
   addOutline,
+  openOutline,
   downloadOutline,
   pencilOutline,
   keyOutline,
@@ -17,6 +18,7 @@ import {
   walletOutline,
   folderOutline,
   trashOutline,
+  peopleOutline,
 } from "ionicons/icons";
 import { useTranslation } from "react-i18next";
 import {
@@ -51,11 +53,13 @@ import "./BudgetsPage.scss";
 import { WelcomeModal } from "./WelcomeModal.js";
 import { BudgetBackupDialog } from "./BudgetBackupDialog.js";
 import { BudgetFormDialog } from "./BudgetFormDialog.js";
+import { RetainedBudgetsDialog } from "./RetainedBudgetsDialog.js";
 
 const BudgetsGrid = lazy(() => import("./grid/BudgetsGrid.js"));
 
 type Dialog =
   | { mode: "create" }
+  | { mode: "retained" }
   | { mode: "delete"; row: BudgetViewRow }
   | { mode: "edit"; row: BudgetViewRow; budget: Readonly<BudgetEntity> }
   | { mode: "recovery"; row: BudgetViewRow }
@@ -87,8 +91,10 @@ function BudgetList({
   convergence,
   recoverySetup,
   budgetBackupSetup,
+  sharingAvailable,
 }: {
   controller: BrowserSession;
+  sharingAvailable: boolean;
   welcomeComplete: boolean;
   timezone: string;
   selectedBudgetId: string | null;
@@ -96,7 +102,10 @@ function BudgetList({
   navigation: BudgetNavigationSession;
   convergence: CollectionConvergence | undefined;
   recoverySetup?: (budgetId: string) => RecoverySetup;
-  budgetBackupSetup?: (budgetId: string) => BudgetBackupScreen;
+  budgetBackupSetup?: (
+    budgetId: string,
+    retained?: boolean,
+  ) => BudgetBackupScreen;
 }) {
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot);
   const nav = useSyncExternalStore(
@@ -117,7 +126,8 @@ function BudgetList({
   useEffect(() => {
     if (lastRead.current === state.readGeneration) return;
     lastRead.current = state.readGeneration;
-    if (!dialog || dialog.mode === "create") return;
+    if (!dialog || dialog.mode === "create" || dialog.mode === "retained")
+      return;
     if (state.pending.some((entry) => entry.status === "saving")) return;
     const current = state.rows.find((value) => value.id === dialog.row.id);
     if (!current || current.permission !== "owner") setDialog(null);
@@ -133,6 +143,11 @@ function BudgetList({
     nav.pending.length > 0 ||
     !nav.confirmed;
   const editable = row?.permission === "owner" && !row.pending && !blocked;
+  const openSharing = (id: string) => {
+    const current = store.getSnapshot().rows.find((value) => value.id === id);
+    if (sharingAvailable && current && !current.pending)
+      navigate(`/budgets/${id}/sharing`);
+  };
   const leftItems: ToolbarItem[] = [
     ...(budgetBackupSetup
       ? [
@@ -145,6 +160,13 @@ function BudgetList({
               if (row) setDialog({ mode: "backups", row });
             },
           },
+          {
+            id: "retained",
+            ionIcon: downloadOutline,
+            label: t("retainedBudgetsTitle"),
+            disabled: false,
+            onClick: () => setDialog({ mode: "retained" }),
+          },
         ]
       : []),
     ...(recoverySetup
@@ -156,6 +178,19 @@ function BudgetList({
             disabled: !editable,
             onClick: () => {
               if (row) setDialog({ mode: "recovery", row });
+            },
+          },
+        ]
+      : []),
+    ...(sharingAvailable
+      ? [
+          {
+            id: "sharing",
+            ionIcon: peopleOutline,
+            label: t("budgetSharingOpen"),
+            disabled: !row || Boolean(row.pending),
+            onClick: () => {
+              if (row) openSharing(row.id);
             },
           },
         ]
@@ -182,7 +217,33 @@ function BudgetList({
       },
     },
   ];
+  const openBudget = (id: string) => {
+    const current = state.rows.find((value) => value.id === id);
+    if (
+      !current ||
+      current.pending ||
+      blocked ||
+      nav.recoveryError ||
+      nav.pending.length
+    )
+      return;
+    navigate(`/budgets/${id}/open`);
+  };
   const rightItems: ToolbarItem[] = [
+    {
+      id: "open",
+      ionIcon: openOutline,
+      label: t("openBudget"),
+      disabled:
+        !row ||
+        Boolean(row.pending) ||
+        Boolean(blocked) ||
+        nav.recoveryError ||
+        nav.pending.length > 0,
+      onClick: () => {
+        if (row) openBudget(row.id);
+      },
+    },
     {
       id: "accounts",
       ionIcon: walletOutline,
@@ -324,6 +385,8 @@ function BudgetList({
               onSelect={(id) =>
                 setSelected((value) => (value === id ? null : id))
               }
+              onOpen={openBudget}
+              {...(sharingAvailable ? { onSharing: openSharing } : {})}
               disabled={Boolean(reorderBlocked)}
               settingsOpen={settingsOpen}
               onSettingsClose={() => setSettingsOpen(false)}
@@ -369,7 +432,15 @@ function BudgetList({
         />
       )}
       {dialog &&
-        (dialog.mode === "backups" ? (
+        (dialog.mode === "retained" ? (
+          budgetBackupSetup && (
+            <RetainedBudgetsDialog
+              controller={controller}
+              create={budgetBackupSetup}
+              onClose={() => setDialog(null)}
+            />
+          )
+        ) : dialog.mode === "backups" ? (
           budgetBackupSetup && (
             <BudgetBackupDialog
               key={dialog.row.id}
@@ -397,6 +468,7 @@ function BudgetList({
           )
         ) : dialog.mode === "delete" ? (
           <BudgetDeleteDialog
+            key={dialog.row.id}
             controller={controller}
             store={store}
             row={dialog.row}
@@ -425,6 +497,7 @@ function BudgetSession({ controller }: { controller: BrowserSession }) {
   return ready ? (
     <BudgetList
       controller={controller}
+      sharingAvailable={Boolean(ready.budgetSharing)}
       welcomeComplete={ready.bootstrap.welcomeComplete}
       timezone={ready.bootstrap.timezone}
       selectedBudgetId={ready.bootstrap.selectedBudgetId}

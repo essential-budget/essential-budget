@@ -1,8 +1,59 @@
 import {
+  createBrowserInstanceOwnerRecovery,
+  type BrowserInstanceOwnerRecovery,
+} from "./browser-instance-owner-recovery.js";
+import {
+  createBrowserInstanceAdmission,
+  type BrowserInstanceAdmission,
+} from "./browser-instance-admission.js";
+import {
+  createBrowserInstanceMemberResetRedemption,
+  type BrowserInstanceMemberResetRedemption,
+} from "./browser-instance-member-reset-redemption.js";
+import {
+  createBrowserInstanceInvitationSession,
+  type BrowserInstanceInvitationSession,
+} from "./browser-instance-invitation-session.js";
+import {
+  createBrowserInstanceMemberReset,
+  type BrowserInstanceMemberReset,
+} from "./browser-instance-member-reset.js";
+import {
+  createPersonalNotificationsSession,
+  type PersonalNotificationsSession,
+} from "./personal-notifications-session.js";
+import {
+  createBudgetSharingSession,
+  type BudgetSharingSession,
+} from "./budget-sharing-session.js";
+import {
+  createPersonalSharingSession,
+  type PersonalSharingSession,
+} from "./personal-sharing-session.js";
+import {
+  createHomeDashboardSession,
+  type HomeDashboardSession,
+} from "./home-dashboard-session.js";
+import { createReadBatches } from "./read-batches.js";
+import {
+  createBrowserReportExportWorker,
+  type ReportExportWorkerPort,
+} from "./browser-report-export-worker.js";
+import { captureReportReadScope } from "./report-read-scope.js";
+import {
+  createReportExportSetup,
+  type ReportExportSetup,
+} from "./report-export-setup.js";
+import {
+  createBudgetOccurrenceSession,
+  type BudgetOccurrenceSession,
+} from "./budget-occurrence-session.js";
+import {
   createBudgetFlowSession,
   type BudgetFlowSession,
 } from "./budget-flow-session.js";
 import { createBrowserFlowJournal } from "./flow-journal.js";
+import { createBrowserOccurrenceJournal } from "./occurrence-journal.js";
 import {
   createBudgetCategorySession,
   type BudgetCategorySession,
@@ -79,6 +130,11 @@ import {
 } from "./collection-convergence.js";
 import { createBrowserBudgetJournal } from "./budget-journal.js";
 import { createBrowserBudgetNavigationJournal } from "./budget-navigation-journal.js";
+import { createBrowserTimezoneJournal } from "./timezone-journal.js";
+import {
+  createTimezoneSession,
+  type TimezoneSession,
+} from "./timezone-session.js";
 import {
   createBudgetNavigationSession,
   type BudgetNavigationSession,
@@ -121,6 +177,7 @@ export function createBrowserSession(
     createRecoveryWorker?: () => RecoveryWorkerPort;
     createPersonalExportWorker?: () => PersonalExportWorkerPort;
     createBudgetExportWorker?: () => BudgetExportWorkerPort;
+    createReportExportWorker?: () => ReportExportWorkerPort;
     createPortableRecoveryWorker?: () => PortableRecoveryWorkerPort;
     archiveDelivery?: ReturnType<typeof createBrowserArchiveDelivery>;
     realtime?: {
@@ -130,6 +187,7 @@ export function createBrowserSession(
   },
 ) {
   const scope = createAdapterScope();
+  const readBatches = createReadBatches();
   const events = new EventTarget();
   const listeners = new Set<() => void>();
   let state: BrowserSessionState = Object.freeze({ status: "unselected" });
@@ -146,17 +204,32 @@ export function createBrowserSession(
     ReturnType<typeof createHostedPersonalImageDownload> | undefined;
   let budgetArchive:
     ReturnType<typeof createBrowserBudgetExportWorker> | undefined;
-  let budgetBackupSetup: ((budgetId: string) => BudgetBackupScreen) | undefined;
+  let reportArchive:
+    ReturnType<typeof createBrowserReportExportWorker> | undefined;
+  let reportExportSetup: (() => ReportExportSetup) | undefined;
+  let budgetBackupSetup:
+    ((budgetId: string, retained?: boolean) => BudgetBackupScreen) | undefined;
   let personalArchive:
     ReturnType<typeof createBrowserPersonalExportWorker> | undefined;
   let personalExport:
     ReturnType<typeof createPersonalExportSession> | undefined;
   let budgets: BudgetCollection | undefined;
+  let home: HomeDashboardSession | undefined;
+  let personalSharing: PersonalSharingSession | undefined;
+  let notifications: PersonalNotificationsSession | undefined;
+  let instanceInvitations: BrowserInstanceInvitationSession | undefined;
+  let instanceMemberResets: BrowserInstanceMemberReset | undefined;
+  let instanceAdmission: BrowserInstanceAdmission | undefined;
+  let memberResetRedemption: BrowserInstanceMemberResetRedemption | undefined;
+  let ownerRecovery: BrowserInstanceOwnerRecovery | undefined;
+  let budgetSharing: BudgetSharingSession | undefined;
   let budgetNavigation: BudgetNavigationSession | undefined;
+  let timezone: TimezoneSession | undefined;
   let budgetEntry: BudgetEntrySession | undefined;
   let budgetAccounts: BudgetAccountSession | undefined;
   let budgetCategories: BudgetCategorySession | undefined;
   let budgetFlows: BudgetFlowSession | undefined;
+  let budgetOccurrences: BudgetOccurrenceSession | undefined;
   let recoveryCrypto:
     ReturnType<typeof createBrowserRecoveryCrypto> | undefined;
   let personalExportSetup: (() => PersonalExportSetup) | undefined;
@@ -168,6 +241,7 @@ export function createBrowserSession(
   let identity: AuthIdentity | null = null;
   let unsubscribeAuth = () => {};
   let unsubscribeBootstrap = () => {};
+  let unsubscribeHome = () => {};
   let closed = false;
   let signingOut: Promise<void> | undefined;
 
@@ -177,6 +251,22 @@ export function createBrowserSession(
     events.dispatchEvent(new Event("change"));
   }
   function clearData() {
+    instanceMemberResets?.dispose();
+    instanceMemberResets = undefined;
+    instanceInvitations?.dispose();
+    instanceInvitations = undefined;
+    notifications?.dispose();
+    notifications = undefined;
+    budgetSharing?.dispose();
+    budgetSharing = undefined;
+    personalSharing?.dispose();
+    personalSharing = undefined;
+    unsubscribeHome();
+    unsubscribeHome = () => {};
+    home?.dispose();
+    home = undefined;
+    budgetOccurrences?.dispose();
+    budgetOccurrences = undefined;
     budgetFlows?.dispose();
     budgetFlows = undefined;
     budgetCategories?.dispose();
@@ -193,6 +283,8 @@ export function createBrowserSession(
     budgetEntry = undefined;
     budgetNavigation?.dispose();
     budgetNavigation = undefined;
+    timezone?.dispose();
+    timezone = undefined;
     unsubscribeBootstrap();
     unsubscribeBootstrap = () => {};
     bootstrap?.dispose();
@@ -205,6 +297,8 @@ export function createBrowserSession(
     personalExport = undefined;
     personalArchive = undefined;
     budgetArchive = undefined;
+    reportArchive = undefined;
+    reportExportSetup = undefined;
     budgetBackupSetup = undefined;
     recoveryCrypto = undefined;
     recoverySetup = undefined;
@@ -214,6 +308,9 @@ export function createBrowserSession(
     scope.clear();
   }
   function clearSelection() {
+    retireOwnerRecovery();
+    retireMemberResetRedemption();
+    retireAdmission();
     unsubscribeAuth();
     unsubscribeAuth = () => {};
     auth?.dispose();
@@ -221,6 +318,21 @@ export function createBrowserSession(
     clearData();
     selection = null;
     signingOut = undefined;
+  }
+  function retireAdmission() {
+    const previous = instanceAdmission;
+    instanceAdmission = undefined;
+    previous?.dispose();
+  }
+  function retireOwnerRecovery() {
+    const previous = ownerRecovery;
+    ownerRecovery = undefined;
+    previous?.dispose();
+  }
+  function retireMemberResetRedemption() {
+    const previous = memberResetRedemption;
+    memberResetRedemption = undefined;
+    previous?.dispose();
   }
   function activeAuth(): HostedAuth {
     if (closed || !auth || signingOut) throw platformError("cancelled");
@@ -239,6 +351,29 @@ export function createBrowserSession(
     publish({ status: "checking-auth", connection });
     const currentAuth = createHostedAuth(connection, effects);
     auth = currentAuth;
+    if (effects.mutationStorage)
+      ownerRecovery = createBrowserInstanceOwnerRecovery({
+        connection,
+        storage: effects.mutationStorage,
+        auth: currentAuth,
+        fetch: effects.fetch.bind(effects),
+        readBatches,
+      });
+    if (effects.mutationStorage)
+      memberResetRedemption = createBrowserInstanceMemberResetRedemption({
+        connection,
+        storage: effects.mutationStorage,
+        auth: currentAuth,
+        fetch: effects.fetch.bind(effects),
+        readBatches,
+      });
+    if (effects.mutationStorage)
+      instanceAdmission = createBrowserInstanceAdmission({
+        connection,
+        storage: effects.mutationStorage,
+        auth: currentAuth,
+        fetch: effects.fetch.bind(effects),
+      });
     const changed = () => {
       if (closed || auth !== currentAuth || selection !== connection) return;
       const next = currentAuth.getSnapshot();
@@ -336,6 +471,23 @@ export function createBrowserSession(
           createId: () => crypto.randomUUID(),
           now: effects.now ?? Date.now,
         });
+      if (effects.createReportExportWorker)
+        reportArchive = createBrowserReportExportWorker({
+          connection: context,
+          scope,
+          captureRead(captured, request) {
+            if (!budgetOccurrences) throw platformError("cancelled");
+            return captureReportReadScope({
+              source: budgetOccurrences,
+              expected: request,
+              lifetime: scope.captureSession(captured).signal,
+            });
+          },
+          createWorker: effects.createReportExportWorker,
+          createChannel: () => new MessageChannel(),
+          createId: () => crypto.randomUUID(),
+          now: effects.now ?? Date.now,
+        });
       if (effects.createPersonalExportWorker)
         personalArchive = createBrowserPersonalExportWorker({
           connection: context,
@@ -359,9 +511,45 @@ export function createBrowserSession(
         data,
       });
       bootstrap = currentBootstrap;
+      const admission = instanceAdmission;
+      let confirmAdmission: ((context: unknown) => void) | undefined;
+      try {
+        confirmAdmission = admission?.prepareBootstrap(selectedIdentity);
+      } catch {
+        // Recovery failure cannot revoke otherwise valid group access.
+      }
+      if (
+        closed ||
+        bootstrap !== currentBootstrap ||
+        auth !== currentAuth ||
+        selection !== connection ||
+        instanceAdmission !== admission
+      )
+        return;
       const update = () => {
         if (bootstrap !== currentBootstrap || closed) return;
         const snapshot = currentBootstrap.getSnapshot();
+        if (snapshot.status === "ready") {
+          confirmAdmission?.(snapshot.context);
+          if (
+            closed ||
+            bootstrap !== currentBootstrap ||
+            auth !== currentAuth ||
+            selection !== connection
+          )
+            return;
+        }
+        if (
+          snapshot.status === "ready" &&
+          snapshot.bootstrap.instanceRole !== "administrator"
+        ) {
+          const previous = instanceInvitations;
+          const previousResets = instanceMemberResets;
+          instanceInvitations = undefined;
+          instanceMemberResets = undefined;
+          previousResets?.dispose();
+          previous?.dispose();
+        }
         if (
           budgets &&
           snapshot.status !== "ready" &&
@@ -373,12 +561,55 @@ export function createBrowserSession(
           return;
         }
         if (snapshot.status === "ready" && !budgets && data) {
+          timezone = createTimezoneSession({
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            data,
+            bootstrap: currentBootstrap,
+            ...(effects.mutationStorage
+              ? {
+                  journal: createBrowserTimezoneJournal(
+                    effects.mutationStorage,
+                    hostedPreferenceScope(
+                      connection.projectReference,
+                      snapshot.context,
+                    ),
+                  ),
+                }
+              : {}),
+          });
+          home = createHomeDashboardSession({
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            data,
+            readBatches,
+          });
+          const selectedHome = home;
+          unsubscribeHome = selectedHome.subscribe(() => {
+            if (
+              closed ||
+              home !== selectedHome ||
+              bootstrap !== currentBootstrap
+            )
+              return;
+            const current = selectedHome.getSnapshot();
+            if (current.status === "denied" && current.error) {
+              clearData();
+              publish({
+                status: "auth-error",
+                connection,
+                error: current.error,
+              });
+            }
+          });
           budgetEntry = createBudgetEntrySession({
+            readBatches,
             beforeRead: async () => {
               await Promise.all([
                 budgetAccounts?.settled(),
                 budgetCategories?.settled(),
                 budgetFlows?.settled(),
+                budgetOccurrences?.settled(),
               ]);
             },
             context: snapshot.context,
@@ -418,6 +649,133 @@ export function createBrowserSession(
                   ),
                 }
               : {}),
+          });
+        }
+        if (
+          snapshot.status === "ready" &&
+          snapshot.bootstrap.instanceRole === "administrator" &&
+          data &&
+          effects.mutationStorage &&
+          !instanceInvitations
+        ) {
+          const administrationClock = effects.now?.bind(effects) ?? Date.now;
+          const administration: BrowserInstanceInvitationSession =
+            createBrowserInstanceInvitationSession({
+              context: snapshot.context,
+              lifetime: scope.captureSession(snapshot.context).signal,
+              projectReference: connection.projectReference,
+              storage: effects.mutationStorage,
+              data,
+              readBatches,
+              email: {
+                connection,
+                sessionId: selectedIdentity.sessionId,
+                credentials: (signal) => currentAuth.credentials(signal),
+                fetch: effects.fetch.bind(effects),
+                now: () => new Date(administrationClock()).toISOString(),
+              },
+              invalidated(error) {
+                if (
+                  closed ||
+                  bootstrap !== currentBootstrap ||
+                  instanceInvitations !== administration
+                )
+                  return;
+                instanceInvitations = undefined;
+                if (error.code === "denied") {
+                  // Losing administration does not revoke ordinary membership.
+                  void currentBootstrap.refresh().catch(() => {});
+                } else {
+                  clearData();
+                  publish({ status: "auth-error", connection, error });
+                }
+              },
+            });
+          instanceInvitations = administration;
+        }
+        if (
+          snapshot.status === "ready" &&
+          snapshot.bootstrap.instanceRole === "administrator" &&
+          data &&
+          effects.mutationStorage &&
+          !instanceMemberResets
+        ) {
+          const administration: BrowserInstanceMemberReset =
+            createBrowserInstanceMemberReset({
+              context: snapshot.context,
+              lifetime: scope.captureSession(snapshot.context).signal,
+              projectReference: connection.projectReference,
+              storage: effects.mutationStorage,
+              data,
+              readBatches,
+              invalidated(error) {
+                if (
+                  closed ||
+                  bootstrap !== currentBootstrap ||
+                  instanceMemberResets !== administration
+                )
+                  return;
+                instanceMemberResets = undefined;
+                if (error.code === "denied") {
+                  void currentBootstrap.refresh().catch(() => {});
+                } else {
+                  clearData();
+                  publish({ status: "auth-error", connection, error });
+                }
+              },
+            });
+          instanceMemberResets = administration;
+        }
+        if (
+          snapshot.status === "ready" &&
+          data &&
+          effects.mutationStorage &&
+          !notifications
+        ) {
+          notifications = createPersonalNotificationsSession({
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            projectReference: connection.projectReference,
+            storage: effects.mutationStorage,
+            data,
+            readBatches,
+            invalidated(error) {
+              if (closed || bootstrap !== currentBootstrap) return;
+              clearData();
+              publish({ status: "auth-error", connection, error });
+            },
+          });
+        }
+        if (
+          snapshot.status === "ready" &&
+          data &&
+          budgets &&
+          budgetNavigation &&
+          effects.mutationStorage &&
+          !personalSharing
+        ) {
+          const collection = budgets,
+            navigation = budgetNavigation;
+          personalSharing = createPersonalSharingSession({
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            projectReference: connection.projectReference,
+            storage: effects.mutationStorage,
+            data,
+            readBatches,
+            async refreshAccess() {
+              await Promise.all([
+                collection.refresh(),
+                ...(navigation.getSnapshot().confirmed
+                  ? [navigation.refresh()]
+                  : []),
+              ]);
+            },
+            invalidated(error) {
+              if (closed || bootstrap !== currentBootstrap) return;
+              clearData();
+              publish({ status: "auth-error", connection, error });
+            },
           });
         }
         if (
@@ -493,11 +851,12 @@ export function createBrowserSession(
               connection.projectReference,
               captured,
             );
-          budgetBackupSetup = (budgetId) => {
+          budgetBackupSetup = (budgetId, retained = false) => {
             scope.captureSession(captured);
             const management = createBudgetBackupSetup({
               context: captured,
               budgetId,
+              retained,
               lifetime,
               backups: activeData.backups,
               jobs: activeData.jobs,
@@ -559,6 +918,8 @@ export function createBrowserSession(
         ) {
           const collection = budgets;
           const navigation = budgetNavigation;
+          const sharing = personalSharing;
+          const personalNotifications = notifications;
           const activeData = data;
           const lifetime = scope.captureSession(snapshot.context).signal;
           subscriptions = createHostedSubscriptions({
@@ -581,60 +942,93 @@ export function createBrowserSession(
             scope: { kind: "personal", id: snapshot.context.userId },
             revision: snapshot.bootstrap.scopeRevision,
             subscriptions,
-            refresh: async () => {
-              const cursor = await activeData.readChanges(
-                snapshot.context,
-                {
-                  scope: { kind: "personal", id: snapshot.context.userId },
-                  afterRevision: collection.getSnapshot().scopeRevision,
-                },
-                { signal: lifetime },
-              );
+            refresh: async (signal) => {
+              const revision = await readBatches.run(async () => {
+                const cursor = await activeData.readChanges(
+                  snapshot.context,
+                  {
+                    scope: { kind: "personal", id: snapshot.context.userId },
+                    afterRevision: collection.getSnapshot().scopeRevision,
+                  },
+                  { signal },
+                );
+                if (closed || bootstrap !== currentBootstrap)
+                  throw platformError("cancelled");
+                if (
+                  cursor.state === "resync" &&
+                  cursor.reason === "revision-ahead"
+                ) {
+                  // An older server generation needs a fresh bootstrap baseline.
+                  // Permit one automatic reset; recurring inconsistency requires
+                  // an explicit bounded retry. The persistent write journal stays.
+                  if (automaticResetUsed) {
+                    clearData();
+                    publish({
+                      status: "auth-error",
+                      connection,
+                      error: platformError("retry_later"),
+                    });
+                  } else selectConnection(connection, true);
+                  throw platformError("cancelled");
+                }
+                if (
+                  cursor.state === "resync" ||
+                  cursor.changes.some(
+                    (change) => change.entityKind === "restore",
+                  )
+                ) {
+                  // Restore can change session prerequisites as well as budgets.
+                  // Missing cursor history may contain the same invalidation.
+                  // The new bootstrap starts at the committed current revision.
+                  selectConnection(connection, true);
+                  throw platformError("cancelled");
+                }
+                // Hints contain no financial rows. Always use the existing mapped
+                // snapshot read, including empty windows, to recheck revocation and
+                // reconcile uncertain optimistic state without retiring its journal.
+                const prerequisitesChanged =
+                  cursor.state === "changes" &&
+                  cursor.changes.some(
+                    (change) => change.entityKind === "settings",
+                  );
+                // Changed session prerequisites must settle before dependent reads.
+                // Their fan-out must not consume the bootstrap's admission slot.
+                if (prerequisitesChanged) await currentBootstrap.refresh();
+                if (closed || bootstrap !== currentBootstrap)
+                  throw platformError("cancelled");
+                await Promise.all([
+                  collection.refresh(),
+                  ...(navigation.getSnapshot().confirmed
+                    ? [navigation.refresh()]
+                    : []),
+                ]);
+                return collection.getSnapshot().scopeRevision;
+              }, signal);
               if (closed || bootstrap !== currentBootstrap)
                 throw platformError("cancelled");
-              if (
-                cursor.state === "resync" &&
-                cursor.reason === "revision-ahead"
-              ) {
-                // An older server generation needs a fresh bootstrap baseline.
-                // Permit one automatic reset; recurring inconsistency requires
-                // an explicit bounded retry. The persistent write journal stays.
-                if (automaticResetUsed) {
-                  clearData();
-                  publish({
-                    status: "auth-error",
-                    connection,
-                    error: platformError("retry_later"),
-                  });
-                } else selectConnection(connection, true);
-                throw platformError("cancelled");
-              }
-              if (
-                cursor.state === "resync" ||
-                cursor.changes.some((change) => change.entityKind === "restore")
-              ) {
-                // Restore can change session prerequisites as well as budgets.
-                // Missing cursor history may contain the same invalidation.
-                // The new bootstrap starts at the committed current revision.
-                selectConnection(connection, true);
-                throw platformError("cancelled");
-              }
-              // Hints contain no financial rows. Always use the existing mapped
-              // snapshot read, including empty windows, to recheck revocation and
-              // reconcile uncertain optimistic state without retiring its journal.
-              const prerequisitesChanged =
-                cursor.state === "changes" &&
-                cursor.changes.some(
-                  (change) => change.entityKind === "settings",
-                );
-              await Promise.all([
-                collection.refresh(),
-                ...(navigation.getSnapshot().confirmed
-                  ? [navigation.refresh()]
-                  : []),
-                ...(prerequisitesChanged ? [currentBootstrap.refresh()] : []),
+              // Independent personal owners schedule after the cursor slot drains.
+              const observed = await Promise.allSettled([
+                personalNotifications?.refreshObserved(revision),
+                (async () => {
+                  // Role changes can replace this owner within the same session.
+                  const administration = instanceInvitations;
+                  try {
+                    await administration?.refreshObserved(revision);
+                  } catch (error) {
+                    if (administration !== instanceInvitations) return;
+                    throw error;
+                  }
+                })(),
+                (async () => {
+                  await sharing?.refreshObserved(revision);
+                  await budgetSharing?.refreshObserved();
+                })(),
               ]);
-              return collection.getSnapshot().scopeRevision;
+              const failure = observed.find(
+                (result) => result.status === "rejected",
+              );
+              if (failure?.status === "rejected") throw failure.reason;
+              return revision;
             },
             invalidated: (error) => {
               if (bootstrap !== currentBootstrap || closed) return;
@@ -648,11 +1042,38 @@ export function createBrowserSession(
         }
         if (
           snapshot.status === "ready" &&
+          data &&
+          budgets &&
+          effects.mutationStorage &&
+          !budgetSharing
+        ) {
+          budgetSharing = createBudgetSharingSession({
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            projectReference: connection.projectReference,
+            storage: effects.mutationStorage,
+            data,
+            budgets,
+            readBatches,
+            ...(subscriptions ? { subscriptions } : {}),
+            ...(effects.realtime?.foreground
+              ? { foreground: effects.realtime.foreground }
+              : {}),
+            invalidated(error) {
+              if (closed || bootstrap !== currentBootstrap) return;
+              clearData();
+              publish({ status: "auth-error", connection, error });
+            },
+          });
+        }
+        if (
+          snapshot.status === "ready" &&
           !budgetAccounts &&
           budgetEntry &&
           data
         ) {
           budgetAccounts = createBudgetAccountSession({
+            readBatches,
             invalidated: (error) => {
               if (bootstrap !== currentBootstrap || closed) return;
               clearData();
@@ -688,6 +1109,7 @@ export function createBrowserSession(
           data
         ) {
           budgetCategories = createBudgetCategorySession({
+            readBatches,
             invalidated: (error) => {
               if (bootstrap !== currentBootstrap || closed) return;
               clearData();
@@ -723,6 +1145,7 @@ export function createBrowserSession(
           data
         ) {
           budgetFlows = createBudgetFlowSession({
+            readBatches,
             invalidated: (error) => {
               if (bootstrap !== currentBootstrap || closed) return;
               clearData();
@@ -751,6 +1174,77 @@ export function createBrowserSession(
               : {}),
           });
         }
+        if (
+          snapshot.status === "ready" &&
+          !budgetOccurrences &&
+          budgetEntry &&
+          data
+        ) {
+          budgetOccurrences = createBudgetOccurrenceSession({
+            readBatches,
+            invalidated: (error) => {
+              if (bootstrap !== currentBootstrap || closed) return;
+              clearData();
+              publish({ status: "auth-error", connection, error });
+            },
+            context: snapshot.context,
+            lifetime: scope.captureSession(snapshot.context).signal,
+            entry: budgetEntry,
+            data,
+            ...(effects.mutationStorage
+              ? {
+                  journal: (budgetId: string) =>
+                    createBrowserOccurrenceJournal(
+                      effects.mutationStorage!,
+                      hostedPreferenceScope(
+                        connection.projectReference,
+                        snapshot.context,
+                      ),
+                      budgetId,
+                    ),
+                }
+              : {}),
+            ...(subscriptions ? { subscriptions } : {}),
+            ...(effects.realtime?.foreground
+              ? { foreground: effects.realtime.foreground }
+              : {}),
+          });
+        }
+        if (
+          snapshot.status === "ready" &&
+          budgetOccurrences &&
+          reportArchive &&
+          recoveryCrypto &&
+          effects.archiveDelivery &&
+          !reportExportSetup
+        ) {
+          const captured = snapshot.context,
+            source = budgetOccurrences,
+            archive = reportArchive,
+            crypto = recoveryCrypto,
+            delivery = effects.archiveDelivery;
+          const lifetime = scope.captureSession(captured).signal;
+          reportExportSetup = () => {
+            scope.captureSession(captured);
+            return createReportExportSetup({
+              context: captured,
+              lifetime,
+              archive,
+              crypto,
+              delivery,
+              createId: () => globalThis.crypto.randomUUID(),
+              captureRead(request) {
+                if (budgetOccurrences !== source)
+                  throw platformError("cancelled");
+                return captureReportReadScope({
+                  source,
+                  expected: request,
+                  lifetime,
+                });
+              },
+            });
+          };
+        }
         publish({ ...snapshot, connection, identity: selectedIdentity });
       };
       unsubscribeBootstrap = currentBootstrap.subscribe(update);
@@ -769,6 +1263,9 @@ export function createBrowserSession(
       return Promise.reject(error);
     }
     const connection = selection;
+    retireOwnerRecovery();
+    retireMemberResetRedemption();
+    retireAdmission();
     clearData();
     let resolve!: () => void;
     let reject!: (error: unknown) => void;
@@ -797,6 +1294,8 @@ export function createBrowserSession(
       if (effects.storage.getItem(selectedKey) === null)
         void signOut().catch(() => {});
     } catch {
+      retireOwnerRecovery();
+      retireMemberResetRedemption();
       clearData();
       publish({
         status: "auth-error",
@@ -826,6 +1325,40 @@ export function createBrowserSession(
       await activeAuth().signIn(input);
     },
     signOut,
+    ownerRecovery() {
+      activeAuth();
+      if (!ownerRecovery) throw platformError("retry_later");
+      return ownerRecovery.current();
+    },
+    memberReset() {
+      activeAuth();
+      if (!memberResetRedemption) throw platformError("retry_later");
+      return memberResetRedemption.current();
+    },
+    admission() {
+      activeAuth();
+      if (!instanceAdmission) throw platformError("retry_later");
+      return instanceAdmission.current();
+    },
+    admissionRecoveryError() {
+      return instanceAdmission?.getRecoveryError() ?? false;
+    },
+    reconnectAfterAdmission(requestId: unknown) {
+      const currentAuth = activeAuth(),
+        admission = instanceAdmission,
+        connection = selection;
+      if (!admission || !connection) throw platformError("retry_later");
+      admission.requireAccepted(requestId);
+      if (
+        closed ||
+        signingOut ||
+        auth !== currentAuth ||
+        selection !== connection ||
+        instanceAdmission !== admission
+      )
+        throw platformError("cancelled");
+      select(connection);
+    },
     async refresh(options: { signal?: AbortSignal } = {}) {
       if (closed || !bootstrap || state.status !== "ready")
         throw platformError("cancelled");
@@ -848,11 +1381,14 @@ export function createBrowserSession(
         !personalImages ||
         !personalExport ||
         !budgets ||
+        !home ||
         !budgetNavigation ||
+        !timezone ||
         !budgetEntry ||
         !budgetAccounts ||
         !budgetCategories ||
         !budgetFlows ||
+        !budgetOccurrences ||
         state.status !== "ready"
       )
         throw platformError("unauthenticated");
@@ -866,14 +1402,23 @@ export function createBrowserSession(
         personalExport,
         personalArchive,
         budgets,
+        home,
+        ...(personalSharing ? { personalSharing } : {}),
+        ...(notifications ? { notifications } : {}),
+        ...(instanceInvitations ? { instanceInvitations } : {}),
+        ...(instanceMemberResets ? { instanceMemberResets } : {}),
+        ...(budgetSharing ? { budgetSharing } : {}),
         budgetNavigation,
+        timezone,
         budgetEntry,
         budgetAccounts,
         budgetCategories,
         budgetFlows,
+        budgetOccurrences,
         recoverySetup,
         personalExportSetup,
         budgetBackupSetup,
+        reportExportSetup,
         restoreSetup,
         convergence,
         context: state.context,

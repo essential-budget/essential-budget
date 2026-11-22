@@ -1,4 +1,7 @@
+import { chartPreferencesFixture } from "../../packages/core/tests/chart-preferences-fixture.js";
 import { defaultBudgetGridLayout } from "../../packages/core/src/grid-preferences.js";
+import { preferencesSchema } from "../../packages/core/src/localization.js";
+import { account as companionAccount } from "../tests/portable-restore-fixture.js";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
@@ -39,6 +42,7 @@ declare const navigator: {
     }>;
   };
 };
+declare const window: Pick<EventTarget, "addEventListener">;
 const image = new Uint8Array(
   readFileSync("packages/platform/tests/fixtures/images/rgb.png"),
 );
@@ -52,13 +56,21 @@ const origin = `https://${connection.projectReference}.supabase.co`;
 const rpcNames = z.enum([
   "fn_session_bootstrap",
   "fn_budgets_read",
+  "fn_home_dashboard_read",
+  "fn_notifications_read",
+  "fn_invitation_blocks_read",
+  "fn_timezone_mutate",
   "fn_budget_navigation_read",
   "fn_changes_read",
   "fn_personal_export",
   "fn_image_pin",
   "fn_image_read",
 ]);
-test.use({ syntheticGateway: true });
+test.use({
+  syntheticGateway: true,
+  trace: "retain-on-failure",
+  screenshot: "only-on-failure",
+});
 let database: DisposableDatabase;
 let companion: Buffer;
 test.beforeAll(async () => {
@@ -305,10 +317,88 @@ async function connect(page: Page, appOrigin: string, language: "en" | "es") {
 }
 const archivedGridLayout = defaultBudgetGridLayout(false);
 archivedGridLayout.columns[1]!.hide = true;
+const archivedPlanner = {
+  version: 1,
+  viewMode: "calendar",
+  forecastYears: 4,
+  grid: {
+    sizingMode: "autoSize",
+    autoSizedOnce: true,
+    columns: [
+      {
+        kind: "field",
+        field: "name",
+        hidden: null,
+        width: 171.25,
+        flex: null,
+        pinned: "left",
+        sort: null,
+        sortIndex: null,
+      },
+      {
+        kind: "account",
+        budgetId: companionAccount.budget_id,
+        accountId: companionAccount.id,
+        hidden: false,
+        width: 189.75,
+      },
+      {
+        kind: "historical-account",
+        budgetId: companionAccount.budget_id,
+        accountId: id(89001),
+        hidden: true,
+        flex: 2.5,
+      },
+    ],
+  },
+};
 
+const archivedChartLive = {
+  kind: "account" as const,
+  budgetId: companionAccount.budget_id,
+  accountId: companionAccount.id,
+};
+const archivedChartHistory = {
+  ...archivedChartLive,
+  kind: "historical-account" as const,
+  accountId: id(89001),
+};
+const archivedCharts = {
+  ...chartPreferencesFixture(),
+  accountBalance: { hiddenAccounts: [archivedChartLive, archivedChartHistory] },
+  cashFlowBars: {
+    ...chartPreferencesFixture().cashFlowBars,
+    hiddenAccounts: [archivedChartLive],
+  },
+  category: {
+    ...chartPreferencesFixture().category,
+    hiddenAccounts: [archivedChartLive],
+  },
+  sankey: {
+    ...chartPreferencesFixture().sankey,
+    hiddenAccounts: [archivedChartLive, archivedChartHistory],
+  },
+};
+
+const resetDevicePreferences = {
+  language: "es",
+  formatLocale: "en-US",
+  theme: "system",
+  dateFormat: "short",
+  budgetDestination: { kind: "planner" },
+  plannerPreferences: {},
+  chartPreferences: {},
+  plannerHeaderType: 1,
+  maxEventsPerDay: 5,
+} as const;
 for (const language of ["en", "es"] as const) {
-  for (const scenario of ["recovery", "refusals", "unsubmitted"] as const) {
-    test(`personal export and restore ${language} ${scenario}: actual UI, SQL, encrypted Workers and verified images round trip`, async ({
+  const variants =
+    language === "es"
+      ? (["recovery", "refusals", "unsubmitted", "reset-defaults"] as const)
+      : (["recovery", "refusals", "unsubmitted"] as const);
+  for (const variant of variants) {
+    const scenario = variant === "reset-defaults" ? "recovery" : variant;
+    test(`personal export and restore ${language} ${variant}: actual UI, SQL, encrypted Workers and verified images round trip`, async ({
       page,
       context,
       browserName,
@@ -318,6 +408,37 @@ for (const language of ["en", "es"] as const) {
         height: 900,
       });
       let state = await connect(page, origins.get(context)!, language);
+      await page.goto(origins.get(context)! + "/user/settings");
+      await page
+        .locator("#timezone")
+        .getByRole("button", {
+          name: language === "en" ? "Timezone" : "Zona horaria",
+          exact: true,
+        })
+        .click();
+      const timezone = page.locator("ion-modal.timezone-modal.show-modal");
+      await timezone
+        .getByRole("button", {
+          name: language === "en" ? "Tokyo (JST)" : "Tokio (JST)",
+          exact: true,
+        })
+        .click();
+      await timezone
+        .getByRole("button", {
+          name: language === "en" ? "Save" : "Guardar",
+          exact: true,
+        })
+        .click();
+      await expect(timezone).toHaveCount(0);
+      expect(
+        await query(
+          `SELECT to_jsonb(timezone) FROM public.user_settings WHERE user_id='${id(1)}';`,
+        ),
+      ).toBe("Asia/Tokyo");
+      await page.goto(origins.get(context)! + "/budgets");
+      await expect(
+        page.getByRole("button", { name: "Synthetic original", exact: true }),
+      ).toBeVisible();
       if (language === "es") {
         await page
           .getByRole("button", { name: "Ajustes de la tabla", exact: true })
@@ -331,6 +452,60 @@ for (const language of ["en", "es"] as const) {
         await settings
           .getByRole("button", { name: "Cerrar", exact: true })
           .click();
+        await page.evaluate(
+          ({ plannerPreferences, chartPreferences }) => {
+            const entry = Object.entries(localStorage).find(([key]) =>
+              key.startsWith("preferences:v1:"),
+            );
+            if (!entry)
+              throw new Error("Expected scoped synthetic preferences");
+            localStorage.setItem(
+              entry[0],
+              JSON.stringify({
+                ...JSON.parse(entry[1]),
+                plannerPreferences,
+                chartPreferences,
+                dateFormat: "long",
+                budgetDestination: { kind: "calendar" },
+                plannerHeaderType: 3,
+                maxEventsPerDay: null,
+              }),
+            );
+          },
+          {
+            plannerPreferences: archivedPlanner,
+            chartPreferences: archivedCharts,
+          },
+        );
+        await page.reload();
+        await expect(
+          page.getByRole("button", { name: "Synthetic original", exact: true }),
+        ).toBeVisible();
+      }
+      if (variant === "reset-defaults") {
+        await page.goto(origins.get(context)! + "/user/settings");
+        await page
+          .locator("#clear-data")
+          .getByRole("button", {
+            name: "Restablecer preferencias del dispositivo",
+            exact: true,
+          })
+          .click();
+        const reset = page.locator("ion-modal.device-reset-modal.show-modal");
+        await reset
+          .getByRole("button", {
+            name: "Restablecer preferencias",
+            exact: true,
+          })
+          .click();
+        await expect(reset).toHaveCount(0);
+        await expect(
+          page.locator("#clear-data").getByRole("status"),
+        ).toHaveText("Preferencias del dispositivo restablecidas.");
+        await page.goto(origins.get(context)! + "/budgets");
+        await expect(
+          page.getByRole("button", { name: "Synthetic original", exact: true }),
+        ).toBeVisible();
       }
       const labels =
         language === "en"
@@ -409,6 +584,16 @@ for (const language of ["en", "es"] as const) {
         });
         throw error;
       }
+      if (language === "en" && scenario === "recovery") {
+        // Saving an attachment must not start document navigation or retire reads.
+        await page.locator("html").evaluate((element) => {
+          window.addEventListener(
+            "beforeunload",
+            () => element.setAttribute("data-export-beforeunload", "true"),
+            { once: true },
+          );
+        });
+      }
       expect(await modal.locator("input").count()).toBe(0);
       expect(
         await query(
@@ -425,6 +610,11 @@ for (const language of ["en", "es"] as const) {
       const saved = testInfo.outputPath("synthetic-personal-export.zip");
       await download.saveAs(saved);
       expect(await download.failure()).toBeNull();
+      if (language === "en" && scenario === "recovery")
+        await expect(page.locator("html")).not.toHaveAttribute(
+          "data-export-beforeunload",
+          "true",
+        );
       await expect(modal.getByText(labels.complete)).toBeVisible();
       const bytes = new Uint8Array(readFileSync(saved));
       expect(bytes.length).toBeLessThan(4 * 1024 * 1024);
@@ -455,6 +645,11 @@ for (const language of ["en", "es"] as const) {
         imageObjectId: id(50001),
       });
       expect(result.images).toBe(1);
+      const savedSettings = state.plain.get("user-settings");
+      expect(savedSettings).toBeDefined();
+      expect(JSON.parse(new TextDecoder().decode(savedSettings))).toMatchObject(
+        { timezone: "Asia/Tokyo" },
+      );
       expect([...state.plain.keys()].sort()).toEqual(
         [...personalPortableKinds].sort(),
       );
@@ -476,14 +671,22 @@ for (const language of ["en", "es"] as const) {
           begin.data.operation === "begin" &&
           begin.data.devicePreferences,
       ).toEqual(
-        language === "es"
-          ? {
-              language: "es",
-              formatLocale: "en-US",
-              theme: "system",
-              gridLayouts: { budgets: archivedGridLayout },
-            }
-          : null,
+        variant === "reset-defaults"
+          ? resetDevicePreferences
+          : language === "es"
+            ? {
+                language: "es",
+                formatLocale: "en-US",
+                theme: "system",
+                gridLayouts: { budgets: archivedGridLayout },
+                plannerPreferences: archivedPlanner,
+                chartPreferences: archivedCharts,
+                dateFormat: "long",
+                budgetDestination: { kind: "calendar" },
+                plannerHeaderType: 3,
+                maxEventsPerDay: null,
+              }
+            : null,
       );
       expect(
         await page.evaluate(() => JSON.stringify(localStorage)),
@@ -659,10 +862,17 @@ for (const language of ["en", "es"] as const) {
       await expect(
         restoreModal.getByRole("checkbox").first(),
       ).not.toBeChecked();
-      if (language === "es")
+      if (language === "es") {
+        await restoreModal
+          .getByRole("checkbox", {
+            name: "Usar los ajustes guardados en la copia personal.",
+            exact: true,
+          })
+          .click();
         await restoreModal
           .getByRole("checkbox", { name: /Usar el idioma/ })
           .click();
+      }
       await confirmRestore.click();
       if (language === "en" || scenario === "unsubmitted") {
         const checkName =
@@ -722,10 +932,17 @@ for (const language of ["en", "es"] as const) {
             .click();
           await verifySelection();
           await expect(confirmRestore).toBeVisible({ timeout: 30000 });
-          if (language === "es")
+          if (language === "es") {
+            await restoreModal
+              .getByRole("checkbox", {
+                name: "Usar los ajustes guardados en la copia personal.",
+                exact: true,
+              })
+              .click();
             await restoreModal
               .getByRole("checkbox", { name: /Usar el idioma/ })
               .click();
+          }
           await confirmRestore.click();
         }
       }
@@ -741,17 +958,98 @@ for (const language of ["en", "es"] as const) {
         expect(state.downloads()).toBe(0);
         expect(state.capture()).toBeUndefined();
         expect(await devicePreferences()).toEqual(
-          language === "es"
-            ? [
-                {
-                  language: "es",
-                  formatLocale: "en-US",
-                  theme: "system",
-                  gridLayouts: { budgets: archivedGridLayout },
-                },
-              ]
-            : beforeDevicePreferences,
+          variant === "reset-defaults"
+            ? [resetDevicePreferences]
+            : language === "es"
+              ? [
+                  {
+                    language: "es",
+                    formatLocale: "en-US",
+                    theme: "system",
+                    gridLayouts: { budgets: archivedGridLayout },
+                    chartPreferences: expect.anything(),
+                    plannerPreferences: {
+                      ...archivedPlanner,
+                      grid: {
+                        ...archivedPlanner.grid,
+                        columns: [
+                          archivedPlanner.grid.columns[0],
+                          {
+                            ...archivedPlanner.grid.columns[1],
+                            budgetId: expect.any(String),
+                            accountId: expect.any(String),
+                          },
+                          {
+                            ...archivedPlanner.grid.columns[2],
+                            budgetId: expect.any(String),
+                            accountId: expect.any(String),
+                          },
+                        ],
+                      },
+                    },
+                    dateFormat: "long",
+                    budgetDestination: { kind: "calendar" },
+                    plannerHeaderType: 3,
+                    maxEventsPerDay: null,
+                  },
+                ]
+              : beforeDevicePreferences,
         );
+        if (language === "es" && variant !== "reset-defaults") {
+          const adopted = preferencesSchema.parse(
+            (await devicePreferences())[0],
+          );
+          const planner = adopted.plannerPreferences;
+          if (!planner || !("grid" in planner) || !planner.grid)
+            throw new Error("Expected restored Planner layout");
+          const live = planner.grid.columns[1]!;
+          const historical = planner.grid.columns[2]!;
+          if (
+            live.kind !== "account" ||
+            historical.kind !== "historical-account"
+          )
+            throw new Error("Expected live and inactive restored references");
+          const chartLive = {
+            kind: live.kind,
+            accountId: live.accountId,
+            budgetId: live.budgetId,
+          };
+          const chartHistory = {
+            kind: historical.kind,
+            accountId: historical.accountId,
+            budgetId: historical.budgetId,
+          };
+          expect(adopted.chartPreferences).toEqual({
+            ...archivedCharts,
+            accountBalance: { hiddenAccounts: [chartLive, chartHistory] },
+            cashFlowBars: {
+              ...archivedCharts.cashFlowBars,
+              hiddenAccounts: [chartLive],
+            },
+            category: {
+              ...archivedCharts.category,
+              hiddenAccounts: [chartLive],
+            },
+            sankey: {
+              ...archivedCharts.sankey,
+              hiddenAccounts: [chartLive, chartHistory],
+            },
+          });
+          expect(live.accountId).not.toBe(companionAccount.id);
+          expect(live.budgetId).not.toBe(companionAccount.budget_id);
+          expect(historical.budgetId).toBe(live.budgetId);
+          expect(historical.accountId).not.toBe(id(89001));
+          expect(
+            await query(
+              `SELECT to_jsonb(count(*)) FROM public.accounts WHERE id='${live.accountId}' AND budget_id='${live.budgetId}';`,
+            ),
+          ).toBe(1);
+          expect(
+            await query(
+              `SELECT to_jsonb(count(*)) FROM public.accounts WHERE id='${historical.accountId}';`,
+            ),
+          ).toBe(0);
+        }
       }
       expect(state.restore.failures).toEqual([]);
       expect(state.restore.stored.size).toBe(
@@ -779,6 +1077,11 @@ for (const language of ["en", "es"] as const) {
           `SELECT to_jsonb(interface_language) FROM public.user_settings WHERE user_id='${id(1)}';`,
         ),
       ).toBe(language);
+      expect(
+        await query(
+          `SELECT to_jsonb(timezone) FROM public.user_settings WHERE user_id='${id(1)}';`,
+        ),
+      ).toBe(language === "es" ? "Asia/Tokyo" : "UTC");
       expect(await query("SELECT count(*) FROM public.budgets;")).toBe(2);
       expect(
         await query(
@@ -794,7 +1097,7 @@ for (const language of ["en", "es"] as const) {
   }
 }
 
-async function fillEnglishExport(page: Page) {
+async function fillEnglishExport(page: Page, includeDevice = false) {
   await page.getByRole("button", { name: "Menu", exact: true }).click();
   await page
     .getByRole("button", {
@@ -812,6 +1115,8 @@ async function fillEnglishExport(page: Page) {
   await modal
     .getByRole("checkbox", { name: /I can retrieve this passphrase/ })
     .click();
+  if (includeDevice)
+    await modal.getByRole("checkbox", { name: /Include this device/ }).click();
   await modal
     .getByRole("button", { name: "Create encrypted export", exact: true })
     .click();
@@ -835,7 +1140,7 @@ test("personal export retries a transient capture refusal, then cancels the nati
 }) => {
   const state = await connect(page, origins.get(context)!, "en");
   state.refuseNextCapture();
-  const modal = await fillEnglishExport(page);
+  const modal = await fillEnglishExport(page, true);
   await expect(modal.getByText(/The download did not finish/)).toBeVisible();
   await expect(modal.locator("input")).toHaveCount(0);
   await modal.getByRole("button", { name: "Try again", exact: true }).click();
@@ -844,6 +1149,24 @@ test("personal export retries a transient capture refusal, then cancels the nati
     exact: true,
   });
   await expect(save).toBeVisible({ timeout: 20000 });
+  const begin = state.requests
+    .map((body) =>
+      z.object({ request: z.unknown().optional() }).parse(JSON.parse(body)),
+    )
+    .map((body) => personalExportRequestSchema.safeParse(body.request))
+    .find((result) => result.success && result.data.operation === "begin");
+  expect(
+    begin?.success &&
+      begin.data.operation === "begin" &&
+      begin.data.devicePreferences,
+  ).toMatchObject({
+    dateFormat: "short",
+    budgetDestination: { kind: "planner" },
+    chartPreferences: {},
+    plannerPreferences: {},
+    plannerHeaderType: 1,
+    maxEventsPerDay: 5,
+  });
   const url = await save.getAttribute("href");
   if (!url) throw new Error("Missing offered download URL");
   await modal.getByRole("button", { name: "Cancel", exact: true }).click();
@@ -886,6 +1209,9 @@ test("personal export modal closure revokes a ready attachment and releases temp
   const url = await save.getAttribute("href");
   if (!url) throw new Error("Missing offered download URL");
   await modal.getByRole("button", { name: "Close", exact: true }).click();
+  await expect(page.locator('iframe[name^="archive-download-"]')).toHaveCount(
+    0,
+  );
   await expect(
     page.getByRole("link", { name: "Save encrypted export", exact: true }),
   ).toHaveCount(0);

@@ -121,7 +121,7 @@ for (const language of ["en", "es"] as const) {
       .click();
     const confirmation = page.locator("ion-modal.show-modal");
     await confirmation
-      .getByRole("button", { name: labels.save, exact: true })
+      .getByRole("button", { name: labels.deleteBudget, exact: true })
       .click();
     await expect(confirmation).toHaveCount(0);
     expect(
@@ -424,7 +424,7 @@ for (const language of ["en", "es"] as const) {
       labels.budgetOwnerCount.replace("{{count}}", "2"),
     );
     await expect(
-      modal.getByRole("button", { name: labels.save, exact: true }),
+      modal.getByRole("button", { name: labels.deleteBudget, exact: true }),
     ).toHaveCount(0);
     expect(sentCommands()).toHaveLength(0);
     await modal
@@ -448,25 +448,27 @@ test("owner-count failures can be retried and a newly added owner prevents delet
     .filter({ hasText: "Synthetic original" })
     .getByRole("button")
     .click();
-  state.loseNext("fn_budget_ownership_read");
+  state.loseNext("fn_budget_deletion_read");
   await page
     .getByRole("button", { name: commonEn.deleteBudget, exact: true })
     .click();
   const modal = page.locator("ion-modal.budget-delete-dialog.show-modal");
   await expect(modal.getByRole("alert")).toBeVisible();
   await expect(
-    modal.getByRole("button", { name: commonEn.save, exact: true }),
+    modal.getByRole("button", { name: commonEn.deleteBudget, exact: true }),
   ).toBeDisabled();
   await modal
     .getByRole("button", { name: commonEn.retry, exact: true })
     .click();
   await expect(
-    modal.getByRole("button", { name: commonEn.save, exact: true }),
+    modal.getByRole("button", { name: commonEn.deleteBudget, exact: true }),
   ).toBeEnabled();
   await state.query(
     `UPDATE public.budget_access SET role='owner' WHERE budget_id='${budget}' AND user_id='${id(4)}';SELECT 'null'::jsonb;`,
   );
-  await modal.getByRole("button", { name: commonEn.save, exact: true }).click();
+  await modal
+    .getByRole("button", { name: commonEn.deleteBudget, exact: true })
+    .click();
   await expect(
     modal.getByRole("heading", {
       name: commonEn.cannotDeleteBudget,
@@ -474,7 +476,7 @@ test("owner-count failures can be retried and a newly added owner prevents delet
     }),
   ).toBeVisible();
   await expect(
-    modal.getByRole("button", { name: commonEn.save, exact: true }),
+    modal.getByRole("button", { name: commonEn.deleteBudget, exact: true }),
   ).toHaveCount(0);
   expect(sentCommands()).toHaveLength(1);
   expect(
@@ -503,21 +505,25 @@ test("a lost delete response replays the original command without rereading a de
     .click();
   const modal = page.locator("ion-modal.budget-delete-dialog.show-modal");
   await expect(
-    modal.getByRole("button", { name: commonEn.save, exact: true }),
+    modal.getByRole("button", { name: commonEn.deleteBudget, exact: true }),
   ).toBeEnabled();
   state.loseNext("fn_budget_mutate");
-  await modal.getByRole("button", { name: commonEn.save, exact: true }).click();
+  await modal
+    .getByRole("button", { name: commonEn.deleteBudget, exact: true })
+    .click();
   await expect(modal.getByRole("status")).toHaveText(
     commonEn.budgetUnconfirmed,
   );
-  await modal.getByRole("button", { name: commonEn.save, exact: true }).click();
+  await modal
+    .getByRole("button", { name: commonEn.retry, exact: true })
+    .click();
   await expect(modal).toHaveCount(0);
   const commands = sentCommands();
   expect(commands).toHaveLength(2);
   expect(commands[1]).toEqual(commands[0]);
   expect(
     state.requests.filter(
-      (request) => request.name === "fn_budget_ownership_read",
+      (request) => request.name === "fn_budget_deletion_read",
     ),
   ).toHaveLength(1);
   expect(

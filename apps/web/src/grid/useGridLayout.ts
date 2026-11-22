@@ -1,20 +1,29 @@
 import { useEffect, useRef, useState } from "react";
-import type { GridApi } from "ag-grid-community";
-import type {
-  GridLayout,
-  MeasuredGridColumn,
-} from "@essential-budget/platform";
+import type { GridApi, ColumnState } from "ag-grid-community";
+import type { MeasuredGridColumn } from "@essential-budget/platform";
 
 /** Persist measured layouts only after storage succeeds; restore the prior view on failure. */
-export function useGridLayout<Row, Layout extends GridLayout>({
+export function useGridLayout<
+  Row,
+  Layout extends { sizingMode: "flex" | "autoSize"; autoSizedOnce: boolean },
+>({
   layout,
   persist,
   capture,
   flex,
+  columns,
 }: {
   layout: Layout;
   persist(layout: Layout): void;
-  capture(layout: Layout, columns: readonly MeasuredGridColumn[]): Layout;
+  capture(
+    layout: Layout,
+    columns: readonly MeasuredGridColumn[],
+    intent?: "measure" | "order",
+  ): Layout;
+  columns(
+    layout: Layout,
+  ): readonly (MeasuredGridColumn &
+    Pick<ColumnState, "pinned" | "sort" | "sortIndex">)[];
   flex: Readonly<Record<string, number>>;
 }) {
   const layoutRef = useRef(layout);
@@ -36,48 +45,64 @@ export function useGridLayout<Row, Layout extends GridLayout>({
   function apply(api: GridApi<Row>, next: Layout) {
     if (api.isDestroyed()) return;
     applying.current = true;
-    api.applyColumnState({
-      state: [
-        { colId: "icon" },
-        ...next.columns.map((column) => ({
-          colId: column.colId,
-          hide: column.hide,
-          ...(column.width == null ? {} : { width: column.width }),
-          flex: next.sizingMode === "flex" ? flex[column.colId]! : null,
-        })),
-      ],
-      applyOrder: true,
-    });
-    applying.current = false;
+    try {
+      api.applyColumnState({
+        state: [
+          { colId: "icon" },
+          ...columns(next).map(({ width, ...column }) => ({
+            ...column,
+            ...(width == null ? {} : { width }),
+            flex:
+              next.sizingMode === "flex" && !column.pinned
+                ? flex[column.colId]!
+                : null,
+          })),
+        ],
+        applyOrder: true,
+      });
+    } finally {
+      applying.current = false;
+    }
   }
   function autoSize() {
     const api = gridRef.current;
     if (!api || api.isDestroyed()) return;
     applying.current = true;
-    api.autoSizeColumns(
-      layoutRef.current.columns.map((column) => column.colId),
-    );
-    const next = capture(
-      { ...layoutRef.current, autoSizedOnce: true },
-      api.getColumnState().map((column) => ({
-        ...column,
-        ...(column.width == null ? {} : { width: column.width + 24 }),
-      })),
-    );
-    applying.current = false;
-    if (save(next)) apply(api, next);
-    else apply(api, layoutRef.current);
+    try {
+      api.autoSizeColumns(
+        columns(layoutRef.current).map((column) => column.colId),
+      );
+      const next = capture(
+        { ...layoutRef.current, autoSizedOnce: true },
+        api.getColumnState().map((column) => ({
+          ...column,
+          ...(column.width == null ? {} : { width: column.width + 24 }),
+        })),
+      );
+      if (save(next)) apply(api, next);
+      else apply(api, layoutRef.current);
+    } catch {
+      setFailed(layoutRef.current);
+      apply(api, layoutRef.current);
+    } finally {
+      applying.current = false;
+    }
   }
   function change(next: Layout) {
     const saved = save(next);
     if (saved && gridRef.current) apply(gridRef.current, next);
     return saved;
   }
-  function measured() {
+  function measured(intent: "measure" | "order" = "measure") {
     const api = gridRef.current;
     if (!api || api.isDestroyed() || applying.current) return;
-    const next = capture(layoutRef.current, api.getColumnState());
-    if (!save(next)) apply(api, layoutRef.current);
+    try {
+      const next = capture(layoutRef.current, api.getColumnState(), intent);
+      if (!save(next)) apply(api, layoutRef.current);
+    } catch {
+      setFailed(layoutRef.current);
+      apply(api, layoutRef.current);
+    }
   }
   useEffect(() => {
     layoutRef.current = layout;

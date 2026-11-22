@@ -1,4 +1,87 @@
 import {
+  budgetSharingModeCommandSchema,
+  budgetSharingModeReceiptSchema,
+  matchesBudgetSharingModeReceipt,
+  instanceMemberResetIssueSchema,
+  instanceMemberResetIssueReceiptSchema,
+  matchesInstanceMemberResetIssueReceipt,
+  instanceMemberLookupRequestSchema,
+  instanceMemberLookupResultSchema,
+  matchesInstanceMemberLookupResult,
+  instanceInvitationsRequestSchema,
+  instanceInvitationsPageSchema,
+  matchesInstanceInvitationsPage,
+  instanceInvitationCommandSchema,
+  instanceInvitationReceiptSchema,
+  matchesInstanceInvitationReceipt,
+  budgetInvitationIssueCommandSchema,
+  budgetInvitationIssueReceiptSchema,
+  matchesBudgetInvitationIssueReceipt,
+  budgetInvitationRoleCommandSchema,
+  budgetInvitationRoleReceiptSchema,
+  matchesBudgetInvitationRoleReceipt,
+  budgetInvitationResponseCommandSchema,
+  budgetInvitationResponseReceiptSchema,
+  matchesBudgetInvitationResponseReceipt,
+  budgetInvitationBindCommandSchema,
+  budgetInvitationBindReceiptSchema,
+  matchesBudgetInvitationBindReceipt,
+  invitationBlocksRequestSchema,
+  invitationBlocksResultSchema,
+  matchesInvitationBlocksRequest,
+  invitationBlockCommandSchema,
+  invitationBlockReceiptSchema,
+  matchesInvitationBlockReceipt,
+  budgetSharingInvitationsRequestSchema,
+  budgetSharingInvitationsResultSchema,
+  matchesBudgetSharingInvitationsRequest,
+  budgetInvitationCancelCommandSchema,
+  budgetInvitationCancelReceiptSchema,
+  matchesBudgetInvitationCancelReceipt,
+  notificationReadCommandSchema,
+  notificationReadReceiptSchema,
+  matchesNotificationReadReceipt,
+  notificationInboxRequestSchema,
+  notificationInboxPageSchema,
+  matchesNotificationInboxPage,
+  pendingBudgetInvitationsRequestSchema,
+  pendingBudgetInvitationsResultSchema,
+  matchesPendingBudgetInvitationsRequest,
+  budgetMemberCommandSchema,
+  budgetMemberReceiptSchema,
+  matchesBudgetMemberReceipt,
+  budgetMembersRequestSchema,
+  budgetMembersResultSchema,
+  matchesBudgetMembersRequest,
+  homeDashboardRequestSchema,
+  homeDashboardResultSchema,
+  matchesHomeDashboardRequest,
+  retainedBudgetsRequestSchema,
+  retainedBudgetsPageSchema,
+  matchesRetainedBudgetsPage,
+  budgetDeletionRequestSchema,
+  budgetDeletionImpactSchema,
+  matchesBudgetDeletionImpact,
+  flowReferenceRequestSchema,
+  flowReferenceListSchema,
+  historySearchRequestSchema,
+  historySearchPageSchema,
+  matchesHistorySearchPage,
+  historyTransactionsRequestSchema,
+  historyTransactionPageSchema,
+  matchesHistoryTransactionPage,
+  budgetOccurrencesRequestSchema,
+  budgetOccurrencePageSchema,
+  matchesBudgetOccurrencePage,
+  flowScheduleOverviewRequestSchema,
+  flowScheduleOverviewSchema,
+  matchesFlowScheduleOverview,
+  scheduleTimingRequestSchema,
+  scheduleTimingImpactSchema,
+  matchesScheduleTimingImpact,
+  scheduleDeletionRequestSchema,
+  scheduleDeletionImpactSchema,
+  matchesScheduleDeletionImpact,
   flowDeletionRequestSchema,
   flowDeletionImpactSchema,
   matchesFlowDeletionImpact,
@@ -30,6 +113,11 @@ import {
   onboardingReceiptSchema,
   matchesOnboardingReceipt,
 } from "@essential-budget/core/onboarding";
+import {
+  timezoneCommandSchema,
+  timezoneReceiptSchema,
+  matchesTimezoneReceipt,
+} from "@essential-budget/core/timezone";
 import {
   personalExportRequestSchema,
   personalExportResultSchema,
@@ -112,10 +200,30 @@ import {
   categoryMutationResultSchema,
   flowCommandSchema,
   flowMutationResultSchema,
+  matchesTransactionReceipt,
+  occurrenceMoveCommandSchema,
+  occurrenceMoveResultSchema,
+  matchesOccurrenceMoveReceipt,
+  occurrenceBatchCommandSchema,
+  occurrenceBatchResultSchema,
+  matchesOccurrenceBatchReceipt,
+  historyDeletionCommandSchema,
+  historyDeletionResultSchema,
+  matchesHistoryDeletionReceipt,
+  flowCategoryReplacementCommandSchema,
+  flowCategoryReplacementResultSchema,
+  matchesFlowCategoryReplacementReceipt,
+  flowAccountReplacementCommandSchema,
+  flowAccountReplacementResultSchema,
+  matchesFlowAccountReplacementReceipt,
+  occurrenceSaveCommandSchema,
+  occurrenceSaveResultSchema,
+  matchesOccurrenceSaveReceipt,
   transactionCommandSchema,
   transactionMutationResultSchema,
   occurrenceCommandSchema,
   occurrenceMutationResultSchema,
+  matchesResolutionReceipt,
   resolutionCommandSchema,
   resolutionMutationResultSchema,
   connectionContextSchema,
@@ -130,6 +238,9 @@ import {
   platformErrorSchema,
 } from "@essential-budget/core/errors";
 import { interruptible } from "./async-request.js";
+import { readHistorySearch } from "./history-search-read.js";
+import { readHistoryTransactions } from "./history-transaction-read.js";
+import { readBudgetOccurrenceSnapshot } from "./budget-occurrence-read.js";
 import { transportFailure } from "./database-errors.js";
 import {
   dataRequestTimeout,
@@ -214,11 +325,38 @@ export function createDataAdapter(input: {
         bound.mode !== "hosted" &&
         (operation === "bootstrap.refresh" ||
           operation.startsWith("onboarding.") ||
+          operation === "timezone.mutate" ||
           operation.startsWith("budget-navigation.") ||
           operation === "budget-ownership.read" ||
+          operation === "home-dashboard.read" ||
+          operation === "budget-members.read" ||
+          operation === "notifications.read" ||
+          operation === "notification-read.mutate" ||
+          operation === "instance-invitation.mutate" ||
+          operation === "instance-invitations.read" ||
+          operation === "instance-member.lookup" ||
+          operation.startsWith("instance-member-reset-issue.") ||
+          operation === "pending-budget-invitations.read" ||
+          operation === "invitation-blocks.read" ||
+          operation === "invitation-block.mutate" ||
+          operation === "budget-sharing-invitations.read" ||
+          operation === "budget-invitation-cancel.mutate" ||
+          operation === "budget-invitation-issue.mutate" ||
+          operation === "budget-invitation-role.mutate" ||
+          operation === "budget-invitation-bind.mutate" ||
+          operation === "budget-invitation-response.mutate" ||
+          operation === "budget-member.mutate" ||
+          operation === "budget-sharing-mode.mutate" ||
+          operation === "budget-deletion.read" ||
           operation === "account-deletion.read" ||
           operation === "category-deletion.read" ||
           operation === "flow-deletion.read" ||
+          operation === "schedule-deletion.read" ||
+          operation === "schedule-timing.read" ||
+          operation === "flow-schedule-overview.read" ||
+          operation === "history-search.read" ||
+          operation === "history-transactions.read" ||
+          operation === "budget-occurrences.read" ||
           operation === "account.list" ||
           operation === "category.list" ||
           operation === "flow.list" ||
@@ -265,6 +403,120 @@ export function createDataAdapter(input: {
       )
         throw platformError("capability_unavailable");
       if (
+        operation === "budget-sharing-invitations.read" &&
+        !matchesBudgetSharingInvitationsRequest(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "invitation-blocks.read" &&
+        !matchesInvitationBlocksRequest(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("retry_later");
+      if (
+        (operation === "instance-member-reset-issue.mutate" ||
+          operation === "instance-member-reset-issue.read") &&
+        result.data !== null &&
+        !matchesInstanceMemberResetIssueReceipt(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+          sessionContextSchema.parse(context).instanceId,
+        )
+      )
+        throw platformError(
+          mutation ? "transport_outcome_unknown" : "retry_later",
+        );
+      if (
+        operation === "instance-member.lookup" &&
+        !matchesInstanceMemberLookupResult(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+          sessionContextSchema.parse(context).instanceId,
+        )
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "instance-invitations.read" &&
+        !matchesInstanceInvitationsPage(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+          sessionContextSchema.parse(context).instanceId,
+        )
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "notifications.read" &&
+        !matchesNotificationInboxPage(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "pending-budget-invitations.read" &&
+        !matchesPendingBudgetInvitationsRequest(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "budget-members.read" &&
+        !matchesBudgetMembersRequest(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "home-dashboard.read" &&
+        !matchesHomeDashboardRequest(request, result.data)
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "history-search.read" &&
+        !matchesHistorySearchPage(request, result.data)
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "history-transactions.read" &&
+        !matchesHistoryTransactionPage(request, result.data)
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "budget-occurrences.read" &&
+        !matchesBudgetOccurrencePage(request, result.data)
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "flow-schedule-overview.read" &&
+        !matchesFlowScheduleOverview(request, result.data)
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "schedule-timing.read" &&
+        !matchesScheduleTimingImpact(request, result.data)
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "schedule-deletion.read" &&
+        !matchesScheduleDeletionImpact(request, result.data)
+      )
+        throw platformError("retry_later");
+      if (
         operation === "flow-deletion.read" &&
         !matchesFlowDeletionImpact(request, result.data)
       )
@@ -277,6 +529,16 @@ export function createDataAdapter(input: {
       if (
         operation === "account-deletion.read" &&
         !matchesAccountDeletionImpact(request, result.data)
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "backup.retained.list" &&
+        !matchesRetainedBudgetsPage(request, result.data)
+      )
+        throw platformError("retry_later");
+      if (
+        operation === "budget-deletion.read" &&
+        !matchesBudgetDeletionImpact(request, result.data)
       )
         throw platformError("retry_later");
       if (
@@ -302,6 +564,106 @@ export function createDataAdapter(input: {
       )
         throw platformError("transport_outcome_unknown");
       if (
+        operation === "invitation-block.mutate" &&
+        !matchesInvitationBlockReceipt(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "budget-invitation-cancel.mutate" &&
+        !matchesBudgetInvitationCancelReceipt(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "budget-invitation-issue.mutate" &&
+        !matchesBudgetInvitationIssueReceipt(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "budget-invitation-role.mutate" &&
+        !matchesBudgetInvitationRoleReceipt(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "budget-invitation-bind.mutate" &&
+        !matchesBudgetInvitationBindReceipt(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "instance-invitation.mutate" &&
+        !matchesInstanceInvitationReceipt(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+          sessionContextSchema.parse(context).instanceId,
+        )
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "notification-read.mutate" &&
+        !matchesNotificationReadReceipt(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "budget-invitation-response.mutate" &&
+        !matchesBudgetInvitationResponseReceipt(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "budget-member.mutate" &&
+        !matchesBudgetMemberReceipt(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "budget-sharing-mode.mutate" &&
+        !matchesBudgetSharingModeReceipt(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "timezone.mutate" &&
+        !matchesTimezoneReceipt(
+          request,
+          result.data,
+          sessionContextSchema.parse(context).userId,
+        )
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
         operation === "account.mutate" &&
         !matchesAccountReceipt(request, result.data)
       )
@@ -314,6 +676,46 @@ export function createDataAdapter(input: {
       if (
         operation === "flow.mutate" &&
         !matchesFlowReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "flow-account-replacement.mutate" &&
+        !matchesFlowAccountReplacementReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "flow-category-replacement.mutate" &&
+        !matchesFlowCategoryReplacementReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "history-deletion.mutate" &&
+        !matchesHistoryDeletionReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "occurrence-batch.mutate" &&
+        !matchesOccurrenceBatchReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "occurrence-move.mutate" &&
+        !matchesOccurrenceMoveReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "occurrence-save.mutate" &&
+        !matchesOccurrenceSaveReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "transaction.mutate" &&
+        !matchesTransactionReceipt(request, result.data)
+      )
+        throw platformError("transport_outcome_unknown");
+      if (
+        operation === "resolution.mutate" &&
+        !matchesResolutionReceipt(request, result.data)
       )
         throw platformError("transport_outcome_unknown");
       if (
@@ -738,6 +1140,136 @@ export function createDataAdapter(input: {
         options,
       );
     },
+    listFlowReferences(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = flowReferenceRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "flow.list",
+        { budgetId: parsed.data.budgetId },
+        flowReferenceListSchema(parsed.data),
+        options,
+      );
+    },
+    async readHistorySearch(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = historySearchRequestSchema.safeParse(request);
+      if (!parsed.success) throw platformError("invalid_input");
+      const result = await readHistorySearch(
+        parsed.data,
+        (request, signal) =>
+          run(
+            context,
+            "history-search.read",
+            request,
+            historySearchPageSchema,
+            { ...options, signal },
+          ),
+        options.signal,
+      );
+      scope.captureSession(sessionContextSchema.parse(context));
+      return result;
+    },
+    async readHistoryTransactions(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = historyTransactionsRequestSchema.safeParse(request);
+      if (!parsed.success) throw platformError("invalid_input");
+      const result = await readHistoryTransactions(
+        parsed.data,
+        (request, signal) =>
+          run(
+            context,
+            "history-transactions.read",
+            request,
+            historyTransactionPageSchema,
+            { ...options, signal },
+          ),
+        options.signal,
+      );
+      scope.captureSession(sessionContextSchema.parse(context));
+      return result;
+    },
+    async readBudgetOccurrences(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = budgetOccurrencesRequestSchema.safeParse(request);
+      if (!parsed.success) throw platformError("invalid_input");
+      const result = await readBudgetOccurrenceSnapshot(
+        parsed.data.budgetId,
+        (request, signal) =>
+          run(
+            context,
+            "budget-occurrences.read",
+            request,
+            budgetOccurrencePageSchema,
+            { ...options, signal },
+          ),
+        options.signal,
+      );
+      scope.captureSession(sessionContextSchema.parse(context));
+      return result;
+    },
+    readFlowScheduleOverview(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = flowScheduleOverviewRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "flow-schedule-overview.read",
+        parsed.data,
+        flowScheduleOverviewSchema,
+        options,
+      );
+    },
+    readScheduleTimingImpact(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = scheduleTimingRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "schedule-timing.read",
+        parsed.data,
+        scheduleTimingImpactSchema,
+        options,
+      );
+    },
+    readScheduleDeletionImpact(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = scheduleDeletionRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "schedule-deletion.read",
+        parsed.data,
+        scheduleDeletionImpactSchema,
+        options,
+      );
+    },
     readFlowDeletionImpact(
       context: SessionContext,
       request: unknown,
@@ -786,6 +1318,182 @@ export function createDataAdapter(input: {
         options,
       );
     },
+    listRetainedBudgets(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = retainedBudgetsRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "backup.retained.list",
+        parsed.data,
+        retainedBudgetsPageSchema,
+        options,
+      );
+    },
+    readBudgetSharingInvitations(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = budgetSharingInvitationsRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "budget-sharing-invitations.read",
+        parsed.data,
+        budgetSharingInvitationsResultSchema,
+        options,
+      );
+    },
+    readInvitationBlocks(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = invitationBlocksRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "invitation-blocks.read",
+        parsed.data,
+        invitationBlocksResultSchema,
+        options,
+      );
+    },
+    readInstanceMemberResetIssue(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = instanceMemberResetIssueSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "instance-member-reset-issue.read",
+        parsed.data,
+        instanceMemberResetIssueReceiptSchema.nullable(),
+        options,
+      );
+    },
+    lookupInstanceMember(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = instanceMemberLookupRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "instance-member.lookup",
+        parsed.data,
+        instanceMemberLookupResultSchema,
+        options,
+      );
+    },
+    readInstanceInvitations(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = instanceInvitationsRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "instance-invitations.read",
+        parsed.data,
+        instanceInvitationsPageSchema,
+        options,
+      );
+    },
+    readNotificationInbox(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = notificationInboxRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "notifications.read",
+        parsed.data,
+        notificationInboxPageSchema,
+        options,
+      );
+    },
+    readPendingBudgetInvitations(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = pendingBudgetInvitationsRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "pending-budget-invitations.read",
+        parsed.data,
+        pendingBudgetInvitationsResultSchema,
+        options,
+      );
+    },
+    readBudgetMembers(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = budgetMembersRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "budget-members.read",
+        parsed.data,
+        budgetMembersResultSchema,
+        options,
+      );
+    },
+    readHomeDashboard(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = homeDashboardRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "home-dashboard.read",
+        parsed.data,
+        homeDashboardResultSchema,
+        options,
+      );
+    },
+    readBudgetDeletionImpact(
+      context: SessionContext,
+      request: unknown,
+      options: OperationOptions = {},
+    ) {
+      const parsed = budgetDeletionRequestSchema.safeParse(request);
+      if (!parsed.success)
+        return Promise.reject(platformError("invalid_input"));
+      return run(
+        context,
+        "budget-deletion.read",
+        parsed.data,
+        budgetDeletionImpactSchema,
+        options,
+      );
+    },
     readBudgetOwnership(
       context: SessionContext,
       request: unknown,
@@ -823,6 +1531,66 @@ export function createDataAdapter(input: {
       onboardingCommandSchema,
       onboardingReceiptSchema,
     ),
+    mutateInvitationBlock: mutation(
+      "invitation-block.mutate",
+      invitationBlockCommandSchema,
+      invitationBlockReceiptSchema,
+    ),
+    cancelBudgetInvitation: mutation(
+      "budget-invitation-cancel.mutate",
+      budgetInvitationCancelCommandSchema,
+      budgetInvitationCancelReceiptSchema,
+    ),
+    issueBudgetInvitation: mutation(
+      "budget-invitation-issue.mutate",
+      budgetInvitationIssueCommandSchema,
+      budgetInvitationIssueReceiptSchema,
+    ),
+    setBudgetInvitationRole: mutation(
+      "budget-invitation-role.mutate",
+      budgetInvitationRoleCommandSchema,
+      budgetInvitationRoleReceiptSchema,
+    ),
+    bindBudgetInvitation: mutation(
+      "budget-invitation-bind.mutate",
+      budgetInvitationBindCommandSchema,
+      budgetInvitationBindReceiptSchema,
+    ),
+    mutateInstanceInvitation: mutation(
+      "instance-invitation.mutate",
+      instanceInvitationCommandSchema,
+      instanceInvitationReceiptSchema,
+    ),
+    issueInstanceMemberReset: mutation(
+      "instance-member-reset-issue.mutate",
+      instanceMemberResetIssueSchema,
+      instanceMemberResetIssueReceiptSchema,
+    ),
+    markNotificationsRead: mutation(
+      "notification-read.mutate",
+      notificationReadCommandSchema,
+      notificationReadReceiptSchema,
+    ),
+    respondBudgetInvitation: mutation(
+      "budget-invitation-response.mutate",
+      budgetInvitationResponseCommandSchema,
+      budgetInvitationResponseReceiptSchema,
+    ),
+    mutateBudgetMember: mutation(
+      "budget-member.mutate",
+      budgetMemberCommandSchema,
+      budgetMemberReceiptSchema,
+    ),
+    setBudgetSharingMode: mutation(
+      "budget-sharing-mode.mutate",
+      budgetSharingModeCommandSchema,
+      budgetSharingModeReceiptSchema,
+    ),
+    setTimezone: mutation(
+      "timezone.mutate",
+      timezoneCommandSchema,
+      timezoneReceiptSchema,
+    ),
     mutateBudget: mutation(
       "budget.mutate",
       budgetCommandSchema,
@@ -847,6 +1615,36 @@ export function createDataAdapter(input: {
       "transaction.mutate",
       transactionCommandSchema,
       transactionMutationResultSchema,
+    ),
+    mutateHistoryDeletion: mutation(
+      "history-deletion.mutate",
+      historyDeletionCommandSchema,
+      historyDeletionResultSchema,
+    ),
+    mutateFlowAccountReplacement: mutation(
+      "flow-account-replacement.mutate",
+      flowAccountReplacementCommandSchema,
+      flowAccountReplacementResultSchema,
+    ),
+    mutateFlowCategoryReplacement: mutation(
+      "flow-category-replacement.mutate",
+      flowCategoryReplacementCommandSchema,
+      flowCategoryReplacementResultSchema,
+    ),
+    mutateOccurrenceBatch: mutation(
+      "occurrence-batch.mutate",
+      occurrenceBatchCommandSchema,
+      occurrenceBatchResultSchema,
+    ),
+    mutateOccurrenceMove: mutation(
+      "occurrence-move.mutate",
+      occurrenceMoveCommandSchema,
+      occurrenceMoveResultSchema,
+    ),
+    mutateOccurrenceSave: mutation(
+      "occurrence-save.mutate",
+      occurrenceSaveCommandSchema,
+      occurrenceSaveResultSchema,
     ),
     mutateOccurrence: mutation(
       "occurrence.mutate",

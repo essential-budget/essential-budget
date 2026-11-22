@@ -22,6 +22,7 @@ import {
   errorsEn,
   errorsEs,
 } from "../../packages/core/src/catalogs.js";
+import { toolbarControl } from "./toolbar-fixture.js";
 import { budget, id } from "../tests/mutation-fixture.js";
 
 declare const navigator: {
@@ -155,213 +156,307 @@ async function stagingNames(page: Page) {
   });
 }
 for (const language of ["en", "es"] as const) {
-  test(`${language} owner saves and recovers a budget after destroying the source database and browser profile`, async ({
-    page,
-    context,
-    browserName,
-  }, testInfo) => {
-    // Two disposable databases, key derivation, production publication and recovery.
-    test.setTimeout(90000);
-    await page.setViewportSize({
-      width: language === "en" ? 360 : 1280,
-      height: 900,
-    });
-    await state.connect(page, origins.get(context)!, language);
-    await page.waitForFunction(
-      () => navigator.serviceWorker.controller !== null,
-    );
-    expect(
-      await state.query(
-        `UPDATE public.budgets SET sharing_mode='shared' WHERE id='${budget}' RETURNING to_jsonb(sharing_mode);`,
-      ),
-    ).toBe("shared");
-    await enroll(page, language);
-    const labels = language === "en" ? commonEn : commonEs;
-    const screen = await createPublished(page, language);
-    await page.screenshot({
-      path: testInfo.outputPath("published-budget.png"),
-    });
-    await screen
-      .getByRole("button", {
-        name:
-          language === "en"
-            ? /^Download backup from /
-            : /^Descargar copia del /,
-      })
-      .click();
-    const save = screen.getByRole("link", {
-      name: labels.personalExportSave,
-      exact: true,
-    });
-    await expect(save).toBeVisible({ timeout: 20000 });
-    await expect(screen.locator("input")).toHaveCount(0);
-    await page.screenshot({
-      path: testInfo.outputPath("verified-budget-download.png"),
-    });
-    const pending = page.waitForEvent("download");
-    await save.click();
-    const download = await pending;
-    expect(download.suggestedFilename()).toBe("essential-budget-backup.zip");
-    const saved = testInfo.outputPath("synthetic-budget-export.zip");
-    await download.saveAs(saved);
-    expect(await download.failure()).toBeNull();
-    await expect(screen.getByText(labels.personalExportComplete)).toBeVisible();
-    expect(await stagingNames(page)).toEqual([]);
-    expect(state.failures).toEqual([]);
-    expect(state.refusals).toEqual([]);
-    expect(JSON.stringify(state.requests)).not.toContain(
-      exportFixturePassphrase,
-    );
-    expect(
-      await page.evaluate(() => JSON.stringify(localStorage)),
-    ).not.toContain(exportFixturePassphrase);
-    const expected = await state.recoveryExpected();
-    expect(expected.manifest.contentVersion).toBe(2);
-    await screen
-      .getByRole("button", { name: labels.close, exact: true })
-      .click();
-    await state.dispose();
-    const originalPage = page;
-    const target =
-      language === "es"
-        ? browserName === "webkit"
-          ? "chromium"
-          : "webkit"
-        : browserName === "webkit"
-          ? "webkit"
-          : "chromium";
-    context = await replacePwaBrowser(context, target);
-    expect(originalPage.isClosed()).toBe(true);
-    const cleanState = await context.storageState();
-    expect(cleanState).toEqual({ cookies: [], origins: [] });
-    await testInfo.attach("replacement-browser-proof", {
-      contentType: "application/json",
-      body: JSON.stringify({
-        source: browserName,
-        destination: target,
-        originalPageClosed: originalPage.isClosed(),
-        cookies: cleanState.cookies.length,
-        origins: cleanState.origins.length,
-      }),
-    });
-    page = await context.newPage();
-    await page.setViewportSize({
-      width: language === "en" ? 360 : 1280,
-      height: 900,
-    });
-    const bytes = new Uint8Array(readFileSync(saved));
-    expect(bytes.length).toBeLessThan(4 * 1024 * 1024);
-    const entries = new Map<string, Uint8Array>();
-    for await (const part of scanPortableZip({
-      source: {
-        byteLength: bytes.length,
-        async read(range) {
-          return bytes.slice(range.offset, range.offset + range.length);
-        },
-      },
-      signal: new AbortController().signal,
-      async reserveName(name) {
-        return !entries.has(name);
-      },
-    }))
-      entries.set(part.entry.name, await part.read());
-    const recovered = await recoverPortableExportFixture(entries, expected);
-    expect(recovered.images).toBe(1);
-    state = await createBudgetBackupFixture(false);
-    await state.connect(page, origins.get(context)!, language);
-    await page
-      .getByRole("button", {
-        name: language === "en" ? "Menu" : "Menú",
+  for (const deleted of [false, true]) {
+    test(`${language} owner saves and recovers a ${deleted ? "deleted" : "live"} budget after destroying the source database and browser profile`, async ({
+      page,
+      context,
+      browserName,
+    }, testInfo) => {
+      // Two disposable databases, key derivation, production publication and recovery.
+      test.setTimeout(120000);
+      await page.setViewportSize({
+        width: language === "en" ? 360 : 1280,
+        height: 900,
+      });
+      await state.connect(page, origins.get(context)!, language);
+      await page.waitForFunction(
+        () => navigator.serviceWorker.controller !== null,
+      );
+      expect(
+        await state.query(
+          `UPDATE public.budgets SET sharing_mode='shared' WHERE id='${budget}' RETURNING to_jsonb(sharing_mode);`,
+        ),
+      ).toBe("shared");
+      await enroll(page, language);
+      const labels = language === "en" ? commonEn : commonEs;
+      let screen = await createPublished(page, language);
+      if (deleted) {
+        await screen
+          .getByRole("button", { name: labels.close, exact: true })
+          .click();
+        await state.query(
+          `UPDATE public.budget_access SET role='edit' WHERE budget_id='${budget}' AND user_id='${id(4)}';SELECT 'null'::jsonb;`,
+        );
+        await (
+          await toolbarControl(page, labels.deleteBudget, labels.moreOptions)
+        ).click();
+        const confirmation = page.locator(
+          "ion-modal.budget-delete-dialog.show-modal",
+        );
+        await expect(
+          confirmation.getByText(labels.budgetDeleteBackups_one),
+        ).toBeVisible();
+        await confirmation
+          .getByRole("button", { name: labels.deleteBudget, exact: true })
+          .click();
+        await expect(confirmation).toHaveCount(0);
+        expect(
+          await state.query(
+            "SELECT jsonb_build_object('budgets',(SELECT count(*) FROM public.budgets),'accounts',(SELECT count(*) FROM public.accounts),'images',(SELECT count(*) FROM public.file_objects WHERE kind='image'),'generations',(SELECT count(*) FROM public.backup_generations WHERE state='published'));",
+          ),
+        ).toEqual({ budgets: 0, accounts: 0, images: 1, generations: 1 });
+        const closedPage = page;
+        context = await replacePwaBrowser(
+          context,
+          browserName === "webkit" ? "webkit" : "chromium",
+        );
+        expect(closedPage.isClosed()).toBe(true);
+        expect(await context.storageState()).toEqual({
+          cookies: [],
+          origins: [],
+        });
+        page = await context.newPage();
+        await page.setViewportSize({
+          width: language === "en" ? 360 : 1280,
+          height: 900,
+        });
+        const requestStart = state.requests.length;
+        await state.connect(page, origins.get(context)!, language, false);
+        await page
+          .locator("ion-modal.welcome-modal.show-modal")
+          .getByRole("button", { name: labels.close, exact: true })
+          .click();
+        await expect(
+          page.locator("ion-modal.welcome-modal.show-modal"),
+        ).toHaveCount(0);
+        await (
+          await toolbarControl(
+            page,
+            labels.retainedBudgetsTitle,
+            labels.moreOptions,
+          )
+        ).click();
+        await modal(page)
+          .getByRole("button", {
+            name: labels.retainedBudgetOpen.replace(
+              "{{name}}",
+              "Synthetic original",
+            ),
+            exact: true,
+          })
+          .click();
+        screen = modal(page);
+        await expect(
+          screen.getByText(labels.budgetBackupRetainedHelp),
+        ).toBeVisible();
+        await expect(
+          screen.getByRole("button", {
+            name: labels.budgetBackupCreate,
+            exact: true,
+          }),
+        ).toHaveCount(0);
+        await expect(
+          screen.getByRole("button", {
+            name: labels.recoveryTitle,
+            exact: true,
+          }),
+        ).toHaveCount(0);
+        await expect(screen.getByText(labels.budgetBackupLatest)).toBeVisible();
+        expect(
+          state.requests
+            .slice(requestStart)
+            .some((value) => value.name === "fn_recovery_key_read"),
+        ).toBe(false);
+      }
+      await page.screenshot({
+        path: testInfo.outputPath("published-budget.png"),
+      });
+      await screen
+        .getByRole("button", {
+          name:
+            language === "en"
+              ? /^Download backup from /
+              : /^Descargar copia del /,
+        })
+        .click();
+      const save = screen.getByRole("link", {
+        name: labels.personalExportSave,
         exact: true,
-      })
-      .click();
-    await page
-      .getByRole("button", { name: labels.restoreTitle, exact: true })
-      .click();
-    const restore = modal(page),
-      filename = "synthetic-budget-export.zip";
-    await restore.locator('input[type="file"]').setInputFiles({
-      name: filename,
-      mimeType: "application/zip",
-      buffer: Buffer.from(bytes),
+      });
+      await expect(save).toBeVisible({ timeout: 20000 });
+      await expect(screen.locator("input")).toHaveCount(0);
+      await page.screenshot({
+        path: testInfo.outputPath("verified-budget-download.png"),
+      });
+      const pending = page.waitForEvent("download");
+      await save.click();
+      const download = await pending;
+      expect(download.suggestedFilename()).toBe("essential-budget-backup.zip");
+      const saved = testInfo.outputPath("synthetic-budget-export.zip");
+      await download.saveAs(saved);
+      expect(await download.failure()).toBeNull();
+      await expect(
+        screen.getByText(labels.personalExportComplete),
+      ).toBeVisible();
+      expect(await stagingNames(page)).toEqual([]);
+      expect(state.failures).toEqual([]);
+      expect(state.refusals).toEqual([]);
+      expect(JSON.stringify(state.requests)).not.toContain(
+        exportFixturePassphrase,
+      );
+      expect(
+        await page.evaluate(() => JSON.stringify(localStorage)),
+      ).not.toContain(exportFixturePassphrase);
+      const expected = await state.recoveryExpected();
+      expect(expected.manifest.contentVersion).toBe(3);
+      await screen
+        .getByRole("button", { name: labels.close, exact: true })
+        .click();
+      await state.dispose();
+      const originalPage = page;
+      const target =
+        language === "es"
+          ? browserName === "webkit"
+            ? "chromium"
+            : "webkit"
+          : browserName === "webkit"
+            ? "webkit"
+            : "chromium";
+      context = await replacePwaBrowser(context, target);
+      expect(originalPage.isClosed()).toBe(true);
+      const cleanState = await context.storageState();
+      expect(cleanState).toEqual({ cookies: [], origins: [] });
+      await testInfo.attach("replacement-browser-proof", {
+        contentType: "application/json",
+        body: JSON.stringify({
+          source: browserName,
+          destination: target,
+          originalPageClosed: originalPage.isClosed(),
+          cookies: cleanState.cookies.length,
+          origins: cleanState.origins.length,
+        }),
+      });
+      page = await context.newPage();
+      await page.setViewportSize({
+        width: language === "en" ? 360 : 1280,
+        height: 900,
+      });
+      const bytes = new Uint8Array(readFileSync(saved));
+      expect(bytes.length).toBeLessThan(4 * 1024 * 1024);
+      const entries = new Map<string, Uint8Array>();
+      for await (const part of scanPortableZip({
+        source: {
+          byteLength: bytes.length,
+          async read(range) {
+            return bytes.slice(range.offset, range.offset + range.length);
+          },
+        },
+        signal: new AbortController().signal,
+        async reserveName(name) {
+          return !entries.has(name);
+        },
+      }))
+        entries.set(part.entry.name, await part.read());
+      const recovered = await recoverPortableExportFixture(entries, expected);
+      expect(recovered.images).toBe(1);
+      state = await createBudgetBackupFixture(false);
+      await state.connect(page, origins.get(context)!, language);
+      await page
+        .getByRole("button", {
+          name: language === "en" ? "Menu" : "Menú",
+          exact: true,
+        })
+        .click();
+      await page
+        .getByRole("button", { name: labels.restoreTitle, exact: true })
+        .click();
+      const restore = modal(page),
+        filename = "synthetic-budget-export.zip";
+      await restore.locator('input[type="file"]').setInputFiles({
+        name: filename,
+        mimeType: "application/zip",
+        buffer: Buffer.from(bytes),
+      });
+      await restore
+        .getByLabel(
+          (language === "en" ? "Passphrase for " : "Frase de ") + filename,
+          { exact: true },
+        )
+        .fill(exportFixturePassphrase);
+      await restore
+        .getByRole("button", { name: labels.restoreVerify, exact: true })
+        .click();
+      const confirm = restore.getByRole("button", {
+        name: labels.restoreConfirm,
+        exact: true,
+      });
+      await expect(confirm).toBeVisible({ timeout: 30000 });
+      await expect(
+        restore.locator('input[type="password"], input[type="file"]'),
+      ).toHaveCount(0);
+      await confirm.click();
+      await expect(restore.getByText(labels.restoreComplete)).toBeVisible({
+        timeout: 20000,
+      });
+      expect(
+        await state.query(
+          "SELECT to_jsonb(balance::text) FROM public.accounts WHERE name='Synthetic exact';",
+        ),
+      ).toBe("9007199254740991");
+      expect(await state.query("SELECT count(*) FROM public.budgets;")).toBe(2);
+      expect(
+        await state.query(
+          `SELECT to_jsonb(sharing_mode) FROM public.budgets WHERE id<>'${budget}';`,
+        ),
+      ).toBe("shared");
+      expect(state.restore.commits()).toBe(1);
+      expect(state.stored.size).toBe(0);
+      expect(state.captured()).toBeUndefined();
+      expect(
+        state.requests.some(
+          (request) => request.name === "fn_backup_download_metadata",
+        ),
+      ).toBe(false);
+      expect(state.restore.stored.size).toBe(1);
+      for (const image of state.restore.stored.values())
+        expect(image).toEqual(backupImage);
+      expect(state.restore.failures).toEqual([]);
+      expect(state.restore.refusals).toEqual([
+        {
+          name: "fn_restore_stage",
+          operation: "discard",
+          code: "40001",
+          message: "EB_CONFLICT",
+        },
+      ]);
+      expect(
+        await state.query(
+          "SELECT count(*) FROM eb_private.portable_restore_sessions WHERE state='discarding';",
+        ),
+      ).toBe(1);
+      const cleanup = await state.housekeepRestore();
+      expect(cleanup.state).toBe("absent");
+      expect(cleanup.removed).toBeGreaterThan(0);
+      expect(
+        await state.query(
+          "SELECT count(*) FROM eb_private.portable_restore_sessions;",
+        ),
+      ).toBe(0);
+      expect(
+        await state.query(
+          "SELECT count(*) FROM public.jobs WHERE kind='backup.restore' AND state='succeeded';",
+        ),
+      ).toBe(1);
+      expect(JSON.stringify(state.restore.requests)).not.toContain(
+        exportFixturePassphrase,
+      );
+      expect(await stagingNames(page)).toEqual([]);
+      expect(gateways.get(context)?.failures).toEqual([]);
+      await page.screenshot({
+        path: testInfo.outputPath("restored-budget.png"),
+      });
     });
-    await restore
-      .getByLabel(
-        (language === "en" ? "Passphrase for " : "Frase de ") + filename,
-        { exact: true },
-      )
-      .fill(exportFixturePassphrase);
-    await restore
-      .getByRole("button", { name: labels.restoreVerify, exact: true })
-      .click();
-    const confirm = restore.getByRole("button", {
-      name: labels.restoreConfirm,
-      exact: true,
-    });
-    await expect(confirm).toBeVisible({ timeout: 30000 });
-    await expect(
-      restore.locator('input[type="password"], input[type="file"]'),
-    ).toHaveCount(0);
-    await confirm.click();
-    await expect(restore.getByText(labels.restoreComplete)).toBeVisible({
-      timeout: 20000,
-    });
-    expect(
-      await state.query(
-        "SELECT to_jsonb(balance::text) FROM public.accounts WHERE name='Synthetic exact';",
-      ),
-    ).toBe("9007199254740991");
-    expect(await state.query("SELECT count(*) FROM public.budgets;")).toBe(2);
-    expect(
-      await state.query(
-        `SELECT to_jsonb(sharing_mode) FROM public.budgets WHERE id<>'${budget}';`,
-      ),
-    ).toBe("shared");
-    expect(state.restore.commits()).toBe(1);
-    expect(state.stored.size).toBe(0);
-    expect(state.captured()).toBeUndefined();
-    expect(
-      state.requests.some(
-        (request) => request.name === "fn_backup_download_metadata",
-      ),
-    ).toBe(false);
-    expect(state.restore.stored.size).toBe(1);
-    for (const image of state.restore.stored.values())
-      expect(image).toEqual(backupImage);
-    expect(state.restore.failures).toEqual([]);
-    expect(state.restore.refusals).toEqual([
-      {
-        name: "fn_restore_stage",
-        operation: "discard",
-        code: "40001",
-        message: "EB_CONFLICT",
-      },
-    ]);
-    expect(
-      await state.query(
-        "SELECT count(*) FROM eb_private.portable_restore_sessions WHERE state='discarding';",
-      ),
-    ).toBe(1);
-    const cleanup = await state.housekeepRestore();
-    expect(cleanup.state).toBe("absent");
-    expect(cleanup.removed).toBeGreaterThan(0);
-    expect(
-      await state.query(
-        "SELECT count(*) FROM eb_private.portable_restore_sessions;",
-      ),
-    ).toBe(0);
-    expect(
-      await state.query(
-        "SELECT count(*) FROM public.jobs WHERE kind='backup.restore' AND state='succeeded';",
-      ),
-    ).toBe(1);
-    expect(JSON.stringify(state.restore.requests)).not.toContain(
-      exportFixturePassphrase,
-    );
-    expect(await stagingNames(page)).toEqual([]);
-    expect(gateways.get(context)?.failures).toEqual([]);
-    await page.screenshot({ path: testInfo.outputPath("restored-budget.png") });
-  });
+  }
 }
 test("lost creation receipt survives reload and replays one job before cancellation", async ({
   page,

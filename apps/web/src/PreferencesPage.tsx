@@ -6,6 +6,7 @@ import {
   IonItem,
   IonLabel,
   IonNote,
+  IonIcon,
   IonCard,
   IonCardHeader,
   IonCardTitle,
@@ -16,36 +17,54 @@ import {
 } from "@ionic/react";
 import {
   accessibilityOutline,
+  notificationsOutline,
+  banOutline,
+  chatbubbleEllipsesOutline,
   languageOutline,
+  calendarOutline,
+  timeOutline,
+  caretDownSharp,
   moon,
   sunny,
   checkmarkOutline,
 } from "ionicons/icons";
+import { Landmark, Trash, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   DateUtils,
+  dateStyleSchema,
   NumberUtils,
   preferencesSchema,
   type Preferences,
 } from "@essential-budget/platform";
 import { useLocaleSession } from "./LocaleProvider.js";
+import { useBrowserSession } from "./BrowserSessionProvider.js";
 import { StandardModalLayout } from "./StandardModalLayout.js";
 import { AppHeader } from "./components/AppHeader.js";
 import { Icon } from "./components/Icon.js";
+import { TimezoneSettingsMount } from "./TimezoneSettingsCard.js";
+import { DeferredSettingsCard } from "./DeferredSettingsCard.js";
+import { InvitationBlockSettings } from "./InvitationBlockSettings.js";
+import { DevicePreferencesResetCard } from "./DevicePreferencesResetCard.js";
 import "./PreferencesPage.scss";
 import "./components/Toggle.scss";
 import "./components/SelectionModal.scss";
 
 export function PreferencesPage() {
   const { session, preferences } = useLocaleSession();
+  const browser = useBrowserSession();
   const { t } = useTranslation();
   const contentRef = useRef<HTMLIonContentElement>(null);
+  const dateFormatItem = useRef<HTMLIonItemElement>(null);
   const operation = useRef<AbortController | null>(null);
-  const [load, setLoad] = useState<"loading" | "ready" | "failed">("loading");
+  const [load, setLoad] = useState<{
+    i18n: typeof session.i18n;
+    status: "loading" | "ready" | "failed";
+  }>({ i18n: session.i18n, status: "loading" });
   const [attempt, setAttempt] = useState(0);
-  const [editing, setEditing] = useState<"language" | "formatLocale" | null>(
-    null,
-  );
+  const [editing, setEditing] = useState<
+    "language" | "formatLocale" | "dateFormat" | null
+  >(null);
   const [draft, setDraft] = useState<Preferences>(preferences);
   const [saved, setSaved] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
@@ -54,6 +73,15 @@ export function PreferencesPage() {
   const [isMobilePhone, setIsMobilePhone] = useState(
     () => window.innerWidth <= 480,
   );
+  const edit = (
+    field: NonNullable<typeof editing>,
+    item: HTMLIonItemElement,
+  ) => {
+    // Pointer activation must give the shared modal a native return target.
+    item.shadowRoot?.querySelector("button")?.focus();
+    setDraft(preferences);
+    setEditing(field);
+  };
   useEffect(() => {
     const resize = () => setIsMobilePhone(window.innerWidth <= 480);
     const media = matchMedia("(prefers-color-scheme: dark)");
@@ -68,20 +96,58 @@ export function PreferencesPage() {
   }, []);
   useEffect(() => {
     let current = true;
-    setLoad("loading");
+    const i18n = session.i18n;
+    setLoad({ i18n, status: "loading" });
     void session.loadSettings().then(
       () => {
-        if (current) setLoad("ready");
+        if (current) setLoad({ i18n, status: "ready" });
       },
       () => {
-        if (current) setLoad("failed");
+        if (current) setLoad({ i18n, status: "failed" });
       },
     );
     return () => {
       current = false;
       operation.current?.abort();
     };
-  }, [session, attempt]);
+  }, [session.i18n, session.loadSettings, attempt]);
+  useEffect(() => {
+    const element = dateFormatItem.current;
+    if (!element) return;
+    let current = true;
+    let observer: MutationObserver | undefined;
+    void customElements.whenDefined(element.localName).then(() => {
+      if (!current || !element.shadowRoot) return;
+      const root = element.shadowRoot;
+      const describe = () => {
+        const control = root.querySelector("button");
+        if (!control) return;
+        control.setAttribute("aria-label", t("dateFormat", { ns: "settings" }));
+        control.setAttribute("aria-haspopup", "dialog");
+        // The native button cannot resolve description IDs outside its shadow root.
+        control.setAttribute(
+          "aria-description",
+          element
+            .querySelector(".date-format-choice > span")!
+            .textContent!.trim(),
+        );
+      };
+      observer = new MutationObserver(describe);
+      observer.observe(root, { childList: true, subtree: true });
+      describe();
+    });
+    return () => {
+      current = false;
+      observer?.disconnect();
+    };
+  }, [
+    load,
+    session,
+    t,
+    browser?.localeReady,
+    preferences.dateFormat,
+    preferences.formatLocale,
+  ]);
   const save = async (value: unknown) => {
     if (operation.current) return;
     const controller = new AbortController();
@@ -99,12 +165,16 @@ export function PreferencesPage() {
       if (operation.current === controller) operation.current = null;
     }
   };
-  if (load !== "ready") {
+  const status =
+    load.i18n === session.i18n && (!browser || browser.localeReady)
+      ? load.status
+      : "loading";
+  if (status !== "ready") {
     return (
       <IonPage>
         <AppHeader featureName={t("preferences")} />
         <IonContent role="main">
-          {load === "loading" ? (
+          {status === "loading" ? (
             <p role="status">{t("loading")}</p>
           ) : (
             <div role="alert">
@@ -121,7 +191,12 @@ export function PreferencesPage() {
   const isDark =
     preferences.theme === "dark" ||
     (preferences.theme === "system" && systemDark);
-  const sections = [
+  const sections: {
+    id: string;
+    label: string;
+    icon?: string;
+    glyph?: LucideIcon;
+  }[] = [
     ...(!isMobilePhone
       ? [
           {
@@ -137,21 +212,86 @@ export function PreferencesPage() {
       icon: isDark ? moon : sunny,
     },
     {
+      id: "timezone",
+      label: t("timezone", { ns: "settings" }),
+      icon: timeOutline,
+    },
+    {
+      id: "notifications",
+      label: t("notifications", { ns: "settings" }),
+      icon: notificationsOutline,
+    },
+    {
+      id: "date-format",
+      label: t("dateFormat", { ns: "settings" }),
+      icon: calendarOutline,
+    },
+    {
       id: "language",
       label: t("language", { ns: "settings" }),
       icon: languageOutline,
     },
+    {
+      id: "privacy",
+      label: t("privacyBlocking", { ns: "settings" }),
+      icon: banOutline,
+    },
+    {
+      id: "connected-banks",
+      label: t("linkedAccounts", { ns: "settings" }),
+      glyph: Landmark,
+    },
+    {
+      id: "support",
+      label: t("support", { ns: "settings" }),
+      icon: chatbubbleEllipsesOutline,
+    },
+    {
+      id: "clear-data",
+      label: t("clearLocalData", { ns: "settings" }),
+      glyph: Trash,
+    },
   ];
+  const dateOptions = dateStyleSchema.options.map((id) => ({
+    id,
+    label: t(
+      (
+        {
+          short: "dateFormatShort",
+          medium: "dateFormatMedium",
+          long: "dateFormatLong",
+        } as const
+      )[id],
+      {
+        ns: "settings",
+        date: DateUtils.formatDate("2025-01-15", preferences.formatLocale, id),
+      },
+    ),
+  }));
+  const selected =
+    editing === "dateFormat"
+      ? (draft.dateFormat ?? "short")
+      : editing
+        ? draft[editing]
+        : undefined;
+  const committed =
+    editing === "dateFormat"
+      ? (preferences.dateFormat ?? "short")
+      : editing
+        ? preferences[editing]
+        : undefined;
   const options =
-    editing === "language"
-      ? [
-          { id: "en", label: t("english") },
-          { id: "es", label: t("spanish") },
-        ]
-      : [
-          { id: "en-US", label: t("enUS", { ns: "settings" }) },
-          { id: "es-ES", label: t("esES", { ns: "settings" }) },
-        ];
+    editing === "dateFormat"
+      ? dateOptions
+      : editing === "language"
+        ? [
+            { id: "en", label: t("english") },
+            { id: "es", label: t("spanish") },
+          ]
+        : [
+            { id: "en-US", label: t("enUS", { ns: "settings" }) },
+            { id: "es-ES", label: t("esES", { ns: "settings" }) },
+          ];
   return (
     <IonPage>
       <AppHeader featureName={t("preferences")} />
@@ -176,7 +316,7 @@ export function PreferencesPage() {
                         );
                     }}
                   >
-                    <Icon ionIcon={section.icon} />
+                    <Icon ionIcon={section.icon} icon={section.glyph} />
                     <span>{section.label}</span>
                   </button>
                 </li>
@@ -292,6 +432,56 @@ export function PreferencesPage() {
                 </IonButton>
               </IonCardContent>
             </IonCard>
+            <TimezoneSettingsMount />
+            <DeferredSettingsCard kind="notifications" />
+            <IonCard id="date-format">
+              <IonCardHeader>
+                <IonCardTitle>
+                  <div className="section-header">
+                    <Icon ionIcon={calendarOutline} />
+                    <span>{t("dateFormat", { ns: "settings" })}</span>
+                  </div>
+                </IonCardTitle>
+              </IonCardHeader>
+              <IonCardContent>
+                <p
+                  style={{
+                    color: "var(--ion-color-medium)",
+                    marginBottom: "16px",
+                  }}
+                >
+                  {t("dateFormatDescription", { ns: "settings" })}
+                </p>
+                <IonList lines="none">
+                  <IonItem
+                    ref={dateFormatItem}
+                    button
+                    detail={false}
+                    className="date-format-item"
+                    disabled={pending}
+                    aria-label={t("dateFormat", { ns: "settings" })}
+                    onClick={(event) => edit("dateFormat", event.currentTarget)}
+                  >
+                    <IonLabel>{t("dateFormat", { ns: "settings" })}</IonLabel>
+                    <IonNote slot="end" className="date-format-choice">
+                      <span>
+                        {
+                          dateOptions.find(
+                            (option) =>
+                              option.id === (preferences.dateFormat ?? "short"),
+                          )?.label
+                        }
+                      </span>
+                      <IonIcon
+                        icon={caretDownSharp}
+                        aria-hidden="true"
+                        className="date-format-icon"
+                      />
+                    </IonNote>
+                  </IonItem>
+                </IonList>
+              </IonCardContent>
+            </IonCard>
             <IonCard id="language">
               <IonCardHeader>
                 <IonCardTitle>
@@ -309,10 +499,7 @@ export function PreferencesPage() {
                   <IonItem
                     button
                     detail
-                    onClick={() => {
-                      setDraft(preferences);
-                      setEditing("language");
-                    }}
+                    onClick={(event) => edit("language", event.currentTarget)}
                     disabled={pending}
                     aria-label={t("language", { ns: "settings" })}
                   >
@@ -324,10 +511,9 @@ export function PreferencesPage() {
                   <IonItem
                     button
                     detail
-                    onClick={() => {
-                      setDraft(preferences);
-                      setEditing("formatLocale");
-                    }}
+                    onClick={(event) =>
+                      edit("formatLocale", event.currentTarget)
+                    }
                     disabled={pending}
                     aria-label={t("formatLocale", { ns: "settings" })}
                   >
@@ -355,11 +541,16 @@ export function PreferencesPage() {
                     date: DateUtils.formatDate(
                       "2026-10-17",
                       preferences.formatLocale,
+                      preferences.dateFormat ?? "short",
                     ),
                   })}
                 </p>
               </IonCardContent>
             </IonCard>
+            <InvitationBlockSettings />
+            <DeferredSettingsCard kind="banks" />
+            <DeferredSettingsCard kind="support" />
+            <DevicePreferencesResetCard />
             {saved && <p role="status">{t("saved", { ns: "settings" })}</p>}
             {saveFailed && (
               <p role="alert">{t("preferences_save", { ns: "errors" })}</p>
@@ -372,7 +563,7 @@ export function PreferencesPage() {
         onClose={() => setEditing(null)}
         title={t(editing ?? "language", { ns: "settings" })}
         className="selection-modal"
-        dirty={editing !== null && draft[editing] !== preferences[editing]}
+        dirty={editing !== null && selected !== committed}
         onSave={async (signal) => {
           await session.save(draft, signal);
           if (!signal.aborted) setSaved(true);
@@ -385,7 +576,7 @@ export function PreferencesPage() {
                 key={option.id}
                 button
                 detail={false}
-                className={`selection-modal-item ${editing && draft[editing] === option.id ? "selection-modal-item-selected" : ""}`}
+                className={`selection-modal-item ${editing && selected === option.id ? "selection-modal-item-selected" : ""}`}
                 onClick={() => {
                   if (editing)
                     setDraft(
@@ -399,7 +590,7 @@ export function PreferencesPage() {
                 <IonLabel>
                   <h2>{option.label}</h2>
                 </IonLabel>
-                {editing && draft[editing] === option.id && (
+                {editing && selected === option.id && (
                   <Icon
                     ionIcon={checkmarkOutline}
                     slot="end"

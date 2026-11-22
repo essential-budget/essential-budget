@@ -1,6 +1,2353 @@
 # Engineering inventory
 
-Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1338 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+Deliberate owner composition adds one pure handoff/access contract, its unit suite, a privileged
+orchestrator, synthetic fixture and integration suite. The existing password outcome enum moves to
+core without changing its values. Inventory **2,452**; **393 pure sources** meet per-file four-metric
+100% across **5,743 units/358 files**. All **4,413 platform cases/250 files**, fourteen uncached
+static/build tasks, ten-service Edge build, twenty mutation smoke journeys and **71 artifacts** pass.
+Byte-identical artifacts retain prior **31 actual executable scenarios**. D2053-D2055 resolve;
+D2030 remains open. No new dependency, SQL migration, UI/version, ordinary client export of privileged
+code or coverage exclusion. See the [owner composition evidence](../plans/migration/evidence/07.2-provisioning-owner-setup.md).
+
+Existing-project initialization adds one orchestration effect, a synthetic HTTP/store fixture and an
+integration suite. Inventory **2,447**. **36 initializer controls** pass; the complete **4,386-case
+platform graph/249 files** plus two added focused controls verifies **4,388 current cases**. Fourteen
+uncached static/build tasks, ten-service Edge build, twenty mutation smoke journeys and **71 artifacts**
+pass. The exact **392 unchanged pure sources** retain prior four-metric 100% and **5,733 units/357
+files**; byte-identical artifacts retain **31 actual executable scenarios**. Unit/coverage and runtime
+execution graphs are not rerun. D2050-D2052 resolve; D2030 remains open. No dependency, UI/version,
+initializer SQL, migration, ordinary client export or coverage exclusion changes. See the
+[composition evidence](../plans/migration/evidence/07.2-provisioning-initializer.md).
+
+The complete-set runtime reader adds one pure expectations/response contract, a privileged reader
+and its integration suite. Inventory **2,444**; **392 pure sources** meet four-metric per-file 100%
+across **5,733 units/357 files**. All **4,352 platform cases/248 files**, **31 actual built-function
+scenarios**, fourteen uncached static/build tasks, ten-service Edge build, twenty mutation smoke
+journeys and **71 artifacts** pass. D2048-D2049 resolve fixture verification findings; D2030 remains
+open. No initializer, application migration, UI/version, coverage exclusion or ordinary client export
+changes. See the [reader evidence](../plans/migration/evidence/07.2-provisioning-runtime-reader.md).
+
+Function runtime identity adds one pure build/observation contract, a private request handler, unit/
+integration controls, an executable Deno harness and its fixture. Inventory **2,441**; **391 pure
+sources** meet per-file four-metric 100% across **5,726 units/357 files**. All **4,312 platform cases/247
+files**, **31 actual built-function scenarios**, fourteen uncached static/build tasks, ten-service Edge
+build, twenty mutation smoke journeys and **71 artifacts** pass. D2044-D2047 resolve; D2030 remains
+open. The exact external fixture joins the analysis entrypoints; no coverage exclusion, application
+migration, initializer or frontend version change. See the
+[runtime evidence](../plans/migration/evidence/07.2-provisioning-function-runtime.md).
+
+Deliberate completion of a selected archived first owner extends existing recovery contracts, guarded
+SQL, policy and journal. Inventory remains **2,435**; **390 pure sources** meet per-file four-metric
+100% across **5,721 units/356 files**. All **4,296 platform cases/246 files**, **98 actual SQL cases**,
+fourteen uncached static/build tasks, ten-service Edge build, twenty mutation smoke journeys and
+**70 artifacts** pass. D2030 remains open. No initializer, application migration, frontend version or
+coverage exclusion changes. See the
+[selection evidence](../plans/migration/evidence/07.2-provisioning-first-owner-selection.md).
+
+Bounded first-owner history discovery adds one pure cursor/page contract and its unit suite. Inventory
+**2,435**; **390 pure sources** meet per-file four-metric 100% across **5,716 units/356 files**. All
+**4,272 platform cases/246 files**, **69 actual SQL cases**, fourteen uncached static/build tasks,
+ten-service Edge build, twenty mutation smoke journeys and **70 artifacts** pass. D2030 remains open.
+Application migrations, initializer, frontend version and coverage exclusions are unchanged. See the
+[history evidence](../plans/migration/evidence/07.2-provisioning-first-owner-history.md).
+
+Explicit first-owner retirement/replacement adds one pure core contract and its unit suite, and extends
+the existing SQL, policy, journal and tests. Inventory **2,433**; **389 pure sources** meet per-file
+four-metric 100% across **5,709 units/355 files**. All **4,267 platform cases/246 files**, **64 actual
+SQL cases**, fourteen uncached static/build tasks, ten-service Edge build, twenty mutation smoke
+journeys and **70 artifacts** pass. D2030 remains open. Application migrations, initializer, frontend
+version and coverage exclusions are unchanged. See the
+[replacement evidence](../plans/migration/evidence/07.2-provisioning-first-owner-replacement.md).
+
+Privileged first-owner Auth creation/readback adds one pure policy, one coordinator and focused
+unit/integration suites, plus two actual SQL journeys. Inventory **2,431**; **388 pure sources** meet
+per-file four-metric 100% across **5,697 units/354 files**. All **4,253 platform cases/246 files**,
+**43 actual SQL cases**, fourteen uncached static/build tasks, ten-service Edge build, twenty mutation
+smoke journeys and **70 artifacts** pass. D2043 resolves a fixture import; D2030 remains open.
+Application migrations, initializer, frontend version and coverage exclusions are unchanged. See the
+[Auth coordinator evidence](../plans/migration/evidence/07.2-provisioning-first-owner-auth.md).
+
+Protected first-owner finalization extends the existing SQL, descriptor and journal modules. Inventory
+remains **2,427**; **387 pure sources** meet per-file four-metric 100% across **5,691 units/353 files**.
+All **4,218 platform cases/245 files**, **41 actual SQL cases**, fourteen uncached static/build tasks,
+ten-service Edge build, twenty mutation smoke journeys and **70 artifacts** pass. D2042 resolves a
+fixture expectation; D2030 remains open. Application migrations, initializer, frontend version and
+coverage exclusions are unchanged. See the
+[finalization evidence](../plans/migration/evidence/07.2-provisioning-first-owner-finalization.md).
+
+First-owner recovery adds three pure policies, one privileged journal, focused unit/integration/SQL
+suites and a synthetic fixture. Inventory **2,427**; **387 pure sources** meet per-file four-metric
+100% across **5,689 units/353 files**. All **4,210 platform cases/245 files**, **19 actual SQL cases**,
+fourteen uncached static/build tasks, ten-service Edge build, twenty mutation smoke journeys and
+**70 artifacts** pass. D2040-D2041 resolve fixture errors; D2030 remains open. Application migrations,
+initializer, frontend version and coverage scope exclusions are unchanged. See the
+[journal evidence](../plans/migration/evidence/07.2-provisioning-first-owner-journal.md).
+
+Vault initialization adds two pure SQL/descriptor policies, a privileged coordinator, unit/integration
+suites and a disposable SQL suite. Inventory **2,418**; **384 pure sources** meet per-file four-metric
+100% across **5,671 units/351 files**. All **4,187 platform cases/244 files**, **18 actual SQL cases**,
+fourteen uncached static/build tasks, ten-service Edge build, twenty mutation smoke journeys and
+**70 artifacts** pass. D2039 resolves fixture failures; D2030 remains open. No application migration,
+initializer, mounted UI/version, dependency or coverage exclusion changes. See the
+[Vault evidence](../plans/migration/evidence/07.2-provisioning-vault.md).
+
+Privileged key discovery adds one pure core policy/unit suite and one server reader/integration
+suite. The existing service secret-key schema moves unchanged to the portable provider contract;
+its server export remains compatible. Inventory **2,412**; **382 pure sources** meet per-file
+four-metric 100% across **5,665 units/350 files**. All **4,167 platform cases/243 files**, fourteen
+uncached static/build tasks, ten-service Edge build, twenty mutation smoke journeys and **70
+artifacts** pass. D2037-D2038 resolve fixture findings; D2030 remains open. Browser/SQL suites
+retain prior evidence and are not rerun. See the
+[key-reader evidence](../plans/migration/evidence/07.2-provisioning-key-reader.md).
+
+Service configuration adds two pure policies, their unit suites, one coordinator/integration suite
+and a browser probe/suite. Inventory **2,408**; **381 pure sources** meet per-file four-metric 100%
+across **5,656 units/349 files**. All **4,146 platform cases/242 files**, **14 service browser
+journeys**, fourteen uncached static/build tasks, ten-service Edge build, twenty mutation smoke
+journeys and **70 artifacts** pass. D2034-D2036 resolve; D2030 remains open. No dependency, SQL,
+application migration, mounted UI/version or coverage exclusion changes. See the
+[service configuration evidence](../plans/migration/evidence/07.2-provisioning-service-configuration.md).
+
+Complete-set publication adds one effect, integration suite, browser probe and browser suite;
+existing pure function metadata/request policies own serialization and response validation.
+Inventory **2,400**; **379 pure sources** meet per-file four-metric 100% across **5,646 units/347
+files**. All **4,117 platform cases/241 files**, **14 browser publication journeys**, fourteen
+uncached static/build tasks, ten-service Edge build, twenty mutation smoke journeys and **70
+artifacts** pass. D2033 resolves the reproduced stale-remote/local-history defect; D2030 remains
+open. SQL and storage suites retain their prior scope and are not rerun. No dependency, SQL,
+application migration, mounted UI/version or coverage exclusion changes. See the
+[publisher evidence](../plans/migration/evidence/07.2-provisioning-function-publisher.md).
+
+Durable function publication extends existing pure schemas/policies, the stage coordinator and
+its SQL/browser suites. Inventory remains **2,396**; **379 pure sources** meet per-file four-metric
+100% across **5,638 units/347 files**. All **25 PostgreSQL cases**, **66 Chromium/WebKit storage
+journeys**, **4,094 platform cases/240 files**, fourteen uncached static/build tasks, ten-service
+Edge build, twenty mutation smoke journeys and **70 artifacts** pass. D2032 resolves with its
+original failure preserved; D2030 remains open. No source classification, dependency, SQL text,
+application migration, UI/version or coverage exclusion changes. See the
+[publication evidence](../plans/migration/evidence/07.2-provisioning-function-publication.md).
+
+Bounded complete-set reconciliation adds one effect and its integration suite. Inventory **2,396**;
+all **379 pure sources** are byte-identical to the prior 5,633-unit/347-file four-metric 100%
+coverage binding. Fifteen focused cases, **4,080 platform cases/240 files**, fourteen uncached
+static/build tasks, twenty mutation smoke journeys and **70 artifacts** pass. A removed-guard
+negative control rejects late owner retirement; the guard is restored before final verification.
+D2030 remains open and the upload browser gate is not rerun or waived. No dependency, SQL, UI,
+version or coverage exclusion changes. See the
+[reconciler evidence](../plans/migration/evidence/07.2-provisioning-function-reconciler.md).
+
+Complete-set reconciliation extends the existing pure function metadata module and unit suite.
+Inventory remains **2,394** with **379 pure sources** at per-file four-metric 100% across **5,633
+units/347 files**. Fourteen uncached static/build tasks, twenty mutation smoke journeys and
+**70 artifacts** pass. No effect, dependency, SQL, UI, version or coverage exclusion changes.
+The D2030 upload browser failure remains pending; its suite and the full platform/SQL graphs
+were not rerun for this pure addition. See the
+[reconciliation evidence](../plans/migration/evidence/07.2-provisioning-function-reconciliation.md).
+
+Function upload adds one pure descriptor module, one effect, a shared synthetic fixture, unit and
+integration suites, a browser probe and a browser suite. Inventory **2,394**; **379 pure sources**
+meet per-file four-metric 100% across **5,613 units/347 files**. All **4,065 platform cases/239 files**,
+fourteen uncached static/build tasks, twenty mutation smoke journeys and **70 artifacts** pass.
+The new browser graph has **seven passes and one failure**: D2030 preserves Chromium redelivery
+of one claimed POST. The gate remains failing; no complete upload acceptance is claimed. Existing
+SQL, dependencies, mounted UI, versions and coverage exclusions are unchanged. See the
+[upload evidence](../plans/migration/evidence/07.2-provisioning-function-upload.md).
+
+Function staging coordination adds one effect module and its integration suite. The existing
+pure stage policy gains original binding and remote-to-local recovery; browser and database
+suites exercise the real transaction boundaries. Inventory **2,387**; **378 pure sources** at
+per-file four-metric 100% across **5,594 units/346 files**. All **4,046 platform cases/238 files**,
+**22 PostgreSQL cases**, **58 browser journeys**, fourteen uncached static/build tasks, twenty
+mutation smoke journeys and **70 artifacts** pass. No dependency, SQL, migration, mounted UI,
+version or coverage exclusion changes. See the
+[coordinator evidence](../plans/migration/evidence/07.2-provisioning-function-coordinator.md).
+
+Protected remote staging adds two pure modules, one synthetic fixture and unit/PostgreSQL suites.
+Inventory **2,385**; all **378 pure sources** meet per-file four-metric 100% across **5,586 units/346
+files**. All **53 PostgreSQL cases/five files**, **4,024 platform cases/237 files**, **46 browser
+journeys**, fourteen uncached static/build tasks, twenty mutation smoke journeys and **70 artifacts**
+pass. The shared migration preparation text is exported unchanged; both complete application
+transactions stay byte-identical. A nullable operational stage column extends only new private
+setup origins; the initializer remains within its measured limit. No dependency, application
+migration, UI version or coverage exclusion changes. See the
+[remote staging evidence](../plans/migration/evidence/07.2-provisioning-function-remote.md).
+
+Initial function staging adds one pure module, two effect modules, a unit suite, a browser
+fixture and a browser suite. Inventory **2,380**; all **376 pure sources** meet per-file
+four-metric 100% across **5,573 units/345 files**. All **4,024 platform cases/237 files** and
+**46 Chromium/WebKit storage journeys** pass, along with fourteen uncached static/build tasks,
+twenty mutation smoke journeys and **70 artifacts**. The existing project store shares its
+bounded commit-confirmed database lifetime with the new journal; original storage format and
+API remain intact. No dependency, SQL, coverage exclusion or mounted UI change. See the
+[staging evidence](../plans/migration/evidence/07.2-provisioning-function-stage.md).
+
+Function observations add two pure modules, one bounded read effect and three suites. Inventory
+**2,374**; all **375 pure sources** meet per-file four-metric 100% across **5,553 units/344 files**.
+All **4,024 platform cases/237 files**, fourteen uncached static/build tasks, twenty mutation smoke
+journeys and **70 artifacts** pass. Existing Management transport and artifact contracts are reused;
+no dependency, coverage exclusion, runtime UI or SQL changes. See the
+[reader evidence](../plans/migration/evidence/07.2-provisioning-function-reader.md).
+
+The complete function artifact contract adds one pure module and one unit suite, with the
+existing build effect renamed to typed TypeScript. Inventory **2,368**; all **373 pure sources**
+meet per-file four-metric 100% across **5,528 units/342 files**. All **4,011 platform cases**,
+fourteen uncached static/build tasks, twenty mutation smoke journeys and **70 artifacts** pass.
+The ten-service catalog checks production entry points, gateway configuration and local source
+integrity; no dependency or coverage exclusion is added. See the
+[artifact evidence](../plans/migration/evidence/07.2-provisioning-function-artifacts.md).
+
+Guarded initial migration adds three pure modules, one coordinator effect, one synthetic
+fixture and three test suites, bringing classification to **2,366** sources. All **372 pure
+files** meet per-file four-metric 100% across **5,516 units/341 files**. All **33 PostgreSQL
+cases**, **4,011 platform cases/236 files** and **24 Chromium/WebKit storage journeys** pass.
+Root tooling and platform submission share the portable SQL generator through existing hashing
+dependencies; complete root transactions remain byte-identical. The initializer is now 1,002
+bytes with a private invoker bridge. No dependency or coverage exclusion is added. See the
+[submission evidence](../plans/migration/evidence/07.2-provisioning-migration-submission.md).
+
+The protected remote origin adds three pure modules, one coordinator effect and four test
+suites, bringing classification to **2,358** sources. All **369 pure files** pass per-file
+four-metric 100% across **5,506 units/340 files**. Nineteen actual PostgreSQL cases, all **3,996
+platform cases/235 files** and 24 Chromium/WebKit storage journeys pass. The 708-byte initializer
+and parameterized origin claim reuse the existing Management HTTP boundary and migration lock.
+No dependency or coverage exclusion is added. See the
+[origin evidence](../plans/migration/evidence/07.2-provisioning-origin.md).
+
+Migration reconciliation adds two pure modules, one bounded read effect and four test suites,
+bringing classification to **2,350** sources. All **366 pure files** pass per-file four-metric
+100% across **5,484 units/338 files**. Ten actual PostgreSQL cases and all **3,983 platform
+cases/234 files** pass. Root tooling and platform readers share core manifest/selection rules;
+both complete generated transactions are byte-identical to their previous committed versions.
+No dependency or coverage exclusion is added. See the
+[ledger evidence](../plans/migration/evidence/07.2-provisioning-migration-reader.md).
+
+Reviewed provisioning creation adds two pure modules, three orchestration effects and three
+test suites, bringing classification to **2,343** sources. All **364 pure files** pass per-file
+four-metric 100% across **5,441 units/336 files**. All **3,973 platform cases/233 files** and
+24 actual Chromium/WebKit storage journeys pass. The bounded Management HTTP effect is
+shared by reads and single-attempt creation. No dependency or coverage exclusion is added.
+See the [creation evidence](../plans/migration/evidence/07.2-provisioning-project-creation.md).
+
+Atomic provisioning storage adds one IndexedDB effect, one test-only browser probe and
+one actual-browser suite, bringing classification to **2,335** sources. All **362 pure
+files** pass per-file four-metric 100% across **5,402 units/334 files**. Twenty Chromium/
+WebKit storage cases and all 3,943 platform cases pass. Existing IndexedDB ports and core
+recovery rules are reused. See the [store evidence](../plans/migration/evidence/07.2-provisioning-project-store.md).
+
+Management discovery adds two pure policies, one HTTP orchestration effect and two test
+suites, for **2,332** classified sources. All **362 pure files** pass per-file four-metric
+100% across **5,400 units/334 files**. All **3,943 platform cases/232 files** pass. The
+existing project-page schema is reused; no new dependency or measurement exclusion is
+introduced. See the [reader evidence](../plans/migration/evidence/07.2-provisioning-management-reader.md).
+
+Portable provisioning adds three pure modules and two unit suites, bringing classified
+source to **2,327**. All **360 pure sources** pass per-file four-metric 100% across
+**5,344 units/333 files**. No dependency or measurement exclusion is added. Explicit
+core exports expose project intent, public recovery and complete discovery. See the
+[provisioning evidence](../plans/migration/evidence/07.2-provisioning-project-contract.md).
+
+The retained email settings add four UI effect sources and one component test, for **2,322** classified
+files. Shared modal form association, scoped ownership and native input validation are exercised by
+322 components, 12 configuration browsers, 24 existing email browsers and six shared-dialog browsers.
+All **357 pure sources** have fresh per-file four-metric 100% from **5,274 units/331 files**. The catalog
+is the only changed pure source; no new dependency, schema or measurement exclusion is introduced.
+See the [controls evidence](../plans/migration/evidence/07.1-instance-email-configuration-controls.md).
+
+The composed mode controls add four classified files, bringing ownership to **2,296**. The mode panel
+and shared scoped-read coordinator are effects; two new integration suites are tests. All **353 pure
+files** retain fresh per-file four-metric 100% across **5,140 units/327 files**. All **3,781 platform
+cases/226 files**, **307 components/37 files**, seven composed SQL cases, 22 sharing browsers,
+fourteen uncached static/build tasks and twenty mutation smoke cases pass. Frontend **0.0.151**;
+no dependency, schema or threshold changes. See the
+[mode controls evidence](../plans/migration/evidence/07.1-budget-sharing-mode-controls.md).
+
+The reviewed mode mutation owner adds six classified files, bringing ownership to **2,292**.
+Its new pure helper brings coverage to **353 files**, with **5,140 units/327 files** and per-file
+100% statements/branches/functions/lines (9,780/8,315/2,492/8,893). The effect boundary has 33 lifecycle
+controls and three actual adapter/SQL owner cases. See the
+[mode owner evidence](../plans/migration/evidence/07.1-budget-sharing-mode-session.md).
+
+The current mode review and durable journal add four classified sources, bringing ownership to
+**2,286**. One new pure review module brings complete coverage to **352 files**, with **5,138 units/
+326 files** and per-file **100% statements/branches/functions/lines** (9,770/8,304/2,490/8,885).
+The scoped storage boundary is an effect; six review and seventeen journal controls cover its
+behavior. See the [review/journal evidence](../plans/migration/evidence/07.1-budget-sharing-mode-review-journal.md).
+
+The mode platform operation adds two classified test sources, bringing ownership to **2,282**.
+The existing operation catalog, RPC mapping, adapter and native capability gates carry the command.
+All **351 pure files** pass fresh complete coverage: **5,132 units/325 files**, per-file **100%
+statements/branches/functions/lines** (9,756/8,285/2,484/8,871). See the
+[platform evidence](../plans/migration/evidence/07.1-budget-sharing-mode-platform.md).
+
+The Personal/Shared transaction adds two classified sources, bringing ownership to **2,280**.
+The hosted-only SQL effect and its disposable database tests preserve all **351 pure sources** and
+their exact prior 5,132-unit four-metric 100% coverage binding. Generated hosted types add the
+new RPC; local types remain unchanged. See the
+[transaction evidence](../plans/migration/evidence/07.1-budget-sharing-mode-sql.md).
+
+The explicit Personal/Shared contract adds two classified sources, bringing ownership to **2,278**.
+All **5,132 units/325 files** pass with **351 pure files** at per-file **100%
+statements/branches/functions/lines**. Fourteen uncached static/build tasks and final core lint/types
+pass. No dependency, exclusion, threshold or schema changes. See the
+[portable contract evidence](../plans/migration/evidence/07.1-budget-sharing-mode-contract.md).
+
+Recovery/PWA lifecycle corrections retain **2,276** classified sources and **350** pure sources.
+Their hashes retain the actual **5,127-unit/324-file** per-file four-metric 100% binding; coverage was
+not rerun. All **297 components/37 files**, **3,698 platform cases/221 files**, **74 mounted browser
+journeys** and fourteen uncached static/build tasks pass. Frontend **0.0.150**; schema, dependency,
+exclusions and thresholds unchanged. Original timing/fixture failures remain recorded; see the
+[lifecycle evidence](../plans/migration/evidence/07.1-recovery-pwa-lifecycle.md).
+
+Owner recovery controls add seven classified UI/test/fixture sources, bringing ownership to **2,276**.
+Frontend **0.0.149** includes complete English/Spanish controls and existing shared modal/code reuse.
+All **5,127 units/324 files**, **350 pure sources** at per-file **100% statements/branches/functions/lines**,
+**296 components/37 files**, **3,696 platform cases/221 files**, **26 mounted owner/member journeys** and
+fourteen uncached static/build tasks pass. No dependency, exclusion, threshold or schema changes.
+See the [guided controls evidence](../plans/migration/evidence/07.1-instance-owner-recovery-controls.md).
+
+Owner browser composition adds seven classified effect/test/fixture sources, bringing ownership to
+**2,269**. All **43 focused cases**, **3,696 platform cases/221 files**, twelve actual Chromium/WebKit
+composition controls and fourteen uncached static/build tasks pass. All **350 pure hashes** retain the
+actual **5,127-unit/324-file** per-file four-metric 100% binding. No dependency, exclusion, threshold,
+schema or frontend version changes. See the [composition evidence](../plans/migration/evidence/07.1-instance-owner-recovery-browser.md).
+
+Owner grant state adds two classified effect/test sources, bringing ownership to **2,262**.
+All **48 focused cases**, **3,653 platform cases/219 files** and fourteen uncached static/build tasks
+pass. The stored-record deletion control preserves its original failure and verified correction;
+existing member behavior remains a separate candidate. All **350 pure hashes** retain the actual
+**5,127-unit/324-file** per-file four-metric 100% coverage binding. No new dependency, exclusion or
+threshold changes. See the [grant state evidence](../plans/migration/evidence/07.1-instance-owner-recovery-session.md).
+
+Owner-recovery browser transport adds four classified effect/test/fixture sources, bringing ownership
+to **2,260**. All **56 focused cases**, **3,605 platform cases/218 files**, twelve actual Chromium/WebKit
+fetch controls, fourteen uncached static/build tasks and final fixture types/lint pass. All **350 pure
+hashes** retain the preceding actual **5,127-unit/324-file** per-file four-metric 100% coverage binding.
+No dependency, exclusion, threshold, schema or frontend version changes. See the
+[transport evidence](../plans/migration/evidence/07.1-instance-owner-recovery-transport.md).
+
+Owner-recovery state and storage add nine classified sources, bringing ownership to **2,256**.
+The two new pure modules bring coverage to **350 pure sources**, all at per-file **100%
+statements/branches/functions/lines** in **5,127 units/324 files**. All **3,549 platform cases/217 files**,
+eight native Chromium/WebKit Storage controls and fourteen uncached static/build tasks pass. No
+new dependency, coverage exclusion or threshold change. See the
+[state and storage evidence](../plans/migration/evidence/07.1-instance-owner-recovery-state.md).
+
+The protected Management handler adds three classified effect/test sources, bringing ownership to
+**2,247**. Its expanded provider/configuration/result policy is measured in **5,046 units/322 files**;
+all **348 pure sources** achieve per-file **100% statements/branches/functions/lines**. All **3,524
+platform cases/216 files**, including 46 new handler controls, and fourteen uncached static/build tasks
+pass. The new Edge bundle has an explicit executable root and function entry. No dependency, exclusion
+or threshold changes. See the [handler evidence](../plans/migration/evidence/07.1-instance-owner-recovery-handler.md).
+
+Owner-recovery SQL adds one effect migration and one test source, bringing ownership to **2,244**.
+All **443 distinct SQL cases/twelve suites**, including 90 owner cases, and fourteen uncached
+static/build tasks pass. Five new routine signatures and nullable grant actor fields reconcile in the
+hosted raw catalog; local types remain unchanged. All **348 pure sources** retain the preceding actual
+**5,005-unit/322-file** per-file four-metric 100% binding. No dependency, exclusion or threshold changes.
+See the [SQL evidence](../plans/migration/evidence/07.1-instance-owner-recovery-sql.md).
+
+Owner recovery adds four classified policy/schema/test sources, bringing ownership to **2,242**.
+All **348 pure files** achieve per-file **100% statements/branches/functions/lines** in the actual
+**5,005-unit/322-file** run. All **3,478 platform cases/215 files** and fourteen uncached static/build
+tasks pass. The existing hosted secret-key validator is shared without changing its rules. No new
+dependency, coverage exclusion or threshold change. See the
+[contract evidence](../plans/migration/evidence/07.1-instance-owner-recovery-contract.md).
+
+Mounted recovery adds twelve classified component, fixture, test and portable-policy sources,
+bringing ownership to **2,238**. The code parser and complete catalogs join the actual measured
+**346 pure files**, all at per-file **100% statements/branches/functions/lines** in **4,915 units/320
+files**. All **286 components/36 files**, **3,478 platform cases/215 files** and fourteen uncached
+static/build tasks pass. All seventy actual Chromium/WebKit controls pass. No dependency, exclusion
+or threshold changes. All twenty mutation smoke journeys pass; see the
+[controls evidence](../plans/migration/evidence/07.1-instance-member-reset-controls.md).
+
+Browser redemption composition adds four classified effect/fixture/test sources, bringing ownership to
+**2,226**. Its browser-session registration passes **18 focused cases**, **3,478 platform cases/215 files**
+and **ten native Chromium/WebKit controls**. All **345 pure hashes** retain the preceding actual
+**4,895-unit/319-file** per-file four-metric 100% binding. D1939-D1942 preserve original findings and
+verified corrections. No dependency, exclusion or threshold changes. See the
+[composition evidence](../plans/migration/evidence/07.1-instance-member-reset-redemption.md).
+
+The scoped redemption owner adds two classified effect/test sources, bringing ownership to **2,222**.
+All **52 focused cases** and **3,460 platform cases/214 files** pass. All **345 pure source hashes**
+match the preceding actual **4,895-unit/319-file** per-file four-metric 100% run. No dependency,
+exclusion or threshold changes. See the
+[owner evidence](../plans/migration/evidence/07.1-instance-member-reset-session.md).
+
+The durable redemption journal adds nine classified production/test sources, bringing ownership to
+**2,220**. Its record and content-address policies raise measured pure sources to **345**, all at
+per-file four-metric 100% in **4,895 units/319 files**. Full platform integration passes **3,408 cases**,
+and native Chromium/WebKit Storage passes eight controls. No dependency, exclusion or threshold changes.
+See the [journal evidence](../plans/migration/evidence/07.1-instance-member-reset-journal.md).
+
+The pre-session reset transport adds four classified production/test sources, bringing ownership to
+**2,211**. Actual Chromium/WebKit checks pass eight cases and full platform integration passes
+**3,382 cases/212 files**. All 343 pure source hashes match the preceding actual 4,867-unit per-file
+four-metric 100% coverage run; no pure source or dependency changes. D1936-D1938 retain the original
+type/fixture/lint failures and verified corrections. See the
+[transport evidence](../plans/migration/evidence/07.1-instance-member-reset-transport.md).
+
+The protected reset handler adds seven classified sources/tests, bringing ownership to **2,207**.
+Its pure request/permit policy raises measured pure sources to **343**, all at per-file four-metric
+100% in **4,867 units/317 files**. Full platform integration passes **3,341 cases/211 files**, including
+36 handler controls. Migration 0199 adds three service-only RPCs; shared exchange modes, generated
+hosted types, the Edge build and exact configuration entries are reconciled. No dependency or coverage
+exclusion changes. See the [handler evidence](../plans/migration/evidence/07.1-instance-member-reset-handler.md).
+
+The scoped reset issuance owner and shared SQL fixture add six classified sources/tests, bringing
+ownership to **2,189**. Its new pure selection/material policy raises measured pure sources to **342**;
+all pass per-file four-metric 100% in **4,858 units/316 files**. The complete platform graph passes
+**3,291 cases/209 files**, and nine SQL cases verify actual original recovery and current authority.
+D1915-D1920 retain their original findings and verified resolutions. No coverage exclusions,
+thresholds, dependencies, schema or frontend versions change.
+
+The durable reset issuance journal adds six classified sources/tests, bringing ownership to **2,183**.
+The two new pure production files raise the measured inventory to **341**, all at per-file 100% across
+statements, branches, functions and lines in the actual **4,833-unit/315-file** coverage run. Platform
+integration passes 3,253 cases/208 files and components pass 263/34. Initial concurrent timing failures
+remain recorded as D1913/D1914. No exclusion, threshold, dependency or version changes.
+
+## Member reset grant transport in 07.1
+
+Two named operations extend the shared DataAdapter and hosted RPC policy for issuance and read-only
+original recovery. Local/deferred native transports reject both before effects. Three appended test/
+fixture classifications advance source ownership to 2,177; no new production source file or dependency
+is added. All 339 pure files pass per-file four-metric 100% across 4,795 unit cases. Database, adapter,
+component and full platform evidence is recorded in the
+[transport dependency](../plans/migration/evidence/07.1-instance-member-reset-platform.md).
+
+## Member reset concurrency diagnostic follow-up in 07.1
+
+The existing synthetic Auth fixture now has explicit sign-in, self-update, refresh and re-encryption
+race controls plus a separately pinned candidate comparison. Inventory remains 2,174 and its existing
+fixture classification is expanded; no pure production source, dependency, schema or UI changes.
+The four stable race expectations fail and remain tracked as D1906-D1909. Sequential checks and the
+candidate re-encryption comparison have separate evidence. See the
+[return checkpoint](../plans/migration/evidence/07.1-instance-member-reset-concurrency.md).
+
+## Protected member reset grants in 07.1
+
+Two appended classifications advance source ownership to 2,174: the hosted grant/retirement migration
+and its 109-case SQL suite. The generated hosted catalog adds one private table and four callable
+signatures; the exact routine inventory includes two additional trigger functions. Local raw types
+are unchanged. All 339 pure files match the preceding executed coverage source hashes and retain
+per-file four-metric 100% evidence; no pure file or exclusion changed. Hosted schema advances to 0196;
+frontend, local schema, dependencies and backup content remain unchanged. See the
+[executed evidence](../plans/migration/evidence/07.1-instance-member-reset-grants.md).
+
+## Private credential generations in 07.1
+
+Two appended classifications advance source ownership to 2,172: the hosted migration and its real
+PostgreSQL suite. The generated hosted catalog adds one private table with UUID and generation fields;
+local types are unchanged. All 339 pure files retain per-file four-metric 100% across 4,794 units with
+unchanged measured source hashes. Hosted schema advances to 0195; frontend, local schema, dependencies
+and backup content do not change. Exact routine/grant and statement-lock inventories are reconciled
+without changing permissions or weakening assertions. See the
+[executed evidence](../plans/migration/evidence/07.1-instance-credential-generations.md).
+
+## Portable member reset contract in 07.1
+
+Two appended classifications advance source ownership to 2,170: one pure contract module and its
+99-case unit suite. All 339 pure files meet per-file four-metric 100% across 4,794 units. Public core
+exports expose strict issuance/redemption/recovery/outcome shapes and inferred types; existing
+identity, password and sanitized error boundaries are reused. No dependency, UI version, schema,
+coverage rule or backup-content change occurs. See the
+[executed evidence](../plans/migration/evidence/07.1-instance-member-reset-contract.md).
+
+## Member reset Auth runtime prerequisite in 07.1
+
+One nonproduction Python fixture advances source ownership to 2,168. The uncached `probe:auth-reset`
+root/workspace task exercises digest-bound local Auth and the existing PostgreSQL fixture image with
+synthetic data and owned cleanup. It adds no application dependency, pure production file or coverage
+exclusion; 338 pure files remain in scope. Six static/build tasks and the 17-check runtime probe pass.
+Source/runtime bindings, failed fixture attempts and pending production checks are in the
+[executed evidence](../plans/migration/evidence/07.1-instance-member-reset-auth.md).
+
+## Scoped member lookup in 07.1
+
+Four appended classifications advance source ownership from 2,163 to 2,167: the effectful scoped
+selection owner, synthetic fixture and two platform suites. Existing pure operation/routing contracts
+extend the approved DataAdapter; all 338 pure files retain per-file four-metric 100% across 4,695 units.
+No dependency, schema, UI version or backup-content change occurs. See
+[executed evidence](../plans/migration/evidence/07.1-instance-member-lookup-platform.md).
+
+## Member lookup prerequisite in 07.1
+
+Four append-only classifications advance source ownership from 2,159 to 2,163: the pure portable
+contract, unit suite, hosted SQL reader and disposable database suite. All 338 pure files achieve
+per-file 100% statements, branches, functions and lines across 4,695 units. The generated hosted type
+catalog adds only the lookup RPC; local types, dependencies, UI version and backup content are unchanged.
+See [executed evidence](../plans/migration/evidence/07.1-instance-member-lookup.md).
+
+## Mounted invitation email controls in 07.1
+
+Three appended files advance source inventory to 2,159: effectful shared-modal form and outcome-history
+components, and a nonproduction component suite. Existing platform exports expose the strict email
+schemas and inferred choice type; the existing administrator panel composes the optional email facet.
+The disposable browser fixture now runs the real protected handler and SQL reservation/read/finish
+with synthetic provider effects. No provider credential or raw capability enters tracked artifacts.
+All 337 pure files retain per-file four-metric 100% across 4,647 unit cases. Frontend advances to
+0.0.147; schemas and backup content are unchanged. See
+[executed evidence](../plans/migration/evidence/07.1-instance-invitation-email-ui.md).
+
+## Administrator email composition in 07.1
+
+One appended production-composition integration suite advances source inventory to 2,156. The existing
+pure email contract gains a strict UI choice schema that excludes raw material and authority. All 337
+pure files retain per-file 100% statements, branches, functions and lines across 4,647 unit cases.
+The existing administrator effect owner composes email journals, selected-project transport and
+original recovery with its child lifetime; the production browser session supplies captured Auth and
+clock effects. The shared synthetic fixture accepts an explicit clock for deterministic expiry checks.
+No dependency, schema, frontend version or backup-content version changes. See
+[executed evidence](../plans/migration/evidence/07.1-instance-invitation-email-composition.md).
+
+## Browser invitation email recovery in 07.1
+
+Nine appended classifications advance inventory to 2,155. The new core recovery policy owns strict
+versioned digest records, monotonic public observations and append-only keys. All 337 pure files pass
+per-file 100% statements, branches, functions and lines across 4,637 unit cases. Browser storage,
+selected-project HTTP and current-lifetime mutation/recovery coordination are effect modules; their
+schemas and outcome merge decisions remain portable. Three integration suites and a shared synthetic
+fixture cover the boundaries, while the existing SQL handler suite now exercises the browser owner
+and transport through real disposable transactions. No dependencies, schemas, frontend version or
+backup-content version change. See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-email-browser.md).
+
+## Configured invitation email in 07.1
+
+Fourteen append-only source classifications advance inventory to 2,146. Two new measured server policy
+modules bring pure coverage to 336 files, all at four-metric 100% across 4,606 unit cases. Provider HTTP,
+DNS/SMTP lifecycle, handler orchestration, Edge wiring and synthetic fixtures remain explicit effects.
+Nodemailer 10.6.0 (MIT-0) and ipaddr.js 2.5.0 (MIT) are newly required server dependencies with no runtime
+transitives. Existing code had no maintained SMTP client or general IP range classifier. Exact registry
+metadata/tarball integrity, package source/types, runtime/cancellation, licensing, current advisories,
+bundle impact and local testability were checked. The license inventory grows by two to 1,395 versions;
+complete release redistribution review remains separate. No browser consumer imports these adapters.
+The hosted connection subpath avoids unrelated core initialization in the Edge artifact without
+stripping legal text. See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-email-provider.md).
+
+## Atomic invitation email attempt in 07.1
+
+Four append-only classifications advance source ownership to 2,132: the pure service contract, unit
+suite, hosted migration and disposable SQL suite. All 334 pure files achieve per-file four-metric
+100% across 4,512 unit cases. Hosted schema advances to 0193 with a private attempt table and five
+narrowly privileged routines. Raw hosted types reflect those additions; local types, dependencies,
+frontend version and backup content remain unchanged. See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-email-attempt.md).
+
+## Invitation email contract in 07.1
+
+Two append-only entries advance classification to 2,128: one portable pure email contract and its
+unit suite. There are 333 pure files, all at per-file four-metric 100% across 4,474 unit cases. The
+contract reuses strict fragment links, current invitation lifecycle, DateUtils and typed English/Spanish
+catalogs. No dependency, runtime schema, frontend version or backup-content change occurs.
+See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-email-contract.md).
+
+## Administrator invitation UI in 07.1
+
+Nine append-only classifications advance source ownership from 2,117 to 2,126: the platform clipboard
+boundary and integration suite, three administrator UI components, component fixture/suite, SQL
+browser suite and the hosted precision-cursor correction migration. The existing pure invitation-state module now shares validated display lifecycle;
+all 332 pure files retain per-file 100% statements, branches, functions and lines across 4,402 unit
+cases. Browser close is idempotent after parent retirement. Current-role authorization, journals,
+receipt correlation and transient token generation remain with existing platform/SQL owners.
+Frontend advances to 0.0.146 and hosted schema to 0192; local schema, backup content and dependencies are unchanged.
+See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-ui.md).
+
+## Mounted group joining in 07.1
+
+Eight appended classifications advance the source inventory from 2,109 to 2,117: transient browser
+link effects and integration tests, two mounted components, a component fixture/suite, and a disposable
+SQL browser fixture/suite. No pure module is added; all 332 pure files retain per-file 100% statements,
+branches, functions and lines across 4,397 unit cases. Shared schemas, admission owners, currency/date
+utilities and mutation boundaries remain authoritative. Frontend advances to 0.0.145; database schemas
+and backup content stay unchanged. See [executed
+evidence](../plans/migration/evidence/07.1-instance-admission-ui.md).
+
+## Browser admission composition in 07.1
+
+Five append-only classifications advance the inventory from 2,104 to 2,109. The pure
+`packages/platform/src/browser-instance-admission-policy.ts` validates stable signed-out or authenticated
+identity; all 332 pure files pass per-file 100% statements, branches, functions and lines across 4,397
+unit cases. `browser-instance-admission.ts` composes Auth lifetimes, journals, transport and receipt
+cleanup; `browser-session.ts` supplies the actual fresh bootstrap boundary. Three test classifications
+cover strict identity policy, coordinator effects and the production browser controller with synthetic
+network effects. No dependency, server/schema, UI or frontend version changes. See
+[executed evidence](../plans/migration/evidence/07.1-instance-admission-composition.md).
+
+## Scoped admission state and durable receipts in 07.1
+
+Four append-only classifications advance 2,100 to 2,104. The new pure
+`packages/core/src/instance-admission-record.ts` owns strict versioned records, immutable historical
+receipts, same-invitation recovery conflicts, nonsecret summaries and current-context correlation.
+All 331 pure files pass per-file 100% statements/branches/functions/lines across 4,386 units.
+`packages/platform/src/instance-admission-session.ts` owns captured effects, shared mutation execution,
+explicit retry, cancellation and local handoff cleanup. The existing journal reads version-1 originals
+without rewriting them and stores correlated receipts in version-2 envelopes. Test classifications
+cover both additions and the actual journal/HTTP boundary. No dependencies, schemas, frontend version
+or UI change. See [executed evidence](../plans/migration/evidence/07.1-instance-admission-state.md).
+
+## Browser admission transport and recovery contract in 07.1
+
+Seven append-only classifications advance 2,093 to 2,100. The new pure
+`packages/core/src/instance-admission-recovery.ts` validates digest-only original intent, canonical
+email and connection/account binding, reconstructs exact requests from transient re-entry and
+correlates historical receipts. All 330 pure files pass per-file 100% statements/branches/functions/
+lines across 4,342 unit cases. `packages/platform/src/hosted-instance-admission.ts` owns fixed-origin
+HTTP, current Auth session checks, bounded reads and cancellation; `instance-admission-journal.ts`
+owns separate project/connection/account/request storage keys. Test fixtures and unit/integration
+suites are classified explicitly. No dependencies, database contracts, frontend version or UI change.
+See [executed evidence](../plans/migration/evidence/07.1-instance-admission-browser.md).
+
+## Protected instance admission in 07.1
+
+Ten appended source/test classifications advance 2,083 to 2,093. Two new pure modules bring the full
+scope to 329 files at per-file 100% statements/branches/functions/lines. Hosted migration 0191 adds
+private enrollment, authenticated identity proof and service-only admission; local schema 0188 and
+backup content 3 remain unchanged. Generated hosted types and resource/grant inventory match the
+actual catalog. Explicit core exports and a sixth Edge entry are included in builds and unused-source
+checks. No dependency or mounted UI change is introduced. See
+[executed evidence](../plans/migration/evidence/07.1-instance-admission.md), including the outstanding
+managed credential prerequisite and preserved verification failures.
+
+## Instance invitation browser composition in 07.1
+
+One effect facade composes scoped recovery, transient generation and lazy administration with browser
+role/lifetime transitions. Four append-only source/test/fixture classifications advance 2,079 to 2,083.
+The unchanged 327 pure modules meet per-file 100% statements/branches/functions/lines. Browser/session
+and actual SQL regressions cover authority, recovery and independent convergence. No dependency, schema,
+mounted UI or backup format changes. See
+[executed evidence](../plans/migration/evidence/07.1-instance-invitation-browser-session.md).
+
+## Scoped instance invitation commands in 07.1
+
+One new pure module validates safe observable intent, exact command identity and current issue status.
+One effect owner composes captured data/journal/token ports with the existing reader and mutation
+pipeline. Five append-only classifications advance 2,074 to 2,079. All 327 pure modules meet per-file
+100% statements/branches/functions/lines. No dependency, SQL schema, UI or backup format changes. See
+[executed evidence](../plans/migration/evidence/07.1-instance-invitation-state.md).
+
+## Current invitation platform/state in 07.1
+
+One new pure module freezes and assembles current invitation pages using shared exact progress; one
+scoped effect owner captures reads and lifetime cancellation. The hosted adapter/policy gains the
+named read operation with actor/instance/cursor/revision binding, and native paths explicitly refuse.
+Six append-only classifications advance 2,068 to 2,074. All 326 pure modules meet per-file 100%
+statements/branches/functions/lines. No dependency, SQL schema, UI or backup format changes. See
+[executed evidence](../plans/migration/evidence/07.1-instance-invitations-platform.md).
+
+## Current instance invitation reader in 07.1
+
+One pure core module owns strict lifecycle/cursor/page schemas, actor/instance matching and exact
+traversal through the existing progress utility. Hosted SQL owns active-session administration and
+safe bounded reads. Four appended classifications advance the inventory from 2,064 to 2,068; all
+325 pure modules meet per-file 100% statements/branches/functions/lines. The generated hosted catalog
+adds only the new reader RPC. No dependency, UI or backup-content change is introduced. See
+[executed evidence](../plans/migration/evidence/07.1-instance-invitations-read.md).
+
+## Invitation token cryptography in 07.1
+
+Six append-only classifications bring the inventory to 2,064 entries: two pure token/schema and
+digest modules, one effectful browser CSPRNG capability and three verification files. The existing
+reviewed cryptographic dependency supplies standard SHA-256 and hex encoding. Thirty-eight new units
+bring full verification to 4,067 cases/298 files and 324 pure TypeScript files at per-file 100%
+statements, branches, functions and lines. Nine new platform cases bring full verification to 2,620
+cases/184 files. The existing SQL recovery suite adds generated-token issuance. No dependency,
+frontend, schema or backup-format change occurs. See
+[executed evidence](../plans/migration/evidence/07.1-instance-invitation-token.md).
+
+## Instance invitation platform in 07.1
+
+Five append-only classifications bring the source inventory to 2,058 entries: one effectful browser
+journal, its synthetic fixture, two platform suites and an actual SQL composition suite. The existing
+pure operation/destination policies gain the explicit hosted RPC. All 4,029 units/296 files cover the
+unchanged 322-file pure scope at per-file 100% statements, branches, functions and lines. Eighteen
+adapter and 28 journal cases bring full platform verification to 2,611 cases/183 files. No dependency,
+frontend, SQL or backup-format change occurs. See
+[executed evidence](../plans/migration/evidence/07.1-instance-invitation-platform.md).
+
+## Instance invitation commands in 07.1
+
+Four append-only classifications bring the source inventory to 2,053 entries: the pure core
+command/receipt module, its unit suite, disposable SQL tests and the effectful migration. Public core exports expose strict
+issue/revoke schemas and actor/instance receipt correlation. All 4,028 units/296 files cover 322 pure
+files at per-file 100% statements, branches, functions and lines. Hosted migration 0189 adds one
+transactional API and its generated type; local catalog, frontend, dependencies and backup format
+remain unchanged. See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-commands.md).
+
+## Copied invitation link contract in 07.1
+
+Two append-only classifications bring the inventory to 2,049 entries: one pure core module and its
+unit suite. Public core/platform exports reuse the existing connection validator. Fifty-three new
+cases plus four connection regressions pass; 3,982 units/295 files cover all 321 pure files at per-file
+100% statements, branches, functions and lines. No dependency, schema, frontend or backup format
+changes. See [executed evidence](../plans/migration/evidence/07.1-instance-invitation-link.md).
+
+## Retained notification UI in 07.1
+
+Fifteen append-only classifications bring the source inventory to 2,047 entries: shared presentation,
+effectful action/context ownership, synthetic fixtures and component/browser verification. SCSS remains
+under the existing stylesheet gate, outside code-source classification. The unchanged 320-file pure
+scope includes the updated catalogs and reaches all four per-file 100% metrics from 3,929 units/294
+files. All 223 components/31 files pass. Frontend advances once to 0.0.144; schemas 0188 and backup
+content 3 remain unchanged. See [executed evidence](../plans/migration/evidence/07.1-notification-ui.md).
+
+## Notification browser composition in 07.1
+
+Four classified additions bring the inventory to 2,032 entries: one effectful composition owner,
+one synthetic browser fixture and two platform lifecycle suites. Existing order and classifications
+remain intact. Nineteen owner and ten browser composition cases bring platform verification to 2,565
+cases/181 files. Four actual SQL composition cases extend the existing suite; 78 relevant SQL cases
+pass. The unchanged 320-file pure scope reaches all four per-file 100% metrics from 3,929 units/294
+files. No schema, frontend, dependency or backup-format change occurs. See
+[executed evidence](../plans/migration/evidence/07.1-notification-browser-session.md).
+
+## Captured notification read batches in 07.1
+
+Three classified additions bring the inventory to 2,028 entries: one pure batch contract, its unit
+suite and a platform lifecycle suite. All existing classifications remain intact. Thirty-seven new
+units bring the total to 3,929 across 294 files; all 320 pure files meet four-metric per-file 100%.
+Eighteen new owner cases bring platform verification to 2,536 cases/179 files. Three actual SQL bulk
+scenarios extend the existing suite; 74 relevant SQL cases pass. No schema, dependency, frontend or
+backup-format change occurs. See [executed evidence](../plans/migration/evidence/07.1-notification-read-bulk.md).
+
+## Scoped notification read actions in 07.1
+
+Five classified additions bring the inventory to 2,025 entries: a pure selection/presentation module,
+its unit suite, the platform owner, one fixture and its lifecycle suite. Existing classifications remain
+unchanged. Sixteen new units bring the total to 3,892 across 293 files; all 319 pure files meet four-metric
+per-file 100%. Forty owner cases bring platform verification to 2,518 cases/178 files. Seven actual SQL
+owner cases extend the existing integration suite; 71 relevant SQL cases pass. No schema, frontend,
+dependency or backup-format change occurs. See [executed evidence](../plans/migration/evidence/07.1-notification-read-state.md).
+
+## Notification read-command platform in 07.1
+
+Five classified additions bring the inventory to 2,020 entries: one effectful durable journal,
+one synthetic fixture, two platform suites and one actual SQL suite. Existing classifications
+remain unchanged. Seventeen new adapter cases and 25 journal cases bring the platform total to
+2,478 across 177 files. Seven actual SQL boundary/recovery cases plus command and adapter
+regressions pass 64 cases. The unchanged 318-file pure scope reaches all four per-file 100% metrics
+from 3,876 units. No schema, frontend, dependency or backup-format change occurs. See
+[executed evidence](../plans/migration/evidence/07.1-notification-read-platform.md).
+
+## Personal notification read-state commands in 07.1
+
+Four classified additions bring the inventory to 2,015 entries: one pure command/receipt module,
+its unit suite, shared migration 0188 and its SQL suite. All earlier classifications remain intact.
+The 318-file pure scope meets all four per-file 100% metrics from 3,876 unit cases. Fifty-six new
+SQL cases and existing relevant regressions pass 272 cases across seven files. Generated catalogs
+reflect only the installed RPC and the reused local private helper. No dependency, frontend UI or
+backup-format change occurs. See [executed evidence](../plans/migration/evidence/07.1-notification-read-commands.md).
+
+## Scoped notification inbox in 07.1
+
+Four classified additions bring the inventory to 2,011 entries: a pure page assembler, its unit
+suite, a platform lifecycle owner and its integration suite. All earlier classifications remain
+intact. The assembler reuses existing strict pages, traversal accounting and recursive snapshot
+freezing. The 317-file pure scope reaches all four per-file 100% metrics from 3,845 unit cases.
+Twenty-nine owner cases bring the platform total to 2,436 across 175 files; five actual SQL owner
+scenarios bring the reader suite to 48 cases. No dependency, schema, frontend version or backup
+format changes. See [executed evidence](../plans/migration/evidence/07.1-notification-inbox-state.md).
+
+## Notification platform integration in 07.1
+
+Two classified verification additions bring the inventory to 2,007 entries, preserving every
+existing classification. The named operation, existing hosted RPC policy and shared adapter
+expose the verified personal reader. Both native transports retain explicit capability refusal.
+No dependency, schema, frontend version or backup-format change is introduced. The unchanged
+316-file pure scope passes all four per-file 100% metrics from 3,824 unit cases. The new adapter
+suite adds 21 cases, bringing platform coverage to 2,407 cases across 174 files. Nine added SQL
+boundaries and existing conformance/reader assertions pass 44 cases. See
+[executed evidence](../plans/migration/evidence/07.1-notification-inbox-platform.md).
+
+## Notification inbox reader in 07.1
+
+Four classified additions bring the inventory to 2,005 entries: one pure contract module, its
+unit suite, the SQL migration and its database suite. All prior classifications remain intact.
+The pure scope grows to 316 files, each at 100% statements, branches, functions and lines from
+3,824 unit cases. Shared 0187 reuses existing payload validators and adds authenticated bounded
+history reads; generated local/hosted catalogs reflect the actual schemas. No dependency, UI
+version or backup-format change is introduced. D1777 now checks exact recorded race outcomes,
+with the original failure retained. All 167 SQL regression cases pass. See [executed evidence](../plans/migration/evidence/07.1-notification-inbox-read.md).
+
+## Budget sharing controls and recovery in 07.1
+
+Thirteen classified source/test additions bring the inventory to 2,001 entries. Six React
+components and one request-lifetime hook expose the stable budget-sharing owners, current
+member action policy and read-only recovery discovery. The existing pure member-state file
+adds immutable presentation controls without replacing SQL authority; 315 pure files retain
+per-file 100% across all four metrics. Eighteen new component cases bring the total to 162.
+Eleven new platform discovery cases bring the total to 2,386. Twelve new browser/SQL journeys
+and eighteen grid/toolbar journeys with original behavioral assertions pass. Typed English/Spanish catalogs and frontend
+0.0.143 accompany unchanged database catalogs and backup content. See
+[executed evidence](../plans/migration/evidence/07.1-budget-sharing-ui.md).
+
+## Budget sharing composition in 07.1
+
+Two effect modules compose captured per-budget owners and the lazy browser registry. Four
+platform fixture/test files and one SQL test file bring the source inventory to 1,988 entries;
+the pure scope remains 315 files. Twenty-eight new platform cases cover coordination and
+actual browser Auth/Realtime lifetimes. Five new disposable SQL cases supplement the 59
+unchanged member command cases. The broad gate passes 2,375 platform cases, 3,786 units,
+144 components, seventeen static/build tasks and twenty mutation smoke cases. No frontend,
+schema/catalog, backup-content or dependency version changes. See
+[executed evidence](../plans/migration/evidence/07.1-budget-sharing-session.md).
+
+## Recipient invitation UI in 07.1
+
+Four mounted components isolate session scope, invitations, private blocks and shared recovery
+feedback. Typed English/Spanish catalogs, retained Ionic actions/settings layout, scoped SASS
+and service-worker navigation expose the existing platform contracts without new SQL or business
+logic. Eight new inventory entries classify components, synthetic public-boundary fixtures and
+component/browser tests. The per-file pure scope stays at 315 files. Nineteen new component cases
+bring the total to 144; twelve Chromium/WebKit journeys use actual disposable SQL. Versions
+are 0.0.142 / 0185 / 0186. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-recipient-ui.md).
+
+## Actual personal sharing composition in 07.1
+
+A platform effect coordinator owns recipient responses and private blocks within the actual
+browser session. Five classified source/test additions cover fixed effect ports, durable
+journals, concurrent observed reads, post-write access reconciliation and authority teardown.
+Thirty-two new cases include actual Auth client and private-realtime composition; all 159
+focused platform cases and 97 SQL cases pass after D1737-D1739 corrections. The broad gate
+passes 2,347 platform cases, 3,786 units, 315 pure files at four-metric 100%, 125 components,
+seventeen static/build tasks and twenty mutation smoke cases. No schema/catalog, backup,
+dependency or frontend version changes. See
+[executed evidence](../plans/migration/evidence/07.1-personal-sharing-session.md).
+
+## Partial bulk response ownership in 07.1
+
+One pure module validates immutable exact batch consent and produces ordered individual
+outcomes. The existing personal response owner runs groups of two through its scalar path,
+with active-batch deduplication, explicit unknown recovery and lifetime retirement. Thirty-four
+new pure units, nineteen bulk integrations and actual SQL mixed outcomes verify partial
+success without bulk blocking. The broad gate passes 2,315 platform cases, 3,786 units,
+315 pure files at four-metric 100%, 125 components, seventeen static/build tasks and twenty
+mutation smoke cases. D1735 corrects an omitted focused regression selector; original output
+is retained. SQL schema/catalogs, backup format, dependencies and frontend version are
+unchanged. See [executed evidence](../plans/migration/evidence/07.1-invitation-response-bulk.md).
+
+## Scoped recipient response state in 07.1
+
+A pure exact-match removal helper joins the per-file coverage inventory. A personal effect
+owner composes the existing pending reader, durable response journal and mutation pipeline,
+with captured ports, explicit recovery and current-authority reconciliation. Eleven new pure
+units and 56 state integrations cover exact optimism, uncertain and known outcomes, current
+revision floors, retirement, reentrant observers and cleanup. Actual SQL replaces the owner
+between lost replies and retries. The broad gate passes 2,296 platform cases, 3,752 units,
+314 pure files at four-metric 100%, 125 components, seventeen static/build tasks and twenty
+mutation smoke cases. No SQL, catalog, backup format, dependency or frontend version changes.
+See [executed evidence](../plans/migration/evidence/07.1-invitation-response-state.md).
+
+## Recipient response transport and durable intent in 07.1
+
+The existing operation enum, DataAdapter and hosted map now carry exact authenticated
+response receipts; both native paths refuse before credentials or IPC. A personal durable
+journal retains minimal consent with isolated namespaces, exact request identity and
+preserved corrupt bytes. Specific acceptance/private-decline fixtures, 45 focused adapter/
+journal cases and real SQL lost-reply recovery verify the boundary. The broad gate passes
+2,240 platform cases, 3,741 units, 313 pure files at four-metric 100%, 125 components,
+seventeen static/build tasks and twenty mutation smoke cases. D1733-D1734 retain and resolve
+typed test setup failures. SQL/catalogs, portable content, dependencies and frontend version
+stay unchanged. Scoped writes and UI remain next. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-response-platform.md).
+
+## Recipient response transaction dependency in 07.1
+
+Strict core response intent and personal receipt matching accompany shared 0185 history
+checks and hosted 0186 recipient transactions. The existing private block insertion and
+pending-delivery suppression effect has one helper, with public mutation/replay semantics
+preserved. Both routine inventories, source classification and actual generated hosted
+catalog are updated. 584 SQL cases, 2,195 platform cases, 3,741 units, 313 pure files
+at four-metric 100%, 125 components, seventeen static/build tasks and twenty mutation
+smoke cases pass. Portable columns/profile/content, dependencies and frontend version stay
+unchanged. Recipient transport/state and retained UI remain required. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-response.md).
+
+## Phase 07.1 binding transport and scoped ownership
+
+The existing operation mapping, DataAdapter, native refusals, journal module and common
+invitation write owner now include binding. Core write unions, matching and overlap remain
+measured; binding creates no optimistic identity. One classified adapter test addition
+brings the inventory to **1,950 files**, with **312 pure files** at per-file four-metric
+100% across **3,689 units**. Focused platform passes **144 cases**, full platform **2,195
+cases/164 files**, and SQL **219 cases/four files** including actual lost-reply/session/
+owner/re-invitation reconciliation. Seventeen static/build tasks, 125 components and twenty
+mutation smoke cases pass. No migration, catalog, dependency, portable content or UI
+version change occurs. Actual invalidation/lifetime wiring and retained UI remain pending.
+See [executed evidence](../plans/migration/evidence/07.1-invitation-bind-platform.md).
+
+## Phase 07.1 explicit invitation recipient binding
+
+One measured core module owns the strict minimal binding command, historical receipt
+and exact actor/intent/version match. Hosted 0184 adds the transactional command and its
+explicit access-matrix entry. Actual raw catalogs are regenerated; only the hosted
+catalog changes. Four classified additions bring the inventory to **1,949 files**,
+including **312 pure files** at per-file four-metric 100% across **3,682 units**.
+**421 SQL cases/ten files**, 2,136 platform cases, 125 components, seventeen static/build
+tasks and twenty mutation smoke cases pass. D1728-D1732 preserve and correct the notice
+envelope assertion a race fixture that attempted protected co-owner demotion, and the missing reviewed routine inventory entry.
+No table shape, portable profile/content, dependency or frontend version changes occur.
+Binding transport/state and retained UI remain required. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-bind.md).
+
+## Phase 07.1 scoped issuance and pending-role state
+
+The core write-state module owns strict command/receipt unions, exact matching,
+unresolved-target overlap and immutable exact role optimism. The scoped platform owner
+composes the existing sharing reader, common mutation pipeline and separate journals;
+it captures lifetime/context/ports and reconciles from fresh reads after old work drains.
+Five classified additions bring the inventory to **1,945 files**, including **311 pure
+files** at per-file four-metric 100% across **3,647 units**. **2,136 platform cases**,
+**144 SQL cases/three files**, 125 components, seventeen static/build tasks and twenty
+mutation smoke cases pass. D1727 corrects only a structured-error assertion; original
+failure evidence remains. No migration, catalog, portable format/profile, dependency or
+frontend version changes occur. Actual invalidation/lifetime wiring and retained UI
+remain required. See [executed evidence](../plans/migration/evidence/07.1-invitation-write-state.md).
+
+## Phase 07.1 issuance and pending-role platform boundary
+
+Both commands use existing operation routing, strict core receipt matching and shared
+DataAdapter uncertainty handling. Native paths refuse before credentials or IPC. One
+browser-storage module exports separate issuance and role journals using measured core
+schemas and scope policy. Five classified effect/test/fixture additions bring the
+inventory to **1,940 files**, with **310 pure files** at per-file four-metric 100%
+across **3,632 units**. **144 SQL cases/three files**, **2,076 platform cases**, 125
+components, seventeen static/build tasks and twenty traced mutation smoke cases pass.
+D1726 preserves the first smoke interruption and closes after authorized Docker
+capacity recovery with unchanged assertions. No dependency, migration, catalog,
+backup format/profile or frontend version changes occur. Scoped ownership and retained
+UI remain required. See [executed evidence](../plans/migration/evidence/07.1-invitation-write-platform.md).
+
+## Phase 07.1 named invitation issuance
+
+Shared 0182 distinguishes named and join-link storage, adds pending identity/email
+uniqueness and serializes indexed email lookup with public identity writes. Hosted
+0183 serializes Auth email changes, updates null-expiry read/unblock eligibility,
+binds the complete recovery schema and adds strict current-owner issuance. Both actual
+catalogs are regenerated. Five classified additions bring the inventory to **1,935
+files**, with **310 pure files** at per-file four-metric 100% across **3,632 units**.
+**474 SQL cases/sixteen files**, 2,020 platform cases, 125 components, seventeen
+static/build tasks and twenty mutation smoke cases pass. Excluded invitation columns
+change without changing portable row serializers or backup content version 3.
+Frontend version stays 0.0.141; no UI or dependency change occurs. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-issue.md).
+
+## Phase 07.1 pending invitation role intent
+
+Strict core role commands and receipts bind actor, request, budget, invitation,
+requested view/edit/owner role and the exact next version. Hosted migration 0181
+owns authorization, current pending state, audit, notice metadata, private delivery
+suppression, cursor invalidation and exact receipt in one identity-serialized transaction.
+The four classified additions bring the inventory to **1,930 files** with **309 pure
+files** at per-file four-metric 100% across **3,583 units**. **266 SQL cases/seven files**,
+2,020 platform cases, 125 components, seventeen static/build tasks and twenty mutation
+smoke cases pass. Actual local/hosted catalogs are regenerated; only the hosted function
+catalog changes. No table/portable format, dependency or frontend version changes.
+See [executed evidence](../plans/migration/evidence/07.1-invitation-role.md).
+
+## Phase 07.1 scoped private-block state
+
+`invitation-blocks-session.ts` owns private reads and monotonic personal revision;
+`invitation-block-mutation-session.ts` composes durable commands, shared mutation
+pipeline and fresh authorized readback. Pure `invitation-block-state.ts` limits
+optimism to exact removal identities/versions. Six classified additions bring the
+inventory to **1,926 files**, with **308 pure files** at per-file four-metric 100%
+across **3,545 units**. **2,020 platform cases**, **64 SQL cases**, 125 components,
+seventeen static/build tasks and twenty mutation smoke cases pass. Shared test
+fixtures retain precise command discriminators through their specific schemas.
+SQL, dependencies, backup content and frontend versions remain unchanged. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-block-state.md).
+
+## Phase 07.1 private-block platform boundary
+
+Existing operation, adapter and hosted routing modules now bind strict private
+block reads and exact add/remove replies. Deferred local/native paths refuse before
+admission or credentials. The browser journal persists minimal personal intent;
+five new effect/test/fixture entries bring source classification to **1,920 files**.
+All **307 pure files** reach per-file four-metric 100% across **3,538 units**.
+**1,962 platform cases**, **64 SQL cases**, 125 components, seventeen static/build
+tasks and twenty mutation smoke cases pass. No SQL/catalog, dependency, backup
+content or frontend version changes occur. Scoped personal ownership and UI remain
+next. See [executed evidence](../plans/migration/evidence/07.1-invitation-block-platform.md).
+
+## Phase 07.1 private invitation blocking
+
+`invitation-blocks.ts` owns strict personal projections, command/receipt matching
+and immutable snapshots. Shared 0179 owns closed live identity relationships;
+hosted 0180 owns current authorization, transactional add/remove, notice recovery,
+personal invalidation and historical receipts. Exact catalogs, privilege matrices,
+portable exclusion and complete schema guards include every new resource/column.
+Five additions bring the inventory to **1,915 files**, including **307 pure files**
+at per-file four-metric 100% across **3,538 units**. **285 SQL cases**, **1,902
+platform cases**, 125 components, seventeen static/build tasks and twenty mutation
+smoke cases pass. Dependencies, frontend and backup content versions are unchanged.
+Platform ownership, issuer/response integration and UI remain pending. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-blocks.md).
+
+## Phase 07.1 scoped sharing and cancellation state
+
+`budget-sharing-invitations-session.ts` owns bounded budget-scoped reads and
+monotonic revision. `budget-invitation-cancel-session.ts` composes the existing
+pipeline, strict journal and authorized reader for durable recovery. Pure
+`budget-invitation-cancel-state.ts` owns detached optimistic pending-row filtering.
+Two new platform suites and expanded pure/SQL adapter tests cover lifecycle and
+independent committed readback. Five additions bring the inventory to **1,910 files**,
+including **306 pure files** at per-file four-metric 100% across **3,495 units**.
+**1,902 platform cases**, **82 SQL cases**, 125 components, seventeen static/build
+tasks and twenty mutation smoke cases pass. UI, SQL catalogs, dependencies, backup
+content and frontend versions stay unchanged. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-state.md).
+
+## Phase 07.1 invitation transport and cancellation journal
+
+The existing operation enum, DataAdapter, hosted policy and native refusal paths
+now include the sharing-list read and exact cancellation mutation. Five classified
+platform additions cover scoped durable storage and its fixtures/integrations.
+The inventory has **1,905 files**, including **305 pure files** at per-file
+four-metric 100% across **3,488 units**. **1,838 integrations**, **82 SQL cases**,
+seventeen static/build tasks, 125 components and twenty mutation smoke cases pass.
+SQL catalogs, backup content and frontend versions remain unchanged. See
+[executed evidence](../plans/migration/evidence/07.1-invitation-platform.md).
+
+## Phase 07.1 budget pending sharing list
+
+`budget-sharing-invitations.ts` owns strict budget-scoped pending metadata,
+visibility, actor binding and immutable snapshots. Hosted 0178 adds the stable
+authorized list. Both exact privilege inventories and the hosted raw catalog gain
+that routine. The source inventory contains **1,900 files**, including **305 pure
+files** at per-file four-metric 100% across **3,488 units**. **171 SQL cases**,
+seventeen static/build tasks, 125 components and twenty mutation smoke cases pass.
+No portable column, backup format, dependency or mounted UI changes. See
+[executed evidence](../plans/migration/evidence/07.1-sharing-invitations.md).
+
+## Phase 07.1 pending invitation cancellation
+
+`budget-invitation-cancel.ts` owns strict versioned commands and exact historical
+acknowledgements. Hosted migration 0177 owns current authorization, cancellation,
+notice retirement, audit, invalidation and durable receipts. The inventory has
+**1,896 files**, including **304 pure files** at per-file four-metric 100% across
+**3,451 units**. **195 SQL cases**, seventeen static/build tasks, 125 components
+and twenty mutation smoke cases pass. Both raw catalogs were reproduced; only the
+hosted catalog gains a routine. Public row shapes, backup format and frontend
+version remain unchanged. See [executed evidence](../plans/migration/evidence/07.1-invitation-cancel.md).
+
+## Phase 07.1 scoped invitation platform state
+
+The operation enum, hosted mapping and DataAdapter use strict recipient binding;
+both native paths refuse before credentials/IPC. The new effect owner captures
+personal lifetime and monotonic revision, with four classified platform additions.
+Both sharing readers also reject a revision raised during result publication.
+The inventory contains **1,892 files**, including **303 pure files** at unit-only
+per-file four-metric 100% across **3,420 units**. **1,795 integrations**, **63 SQL
+cases**, seventeen static/build tasks, 125 components and twenty mutation smoke
+cases pass. SQL, backup content and frontend versions are unchanged. See
+[executed evidence](../plans/migration/evidence/07.1-invitations-owner.md).
+
+## Phase 07.1 recipient invitation read
+
+`budget-invitations.ts` owns strict recipient metadata, actor binding and immutable
+snapshots. Shared 0175 adds explicit nullable recipient fields; hosted 0176 adds the
+hardened read and updates the exact excluded-column recovery guard. The inventory
+contains **1,888 files**, including **303 pure files** at unit-only per-file
+four-metric 100% across **3,420 units**. **125 SQL cases**, seventeen static/build
+tasks, 125 components and twenty mutation smoke cases pass. No new dependency,
+transport, exported backup field or mounted UI is added. See [executed evidence](../plans/migration/evidence/07.1-invitations-read.md).
+
+## Phase 07.1 durable member state
+
+`budget-member-state.ts` owns strict subject identity and immutable optimistic
+presentation. The scoped mutation owner orchestrates journal, shared pipeline,
+current parent/roster reads and cleanup. The reader enforces monotonic minimum
+revision before publication. The inventory contains **1,883 files** and **302 pure
+files** at unit-only per-file four-metric 100% across **3,393 units**. **1,753 platform
+integrations**, **91 selected SQL cases**, seventeen static/build tasks, 125
+components and twenty mutation smoke cases pass. No dependency, transport, SQL,
+backup format or mounted UI is added. See [executed evidence](../plans/migration/evidence/07.1-member-state.md).
+
+## Phase 07.1 member transport and recovery journal
+
+The existing data boundary gains one named hosted command, strict receipt binding
+and early refusal for deferred native dispatch. The browser journal is a scoped
+storage effect using covered command and hosted-origin contracts. Hosted 0174
+extends the stable read with the existing budget revision. The inventory contains
+**1,878 files**, including **301 pure files** at unit-only per-file four-metric 100%
+across **3,388 unit cases**. **1,731 platform integrations**, **115 SQL cases**,
+seventeen static/build tasks, 125 components and twenty mutation smoke cases pass.
+No dependency, transport, table, backup format or UI is added. Mutation state
+ownership remains next; see [executed evidence](../plans/migration/evidence/07.1-member-client-boundary.md).
+
+## Phase 07.1 member command dependency
+
+`budget-member-mutations.ts` owns strict inferred command/receipt schemas and
+exact historical acknowledgement binding. Hosted 0173 owns current transactional
+authority, existing locks, audit and invalidation. The inventory contains **1,874
+files**, including **301 pure files** at unit-only per-file 100% statements/branches/
+functions/lines, verified by **3,387 units**. **112 real SQL cases**, seventeen broad
+static/build tasks, 125 components and twenty mutation smoke cases pass. No new
+dependency, table, transport, backup format or UI. Durable client ownership remains
+next; see [executed evidence](../plans/migration/evidence/07.1-member-commands.md).
+
+## Phase 07.1 scoped member read
+
+`budget-members-session.ts` is an effect owner using existing adapter leases,
+read admission and interruption. The named operation and hosted RPC policy remain
+pure; their complete coverage is rerun with all **300 pure files** at unit-only
+per-file 100% statements/branches/functions/lines across **3,373 unit cases**.
+The inventory now contains **1,870 files**, adding one owner, one synthetic fixture
+and two integration suites. **1,707 platform integration cases**, **80 real SQL
+cases**, complete static/build checks and mutation smoke pass. No dependency,
+transport, schema, backup format or UI change. See
+[executed evidence](../plans/migration/evidence/07.1-members-owner.md).
+
+## Phase 07.1 accepted-member read dependency
+
+`packages/core/src/budget-members.ts` owns strict inferred request/member/result
+schemas, authenticated actor/budget binding and detached immutable snapshots.
+Hosted migration 0172 owns the stable authorization/visibility read and explicit
+grants. The executable inventory contains **1,866 files** and **300 pure files**
+at unit-only per-file 100% statements/branches/functions/lines, verified by **3,373
+unit cases**. Real SQL checks cover the new boundary and complete catalogs/policies.
+No new dependency, table, backup format, UI or platform transport is introduced.
+Scoped platform ownership now has separate verified evidence above. See
+[executed evidence](../plans/migration/evidence/07.1-members-read.md).
+
+## Phase 06.5 balance receipt dependency
+
+The shared account mutation entry is a pure schema reused by the financial
+receipt families. Shared 0169 owns locked pre-write capture without a new read,
+table or dependency. All 297 pure files retain four-metric 100% coverage; the
+source inventory has 1,835 entries. The committed-feedback owner and mounted
+notification remain next. See [executed evidence](../plans/migration/evidence/06.5-balance-receipts.md).
+
+## Phase 06.5 mounted Home ownership
+
+`home-navigation.ts` is a pure schema/route boundary with unit-only per-file 100%
+coverage. BrowserSession composes the existing Home effect owner; `ReadyHome`,
+`HomeCard` and `BudgetClickSettingsModal` retain presentation and lifecycle effects.
+The locale session owns persistence; the inferred destination type and device
+capture schema stay in core. Hosted 0168 owns export/adoption SQL and adds no table
+or dependency. Source inventory: 1,834 entries, including 297 fully covered pure
+files. Component, SQL, browser, visual and mutation evidence is in
+[the Home increment](../plans/migration/evidence/06.5-home-ui.md). Balance notifications
+and remaining personal settings continue in this phase.
+
+## Durable grouped planning ownership in 06.4
+
+Inventory contains **1,817 handwritten files**, including **295 pure files** at
+per-file 100% statements/branches/functions/lines from **3,283 unit cases**. Existing
+occurrence state and presentation own grouped drafts; platform orchestration owns
+strict dispatch, durable originals, receipt correlation and exact recovery. Four
+test/fixture files cover pure reconciliation, adapter boundaries and owner lifetime.
+The existing real SQL adapter test now covers a committed lost reply, a subsequent
+edit and recreated-owner replay with independent financial readback. No dependency,
+table, journal version or mounted control is added. See
+[executed evidence](../plans/migration/evidence/06.4-occurrence-batch-ownership.md).
+
+## Atomic grouped planning writes in 06.4
+
+Inventory contains **1,813 handwritten files**, including the same **295 pure
+files** verified at per-file 100% across four metrics in the preceding intent
+increment. Exact source hashes establish that carried coverage remains applicable.
+Shared SQL migration 0166 and both generated catalogs add strict batch validation,
+a private grouped mutation engine and the public batch command. Planner tests share
+the original seed unchanged; batch fixtures add distinct synthetic archived data.
+See [executed evidence](../plans/migration/evidence/06.4-occurrence-batch-sql.md).
+
+## Shared grouped original preservation in 06.4
+
+Inventory contains **1,810 handwritten files**, including **295 pure files**, all
+with 100% statements, branches, functions and lines from units. The new internal
+`occurrence-group-original.ts` owns complete original membership and preserved-row
+comparison for both Planner moves and batch planning edits. Batch intent reuses
+that owner and existing override comparison; no library or UI dependency changes.
+See [executed evidence](../plans/migration/evidence/06.4-occurrence-batch-intent.md).
+
+## Grouped occurrence contract in 06.4
+
+Inventory is **1,807 handwritten files**, including **293 pure files** with all
+four per-file unit-coverage metrics at 100%. Core reuses the existing occurrence
+patch primitives for a strict four-field batch command and committed receipt
+correlation. No dependency, runtime, adapter or UI owner changes in this increment.
+Original-row intent, SQL and durable ownership remain pending. See
+[executed evidence](../plans/migration/evidence/06.4-occurrence-batch-contract.md).
+
+## Mounted disposal and retained recovery in 06.4
+
+Inventory is **1,804 handwritten files**, including **292 pure files** with all
+four per-file coverage metrics at 100%. Shared migration 0165 supplies the same
+private blocker policy to the owner review and disposal transaction. Both generated
+catalogs and access/resource/source inventories match. Existing mutation ownership,
+backup download holds and archive/recovery workers serve the new bilingual screens.
+All 3,172 units, 1,576 platform integrations, 127 SQL cases, 52 distinct browser
+cases, 89 components and the mandatory mutation smoke gate pass across documented
+runs. See [executed evidence](../plans/migration/evidence/06.4-budget-disposal-ui.md).
+
+## Reviewed populated-budget disposal in 06.4
+
+Inventory is **1,800 handwritten files**, including **292 pure files** with all
+four per-file coverage metrics at 100%. Shared migration 0163 extends existing
+budget mutation/validation, adds three private disposal helpers and reuses the
+durable image cleanup queue. Hosted 0164 specializes backup publication settlement.
+Generated catalogs and access/resource/source inventories match. All **3,172 units**,
+**1,573 platform integrations**, **200 distinct SQL cases/nine files**, **89 components**,
+static/build and mutation smoke checks pass across the recorded runs. No duplicate
+frontend mutation owner or business implementation is introduced. See
+[executed evidence](../plans/migration/evidence/06.4-budget-disposal-write.md).
+
+## Independent-resource disposal review in 06.4
+
+Inventory is **1,797 handwritten files**, including **292 pure files** with all
+four per-file coverage metrics at 100%. Shared migration 0162 adds a private stable
+resource fingerprint and extends the owner-only review response. Generated catalogs,
+access/resource inventories and source classification match. All **3,171 units**,
+**1,573 platform integrations**, **56 SQL cases**, **89 components**, static/build
+and mutation smoke checks pass. This is a reviewed-state dependency; public populated
+disposal and mounted recovery are still pending. See
+[executed evidence](../plans/migration/evidence/06.4-budget-disposal-review.md).
+
+## Retained-budget recovery authority and discovery in 06.4
+
+Inventory is **1,794 handwritten files**, including **292 pure files** with all
+four per-file coverage metrics at 100%. Shared/hosted migrations 0160/0161 add one
+private operational disposal identity, three private authority routines and one
+hosted discovery read, and update the existing backup read/download authority.
+All **3,170 units**, **1,573 platform integrations**, **112 distinct SQL cases/eight
+files**, **89 components**, **seventeen static/build tasks** and **twenty mutation
+smoke cases** pass across the documented runs. D1594/D1595 preserve fixture and
+catalog-count corrections. Portable inventory classifies 105 tables; content version
+3 and frontend 0.0.134 are unchanged. See
+[executed evidence](../plans/migration/evidence/06.4-retained-budget-recovery.md).
+Populated disposal and mounted recovery remain the next dependency.
+
+## Authorized whole-budget deletion review in 06.4
+
+Inventory is **1,788 handwritten files**, including **291 pure files** with
+per-file statements/branches/functions/lines at 100%. The new pure review contract,
+shared adapter operation, stable shared SQL read, generated raw types and three
+new test files preserve current authority, exact scope, resource counts and cleanup.
+All **3,148 units**, **1,562 platform integrations**, **65 SQL cases/five files**,
+**89 components**, **seventeen static/build tasks** and **twenty mutation smoke
+cases** pass. D1592/D1593 preserve verification ordering/classification corrections.
+No UI, dependency or backup format changes. Shared migration is 0159; hosted remains
+0155 and frontend 0.0.134. Full populated disposal is still pending; see
+[executed evidence](../plans/migration/evidence/06.4-budget-deletion-read.md).
+
+## Independent concurrent flow assertions in 06.4
+
+Inventory is **1,783 handwritten files**. One new SQL test file verifies eight
+Read Committed/Repeatable Read cases for independent updates and reviewed deletion.
+Eight final static/build dependency tasks pass. Production implementation, all
+290 pure-source hashes and all 64 artifact hashes match the preceding verified
+read dependency; its runtime gates are carried forward, not rerun or newly claimed.
+D1588–D1590 preserve corrected test and verification findings. See
+[executed evidence](../plans/migration/evidence/06.4-flow-independent-writes.md).
+Continue complete populated-budget disposal and remaining 06.4 work.
+
+## Narrow flow-reference reads in 06.4
+
+Inventory is **1,782 handwritten files**. One new pure module and two test files
+add strict base-account/category selection over the existing complete authorized
+read. All **290 pure files** meet per-file four-metric 100% across **3,131 units**.
+All **1,551 platform integrations**, **39 SQL cases**, **89 components** and
+**twenty smoke cases** pass. No new RPC, dependency, migration, storage field,
+backup format or mounted UI change is added. See [contract](budget-contents.md#flows-selected-by-base-account-or-category)
+and [executed evidence](../plans/migration/evidence/06.4-flow-reference-read.md).
+D1586 corrects the bulk audit's populated-deletion overstatement; complete disposal
+remains an implementation dependency. Continuous website/PWA work continues.
+
+## Durable account-reference replacement in 06.4
+
+Inventory is **1,779 handwritten files**. Four new test/fixture files verify the
+shared owner, adapter and actual financial presentation. No new production module
+is required; strict dispatch and original ownership extend existing boundaries.
+All **289 pure files** meet per-file four-metric 100% across **3,115 units**.
+All **1,538 platform integrations**, **60 actual SQL cases**, **89 components** and
+**twenty smoke cases** pass. No dependency, migration, stored field, backup format
+or mounted UI change is added. See [contract](flow-account-replacement.md) and
+[executed evidence](../plans/migration/evidence/06.4-flow-account-replacement-owner.md).
+Continue exact retained bulk mappings and the remaining 06.4 requirements.
+
+## Original account-reference replacement in 06.4
+
+Inventory is **1,775 handwritten files**. Two new pure modules own original-intent
+preparation and extracted shared posting rules; the latter is also used by combined
+Save. Two new test/fixture files remain non-production. All **289 pure files** meet
+per-file four-metric 100% across **3,109 units**. All **1,504 platform integrations**,
+**94 actual SQL cases**, **89 components** and **twenty smoke cases** pass.
+No dependency, migration, stored field, backup format or mounted UI change is added.
+See [contract](flow-account-replacement.md) and
+[executed evidence](../plans/migration/evidence/06.4-flow-account-replacement-intent.md).
+Continue adapter dispatch and scoped durable ownership.
+
+## Atomic account-reference replacement in 06.4
+
+Inventory is **1,771 handwritten files**. One new pure module owns strict wire
+contracts; one shared migration owns authoritative financial effects; four new
+test/fixture files remain non-production. All **287 pure TypeScript files** meet
+per-file four-metric 100% across **3,052 units**. All **358 distinct SQL cases**,
+**1,504 platform integrations**, **89 components** and **twenty smoke cases** pass.
+Existing posting/balance helpers are reused. No dependency, stored field, backup
+format or mounted UI change is added. Versions are **0.0.134 / 0158 / 0155**.
+See [contract](flow-account-replacement.md) and
+[executed evidence](../plans/migration/evidence/06.4-flow-account-replacement-sql.md).
+Continue complete original intent and scoped client ownership.
+
+## Durable bulk category replacement in 06.4
+
+Inventory is **1,765 handwritten files**. Four new test/fixture files are
+non-production; the existing **286 pure TypeScript files** retain per-file
+four-metric 100% across **3,027 unit cases**. Existing adapter, journal and complete
+budget owners provide dispatch, exact uncertain recovery and committed reload.
+All **1,504 platform integrations**, **54 database cases**, **89 components** and
+**twenty smoke cases** pass. No dependency, migration, backup format or mounted UI
+change is added. Frontend/shared/hosted versions remain **0.0.134 / 0157 / 0155**.
+See [contract](flow-category-replacement.md) and
+[executed evidence](../plans/migration/evidence/06.4-flow-category-replacement-owner.md).
+Continue A094 account references and remaining bulk/manual acceptance mappings.
+
+## Bounded CSV source in 06.4
+
+Inventory is **1,715 handwritten files**, with **281 pure TypeScript files** at
+per-file four-metric 100% across **2,912 units**. The existing CSV serializer
+rejects malformed Unicode; one new platform effect owns sequential UTF-8 loans,
+cancellation and cleanup. Two new test/fixture files remain non-production.
+There are no new dependencies or migrations; the license inventory remains
+**1,393 versions**. All **1,402 platform integrations**, **78 components** and
+**42 final native delivery cases** pass. The initial WebKit cleanup failure
+repeats D1194 and remains documented despite passing unchanged replays. See the
+[contract](report-table.md) and
+[executed evidence](../plans/migration/evidence/06.4-report-csv.md).
+Continue the production report Worker and mounted Planner/History exports.
+
+Twenty mutation/recovery smoke cases also pass. Independent standard-library
+CSV parsing verifies every one of 4,100 records in 1,623,013 bytes. All 63
+production artifacts remain byte-identical; frontend version stays 0.0.131.
+
+## Protected workbook writer in 06.4
+
+Inventory is **1,712 handwritten files**, with **281 pure TypeScript files** at
+per-file four-metric 100% across **2,911 units**. One new pure module prepares
+workbook text, precision, format bounds and layout. One platform effect owns the
+in-memory library, cancellation and cleared sequential plaintext loans. Four
+new test/fixture files remain non-production. Retained ExcelJS **4.4.0** gains
+reviewed UUID **11.1.1** and unzipper **0.12.5** resolutions; the declared license
+inventory covers **1,393 versions** and the eight baseline audit findings remain
+unchanged. The published browser bundle has a separate open concern under D1531.
+
+All **1,384 platform integrations**, **78 components**, **38 final native browser
+cases** and **twenty smoke cases** pass. Independent ZIP/XML parsing verifies
+4,099 records. D1530/D1532/D1533/D1534/D1536 close; D1535 is consolidated into
+existing D1194. The initial native cleanup failure remains documented despite
+passing replays. No mounted UI or database migration changes; all 63 production
+build artifacts remain identical. See the [contract](report-workbook.md) and
+[executed evidence](../plans/migration/evidence/06.4-report-workbook.md).
+Continue bounded CSV encoding and mounted Planner/History protected exports.
+
+## Single-use report delivery in 06.4
+
+Inventory is **1,706 handwritten files**, with **280 pure TypeScript files** at
+per-file four-metric 100% across **2,885 units**. The shared delivery protocol
+admits only fixed backup/report profiles; the existing service captures the
+profile before asynchronous client lookup. One new bounded synthetic fixture
+covers saved report recovery and remains non-production. All **1,377 platform
+integrations**, **78 components**, **34 Chromium/WebKit download cases** and
+**twenty mutation/recovery smoke cases** pass. Frontend advances to **0.0.131**;
+no dependency or database migration changes. D1529 closes a fixture correction,
+and D1528 remains a separate mutable-input candidate. See the
+[contract](report-archive.md) and
+[executed evidence](../plans/migration/evidence/06.4-report-delivery.md).
+Continue retained XLSX generation and mounted Planner/History exports.
+
+## Protected report packaging in 06.4
+
+Inventory is **1,705 handwritten files**, with **280 pure TypeScript files** at
+per-file four-metric 100% across **2,884 unit cases**. Four new platform effects
+own bounded I/O, ZIP assembly, strict readback and the native report job. A new
+integration suite and actual-storage fixture are non-production. Core report
+metadata adds early title bounds and an exact ephemeral readback receipt.
+Streaming encryption adds complete plaintext/ciphertext hashes and hash-state
+cleanup. Explicit `@noble/hashes` 2.4.0 reuses the existing locked version with
+no new package versions; the 1,325-entry license inventory and eight existing
+audit findings are unchanged.
+
+All **1,371 platform integrations**, **78 components** and **24 Chromium/WebKit
+cases** pass. Independent ZIP/age recovery uses the copied protected identity
+and passphrase, with exact full-document hashes. D1524 through D1527 close.
+See the [contract](report-archive.md) and
+[executed evidence](../plans/migration/evidence/06.4-report-package.md).
+The report download profile and mounted exports remain pending. No database
+migration or shipped UI change is added.
+
+## Protected report archive profile in 06.4
+
+Inventory is **1,699 handwritten files**, with **280 pure TypeScript files** at
+per-file four-metric 100% across **2,882 unit cases**. The shared stored-ZIP codec
+owns canonical binary records; existing backup wrappers retain their original
+names and size bounds. Separate pure report modules own canonical encrypted
+metadata and the strict three-entry layout. The new test and independent writer
+record fixture are non-production. See the [contract](report-archive.md) and
+[executed evidence](../plans/migration/evidence/06.4-report-archive.md).
+No dependency, mounted download or database migration is added. Platform staging,
+full content verification and protected report delivery remain next.
+
+## Streaming report encryption in 06.4
+
+Inventory is **1,694 handwritten files**, with **277 pure TypeScript files** at
+per-file four-metric 100% across **2,849 unit cases**. Shared pure age framing owns
+safe stream counts, canonical header checks and bounded plaintext capture. The
+existing portable-backup cipher keeps its original part restriction. A platform
+effect owns streaming encryption, provisional bounded writes, cancellation,
+idle-progress deadlines and buffer lifetimes. The new browser fixture runs only
+in disposable test Workers. All **1,354 platform integrations**, **78 components**
+and **four Chromium/WebKit Worker cases** pass. Independent command-line decryption
+recovers all 16,777,217 bytes exactly. See the
+[contract](report-encryption.md) and
+[executed evidence](../plans/migration/evidence/06.4-report-encryption.md).
+No mounted report, archive profile or dependency installation is claimed.
+
+## Reporting table preparation in 06.4
+
+Inventory is **1,689 handwritten files**, with **276 pure TypeScript files** at
+per-file four-metric 100% across **2,833 unit cases**. Four pure modules own the
+strict table contract, Planner and History preparation, and CSV record encoding.
+They reuse shared money, dates, recorded snapshots, layout identities and complete
+Planner calculations. The [report table contract](report-table.md) documents
+missing versus zero cells, section totals, CSV prefixes and precision limits.
+No library, SQL migration, mounted control or file-delivery path is added. All
+78 components and twenty mutation/recovery smoke cases pass. See
+[executed evidence](../plans/migration/evidence/06.4-report-table.md) for failures,
+independent parsing, exact coverage and the encrypted-delivery continuation.
+
+## Mounted cashflow diagram in 06.4
+
+Inventory is **1,684 handwritten files**, with **272 pure TypeScript files** at
+per-file four-metric 100% across **2,780 unit cases**. Pure Sankey selection and
+dimension controls own downstream membership and strict saved spacing. Mounted
+components own measurement, interaction, settings and cleanup; the cashflow legend
+shares original identities, responsive ancestry and committed status markers.
+The shared route contract admits the new implemented page online and offline.
+No dependency, SQL migration or financial mutation owner is added. All 78 components,
+twenty distinct Sankey cases across the recorded browser runs and fourteen cashflow
+regressions and twenty mutation/recovery smoke cases pass. Seventy-two
+reference/current views match 12,600 comparisons.
+D1518 preserves a separately reproduced existing WebKit update-dismissal failure;
+the broad PWA run is not fully passing. See [mounted Sankey evidence](../plans/migration/evidence/06.4-report-sankey-ui.md)
+for exact runs, failures, bindings and encrypted-export continuation.
+
+## Sankey drawing preparation in 06.4
+
+Inventory is **1,677 handwritten files**, with **270 pure TypeScript files** at
+per-file four-metric 100% across **2,767 unit cases**. Two pure Sankey drawing
+owners and shared RGB shading preserve immutable financial references, retained
+layout/colors and exact localized labels. D3 receives copied floating drawing
+state. Hidden account junctions carry no labels or editable authority. The
+runtime pins `d3-sankey` 0.12.3 and its types pin 0.12.5; the license inventory
+covers 1,325 exact versions. Before/after audits retain the same eight existing
+advisories (D613). All 71 components, twelve category/cashflow browser cases and
+twenty mutation/recovery smoke cases pass. See [Sankey drawing evidence](../plans/migration/evidence/06.4-report-sankey-drawing.md)
+for reference comparisons, failure history and pending mounted UI.
+
+## Sankey graph preparation in 06.4
+
+Inventory is **1,672 handwritten files**, with **267 pure TypeScript files** at
+per-file four-metric 100% across **2,752 unit cases**. One pure graph owner reuses
+cashflow membership, existing strict preferences and shared frozen grouping.
+Invisible account junctions retain independent branch amounts and carry no
+editable entity. Original event paths govern links and the projected legend;
+layout coordinates cannot replace exact financial values. The dependency adds
+no mounted UI, transport, persistence, migration or package dependency. All **71
+components**, **twelve category/cashflow browser regressions** and **twenty smoke
+cases** pass. See [Sankey graph evidence](../plans/migration/evidence/06.4-report-sankey.md)
+for 512 visibility/detail combinations, frozen History identity, retained findings
+and the pending drawing dependency.
+
+## Mounted cashflow bars in 06.4
+
+Inventory is **1,670 handwritten files**, with **266 pure TypeScript files** at
+per-file four-metric 100% across **2,731 unit cases**. Shared pure owners provide
+frozen report grouping, exact/compact amount labels and bar shapes; cashflow owns
+its retained drawing geometry. Mounted components own measurement, cleanup,
+keyboard/touch actions and responsive details. Report resolution actions now
+have distinct lifetimes with guarded dismissal and payment handoff. Existing
+platform mutation, report preferences and layout contracts remain authoritative.
+No dependency, lockfile or SQL migration changes. All **71 components**, **62
+distinct report/offline browser cases across the recorded runs** and **twenty
+smoke cases** have passing evidence. See
+[mounted cashflow evidence](../plans/migration/evidence/06.4-report-cashflow-ui.md)
+for the failed controls, corrected runs and matched visual evidence.
+
+## Cashflow drawing preparation in 06.4
+
+Inventory is **1,660 handwritten files**, with **262 pure TypeScript files** at
+per-file four-metric 100% across **2,723 unit cases**. New pure owners provide
+cashflow stacks and shared visual caps/weights; unresolved bars consume the same
+cap owner without a visual change. Aggregate blocks carry no constituent event.
+All 63 components, twelve unresolved browser regressions and twenty smoke cases
+pass. The extracted reference comparison covers 42 scenarios. No new dependency,
+financial calculation, migration or mounted cashflow UI is introduced. See
+[cashflow drawing evidence](../plans/migration/evidence/06.4-report-cashflow-drawing.md).
+
+## Cashflow report preparation in 06.4
+
+Inventory is **1,656 handwritten files**, with **260 pure TypeScript files** at
+per-file four-metric 100% across **2,714 unit cases**. One pure composition owner
+uses existing period totals/navigation and retains original immutable financial
+rows, scoped account visibility and date-based bins. It adds no alternate money
+calculation, dependency, SQL migration or mounted UI. See
+[cashflow preparation evidence](../plans/migration/evidence/06.4-report-cashflow.md)
+for regression coverage, reference findings and the next drawing dependency.
+
+## Mounted unresolved reports in 06.4
+
+Inventory is **1,654 handwritten files**, with **259 pure TypeScript files** at
+per-file four-metric 100% across **2,695 units**. Two pure drawing modules own
+normalized geometry/labels and measured tooltip placement; mounted components
+own observers, pointer/keyboard input and account details. Existing report data,
+settings, layout, zoom and committed editors remain authoritative. No dependency,
+lockfile, financial persistence or SQL migration changes. All **63 components**,
+**48 distinct applicable browser cases across recorded runs**, twenty smoke cases,
+twenty-four matched chart pairs and both-engine native touch checks pass. See
+[mounted unresolved evidence](../plans/migration/evidence/06.4-report-unresolved-ui.md)
+for failure history, source bindings and measured-axis adaptations.
+
+## Unresolved report preparation in 06.4
+
+Inventory is **1,645 handwritten files** with **257 pure TypeScript files** at
+per-file four-metric 100% across **2,685 unit cases**. One pure module composes
+existing forecast rows, urgency and navigation with shared account-reference
+validation; it adds immutable display grouping without a second financial owner.
+No dependency, migration or mounted UI changes. See the
+[unresolved report evidence](../plans/migration/evidence/06.4-report-unresolved.md).
+
+## Mounted category reports in 06.4
+
+Inventory is **1,643 handwritten files**, with **256 pure TypeScript files** at
+per-file four-metric 100% across **2,673 unit cases**. A lean shared report route
+contract aligns browser lifetime, static serving and offline navigation. UI pure
+helpers own partition geometry, colors, date labels and legend ordering; effect
+components own observers, input, modal staging and existing committed editors.
+No new financial, transport or persistence owner is added.
+
+**d3-hierarchy 3.1.3 (ISC)** and **@types/d3-hierarchy 3.1.7 (MIT)** are retained for
+the mounted typed sunburst. The lock adds only these two packages; the reviewed
+license inventory has **1,317 declarations**. Exact-version registry/OSV reviews
+have no findings, while D613's eight existing tooling advisories remain open.
+See [category UI evidence](../plans/migration/evidence/06.4-report-category-ui.md)
+for bundle delta, measured reference presentation, executed gates and pause state.
+
+## Category report display levels in 06.4
+
+Inventory is **1,631 handwritten files**; **254 pure TypeScript files** meet
+per-file four-metric 100% across **2,635 units**. A pure semantic projection and
+38 cases retain independent hierarchy levels, disjoint integer weights, frozen
+inspection, honest empty states and the existing preference schema. No drawing
+library, financial owner or persistence boundary is added. D1476's mounted
+regressions remain pending. See
+[category display evidence](../plans/migration/evidence/06.4-report-category-display.md).
+
+## Category report hierarchy in 06.4
+
+One pure module and its test bring inventory to **1,629 handwritten files**.
+All **253 pure TypeScript files** meet per-file four-metric 100% across **2,597
+units**. The hierarchy consumes coherent report display rows, preserving frozen
+labels, explicit live references, scoped visibility and safe integer aggregates.
+No calculation, transport or persistence owner is duplicated; no new dependency,
+SQL migration or mounted UI is introduced. Semantic level projection and D1476
+regressions remain next. See
+[category hierarchy evidence](../plans/migration/evidence/06.4-report-category.md).
+
+## Mounted account-balance reports in 06.4
+
+Inventory is **1,627 handwritten files**, with **252 pure TypeScript files** at
+per-file four-metric 100% across **2,581 unit cases**. UI modules own D3 drawing,
+responsive measurement, period controls, zoom, legend and existing editor
+composition. Pure geometry is isolated and classified. Core navigation compares
+actual adjacent dates; existing forecast/balance calculations remain shared.
+No new persistence/transport owner or SQL migration is added.
+
+Six pinned D3 runtime modules and their type packages have mounted consumers;
+**28 lock entries** and **1,315 license declarations** are reviewed. The installed
+audit retains D613's eight existing tooling findings. Browser JavaScript grows
+**131,518 bytes / 41,156 gzip bytes** from the reviewed base. Shared modal owner
+closure now waits for Ionic's inline host restoration and has mounted regression
+coverage. See [report UI evidence](../plans/migration/evidence/06.4-report-ui.md).
+
+## Complete report forecast in 06.4
+
+One pure composition module and its test bring inventory to **1,615 handwritten
+files**. All **251 pure TypeScript files** meet per-file four-metric 100% across
+**2,565 units**. Ten new cases exercise coherent complete projections, retained
+archives, full date facts, overdue bills, shared receipts/drafts and immutable
+reusable preparation. No SQL, dependency or mounted UI change occurs. See
+[forecast evidence](../plans/migration/evidence/06.4-report-forecast.md).
+
+## Report balance data in 06.4
+
+One pure module and its test bring inventory to **1,613 handwritten files**.
+All **250 pure TypeScript files** meet per-file four-metric 100% across **2,555
+units**. Fifteen new cases cover all-account totals, carried periods, transfer
+visibility, payment states, immutable preparation, retained long ranges and
+failure boundaries. No SQL, dependency or mounted UI change occurs. See
+[balance evidence](../plans/migration/evidence/06.4-report-balances.md).
+
+## Report display rows in 06.4
+
+One pure module and its test bring inventory to **1,611 handwritten files**.
+All **249 pure TypeScript files** meet per-file four-metric 100% across **2,540
+units**. Nine new cases retain live/archived metadata, transfer labels, frozen
+hierarchy/color, orphaned identities, committed/stale/fresh draft behavior and
+shared input failures. No dependency, SQL or mounted UI change occurs. See
+[display evidence](../plans/migration/evidence/06.4-report-view.md).
+
+## Report device preferences in 06.4
+
+One hosted migration and its database test bring inventory to **1,609 handwritten
+files**. The existing **248 pure TypeScript files** all meet per-file four-metric
+100% across **2,531 unit cases**. Shared chart schema, scoped preferences and locale
+persistence own report choices; private capture/adoption helpers use existing
+projected references. Bounded decimal layout comparison avoids bringing an
+unnecessary financial library into recovery metadata. No dependency, lockfile,
+privacy rule or library notice changes. See
+[preference evidence](../plans/migration/evidence/06.4-report-preferences.md).
+
+## Report navigation in 06.4
+
+One pure navigation module and its test file bring the inventory to **1,607
+handwritten files**. All **248 pure TypeScript files** meet per-file four-metric
+100% across **2,528 units**. The new 31 cases retain exact period bounds, old
+archives, candidate/anchor separation, unresolved membership and adjacent errors.
+The event normalizer is exported for shared core reuse without a body change.
+No dependency, UI, SQL or migration change is introduced. See
+[navigation evidence](../plans/migration/evidence/06.4-report-navigation.md).
+
+## Report aggregation in 06.4
+
+One pure module and its test file bring the inventory to **1,605 handwritten
+files**. All **247 pure TypeScript files** meet per-file four-metric 100% across
+**2,497 unit cases**. The new 23 cases cover stable/frozen identities, retained bins,
+long-range totals, effective amounts, overflow and unresolved expense summaries.
+No dependency, UI, SQL or migration change is introduced. See
+[aggregation evidence](../plans/migration/evidence/06.4-report-aggregates.md).
+
+## Shared report presentation in 06.4
+
+One new test file brings the inventory to **1,603 handwritten files**. Fourteen
+new cases cover pending/committed range membership, grouped identities, resets,
+newer reads, tombstones, read-only authority and frozen archives. All **246 pure
+TypeScript files** meet per-file four-metric 100% across **2,474 units**. Existing
+Planner preparation is shared once, with its original output preserved. Full
+platform and pure-source evidence remains bound; corrected occurrence browser
+and mutation smoke checks pass. The new report API remains unmounted. D1463 also
+disables existing conflict retry during a pending read; frontend is 0.0.124. See
+[presentation evidence](../plans/migration/evidence/06.4-report-presentation.md).
+
+Status: slices 01.1–01.5 establish workspace/gates, retained-behavior inventories, core utilities, localization/UI foundations and repository hygiene. Phase 02.1 completes the guarded structural database baseline; 02.2 completes the database/hosted identity boundary. The machine-readable source inventory covers 1607 handwritten files. G8 remains In progress for feature/adapter consumers. Earlier slice entries below retain their historical measurement scope.
+
+## Report period selection in 06.4
+
+Two new inventoried files add the pure period helper and 24 unit cases, including
+100 seeded randomized interval checks. Inventory is **1,602 handwritten files**.
+All **246 pure TypeScript files** meet per-file four-metric 100% across **2,460
+units**. Existing saved period schemas and UTC date utilities remain the owners;
+no new calendar implementation, UI version or dependency is introduced. D1459 is
+resolved with exact non-repeating extrapolation and explicit current-date evidence.
+See [period evidence](../plans/migration/evidence/06.4-report-periods.md).
+
+## Complete report selection in 06.4
+
+Three new inventoried files add pure report selection and two unit suites with
+28 new cases. Inventory is **1,600 handwritten files**. All **245 pure TypeScript
+files** meet per-file four-metric 100% across **2,436 units**. Shared schedule
+counting, exact projection and financial amounts remain the owners. Complete
+payment-date selection handles moved and archived identities; indexed membership
+and grouped positions avoid repeated scans. D1460 also fixes pending calendar gesture capture before a read starts; three
+new browser scenarios cover that read and authority boundary. Frontend is 0.0.123;
+no dependency changes are introduced.
+See [report evidence](../plans/migration/evidence/06.4-report-occurrences.md).
+
+## Mounted Planner movement in 06.4
+
+Four new inventoried files add the mounted coordinator, shared-layout move dialog,
+ten component cases and a browser suite with 38 actual-SQL cases across two
+engines. Inventory is **1,597 handwritten files**. All **244 pure TypeScript files**
+retain per-file four-metric 100% across **2,408 units**. Existing projection,
+mutation ownership, journal, date picker and grids are reused. A defensive pending
+intent accessor preserves original recovery context without exposing mutable
+journal objects. Frontend advances to **0.0.122**; migrations remain **0152**.
+See [movement evidence](../plans/migration/evidence/06.4-planner-move-ui.md).
+
+## Shared Planner move ownership in 06.4
+
+Three new inventoried files add fifteen pure state tests, a synthetic multi-flow
+fixture and sixteen owner integrations; the existing active-session suite adds
+two lifecycle cases. Inventory is **1,593 handwritten files**, with all **244 pure
+TypeScript files** at per-file four-metric 100% across **2,408 units**. The existing
+financial journal, owner, receipt presentation and scoped session support grouped
+moves without another persistence implementation. Actual SQL verifies owner commit,
+lost reply, original replay and unchanged financial readback. D1446 completes the
+declared session method selection. See the
+[ownership evidence](../plans/migration/evidence/06.4-occurrence-move-ownership.md).
+
+## Complete Planner move preparation in 06.4
+
+Four new inventoried files add two pure preparation/context modules and two unit
+suites with 29 cases. Inventory is **1,590 handwritten files**; all **244 pure
+TypeScript files** retain per-file four-metric 100% across **2,393 units**. Calendar
+selection and financial/archive projection are shared with existing behavior.
+Complete target-day selection and compact semantic originals precede journal/owner
+adoption. D1445 removes unnecessary payment arrays from display context. See the
+[preparation evidence](../plans/migration/evidence/06.4-planner-move-preparation.md).
+
+## Original Planner move intent in 06.4
+
+Three new inventoried files add the strict pure intent, its 37-case suite and a
+shared synthetic receipt fixture. Inventory is **1,586 handwritten files**; all
+**242 pure TypeScript files** retain per-file four-metric 100% across **2,364 units**.
+Parent-content and override comparisons are shared with existing Save/edit intent.
+Actual multi-flow SQL and adapter conformance validate serialized originals against
+committed receipts. Semantic preparation and journal/owner adoption remain next.
+See the [intent evidence](../plans/migration/evidence/06.4-occurrence-move-intent.md).
+
+## Planner move receipt and adapter boundary in 06.4
+
+Four new inventoried files add one pure matcher, its unit suite, a synthetic
+platform fixture and six adapter lifecycle cases. Inventory is **1,583 handwritten
+files**; all **241 pure TypeScript files** retain per-file four-metric 100% across
+**2,327 units**. Existing data-adapter scope/cleanup and hosted transport mechanisms
+carry the narrow batch operation. Both deferred native transports refuse before
+IPC. Actual SQL conformance and 1,309 platform cases pass. See the
+[receipt evidence](../plans/migration/evidence/06.4-occurrence-move-receipts.md).
+
+## Atomic Planner move protocol in 06.4
+
+Four new inventoried files add strict core command/result schemas, their unit suite,
+one shared SQL migration and its real database suite. Inventory is **1,579
+handwritten files**, with all **240 pure TypeScript files** at per-file four-metric
+100% across **2,298 units**. Existing exact rank/date/open-occurrence validators,
+budget locking, grouped publication and durable receipt storage are reused.
+Both raw catalogs and the exact privilege inventory include the new routines;
+272 SQL cases verify the scoped regression. Frontend/shared/hosted migrations are
+0.0.121/0152/0152. Adapter, intent, owner and UI adoption follow. See the
+[atomic move evidence](../plans/migration/evidence/06.4-occurrence-move.md).
+
+## Planner move preparation in 06.4
+
+One pure core module and its unit suite bring the inventory to **1,575 handwritten
+files** and **239 pure TypeScript files**, all at per-file four-metric 100% across
+**2,264 units**. Public core/platform exports expose headed-grid target selection
+and exact date/rank preparation. Existing ordering, date-only and occurrence
+contracts are reused without new dependencies. The atomic SQL/owner/UI consumers
+remain next. See [move evidence](../plans/migration/evidence/06.4-planner-move.md).
+
+## Mounted History in 06.4
+
+Seven new production UI modules and one browser suite mount and verify History through the existing financial
+session, shared occurrence owner, indexed/archive reads, mutation journal and
+grid-preference store. Inventory is **1,573 handwritten files**; the unchanged
+**238 pure files** retain per-file four-metric 100% across **2,237 units**. The new
+58-case History browser suite covers bilingual behavior, committed SQL writes,
+durable recovery, conflict review, storage failure and authority retirement.
+Static/PWA and matching visual checks pass. Frontend advances to **0.0.121**;
+migrations remain **0151**. See [mounted evidence](../plans/migration/evidence/06.4-history-ui.md).
+
+## History presentation and preferences in 06.4
+
+Five new inventoried files add two pure modules, two unit suites and
+one preference-validator migration. Inventory is 1,565 handwritten files; all 238
+pure TypeScript files retain per-file four-metric 100% across 2,237 units. Existing
+palette, layout persistence and export/adoption boundaries are extended without a
+second storage pipeline. Actual SQL archive and preference cases pass. See
+[presentation evidence](../plans/migration/evidence/06.4-history-presentation.md).
+
+## Indexed History SQL and shared read in 06.4
+
+Six new inventoried files add one SQL migration, one effect-only sequential reader
+and four synthetic fixture/test files. Inventory is 1,560 handwritten files;
+236 pure TypeScript files remain at per-file four-metric 100% across 2,201 units.
+All 1,302 platform cases, 201 SQL cases, twenty smoke cases and seventeen
+static/build tasks pass, including 38 mounted component cases. Both ten-year
+sizes reach every distinct row through terminal chronological cursors. Frontend/
+migrations are 0.0.119/0150/0150. Mounted History follows. See
+[indexed search evidence](../plans/migration/evidence/06.4-history-search.md).
+
+## Pinned History search pages in 06.4
+
+One new pure module and 31 unit cases preserve exact query/cursor/reindex correlation
+and complete actual rows across pages. Inventory is 1,554 handwritten files and
+236 pure TypeScript files, all at per-file four-metric 100% across 2,201 units.
+All 1,280 platform cases, twenty smoke cases and seventeen static/build tasks pass,
+including 38 mounted component cases. No SQL or UI changes; frontend/migrations
+remain 0.0.119/0149/0149. See [paging evidence](../plans/migration/evidence/06.4-history-pages.md).
+
+## Localized History query terms in 06.4
+
+One new pure module and 48 unit cases preserve raw search text and exact localized
+money/date interpretation. Inventory is 1,552 handwritten files and 235 pure
+TypeScript files, all at per-file four-metric 100% across 2,170 units. All 1,280
+platform cases, twenty smoke cases and seventeen static/build tasks pass, including
+38 mounted component cases. No SQL or UI changes; frontend/migrations remain
+0.0.119/0149/0149. See [query evidence](../plans/migration/evidence/06.4-history-query.md).
+
+## Pinned History undo preparation in 06.4
+
+One new pure module and 29 unit cases preserve original undo identity, financial
+readiness and explicit balance reversal. Inventory is 1,550 handwritten files and
+234 pure TypeScript files, all at per-file four-metric 100% across 2,122 units.
+All 1,280 platform cases, 124 SQL cases, twenty smoke cases and seventeen static/build
+tasks pass, including 38 mounted component cases. Six new SQL journeys verify
+actual context/command/receipt compatibility, balances, restored identities and
+exact replay. Frontend/migrations remain 0.0.119/0149/0149. See
+[undo preparation evidence](../plans/migration/evidence/06.4-history-undo.md).
+
+## Frozen History inspection in 06.4
+
+One new pure module and 27 independent unit cases preserve frozen originals and
+exact complete archived-payment correlation. Inventory is 1,548 handwritten files
+and 233 pure TypeScript files, all at per-file four-metric 100% across 2,093 units.
+All 1,280 platform cases, 34 SQL cases, twenty smoke cases and seventeen static/build
+tasks pass, including 38 mounted component cases. The two new SQL cases establish
+owner/viewer compatibility with actual complete snapshot and archived-payment reads.
+Frontend/migrations remain 0.0.119/0149/0149; the UI remains subsequent work. See
+[History inspection evidence](../plans/migration/evidence/06.4-history-view.md).
+
+## Planner resolution controls in 06.4
+
+One new pure module and 29 unit cases pin original resolution context and clean
+transaction prefills. Mounted controls reuse the shared owner, journal, editor
+and conflict review. Inventory is 1,546 handwritten files and 232 pure TypeScript
+files. All four pure metrics are per-file 100% across 2,066 units. All 1,280
+platform cases, 120 SQL cases, 42 resolution cases, 64 editor cases, 52 Planner
+cases, six shared-modal cases, twenty smoke cases and seventeen static/build tasks
+pass, including 38 component cases. Visual comparison covers 36 pairs and 36
+Spanish captures with 112 exact reviewed geometry differences. Frontend/migrations
+are 0.0.119/0149/0149. See [resolution evidence](../plans/migration/evidence/06.4-resolution-ui.md).
+
+## Staged transaction editor in 06.4
+
+Three new pure modules and their unit suites model staged rows, pinned header
+intent and shared progress. Four mounted UI/style modules and a component suite
+connect them to the existing dialog and owner. Inventory is 1,541 handwritten files
+and 231 pure TypeScript files. All four pure metrics remain per-file 100% across
+2,037 units. All 1,280 platform cases, 36 SQL cases, 64 editor cases, 52 Planner
+cases, six shared-modal cases, twenty smoke cases and seventeen static/build tasks
+pass, including thirty-five component cases. Visual comparison covers 72 pairs and
+72 Spanish captures with only the exact reviewed responsive geometry differences.
+Frontend/migrations are 0.0.118/0149/0149. See
+[editor evidence](../plans/migration/evidence/06.4-transaction-editor.md).
+
+## Shared combined Save ownership in 06.4
+
+The existing write union, state and collection/session boundaries now accept
+combined Save without a new journal or lifecycle. Fifteen new pure-state cases,
+fifteen owner integrations and three active-session cases verify exact recovery,
+canonical multi-row replay, original context and committed presentation. The actual
+SQL adapter scenario exercises owner dispatch and lost reset/delete recovery after
+newer reads remove original rows. Inventory is 1,531 handwritten files and 228 pure
+TypeScript files. All four pure metrics are per-file 100%; 1,971 units, 1,280 platform
+cases, 36 SQL cases, 34 editor cases, 52 Planner cases, twenty smoke cases and seventeen
+static/build tasks pass. Frontend/migrations remain 0.0.117/0149/0149. Retained staged
+transaction UI follows. See [owner evidence](../plans/migration/evidence/06.4-occurrence-save-ownership.md).
+
+## Durable combined Save intent in 06.4
+
+One pure module, sixty new units and a shared fixture retain original parent,
+customization, payments and posting references. Individual and combined payment
+matching share original unchanged-field checks. Six actual SQL first/replay scenarios
+and the complete-read adapter scenario verify receipt compatibility independently
+of unit fixtures. Inventory is 1,528 handwritten files and 228 pure TypeScript files.
+All four pure metrics are per-file 100%; 1,956 units, 1,262 platform cases, 36 SQL
+cases, twenty smoke cases and seventeen static/build tasks pass. D1374 records the
+corrected final formatting invocation. Frontend/migrations remain 0.0.117/0149/0149. Shared ownership and retained
+UI follow. See [intent evidence](../plans/migration/evidence/06.4-occurrence-save-intent.md).
+
+## Combined Save receipt boundary in 06.4
+
+One pure matcher reuses actual payment checks and occurrence override fields.
+Thirty-three new units, six adapter integrations and one hosted-envelope control
+verify exact command correlation, uncertainty/retry, cleanup and explicit deferred
+native capability refusal. The actual SQL adapter scenario independently verifies
+combined Save, reset/deletion and replay after a later write. Inventory is 1,525
+handwritten files and 227 pure TypeScript files. All 1,896 units, 1,262 platform
+cases, 36 SQL cases, twenty smoke cases and seventeen static/build tasks pass;
+all four pure metrics are per-file 100%. D1370–D1373 preserve original findings
+and corrections. Frontend/migrations remain 0.0.117/0149/0149. Original combined
+intent, shared ownership and retained UI follow. See
+[receipt evidence](../plans/migration/evidence/06.4-occurrence-save-receipts.md).
+
+## Atomic field and payment Save in 06.4
+
+One pure protocol module, forty unit cases, one shared SQL migration and thirty-five
+real database cases establish combined occurrence Save. The existing single-write
+wrappers share its authoritative apply routine while preserving their contracts.
+Both generated database types come from actual catalogs. Inventory is 1,520
+handwritten files and 226 pure TypeScript files. All 1,863 units, 1,255 platform
+cases, 184 distinct SQL cases, 34 editor cases, 52 Planner cases, twenty smoke
+cases and seventeen static/build tasks pass. Pure coverage is per-file 100%
+across all four metrics. D1366–D1369 preserve original failures and corrections.
+Frontend/migrations are 0.0.117/0149/0149. Receipt correlation, original combined
+intent, adapter/owner dispatch and retained UI follow. See
+[protocol and SQL evidence](../plans/migration/evidence/06.4-occurrence-save.md).
+
+## Pinned manual payment forms in 06.4
+
+One pure module and one unit file retain original open-payment context and validate
+localized drafts without dispatching writes. Forty-two new cases cover frozen
+context, protected rows, posting inheritance/clearing, positive safe amounts,
+strict date/text input and dirty/blank behavior. Inventory is 1,516 handwritten
+files and 225 pure TypeScript files. All 1,823 units, seventeen static/build tasks
+and twenty mutation smoke cases pass; all four pure metrics are per-file 100%.
+No new defect is recorded. Frontend/migrations remain 0.0.117/0148/0148. Atomic
+combined saves and retained UI follow. See
+[form evidence](../plans/migration/evidence/06.4-transaction-form.md).
+
+## Shared manual payment ownership in 06.4
+
+Three behavioral test/fixture files extend verification of the existing occurrence
+owner, journal and presentation. All three command families share durable recovery,
+parent-flow overlap and complete-read separation. Transaction tombstones prevent
+stale resurrection and preserve unrelated entity kinds. Inventory is 1,514
+handwritten files and 224 pure TypeScript files. All 1,781 units, 1,255 platform
+cases, 96 SQL cases, 34 editor cases, 52 Planner cases, twenty smoke cases and
+seventeen static/build tasks pass. All four pure metrics remain per-file 100%.
+D1364–D1365 retain fixture failures and verified corrections. Frontend/migrations
+remain 0.0.117/0148/0148. See
+[ownership evidence](../plans/migration/evidence/06.4-transaction-ownership.md).
+
+## Durable manual payment intent in 06.4
+
+One pure module, one unit file and a shared test fixture retain original payment
+and effective posting context, strip it from public commands and correlate actual
+receipts. Forty-seven new units and 42 actual SQL first/replay profiles cover parent
+and override contexts; the existing receipt assertions remain. Inventory is 1,511
+handwritten files and 224 pure TypeScript files. All four pure metrics are per-file
+100%; 1,770 units, 1,240 platform cases, 96 SQL cases, twenty smoke cases and seventeen
+static/build tasks pass. Frontend/migrations remain 0.0.117/0148/0148. Shared owner,
+journal and UI adoption follow next. See
+[intent evidence](../plans/migration/evidence/06.4-transaction-intent.md).
+
+## Manual payment receipts in 06.4
+
+One new pure module and one unit file add exact manual-payment command/receipt
+correlation; the existing adapter applies it before accepting a committed reply.
+Thirty-five new unit cases, three adapter scenarios and 21 actual SQL first/replay
+profiles cover the added boundary. Inventory is 1,508 handwritten files and 223
+pure TypeScript files. All four pure metrics are per-file 100%; 1,723 units, 1,240
+platform cases, 75 SQL cases, twenty smoke cases and seventeen static/build tasks
+pass. Frontend/migrations remain 0.0.117/0148/0148. Original context and UI ownership
+remain subsequent dependencies. See
+[receipt evidence](../plans/migration/evidence/06.4-transaction-receipts.md).
+
+## Archived payment reads in 06.4
+
+Two pure modules provide pinned archived-payment schemas/assembly and shared
+counted-page progression. One effect module owns sequential cancellable transport.
+Shared migration 0148 adds the hardened authorized read; both database type files
+come from disposable catalogs. Nine new units, seventeen platform cases and
+thirty-two real SQL cases cover complete traversal and failure/security boundaries.
+Inventory is 1,506 handwritten files and 222 pure TypeScript files. All four pure
+metrics are per-file 100%; 1,688 units, 1,237 platform cases, 56 SQL cases, 52 Planner
+cases, twenty smoke cases and seventeen static/build tasks pass. Frontend remains
+0.0.117; hosted/shared migrations are 0148/0148. No new UI or dependency is added.
+See [archived-payment evidence](../plans/migration/evidence/06.4-history-transactions.md).
+
+## Shared resolution ownership in 06.4
+
+One new pure union module and one unit file compose existing editor/resolution
+contracts. The existing state, presentation, journal, owner and session wrappers
+retain their shared lifecycle. A local synthetic graph fixture and twelve new
+platform cases exercise resolution ownership; existing editor/Planner regressions
+remain the browser gate. Inventory is 1,499 handwritten files and 220 pure
+TypeScript files. All four per-file pure metrics are 100%; 1,679 units, 1,219
+platform cases, 84 SQL cases, 34 editor cases, 52 Planner cases, twenty smoke cases
+and seventeen static/build tasks pass. No dependency, public RPC, migration or
+frontend component/style change; frontend stays 0.0.117.
+See [ownership evidence](../plans/migration/evidence/06.4-resolution-ownership.md).
+
+## Durable resolution intent in 06.4
+
+One new pure module and one unit file retain strict original history/payment
+context and correlate archival/restoration values without calculating balances.
+SQL controls add twenty-four profile combinations and verify real first/replay
+receipts against captured original context. Inventory is 1,495 handwritten files
+and 219 pure TypeScript files. All four per-file metrics are 100%; 1,671 units,
+1,207 platform cases, 84 SQL cases, twenty smoke cases and seventeen static/build tasks pass. No UI, dependency, RPC or migration change; frontend remains 0.0.117.
+See [intent evidence](../plans/migration/evidence/06.4-resolution-intent.md).
+
+## Resolution receipt correlation in 06.4
+
+One new pure matcher, one unit fixture and one unit file compose existing strict
+schemas. The platform adapter rejects mismatched replies as uncertain, while
+real SQL controls independently exercise archival, restoration and replay.
+Inventory is 1,493 handwritten files and 218 pure TypeScript files. All four
+per-file metrics are 100%; 1,633 units, 1,207 platform cases, sixty SQL cases,
+twenty smoke cases and seventeen static/build tasks pass. No UI, dependency,
+RPC or migration changes; frontend remains 0.0.117. See
+[receipt evidence](../plans/migration/evidence/06.4-resolution-receipts.md).
+
+## Retained occurrence editor in 06.3
+
+Two Ionic/React components own occurrence field interaction and modal lifecycle;
+their form, validation, intent and financial decisions reuse measured core helpers.
+One new browser suite exercises actual disposable SQL through the existing fixture.
+Shared field labels gain an optional retained lock icon. Planner opens event
+baselines and preserves mounted grid cells through selection by retaining renderer
+parameters. No dependency, RPC, migration or pure module is added. Inventory is
+1,490 handwritten files and 217 pure TypeScript files, with all four per-file
+metrics at 100%. All 1,616 units, 1,204 platform cases, 34 editor cases, 52 Planner
+cases, twenty smoke cases and seventeen static/build tasks pass. Frontend is
+0.0.117. See [editor evidence](../plans/migration/evidence/06.3-occurrence-editor.md).
+
+## Browser occurrence ownership in 06.3
+
+Existing modules now connect occurrence ownership, scoped journals and explicit
+presentation to browser sessions and Planner. The facade keeps complete data and
+stable status snapshots; pure status/identity helpers stay in the measured core
+module. The shared financial owner preserves revocation causes. No module, RPC,
+migration or dependency is added. Inventory remains 1,487 handwritten files and
+217 pure TypeScript files; all four per-file metrics remain 100%. The final graph
+passes 1,616 units, 1,204 platform cases, seventeen static/build tasks, 52 Planner
+cases and twenty smoke cases. Frontend advances to 0.0.116. See
+[adoption evidence](../plans/migration/evidence/06.3-occurrence-adoption.md).
+
+## Occurrence presentation in 06.3
+
+One pure presentation module and one unit file extend the inventory to 1,487
+handwritten files and 217 pure TypeScript files. The existing budget-occurrence
+module extracts shared calculation input construction; occurrence state compares
+duplicate receipts in canonical entity identity order. No IO, dependency, RPC,
+migration or UI change is added. All 1,613 units, 1,190 platform cases, seventeen
+static/build tasks, 52 Planner cases and twenty smoke cases pass; all pure files
+meet every per-file 100% metric. Exact final browser bytes match the tested output.
+See [presentation evidence](../plans/migration/evidence/06.3-occurrence-presentation.md).
+
+## Occurrence mutation ownership in 06.3
+
+`packages/core/src/occurrence-state.ts` is pure and measured per file. It owns
+immutable complete-read revisions, separate committed receipt retention and
+explicit pending presentation contexts. `occurrence-collection.ts` in the platform
+package is wiring into the existing financial mutation owner; its read/write
+callbacks bind effectful adapters without duplicating mutation lifecycle policy.
+Two focused unit/integration files are nonproduction tests. Inventory is 1,485
+handwritten files and 216 pure TypeScript files. No dependency, RPC, database
+migration or UI version changes. The existing read-only Planner collection and
+its controls remain intact. See
+[ownership evidence](../plans/migration/evidence/06.3-occurrence-ownership.md).
+
+## Durable occurrence intent and storage in 06.3
+
+A new pure intent module, shared journal IO owner, occurrence wiring and focused
+unit/integration controls extend existing contracts. The flow wrapper is now
+wiring with unchanged keys and behavior. Inventory is 1,481 handwritten files and
+215 pure TypeScript files. All 1,586 units, 1,176 platform cases and seventeen
+static/build tasks pass; pure files meet every per-file 100% metric. Smoke remains
+16 passed/two failed/two not run after D1331 local disk/Docker failures; its repeat
+and runtime-resource audit are pending. Formatting, nine root checks and the
+source/privacy audit pass. Final hygiene covers 1,952 sources and 62 artifacts. No UI, RPC or migration change.
+See [intent evidence](../plans/migration/evidence/06.3-occurrence-intent.md).
+
+## Occurrence editor forms in 06.3
+
+One new pure form module and one unit file add pinned open-occurrence baselines,
+retained minimal commands and current-reference validation. The shared exact-rank
+module adds the retained half-step placement helper. Inventory is 1,476 handwritten
+files and 214 pure TypeScript files. All 1,572 units and seventeen static/build
+tasks pass; every pure file meets all four per-file 100% metrics. All 53 SQL cases,
+twenty smoke cases, nine root checks, formatting and privacy/resource audit pass.
+Final hygiene covers 1,946 sources, 62 artifacts and seven documented exceptions;
+license inventory remains 1,287. No UI, public RPC or migration changes.
+See [form evidence](../plans/migration/evidence/06.3-occurrence-form.md).
+
+## Occurrence receipt correlation in 06.3
+
+The new pure `occurrence-receipt.ts` composes existing schemas and validates exact
+committed replies against the original pinned change. One new unit file and eight
+additional real SQL cases cover normalization, inheritance, untouched fields,
+versions, reset identity, applied-payment reassignment and idempotent replay.
+No RPC, schema, migration or UI behavior changes. Durable intent and editor
+composition remain subsequent dependencies.
+
+Inventory is 1,474 handwritten files and 213 pure TypeScript files. All 1,531 units,
+53 occurrence SQL cases and seventeen static/build tasks pass. Every pure file
+meets all four per-file 100% metrics. Nine root checks, twenty mutation/recovery
+smoke cases, final formatting and the privacy/resource audit pass. Hygiene covers
+1,943 source files, 62 built artifacts and seven documented exceptions; the
+license inventory remains 1,287.
+See [receipt evidence](../plans/migration/evidence/06.3-occurrence-receipts.md).
+
+## Planner navigation in 06.3
+
+One new pure module owns strict route/query parsing, view precedence and immutable
+selection-focus decisions. The narrow platform export supplies the shared offline
+path policy. Browser history, calendar/grid mounting and scroll APIs remain
+explicit effects. A new unit fixture includes failure and deferred-data controls.
+Inventory is 1,472 handwritten files and 212 pure TypeScript files.
+
+All 1,508 units pass; every pure file meets all four per-file 100% metrics.
+All 1,167 platform cases, 52 Planner cases, twelve affected shared-grid cases,
+eleven PWA runtime cases, four native recovery cases, twenty smoke cases and
+seventeen static/build tasks pass. The installation case retains its WebKit skip.
+Twelve retained daily-limit pairs and 48 whole-calendar captures pass. D1301 remains
+open with its earlier/repeated cause unknown. See
+[route evidence](../plans/migration/evidence/06.3-planner-navigation.md).
+
+## Saved Planner preferences in 06.3
+
+The existing pure `planner-preferences.ts` owns scoped layout resolution, complete
+capture, measurement, reorder and reset. Device schemas compose its validation;
+no pure module is removed from coverage. The shared grid hook and locale session
+own grid/storage effects. New unit and database fixtures plus hosted migration
+0147 and the owned archive-target hook increase the inventory to 1,469 handwritten files; the pure TypeScript scope
+remains 211 files. The migration extends existing private export/adoption helpers
+without a new archive format, table or public function signature.
+
+All 1,502 units pass with all 211 pure files at per-file four-metric 100%.
+All 1,167 platform cases, 45 selected SQL cases, eleven migration regressions,
+38 Planner browser cases, twelve shared-grid cases, sixteen personal export/
+recovery cases, twenty smoke cases and seventeen static/build tasks pass.
+Twelve retained header pairs and 48 final settings captures pass their scoped
+checks. The static graphs include a complete seventeen-task uncached pass and a
+final rerun after the owned archive-target correction. D1301 remains open with its cause unknown.
+See [saved Planner evidence](../plans/migration/evidence/06.3-planner-preferences.md).
+The prior entries retain their historical scope.
+
+## Initial browser Planner in 06.3
+
+The new pure `planner-view.ts` composes complete occurrence projection, running
+balances, whole-forecast groups, search and retained financial display facts.
+Existing category color utilities add validated tile contrast. Platform effects
+install occurrence ownership in browser sessions and coordinate bounded read
+batches without increasing transport limits. Manual refresh and convergence share
+admission; exact-client realtime guards isolate retired connections. Browser
+pages, grid/calendar rendering, date/overlay lifecycles and first-empty navigation
+remain effect/UI responsibilities.
+
+The inventory covers 1,465 handwritten files. All 211 pure TypeScript files meet
+per-file four-metric 100% across 1,485 units. All 1,166 platform integrations,
+32 selected SQL cases, seventeen static/build tasks, 28 component cases and twenty
+mutation/recovery smoke cases pass. Frontend advances to 0.0.113; migration remains 0146. The first smoke attempt's OCI process-start failure remains open as D1248.
+FullCalendar core/React/day-grid/interaction 6.1.22 and Preact 10.12.1 use MIT
+licenses, are pinned in the 1,287-version inventory and ship full notices in the
+existing offline asset. The dated compatibility/advisory review and lazy-chunk/
+precache measurements are in [Planner evidence](../plans/migration/evidence/06.3-planner-browser.md).
+Saved preferences/layout, complete toolbar/deep links and occurrence actions remain
+required; initial retained cells do not establish full screen/action parity.
+
+## Retained occurrence state in 06.3
+
+One new pure module retains strict copied/frozen financial snapshots, enforces
+monotonic complete reads and clears revoked data. Two platform effect owners
+manage read lifecycle and reuse existing financial entry/convergence ownership.
+The inventory covers 1,452 handwritten files; all 210 pure TypeScript files meet
+per-file four-metric 100% across 1,476 units. All 32 selected SQL cases, 1,146
+platform integrations, seventeen static/build tasks and twenty mutation/recovery
+smoke cases pass. Frontend remains 0.0.112 and migration remains 0146. Browser
+composition and retained Planner UI remain required. See
+[state evidence](../plans/migration/evidence/06.3-occurrence-state.md).
+
+## Coherent occurrence reads in 06.3
+
+Two new pure modules validate complete persisted snapshots, project open payments
+through existing financial utilities, and enforce exact paged counts/cursors and
+complete same-revision assembly. Platform owns three concurrent family traversals,
+one coherent restart and cancellation cleanup. Shared migration 0146 provides
+current reader authority and bounded UUID-ordered pages through existing mappers.
+The inventory covers 1,445 handwritten files; all 209 pure TypeScript files meet
+per-file four-metric 100% across 1,471 units. All 100 selected SQL cases, 1,129
+platform integrations, seventeen static/build tasks and twenty mutation/recovery
+smoke cases pass. Both catalogs reproduce. Frontend remains 0.0.112; scoped Planner
+state and retained UI remain required. See
+[read evidence](../plans/migration/evidence/06.3-budget-occurrences.md).
+
+## History-aware occurrence composition in 06.3
+
+One new pure module composes existing open-event calculations with immutable
+history, excluding closed schedule/position keys before current context is used.
+It preserves detached archives without creating future spending. The inventory
+covers 1,436 handwritten files; all 207 pure TypeScript files meet per-file
+four-metric 100% across 1,450 units. All 166 selected SQL cases, 1,107 platform
+integrations, seventeen static tasks and twenty mutation/recovery smoke cases
+pass. Frontend remains 0.0.112 and shared migration remains 0145. Coherent
+feature reads and Planner consumers remain required. See
+[projection evidence](../plans/migration/evidence/06.3-occurrence-projection.md).
+
+## Retained inline schedule review in 06.3
+
+One new pure module binds exact canonical timing targets and combines current
+removal/timing/amount reviews at a coherent scope. Platform owns bounded mixed
+reads and cancellation; the mounted editor owns informational/proposal lifetimes.
+The inline notes use complete typed English/Spanish catalogs. Current aggregate
+recovery is independent of whether the draft can retry. Frontend is 0.0.112 and
+shared migration remains 0145. The inventory covers 1,433 sources; all 206
+pure TypeScript files meet per-file four-metric 100% across 1,436 units.
+All 1,107 platform cases, 251 SQL cases, 40 retained browser cases,
+twenty mutation/recovery smoke cases and seventeen static tasks pass. Fifty new
+browser cases and scoped inline presentation evidence retain their exact passing
+run scope. See [timing editor evidence](../plans/migration/evidence/06.3-schedule-timing-ui.md).
+
+## Reader-authorized schedule overview in 06.3
+
+One new pure module validates complete informational counts and request/result
+correlation. Platform owns the read lifecycle and explicit native refusal; shared
+migration 0145 owns the stable current reader authorization and SQL counts. Both
+raw catalogs and complete grant/resource inventories reproduce. The handwritten
+inventory covers 1,426 files, including 205 pure files with per-file four-metric
+100% across 1,431 units. All 1,103 platform cases, 156 SQL cases, seventeen static
+tasks and twenty mutation/recovery smoke cases pass. No UI behavior changes;
+frontend remains 0.0.111. See
+[overview evidence](../plans/migration/evidence/06.3-schedule-overview.md).
+
+## Retained amount editing and scoped refresh in 06.3
+
+One new pure module assembles exact changed persisted amount reviews. The form
+command accepts one schema-derived review object; the retained editor preserves
+accepted removal revisions and pinned uncertain commands. Migration 0144 changes
+only the ordinary reviewed-flow budget refresh hint, preserving active drafts
+without weakening restore, explicit invalidation or cursor resync. Both catalogs
+reproduce unchanged. Frontend is 0.0.111 and the inventory covers 1,422 sources.
+All 1,427 units pass; all 204 pure files meet per-file four-metric 100%. All 220 SQL
+cases, 1,097 platform integrations, seventeen static tasks, 38 retained browser
+regressions and twenty mutation/recovery smoke cases pass. The 32 new browser cases
+retain their split run scope and corrected touch evidence.
+See [amount editor evidence](../plans/migration/evidence/06.3-schedule-amount-ui.md).
+
+## Reviewed schedule amount operations in 06.3
+
+Shared migration `0143` adds private current amount review and missing historical
+marker repair. Public preflight checks amount and timing eligibility independently
+before cleanup. Core validates coherent reviews and one child version advance;
+existing platform collections and journals preserve exact replay. The inventory
+covers 1,419 handwritten files. All 203 pure files meet per-file four-metric 100%
+across 1,424 units. The final 44 amount cases, 48 timing/51 resolution regressions,
+318 remaining SQL cases, 1,097 platform integrations, seventeen static tasks
+and twenty mutation/recovery smoke cases pass. Both catalogs reproduce. No UI
+change; frontend remains 0.0.110.
+See [amount operation evidence](../plans/migration/evidence/06.3-schedule-amount-operations.md).
+
+## Reviewed schedule timing operations in 06.3
+
+Shared migration `0142` adds private position-aware cleanup and exact complete-save
+reviews. Core validates reviewed proposals and receipt revision/child advances;
+the existing platform flow pipeline owns scoped replay and journal recovery.
+The inventory covers 1,417 handwritten files. All 203 pure files meet four-metric
+100% across 1,422 units. All 48 timing SQL cases, 369 selected SQL regressions,
+1,097 platform integrations, seventeen static tasks and twenty mutation/recovery
+smoke cases pass. Both raw catalogs reproduce. No UI change; frontend remains
+0.0.110. See [timing operation evidence](../plans/migration/evidence/06.3-schedule-timing-operations.md).
+
+## Pre-edit archival ordering in 06.3
+
+Migration `0141` moves reviewed schedule removal before root metadata updates in
+the existing complete-save dispatcher. No public shape, privilege or catalog
+signature changes. The inventory covers 1,415 handwritten files; all 203 pure
+source/report bindings exactly match the earlier verified 1,420-unit coverage
+result. Both catalogs regenerate unchanged. All 144 selected SQL cases, 36 final
+context cases, seventeen static tasks and twelve selected browser cases pass.
+All twenty mutation/recovery smoke cases pass. No UI change; frontend remains
+0.0.110.
+See [archival-order evidence](../plans/migration/evidence/06.3-flow-archive-order.md).
+
+## Current timing-impact review in 06.3
+
+Shared migration `0140` adds a stable authorized timing review and two private
+calendar helpers. Core owns canonical request/response validation, bounded scalar
+cutoff counting and exact proposal correlation; platform owns deadline, admission
+and cancellation. Both catalogs and complete privilege inventories reproduce.
+The handwritten inventory covers 1,414 files; all 203 pure files meet per-file
+four-metric 100% across 1,420 units. All 109 selected SQL cases, 1,097 platform
+cases, seventeen static tasks and twenty mutation/recovery smoke cases pass.
+No stored field, archive, dependency or UI changes; frontend remains 0.0.110.
+See [timing-impact evidence](../plans/migration/evidence/06.3-schedule-timing-impact.md).
+
+## Starting-position classification in 06.3
+
+The existing pure schedule classifier now treats changed starting positions as
+resets before unchanged/extended/cleared end bounds. No source ownership or
+classification changes: the inventory remains 1,410 files and 202 pure files.
+All 1,414 units meet per-file four-metric 100%; seventeen static tasks pass.
+All twenty mutation/recovery smoke cases pass. No schema, adapter, dependency or UI changes;
+frontend remains 0.0.110 and migration remains 0139. See
+[classification evidence](../plans/migration/evidence/06.3-schedule-timing-classification.md).
+
+## Deleted-payment context correction in 06.3
+
+Shared migration `0139` owns one private archival helper reused by schedule,
+flow and non-replacement account deletion. It reads authoritative occurrence,
+schedule and category contracts and stores context through existing history and
+transaction profiles. No new portable field, public command, dependency or UI
+version is introduced. Both raw catalogs and private privilege inventories include
+the helper. The handwritten source inventory covers 1,410 files; all 202 pure
+files retain per-file four-metric 100% across 1,408 units. All 439 SQL cases,
+1,091 platform cases, seventeen static tasks, 112 deletion browser cases and twenty
+mutation/recovery smoke cases pass. D1215/D1219 are resolved without changing the
+immutable snapshot or financial-value expectations. See [correction evidence](../plans/migration/evidence/06.3-deleted-payment-context.md).
+
+## Retained schedule confirmation in 06.3
+
+Core owns the pure persisted-omission and coherent review helper; platform owns
+bounded concurrent impact reads and their cancellation/retry lifecycle. The
+shared flow editor owns staged review and bilingual confirmation through the
+existing modal and mutation contracts. The handwritten inventory covers 1,408
+files; all 202 pure files meet per-file four-metric 100% across 1,408 units.
+All 1,091 platform cases, seventeen static tasks, 90 schedule/editor browser cases,
+sixteen entry/order regressions, 38 session cases, twenty smoke cases and sixty
+retained render pairs pass. No migration, archive format or dependency changes;
+frontend advances to 0.0.110. D1215 effective payment-context preservation remains
+a required backend correction before complete historical acceptance. See
+[confirmation evidence](../plans/migration/evidence/06.3-schedule-delete-ui.md).
+
+## Atomic reviewed schedule removal in 06.3
+
+Existing pure flow schemas and receipt correlation now support an explicit
+removal review within complete flow updates. Shared migration `0138` extends the
+normalizer/dispatcher and adds a private helper; current collection/journal effect
+ownership remains unchanged. Both catalogs, routine inventories and 1,403-file
+source classification include this boundary. All 201 pure files retain per-file
+four-metric 100% across 1,405 units. All 332 selected SQL cases, 1,087 platform
+integrations, seventeen static/build/component tasks and twenty mutation/recovery
+smoke cases pass. No UI, stored field, archive or dependency changes;
+frontend remains 0.0.109. See
+[removal evidence](../plans/migration/evidence/06.3-schedule-removal.md).
+
+## Current schedule deletion impact in 06.3
+
+One new pure module owns the strict schedule-impact schema, aggregate consistency
+and exact request correlation. The platform method uses the existing scoped read
+owner and named RPC mapping; shared migration `0137` adds a stable authorized read
+with explicit grants and hardened search path. Both catalogs and routine inventories
+include it, and the source inventory covers 1,401 files. All 201 pure TypeScript
+files meet per-file four-metric 100% across 1,403 units. All 77 selected SQL cases,
+1,086 platform integrations, seventeen static/build/component tasks and twenty
+mutation/recovery smoke cases pass. No UI, stored field, archive or dependency
+changes; frontend remains 0.0.109. See
+[impact evidence](../plans/migration/evidence/06.3-schedule-deletion-impact.md).
+
+## Retained flow deletion confirmation in 06.3
+
+The new effectful dialog owns a scoped impact review and delegates writes and
+exact uncertain recovery to the existing collection/journal. It uses retained
+components and SASS, explicit product replacement, typed bilingual copy and
+retired drag gestures while dialogs are open. The source inventory contains
+1,397 classified files; all 200 pure files retain four-metric 100% across 1,400
+units. All 42 deletion browser cases and forty visual pairs pass, with full
+platform, static/build/component, Auth and mutation/recovery smoke checks passing.
+The broader 108/112 browser graph and repeated regression failures remain recorded
+under D1207–D1209; these are not a complete passing browser gate. Frontend advances
+to 0.0.109. No migration, archive format or dependency changes. See
+[confirmation evidence](../plans/migration/evidence/06.3-flow-delete-ui.md).
+
+## Atomic flow deletion in 06.3
+
+Existing pure flow schemas, receipt correlation and immutable state now support
+reviewed deletion and scoped tombstones. The current financial collection and
+journal retain their effect ownership, with additional lost-response recovery
+checks. Shared migration `0136` adds a private transactional helper and extends
+the existing normalizer/dispatcher; generated types and both routine inventories
+include it. No new pure module, stored field, archive format or dependency is added.
+The source inventory covers 1,395 classified files. All 200 pure files meet the
+four-metric 100% gate, with 1,400 passing units. All 155 distinct SQL cases, 1,080
+platform integrations, seventeen static/build/component tasks and twenty mutation/
+recovery smoke cases pass. Frontend remains 0.0.108; the retained confirmation is
+next. See [atomic flow deletion evidence](../plans/migration/evidence/06.3-flow-delete.md).
 
 ## Retained flow and schedule form contracts in 06.3
 
@@ -2702,8 +5049,8 @@ icon/icon-button rendering, home card, inline empty/loading states, settings
 card/table-of-contents layout, selection list and standard modal presentation.
 `apps/web/src/components/`, `home/`, `theme/` and the adjacent page/modal SASS
 hold the presentation. Full feature data, search/overflow consumers, custom
-assets and notification consumers retain their phase owners. Home cards run
-in the synthetic fixture until their real data dependencies are implemented.
+assets and notification consumers retain their phase owners. Home cards were initially exercised
+in the synthetic fixture; mounted 06.5 behavior is now recorded in the Home increment above.
 
 `LocaleProvider` and the existing locale session remain the only owners of
 committed preferences. The schema adds optional bounded `fontScale` while old

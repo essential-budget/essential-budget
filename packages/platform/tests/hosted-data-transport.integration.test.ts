@@ -1,5 +1,17 @@
+import { flowAccountOwnerFixture } from "./flow-account-owner-fixture.js";
+import { flowCategoryOwnerFixture } from "./flow-category-owner-fixture.js";
+import { historyDeletionOwnerFixture } from "./history-deletion-owner-fixture.js";
+import { occurrenceMoveFixture } from "./occurrence-move-fixture.js";
+import { occurrenceSaveFixture } from "./occurrence-save-fixture.js";
+import { z } from "zod";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { budgetCommandSchema } from "@essential-budget/core";
+import {
+  budgetCommandSchema,
+  budgetOccurrencesSchema,
+  budgetOccurrencePageSchema,
+  budgetOccurrencePageRequestSchema,
+  type BudgetOccurrencePageRequest,
+} from "@essential-budget/core";
 import { platformError } from "@essential-budget/core/errors";
 import { createAdapterScope } from "../src/adapter-scope.js";
 import { createDataAdapter } from "../src/data-adapter.js";
@@ -58,6 +70,76 @@ const receipt = {
   entities: [],
   deleted: [{ kind: "budget", id, version: 2 }],
 };
+function largeOccurrenceSnapshot() {
+  const syntheticId = (number: number) =>
+    `00000000-0000-4000-8000-${String(number).padStart(12, "0")}`;
+  const records = Array.from({ length: 8000 }, (_, index) => {
+    const scheduleId = syntheticId(10000 + index);
+    return {
+      id: syntheticId(20000 + index),
+      budgetId: id,
+      flowId: null,
+      scheduleId,
+      position: 1,
+      status: "resolved",
+      dueDate: "2026-01-01",
+      payOnDate: "2026-01-01",
+      paidDate: "2026-01-01",
+      name: "Synthetic archived event",
+      description: "Synthetic retained context ".repeat(12),
+      amount: -75,
+      budgetedAmount: 100,
+      accountId: null,
+      categoryId: null,
+      transferToAccountId: null,
+      accountSnapshot: {
+        id: other,
+        name: "Synthetic archived account",
+        type: "checking",
+        iconName: null,
+      },
+      categorySnapshot: {
+        id: syntheticId(3),
+        name: "Synthetic archived category",
+        type: "expense",
+        iconName: null,
+        parent: null,
+        paletteIndex: null,
+      },
+      transferSnapshot: null,
+      scheduleSnapshot: {
+        id: scheduleId,
+        flowId: syntheticId(30000 + index),
+        amount: 100,
+        timing: {
+          kind: "one-time",
+          oneTimeDate: "2026-01-01",
+          startingPosition: 1,
+          endDate: null,
+        },
+      },
+      changeId: null,
+      trackActuals: true,
+      transactionIds: [],
+      createdAt: "2026-01-01T12:00:00.000Z",
+      updatedAt: "2026-01-01T12:00:00.000Z",
+      version: 1,
+    };
+  });
+  const snapshot = budgetOccurrencesSchema.parse({
+    budgetId: id,
+    permission: "view",
+    scopeRevision: 7,
+    accounts: [],
+    categories: [],
+    flows: [],
+    changes: [],
+    openTransactions: [],
+    history: records,
+  });
+
+  return snapshot;
+}
 type Responder = (
   url: string,
   init: RequestInit,
@@ -119,6 +201,132 @@ function harness(...replies: Responder[]) {
 afterEach(() => vi.useRealTimers());
 
 describe("hosted data transport boundary", () => {
+  it.each([false, true])(
+    "sends a account replacement through one scoped RPC, empty=%s",
+    async (empty) => {
+      const { command, receipt } = flowAccountOwnerFixture(empty);
+      const state = harness(json(ready), json(receipt));
+      try {
+        const session = await state.initialize();
+        await expect(
+          state.adapter.mutateFlowAccountReplacement(session, command),
+        ).resolves.toEqual(receipt);
+        expect(state.fetch.mock.calls.map(([url]) => url)).toEqual([
+          origin + "/rest/v1/rpc/fn_session_bootstrap",
+          origin + "/rest/v1/rpc/fn_flow_account_replace",
+        ]);
+        expect(state.fetch.mock.calls[1]![1]).toMatchObject({
+          method: "POST",
+          redirect: "error",
+          credentials: "omit",
+          cache: "no-store",
+          body: JSON.stringify({ request: command }),
+          headers: {
+            apikey: config.publishableKey,
+            Authorization: `Bearer ${accessToken}`,
+          },
+        });
+        expect(state.fetch.mock.calls[1]![1].signal?.aborted).toBe(true);
+        expect(state.credentials).toHaveBeenCalledTimes(2);
+      } finally {
+        state.scope.clear();
+      }
+    },
+  );
+
+  it.each([false, true])(
+    "sends a category replacement through one scoped RPC, empty=%s",
+    async (empty) => {
+      const { command, receipt } = flowCategoryOwnerFixture(empty);
+      const state = harness(json(ready), json(receipt));
+      try {
+        const session = await state.initialize();
+        await expect(
+          state.adapter.mutateFlowCategoryReplacement(session, command),
+        ).resolves.toEqual(receipt);
+        expect(state.fetch.mock.calls.map(([url]) => url)).toEqual([
+          origin + "/rest/v1/rpc/fn_session_bootstrap",
+          origin + "/rest/v1/rpc/fn_flow_category_replace",
+        ]);
+        expect(state.fetch.mock.calls[1]![1]).toMatchObject({
+          method: "POST",
+          redirect: "error",
+          credentials: "omit",
+          cache: "no-store",
+          body: JSON.stringify({ request: command }),
+          headers: {
+            apikey: config.publishableKey,
+            Authorization: `Bearer ${accessToken}`,
+          },
+        });
+        expect(state.fetch.mock.calls[1]![1].signal?.aborted).toBe(true);
+        expect(state.credentials).toHaveBeenCalledTimes(2);
+      } finally {
+        state.scope.clear();
+      }
+    },
+  );
+
+  it("sends an explicit History deletion through one scoped authenticated RPC after bootstrap", async () => {
+    const { command, receipt } = historyDeletionOwnerFixture();
+    const state = harness(json(ready), json(receipt));
+    try {
+      const session = await state.initialize();
+      await expect(
+        state.adapter.mutateHistoryDeletion(session, command),
+      ).resolves.toEqual(receipt);
+      expect(state.fetch.mock.calls.map(([url]) => url)).toEqual([
+        origin + "/rest/v1/rpc/fn_session_bootstrap",
+        origin + "/rest/v1/rpc/fn_history_delete",
+      ]);
+      expect(state.fetch.mock.calls[1]![1]).toMatchObject({
+        method: "POST",
+        redirect: "error",
+        credentials: "omit",
+        cache: "no-store",
+        body: JSON.stringify({ request: command }),
+        headers: {
+          apikey: config.publishableKey,
+          Authorization: `Bearer ${accessToken}`,
+        },
+      });
+      expect(state.fetch.mock.calls[1]![1].signal?.aborted).toBe(true);
+      expect(state.credentials).toHaveBeenCalledTimes(2);
+    } finally {
+      state.scope.clear();
+    }
+  });
+
+  it("sends a Planner move through one scoped authenticated RPC after bootstrap", async () => {
+    const { command, receipt } = occurrenceMoveFixture();
+    const state = harness(json(ready), json(receipt));
+    try {
+      const session = await state.initialize();
+      await expect(
+        state.adapter.mutateOccurrenceMove(session, command),
+      ).resolves.toEqual(receipt);
+      expect(state.fetch.mock.calls.map(([url]) => url)).toEqual([
+        origin + "/rest/v1/rpc/fn_session_bootstrap",
+        origin + "/rest/v1/rpc/fn_occurrence_move",
+      ]);
+      expect(state.fetch.mock.calls[1]![1]).toMatchObject({
+        method: "POST",
+        redirect: "error",
+        credentials: "omit",
+        cache: "no-store",
+        body: JSON.stringify({ request: command }),
+        headers: {
+          apikey: config.publishableKey,
+          Authorization: `Bearer ${accessToken}`,
+        },
+      });
+      expect(state.fetch.mock.calls[1]![1].signal?.aborted).toBe(true);
+      expect(state.credentials).toHaveBeenCalledTimes(2);
+    } finally {
+      state.scope.clear();
+    }
+  });
+
   it("uses selected-user credentials and exact RPC envelopes, returning a committed receipt", async () => {
     const state = harness(json(ready), json(receipt));
     const session = await state.initialize();
@@ -298,6 +506,106 @@ describe("hosted data transport boundary", () => {
       expect(cancelled).toHaveBeenCalledTimes(1);
       expect(stream.locked).toBe(false);
     }
+  });
+
+  it("refuses a valid oversized individual page without relaxing the transport bound", async () => {
+    const record = {
+      ...largeOccurrenceSnapshot().history[0]!,
+      description: "é".repeat(4200000),
+    };
+    let oversizedPageObserved = false;
+    const pageReply: Responder = (url, init) => {
+      if (typeof init.body !== "string")
+        throw new Error("Synthetic page request must be JSON text");
+      const envelope: unknown = JSON.parse(init.body);
+      const { request } = z
+        .strictObject({ request: budgetOccurrencePageRequestSchema })
+        .parse(envelope);
+      const reply = budgetOccurrencePageSchema.parse({
+        budgetId: id,
+        permission: "view",
+        scopeRevision: 7,
+        family: request.family,
+        afterId: null,
+        nextAfterId: null,
+        totalCount: request.family === "history" ? 1 : 0,
+        items: request.family === "history" ? [record] : [],
+      });
+      if (request.family === "history") {
+        expect(
+          new TextEncoder().encode(JSON.stringify(reply)).byteLength,
+        ).toBeGreaterThan(8 * 1024 * 1024);
+        oversizedPageObserved = true;
+      }
+      return json(reply)(url, init);
+    };
+    const state = harness(
+      json(ready),
+      ...Array.from({ length: 6 }, () => pageReply),
+    );
+    const session = await state.initialize();
+    await expect(
+      state.adapter.readBudgetOccurrences(session, { budgetId: id }),
+    ).rejects.toEqual(platformError("retry_later"));
+    expect(oversizedPageObserved).toBe(true);
+    expect(state.fetch).toHaveBeenCalledTimes(7);
+  });
+
+  it("assembles a valid history larger than the transport limit from bounded pages", async () => {
+    const snapshot = largeOccurrenceSnapshot();
+    const requested: BudgetOccurrencePageRequest[] = [];
+    let maximumBytes = 0;
+    const pageReply: Responder = (url, init) => {
+      if (typeof init.body !== "string")
+        throw new Error("Synthetic page request must be JSON text");
+      const envelope: unknown = JSON.parse(init.body);
+      const { request } = z
+        .strictObject({ request: budgetOccurrencePageRequestSchema })
+        .parse(envelope);
+      requested.push(request);
+      const collection = snapshot[request.family];
+      const remaining = collection.filter(
+        (row) => request.afterId === null || row.id > request.afterId,
+      );
+      const items = remaining.slice(0, 100);
+      const reply = {
+        budgetId: snapshot.budgetId,
+        permission: snapshot.permission,
+        scopeRevision: snapshot.scopeRevision,
+        family: request.family,
+        afterId: request.afterId,
+        nextAfterId: remaining.length > items.length ? items.at(-1)!.id : null,
+        totalCount: collection.length,
+        items,
+      };
+      maximumBytes = Math.max(
+        maximumBytes,
+        new TextEncoder().encode(JSON.stringify(reply)).byteLength,
+      );
+      return json(reply)(url, init);
+    };
+    const state = harness(
+      json(ready),
+      ...Array.from({ length: 85 }, () => pageReply),
+    );
+    const session = await state.initialize();
+    await expect(
+      state.adapter.readBudgetOccurrences(session, { budgetId: id }),
+    ).resolves.toEqual(snapshot);
+    expect(requested.filter((row) => row.family === "history")).toHaveLength(
+      80,
+    );
+    expect(requested.filter((row) => row.afterId === null)).toHaveLength(6);
+    expect(
+      requested
+        .filter((row) => row.afterId !== null)
+        .every((row) => row.expectedScopeRevision === 7),
+    ).toBe(true);
+    expect(maximumBytes).toBeLessThan(1024 * 1024);
+    expect(
+      new TextEncoder().encode(JSON.stringify(snapshot)).byteLength,
+    ).toBeGreaterThan(8 * 1024 * 1024);
+    expect(state.fetch).toHaveBeenCalledTimes(86);
   });
 
   it("rejects an oversized outbound envelope before retrieving credentials", async () => {
@@ -665,4 +973,31 @@ describe("same-session prerequisite refresh", () => {
     });
     expect(state.fetch).toHaveBeenCalledTimes(2);
   });
+});
+
+it("routes one atomic occurrence Save through the authenticated hosted RPC envelope", async () => {
+  const { command, receipt } = occurrenceSaveFixture();
+  const state = harness(json(ready), json(receipt));
+  try {
+    const session = await state.initialize();
+    await expect(
+      state.adapter.mutateOccurrenceSave(session, command),
+    ).resolves.toEqual(receipt);
+    expect(state.fetch.mock.calls.map(([url]) => url)).toEqual([
+      origin + "/rest/v1/rpc/fn_session_bootstrap",
+      origin + "/rest/v1/rpc/fn_occurrence_save",
+    ]);
+    expect(state.fetch.mock.calls[1]![1].body).toBe(
+      JSON.stringify({ request: command }),
+    );
+    expect(state.fetch.mock.calls[1]![1]).toMatchObject({
+      method: "POST",
+      redirect: "error",
+      credentials: "omit",
+      cache: "no-store",
+    });
+    expect(state.fetch.mock.calls[1]![1].signal?.aborted).toBe(true);
+  } finally {
+    state.scope.clear();
+  }
 });

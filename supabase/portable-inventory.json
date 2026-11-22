@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "contentVersion": 2,
+  "contentVersion": 3,
   "tables": [
     {
       "schema": "eb_private",
@@ -170,6 +170,20 @@
         "part_count": "int8",
         "completed_rows": "int8",
         "completed_bytes": "int8"
+      }
+    },
+    {
+      "schema": "eb_private",
+      "table": "budget_disposals",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "budget_id": "uuid",
+        "owner_user_id": "uuid",
+        "name": "text",
+        "currency": "text",
+        "version": "int8",
+        "deleted_at": "timestamptz"
       }
     },
     {
@@ -799,16 +813,20 @@
       "scope": "excluded",
       "columns": {
         "id": "uuid",
-        "token_digest": "text",
+        "token_digest": "text?",
         "budget_id": "uuid?",
         "budget_role": "text?",
         "created_by": "uuid",
         "accepted_by": "uuid?",
-        "expires_at": "timestamptz",
+        "expires_at": "timestamptz?",
         "accepted_at": "timestamptz?",
         "revoked_at": "timestamptz?",
         "created_at": "timestamptz",
-        "version": "int8"
+        "version": "int8",
+        "recipient_id": "uuid?",
+        "recipient_email": "text?",
+        "declined_at": "timestamptz?",
+        "invitation_kind": "text"
       },
       "reason": "access-grants"
     },
@@ -1546,7 +1564,7 @@
         "schedule_id": "uuid",
         "position": "int8",
         "state": "text",
-        "history_id": "uuid"
+        "history_id": "uuid?"
       },
       "entity": "schedule-position",
       "key": ["schedule_id", "position"],
@@ -2096,6 +2114,143 @@
         "export_id": "uuid",
         "input_sha256": "text",
         "created_at": "timestamptz"
+      }
+    },
+    {
+      "schema": "public",
+      "table": "invitation_blocks",
+      "scope": "excluded",
+      "reason": "identity-policy",
+      "columns": {
+        "id": "uuid",
+        "owner_user_id": "uuid",
+        "blocked_user_id": "uuid",
+        "reason": "text?",
+        "created_at": "timestamptz",
+        "version": "int8"
+      }
+    },
+    {
+      "schema": "eb_private",
+      "table": "instance_email_settings",
+      "scope": "excluded",
+      "reason": "credentials",
+      "columns": {
+        "instance_id": "uuid",
+        "version": "int8",
+        "configuration": "jsonb?",
+        "vault_id": "uuid?",
+        "updated_at": "timestamptz"
+      }
+    },
+    {
+      "schema": "eb_private",
+      "table": "instance_email_configuration_receipts",
+      "scope": "excluded",
+      "reason": "credentials",
+      "columns": {
+        "actor_id": "uuid",
+        "request_id": "uuid",
+        "instance_id": "uuid",
+        "intent": "jsonb",
+        "input_sha256": "text",
+        "version": "int8",
+        "committed_at": "timestamptz"
+      }
+    },
+    {
+      "schema": "eb_private",
+      "table": "instance_credential_generations",
+      "scope": "excluded",
+      "reason": "identity-policy",
+      "columns": {
+        "user_id": "uuid",
+        "generation": "int8"
+      }
+    },
+    {
+      "schema": "eb_private",
+      "table": "instance_credential_statements",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "transaction_id": "int8",
+        "user_id": "uuid",
+        "prior_generation": "int8",
+        "changes": "int4",
+        "logout_seen": "bool"
+      }
+    },
+    {
+      "schema": "eb_private",
+      "table": "instance_invitation_emails",
+      "scope": "excluded",
+      "reason": "operational-state",
+      "columns": {
+        "actor_id": "uuid",
+        "request_id": "uuid",
+        "invitation_id": "uuid",
+        "instance_id": "uuid",
+        "intent": "jsonb",
+        "input_sha256": "text",
+        "attempt_token": "uuid",
+        "attempted_at": "timestamptz",
+        "state": "text",
+        "completed_at": "timestamptz?"
+      }
+    },
+    {
+      "schema": "eb_private",
+      "table": "instance_invitation_enrollments",
+      "scope": "excluded",
+      "reason": "authentication",
+      "columns": {
+        "request_id": "uuid",
+        "invitation_id": "uuid",
+        "instance_id": "uuid",
+        "user_id": "uuid",
+        "email": "text",
+        "input_sha256": "text",
+        "created_at": "timestamptz"
+      }
+    },
+    {
+      "schema": "eb_private",
+      "table": "instance_member_reset_attempts",
+      "scope": "excluded",
+      "reason": "recovery-material",
+      "columns": {
+        "reset_id": "uuid",
+        "request_id": "uuid",
+        "attempt_token": "uuid",
+        "attempted_at": "timestamptz",
+        "state": "text",
+        "completed_at": "timestamptz?"
+      }
+    },
+    {
+      "schema": "eb_private",
+      "table": "instance_member_resets",
+      "scope": "excluded",
+      "reason": "recovery-material",
+      "columns": {
+        "id": "uuid",
+        "actor_id": "uuid?",
+        "request_id": "uuid",
+        "instance_id": "uuid",
+        "target_user_id": "uuid",
+        "intent": "jsonb",
+        "token_digest": "text",
+        "actor_user_version": "int8?",
+        "actor_membership_version": "int8?",
+        "actor_credential_generation": "int8?",
+        "target_credential_generation": "int8",
+        "issued_at": "timestamptz",
+        "expires_at": "timestamptz",
+        "scope_revision": "int8",
+        "state": "text",
+        "retired_at": "timestamptz?",
+        "authority_kind": "text"
       }
     }
   ]

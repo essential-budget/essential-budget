@@ -120,6 +120,68 @@ describe("stable calendar schedules", () => {
       ),
     ).toThrow("amount_overflow");
   });
+  it("counts long calendar ranges without materializing a projection", () => {
+    const timing = monthly({
+      startDate: "0001-01-01",
+      monthDays: Array.from({ length: 32 }, (_, index) => index + 1),
+    });
+    expect(lastPositionOnOrBefore(timing, "9999-12-31")).toBe(9999 * 12 * 32);
+    expect(classify(timing, { ...timing, endDate: "9999-12-31" })).toEqual({
+      kind: "truncate",
+      cutoff: "9999-12-31",
+      lastKeptPosition: 9999 * 12 * 32,
+    });
+  });
+  it("matches generated cutoffs across partial periods, cadence gaps and both calendar edges", () => {
+    const cases = [
+      monthly({
+        startDate: "2024-01-15",
+        monthDays: [1, 15, 31, 32],
+        intervalEvery: 3,
+        startingPosition: 7,
+      }),
+      monthly({ startDate: "2024-01-31", monthDays: [1], intervalEvery: 3 }),
+      weekly({ startDate: "2026-01-10", weekdays: [2], intervalEvery: 2 }),
+      weekly({
+        startDate: "0001-01-01",
+        weekdays: [1, 2, 7],
+        intervalEvery: 3,
+      }),
+      weekly({ startDate: "9999-12-29", weekdays: [1, 2, 3, 4, 5, 6, 7] }),
+      monthly({ startDate: "9999-01-01", intervalEvery: 10000 }),
+    ];
+    for (const timing of cases) {
+      const year = timing.startDate.slice(0, 4);
+      for (const cutoff of [
+        `${year}-01-01`,
+        `${year}-01-10`,
+        `${year}-01-31`,
+        `${year}-02-01`,
+        `${year}-02-28`,
+        `${year}-04-01`,
+        `${year}-12-31`,
+      ]) {
+        expect(lastPositionOnOrBefore(timing, cutoff)).toBe(
+          timing.startingPosition + dueDates(timing, cutoff).length - 1,
+        );
+      }
+    }
+    const once = {
+      kind: "one-time",
+      oneTimeDate: "2026-01-15",
+      startingPosition: 7,
+      endDate: null,
+    } as const;
+    expect(lastPositionOnOrBefore(once, "2026-01-14")).toBe(6);
+    expect(lastPositionOnOrBefore(once, "2026-01-15")).toBe(7);
+    expect(
+      lastPositionOnOrBefore(
+        monthly({ startingPosition: Number.MAX_SAFE_INTEGER, monthDays: [1] }),
+        "2026-01-01",
+      ),
+    ).toBe(Number.MAX_SAFE_INTEGER);
+    expect(() => lastPositionOnOrBefore(monthly(), "invalid")).toThrow();
+  });
   it("bounds accidental huge projections", () => {
     expect(() =>
       dueDates(
@@ -209,6 +271,70 @@ describe("stable calendar schedules", () => {
 });
 
 describe("position-scoped schedule edits", () => {
+  it.each([
+    [null, null],
+    ["2026-05-01", "2026-05-01"],
+    ["2026-05-01", "2026-06-01"],
+    ["2026-05-01", null],
+    ["2026-05-01", "2026-02-01"],
+  ] as const)(
+    "resets immutable positions when start changes with end %s to %s",
+    (oldEnd, newEnd) => {
+      for (const make of [monthly, weekly]) {
+        for (const [before, after] of [
+          [1, 2],
+          [4, 2],
+        ] as const) {
+          const old = freeze(
+            make({ startingPosition: before, endDate: oldEnd }),
+          );
+          const next = freeze(
+            make({ startingPosition: after, endDate: newEnd }),
+          );
+          expect(classify(old, next)).toEqual({ kind: "reset" });
+        }
+      }
+      const once = freeze({
+        kind: "one-time",
+        oneTimeDate: "2026-01-01",
+        startingPosition: 1,
+        endDate: oldEnd,
+      } as const);
+      expect(
+        classify(once, { ...once, startingPosition: 2, endDate: newEnd }),
+      ).toEqual({ kind: "reset" });
+    },
+  );
+  it("reviews every dependent position when an extended schedule changes its starting position", () => {
+    const old = freeze(
+      schedule({
+        timing: monthly({ endDate: "2026-05-01" }),
+        resolvedPositions: [1, 4],
+        deletedPositions: [2, 5],
+      }),
+    );
+    const changes = freeze([
+      { scheduleId: id(2), position: 1, transactionAmounts: [100] },
+      { scheduleId: id(2), position: 4, transactionAmounts: [-200, 300] },
+      { scheduleId: id(99), position: 4, transactionAmounts: [999] },
+    ]);
+    const result = analyzeScheduleChange(
+      old,
+      monthly({ startingPosition: 2, endDate: "2026-06-01" }),
+      changes,
+    );
+    expect(result).toMatchObject({
+      timing: { kind: "reset" },
+      affectedResolved: [1, 4],
+      affectedDeleted: [2, 5],
+      keptResolved: [],
+      keptDeleted: [],
+      requiresClearing: true,
+      transactionCount: 3,
+      transactionTotal: 600,
+    });
+    expect(result.affectedChanges).toEqual(changes.slice(0, 2));
+  });
   it("distinguishes cadence resets, extensions and truncation", () => {
     expect(classify(monthly(), monthly({ monthDays: [15, 1] }))).toEqual({
       kind: "unchanged",

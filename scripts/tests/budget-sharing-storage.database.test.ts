@@ -77,18 +77,24 @@ describe("persisted budget grouping and versioned recovery", () => {
   it("validates each exact wire shape without accepting a version downgrade or unknown fields", async () => {
     expect(
       await last(`SELECT ${validate(budgetRow, 1)}=${quote(JSON.stringify(budgetRow))}::jsonb,
-      ${validate(currentRow, 2)}=${quote(JSON.stringify(currentRow))}::jsonb;`),
-    ).toBe("t|t");
+      ${validate(currentRow, 2)}=${quote(JSON.stringify(currentRow))}::jsonb,
+      ${validate(currentRow, 3)}=${quote(JSON.stringify(currentRow))}::jsonb;`),
+    ).toBe("t|t|t");
     for (const [row, version] of [
       [currentRow, 1],
       [budgetRow, 2],
       [currentRow, 0],
-      [currentRow, 3],
+      [currentRow, 4],
       [currentRow, null],
       [{ ...currentRow, sharing_mode: null }, 2],
       [{ ...currentRow, sharing_mode: "public" }, 2],
       [{ ...currentRow, sharing_mode: true }, 2],
       [{ ...currentRow, extra: 1 }, 2],
+      [budgetRow, 3],
+      [{ ...currentRow, sharing_mode: null }, 3],
+      [{ ...currentRow, sharing_mode: "public" }, 3],
+      [{ ...currentRow, sharing_mode: true }, 3],
+      [{ ...currentRow, extra: 1 }, 3],
     ] as const)
       expect(await last(`${invalid(validate(row, version))}SELECT true;`)).toBe(
         "t",
@@ -144,7 +150,7 @@ describe("persisted budget grouping and versioned recovery", () => {
       SELECT (SELECT content_version FROM eb_private.backup_snapshots),
         (SELECT payload::jsonb->>'sharing_mode' FROM eb_private.backup_snapshot_rows WHERE entity='budget'),
         (SELECT eb_private.fn_backup_export_context(generation_id)->>'contentVersion' FROM eb_private.backup_snapshots);`),
-    ).toBe("2|shared|2");
+    ).toBe("3|shared|3");
   });
 
   it.each(["anon", "authenticated", "service_role"])(
@@ -217,7 +223,7 @@ describe("upgrade from content version 1", () => {
       expect(
         await database.sql(`SELECT column_default FROM information_schema.columns
         WHERE table_schema='eb_private' AND table_name='backup_snapshots' AND column_name='content_version'`),
-      ).toBe("2");
+      ).toBe("3");
     } finally {
       await database.dispose();
     }

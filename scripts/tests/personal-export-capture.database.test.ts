@@ -44,6 +44,16 @@ describe("immutable personal export capture and bounded current-user access", ()
   });
   const last = (sql: string) => runRestoreControl(database, sql);
 
+  it("excludes live private block relationships from an actual personal capture", async () => {
+    expect(
+      await last(`${seed}INSERT INTO public.invitation_blocks(id,owner_user_id,blocked_user_id,reason)
+        VALUES('${id(51901)}','${id(1)}','${id(2)}','manual');${capture}
+        SELECT ${call("context")}->>'rowCount',
+          (SELECT count(*) FROM eb_private.personal_export_rows WHERE export_id=${target} AND (entity='invitation-block' OR payload LIKE '%${id(51901)}%')),
+          (SELECT count(*) FROM public.invitation_blocks WHERE id='${id(51901)}');`),
+    ).toBe("13|0|1");
+  });
+
   it("atomically captures all personal rows and image holds without changing live settings or data", async () => {
     expect(await last(`${seed}${capture}${counts}`)).toBe("1|13|1|1");
     expect(

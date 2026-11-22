@@ -37,6 +37,19 @@ export function matchesFlowReceipt(
   )
     return false;
   const requested = command.data;
+  if (requested.command === "flow.delete") {
+    const removed = result.data.deleted[0];
+    return (
+      removed !== undefined &&
+      requested.expectedVersion < Number.MAX_SAFE_INTEGER &&
+      requested.expectedScopeRevision < Number.MAX_SAFE_INTEGER &&
+      removed.budgetId === requested.budgetId &&
+      removed.id === requested.flowId &&
+      removed.version === requested.expectedVersion + 1 &&
+      result.data.scopeRevision === requested.expectedScopeRevision + 1
+    );
+  }
+  if (result.data.deleted.length !== 0) return false;
   if (requested.command === "flow.reorder") {
     return (
       result.data.entities.length === requested.order.length &&
@@ -63,6 +76,36 @@ export function matchesFlowReceipt(
     entity.version !== requested.expectedVersion + 1
   )
     return false;
+  if (
+    requested.command === "flow.update" &&
+    requested.scheduleRemovals !== undefined &&
+    (requested.scheduleRemovals.expectedScopeRevision ===
+      Number.MAX_SAFE_INTEGER ||
+      result.data.scopeRevision !==
+        requested.scheduleRemovals.expectedScopeRevision + 1)
+  )
+    return false;
+  if (requested.command === "flow.update") {
+    for (const review of [
+      requested.scheduleTimings,
+      requested.scheduleAmounts,
+    ]) {
+      if (
+        review !== undefined &&
+        (review.expectedScopeRevision === Number.MAX_SAFE_INTEGER ||
+          result.data.scopeRevision !== review.expectedScopeRevision + 1 ||
+          !review.schedules.every(
+            (entry) =>
+              entry.expectedVersion < Number.MAX_SAFE_INTEGER &&
+              entity.schedules.find(
+                (schedule) => schedule.id === entry.scheduleId,
+              )?.version ===
+                entry.expectedVersion + 1,
+          ))
+      )
+        return false;
+    }
+  }
   const fields =
     requested.command === "flow.create" ? requested.input : requested.patch;
   const { schedules, ...metadata } = fields;

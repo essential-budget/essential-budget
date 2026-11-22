@@ -1,5 +1,752 @@
 # Open defects
 
+## D2030: Chromium can redeliver one claimed upload after a connection reset
+
+The actual loopback multipart graph passes seven cases but fails the exact single-delivery
+regression in Chromium: after the server reads the complete POST and closes the connection
+without response headers, it receives three uploads. The application has one remote claim
+and issues one fetch; reload recovers the marker rather than initiating another upload.
+Preserve `browser-third.log`, the original suite and trace under
+`.local/provisioning-function-upload/`. Keep the exact one-delivery assertion failing until
+a supported idempotent provider operation or a proven transport boundary resolves it.
+A database claim alone cannot fence retransmissions inside a browser network stack.
+The instrumented repeat records one initial application dispatch, three initial deliveries,
+zero resumed application dispatches, three final deliveries and one remote claim write.
+`browser-diagnostic.log`, its trace attachment and `delivery-observations.json` preserve the
+measurements. The same exact one-delivery assertion remains enabled and failing.
+
+The current Chromium network implementation can resend a request on a reused connection
+before receiving a response, without checking the method in `ShouldResendRequest`. See the
+[network transaction implementation](https://chromium.googlesource.com/chromium/src/+/HEAD/net/http/http_network_transaction.cc).
+This explains a plausible mechanism, not measured hosted behavior. Provider recovery and
+exactly-once delivery remain unaccepted. Continue independent provisioning work without
+weakening the regression, treating an expected failure as passing, or introducing an application
+server. Add direct application-dispatch counts and server-delivery counts to the regression
+evidence and preserve both the failing original and any later resolution.
+
+## D1989: Existing email component cannot reopen a form immediately after the first send
+
+Found in the mode refresh-copy full component rerun. All 25 sharing controls and 306 total cases pass; one existing email control cannot find its new dialog immediately after the first successful send closes the prior dialog. The rendered original result is accepted and the email action remains present. The cause is unconfirmed. Preserve `components-refresh-first.log` and `email-components-first.tsx` under `.local/budget-sharing-mode-composition/`. The previous full 306-case graph passed before adding the mode refresh-copy control; no email implementation or test changed. Repeat the unchanged full component graph alone, retaining the original failure and deadlines. Investigate any outstanding busy/close lifetime when the authorized guided-email work reaches that panel; do not infer a fix from nonreproduction.
+
+D1989 follow-up: The unchanged full component graph passes all 307 cases across 37 files when repeated alone (12.67 seconds). The original cause remains unconfirmed; retain this candidate for guided-email UI work. Evidence: `components-final.log`.
+
+D1989 guided-settings follow-up: the original immediate-reopen control remains unchanged and passes
+in the focused and both full component runs (321 and 322 cases). The new D2003 settings-only refresh
+unmount is causally reproduced and fixed, but does not prove the older email failure's cause. Retain
+D1989 and its original source/log; no speculative email lifecycle change was made.
+
+## D1971: Personal export cancellation control observes a remaining timer after a timed-out case
+
+Found during the recovery/PWA lifecycle full platform run on 2026-11-16. The native-append
+cancellation control in `portable-personal-export.integration.test.ts` observes one timer instead
+of zero after awaiting cancellation. Its earlier descriptor-page case times out in the same run;
+report archive and workbook cases also time out while component and native browser suites are active.
+The exact source is unchanged in this slice. Preserve `platform-full.log` under
+`.local/recovery-pwa-lifecycle/`, including 3,694 passes and four failures. Run the unchanged full
+platform graph alone to distinguish reproducibility. Do not claim load is the exclusive cause or
+change timer assertions/deadlines. Revisit isolation/cleanup if this recurs; no unrelated source fix
+is authorized by this recovery lifecycle slice.
+
+The unchanged full platform suite passes all 3,698 cases/221 files when run alone. Keep this
+candidate open because a passing rerun does not establish the cause or prove cleanup under the
+original timing. The first failure is retained; no assertion, deadline or unrelated source changed.
+
+## D1935: Combined artifact graph cannot load the web documentation plugin from desktop
+
+Found 2026-11-16 when the reset handler verification invokes `check:hygiene-artifacts`. Its desktop
+build dependency fails with `ERR_MODULE_NOT_FOUND` for the portable location
+`apps/web/dependency-documentation.js` imported by the shared Vite configuration. The TypeScript
+source exists and the website build passes. Preserve `.local/instance-member-reset-handler/artifacts.log`.
+No desktop or web plugin source changes in this slice. Revisit the desktop configuration loader and
+module resolution when desktop work resumes; do not claim the combined artifact gate passed.
+Continue the authorized website/PWA track using its existing `check:web-artifacts` gate. The failure
+is recorded without changing unrelated desktop code or lowering checks.
+
+## D1914: Concurrent full platform graph times out in five existing archive/report cases
+
+Found 2026-11-16 during durable reset issuance journal verification. The full platform graph runs
+alongside full unit coverage and components: 3,248 pass and five existing cases exceed unchanged
+five-second deadlines. Failures are report-workbook consumed-loan/disposal cleanup, personal export
+full/partial descriptor recovery, 16,777,217-byte report archive round trip, 257-part budget export
+and portable recovery projection/cleanup precedence. No source in those features changes here.
+Preserve `.local/instance-member-reset-issue-journal/platform-full.log` with all original assertions.
+Run the unchanged graph separately and retain uncertainty if it passes; simultaneous test load is
+observed context, not an established exclusive cause. Do not enlarge deadlines or weaken fixtures.
+
+The separate unchanged full platform graph passes all 3,253 cases/208 files. Original failures remain
+preserved and their exclusive cause is unconfirmed. Subsequent heavy graphs run sequentially.
+
+The 2026-11-16 recovery/PWA lifecycle run repeats three unchanged timeout failures (report workbook,
+personal descriptor recovery and large report archive) while full components and native browsers are
+also running. Preserve `.local/recovery-pwa-lifecycle/platform-full.log`. D1971 separately records the
+remaining-timer assertion in that run. Repeat the full platform suite with no other active test graph;
+keep all assertions and deadlines. The isolated unchanged graph passes all 3,698 cases/221 files;
+retain the original failures and uncertainty about their exclusive cause.
+
+## D1913: Concurrent coverage graph times out in two existing exhaustive report tests
+
+Found 2026-11-16 during durable reset issuance journal verification. Full unit coverage runs alongside
+platform integration and components: 4,831 pass and two existing tests exceed unchanged five-second
+deadlines. The failures are the ten-year report occurrence identity/financial-total test and the
+exhaustive Sankey level/detail finite-coordinate/original-amount test. No source in either feature
+changes here. Preserve `.local/instance-member-reset-issue-journal/coverage.log` with original timings
+and assertions. Repeat the unchanged coverage graph separately, without raising deadlines or dropping
+cases. A later pass alone does not establish the cause or erase the original failure.
+
+The separate unchanged full coverage graph passes all 4,833 units and all 341 pure sources at per-file
+four-metric 100%. The original timeouts remain preserved and their exclusive cause is unconfirmed.
+
+## D1911: Existing invitation-email component fails to reopen its prepared form
+
+Found 2026-11-16 during the reset-grant transport dependency's shared component graph. Of 263 cases,
+262 pass; the existing prepared-form cancellation case cannot find the Send invitation email dialog
+after its next click. No invitation UI or fixture changes belong to this dependency. Preserve
+`.local/instance-member-reset-platform/static-components.log` with the original assertion and timing.
+Repeat the unchanged component suite separately and retain this finding if it does not reproduce;
+a later pass alone does not establish the cause. Do not alter unrelated UI or relax the assertion.
+
+The separate unchanged suite passes all 263 component cases. The original failed reopening assertion
+remains preserved; no UI or fixture source changed and the cause remains unconfirmed.
+
+## D1909: Refresh holds a session row before the shared Auth statement lock
+
+Found 2026-11-16 in the bound local Auth `--race refresh` control. Refresh pauses at its audit insert
+while retaining the current session row lock. Reset holds the shared identity lock and waits to delete
+that session. Releasing refresh yields HTTP 500 for reset and HTTP 200 for refresh; the reset original
+remains unconsumed and the old password and refreshed session still work. The unconditional successful
+reset expectation fails. This does not reproduce access after a committed reset: reset rolled back.
+
+Preserve `.local/instance-member-reset-auth/refresh-race-control.log`, `concurrency-original.py` and
+the safe outcome under `.local/instance-member-reset-auth-runtime/`. Owned resources are verified
+removed. Establish the deadlock/rollback cause independently, preserve this failed expectation and
+define the production original-attempt refusal path without treating every transport failure as a
+definitive refusal. The existing statement locks do not establish lock order for Auth's prior SELECT
+FOR UPDATE. This local control is not a managed result.
+
+The separately reviewed replay records one database deadlock with the same HTTP results and
+unconsumed original. Preserve `refresh-reviewed-control.log` and its safe per-run receipt. The
+[return checkpoint](../plans/migration/evidence/07.1-instance-member-reset-concurrency.md)
+requires original-attempt rollback/refusal handling before reset exposure; the initial failed
+successful-reset assertion remains preserved.
+
+The [durable original-refusal comparison](../plans/migration/evidence/07.1-instance-member-reset-refusal.md)
+now proves both terminal orders under the shared identity lock and repeats the refresh rollback on
+stable and candidate runtimes. Explicit refusal mode fences the rolled-back original; the original
+successful-reset expectation still fails and is preserved. This establishes a local terminal-outcome
+protocol, not elimination of the deadlock or product integration. D1909 remains open for those steps.
+
+The [full-schema actual Auth matrix](../plans/migration/evidence/07.1-instance-member-reset-product-races.md)
+now verifies this boundary with real application grants and migration 0198 on the pinned candidate.
+Refresh still deadlocks and rolls back the reset; the separate private refusal transaction then fences
+the original. The deadlock is not claimed fixed. Public handler finalization and deployed-runtime
+validation remain open.
+
+The [protected handler](../plans/migration/evidence/07.1-instance-member-reset-handler.md) now
+checks the exact exercised runtime before reservation, limits Auth to one dispatch and finalizes
+through the service-only SQL refusal boundary. Unsupported versions receive an explicit unavailable
+result. Supported deployed-runtime validation remains pending; earlier failed controls remain retained.
+
+## D1908: Sign-in credential re-encryption can restore an old password after a reset
+
+Found 2026-11-16 in the bound local Auth `--race re-encryption` control. A second instance of the
+same pinned Auth image enables database encryption with a transient synthetic key. Its old-password
+sign-in pauses before the credential statement lock during re-encryption. The guarded reset then
+commits HTTP 200, consumes its original and removes all sessions. Releasing sign-in returns 200,
+leaves one session and replaces the reset credential: fresh reset-password sign-in fails with 400,
+while the old password succeeds with 200.
+
+The safety expectation fails. Preserve `.local/instance-member-reset-auth/re-encryption-race-control.log`,
+`concurrency-original.py` and the safe per-run outcomes under `.local/instance-member-reset-auth-runtime/`.
+Owned resources are verified removed. No encryption key, credential or raw HTTP body is retained.
+This is local evidence for the pinned runtime, not managed-service evidence. Upstream Auth change
+[2906](https://github.com/supabase/auth/pull/2906) adds conditional re-encryption and was merged on
+2026-11-06; its merge alone does not establish a released runtime, managed deployment or passing
+application control. Do not block all maintenance writes or relax the reset safety contract as a fix.
+
+A separately pinned v2.198.0-rc.42 comparison passes the unchanged re-encryption expectation:
+delayed sign-in is refused, the reset password works and the old password fails. Preserve
+`candidate-re-encryption-control.log`. This does not close product integration or managed-runtime
+verification. The [return checkpoint](../plans/migration/evidence/07.1-instance-member-reset-concurrency.md)
+records the candidate source/image binding and remaining requirements.
+
+The [full-schema actual Auth matrix](../plans/migration/evidence/07.1-instance-member-reset-product-races.md)
+now verifies this boundary with real application grants and migration 0198 on the pinned candidate.
+Both audit configurations reject delayed old-credential maintenance while allowing a fresh valid
+credential rewrite. Protected handler exposure and supported deployed-runtime validation remain open.
+
+The [protected handler](../plans/migration/evidence/07.1-instance-member-reset-handler.md) now
+checks the exact exercised runtime before reservation, limits Auth to one dispatch and finalizes
+through the service-only SQL refusal boundary. Unsupported versions receive an explicit unavailable
+result. Supported deployed-runtime validation remains pending; earlier failed controls remain retained.
+
+## D1907: An authenticated self-update can overwrite a reset after its session is retired
+
+Found 2026-11-16 in the bound local Auth `--race self-update` control. The request pauses before
+its credential statement lock, after Auth accepted the current session and prepared the password.
+A guarded reset commits HTTP 200, consumes its original and removes all sessions. Resuming the
+self-update also returns HTTP 200; the reset password then fails with 400 while the delayed password
+signs in with 200. Shared credential/session statement locks do not prevent this stale write.
+
+The safety expectation fails without weakening assertions. The safe outcome and verified owned
+resource cleanup are under `.local/instance-member-reset-auth-runtime/`; preserve the original runner
+and `.local/instance-member-reset-auth/self-update-race-control.log`. This is synthetic local runtime
+evidence, not managed validation or a deployed reset endpoint. The final credential fence must
+establish live self-update authority at commit as well as reset-grant authority.
+
+The [statement/session comparison](../plans/migration/evidence/07.1-instance-member-reset-self-update.md)
+now passes both transaction orders with database auditing enabled and disabled. A delayed self update
+is refused after reset, while a committed self change invalidates the prepared reset. Ordinary self
+changes and conditional credential maintenance still pass. The original unsafe control remains
+preserved. Product integration and supported-runtime validation remain open; the diagnostic alone
+does not close this defect.
+
+The [full-schema actual Auth matrix](../plans/migration/evidence/07.1-instance-member-reset-product-races.md)
+now verifies this boundary with real application grants and migration 0198 on the pinned candidate.
+Both self-update/reset orders pass with auditing on and off. Protected handler exposure and supported
+deployed-runtime validation remain open.
+
+The [protected handler](../plans/migration/evidence/07.1-instance-member-reset-handler.md) now
+checks the exact exercised runtime before reservation, limits Auth to one dispatch and finalizes
+through the service-only SQL refusal boundary. Unsupported versions receive an explicit unavailable
+result. Supported deployed-runtime validation remains pending; earlier failed controls remain retained.
+
+## D1906: A preverified Auth sign-in can create and refresh a session after guarded reset
+
+Found 2026-11-16 in the digest-bound local Auth concurrency control. A password sign-in is paused at
+its login audit insertion after password verification and before session creation. A guarded reset
+then commits HTTP 200 and removes every current session. Releasing the paused request returns HTTP
+200, creates one surviving session and permits refresh with HTTP 200; a fresh attempt with the old
+password returns 400. Shared statement locks precede both credential writes and session writes in
+this control. The expected refusal assertion fails, and owned containers/network are verified absent.
+
+Preserve `.local/instance-member-reset-auth/signin-race-probe.py`, `signin-race-control.log` and the safe
+per-run outcome under `.local/instance-member-reset-auth-races-runtime/`. This is actual local evidence
+against relying only on password transaction fencing plus session deletion. It is not a managed
+deployment result, and no new product reset endpoint is mounted. Bind token creation/refresh to the
+credential generation originally verified, and exercise self-update and re-encryption races before
+exposing reset controls. Do not weaken the failed refusal expectation or count the control as safety
+acceptance.
+
+The published runner reproduces this finding with `--race sign-in`; preserve
+`sign-in-reviewed-control.log`. The candidate locks credentials before this audit barrier and
+requires a new pre-lock control. Candidate sign-in acceptance remains unverified. See the
+[return checkpoint](../plans/migration/evidence/07.1-instance-member-reset-concurrency.md).
+
+The subsequent [pre-lock sign-in comparison](../plans/migration/evidence/07.1-instance-member-reset-sign-in.md)
+passes 21 checks on the pinned candidate: reset commits, the hook continues once, delayed sign-in is
+400, no session survives, the replacement password works and the old password fails. The same hook
+on stable still produces a working late session and exits 1. Preserve both safe outcomes under
+`.local/instance-member-reset-auth-signin/`. D1906 remains open for product integration and supported
+deployed-runtime verification; neither the diagnostic hook nor a candidate pin is a product fix.
+
+The [full-schema actual Auth matrix](../plans/migration/evidence/07.1-instance-member-reset-product-races.md)
+now verifies this boundary with real application grants and migration 0198 on the pinned candidate.
+The hook continues normally, the delayed sign-in is refused and all prior sessions are retired with
+auditing on and off. Protected handler exposure and supported deployed-runtime validation remain open.
+
+The [protected handler](../plans/migration/evidence/07.1-instance-member-reset-handler.md) now
+checks the exact exercised runtime before reservation, limits Auth to one dispatch and finalizes
+through the service-only SQL refusal boundary. Unsupported versions receive an explicit unavailable
+result. Supported deployed-runtime validation remains pending; earlier failed controls remain retained.
+
+## D1903: Existing English member-promotion component retains its dialog at the assertion deadline
+
+Found 2026-11-16 while the unchanged component/build graph overlapped full coverage. Of 263 cases,
+262 pass; the English exact-member-promotion case still finds its dialog at the dismissal assertion.
+No UI, modal source or component fixture changes belong to the credential-generation dependency.
+Preserve `.local/instance-credential-generations/static-components.log`. Repeat unchanged after the
+other graph completes, retaining the original deadline and assertions. Workload overlap is observed;
+the application cause is not established, and a later pass alone is not a causal fix.
+
+The separate unchanged graph passes all 263 components and eleven static/build tasks. Preserve the
+original failure; no UI or fixture change was made and no application cause is established.
+
+## D1902: Three unchanged unit cases exceed their deadlines during overlapping verification graphs
+
+Found 2026-11-16 while full coverage overlapped the component/build graph. Of 4,794 cases, 4,791 pass;
+the exhaustive Sankey level/detail case, ten-year report-occurrence case and portable restore-chunk
+case exceed their existing five-second deadlines. No measured pure source or those fixtures changed.
+Preserve `.local/instance-credential-generations/coverage.log`. Run the original full coverage graph
+separately without altering code, deadlines, input sizes or assertions. Concurrent workload is an
+observed condition, not a proven exclusive cause. Preserve this finding if it does not reproduce.
+
+The separate unchanged full graph passes all 4,794 units and all 339 pure files at per-file 100%
+statements, branches, functions and lines. No deadline or assertion changes. Preserve the original
+timeouts; nonreproduction does not establish their exclusive cause.
+
+## D1891: Role-loss browser test opens the menu before restored group readiness
+
+Found 2026-11-15 after 23 regression journeys pass. The Chromium role-loss case
+confirms the held provider result, restores administrator membership and reloads,
+then times out finding Group invitations in the menu. The trace clicks Menu about
+164 milliseconds after reload begins; the final screenshot has no menu. Unlike
+initial setup, this second navigation waits only for a header button, not the
+loaded budget. Preserve browser-rest-visible.log, trace, screenshot and original
+specification. The application cause is unconfirmed. Add the existing loaded-budget
+readiness assertion before the single menu click, retaining role-loss, committed
+result, original-only read assertions and the unchanged 45-second deadline. The
+remaining 28 regression cases were not run; the separate four email focus cases pass.
+
+With the loaded-budget assertion before the single click, both engines pass the exact
+role-loss/recovery journey within the original deadline. All 56 distinct PWA cases pass
+in the final focused and remaining graphs. This improves fixture readiness; it does
+not establish the original application cause. Keep this finding and original trace.
+
+## D1889: Component email form does not reopen immediately after successful send
+
+Found 2026-11-15 in the reviewed static graph. All but one of 263 component cases
+pass; the authority-loss test finds no dialog after its second Send invitation
+email click. Its captured DOM shows an accepted receipt and the invitation send
+control. The original focused and full component runs passed. Preserve the
+unchanged component source and static-browser-reviewed.log. The original cause is
+unconfirmed. Repeat the exact case unchanged before altering runtime or fixture;
+retain deadlines and distinguish nonreproduction from a causal fix. Browser stages
+following this failed static graph have not executed.
+
+Three isolated repetitions of the exact authority-loss case pass with unchanged
+source, fixture, assertions and deadline. The cause remains unconfirmed; no runtime
+fix is claimed. Preserve all three component-reopen-control logs and the original
+full-run failure. The following complete static graph passes all seventeen tasks and all 263 components. The original application cause remains unconfirmed; this finding stays open.
+
+## D1856: Legacy browser Auth regressions fail against the committed Home UI
+
+The current branch and a clean isolated checkout of committed base `57f94b63` each pass five of ten
+unchanged browser-auth cases and fail the identical five. Four failures stop at legacy Home budget
+labels with currency suffixes; the repeated-cursor case finds multiple retry controls because its
+fixture does not supply the newer Home reads. No new join source is present in the baseline
+checkout. Preserve both logs, error contexts, exact failure comparison and clean/offline baseline
+evidence under `.local/instance-admission-ui/`. This predates the mounted join dependency. Leave the
+unrelated legacy fixture migration open; do not alter Home behavior or silently claim a passing
+suite. Add current disposable-SQL coverage for the touched connection, reload and cross-tab sign-out
+path.
+
+## D1833: Stored hosted Management API credential is rejected before admission validation
+
+The explicit managed admission attempt stops on the initial authorized-project
+read with HTTP 401. No project creation or service mutation runs, and the private
+controller records cleanup complete with no resource created. The credential's
+expiry or other rejection cause is not established. A read-only CLI fallback finds
+no stored access token. Preserve the sanitized failed attempt and private ledger
+under `.local/instance-invitation-admission/`. A secure credential refresh is
+requested; do not put credentials into chat, arguments or project artifacts.
+Managed custom-ID creation, exact-ID readback, deployed admission and uncertain
+response scenarios remain pending. Continue independent local website/PWA work;
+local substitutes do not establish managed Auth acceptance.
+
+## D1822: Existing budget invitation write owner retains caller-owned effect references
+
+Found 2026-11-15 while inspecting the existing budget invitation write owner as a
+behavioral reference for scoped instance commands. The unchanged
+`packages/platform/src/budget-invitation-write-session.ts` later reads mutation
+methods through `input.data`, invokes journal methods through retained objects,
+and removes its parent listener through `input.lifetime`. Replacing those
+caller-owned references or methods after construction could redirect work or
+listener cleanup. This is a source-review candidate, not a reproduced failure
+or an established unauthorized write. Preserve the unchanged reference under
+`.local/instance-invitation-state/`; investigate captured ports and parent
+lifetime under a separately scoped fix. Do not change this existing owner or
+treat the candidate as a website/PWA blocker in the current dependency.
+
+## D1749: WebKit invitation confirmation click produced no response request
+
+The offline-corrected browser graph passed eleven cases and failed the Spanish WebKit acceptance journey because its dialog remained after a completed Confirm click. Trace inspection shows no response RPC, so no committed write or dismissal failure is established. Earlier captures forced finite animation completion. Preserve the exact scenario, trace and captures. Wait for actual modal presentation before capture/actions, retain the original click and deadline, and investigate with an isolated repetition. Do not claim a proven application cause from a passing repeat.
+
+Follow-up, 2026-11-14: Three isolated presentation-aware WebKit repetitions and the complete twelve-case browser graph pass after capture waits for the actual presentation event. No click is retried and no deadline is enlarged. This does not establish the original application cause or a runtime fix. D1750 is separately reproduced by two source controls and corrected; the no-RPC trace does not connect the two findings. Preserve this candidate and its trace under `.local/invitation-recipient-ui/`; do not silently classify nonreproduction as a fix.
+
+## D1736: private block owner rereads caller-owned effect options
+
+Found 2026-11-14 during source review for actual sharing-session composition.
+`packages/platform/src/invitation-block-mutation-session.ts` captures detached context,
+but recovery, persistence and cleanup later access `input.journal` again. Replacing that
+caller-owned property or its methods after construction could redirect an existing owner's
+recovery or cleanup to different durable intent. The source also retains caller-owned data
+and parent-lifetime options rather than the captured-method pattern used by the newer
+recipient response owner. This is an unchanged boundary candidate, not a reproduced failure
+or an established unauthorized database write. Preserve the original source under
+`.local/invitation-response-bulk/`; investigate captured effect ports and lifetime with
+mutation/reentrancy tests under a separately scoped fix. Do not change this owner as part
+of bulk responses or treat the candidate as a website/PWA blocker.
+
+## D1672: WebKit recovery does not reopen its dialog after a lost receipt
+
+The third encrypted recovery graph has seven passes and one WebKit English timeout.
+Unlike D1671, verification and submission complete, the uncertain restore survives
+reload, and the test clicks Restore Backups in Main Menu. The trace records a
+completed click followed by a nineteen-second wait for Check restore 1, with no
+restore dialog mounted in its last snapshot. The application cause is unconfirmed.
+Preserve `browser-recovery-third.log`, the unchanged source and all traces under
+`.local/timezone-ui/`. Repeat this exact path in isolation without increasing bounds
+or retrying the click inside the test. Keep the original failure and distinguish
+nonreproduction from a runtime fix; do not change unrelated menu behavior without
+a confirmed causal finding.
+
+## D1605: Existing mutation smoke stalls during budget bootstrap
+
+The first grouped-contract smoke run passes nineteen cases but the budget-access
+revocation case times out before reaching its revocation assertions. The Budgets
+grid is absent and the captured page remains in Loading with retry controls. Its
+unchanged 45-second test is reported as 16.9 minutes; the complete graph takes
+18m30.61s. Preserve `smoke-first.log` and the original failure context under
+`.local/occurrence-batch/smoke/`. No new grouped command is exposed to this UI.
+The duration alone does not establish host suspension or an application cause.
+The final traced repeat passes all twenty cases without changing runtime, deadlines
+or assertions. Normalized power records align sleep transitions with the earlier
+stalls. The system-sleep guard is limited to the test command. Keep the original
+failures and precise application-cause uncertainty; this is not a runtime fix.
+
+D1605 follow-up (2026-11-14): The traced second graph also fails, with eighteen
+passing cases and two timeouts (48m22.822s graph, 31.4-minute browser run). The
+silent-loss case spans a 13.9-minute trace gap; the subsequent revocation case
+spans 16.5 minutes after its fixture is recreated by the failed worker. Normalized
+power events align Sleep/DarkWake intervals with both delays. An idle-only guard
+did not prevent those transitions. Preserve both traces and normalized power
+events; no application fix or passing rerun is claimed. Repeat with a temporary
+process-scoped system-sleep guard and unchanged assertions/deadlines.
+
+## D1531: Retained workbook dependency allows a UUID version with a known advisory
+
+Verification update (2026-11-13): UUID 11.1.1 is pinned in the workspace,
+with no exact-version advisory returned and no change to the eight baseline
+project audit findings. Both engines pass actual workbook generation/recovery.
+The published browser source map still contains older UUID methods separately
+from that lock resolution. No report path invokes the affected APIs; keep this
+bundled-code concern open rather than claiming that the override patches it.
+
+The isolated ExcelJS 4.4.0 dependency review finds UUID 8.x under its allowed
+range, with GHSA-w5hq-g745-h8pq. The advisory affects caller-provided output
+buffers in v3/v5/v6; source inspection finds only a v4 call in conditional-format
+serialization, outside the planned report writer. Preserve the original and
+patched isolated audits under `.local/report-xlsx/`. Test the compatible patched
+11.1.1 resolution, verify the complete project audit and frozen lock, and assess
+the prebundled browser code separately. A lock override does not rewrite that
+published browser bundle or establish that every bundled API is patched.
+
+## D1528: Browser delivery acknowledgment rereads a mutable caller offer
+
+Source review during report delivery finds that
+`packages/platform/src/browser-archive-delivery.ts` captures its registration
+message before waiting for the current Worker, but validates the later reply
+against the original `value` argument. Mutating that object's identifier or
+making it malformed while registration is pending can invalidate an otherwise
+valid acknowledgment. The service-side profile capture is separate and covered
+by a mutation regression in this slice. No unauthorized disclosure is established.
+This is an unchanged client-boundary candidate, not a reproduced browser failure;
+investigate and capture the acknowledgment input under a separate authorized fix.
+
+## D1518: WebKit Spanish update prompt remains after postponement in a broad run
+
+During the mounted Sankey report/offline run, the unchanged Spanish PWA update
+case finds the translated reload prompt, clicks Más tarde, then still finds one
+reload button after its existing five-second assertion deadline. Preserve
+`.local/report-sankey-ui/browser-final-results/` and `browser-final.log`.
+Chromium's same case and WebKit's preceding native update cases pass. The report
+slice does not change update-dismissal ownership. No unique cause is established;
+retain an unchanged focused replay and investigate separately if reproducible.
+Do not alter update behavior or a timeout to make the report gate pass.
+
+Follow-up (2026-11-13): The unchanged focused replay again passes Chromium and
+fails WebKit at the same post-dismissal count. Preserve `browser-followup.log`
+and its result directory. This is now reproduced in broad and focused runs;
+update-dismissal ownership remains a separate open investigation.
+
+## D1511: Standalone coverage encounters worker startup and unrelated case timeouts
+
+Found 2026-11-13 during Sankey drawing verification. The first standalone full
+coverage run reports **2,676 passes and three failed cases across 246 reported
+files**, plus **three worker startup errors**, in **309.89s**. One failure is a
+separate new drawing-width assertion corrected within the slice. The unchanged
+currency round-trip and occurrence-editor command rejection exceed their existing
+deadlines; workers for unresolved chart, History undo and transaction intent do
+not start. Preserve `.local/report-sankey-drawing/coverage-first.log`. This run
+already separates coverage from builds and components; no unique timing cause is
+established.
+
+A rerun with four workers passes all 2,765 cases/249 files, and the final run with
+two additional drawing regressions passes all **2,767 cases/249 files**. All **270
+pure files** reach per-file four-metric 100%. No unrelated production code, test
+assertion or deadline changes. Preserve `coverage-second.log` and
+`coverage-final.log` in the same receipt directory. Bounded concurrency permits
+verification but does not resolve the original timing uncertainty; retain this
+finding separately from D944.
+
+## D1507: Planner resolution owner has the same unkeyed lifetime pattern
+
+Read-only review while investigating D1506 finds that `PlannerView` also mounts
+`OccurrenceResolutionAction` without an action key and unconditionally clears
+resolution state in its close callback. The child pins its target at mount.
+This is a source-supported candidate for the same replacement or late-dismissal
+hazard; no focused Planner reproduction is claimed. Preserve it for separately
+directed investigation rather than expanding the mounted cashflow correction.
+
+## D1496: Category report labels infer paid status from the optional paid date
+
+Read-only review of `apps/web/src/reports/CategoryReportLabel.tsx` finds that an
+open occurrence receives its paid marker only when `paidDate` is non-null. The
+committed status contract permits a `pending` (Paid) occurrence without that date,
+as the unresolved report's D1492 regression demonstrates. This existing category
+label can therefore omit its paid marker. This is a code-review candidate; no
+focused category-browser reproduction is claimed. Preserve the finding for
+separately directed correction instead of expanding cashflow drawing work.
+New cashflow labels must use the committed status contract.
+
+## D1485: Balance date-picker handoff can discard an event during refresh
+
+Read-only review of the existing Account Balances date picker finds the same
+handoff shape that caused D1484 in the new archived-member picker. Its
+`ReportsView` dismissal callback clears `pendingInspect` before calling
+`openOccurrence`; that opener returns while the shared occurrence store is
+blocked, including during refresh. This path already exists at `1177fdd` and is
+preserved by the editor extraction. A refresh beginning during dismissal can
+therefore discard the chosen event. The ordinary both-engine balance cases pass,
+but they do not deliberately hold a refresh at this boundary. This is a code-review
+candidate; a targeted browser reproduction and correction remain unverified.
+Preserve it separately for developer-directed follow-up rather than broadening
+the category-report pause checkpoint. No financial write or authority bypass is
+claimed. Next unused defect is D1486.
+
+## D1475: Persistent PWA fixture does not forward the declared time zone
+
+Read-only review of `scripts/browser/pwa-app-fixture.ts` finds that its custom
+context forwards `locale` but omits Playwright's declared `timezoneId`. Several
+suites, including Reports, request New York time. These runs inherit the host's
+zone instead, so the option alone does not establish portable zone coverage.
+The current host is in New York, and the separate report date-clock probe sets
+that zone explicitly for both engines. Preserve those scopes; do not claim a
+multi-zone PWA matrix. Forwarding and auditing existing time-dependent suites
+needs a separately scoped fixture correction. No production defect is inferred.
+
+## D1471: Fixed browser clock discards native Date subclass behavior
+
+The mounted Reports keyboard case expects the last day of November but receives
+December 1 in the New York time zone. An isolated bundled date-utility probe on
+Chromium and WebKit returns November 30 with the native clock and December 1 with
+the browser runner's fixed clock. UTC-date instances also return local hour 7
+instead of UTC hour 12 under that clock. The native Date subclass contract is
+lost before application code runs. Preserve `.local/report-ui/date-clock-probe.json`
+and the first mounted failures. Keep the correct inclusive end-date assertion
+and production date utilities; use a fixture wall clock that preserves native
+subclass construction. Reports correction and both-engine regression evidence
+remain pending. Other suites using the same clock need a separately scoped review.
+
+Reports scope: native subclass construction with real timers now passes both-engine
+probes and mounted inclusive-range regressions. The original finding above is
+retained. Other suites using the same fixed clock still need separately scoped
+review. See [report UI evidence](../plans/migration/evidence/06.4-report-ui.md).
+
+## D1437: Inherited bulk-operation tests accept an absent endpoint
+
+Read-only reference review for the remaining 06.4 bulk scope finds that the
+bulk-event success case accepts either HTTP 200 or 404, and may return before
+asserting behavior when setup creates no flows. Its access case also accepts 404.
+These checks cannot establish that the requested operation exists or commits the
+intended financial changes. Preserve this finding when adapting T0088; require
+successful setup, the exact supported result, authoritative financial state and
+permission/rollback assertions. No replacement bulk-operation acceptance is claimed
+from the inherited test names or tolerant assertions. The reference is unchanged.
+
+Mapping update (2026-11-13): The [exact T0088/T0111 audit](../plans/migration/evidence/06.4-bulk-behavior-mapping.md)
+confirms the same tolerant pattern in T0088's reorder cases and distinguishes
+independent concurrent flow writes from atomic reference replacement. The actual
+A063 route consumes matched transactions and remains within 09.4. Its existence
+does not establish the test's different `/flows/resolve` payload. This finding
+remains open pending exact supported operation/consumer mapping and financial,
+permission and rollback assertions; no absent endpoint is counted as a pass.
+
+## D1332: Unpublished ancestry contains personal author metadata
+
+The initial remote-publication audit identifies configured personal author
+metadata in ten older commits. The remote is empty. Publishing that ancestry would
+violate the project's identity privacy requirement; rewriting existing local
+history is also prohibited. Prepare neutral snapshot commits from the exact
+reviewed base and feature trees for the requested draft PR. Preserve all original
+local branches and history without force-pushing. Verify snapshot privacy, tree
+identity and the remote PR ancestry before publication. The original ancestry
+remains local; do not later push it without a separate privacy decision.
+
+## D1331: Full local volume interrupts verification evidence preparation
+
+Evidence preparation fails with `ENOSPC` while writing a private implementation
+binding, leaving that file empty. The next-note/document command fails before
+execution; tracked documents are unchanged by that attempt. Available capacity
+is 118 MiB. Remove only identified rebuildable ignored task-cache entries, retain
+all source and original verification evidence, recreate/validate the binding and
+review the running smoke result before claiming completion.
+
+Cleanup removes 2,805 local cache files older than one hour (1,120,830,008 bytes),
+restoring about 1.2 GiB. Current cache entries and all test evidence remain. The ten
+implementation hashes are rewritten and parsed successfully; final gates and
+resource audit remain required. Private recovery details are under
+`.local/occurrence-intent/disk-recovery.txt`.
+
+The full smoke graph finishes 16 passed, two failed and two not run in 2m47.057s.
+Cancellation reports a disposable Docker execution failure and explicit `ENOSPC`
+while creating its result directory; teardown inspection also fails. The next
+worker cannot launch its disposable database. Preserve `smoke-final.log` and
+`smoke-first-results/` in the same private evidence directory. Result context is
+available; no original trace archive was produced. Verify daemon readiness and
+owned disposable cleanup, then rerun the unchanged full smoke graph with capacity
+restored. Do not treat the initial incomplete graph as passing or infer that a
+passing repeat alone diagnoses every sanitized Docker error.
+
+Resumed verification: Docker readiness and capacity are restored. One stopped
+owned database passes the existing strict disposable-target guard before removal.
+The unchanged complete smoke graph passes 20/20 cases, four uncached tasks in
+1m34.173s; post-run inspection finds no owned disposable databases. All ten
+implementation hashes and 215 pure-source bindings remain unchanged. Evidence is
+under `.local/occurrence-intent-resume/`. Keep this finding open: the passing repeat
+and capacity recovery do not diagnose every original sanitized runtime error.
+
+## D1301: Reopened Spanish Planner date picker does not reach dependency readiness
+
+The first complete Planner graph finishes 36/38 in 5m7.938s. In addition to D1299,
+the existing Spanish WebKit picker case passes its first opening, wheel browsing
+and cancellation, then the reopened datetime remains hydrated without the
+dependency's `datetime-ready` class for the five-second assertion deadline.
+The modal presentation event was observed. Preserve the full graph and trace in
+`.local/planner-preferences/full-planner-results/`. The exact lifecycle cause is
+not established; keep the original date/cancellation assertions and deadlines.
+Do not infer a correction from an unchanged repeat or attribute it to saved
+Planner preferences without evidence.
+
+The next complete route graph repeats the same readiness symptom on the first
+Spanish WebKit opening: 49 of 50 cases pass, while the presented datetime stays
+hydrated without `datetime-ready` for the original five-second deadline
+(`.local/planner-routes/planner-final.log`, 6m52.105s). Preserve this trace and
+original failure; the route changes do not establish the cause or a correction.
+
+The resolution-control regression graph now records the same readiness symptom
+on the second English WebKit opening: 51 of 52 Planner cases pass in 6m57.614s.
+The original five-second ready-class assertion remains, and modal presentation
+was observed. Evidence is under `.local/resolution-ui/verified-planner-results/`.
+Resolution and editor suites pass 42/42 and 64/64 on this tree. This does not
+establish a new resolution-control cause or correct the existing lifecycle issue.
+The unchanged complete Planner repeat passes 52/52 in 7m13.211s. Both
+outcomes remain preserved; this does not diagnose or correct the lifecycle cause,
+and D1301 stays open.
+
+## D1289: Realtime dependency retains anonymous window lifecycle listeners
+
+Read-only inspection of the installed socket dependency finds three anonymous
+window lifecycle listeners registered by each constructor, with no corresponding
+removal in disconnect. The application now prevents retired callbacks from
+opening a native transport or requesting credentials, but does not remove those
+vendor listeners. Cumulative memory retention across repeated sessions remains
+unmeasured. Keep this existing dependency cleanup candidate separate from the
+verified application-owner cleanup; review it before claiming complete SDK
+listener disposal. No unrelated dependency patch is included in this slice.
+
+## D1284: Retained month calendar headings show unrelated day-of-month numbers
+
+The full-screen narrow Spanish review shows day numbers in weekday headings for
+the month view. Read-only reference inspection confirms the same global numeric
+day-header format. Record this existing presentation candidate separately; no
+unrelated behavior correction is included in the retained Planner port.
+
+## D1248: Restore-after-pruning smoke reports a disposable database execution failure
+
+The final timing-editor smoke graph passes nineteen of twenty cases and fails
+the existing restore-after-cursor-pruning case with `Disposable database: docker
+exec failed`. The case stops after 2.6 seconds; the complete graph takes 1m40.722s.
+The sanitized failure does not identify its SQL statement or establish a cause.
+Preserve `.local/schedule-timing-ui/smoke.log`, copied initial results and private
+command-error evidence. Repeat the unchanged complete gate with private operation,
+exit and output-size diagnostics. Keep assertions, deadlines and source intact;
+a passing repeat would not establish a root-cause fix. No timing-related database
+change or financial-preservation failure has been established.
+
+Follow-up: the unchanged complete diagnostic repeat passes all twenty cases in
+1m40.983s. Its 510 disposable Docker operations all exit zero; the largest stdout
+is 8,480 bytes. Existing assertions, deadlines and test sources remain intact.
+Preserve `smoke-repeat.log`, `docker-diagnostic.jsonl` and
+`verification-completion.json` in the same private evidence directory. The initial
+cause remains unestablished; keep this finding open rather than calling the
+passing repeat a fix.
+
+Planner continuation, 2026-11-08: the complete smoke graph again passes nineteen
+cases and fails restore after pruning in 1m40.291s. Private Docker diagnostics
+identify exit 128 with an OCI process-start failure while writing initialization
+configuration to a pipe. This occurs before the SQL process starts and narrows
+this repeat's failure boundary; it does not establish why the container runtime
+failed or explain the original run. Preserve `verified-smoke.log`, its copied
+results and `docker-diagnostic.jsonl` under `.local/occurrence-browser/`. Keep
+D1248 open and repeat the unchanged gate without weakening assertions or deadlines.
+
+The unchanged Planner continuation repeat passes all twenty smoke cases in
+1m40.294s. Original assertions, deadlines and smoke test sources remain intact.
+This is current verification, not a correction of the intermittent OCI failure;
+D1248 remains open.
+
+After the active-tab resize correction, the final smoke run again passes nineteen
+cases and fails the same restore-after-pruning case in 1m41.501s. Diagnostics
+again identify exit 128 and an OCI initialization-pipe failure before SQL starts.
+Preserve `active-tab-smoke.log` and `active-tab-smoke-failure-results/` under the
+same private evidence directory. The unchanged complete repeat is required;
+no failure is erased and no root-cause fix is inferred.
+
+The next unchanged complete repeat again finishes 19/20 in 1m39.864s, with the
+same OCI exit 128 boundary. Preserve `active-tab-smoke-second.log` and its copied
+results. Three isolated diagnostic executions then pass in 23.4s: all 57 SQL calls
+complete. The private diagnostic adds only operation hashes, function names,
+byte counts and timings; it does not change SQL, assertions or deadlines. This
+narrows the failure to an intermittent or sequence-dependent execution condition
+without establishing which. Check the original isolated case and the full
+instrumented mutation sequence before deciding the remaining evidence scope.
+
+The unchanged original isolated case passes all three repetitions in a 31.229s
+four-task graph. The full instrumented eleven-case mutation sequence also passes
+in 1.1m without any failed SQL call. These results do not reproduce a specific
+sequence-dependent SQL failure or establish an application regression. The next
+check uses the ordinary local smoke command without the optional Docker logging
+wrapper; assertions, deadlines and application bytes remain unchanged.
+
+The standard complete local smoke command passes all twenty cases in 1m24.154s
+(three cached build tasks), without the optional Docker logging wrapper. The
+same application, tests, assertions and deadlines are retained. This closes the
+current verification scope, while D1248 stays open: a passing ordinary run and
+passing diagnostic controls do not establish the earlier OCI failure cause.
+
+## D1209: Reloaded Preferences can accept input before its scoped session settles
+
+The D1207 repeated browser traces show an enabled settings range changing from
+1 to 1.05, then resetting to 1 while its rendered label or subtree changes.
+`BrowserApplication` initially supplies guest preferences while loading the
+scoped session, and `PreferencesPage` renders and accepts changes during that
+transition. The trace is consistent with this lifecycle replacing the early
+preference change. This is outside flow deletion and remains assigned to 06.5:
+verify the early-input path directly and retain changes or withhold controls
+until the relevant preference session is ready. Do not call the flow fixture's
+menu-navigation correction a product fix. Preserve the failed repeated traces
+under `.local/flow-delete-ui/repeated-browser-results/`.
+
+## D1208: WebKit ordering replay records a cursor-read access-control error on reload
+
+The flow-deletion regression graph completes the existing uncertain flow-order
+reload journey and its exact-command, single-receipt, order, schedule and balance
+assertions, then fails the retained empty page-error assertion. WebKit reports
+`fn_changes_read` failing an access-control check during reload. The transport,
+convergence owner and this ordering fixture are unchanged. Preserve
+`.local/flow-delete-ui/final-browser.log` and the ordering trace. Inspect network
+and cancellation evidence and repeat the unchanged case with its page-error
+assertion intact. Do not infer a cause from the browser's error wording or treat
+a passing repetition as a root-cause fix.
+
+Trace follow-up: the error is emitted about 67 milliseconds after reload begins.
+Recorded cursor responses have HTTP 200 and the allowed synthetic application
+origin; no server authorization refusal is observed in those entries. This does
+not identify the failing request's unique cause or establish a production CORS
+problem. No page-error filter or transport change is introduced. Six unchanged
+ordering repetitions finish 5/6, with the same WebKit page error in the failed
+case. Preserve both the initial and repeated traces; the cause remains open.
+
+## D1198: Local task runner forwards its cache option into test filters
+
+Found 2026-11-07 when running platform integrations with forwarded worker options.
+`run-local.mjs` appends `--cache=local:rw` after the caller's `--`, so the test
+runner treats `local:rw` as a file filter and executes no cases. Preserve
+`.local/flow-delete/platform-initial.log`. Verification is rerun through the same
+Turborepo task and network guard with the cache argument before `--`; no tests or
+deadlines change. The general runner correction is outside this feature slice.
+
 ## D1195: Backup status intermittently fails before key enrollment
 
 Found 2026-11-06 during the ordinary push on `8878479`, in
@@ -38,6 +785,34 @@ subsequent gate stage runs in that invocation. All owned disposable databases
 are absent afterward; the private remote still has no `main` branch.
 
 ## D1194: WebKit archive cleanup intermittently retains an owned file lock
+
+CSV follow-up (2026-11-13): the first native delivery graph again fails the
+unchanged large selected-file recovery cleanup in WebKit after 25.8s, followed
+by teardown `NoModificationAllowedError`. The suite records 41 passes/one failure
+in 2.9m; three of four uncached tasks complete in 3m5.77s. All four new CSV cases
+pass. Preserve `.local/report-csv/browser-first.log` and `browser-results/`.
+Available disk space is about 718 MiB. After every build/test graph stops, the
+ignored regenerable `.turbo/cache` is removed, restoring about 1.8 GiB without
+removing source or retained evidence. This is a possible environmental contributor,
+not an established cause. The unchanged focused replay passes both engines in
+16.7s (Chromium 6.3s, WebKit 9.4s), with four uncached tasks in 26.403s.
+The full replay passes all 42 cases in 2.6m, with four uncached tasks in 2m46.78s;
+its large WebKit case passes in 9.7s. Preserve `browser-focused.log`,
+`browser-focused-results/`, `browser.log` and `browser-final-results/` alongside
+the original failure. The defect remains open; passing replays do not prove a fix.
+
+Final workbook-slice replay (2026-11-13): the complete unchanged native delivery
+suite passes all 38 cases in 2.4m, with four uncached tasks in 2m34.185s. Preserve
+`.local/report-xlsx/browser-final.log` and `browser-final-results/`. This adds a
+passing broad replay but does not establish why the earlier lock remained held.
+
+Follow-up (2026-11-13): the workbook browser graph reproduces this same large
+saved-backup cleanup failure: 37 passes/one failure in 2.8m, with a 2m55.207s
+four-task graph. All new workbook cases pass. The unchanged focused replay passes
+both engines in 16.7s (Chromium 6.3s, WebKit 9.5s), with four uncached tasks in
+26.237s. Preserve `.local/report-xlsx/browser.log`, `browser-results/`,
+`browser-followup.log` and `browser-followup-results/`. No unique cause or cleanup
+fix is established. D1535 is consolidated here as a duplicate finding.
 
 Found 2026-11-06 during the ordinary push on `20f4762` in
 `.local/remote-push/push-verified.log`. The WebKit large selected-file recovery
@@ -255,6 +1030,15 @@ Neither the test deadline, assertions nor production chunk code changes. Retain
 consolidated checkout. This recurrence does not establish a unique timing cause;
 D944 remains open.
 
+Cashflow drawing closeout on 2026-11-12 reproduces the unchanged case's
+five-second timeout in a combined graph: all seventeen static/build tasks pass,
+but units report **2,722 passes and one failure**. The standalone unchanged
+coverage gate passes **2,723 cases/247 files** in **19.41s** (**19.871s** graph,
+two cached dependencies). All **262 pure files** retain per-file four-metric
+100%. Preserve `.local/report-cashflow-drawing/checks-second.log` and
+`coverage-final.log`. The unique timing cause remains unestablished. Keep coverage
+separate from static/build/component closeout; no timeout or assertion changes.
+
 ## D687: retirement SQL validation encounters long timeouts and leaves a disposable container
 
 Found 2026-11-01 in the first retirement SQL run: nine cases fail, 42 pass and
@@ -287,6 +1071,12 @@ Preserve `.local/recovery-keys-dependency-audit.log`; do not claim a clean curre
 audit. These unrelated dependency findings need a separately reviewed update and
 consumer/build regression before release; no broad version change is made here.
 
+Sankey dependency follow-up (2026-11-13): Before/after installation audits are
+identical: eight findings in the same five existing packages, with no Sankey
+finding. Both audits exit 1. Preserve `.local/report-sankey-drawing/audit-before.json`
+and `audit-after.json`. The exact license inventory now covers 1,325 package
+versions; D613 remains open and no clean-audit claim is made.
+
 ## D600: browser provisioning cannot call the Management API directly from the static app origin
 
 Found 2026-10-31 while preparing the next browser setup dependency. Credential-free
@@ -304,6 +1094,14 @@ PWA, user-owned Supabase and narrowly scoped Edge Function architecture. Do not
 claim direct browser provisioning works, reintroduce a desktop prerequisite,
 forward tokens through an unapproved proxy, or add an application server silently.
 Continue independent web/PWA work while preparing a concrete setup solution.
+
+07.2 follow-up (2026-11-16): A new credential-free OPTIONS check still returns
+204 without Access-Control-Allow-Origin for `https://budget.example.test` and
+`http://127.0.0.1:4173`. The `https://supabase.com` positive control is explicitly
+allowed. Preserve `.local/provisioning-contract/management-cors-preflight.json`.
+The current public OpenAPI snapshot and metadata are saved alongside it. No
+authenticated request, project creation or deployment was performed. Portable
+recovery contracts and local effects continue while browser bootstrap remains open.
 
 ## D579: overlapping library builds leave the first dispatcher bundle failure unexplained
 
@@ -1792,3 +2590,31 @@ directories. Subsequent checks cover both temporary roots. The earlier profile
 lifecycle cause remains unestablished; this increment changes no browser fixture
 or production storage code. Do not infer that removal fixes the underlying
 retention mechanism.
+
+## D1684 — WebKit Home retry disappears before a session-refusal click settles
+
+The combined settings/Home/onboarding graph has 71 passes and one WebKit timeout
+in `Home session refusal retires cached budgets and private summaries`. Its five
+error cards initially render; after the synthetic Auth session is removed, the
+retry click waits for stability and then finds its target detached. The click
+spans about 41.5 seconds before the unchanged 45-second test deadline; the final
+screenshots are blank. The runtime cause is unconfirmed. Preserve the complete
+`browser-regression.log`, trace and screenshots under `.local/device-settings/`.
+Repeat the exact case in isolation with unchanged runtime, assertions and bounds;
+do not force a click or treat a passing repeat as a causal fix. All twelve new
+reset browser cases pass in that combined graph.
+
+D1684 follow-up: the exact WebKit case passes twice in isolation in 11.7 seconds,
+with unchanged runtime, assertions and deadlines. The original cause remains
+unconfirmed; retain the finding open. Evidence: `browser-home-isolated.log` and
+`second-verification.json` under `.local/device-settings/`.
+
+## D1773: WebKit header drag target lacks geometry during reload
+
+Found 2026-11-15 during budget sharing regression verification; cause unconfirmed.
+
+After all12 sharing journeys and17 static tasks pass, the repeated unchanged grid/toolbar suite passes17 cases but WebKit native header dragging stops because one measured target has no bounding box immediately after reload. The trace resolves both header locators as visible and the failure capture still shows Updating budgets. The same case passed the prior full run, and no link to the sharing change is established. Preserve the original trace and run unchanged isolated repetitions plus the complete regression suite; do not infer a runtime fix from nonreproduction.
+
+At that original failure, the fixture, deadlines and runtime were unchanged. Original evidence remains in `.local/budget-sharing-ui/budget-browser-regression-reviewed-results/`. Three unchanged isolated WebKit repetitions reproduce the same failure once, with two passes. After the bounded grid-readiness correction described below, three isolated repetitions and all eighteen regression cases pass. The original application cause remains unconfirmed; no runtime fix is claimed.
+
+Follow-up for D1773: Three unchanged isolated repetitions produce two passes and one identical failure. The fixture now waits for the loaded Personal group and both measured drag targets before its original mouse action. All width, ordering, reload and deadline assertions remain unchanged. This strengthens readiness for the modified grid; the underlying transient application/engine cause remains unconfirmed. Corrected verification passes all three isolated repetitions and all eighteen budget grid/toolbar cases. The original trace and failure remain retained.

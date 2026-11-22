@@ -469,7 +469,7 @@ describe("authorized budget commands and durable mutation receipts", () => {
     });
   });
 
-  it("refuses content and jobs until the complete disposal protocol exists", async () => {
+  it("keeps legacy deletion empty-only when no disposal review is supplied", async () => {
     for (const setup of [
       `INSERT INTO public.categories(budget_id, name, type) VALUES ('${budget}', 'Synthetic category', 'expense');`,
       `INSERT INTO public.accounts(budget_id, name, type) VALUES ('${budget}', 'Synthetic account', 'checking');`,

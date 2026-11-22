@@ -4,8 +4,13 @@ import {
 } from "@essential-budget/core/archive-delivery";
 import type { ArchiveDeliveryPort } from "../src/archive-delivery-ports.js";
 import { executeRecoveryWorkerProbe } from "./recovery-worker-browser-fixture.js";
+import {
+  createBrowserArchiveDelivery,
+  type ArchiveDeliveryWorkers,
+} from "../src/browser-archive-delivery.js";
+import { runProductionReportFixture } from "./report-export-browser-fixture.js";
 interface ProbeWorker {
-  postMessage(value: unknown): void;
+  postMessage(value: unknown, transfer?: readonly object[]): void;
   terminate(): void;
   onmessage:
     | ((event: {
@@ -14,15 +19,13 @@ interface ProbeWorker {
       }) => void)
     | null;
   onerror: (() => void) | null;
+  onmessageerror: (() => void) | null;
 }
 declare const Worker: {
   new (url: URL, options: { type: "module" }): ProbeWorker;
 };
 declare const navigator: {
-  serviceWorker: {
-    controller: {
-      postMessage(value: unknown, transfer: readonly object[]): void;
-    } | null;
+  serviceWorker: ArchiveDeliveryWorkers & {
     register(url: string): Promise<{ scope: string }>;
     ready: Promise<unknown>;
     addEventListener(
@@ -37,9 +40,7 @@ declare const document: {
     id: string,
   ): { href: string; files?: { item(index: number): File | null } } | null;
 };
-const registration = navigator.serviceWorker.register(
-  "./archive-delivery.sw.js",
-);
+const registration = navigator.serviceWorker.register("./sw.js");
 const ready = (async () => {
   const active = await registration;
   await navigator.serviceWorker.ready;
@@ -54,6 +55,78 @@ const ready = (async () => {
 let worker: ProbeWorker | undefined;
 let completed: Promise<unknown> | undefined;
 let stop: (() => void) | undefined;
+let productionController: AbortController | undefined;
+async function startProductionReport(
+  runId: string,
+  kind: "csv" | "xlsx",
+  large: boolean,
+) {
+  if (worker || productionController)
+    throw new Error("Fixture worker already active");
+  const controller = new AbortController();
+  productionController = controller;
+  let offered!: (value: unknown) => void,
+    rejectOffer!: (error: unknown) => void;
+  const offer = new Promise((resolve, reject) => {
+    offered = resolve;
+    rejectOffer = reject;
+  });
+  const delivery = createBrowserArchiveDelivery({
+    base: new URL(".", import.meta.url).href,
+    workers: navigator.serviceWorker,
+    createChannel: () => new MessageChannel(),
+  });
+  completed = (async () => {
+    await ready;
+    return runProductionReportFixture({
+      runId,
+      kind,
+      large,
+      signal: controller.signal,
+      createWorker() {
+        const active = new Worker(
+          new URL("./production-report-export.worker.js", import.meta.url),
+          { type: "module" },
+        );
+        return {
+          post(command, ports) {
+            active.postMessage(command, ports);
+          },
+          listen(observer) {
+            active.onmessage = (event) =>
+              observer.message(event.data, event.ports);
+            active.onerror = observer.error;
+            active.onmessageerror = observer.error;
+            return () => {
+              active.onmessage = null;
+              active.onerror = null;
+              active.onmessageerror = null;
+            };
+          },
+          terminate() {
+            active.terminate();
+          },
+        };
+      },
+      async deliver(value, port, signal) {
+        const url = await delivery.register(value, port, signal);
+        const link = document.getElementById("download");
+        if (!link) throw new Error("Missing fixture link");
+        link.href = url;
+        offered({ ...value, url });
+      },
+    });
+  })()
+    .catch((error) => {
+      rejectOffer(error);
+      throw error;
+    })
+    .finally(() => {
+      if (productionController === controller) productionController = undefined;
+    });
+  void completed.catch(() => {});
+  return offer;
+}
 function run(input: {
   operation: string;
   runId: string;
@@ -61,7 +134,8 @@ function run(input: {
   slow?: boolean;
   file?: File;
 }) {
-  if (worker) throw new Error("Fixture worker already active");
+  if (worker || productionController)
+    throw new Error("Fixture worker already active");
   const active = new Worker(
     new URL("./archive-delivery.worker.js", import.meta.url),
     { type: "module" },
@@ -179,6 +253,7 @@ function run(input: {
   return offer;
 }
 const probe = {
+  startProductionReport,
   recoverWorker(mode: string) {
     const file = document.getElementById("saved")?.files?.item(0);
     if (!file) throw new Error("Missing saved fixture file");
@@ -192,9 +267,52 @@ const probe = {
   },
   start: (runId: string, large = false, slow = false) =>
     run({ operation: "export", runId, large, slow }),
+  startWorkbook: (runId: string, large = false) =>
+    run({ operation: "workbook-export", runId, large }),
+  startCsv: (runId: string, large = false) =>
+    run({ operation: "csv-export", runId, large }),
+  recoverCsv: (large = false) => {
+    const file = document.getElementById("saved")?.files?.item(0);
+    if (!file) throw new Error("Missing saved CSV fixture file");
+    return run({
+      operation: "csv-recover",
+      runId: crypto.randomUUID(),
+      large,
+      file,
+    });
+  },
+  recoverWorkbook: (large = false) => {
+    const file = document.getElementById("saved")?.files?.item(0);
+    if (!file) throw new Error("Missing saved workbook fixture file");
+    return run({
+      operation: "workbook-recover",
+      runId: crypto.randomUUID(),
+      large,
+      file,
+    });
+  },
+  startReport: (runId: string, large = false) =>
+    run({ operation: "report-export", runId, large }),
+  recoverReport: (large = false) => {
+    const file = document.getElementById("saved")?.files?.item(0);
+    if (!file) throw new Error("Missing saved report fixture file");
+    return run({
+      operation: "report-recover",
+      runId: crypto.randomUUID(),
+      large,
+      file,
+    });
+  },
   done: () => completed,
-  cancel: () => worker?.postMessage("cancel"),
-  terminate: () => stop?.(),
+  cancel: () => {
+    worker?.postMessage("cancel");
+    productionController?.abort();
+  },
+  terminate: async () => {
+    stop?.();
+    productionController?.abort();
+    await completed?.catch(() => {});
+  },
   reclaim: (runId: string) =>
     run({ operation: "reclaim", runId, large: false }),
   recover: (large = false) => {

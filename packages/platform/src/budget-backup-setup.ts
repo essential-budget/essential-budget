@@ -34,6 +34,7 @@ import { interruptible } from "./async-request.js";
 
 type Operation = "reading" | "creating" | "checking" | "cancelling";
 export interface BudgetBackupState {
+  retained: boolean;
   closed: boolean;
   operation: Operation | null;
   generations: BackupGenerationPage | null;
@@ -45,11 +46,12 @@ export interface BudgetBackupState {
   cancellingJobId: string | null;
   error: PlatformError | null;
 }
-/** Current-budget management. Creation intent is durable before admission; a
+/** Live or retained budget recovery. Creation intent is durable before admission; a
  * receipt acknowledges only a queued job. Published generations come from reads. */
 export function createBudgetBackupSetup(input: {
   context: SessionContext;
   budgetId: string;
+  retained?: boolean;
   lifetime: AbortSignal;
   backups: BackupManagementCapability;
   jobs: JobCapability;
@@ -57,9 +59,11 @@ export function createBudgetBackupSetup(input: {
   journal: BackupCreationJournal;
   createId(): string;
 }) {
-  const budgetId = uuidSchema.parse(input.budgetId),
+  const retained = input.retained === true,
+    budgetId = uuidSchema.parse(input.budgetId),
     listeners = new Set<() => void>();
   let state: Readonly<BudgetBackupState> = Object.freeze({
+    retained,
     closed: false,
     operation: null,
     generations: null,
@@ -112,6 +116,7 @@ export function createBudgetBackupSetup(input: {
     }
   }
   function pending() {
+    if (retained) return [];
     const values = input.journal
       .read()
       .map((value) => budgetBackupIntentSchema.parse(value));
@@ -149,12 +154,14 @@ export function createBudgetBackupSetup(input: {
     const [generationPage, jobPage, key] = await Promise.all([
       generations(controller),
       jobs(controller),
-      effect(controller, async (signal) =>
-        budgetBackupKeyState(
-          await input.keys.read(input.context, { budgetId }, { signal }),
-          budgetId,
-        ),
-      ),
+      retained
+        ? Promise.resolve<BudgetBackupState["key"]>("unknown")
+        : effect(controller, async (signal) =>
+            budgetBackupKeyState(
+              await input.keys.read(input.context, { budgetId }, { signal }),
+              budgetId,
+            ),
+          ),
     ]);
     active(controller);
     publish({ generations: generationPage, jobs: jobPage, key });
@@ -200,6 +207,7 @@ export function createBudgetBackupSetup(input: {
     work: (controller: AbortController) => Promise<void>,
   ) {
     if (closed || input.lifetime.aborted) throw platformError("cancelled");
+    if (retained && kind !== "reading") throw platformError("denied");
     if (operation) throw platformError("retry_later");
     const controller = new AbortController();
     operation = controller;

@@ -7,12 +7,18 @@ import {
 import type {
   BrowserConnections,
   BrowserSession,
+  BrowserGroupLinks,
+  InvitationClipboard,
 } from "@essential-budget/platform";
 
 const context = createContext<{
   controller: BrowserSession;
   connections: BrowserConnections;
-  incomingLink: string | null;
+  groupLinks: BrowserGroupLinks;
+  localeReady: boolean;
+  invitationDelivery?:
+    | { appOrigin: string; clipboard?: InvitationClipboard | undefined }
+    | undefined;
 } | null>(null);
 export function BrowserSessionProvider({
   children,
@@ -21,7 +27,11 @@ export function BrowserSessionProvider({
   children: ReactNode;
   controller: BrowserSession;
   connections: BrowserConnections;
-  incomingLink: string | null;
+  groupLinks: BrowserGroupLinks;
+  localeReady: boolean;
+  invitationDelivery?:
+    | { appOrigin: string; clipboard?: InvitationClipboard | undefined }
+    | undefined;
 }) {
   return <context.Provider value={value}>{children}</context.Provider>;
 }

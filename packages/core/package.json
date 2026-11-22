@@ -4,6 +4,10 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./timezone": {
+      "types": "./dist/timezone.d.ts",
+      "default": "./dist/timezone.js"
+    },
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
@@ -347,6 +351,202 @@
     "./budget-grid": {
       "types": "./dist/budget-grid.d.ts",
       "default": "./dist/budget-grid.js"
+    },
+    "./occurrence-projection": {
+      "types": "./dist/occurrence-projection.d.ts",
+      "default": "./dist/occurrence-projection.js"
+    },
+    "./budget-occurrences": {
+      "types": "./dist/budget-occurrences.d.ts",
+      "default": "./dist/budget-occurrences.js"
+    },
+    "./planner-navigation": {
+      "types": "./dist/planner-navigation.d.ts",
+      "default": "./dist/planner-navigation.js"
+    },
+    "./report-route": {
+      "types": "./dist/report-route.d.ts",
+      "default": "./dist/report-route.js"
+    },
+    "./age-stream": {
+      "types": "./dist/age-stream.d.ts",
+      "default": "./dist/age-stream.js"
+    },
+    "./report-archive": {
+      "types": "./dist/report-archive.d.ts",
+      "default": "./dist/report-archive.js"
+    },
+    "./report-zip": {
+      "types": "./dist/report-zip.d.ts",
+      "default": "./dist/report-zip.js"
+    },
+    "./stored-zip": {
+      "types": "./dist/stored-zip.d.ts",
+      "default": "./dist/stored-zip.js"
+    },
+    "./report-table": {
+      "types": "./dist/report-table.d.ts",
+      "default": "./dist/report-table.js"
+    },
+    "./report-workbook": {
+      "types": "./dist/report-workbook.d.ts",
+      "default": "./dist/report-workbook.js"
+    },
+    "./report-csv": {
+      "types": "./dist/report-csv.d.ts",
+      "default": "./dist/report-csv.js"
+    },
+    "./report-export-worker": {
+      "types": "./dist/report-export-worker.d.ts",
+      "default": "./dist/report-export-worker.js"
+    },
+    "./planner-report-table": {
+      "types": "./dist/planner-report-table.d.ts",
+      "default": "./dist/planner-report-table.js"
+    },
+    "./history-report-table": {
+      "types": "./dist/history-report-table.d.ts",
+      "default": "./dist/history-report-table.js"
+    },
+    "./instance-admission": {
+      "types": "./dist/instance-admission.d.ts",
+      "default": "./dist/instance-admission.js"
+    },
+    "./instance-invitation-token": {
+      "types": "./dist/instance-invitation-token.d.ts",
+      "default": "./dist/instance-invitation-token.js"
+    },
+    "./instance-invitation-email": {
+      "types": "./dist/instance-invitation-email.d.ts",
+      "default": "./dist/instance-invitation-email.js"
+    },
+    "./instance-invitation-email-attempt": {
+      "types": "./dist/instance-invitation-email-attempt.d.ts",
+      "default": "./dist/instance-invitation-email-attempt.js"
+    },
+    "./hosted-connection": {
+      "types": "./dist/hosted-connection.d.ts",
+      "default": "./dist/hosted-connection.js"
+    },
+    "./instance-invitation-email-recovery": {
+      "types": "./dist/instance-invitation-email-recovery.d.ts",
+      "default": "./dist/instance-invitation-email-recovery.js"
+    },
+    "./instance-member-lookup": {
+      "types": "./dist/instance-member-lookup.d.ts",
+      "default": "./dist/instance-member-lookup.js"
+    },
+    "./instance-member-reset": {
+      "types": "./dist/instance-member-reset.d.ts",
+      "default": "./dist/instance-member-reset.js"
+    },
+    "./instance-member-reset-issue-recovery": {
+      "types": "./dist/instance-member-reset-issue-recovery.d.ts",
+      "default": "./dist/instance-member-reset-issue-recovery.js"
+    },
+    "./instance-member-reset-issue-state": {
+      "types": "./dist/instance-member-reset-issue-state.d.ts",
+      "default": "./dist/instance-member-reset-issue-state.js"
+    },
+    "./instance-member-reset-recovery": {
+      "types": "./dist/instance-member-reset-recovery.d.ts",
+      "default": "./dist/instance-member-reset-recovery.js"
+    },
+    "./instance-member-reset-code": {
+      "types": "./dist/instance-member-reset-code.d.ts",
+      "default": "./dist/instance-member-reset-code.js"
+    },
+    "./instance-owner-recovery": {
+      "types": "./dist/instance-owner-recovery.d.ts",
+      "default": "./dist/instance-owner-recovery.js"
+    },
+    "./instance-owner-recovery-state": {
+      "types": "./dist/instance-owner-recovery-state.d.ts",
+      "default": "./dist/instance-owner-recovery-state.js"
+    },
+    "./email-provider-configuration": {
+      "types": "./dist/email-provider-configuration.d.ts",
+      "default": "./dist/email-provider-configuration.js"
+    },
+    "./instance-email-configuration": {
+      "types": "./dist/instance-email-configuration.d.ts",
+      "default": "./dist/instance-email-configuration.js"
+    },
+    "./instance-email-configuration-recovery": {
+      "types": "./dist/instance-email-configuration-recovery.d.ts",
+      "default": "./dist/instance-email-configuration-recovery.js"
+    },
+    "./hosted-provisioning-project": {
+      "types": "./dist/hosted-provisioning-project.d.ts",
+      "default": "./dist/hosted-provisioning-project.js"
+    },
+    "./hosted-provisioning-recovery": {
+      "types": "./dist/hosted-provisioning-recovery.d.ts",
+      "default": "./dist/hosted-provisioning-recovery.js"
+    },
+    "./hosted-provisioning-discovery": {
+      "types": "./dist/hosted-provisioning-discovery.d.ts",
+      "default": "./dist/hosted-provisioning-discovery.js"
+    },
+    "./hosted-provisioning-review": {
+      "types": "./dist/hosted-provisioning-review.d.ts",
+      "default": "./dist/hosted-provisioning-review.js"
+    },
+    "./database-migrations": {
+      "types": "./dist/database-migrations.d.ts",
+      "default": "./dist/database-migrations.js"
+    },
+    "./hosted-provisioning-origin": {
+      "types": "./dist/hosted-provisioning-origin.d.ts",
+      "default": "./dist/hosted-provisioning-origin.js"
+    },
+    "./database-migration-sql": {
+      "types": "./dist/database-migration-sql.d.ts",
+      "default": "./dist/database-migration-sql.js"
+    },
+    "./hosted-function-artifacts": {
+      "types": "./dist/hosted-function-artifacts.d.ts",
+      "default": "./dist/hosted-function-artifacts.js"
+    },
+    "./hosted-provisioning-functions": {
+      "types": "./dist/hosted-provisioning-functions.d.ts",
+      "default": "./dist/hosted-provisioning-functions.js"
+    },
+    "./hosted-provisioning-function-stage": {
+      "types": "./dist/hosted-provisioning-function-stage.d.ts",
+      "default": "./dist/hosted-provisioning-function-stage.js"
+    },
+    "./hosted-provisioning-services": {
+      "types": "./dist/hosted-provisioning-services.d.ts",
+      "default": "./dist/hosted-provisioning-services.js"
+    },
+    "./hosted-provisioning-keys": {
+      "types": "./dist/hosted-provisioning-keys.d.ts",
+      "default": "./dist/hosted-provisioning-keys.js"
+    },
+    "./hosted-provisioning-first-owner": {
+      "types": "./dist/hosted-provisioning-first-owner.d.ts",
+      "default": "./dist/hosted-provisioning-first-owner.js"
+    },
+    "./hosted-provisioning-first-owner-recovery": {
+      "types": "./dist/hosted-provisioning-first-owner-recovery.d.ts",
+      "default": "./dist/hosted-provisioning-first-owner-recovery.js"
+    },
+    "./hosted-provisioning-first-owner-history": {
+      "types": "./dist/hosted-provisioning-first-owner-history.d.ts",
+      "default": "./dist/hosted-provisioning-first-owner-history.js"
+    },
+    "./hosted-function-runtime": {
+      "types": "./dist/hosted-function-runtime.d.ts",
+      "default": "./dist/hosted-function-runtime.js"
+    },
+    "./hosted-provisioning-runtime": {
+      "types": "./dist/hosted-provisioning-runtime.d.ts",
+      "default": "./dist/hosted-provisioning-runtime.js"
+    },
+    "./hosted-provisioning-owner-handoff": {
+      "types": "./dist/hosted-provisioning-owner-handoff.d.ts",
+      "default": "./dist/hosted-provisioning-owner-handoff.js"
     }
   },
   "scripts": {

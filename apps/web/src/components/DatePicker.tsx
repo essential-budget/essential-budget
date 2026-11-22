@@ -42,10 +42,24 @@ export function DatePicker({
   const button = useRef<HTMLIonDatetimeButtonElement>(null);
   const restoreFocus = useRef(false);
   const [generation, setGeneration] = useState(0);
-  const [open, setOpen] = useState(false);
-  const [today] = useState(() =>
+  const [phase, setPhase] = useState<"closed" | "presenting" | "presented">(
+    "closed",
+  );
+  const open = phase === "presented";
+  const [today, setToday] = useState(() =>
     DateUtils.toDateOnlyString(new Date(), session.timeZone),
   );
+  useEffect(() => {
+    const update = () =>
+      setToday(DateUtils.toDateOnlyString(new Date(), session.timeZone));
+    update();
+    const timer = setInterval(update, 60_000);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, [session.timeZone]);
   const bounds = datePickerBounds(today, value);
   useEffect(() => {
     const element = button.current;
@@ -121,10 +135,10 @@ export function DatePicker({
     return () => observer.disconnect();
   }, [open, generation, t]);
   useEffect(() => {
-    if (disabled) setOpen(false);
+    if (disabled) setPhase("closed");
   }, [disabled]);
   const dismissed = () => {
-    setOpen(false);
+    setPhase("closed");
     // Recreate both linked elements after dismissal so hidden scroll animations
     // cannot change the next visible month. The form remains the date authority.
     restoreFocus.current = !disabled;
@@ -145,7 +159,11 @@ export function DatePicker({
             ? (placeholder ?? t("datePickerNone"))
             : wide
               ? DateUtils.formatWeekdayDate(value, preferences.formatLocale)
-              : DateUtils.formatDate(value, preferences.formatLocale, "medium")}
+              : DateUtils.formatDate(
+                  value,
+                  preferences.formatLocale,
+                  preferences.dateFormat ?? "short",
+                )}
         </span>
       </IonDatetimeButton>
       {value !== null && !disabled && clearable && (
@@ -159,10 +177,13 @@ export function DatePicker({
         </button>
       )}
       <StandardModalLayout
-        isOpen={open}
+        isOpen={phase !== "closed"}
         onClose={dismissed}
+        // Synchronize imperative opening before a dismissal can queue behind it.
+        // Date changes still require the completed presentation below.
+        onPresenting={() => setPhase("presenting")}
         onPresented={() => {
-          setOpen(true);
+          setPhase("presented");
         }}
         title={label}
         className="date-picker-calendar"
@@ -178,7 +199,14 @@ export function DatePicker({
           min={bounds.min}
           max={bounds.max}
           formatOptions={{
-            date: { year: "numeric", month: "short", day: "numeric" },
+            date: wide
+              ? {
+                  weekday: "short",
+                  year: "numeric",
+                  month: "short",
+                  day: "numeric",
+                }
+              : { dateStyle: preferences.dateFormat ?? "short" },
           }}
           onIonChange={(event) => {
             if (!open || disabled || event.target !== datetime.current) return;
@@ -188,7 +216,7 @@ export function DatePicker({
             );
             if (day === null) return;
             onChange(day);
-            setOpen(false);
+            setPhase("closed");
           }}
         />
       </StandardModalLayout>

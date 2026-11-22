@@ -7,6 +7,9 @@ import { hostedServiceConfiguration } from "./hosted-service-policy.js";
 import { hostedCapacityUrl } from "./hosted-capacity-policy.js";
 import {
   requireServiceDestination,
+  requireAdmissionAuthDestination,
+  requireResetAuthDestination,
+  requireFunctionRuntimeDestination,
   serviceResponsePlan,
   serviceResponsePolicySchema,
   type ServiceResponsePolicy,
@@ -18,7 +21,7 @@ export type HostedServiceHttpEffects = {
 };
 export type HostedServiceRequest = {
   url: string;
-  method: "GET" | "POST" | "DELETE";
+  method: "GET" | "POST" | "PUT" | "DELETE";
   body?: string | Uint8Array<ArrayBuffer>;
   contentType?:
     "application/json" | "application/octet-stream" | ImageMetadata["mimeType"];
@@ -45,6 +48,53 @@ export function createHostedServiceExchange(
       const checked = serviceResponsePolicySchema.safeParse(request.response);
       if (!checked.success) throw new DomainError("invalid_input");
       const policy = checked.data;
+      if (policy.kind === "function-runtime") {
+        requireFunctionRuntimeDestination(
+          config.projectReference,
+          policy.service,
+          request.method,
+          url,
+        );
+        if (
+          request.body !== undefined ||
+          request.contentType !== undefined ||
+          request.immutableUpload !== undefined
+        )
+          throw new DomainError("invalid_input");
+      }
+      if (request.method === "PUT" && policy.kind !== "auth-reset")
+        throw new DomainError("invalid_input");
+      if (policy.kind === "auth-reset" || policy.kind === "auth-health") {
+        requireResetAuthDestination(
+          config.projectReference,
+          policy.kind,
+          request.method,
+          url,
+        );
+        if (
+          request.immutableUpload !== undefined ||
+          (policy.kind === "auth-health" &&
+            (request.body !== undefined ||
+              request.contentType !== undefined)) ||
+          (policy.kind === "auth-reset" &&
+            (typeof request.body !== "string" ||
+              request.contentType !== "application/json"))
+        )
+          throw new DomainError("invalid_input");
+      }
+      if (policy.kind === "auth-administration") {
+        requireAdmissionAuthDestination(
+          config.projectReference,
+          request.method,
+          url,
+        );
+        if (
+          request.immutableUpload !== undefined ||
+          (request.method === "GET" &&
+            (request.body !== undefined || request.contentType !== undefined))
+        )
+          throw new DomainError("invalid_input");
+      }
       if (
         policy.kind === "database-metrics" &&
         (url !== hostedCapacityUrl(config.projectReference) ||
@@ -85,21 +135,38 @@ export function createHostedServiceExchange(
                     }
                   : {
                       apikey:
-                        userToken === undefined
+                        userToken === undefined && policy.kind !== "auth-health"
                           ? config.secretKey
                           : config.publishableKey,
-                      ...(userToken === undefined
-                        ? {}
-                        : { Authorization: `Bearer ${userToken}` }),
+                      ...(policy.kind === "auth-administration" ||
+                      policy.kind === "auth-reset"
+                        ? { Authorization: `Bearer ${config.secretKey}` }
+                        : userToken === undefined
+                          ? {}
+                          : { Authorization: `Bearer ${userToken}` }),
                       ...(request.contentType === undefined
                         ? {}
                         : { "Content-Type": request.contentType }),
                       ...(request.immutableUpload === true
                         ? { "x-upsert": "false" }
                         : {}),
+                      ...(policy.kind === "function-runtime"
+                        ? {
+                            "x-eb-runtime-nonce": policy.nonce,
+                            "Cache-Control": "no-store",
+                            Accept: "application/json",
+                          }
+                        : {}),
                     }),
               },
               ...(body === undefined ? {} : { body }),
+              ...(policy.kind === "function-runtime"
+                ? ({
+                    cache: "no-store",
+                    credentials: "omit",
+                    referrerPolicy: "no-referrer",
+                  } as const)
+                : {}),
               redirect: "error",
               signal: controller.signal,
             })
@@ -131,11 +198,15 @@ export function createHostedServiceExchange(
           return { status: response.status, body: undefined };
         if (plan.format === "bytes")
           return { status: response.status, body: bytes };
-        const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
-        return {
-          status: response.status,
-          body: plan.format === "text" ? text : JSON.parse(text),
-        };
+        try {
+          const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+          return {
+            status: response.status,
+            body: plan.format === "text" ? text : JSON.parse(text),
+          };
+        } finally {
+          bytes.fill(0);
+        }
       } catch {
         throw new DomainError("transport_outcome_unknown");
       } finally {

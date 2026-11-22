@@ -49,7 +49,13 @@ const configuration = {
 const origin = `https://${configuration.projectReference}.supabase.co`;
 const publicNames = z.enum([
   "fn_session_bootstrap",
+  "fn_onboarding_complete",
   "fn_budgets_read",
+  "fn_home_dashboard_read",
+  "fn_notifications_read",
+  "fn_budget_deletion_read",
+  "fn_budget_mutate",
+  "fn_retained_budgets_read",
   "fn_budget_navigation_read",
   "fn_changes_read",
   "fn_recovery_key_read",
@@ -384,7 +390,12 @@ export async function createBudgetBackupFixture(withData = true) {
         imageObjectId,
       };
     },
-    async connect(page: Page, appOrigin: string, language: "en" | "es") {
+    async connect(
+      page: Page,
+      appOrigin: string,
+      language: "en" | "es",
+      hasLiveBudget = true,
+    ) {
       await database.sql(
         `UPDATE public.user_settings SET interface_language='${language}' WHERE user_id='${id(1)}';`,
       );
@@ -481,12 +492,15 @@ export async function createBudgetBackupFixture(withData = true) {
         }
       });
       await page.goto(appOrigin + "/budgets");
-      await expect(
-        page.getByRole("button", {
-          name: "Synthetic original",
-          exact: true,
-        }),
-      ).toBeVisible();
+      if (hasLiveBudget) {
+        await expect(
+          page.getByRole("button", { name: "Synthetic original", exact: true }),
+        ).toBeVisible();
+      } else {
+        await expect(
+          page.locator("ion-modal.welcome-modal.show-modal"),
+        ).toBeVisible();
+      }
       await page.waitForFunction(
         () => navigator.serviceWorker.controller !== null,
       );

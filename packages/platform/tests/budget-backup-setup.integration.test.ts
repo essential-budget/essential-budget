@@ -87,7 +87,10 @@ function deferred<T>() {
   });
   return { promise, resolve };
 }
-function setup(records = new Map<string, BudgetBackupIntent>()) {
+function setup(
+  records = new Map<string, BudgetBackupIntent>(),
+  retained = false,
+) {
   const lifetime = new AbortController();
   let serial = 100;
   const list = vi.fn<BackupManagementCapability["list"]>(async () => ({
@@ -122,6 +125,7 @@ function setup(records = new Map<string, BudgetBackupIntent>()) {
   const controller = createBudgetBackupSetup({
     context,
     budgetId,
+    retained,
     lifetime: lifetime.signal,
     backups: { list, jobs, create, read: async () => generation },
     jobs: { read: readJob, cancel },
@@ -442,5 +446,92 @@ it("paginates each history independently and rejects foreign or stale operation 
   });
   await expect(h.controller.check(jobId)).rejects.toMatchObject({
     code: "invalid_input",
+  });
+});
+
+it("reads retained generations and jobs without live keys or creation journals", async () => {
+  const intent = { requestId: id(800), budgetId };
+  const h = setup(new Map([[intent.requestId, intent]]), true);
+  const g = deferred<BackupGenerationPage>(),
+    j = deferred<BackupJobPage>();
+  h.list.mockReturnValueOnce(g.promise);
+  h.jobs.mockReturnValueOnce(j.promise);
+  const work = h.controller.refresh();
+  expect(h.list).toHaveBeenCalledOnce();
+  expect(h.jobs).toHaveBeenCalledOnce();
+  expect(h.readKey).not.toHaveBeenCalled();
+  g.resolve({
+    budgetId,
+    currentGenerationId: generation.id,
+    generations: [generation],
+    nextCursor: null,
+  });
+  j.resolve({
+    budgetId,
+    jobs: [{ job: completed, generationId: generation.id }],
+    nextCursor: null,
+  });
+  await work;
+  expect(h.controller.getSnapshot()).toMatchObject({
+    retained: true,
+    key: "unknown",
+    pending: [],
+    generations: { generations: [generation] },
+  });
+  for (const run of [
+    () => h.controller.create(),
+    () => h.controller.confirmPending(),
+    () => h.controller.check(jobId),
+    () => h.controller.cancelJob(jobId),
+  ]) {
+    await expect(run()).rejects.toMatchObject({ code: "denied" });
+  }
+  for (const effect of [
+    h.create,
+    h.readJob,
+    h.cancel,
+    h.readKey,
+    h.journal.read,
+    h.journal.put,
+    h.journal.remove,
+  ])
+    expect(effect).not.toHaveBeenCalled();
+  expect([...h.records.values()]).toEqual([intent]);
+});
+it("clears retained financial state when current recovery authority is lost", async () => {
+  const h = setup(new Map(), true);
+  await h.controller.refresh();
+  h.list.mockRejectedValueOnce(platformError("denied"));
+  await expect(h.controller.refresh()).rejects.toMatchObject({
+    code: "denied",
+  });
+  expect(h.controller.getSnapshot()).toMatchObject({
+    retained: true,
+    generations: null,
+    jobs: null,
+    key: "unknown",
+    error: { code: "denied" },
+    operation: null,
+  });
+  expect(h.readKey).not.toHaveBeenCalled();
+});
+it("fences a retained read after the session closes", async () => {
+  const h = setup(new Map(), true),
+    g = deferred<BackupGenerationPage>();
+  h.list.mockReturnValueOnce(g.promise);
+  const work = h.controller.refresh();
+  h.lifetime.abort();
+  g.resolve({
+    budgetId,
+    currentGenerationId: generation.id,
+    generations: [generation],
+    nextCursor: null,
+  });
+  await expect(work).rejects.toMatchObject({ code: "cancelled" });
+  expect(h.controller.getSnapshot()).toMatchObject({
+    closed: true,
+    retained: true,
+    generations: null,
+    jobs: null,
   });
 });

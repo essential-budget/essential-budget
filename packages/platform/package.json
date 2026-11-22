@@ -171,6 +171,50 @@
     "./browser/budget-export.worker": {
       "types": "./dist/browser/budget-export.worker.d.ts",
       "default": "./dist/browser/budget-export.worker.js"
+    },
+    "./planner-navigation": {
+      "types": "./dist/planner-navigation.d.ts",
+      "default": "./dist/planner-navigation.js"
+    },
+    "./report-route": {
+      "types": "./dist/report-route.d.ts",
+      "default": "./dist/report-route.js"
+    },
+    "./browser-report-export-worker": {
+      "types": "./dist/browser-report-export-worker.d.ts",
+      "default": "./dist/browser-report-export-worker.js"
+    },
+    "./browser/report-export.worker": {
+      "types": "./dist/browser/report-export.worker.d.ts",
+      "default": "./dist/browser/report-export.worker.js"
+    },
+    "./server/provisioning-key-reader": {
+      "types": "./dist/server/provisioning-key-reader.d.ts",
+      "default": "./dist/server/provisioning-key-reader.js"
+    },
+    "./server/provisioning-vault-coordinator": {
+      "types": "./dist/server/provisioning-vault-coordinator.d.ts",
+      "default": "./dist/server/provisioning-vault-coordinator.js"
+    },
+    "./server/provisioning-first-owner-journal": {
+      "types": "./dist/server/provisioning-first-owner-journal.d.ts",
+      "default": "./dist/server/provisioning-first-owner-journal.js"
+    },
+    "./server/provisioning-first-owner-coordinator": {
+      "types": "./dist/server/provisioning-first-owner-coordinator.d.ts",
+      "default": "./dist/server/provisioning-first-owner-coordinator.js"
+    },
+    "./server/provisioning-runtime-reader": {
+      "types": "./dist/server/provisioning-runtime-reader.d.ts",
+      "default": "./dist/server/provisioning-runtime-reader.js"
+    },
+    "./server/provisioning-initializer": {
+      "types": "./dist/server/provisioning-initializer.d.ts",
+      "default": "./dist/server/provisioning-initializer.js"
+    },
+    "./server/provisioning-owner-setup": {
+      "types": "./dist/server/provisioning-owner-setup.d.ts",
+      "default": "./dist/server/provisioning-owner-setup.js"
     }
   },
   "scripts": {
@@ -178,17 +222,21 @@
     "lint": "eslint .",
     "type-check": "tsc --project tsconfig.json && tsc --project tsconfig.tests.json",
     "test:integration": "vitest run --config vitest.integration.config.ts",
-    "build:image-services": "node ../../scripts/build-image-services.mjs",
+    "build:image-services": "bun ../../scripts/build-image-services.ts",
     "test:recovery": "vitest run --config vitest.recovery.config.ts"
   },
   "dependencies": {
     "@essential-budget/core": "workspace:*",
     "@imagemagick/magick-wasm": "0.0.44",
+    "@noble/hashes": "2.4.0",
     "@supabase/auth-js": "2.118.0",
     "@supabase/realtime-js": "2.118.0",
-    "zod": "4.6.7",
+    "@zip.js/zip.js": "2.23.0",
     "age-encryption": "0.3.1",
-    "@zip.js/zip.js": "2.23.0"
+    "exceljs": "4.4.0",
+    "ipaddr.js": "2.5.0",
+    "nodemailer": "10.6.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "vitest": "5.0.4"

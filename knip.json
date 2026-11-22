@@ -5,7 +5,8 @@
       "entry": [
         "scripts/no-network.mjs",
         "scripts/build-local-baseline.ts",
-        "scripts/tests/**/*.unit.test.ts"
+        "scripts/tests/**/*.unit.test.ts",
+        "scripts/tests/fixtures/hosted-function-runtime-deno.mjs"
       ],
       "project": ["scripts/**/*.{ts,mjs}", "*.{ts,mjs}"],
       "ignoreBinaries": ["openssl"]
@@ -35,7 +36,12 @@
         "src/server/edge/image-cleanup.ts",
         "src/server/edge/job-dispatch.ts",
         "src/server/edge/backup-download.ts",
-        "src/server/edge/restore-image.ts"
+        "src/server/edge/restore-image.ts",
+        "src/server/edge/instance-admission.ts",
+        "src/server/edge/instance-invitation-email.ts",
+        "src/server/edge/instance-email-configuration.ts",
+        "src/server/edge/instance-member-reset.ts",
+        "src/server/edge/instance-owner-recovery.ts"
       ],
       "project": [
         "src/**/*.ts",

@@ -41,6 +41,120 @@ const password = {
   password: "synthetic-password",
 };
 const key = `essential-budget:auth:${browserConnection.projectReference}`;
+
+it("keeps timezone ownership across bootstrap refresh and exact journal recovery across sign-out", async () => {
+  const mutationStorage = memoryStorage();
+  const requestId = "00000000-0000-4000-8000-000000000095";
+  const command = {
+    command: "timezone.set",
+    requestId,
+    expectedVersion: 1,
+    timezone: "America/New_York",
+  };
+  let version = 1,
+    timezone = "UTC",
+    writes = 0;
+  const { controller } = fixture(
+    (url, init) => {
+      if (url.includes("/token?")) return authResponse(url, authSession());
+      if (url.includes("/logout?")) return authResponse(url, null, 204);
+      if (url.endsWith("/fn_timezone_mutate")) {
+        expect(JSON.parse(String(init.body))).toEqual({ request: command });
+        version = 2;
+        timezone = "America/New_York";
+        writes++;
+        if (writes === 1) throw new Error("synthetic lost response");
+        return authResponse(url, {
+          requestId,
+          userId: sessionUser,
+          timezone,
+          settingsVersion: version,
+          scopeRevision: 5,
+        });
+      }
+      return authResponse(url, {
+        ...readyBootstrap(),
+        timezone,
+        settingsVersion: version,
+        scopeRevision: version + 3,
+      });
+    },
+    { mutationStorage },
+  );
+  controller.select(browserConnection);
+  await signedOut(controller);
+  await controller.signIn(password);
+  await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  const first = controller.ready().timezone;
+  await expect(first.mutate(command)).rejects.toMatchObject({
+    code: "transport_outcome_unknown",
+  });
+  await controller.refresh();
+  expect(controller.ready().timezone).toBe(first);
+  expect(first.getSnapshot()).toMatchObject({
+    timezone: "America/New_York",
+    pending: [{ command, status: "uncertain" }],
+  });
+  await controller.signOut();
+  expect(first.getSnapshot()).toMatchObject({
+    closed: true,
+    timezone: null,
+    pending: [],
+  });
+  expect(mutationStorage.length).toBe(1);
+  await controller.signIn(password);
+  await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  const second = controller.ready().timezone;
+  expect(second).not.toBe(first);
+  await second.retry(requestId);
+  expect(second.getSnapshot()).toMatchObject({
+    timezone: "America/New_York",
+    settingsVersion: 2,
+    pending: [],
+  });
+  expect(writes).toBe(2);
+  expect(mutationStorage.length).toBe(0);
+});
+
+it("preserves a confirmed timezone receipt when post-commit bootstrap failure retires its owner", async () => {
+  const mutationStorage = memoryStorage();
+  const requestId = "00000000-0000-4000-8000-000000000096";
+  let committed = false;
+  const { controller } = fixture(
+    (url) => {
+      if (url.includes("/token?")) return authResponse(url, authSession());
+      if (url.endsWith("/fn_timezone_mutate")) {
+        committed = true;
+        return authResponse(url, {
+          requestId,
+          userId: sessionUser,
+          timezone: "Asia/Tokyo",
+          settingsVersion: 2,
+          scopeRevision: 5,
+        });
+      }
+      if (committed) throw new Error("synthetic read unavailable");
+      return authResponse(url, { ...readyBootstrap(), settingsVersion: 1 });
+    },
+    { mutationStorage },
+  );
+  controller.select(browserConnection);
+  await signedOut(controller);
+  await controller.signIn(password);
+  await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  const owner = controller.ready().timezone;
+  await expect(
+    owner.mutate({
+      command: "timezone.set",
+      requestId,
+      expectedVersion: 1,
+      timezone: "Asia/Tokyo",
+    }),
+  ).resolves.toMatchObject({ requestId, timezone: "Asia/Tokyo" });
+  expect(controller.getSnapshot().status).toBe("error");
+  expect(owner.getSnapshot().closed).toBe(true);
+  expect(mutationStorage.length).toBe(0);
+});
 async function signedOut(controller: BrowserSession) {
   await expect.poll(() => controller.getSnapshot().status).toBe("signed-out");
 }
@@ -809,7 +923,7 @@ it("loads navigation only on demand, preserves it across prerequisite refresh an
   expect(controller.getSnapshot().status).toBe("signed-out");
 });
 
-it("converges loaded navigation, prerequisites and budget rows concurrently on a settings hint", async () => {
+it("refreshes changed prerequisites before concurrently reconciling navigation and budget rows", async () => {
   const baseline = readyBootstrap();
   if (baseline.state !== "ready")
     throw new Error("Expected ready synthetic bootstrap");
@@ -843,6 +957,13 @@ it("converges loaded navigation, prerequisites and budget rows concurrently on a
       "fn_budget_navigation_read",
     ].map((name) => [name, deferredAuth<Response>()]),
   );
+  const financial = new Map(
+    ["fn_accounts_read", "fn_categories_read", "fn_flows_read"].map((name) => [
+      name,
+      deferredAuth<Response>(),
+    ]),
+  );
+  const financialStarted = new Set<string>();
   const started = new Set<string>();
   let hold = false;
   const hint = {
@@ -856,6 +977,11 @@ it("converges loaded navigation, prerequisites and budget rows concurrently on a
   const { controller } = fixture(
     (url, init) => {
       const name = new URL(url).pathname.split("/").at(-1) ?? "";
+      const blockedFinancial = financial.get(name);
+      if (hold && blockedFinancial) {
+        financialStarted.add(name);
+        return blockedFinancial.promise;
+      }
       const wait = waits.get(name);
       if (hold && wait) {
         started.add(name);
@@ -898,6 +1024,15 @@ it("converges loaded navigation, prerequisites and budget rows concurrently on a
   expect(ready.budgetNavigation.getSnapshot().confirmed).toBeNull();
   await ready.budgetNavigation.refresh();
   hold = true;
+  const target = { budgetId: baseline.budgets[0]!.id };
+  const held = Promise.allSettled([
+    ready.data.listAccounts(ready.context, target),
+    ready.data.listCategories(ready.context, target),
+    ready.data.listFlows(ready.context, target),
+  ]);
+  await expect
+    .poll(() => [...financialStarted].sort())
+    .toEqual([...financial.keys()].sort());
   const socket = SyntheticSocket.sockets[0];
   if (!socket) throw new Error("Expected synthetic subscription peer");
   socket.receive({
@@ -915,6 +1050,29 @@ it("converges loaded navigation, prerequisites and budget rows concurrently on a
       },
     },
   });
+  await expect.poll(() => [...started]).toEqual(["fn_session_bootstrap"]);
+  expect(controller.getSnapshot().status).toBe("ready");
+  for (const [name, wait] of financial)
+    wait.resolve(
+      authResponse(browserOrigin + "/rest/v1/rpc/" + name, {
+        ...target,
+        permission: "owner",
+        scopeRevision: 4,
+        items: [],
+      }),
+    );
+  expect((await held).map((result) => result.status)).toEqual([
+    "fulfilled",
+    "fulfilled",
+    "fulfilled",
+  ]);
+  waits.get("fn_session_bootstrap")!.resolve(
+    authResponse(browserOrigin + "/rest/v1/rpc/fn_session_bootstrap", {
+      ...baseline,
+      selectedBudgetId: null,
+      scopeRevision: 5,
+    }),
+  );
   await expect
     .poll(() => [...started].sort())
     .toEqual([...waits.keys()].sort());
@@ -1501,3 +1659,101 @@ it.each(["EB_MEMBERSHIP_REQUIRED", "EB_UNAUTHENTICATED"] as const)(
     expect(() => controller.ready()).toThrow();
   },
 );
+
+it("constructs Home without another prerequisite read and retires all data after Home membership refusal", async () => {
+  const summary = {
+    recentReceipts: [],
+    recentShoppingLists: [],
+    recentRecipes: [],
+    themes: [],
+    iconSets: [],
+  };
+  let denied = false;
+  const { controller, fetch } = fixture((url) =>
+    authResponse(
+      url,
+      url.includes("/token?")
+        ? authSession()
+        : url.endsWith("/fn_home_dashboard_read")
+          ? denied
+            ? { code: "42501", message: "EB_MEMBERSHIP_REQUIRED" }
+            : summary
+          : readyBootstrap(),
+      url.endsWith("/fn_home_dashboard_read") && denied ? 403 : 200,
+    ),
+  );
+  controller.select(browserConnection);
+  await signedOut(controller);
+  await controller.signIn(password);
+  await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  const ready = controller.ready();
+  expect(ready.home.getSnapshot().status).toBe("idle");
+  expect(
+    fetch.mock.calls.filter(([url]) => url.endsWith("/fn_home_dashboard_read")),
+  ).toHaveLength(0);
+  await ready.home.refresh();
+  expect(ready.home.getSnapshot().summary).toEqual(summary);
+  denied = true;
+  await expect(ready.home.refresh()).rejects.toMatchObject({
+    code: "membership_required",
+  });
+  expect(controller.getSnapshot()).toMatchObject({
+    status: "auth-error",
+    error: { code: "membership_required" },
+  });
+  expect(ready.home.getSnapshot()).toEqual({
+    status: "closed",
+    summary: null,
+    error: null,
+  });
+  expect(ready.budgets.getSnapshot().rows).toEqual([]);
+  expect(() => controller.ready()).toThrow(
+    expect.objectContaining({ code: "unauthenticated" }),
+  );
+  expect(
+    fetch.mock.calls.filter(([url]) => url.endsWith("/fn_home_dashboard_read")),
+  ).toHaveLength(2);
+});
+it("fences a held Home response after switching away from its browser session", async () => {
+  const held = deferredAuth<Response>();
+  let requested = false,
+    homeUrl = "";
+  const { controller } = fixture((url) => {
+    if (url.endsWith("/fn_home_dashboard_read")) {
+      requested = true;
+      homeUrl = url;
+      return held.promise;
+    }
+    return authResponse(
+      url,
+      url.includes("/token?") ? authSession() : readyBootstrap(),
+    );
+  });
+  controller.select(browserConnection);
+  await signedOut(controller);
+  await controller.signIn(password);
+  await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  const home = controller.ready().home;
+  const outcome = expect(home.refresh()).rejects.toMatchObject({
+    code: "cancelled",
+  });
+  await expect.poll(() => requested).toBe(true);
+  controller.disconnect();
+  await outcome;
+  held.resolve(
+    authResponse(homeUrl, {
+      recentReceipts: [],
+      recentShoppingLists: [],
+      recentRecipes: [],
+      themes: [{ id: sessionUser, name: "Synthetic late" }],
+      iconSets: [],
+    }),
+  );
+  await Promise.resolve();
+  expect(home.getSnapshot()).toEqual({
+    status: "closed",
+    summary: null,
+    error: null,
+  });
+  expect(controller.getSnapshot().status).toBe("unselected");
+});

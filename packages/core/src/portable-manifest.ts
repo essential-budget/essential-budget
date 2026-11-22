@@ -10,6 +10,12 @@ import {
 export const portablePartMaxBytes = 4 * 1024 * 1024;
 export const portableCipherMaxBytes = portablePartMaxBytes + 4096;
 export const portablePageMaxEntries = 256;
+export const portableCurrentContentVersion = 3;
+export const portableContentVersionSchema = z.union([
+  z.literal(1),
+  z.literal(2),
+  z.literal(portableCurrentContentVersion),
+]);
 
 export const budgetPortableKinds = [
   "budget",
@@ -88,7 +94,7 @@ const keySchema = z.strictObject({
 });
 const manifestFields = {
   format: z.literal("essential-budget-portable-v1"),
-  contentVersion: z.union([z.literal(1), z.literal(2)]),
+  contentVersion: portableContentVersionSchema,
   generationId: uuidSchema,
   createdAt: instantSchema,
   sourceId: uuidSchema,

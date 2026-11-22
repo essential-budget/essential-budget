@@ -37,6 +37,12 @@ export const accountEntitySchema = z.strictObject({
   updatedAt: instantSchema,
   version: versionSchema,
 });
+/** A committed account update may carry its locked pre-write balance; old receipts omit it. */
+export const accountMutationEntrySchema = z.strictObject({
+  kind: z.literal("account"),
+  entity: accountEntitySchema,
+  balanceBefore: minorUnitsSchema.optional(),
+});
 const target = {
   requestId: uuidSchema,
   budgetId: uuidSchema,
@@ -112,12 +118,7 @@ export const accountMutationResultSchema = z
   .strictObject({
     requestId: uuidSchema,
     entities: z
-      .array(
-        z.strictObject({
-          kind: z.literal("account"),
-          entity: accountEntitySchema,
-        }),
-      )
+      .array(accountMutationEntrySchema)
       .refine(
         (entries) =>
           new Set(entries.map(({ entity }) => entity.id)).size ===

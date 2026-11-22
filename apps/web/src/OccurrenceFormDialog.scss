@@ -1,0 +1,96 @@
+ion-list.eb-form.occurrence-edit-form {
+  > ion-item {
+    margin-right: 0;
+  }
+
+  ion-item {
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --inner-padding-end: 0;
+  }
+
+  ion-item.occurrence-selection-item {
+    overflow: hidden;
+  }
+
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .occurrence-parent-link {
+    background: transparent;
+    border: 0;
+    color: var(--ion-color-primary);
+    text-decoration: underline;
+    cursor: pointer;
+    font: inherit;
+  }
+
+  .datetime-field .date-picker-container {
+    margin: 6px 0;
+  }
+
+  .occurrence-form-field {
+    width: 100%;
+    min-width: 0;
+
+    .field-label {
+      white-space: normal;
+      min-width: 0;
+    }
+  }
+
+  .occurrence-read-value {
+    padding: 10px 0;
+    font-size: 1rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .occurrence-locked-category {
+    color: var(--ion-color-medium);
+  }
+
+  .occurrence-selection-trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    min-height: 44px;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: start;
+    font: inherit;
+    cursor: pointer;
+
+    > span:not(.eb-icon) {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--ion-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.occurrence-conflict-preview {
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+}

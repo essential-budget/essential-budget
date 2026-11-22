@@ -429,6 +429,10 @@ it("composes ordered grouped recovery with committed SQL choices and later durab
         formatLocale: "es-MX",
         theme: "dark",
         fontScale: 1.25,
+        chartPreferences: {},
+        plannerPreferences: {},
+        plannerHeaderType: 0,
+        maxEventsPerDay: null,
       });
       expect(
         await query("SELECT to_jsonb(count(*)) FROM public.budgets;"),
@@ -451,6 +455,10 @@ it("composes ordered grouped recovery with committed SQL choices and later durab
     formatLocale: "es-MX",
     theme: "dark",
     fontScale: 1.25,
+    chartPreferences: {},
+    plannerPreferences: {},
+    plannerHeaderType: 0,
+    maxEventsPerDay: null,
   });
   expect(submitted.archiveCleanup).toEqual(["complete", "complete"]);
   expect(submitted.stageRelease).toEqual(["unconfirmed", "unconfirmed"]);

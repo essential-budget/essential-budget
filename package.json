@@ -91,7 +91,9 @@
     "check:archive-delivery": "playwright test --config playwright.archive-delivery.config.ts",
     "check:pwa": "playwright test --config playwright.pwa.config.ts",
     "verify:linux-credentials": "node scripts/run-local.mjs check:linux-credentials --filter=@essential-budget/desktop",
-    "verify:windows-packaged-lifecycle": "node scripts/run-local.mjs check:windows-packaged-lifecycle --filter=@essential-budget/desktop"
+    "verify:windows-packaged-lifecycle": "node scripts/run-local.mjs check:windows-packaged-lifecycle --filter=@essential-budget/desktop",
+    "probe:auth-reset": "node scripts/run-local.mjs probe:auth-reset --filter=@essential-budget/feasibility",
+    "check:function-runtime": "python3 scripts/check-function-runtime.py"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -110,5 +112,9 @@
     "@playwright/test": "1.64.1"
   },
   "type": "module",
-  "license": "MIT"
+  "license": "MIT",
+  "overrides": {
+    "uuid": "11.1.1",
+    "unzipper": "0.12.5"
+  }
 }

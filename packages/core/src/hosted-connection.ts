@@ -65,10 +65,7 @@ export function parseConnectionLink(input: string): HostedConnection {
     JSON.parse(decodeURIComponent(fragment)) as unknown,
   );
 }
-export function connectionLink(
-  connection: HostedConnection,
-  appOrigin: string,
-): string {
+export function connectionAppOrigin(appOrigin: string): string {
   const origin = new URL(appOrigin);
   if (
     !secureAppOrigin(origin) ||
@@ -79,8 +76,15 @@ export function connectionLink(
     origin.pathname !== "/"
   )
     throw new Error("invalid_connection_origin");
+  return origin.origin;
+}
+
+export function connectionLink(
+  connection: HostedConnection,
+  appOrigin: string,
+): string {
   return (
-    origin.origin +
+    connectionAppOrigin(appOrigin) +
     "/#connect=" +
     encodeURIComponent(JSON.stringify(hostedConnectionSchema.parse(connection)))
   );

@@ -1,3 +1,7 @@
+import {
+  createHostedFunctionRuntimeHandler,
+  hostedFunctionBuildFingerprint,
+} from "../hosted-function-runtime-handler.js";
 import { imageServiceEnvironment } from "../image-handler-policy.js";
 import {
   createImageCleanupHandler,
@@ -19,6 +23,16 @@ try {
     fetch,
     now: () => Date.now(),
   });
+  handler = createHostedFunctionRuntimeHandler(
+    {
+      service: "image-cleanup",
+      projectReference: configuration.projectReference,
+      fingerprint: hostedFunctionBuildFingerprint,
+      deploymentId: Deno.env.get("DENO_DEPLOYMENT_ID"),
+      secretKeys: Deno.env.get("SUPABASE_SECRET_KEYS"),
+    },
+    handler,
+  );
 } catch {
   handler = (request) => unavailableImageHandler(request, "service");
 }

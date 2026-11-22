@@ -207,6 +207,7 @@ it("saves grid layouts in the current locale scope, preserves other preferences 
     defaultBudgetGridLayout,
     defaultAccountGridLayout,
     defaultFlowGridLayout,
+    defaultHistoryGridLayout,
   } = await import("@essential-budget/platform");
   const input = options();
   const session = await createLocaleSession(input);
@@ -247,8 +248,20 @@ it("saves grid layouts in the current locale scope, preserves other preferences 
     accounts,
     flows,
   });
+  const history = {
+    ...defaultHistoryGridLayout(false),
+    statuses: ["deleted" as const],
+  };
+  session.saveHistoryGrid(history);
+  expect(session.getPreferences().gridLayouts).toEqual({
+    budgets: layout,
+    accounts,
+    flows,
+    history,
+  });
   session.saveAccountGrid(accounts);
   expect(session.getPreferences().gridLayouts?.flows).toEqual(flows);
+  expect(session.getPreferences().gridLayouts?.history).toEqual(history);
   const before = session.getPreferences();
   input.store.write.mockImplementation(() => {
     throw new Error("unavailable");
@@ -260,10 +273,272 @@ it("saves grid layouts in the current locale scope, preserves other preferences 
   expect(() => session.saveFlowGrid(defaultFlowGridLayout(false))).toThrow(
     "preferences_save",
   );
+  expect(() => session.saveHistoryGrid({ ...history, statuses: [] })).toThrow(
+    "preferences_save",
+  );
   expect(session.getPreferences()).toBe(before);
   unsubscribe();
   session.dispose();
   expect(() => session.saveBudgetGrid(layout)).toThrow("preferences_save");
   expect(() => session.saveAccountGrid(accounts)).toThrow("preferences_save");
   expect(() => session.saveFlowGrid(flows)).toThrow("preferences_save");
+  expect(() => session.saveHistoryGrid(history)).toThrow("preferences_save");
+});
+
+it("commits Planner preferences before publication, retains unrelated settings and recovers failed writes", async () => {
+  const input = options();
+  const session = await createLocaleSession(input);
+  const listener = vi.fn(() => {
+    expect(input.store.write).toHaveBeenLastCalledWith(
+      session.getPreferences(),
+    );
+  });
+  session.subscribe(listener);
+  const planner = {
+    version: 1 as const,
+    viewMode: "calendar" as const,
+    forecastYears: 5,
+  };
+  session.savePlannerPreferences(planner);
+  session.savePlannerHeaderType(3);
+  session.savePlannerMaxEvents(null);
+  expect(session.getPreferences()).toMatchObject({
+    language: "en",
+    plannerPreferences: planner,
+    plannerHeaderType: 3,
+    maxEventsPerDay: null,
+  });
+  expect(listener).toHaveBeenCalledTimes(3);
+  const before = session.getPreferences();
+  input.store.write.mockImplementation(() => {
+    throw new Error("unavailable");
+  });
+  expect(() => session.savePlannerMaxEvents(10)).toThrow("preferences_save");
+  expect(session.getPreferences()).toBe(before);
+  expect(listener).toHaveBeenCalledTimes(3);
+  input.store.write.mockImplementation(() => {});
+  session.savePlannerMaxEvents(10);
+  expect(session.getPreferences()).toEqual({ ...before, maxEventsPerDay: 10 });
+  expect(() => session.savePlannerHeaderType(6)).toThrow("invalid_input");
+  expect(() =>
+    session.savePlannerPreferences({ version: 1, forecastYears: 6 }),
+  ).toThrow("invalid_input");
+  session.dispose();
+  expect(() => session.savePlannerPreferences({})).toThrow("preferences_save");
+  expect(() => session.savePlannerHeaderType(0)).toThrow("preferences_save");
+  expect(() => session.savePlannerMaxEvents(5)).toThrow("preferences_save");
+});
+
+it("fences reentrant and retired preference writes and refuses a Planner update during language changes", async () => {
+  const input = options();
+  const session = await createLocaleSession(input);
+  input.store.write.mockImplementation(() => {
+    expect(() => session.savePlannerHeaderType(1)).toThrow("preferences_save");
+  });
+  session.savePlannerMaxEvents(3);
+  expect(session.getPreferences().plannerHeaderType).toBeUndefined();
+  const language = session.save(
+    { ...session.getPreferences(), language: "es" },
+    new AbortController().signal,
+  );
+  expect(() => session.savePlannerPreferences({})).toThrow("preferences_save");
+  await language;
+  const before = session.getPreferences();
+  input.store.write.mockImplementation(() => session.dispose());
+  expect(() =>
+    session.savePlannerPreferences({ version: 1, viewMode: "calendar" }),
+  ).toThrow("preferences_save");
+  expect(session.getPreferences()).toBe(before);
+});
+
+it("persists report choices before publication, retains other preferences and recovers failed writes", async () => {
+  const input = options();
+  const session = await createLocaleSession(input);
+  session.savePlannerHeaderType(3);
+  const beforeCharts = session.getPreferences();
+  const chart = {
+    version: 1 as const,
+    report: "cashflow-sankey" as const,
+    period: "yearly" as const,
+    sankey: { nodeWidthEm: 12.5, columnSpacingEm: 15.5 },
+  };
+  const listener = vi.fn(() =>
+    expect(input.store.write).toHaveBeenLastCalledWith(
+      session.getPreferences(),
+    ),
+  );
+  session.subscribe(listener);
+  session.saveChartPreferences(chart);
+  expect(session.getPreferences()).toEqual({
+    ...beforeCharts,
+    chartPreferences: chart,
+  });
+  const before = session.getPreferences();
+  expect(() =>
+    session.saveChartPreferences({
+      ...chart,
+      sankey: { ...chart.sankey, columnSpacingEm: 15.49 },
+    }),
+  ).toThrow("invalid_input");
+  expect(listener).toHaveBeenCalledTimes(1);
+  input.store.write.mockImplementation(() => {
+    throw new Error("unavailable");
+  });
+  expect(() => session.saveChartPreferences({})).toThrow("preferences_save");
+  expect(session.getPreferences()).toBe(before);
+  expect(listener).toHaveBeenCalledTimes(1);
+  input.store.write.mockImplementation(() => {});
+  session.saveChartPreferences({});
+  expect(session.getPreferences()).toEqual({ ...before, chartPreferences: {} });
+  expect(listener).toHaveBeenCalledTimes(2);
+  session.dispose();
+  expect(() => session.saveChartPreferences(chart)).toThrow("preferences_save");
+});
+
+it("fences reentrant, language-change and retired report preference writes", async () => {
+  const input = options();
+  const session = await createLocaleSession(input);
+  input.store.write.mockImplementation(() => {
+    expect(() =>
+      session.saveChartPreferences({ version: 1, period: "yearly" }),
+    ).toThrow("preferences_save");
+  });
+  session.saveChartPreferences({ version: 1, period: "daily" });
+  const language = session.save(
+    { ...session.getPreferences(), language: "es" },
+    new AbortController().signal,
+  );
+  expect(() => session.saveChartPreferences({})).toThrow("preferences_save");
+  await language;
+  expect(session.getPreferences().chartPreferences).toEqual({
+    version: 1,
+    period: "daily",
+  });
+  const before = session.getPreferences();
+  input.store.write.mockImplementation(() => session.dispose());
+  expect(() => session.saveChartPreferences({})).toThrow("preferences_save");
+  expect(session.getPreferences()).toBe(before);
+});
+
+it("resets only the current preference record to account defaults and publishes after persistence", async () => {
+  const { createPreferenceStore, preferenceKey } =
+    await import("@essential-budget/platform");
+  const scope = { instance: "synthetic-instance", user: "synthetic-user" };
+  const key = preferenceKey(scope);
+  const held = new Map([
+    ["synthetic-pending-request", "held intent"],
+    ["synthetic-recovery-identity", "held recovery"],
+    [
+      preferenceKey({ ...scope, user: "another-user" }),
+      "another preference record",
+    ],
+  ]);
+  const values = new Map(held);
+  values.set(
+    key,
+    JSON.stringify({
+      language: "en",
+      formatLocale: "en-US",
+      theme: "light",
+      dateFormat: "long",
+      fontScale: 1.5,
+      budgetDestination: { kind: "calendar" },
+    }),
+  );
+  const writes: string[] = [];
+  const store = createPreferenceStore(
+    {
+      getItem: (name) => values.get(name) ?? null,
+      setItem: (name, value) => {
+        writes.push(name);
+        values.set(name, value);
+      },
+    },
+    scope,
+  );
+  const defaults = {
+    language: "es" as const,
+    formatLocale: "es-ES",
+    theme: "dark" as const,
+  };
+  const session = await createLocaleSession({
+    ...options(),
+    store,
+    defaultPreferences: defaults,
+  });
+  const published = vi.fn(() => {
+    expect(JSON.parse(values.get(key)!)).toEqual(session.getPreferences());
+    expect(session.i18n.language).toBe("es");
+  });
+  session.subscribe(published);
+  await session.reset(new AbortController().signal);
+  expect(session.getPreferences()).toEqual(defaults);
+  expect(session.timeZone).toBe("America/New_York");
+  expect(writes).toEqual([key]);
+  expect(published).toHaveBeenCalledTimes(1);
+  expect(new Map([...values].filter(([name]) => name !== key))).toEqual(held);
+  session.dispose();
+});
+
+it("keeps committed preferences after a failed reset and permits an explicit retry", async () => {
+  const input = options();
+  input.store.read.mockReturnValue({
+    language: "en",
+    formatLocale: "en-US",
+    theme: "light",
+    dateFormat: "long",
+    fontScale: 1.5,
+  });
+  const defaults = {
+    language: "es" as const,
+    formatLocale: "es-ES",
+    theme: "system" as const,
+  };
+  const session = await createLocaleSession({
+    ...input,
+    defaultPreferences: defaults,
+  });
+  const before = session.getPreferences(),
+    published = vi.fn();
+  session.subscribe(published);
+  input.store.write.mockImplementationOnce(() => {
+    throw Error("Synthetic storage refusal");
+  });
+  await expect(session.reset(new AbortController().signal)).rejects.toThrow(
+    "preferences_save",
+  );
+  expect(session.getPreferences()).toBe(before);
+  expect(session.i18n.language).toBe("en");
+  expect(published).not.toHaveBeenCalled();
+  await session.reset(new AbortController().signal);
+  expect(session.getPreferences()).toEqual(defaults);
+  expect(published).toHaveBeenCalledTimes(1);
+  session.dispose();
+});
+
+it("serializes device resets and never publishes canceled or retired reset writes", async () => {
+  const input = options();
+  const session = await createLocaleSession({
+    ...input,
+    defaultPreferences: {
+      language: "es",
+      formatLocale: "es-ES",
+      theme: "dark",
+    },
+  });
+  const before = session.getPreferences();
+  const controller = new AbortController();
+  const pending = session.reset(controller.signal);
+  const duplicate = expect(
+    session.reset(new AbortController().signal),
+  ).rejects.toThrow("preferences_save");
+  controller.abort();
+  await duplicate;
+  await expect(pending).rejects.toThrow("preferences_save");
+  expect(session.getPreferences()).toBe(before);
+  expect(input.store.write).not.toHaveBeenCalled();
+  const retired = session.reset(new AbortController().signal);
+  session.dispose();
+  await expect(retired).rejects.toThrow("preferences_save");
+  expect(input.store.write).not.toHaveBeenCalled();
 });

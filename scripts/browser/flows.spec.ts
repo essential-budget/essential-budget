@@ -650,7 +650,7 @@ test("two flow conflicts review the complete current aggregate and preserve the 
     "$9.00",
   );
   await expect(conflict.getByTestId("schedule-read-start")).toHaveText(
-    "Mar 1, 2024",
+    "3/1/24",
   );
   await otherFlowWrite(2, "Latest flow writer");
   await conflict
@@ -725,7 +725,7 @@ test("live flow permission downgrade closes a conflict and permits a read-only v
     "$9.00",
   );
   await expect(form(page).getByTestId("schedule-read-start")).toHaveText(
-    "Mar 1, 2024",
+    "3/1/24",
   );
   await expect(
     form(page).getByRole("textbox", {
@@ -994,7 +994,13 @@ for (const language of ["en", "es"] as const) {
     const labels = language === "en" ? commonEn : commonEs;
     await page.setViewportSize({ width: 1024, height: 852 });
     await setup(page, origins.get(context)!, language);
-    await page.goto(origins.get(context)! + "/user/settings");
+    // Keep the established preference session while opening the real settings UI.
+    await page.getByRole("button", { name: labels.menu, exact: true }).click();
+    const menu = page.locator("ion-modal.main-menu-modal.show-modal");
+    await menu
+      .getByRole("button", { name: labels.preferences, exact: true })
+      .click();
+    await expect(menu).toHaveCount(0);
     const slider = page.getByRole("slider");
     await expect(slider).toBeVisible();
     await slider.click();
@@ -1002,6 +1008,8 @@ for (const language of ["en", "es"] as const) {
       "aria-busy",
       "false",
     );
+    // The native range updates after the page's React save state settles.
+    await expect(slider).toBeEnabled();
     await slider.focus();
     await expect(slider).toBeFocused();
     for (let step = 0; step < 10; step++) {
@@ -1014,6 +1022,7 @@ for (const language of ["en", "es"] as const) {
         "aria-busy",
         "false",
       );
+      await expect(slider).toBeEnabled();
     }
     await expect(page.locator("html")).toHaveCSS("font-size", "24px");
     await page.setViewportSize({ width: 393, height: 852 });

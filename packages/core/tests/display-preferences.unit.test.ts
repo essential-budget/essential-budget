@@ -9,6 +9,10 @@ describe("retained display choices", () => {
     const values = [
       {},
       { version: 1 },
+      ...["short", "medium", "long"].map((dateFormat) => ({
+        version: 1,
+        dateFormat,
+      })),
       { version: 1, fontScale: 0.75 },
       { version: 1, fontScale: 2 },
       { version: 1, fontScale: 1.125 },
@@ -32,6 +36,11 @@ describe("retained display choices", () => {
       null,
       [],
       { fontScale: 1 },
+      { dateFormat: "short" },
+      ...[null, 0, true, {}, [], "locale", "full"].map((dateFormat) => ({
+        version: 1,
+        dateFormat,
+      })),
       { version: 2 },
       { version: "1" },
       { version: 1, fontScale: null },

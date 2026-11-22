@@ -15,3 +15,23 @@
 .group-origin {
   overflow-wrap: anywhere;
 }
+
+.group-join-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.group-join .group-join-card {
+  display: block;
+  width: auto;
+  min-height: 0;
+  margin: 1rem 0;
+  padding: 1rem;
+
+  form {
+    margin-top: 1rem;
+    padding: 0;
+  }
+}

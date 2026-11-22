@@ -1,0 +1,83 @@
+.report-sankey-chart {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+
+  svg {
+    display: block;
+    font-family: var(--eb-theme-font-data, var(--ion-font-family));
+  }
+}
+
+.report-sankey-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.report-sankey-measure {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.report-sankey-history {
+  pointer-events: none;
+}
+
+.report-sankey-labels {
+  fill: var(--ion-text-color);
+  stroke: var(--ion-background-color);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  paint-order: stroke fill;
+  font-weight: 400;
+  pointer-events: none;
+}
+
+.report-sankey-node-hit,
+.report-sankey-links [role="button"] {
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &:focus-visible {
+    outline: 2px solid var(--ion-color-primary);
+    outline-offset: -2px;
+  }
+}
+
+.report-sankey-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 500;
+  background: var(--ion-background-color);
+}
+
+.report-sankey-help {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.report-sankey-settings {
+  ion-item {
+    --min-height: calc(48px * var(--user-font-scale-factor, 1));
+  }
+
+  ion-range {
+    width: 100%;
+  }
+
+  p {
+    padding: 0 16px;
+  }
+}

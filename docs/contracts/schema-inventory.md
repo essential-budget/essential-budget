@@ -1,8 +1,91 @@
 # Effective schema and target invariants
 
+## Hosted setup origin
+
+The fixed project-creation initializer creates `eb_setup.origin` before application
+migrations. Its single row contains protocol version, a server-generated origin UUID,
+creation timestamp and an optional exact public setup intent/project claim. The namespace
+is runtime-owned installation metadata, separate from the public/eb_private application
+catalogs and portable financial content. The application migration count, database versions
+and backup content version do not change.
+
+PUBLIC, anon, authenticated and service_role have no schema, table or function privileges. The
+Management database boundary binds a claim through parameters and the same advisory lock
+used by migrations. A conflicting run/build cannot replace the first claim. Initialization
+requires a new namespace; replay cannot erase existing origin evidence. No credentials,
+financial data or ordinary application API is added. The initializer also installs the private
+`eb_setup.apply_migrations(text,jsonb)` SECURITY INVOKER helper. It runs release-owned migration
+SQL with bound claim data and grants no extra database authority. The initializer remains one
+atomic 1,002-byte command; an absent bridge in an existing origin is not silently installed.
+The shared migration lock and an origin row lock bind initial migration to its original claim.
+See the
+[hosted provisioning contract](hosted-provisioning.md#remote-setup-origin-and-claim).
+
+## Protected instance email configuration
+
+Hosted migration `0202` adds two private instance configuration/receipt tables and eight routines.
+Current administration, live sessions, exact original input and reviewed versions guard replacement
+and disable; protected consumption additionally binds an invitation reservation. Exact resource/grant
+inventories and generated hosted types agree. Local schema remains `0188`; portable content remains
+version 3. All 114 current tables have explicit portable classifications, including credential/recovery
+exclusions. Previously omitted private identity records and routine/runtime entries are reconciled in
+D1991 without altering implementation grants. See the
+[configuration contract](instance-email-configuration.md) and
+[executed SQL evidence](../plans/migration/evidence/07.1-instance-email-configuration-sql.md).
+
+## Atomic explicit sharing mode
+
+Hosted migration `0201` adds `public.fn_budget_sharing_mode_set(jsonb)` with authenticated-only
+execution, current owner checks and one transaction for reviewed Personal cleanup or Shared
+grouping. Exact resource/grant inventories and generated hosted types agree; local schema stays
+at `0188`. No table, column or backup content change. See the
+[mode contract](budget-sharing-mode.md) and
+[executed SQL evidence](../plans/migration/evidence/07.1-budget-sharing-mode-sql.md).
+
+## Recipient invitation metadata
+
+Shared migration 0175 adds nullable `recipient_id`, `recipient_email` and `declined_at`
+to `public.invitations`, with targeted account cleanup and exclusive terminal decline.
+Hosted 0176 adds the authenticated recipient read and refreshes the exact complete
+recovery schema guard. Both raw catalogs and complete access/resource/portable
+inventories agree. Invitations remain excluded access grants; unknown columns still
+fail the guard and backup content version remains 3. Private inviter blocking remains
+required by the corrected source dispositions, with its storage and commands pending.
+See [the invitation contract](budget-invitations.md).
+
+## Shared grouped planning mutation
+
+Migration `0166` adds private `fn_occurrence_batch_input` and
+`fn_occurrence_group_mutate` routines plus public `fn_occurrence_batch`. The existing
+Planner command now delegates to that engine without changing its signature,
+validator or request fingerprint. Private helpers grant no application execution;
+the public command grants only the appropriate hosted or local application role
+and enforces current membership, recovery prerequisites and budget edit authority.
+No table, column, event shape or backup format changes. Access/resource inventories
+and both raw catalogs match. See [executed evidence](../plans/migration/evidence/06.4-occurrence-batch-sql.md).
+
 Status: G1 inventory established in slice 01.2 on 2026-10-16. The [phase 02.1 structural baseline](database-foundation.md) is complete with twelve shared migrations, 67 application tables and four routines on PostgreSQL 17. The [source-target reconciliation](inventory/schema-targets.csv) accounts for all 355 observed objects and preserves every pending protocol/projection/platform replacement. The complete phase 02 authorization and hostile-client gate remains in progress; no security pass is claimed.
 
 ## Financial collection reads
+
+Shared migration `0156` adds the private strict History deletion validator and
+authenticated atomic command. Existing actor/budget guards, exhaustive resource
+ownership, hosted grants and both raw catalogs cover the new signatures. Its timing
+and amount helpers share a private predicate for explicit removed-History manual
+payments without relaxing legacy orphan refusal. Eight earlier Phase 06.4 routine ownership entries are reconciled
+with their existing grants and actual tests. See the
+[deletion contract](history-deletion.md); adapter ownership and mounted delivery
+remain pending.
+
+Shared migration `0154` makes `schedule_positions.history_id` nullable for explicit
+History removal and adds one private serialized deferred invariant. Linked markers
+retain their composite foreign key. Complete flow reads expose a nonempty
+`removedHistoryPositions` list only where needed, and complete-read validation
+requires the corresponding History to be absent. Hosted migration `0155` advances
+new budget captures to content version 3 while preserving older immutable captures
+and strict version-1/version-2 row codecs. Both generated catalogs, resource/access
+inventories and portable dispositions include the change. Client deletion dispatch
+remains pending; see the [deletion contract](history-deletion.md).
 
 Shared migration `0123` adds three budget-authorized account/category/flow read
 routines and one private context validator. Authority, revision, entities and flow

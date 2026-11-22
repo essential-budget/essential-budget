@@ -1,3 +1,4 @@
+import type { ReadBatches } from "./read-batches.js";
 import { interruptible } from "./async-request.js";
 import {
   budgetEntryNeedsReload,
@@ -46,6 +47,7 @@ export interface BudgetCollectionSessionOptions {
   subscriptions?: SubscriptionCapability;
   foreground?(listener: () => void): () => void;
   invalidated?(error: PlatformError): void;
+  readBatches?: ReadBatches;
 }
 /** Own a financial collection beyond page mount, following budget and session lifetime. */
 export function createBudgetCollectionSession<
@@ -109,7 +111,31 @@ export function createBudgetCollectionSession<
     clear();
     const controller = new AbortController();
     try {
-      const collection = input.createCollection(entry, controller.signal);
+      const created = input.createCollection(entry, controller.signal);
+      const batches = input.readBatches;
+      let refreshing: Promise<void> | undefined;
+      const collection: Collection = batches
+        ? {
+            ...created,
+            refresh() {
+              if (refreshing) return refreshing;
+              const operation = batches
+                .run(created.refresh, controller.signal, {
+                  interruptRunning: false,
+                })
+                .finally(() => {
+                  if (refreshing === operation) refreshing = undefined;
+                });
+              refreshing = operation;
+              return operation;
+            },
+            settled: () =>
+              Promise.allSettled([
+                created.settled(),
+                ...(refreshing ? [refreshing] : []),
+              ]).then(() => {}),
+          }
+        : created;
       if (closed || input.entry.getSnapshot().entry !== entry) {
         controller.abort();
         collection.dispose();
@@ -145,7 +171,7 @@ export function createBudgetCollectionSession<
           },
         },
         refresh: async () => {
-          const reading = interruptible(
+          const readCursor = () =>
             input.data.readChanges(
               input.context,
               {
@@ -153,7 +179,9 @@ export function createBudgetCollectionSession<
                 afterRevision: collection.getSnapshot().scopeRevision,
               },
               { signal: controller.signal },
-            ),
+            );
+          const reading = interruptible(
+            batches ? batches.run(readCursor, controller.signal) : readCursor(),
             controller.signal,
           );
           owner.reading = reading;
@@ -175,8 +203,8 @@ export function createBudgetCollectionSession<
             }
             throw platformError("cancelled");
           }
-          // Cursor authorization remains current while a save owns the collection.
-          // Its settling notification retries the complete read without a false outage.
+          // Release the cursor batch before joining the collection's shared read.
+          // Manual refresh and convergence use the same coalesced admission.
           if (!saving) await collection.refresh();
           if (closed || active !== owner) throw platformError("cancelled");
           return collection.getSnapshot().scopeRevision;

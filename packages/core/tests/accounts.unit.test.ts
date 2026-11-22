@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   accountCommandSchema,
   accountEntitySchema,
+  accountMutationEntrySchema,
   accountMutationResultSchema,
   calculateAccountTotals,
 } from "../src/accounts.js";
@@ -38,6 +39,47 @@ const entity = {
 };
 
 describe("complete account command and result boundaries", () => {
+  it("preserves authoritative before-balances without changing old receipts or stored accounts", () => {
+    const original = { kind: "account", entity };
+    expect(accountMutationEntrySchema.parse(original)).toEqual(original);
+    for (const balanceBefore of [
+      -Number.MAX_SAFE_INTEGER,
+      -100,
+      0,
+      100,
+      Number.MAX_SAFE_INTEGER,
+    ]) {
+      const entry = { ...original, balanceBefore };
+      expect(accountMutationEntrySchema.parse(entry)).toEqual(entry);
+      expect(
+        accountMutationResultSchema.parse({
+          requestId: id,
+          scopeRevision: 1,
+          entities: [entry],
+          deleted: [],
+        }).entities,
+      ).toEqual([entry]);
+    }
+    for (const balanceBefore of [
+      null,
+      "1",
+      0.1,
+      Infinity,
+      Number.MAX_SAFE_INTEGER + 1,
+    ])
+      expect(
+        accountMutationEntrySchema.safeParse({ ...original, balanceBefore })
+          .success,
+      ).toBe(false);
+    expect(
+      accountMutationEntrySchema.safeParse({ ...original, balanceAfter: 100 })
+        .success,
+    ).toBe(false);
+    expect(
+      accountEntitySchema.safeParse({ ...entity, balanceBefore: 100 }).success,
+    ).toBe(false);
+  });
+
   it("normalizes creation while preserving explicit nullable fields and exact ranks", () => {
     expect(accountCommandSchema.parse(create)).toEqual({
       ...create,

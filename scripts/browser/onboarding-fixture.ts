@@ -15,21 +15,50 @@ import { gateways } from "./pwa-app-fixture.js";
 const names = z.enum([
   "fn_session_bootstrap",
   "fn_budgets_read",
+  "fn_home_dashboard_read",
   "fn_budget_navigation_read",
   "fn_budget_navigation_mutate",
   "fn_budget_ownership_read",
+  "fn_budget_deletion_read",
+  "fn_retained_budgets_read",
   "fn_changes_read",
   "fn_accounts_read",
   "fn_account_deletion_read",
   "fn_category_deletion_read",
   "fn_flow_deletion_read",
+  "fn_schedule_deletion_read",
+  "fn_schedule_timing_read",
+  "fn_flow_schedule_overview_read",
+  "fn_budget_occurrences_read",
   "fn_categories_read",
   "fn_flows_read",
   "fn_flow_mutate",
+  "fn_occurrence_mutate",
+  "fn_occurrence_save",
+  "fn_occurrence_move",
+  "fn_resolution_mutate",
+  "fn_history_search_read",
+  "fn_history_transactions_read",
+  "fn_history_delete",
   "fn_account_mutate",
   "fn_category_mutate",
   "fn_budget_mutate",
   "fn_onboarding_complete",
+  "fn_timezone_mutate",
+  "fn_notifications_read",
+  "fn_notifications_mark_read",
+  "fn_pending_budget_invitations_read",
+  "fn_budget_invitation_respond",
+  "fn_invitation_blocks_read",
+  "fn_invitation_block_mutate",
+  "fn_budget_members_read",
+  "fn_budget_member_mutate",
+  "fn_budget_sharing_invitations_read",
+  "fn_budget_invitation_issue",
+  "fn_budget_invitation_role_set",
+  "fn_budget_invitation_bind",
+  "fn_budget_invitation_cancel",
+  "fn_budget_sharing_mode_set",
 ]);
 const reply = z.discriminatedUnion("ok", [
   z.object({ ok: z.literal(true), value: z.unknown() }),
@@ -66,10 +95,16 @@ export async function createOnboardingFixture(
   const requests: Array<{ name: z.infer<typeof names>; request?: unknown }> =
     [];
   const failures: unknown[] = [];
+  let before:
+    { name: z.infer<typeof names>; run: () => Promise<void> } | undefined;
+  let beforeWork: Promise<void> | undefined;
   let lose: z.infer<typeof names> | undefined;
+  let loseBefore: z.infer<typeof names> | undefined;
+  let lostRepliesRemaining = 0;
   let hold: z.infer<typeof names> | undefined;
+  let holdAll = false;
   let release: () => void = () => {};
-  let waiting = false;
+  let waiting = 0;
   let waitingFor: Promise<void> | undefined;
   const session = authSession(
     browserConnection.projectReference,
@@ -79,19 +114,32 @@ export async function createOnboardingFixture(
   return {
     requests,
     failures,
+    beforeNext(name: z.infer<typeof names>, run: () => Promise<void>) {
+      if (before || beforeWork)
+        throw new Error("Synthetic before-request step already pending");
+      before = { name, run };
+    },
     query,
     dispose: () => database.dispose(),
-    loseNext: (name: z.infer<typeof names>) => {
+    loseNext: (name: z.infer<typeof names>, count: 1 | 2 = 1) => {
       lose = name;
+      lostRepliesRemaining = count;
     },
-    holdNext: (name: z.infer<typeof names>) => {
+    loseBeforeNext: (name: z.infer<typeof names>) => {
+      loseBefore = name;
+    },
+    holdNext: (name: z.infer<typeof names>, all = false) => {
       hold = name;
+      holdAll = all;
       waitingFor = new Promise<void>((resolve) => {
         release = resolve;
       });
     },
-    release: () => release(),
-    waiting: () => waiting,
+    release: () => {
+      hold = undefined;
+      release();
+    },
+    waiting: () => waiting > 0,
     async connect(page: Page, appOrigin: string, path = "/budgets") {
       const realtime = await routeSyntheticRealtime(page.context());
       await page.addInitScript(
@@ -129,6 +177,22 @@ export async function createOnboardingFixture(
             .strict()
             .parse(await request.json());
           requests.push({ name, ...body });
+          if (before?.name === name) {
+            const run = before.run;
+            before = undefined;
+            beforeWork = run();
+          }
+          if (beforeWork) {
+            await beforeWork;
+            beforeWork = undefined;
+          }
+          if (name === loseBefore) {
+            loseBefore = undefined;
+            return Response.json(
+              { message: "Synthetic request lost before commit" },
+              { status: 503 },
+            );
+          }
           const args =
             name === "fn_session_bootstrap" ? "" : json(body.request);
           const value = reply.parse(
@@ -141,13 +205,17 @@ export async function createOnboardingFixture(
             END $capture$;SELECT current_setting('synthetic.onboarding')::jsonb;COMMIT;`),
           );
           if (name === hold) {
-            hold = undefined;
-            waiting = true;
-            await waitingFor;
-            waiting = false;
+            if (!holdAll) hold = undefined;
+            waiting += 1;
+            try {
+              await waitingFor;
+            } finally {
+              waiting -= 1;
+            }
           }
           if (value.ok && name === lose) {
-            lose = undefined;
+            lostRepliesRemaining -= 1;
+            if (lostRepliesRemaining === 0) lose = undefined;
             return Response.json(
               { message: "Synthetic lost response" },
               { status: 503 },

@@ -1,6 +1,31 @@
+import {
+  historyUndoContext,
+  historyUndoIntent,
+} from "../../packages/core/src/history-undo.js";
+import { historyViewBaseline } from "../../packages/core/src/history-view.js";
+import {
+  historyTransactionPageSchema,
+  assembleHistoryTransactionPages,
+} from "../../packages/core/src/history-transactions.js";
+import {
+  budgetOccurrenceFamilySchema,
+  budgetOccurrencePageSchema,
+  assembleBudgetOccurrencePages,
+} from "../../packages/core/src/budget-occurrence-pages.js";
 import { readFileSync } from "node:fs";
+import { z } from "zod";
+import {
+  resolutionMutationIntent,
+  resolutionIntentCommand,
+  matchesResolutionIntent,
+} from "../../packages/core/src/resolution-intent.js";
+import { transactionEntitySchema } from "../../packages/core/src/transactions.js";
+import { matchesResolutionReceipt } from "../../packages/core/src/resolution-receipt.js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { resolutionMutationResultSchema } from "../../packages/core/src/resolutions.js";
+import {
+  resolutionCommandSchema,
+  resolutionMutationResultSchema,
+} from "../../packages/core/src/resolutions.js";
 import { historyEntitySchema } from "../../packages/core/src/history.js";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { readMigrations } from "../database-inputs.js";
@@ -103,12 +128,187 @@ describe("scoped resolution, archival and restoration", () => {
         actor,
       ),
     ).toBe(true);
+  it("returns the locked balance for resolution and its committed reversal", async () => {
+    const results = z
+      .array(resolutionMutationResultSchema)
+      .length(2)
+      .parse(
+        await run(
+          `${save(resolve)} SELECT set_config('synthetic.resolved',current_setting('synthetic.result'),true); ${undoSaved()}`,
+          `jsonb_build_array(current_setting('synthetic.resolved')::jsonb,current_setting('synthetic.result')::jsonb)`,
+        ),
+      );
+    expect(
+      results.map((result) =>
+        result.entities
+          .filter((entry) => entry.kind === "account")
+          .map((entry) => [
+            entry.entity.id,
+            entry.balanceBefore,
+            entry.entity.balance,
+          ]),
+      ),
+    ).toEqual([[[account, 100, -23]], [[account, -23, 100]]]);
+  });
+  it.each([
+    {
+      name: "empty resolution with reversal",
+      paid: false,
+      deleted: false,
+      reverse: true,
+      transfer: false,
+      expected: [100, 200],
+    },
+    {
+      name: "empty resolution without reversal",
+      paid: false,
+      deleted: false,
+      reverse: false,
+      transfer: false,
+      expected: [-23, 200],
+    },
+    {
+      name: "paid resolution",
+      paid: true,
+      deleted: false,
+      reverse: true,
+      transfer: false,
+      expected: [70, 200],
+    },
+    {
+      name: "paid deletion",
+      paid: true,
+      deleted: true,
+      reverse: true,
+      transfer: false,
+      expected: [70, 200],
+    },
+    {
+      name: "empty deletion",
+      paid: false,
+      deleted: true,
+      reverse: true,
+      transfer: false,
+      expected: [100, 200],
+    },
+    {
+      name: "empty transfer resolution",
+      paid: false,
+      deleted: false,
+      reverse: true,
+      transfer: true,
+      expected: [100, 200],
+    },
+  ])(
+    "prepares and confirms original History undo for $name",
+    async (scenario) => {
+      const isolated = await DisposableDatabase.create();
+      try {
+        await initialize(isolated);
+        const transferSetup = scenario.transfer
+          ? `UPDATE public.flows SET category_id='${transfer}',transfer_to_account_id='${destination}' WHERE id='${flow}';`
+          : "";
+        const post = scenario.paid
+          ? `SELECT public.fn_transaction_mutate(${json({ ...target, command: "transaction.create", requestId: id(990), input: { date: "2011-12-30", amount: 30 } })});`
+          : "";
+        const resolution = {
+          ...(scenario.deleted ? skip : resolve),
+          expectedFlowVersion: scenario.paid ? 2 : 1,
+        };
+        const receipt = resolutionMutationResultSchema.parse(
+          lastJson(
+            await isolated.sql(
+              `BEGIN;${fixture}${seed}${transferSetup}${claims()}${post}SELECT public.fn_resolution_mutate(${json(resolution)});COMMIT;`,
+            ),
+          ),
+        );
+        const recorded = receipt.entities.find((row) => row.kind === "history");
+        if (recorded?.kind !== "history")
+          throw new Error("Missing original history");
+        const reads = budgetOccurrenceFamilySchema.options
+          .map(
+            (family) =>
+              `public.fn_budget_occurrences_read(${json({ budgetId: budget, family, afterId: null, expectedScopeRevision: null })})`,
+          )
+          .join(",");
+        const pages = budgetOccurrencePageSchema
+          .array()
+          .parse(
+            lastJson(
+              await isolated.sql(
+                `BEGIN;${claims()}SELECT jsonb_build_array(${reads});COMMIT;`,
+              ),
+            ),
+          );
+        const snapshot = assembleBudgetOccurrencePages(budget, pages);
+        const baseline = historyViewBaseline(snapshot, recorded.entity.id);
+        const page = historyTransactionPageSchema.parse(
+          lastJson(
+            await isolated.sql(
+              `BEGIN;${claims()}SELECT public.fn_history_transactions_read(${json({ ...baseline.request, afterId: null })});COMMIT;`,
+            ),
+          ),
+        );
+        const archive = assembleHistoryTransactionPages(baseline.request, [
+          page,
+        ]);
+        const context = historyUndoContext(
+          snapshot,
+          recorded.entity.id,
+          archive,
+        );
+        expect(context.blocker).toBeNull();
+        expect(context.allowsBalanceReversal).toBe(
+          !scenario.paid && !scenario.deleted,
+        );
+        const intent = historyUndoIntent(id(991), context, scenario.reverse);
+        expect(intent.expectedFlowVersion).toBe(scenario.paid ? 3 : 2);
+        expect(intent.baseline.transactions.map((row) => row.id)).toEqual(
+          recorded.entity.transactionIds,
+        );
+        const command = resolutionIntentCommand(intent);
+        const restored = resolutionMutationResultSchema.parse(
+          lastJson(
+            await isolated.sql(
+              `BEGIN;${claims()}SELECT public.fn_resolution_mutate(${json(command)});COMMIT;`,
+            ),
+          ),
+        );
+        expect(matchesResolutionIntent(intent, restored)).toBe(true);
+        const replay = resolutionMutationResultSchema.parse(
+          lastJson(
+            await isolated.sql(
+              `BEGIN;${claims()}SELECT public.fn_resolution_mutate(${json(command)});COMMIT;`,
+            ),
+          ),
+        );
+        expect(replay).toEqual(restored);
+        expect(JSON.parse(await isolated.sql(`SELECT ${balances}`))).toEqual(
+          scenario.expected,
+        );
+        expect(await isolated.sql("SELECT count(*) FROM public.history")).toBe(
+          "0",
+        );
+        expect(
+          await isolated.sql(
+            "SELECT count(*) FROM public.transactions WHERE history_id IS NULL",
+          ),
+        ).toBe(scenario.paid ? "1" : "0");
+        expect(
+          await isolated.sql("SELECT count(*) FROM public.mutation_receipts"),
+        ).toBe(scenario.paid ? "3" : "2");
+      } finally {
+        await isolated.dispose();
+      }
+    },
+  );
   it.each([1, 2, 4])(
     "lets writer %s resolve from stored values and returns complete snapshots",
     async (actor) => {
       const result = resolutionMutationResultSchema.parse(
         await run(save(resolve), undefined, seed, actor),
       );
+      expect(matchesResolutionReceipt(resolve, result)).toBe(true);
       const history = result.entities.find((e) => e.kind === "history")!.entity;
       expect(history).toMatchObject({
         budgetId: budget,
@@ -172,6 +372,7 @@ describe("scoped resolution, archival and restoration", () => {
       const result = resolutionMutationResultSchema.parse(
         await run(save(resolve), undefined, setup),
       );
+      expect(matchesResolutionReceipt(resolve, result)).toBe(true);
       expect(
         result.entities
           .filter((e) => e.kind === "account")
@@ -192,6 +393,9 @@ describe("scoped resolution, archival and restoration", () => {
     const result = resolutionMutationResultSchema.parse(
       await run(save({ ...resolve, paidDate: null }), undefined, setup),
     );
+    expect(
+      matchesResolutionReceipt({ ...resolve, paidDate: null }, result),
+    ).toBe(true);
     expect(
       result.entities.find((e) => e.kind === "history")!.entity,
     ).toMatchObject({
@@ -217,6 +421,7 @@ describe("scoped resolution, archival and restoration", () => {
     const result = resolutionMutationResultSchema.parse(
       await run(save(resolve), undefined, seed + payment),
     );
+    expect(matchesResolutionReceipt(resolve, result)).toBe(true);
     const history = result.entities.find((e) => e.kind === "history")!.entity;
     expect(history).toMatchObject({
       amount: -30,
@@ -319,6 +524,7 @@ describe("scoped resolution, archival and restoration", () => {
         const skipped = resolutionMutationResultSchema.parse(
           await run(save(skip), undefined, setup),
         );
+        expect(matchesResolutionReceipt(skip, skipped)).toBe(true);
         expect(
           skipped.entities.find((e) => e.kind === "history")!.entity,
         ).toMatchObject({ status: "deleted", paidDate: null });
@@ -585,7 +791,7 @@ describe("scoped resolution, archival and restoration", () => {
   });
   it("refuses restoration when live definitions, original financial references or markers disagree", async () => {
     for (const suffix of [
-      `UPDATE public.schedules SET amount=1 WHERE id='${schedule}';`,
+      `UPDATE public.schedules SET one_time_date='2011-12-31' WHERE id='${schedule}';`,
       `UPDATE public.flows SET category_id='${income}' WHERE id='${flow}';`,
       `UPDATE public.history SET account_id=NULL;`,
       `DELETE FROM public.schedule_positions;`,
@@ -855,5 +1061,81 @@ describe("scoped resolution, archival and restoration", () => {
         await isolated.dispose();
       }
     });
+  }
+  it("correlates a zero-plan resolution without an account posting", async () => {
+    const setup =
+      seed + `UPDATE public.schedules SET amount=0 WHERE id='${schedule}';`;
+    const result = resolutionMutationResultSchema.parse(
+      await run(save(resolve), undefined, setup),
+    );
+    expect(matchesResolutionReceipt(resolve, result)).toBe(true);
+    expect(result.entities.filter((entry) => entry.kind === "account")).toEqual(
+      [],
+    );
+    expect(
+      result.entities.find((entry) => entry.kind === "history")!.entity.amount,
+    ).toBe(0);
+    expect(await run(save(resolve), balances, setup)).toEqual([100, 200]);
+  });
+  for (const profile of ["expense", "zero", "income", "transfer"] as const) {
+    const setup =
+      seed +
+      (profile === "zero"
+        ? `UPDATE public.schedules SET amount=0 WHERE id='${schedule}';`
+        : profile === "income"
+          ? `UPDATE public.flows SET category_id='${income}' WHERE id='${flow}';`
+          : profile === "transfer"
+            ? `UPDATE public.flows SET category_id='${transfer}',transfer_to_account_id='${destination}' WHERE id='${flow}';`
+            : "");
+    for (const action of [resolve, skip]) {
+      for (const withPayment of [false, true]) {
+        it.each([false, true])(
+          `correlates ${profile} ${action.command} restoration with payments=${withPayment} and reverseBalance=%s`,
+          async (reverseBalance) => {
+            const exchange = z
+              .strictObject({
+                originalTransactions: z.array(transactionEntitySchema),
+                archived: resolutionMutationResultSchema,
+                command: resolutionCommandSchema,
+                first: resolutionMutationResultSchema,
+                replay: resolutionMutationResultSchema,
+              })
+              .parse(
+                await run(
+                  `${save(action)} SELECT set_config('synthetic.undo_input',(${undoInput({ reverseBalance })})::text,true);
+                  SELECT set_config('synthetic.undone',public.fn_resolution_mutate(current_setting('synthetic.undo_input')::jsonb)::text,true);
+                  SELECT set_config('synthetic.replay',public.fn_resolution_mutate(current_setting('synthetic.undo_input')::jsonb)::text,true);`,
+                  `jsonb_build_object('originalTransactions',current_setting('synthetic.original_payments')::jsonb,'archived',current_setting('synthetic.result')::jsonb,'command',current_setting('synthetic.undo_input')::jsonb,'first',current_setting('synthetic.undone')::jsonb,'replay',current_setting('synthetic.replay')::jsonb)`,
+                  setup +
+                    (withPayment ? payment : "") +
+                    `SELECT set_config('synthetic.original_payments',(SELECT COALESCE(jsonb_agg(eb_private.fn_transaction_json(budget_id,id) ORDER BY id),'[]'::jsonb) FROM public.transactions WHERE budget_id='${budget}' AND schedule_id='${schedule}')::text,true);`,
+                ),
+              );
+            expect(exchange.replay).toEqual(exchange.first);
+            const original = resolutionMutationIntent(action, {
+              history: null,
+              transactions: exchange.originalTransactions,
+            });
+            expect(matchesResolutionIntent(original, exchange.archived)).toBe(
+              true,
+            );
+            const undoIntent = resolutionMutationIntent(exchange.command, {
+              history: exchange.archived.entities.find(
+                (row) => row.kind === "history",
+              )!.entity,
+              transactions: exchange.archived.entities
+                .filter((row) => row.kind === "transaction")
+                .map((row) => row.entity),
+            });
+            for (const receipt of [exchange.first, exchange.replay]) {
+              expect(matchesResolutionReceipt(exchange.command, receipt)).toBe(
+                true,
+              );
+              expect(matchesResolutionIntent(undoIntent, receipt)).toBe(true);
+            }
+          },
+        );
+      }
+    }
   }
 });

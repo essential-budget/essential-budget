@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useState, type ReactNode } from "react";
 import {
   IonInput,
   IonItem,
@@ -14,6 +14,7 @@ import {
 import { useTranslation } from "react-i18next";
 import {
   DateUtils,
+  type DateStyle,
   scheduleFormValidation,
   scheduleFormPreview,
   scheduleFormSelection,
@@ -86,6 +87,7 @@ function ScheduleLabel({
   );
 }
 export function ScheduleFields({
+  dateFormat = "medium",
   draft,
   currency,
   locale,
@@ -93,8 +95,10 @@ export function ScheduleFields({
   spansPeriod,
   disabled,
   readOnly = false,
+  reviewNote,
   onChange,
 }: {
+  dateFormat?: DateStyle;
   draft: ScheduleFormDraft;
   currency: string;
   locale: string;
@@ -102,6 +106,7 @@ export function ScheduleFields({
   spansPeriod: boolean;
   disabled: boolean;
   readOnly?: boolean;
+  reviewNote?: ReactNode;
   onChange(draft: ScheduleFormDraft): void;
 }) {
   const { t } = useTranslation();
@@ -197,6 +202,7 @@ export function ScheduleFields({
           {t(recurring ? "scheduleRecurringRange" : "scheduleOneTimeRange")}
         </IonNote>
       )}
+      {reviewNote}
       {recurring && (
         <IonItem button={false} detail={false}>
           <div className="schedule-field-row">
@@ -461,6 +467,7 @@ export function ScheduleFields({
                       startDate,
                       t("datePickerNone"),
                       locale,
+                      dateFormat,
                     )}
               </div>
             ) : (
@@ -506,7 +513,7 @@ export function ScheduleFields({
               {readOnly ? (
                 <div className="schedule-read-value">
                   {draft.endDate
-                    ? DateUtils.formatDate(draft.endDate, locale)
+                    ? DateUtils.formatDate(draft.endDate, locale, dateFormat)
                     : t("scheduleNoEndDate")}
                 </div>
               ) : (

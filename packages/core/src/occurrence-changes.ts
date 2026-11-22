@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { accountEntitySchema } from "./accounts.js";
+import { accountMutationEntrySchema } from "./accounts.js";
 import {
   entityDescriptionSchema,
   entityNameSchema,
@@ -34,7 +34,7 @@ function overrideAction<T extends z.ZodType>(value: T) {
     z.strictObject({ operation: z.literal("inherit") }),
   ]);
 }
-const patch = z
+export const occurrencePatchSchema = z
   .strictObject({
     name: overrideAction(fields.name),
     description: overrideAction(fields.description),
@@ -62,7 +62,7 @@ export const occurrenceCommandSchema = z.discriminatedUnion("command", [
     command: z.literal("occurrence.update"),
     ...target,
     expectedVersion: versionSchema.nullable(),
-    patch,
+    patch: occurrencePatchSchema,
   }),
   z.strictObject({
     command: z.literal("occurrence.reset"),
@@ -94,10 +94,7 @@ export const occurrenceMutationResultSchema = z
             kind: z.literal("occurrence-change"),
             entity: occurrenceChangeEntitySchema,
           }),
-          z.strictObject({
-            kind: z.literal("account"),
-            entity: accountEntitySchema,
-          }),
+          accountMutationEntrySchema,
         ]),
       )
       .min(1)

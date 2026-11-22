@@ -1,5 +1,9588 @@
 # Migration session checkpoint
 
+## 07.2 deliberate owner composition verified; browser sign-in handoff next (2026-11-17)
+
+Based on `670c112c`, branch `feature/schedule-timing`. The
+[owner composition evidence](evidence/07.2-provisioning-owner-setup.md) records fresh initialization,
+explicit owner creation or archived selection and a strict public sign-in-required handoff. All 5,743
+units/358 files, 393 pure files at four-metric 100%, 4,413 platform cases/250 files, fourteen uncached
+static/build tasks, ten-service Edge build, twenty mutation smoke journeys and 71 artifacts pass.
+Inventory 2,452; versions 0.0.153 / 0202 / 0188, backup content 3 unchanged. Unchanged final bundle
+hashes retain prior 31 actual Deno scenarios. D2053-D2055 resolve with original failures retained;
+next unused D2056. 07.2 and Phase 07 remain active. Continue and report phase starts/completions.
+
+**Exact next action:** integrate ordinary browser owner sign-in and fresh bootstrap with the public
+handoff. Use the existing Auth client and session-wide bootstrap owner in `browser-session.ts`;
+no alternate Auth implementation or privileged credential enters the browser result. A repeated
+SIGNED_IN/token refresh deliberately does not reload prerequisites, so do not infer freshness from
+that event or an already cached ready snapshot. Establish a fresh owned bootstrap generation for the
+handoff, bind the actual selected connection/current user/instance/administrator role, and suppress
+selection changes, sign-out, concurrent operations and stale cleanup callbacks. Ordinary sign-in
+failure must remain retryable without changing the completed owner or claiming setup completion.
+Then guided recovery, release packaging, SQL refusal remediation and remaining website/PWA slices.
+
+The new server-only owner factory reuses initialization/coordinator/journal and requires fresh
+original/key readback. Archived completion is explicit and preserves both histories. The public
+handoff carries no password, management/project secret, session or current authority. The shared
+access helper performs pure correlation only; browser freshness/authentication remains unimplemented.
+
+Use `.local/provisioning-owner-setup/`: original unit15/1, fixed/final16, original integration1/1,
+unchanged repeated1/1, corrected2, expanded60 (25 new +35 existing), first static4, final14, full
+platform4,413, coverage/report/binding, Edge/smoke/artifacts, retained runtime and review. No hosted
+credentials loaded. D2030 remains enabled/failing with unchanged measurements. D600/D1833 and full
+R1/R33 remain pending; desktop/GCP deferred. Commit verified bytes and continue immediately.
+
+## 07.2 existing-project initialization verified; deliberate owner composition next (2026-11-17)
+
+Based on `00c4c6f5`, branch `feature/schedule-timing`. The
+[composition evidence](evidence/07.2-provisioning-initializer.md) records the verified pipeline from
+original claim through runtime observations and public connection metadata. All 36 initializer cases
+pass: 34 in the full graph plus two added focused claim/receipt controls. Full platform: 4,386/249;
+verified current case set including additions: 4,388. Fourteen uncached static/build tasks, ten-service
+Edge build, twenty mutation smoke journeys and 71 artifacts pass. Retained exact hashes bind 5,733
+units/357 files, 392 pure sources at four-metric 100%, and 31 actual Deno scenarios for unchanged final
+bundles. Those unchanged graphs were not rerun. Inventory 2,447; versions 0.0.153 / 0202 / 0188,
+backup content 3 unchanged. D2050-D2052 resolve with originals retained; next unused D2053.
+
+**Exact next action:** compose deliberate first-owner completion using the initialized selected
+original and existing owner coordinator/journal. Preserve the exact chosen request/email/identity,
+prior-attempt selection and password outcomes; never generate a replacement as a retry. Return a
+public connection and expected owner identity, then use ordinary sign-in and current authenticated
+bootstrap to verify actual instance/user and current owner permissions before completion. Follow with
+guided recovery, release packaging and SQL refusal remediation. No loaded initialized result grants
+current authority. Keep credentials within their established privileged boundary.
+
+The initializer performs no project creation or Auth owner/sign-in call. It recovers remote/local
+history, refuses unexplained existing functions, stages one service at a time and stops immediately
+on a missing receipt. Replays do not dispatch another upload or publication. Current runtime, settings
+and key checks precede a nonsecret result. Independent owned steps have bounded deadlines and final
+cancellation checks; no persistent readiness flag. The D2052 correction reuses the existing pure
+recovery rule for a competing undispatched local candidate without weakening dispatched conflicts.
+
+Use `.local/provisioning-initializer/`: initial collection failure, first success, expanded 31/1,
+fixed32, candidate33/1, fixed34, final static14, full platform4,386, extra2, lint/types, Edge/smoke/
+artifacts, retained coverage/runtime bindings and review. No hosted credentials loaded. D2030 remains
+enabled and failing with unchanged delivery evidence. D600/D1833 and full R1/R33 remain pending;
+desktop/GCP remain deferred. 07.2 and Phase 07 stay active. Commit verified bytes and continue
+immediately, reporting each phase start/completion.
+
+## 07.2 complete-set runtime reader verified; production composition next (2026-11-17)
+
+Based on `bb320541`, branch `feature/schedule-timing`. The
+[reader evidence](evidence/07.2-provisioning-runtime-reader.md) records fresh complete-set runtime
+observations bracketed by current original/metadata/key reads. All 5,733 units/357 files, 392 pure
+sources at per-file four-metric 100%, 4,352 platform cases/248 files, 31 actual Deno scenarios,
+fourteen uncached static/build tasks, ten-service Edge build, twenty mutation smoke journeys and
+71 artifacts pass. Inventory 2,444; versions 0.0.153 / 0202 / 0188, backup content 3 unchanged.
+D2048-D2049 resolve with original evidence retained; next unused D2050. 07.2 and Phase 07 remain
+active. Continue immediately and report phase starts/completions.
+
+**Exact next action:** compose the verified provisioning stages using one immutable release and
+owned operation lifetime. Reuse existing project/origin/migration/function/service/Vault/owner
+coordinators; do not duplicate their business logic or convert stored observations into mutation
+permits. Capture build sources, effects and store methods before awaits, preserve deliberate plan
+and owner choices, and return only nonsecret progress. Follow with ordinary owner sign-in/bootstrap,
+guided recovery, release packaging and SQL refusal remediation. Keep D600/D1833 and D2030 visible;
+local composition cannot establish a supported browser Management path or managed activation.
+
+The new reader remains server-only. It requires ten distinct request nonces, fixed bounded private
+GETs, exact identity replies and unchanged current originals/metadata/keys afterward. It writes no
+readiness or authority. The fixture now changes only one field on one service, avoiding shared reply
+races. All rebuilt artifacts are bound to the final executable evidence. No hosted credentials loaded.
+
+Use `.local/provisioning-runtime-reader/`: focused units (94), original integration (55), corrected
+integration (56), original fixture, first static failure (5 tasks), final static (14), coverage/report/
+binding, platform (4,352), Edge, runtime (31), smoke/artifacts and review. Preserve the earlier runtime
+reports. D2030 remains enabled and failing with original wire-delivery measurements. Keep full R1/R33
+pending and desktop/GCP deferred; commit verified staged bytes and continue immediately.
+
+## 07.2 executing function identity verified locally; complete-set reader next (2026-11-17)
+
+Based on `c5ae129a`, branch `feature/schedule-timing`. The
+[runtime evidence](evidence/07.2-provisioning-function-runtime.md) records complete-build fingerprints,
+private initialized-function observations and 31 actual Deno scenarios across all ten final artifacts.
+All 5,726 units/357 files, 391 pure sources at per-file four-metric 100%, 4,312 platform cases/247 files,
+fourteen uncached static/build tasks, ten-service Edge build, twenty mutation smoke journeys and 71
+artifacts pass. Inventory 2,441; versions 0.0.153 / 0202 / 0188, backup content 3 unchanged. D2044-D2047
+resolve with original failures retained; next unused D2048. 07.2 and Phase 07 remain active. Continue
+immediately and report phase starts/completions.
+
+**Exact next action:** implement the bounded privileged complete-set runtime reader. Bind
+`function-runtime.json` to the original final artifact manifest. Refresh original/project keys and
+published function metadata; require a complete exact match before fixed GET probes. Use independent
+fresh UUID nonces and transient secret-key headers, exact project/function destinations, redirect
+refusal, bounded bodies/deadlines and caller/owner cleanup. Validate all ten service/build/project/
+function/version/nonce responses, then recheck current original/publication metadata. Refuse stale,
+partial, missing or mismatched evidence; do not persist a readiness flag or infer atomic activation.
+Then compose stages, ordinary owner sign-in/bootstrap and guided recovery/release remediation.
+
+Build output now includes `function-runtime.json`; the existing artifact-manifest format is unchanged.
+All ten entrypoints install probes after successful initialization. Probe-only missing metadata does not
+disable ordinary routes, including owner recovery without a project secret. The actual execution harness
+uses synthetic environment, native loopback HTTP and bounded Deno subprocesses; local Deno 2.9.0 proof
+does not establish managed gateway/JWT behavior. The runtime route has no browser CORS permission.
+
+Use `.local/provisioning-function-runtime/`: unit-core (original 4/1), unit-core-fixed (5), integration-first
+(16), runtime-first (header failure), runtime-second/final (31), static-first/second (incomplete), final
+static (14), coverage/report/binding, platform/Edge/smoke/artifacts and review. No hosted credentials
+loaded. D2030 remains enabled and failing. Keep D600/D1833 and full R1/R33 pending, desktop/GCP deferred,
+commit verified staged bytes and continue immediately.
+
+## 07.2 selected prior-owner completion verified; executable runtime verification next (2026-11-17)
+
+Based on `5cdd934f`, branch `feature/schedule-timing`. The
+[selection evidence](evidence/07.2-provisioning-first-owner-selection.md) records atomic completion of
+a known archived identity with immutable history, exact replay and no re-promotion. All 5,721 units/356
+files, 390 pure sources at per-file four-metric 100%, 4,296 platform cases/246 files, 98 actual SQL
+cases (96-case graph plus two added focused controls), fourteen uncached static/build tasks, ten-service
+Edge build, twenty mutation smoke journeys and 70 artifacts pass. Inventory 2,435; versions 0.0.153 /
+0202 / 0188, backup content 3 unchanged. No new defect; next unused D2044. 07.2 and Phase 07 remain
+active. Continue immediately and report phase starts/completions.
+
+**Exact next action:** inspect existing Edge entrypoints, build manifests and authentication contracts;
+implement executable runtime verification for all ten services, bound to expected release/service
+identity. Use bounded fixed observations that distinguish matching metadata from initialized executing
+code. Preserve existing authentication and service behavior, and do not expose privileged keys or add
+an application server. Record local executable evidence separately from managed acceptance. Then
+compose provisioning stages, verify ordinary owner sign-in/bootstrap, and finish guided recovery,
+release packaging and SQL refusal remediation. D600/D1833 and D2030 remain explicit pending boundaries.
+
+`completeAttempt` now selects only a known dispatched archive with exact retirement evidence and a
+different current uncompleted request/Auth identity. The guarded original/full-ledger/identity transaction
+checks selected Auth state, retires current progress and completes the chosen identity atomically.
+Both archives are verified and preserved. Lost replies return the same completion without another grant;
+a different completed owner blocks selection, and historical demotion/deletion is not undone. Current
+accounts and passwords remain unchanged. Selection does not itself establish current sign-in access.
+
+Use `.local/provisioning-first-owner-selection/`: unit-core (10), unit-policy (21), integration-first (74),
+sql-first (96), sql-extra (2 of 98), coverage/report/binding, static/platform/Edge/smoke/artifacts and
+review. No hosted credentials loaded. D2030 remains enabled and failing with original wire-delivery
+evidence. Keep desktop/GCP deferred, commit verified staged bytes and continue immediately.
+
+## 07.2 bounded first-owner history verified; prior completion next (2026-11-17)
+
+Based on `6a2e1325`, branch `feature/schedule-timing`. The
+[history evidence](evidence/07.2-provisioning-first-owner-history.md) records strict bounded remote
+archive discovery across reloads/devices. All 5,716 units/356 files, 390 pure sources at per-file
+four-metric 100%, 4,272 platform cases/246 files, sixty-nine actual SQL cases, fourteen uncached
+static/build tasks, ten-service Edge build, twenty mutation smoke journeys and 70 artifacts pass.
+Inventory 2,435; versions 0.0.153 / 0202 / 0188, backup content 3 unchanged. No new defect; next unused
+D2044. 07.2 and Phase 07 remain active. Continue immediately and report phase starts/completions.
+
+**Exact next action:** implement deliberate completion of a selected archived first-owner attempt.
+Require a known dispatched original and exact immutable archive, with different current request/Auth
+IDs in the same original/setup/project/instance. In the same protected full-ledger/identity transaction,
+validate current progress and selected archive, check the selected current Auth identity, archive the
+current uncompleted reservation and finalize the selected identity. Preserve the selected archive;
+never overwrite retirement evidence. Replay after a lost response must recover the same completion
+without allocating an account or granting a role again. A different completed first owner blocks
+selection. Test competing choices, changed markers/accounts, false writes, rollback and cancellation.
+
+History now returns at most thirty validated entries plus a nullable timestamp/UUID cursor, using one
+sentinel. It is read-only, not a frozen snapshot or an authority token. Missing initial history is empty;
+a disappeared continuation table requires recovery. This increment adds no prior-attempt completion,
+recovery UI or production composition. The existing Auth coordinator still finalizes only the active
+reservation, so selection must have its own explicit guarded transition.
+
+Use `.local/provisioning-first-owner-history/`: unit-core (4), unit-policy (19), integration-first (50),
+sql-first (69), coverage/report/binding, static/platform/Edge/smoke/artifacts and review. No hosted
+credentials were loaded. D2030 remains enabled and failing with original wire-delivery evidence.
+Keep desktop/GCP deferred, commit verified staged bytes and continue immediately.
+
+## 07.2 first-owner replacement verified; history discovery/prior completion next (2026-11-17)
+
+Based on `c61d4a5a`, branch `feature/schedule-timing`. The
+[replacement evidence](evidence/07.2-provisioning-first-owner-replacement.md) records atomic private
+archival and different-identity reservation, exact replay and fencing of retired finalization. All
+5,709 units/355 files, 389 pure sources at per-file four-metric 100%, 4,267 platform cases/246 files,
+sixty-four actual SQL cases, fourteen uncached static/build tasks, ten-service Edge build, twenty
+mutation smoke journeys and 70 artifacts pass. Inventory 2,433; versions 0.0.153 / 0202 / 0188,
+backup content 3 unchanged. No new defect; next unused D2044. 07.2 and Phase 07 remain active.
+Continue immediately.
+
+**Exact next action:** add bounded private history enumeration for reload, then deliberate completion
+of a selected archived first-owner attempt. A late old Auth account may own the intended email after
+replacement. Its exact known archived ID/email/confirmation/private marker/active user must be checked
+inside the same original/full-ledger/identity transaction that archives the current uncompleted
+reservation and finalizes the chosen original. Never silently adopt unrelated accounts, reuse retired
+IDs for creation, reset passwords or re-promote completed historical owners. Keep archive records
+immutable; represent activation/completion without destroying retirement evidence. Completed first
+owner history prevents new replacement/grant transitions. Test lost replies and competing selections.
+
+Replacement currently supports a known old record and new immutable intent. The guarded transaction
+requires no existing old Auth account or first owner/admin, archives once and reserves a different
+UUID. A late old finalizer cannot match active progress; an Auth insertion that commits first causes
+replacement refusal. Replay validates archived original and exact new intent, returning the same UUID
+and later observed progress. Reads distinguish no history from corrupt JSON null. No history list,
+prior-attempt activation/grant, recovery UI or new endpoint is implemented in this increment.
+
+Use `.local/provisioning-first-owner-replacement/`: unit-core (16), unit-policy (16), integration-first
+(45), sql-first (62), sql-final (64), coverage/report/binding, static/platform/Edge/smoke/artifacts and
+review. No hosted credentials were loaded and no browser/component/managed/desktop graph was rerun.
+D2030 remains enabled and failing with original wire-delivery evidence. Keep desktop/GCP deferred,
+report phase starts/completions, commit verified staged bytes and continue immediately.
+
+## 07.2 first-owner Auth coordinator verified; explicit recovery remediation next (2026-11-17)
+
+Based on `e835d4ef`, branch `feature/schedule-timing`. The
+[Auth evidence](evidence/07.2-provisioning-first-owner-auth.md) records current signup/original checks,
+one fresh claimed creation attempt, exact-ID recovery, guarded finalization and explicit password
+outcomes. All 5,697 units/354 files, 388 pure sources at per-file four-metric 100%, 4,253 platform
+cases/246 files, forty-three actual SQL cases, fourteen uncached static/build tasks, ten-service Edge
+build, twenty mutation smoke journeys and 70 artifacts pass. Inventory 2,431; versions 0.0.153 /
+0202 / 0188, backup content 3 unchanged. D2043 resolves a fixture import with original failure retained.
+Next unused D2044. 07.2 and Phase 07 remain active; continue immediately.
+
+**Exact next action:** implement a deliberate supported recovery path for confirmed first-owner Auth
+creation refusal and absent Auth after unknown dispatch before full user-facing setup acceptance.
+Review the existing durable original journal and private credential-generation tombstones. A read of
+absence or deletion history cannot alone fence a later Auth request across services. Do not silently
+reset a marker, recreate a deleted identity, adopt an unrelated email or change an existing password.
+Preserve original history and use guarded database authorization for every transition. No speculative
+retry solution or new locked product choice is already accepted. Continue independent production
+composition/runtime work if a particular hosted proof remains unavailable; D600/D1833 and D2030 are
+not reasons to stop the website/PWA track.
+
+The new coordinator uses the existing service exchange and fixed Auth admin GET/POST destinations.
+Only a fresh journal claim permits creation; loaded markers reconcile exact ID. A strict matching POST
+acknowledgment yields passwordOutcome accepted, loaded accounts/history yield unchanged, and lost
+reply plus exact-ID reconciliation yields uncertain. No password is stored or returned. Finalization
+rechecks current Auth correlation in the transaction. Completed history does not assert current access.
+Current sign-in/bootstrap and deployed custom-ID behavior remain separate requirements.
+
+Use `.local/provisioning-first-owner-auth/`: unit-first (6), integration-second (35), sql-first (43),
+coverage/report/binding, static/platform/Edge/smoke/artifacts and review. `integration-first.log` retains
+the import failure with zero executed cases. No hosted credentials were loaded and no browser,
+component, managed or desktop graph was rerun. D2030 remains enabled and failing with original
+wire-delivery evidence. Keep desktop/GCP deferred, report phase starts/completions, commit verified
+staged bytes and continue immediately.
+
+## 07.2 protected first-owner finalization verified; privileged Auth transport next (2026-11-17)
+
+Based on `a7c208d8`, branch `feature/schedule-timing`. The
+[finalization evidence](evidence/07.2-provisioning-first-owner-finalization.md) records transactional
+Auth correlation, initial administrator grant, exact completion readback and historical recovery.
+All 5,691 units/353 files, 387 pure sources at per-file four-metric 100%, 4,218 platform cases/245
+files, forty-one actual SQL cases, fourteen uncached static/build tasks, ten-service Edge build,
+twenty mutation smoke journeys and 70 artifacts pass. Inventory 2,427; versions 0.0.153 / 0202 /
+0188, backup content 3 unchanged. D2042 resolves its fixture expectation with original failure
+retained. Next unused D2043. 07.2 and Phase 07 remain active; continue immediately.
+
+**Exact next action:** implement privileged first-owner Auth creation/readback with the shared fixed
+`auth-administration` GET/POST transport and existing admission failure parsing. Capture/validate
+transient password input before claiming. Check current original authority and disabled signup before
+creation. Only a fresh journal claim authorizes POST; loaded markers reconcile the reserved UUID only.
+Private `essential_budget_setup_owner` metadata must contain exact requestId, originId and instanceId.
+A confirmed matching account can now be finalized through the journal's guarded `finalize` operation.
+Never persist passwords, adopt an unrelated email account, silently reset a password or re-promote a
+historical owner. Keep current sign-in/bootstrap verification separate. Implement explicit supported
+recovery for confirmed creation refusal and uncertainty with an absent account before full acceptance.
+Managed custom-ID behavior remains pending D1833.
+
+Finalization checks current Auth correlation/confirmation/lifecycle and active projected user in the
+same transaction as the initial grant, then verifies role/history and persisted journal readback.
+Existing same-owner history is returned without any new grant. Actual concurrent barriers verify
+Auth marker/confirmation changes serialize with the grant. False acknowledgments roll back the entire
+initial provisioning. The actual coordinator-to-SQL test now loses preparation, claim and completion
+replies and recovers the original history. The 1,014-byte initializer and migrations remain unchanged.
+
+Use `.local/provisioning-first-owner-finalization/`: unit-second (11), integration-first (31), sql-first
+(37), sql-final (41), coverage/report/binding, static/platform/Edge/smoke/artifacts and review.
+`unit-first.log` retains D2042's ten-pass/one-failure fixture graph. No hosted credentials were loaded.
+No browser/component/managed/desktop graph was rerun. D2030 remains enabled and failing with original
+delivery measurements. Continue privileged Auth, production composition, runtime checks, release
+packaging and guided remediation. Keep desktop/GCP deferred, report phase starts/completions, commit
+verified staged bytes and continue immediately.
+
+## 07.2 first-owner journal verified; privileged Auth and finalization next (2026-11-17)
+
+Based on `792ab82c`, branch `feature/schedule-timing`. The
+[journal evidence](evidence/07.2-provisioning-first-owner-journal.md) records immutable server-reserved
+identity, exact original/full-ledger guards, atomic attempt claims and historical recovery. All 5,689
+units/353 files, 387 pure sources at per-file four-metric 100% (10,749/9,020/2,703/9,784), 4,210
+platform cases/245 files, nineteen actual SQL cases, fourteen uncached static/build tasks, ten-service
+Edge build, twenty mutation smoke journeys and 70 artifacts pass. Inventory 2,427; versions 0.0.153 /
+0202 / 0188, backup content 3 unchanged. D2040-D2041 resolve fixture errors with original failures
+retained. Next unused D2042. 07.2 and Phase 07 remain active; continue immediately.
+
+**Exact next action:** implement the privileged first-owner Auth creation/readback policy and guarded
+finalization. Reuse fixed Auth administration transport and stable admission failure parsing. Verify
+public signup is disabled before creation. Only a fresh journal claim authorizes the initial POST;
+loaded markers allow exact-ID reconciliation only. Bind private metadata to requestId, originId and
+instanceId. Never persist passwords, adopt an existing unrelated account or silently reset a password.
+Check current Auth identity/confirmed email/private metadata and active projected user in the same
+transaction as `fn_provision_first_owner`. Its existing history must never re-promote after demotion.
+Separate current sign-in/bootstrap checks from the historical receipt. Explicitly address confirmed
+creation refusal and unknown dispatch with an absent account before accepting the complete user flow.
+Managed custom-ID behavior remains unproved under D1833.
+
+The journal lazily adds private nullable jsonb metadata after exact original and full migration guards,
+with a catalog read for older originals and explicit SQL NULL versus JSON null handling. The initializer
+stays 1,014 bytes. Preparation reserves database UUIDs once; loaded records and prior completion are
+not dispatch authority. Fresh exact CAS plus final owner/caller checks are required for a permit.
+No new endpoint, application migration, mounted UI, Auth creation or finalization exists in this increment.
+
+Use `.local/provisioning-first-owner/`: unit-policy (18), integration-second (23), sql-second (19),
+coverage/report/binding, static/platform/Edge/smoke/artifacts and review. First SQL/integration logs
+retain D2040-D2041 failures. No hosted credentials were loaded. Browser/component/managed/desktop
+checks were not rerun. D2030 remains enabled and failing with original delivery measurements.
+Continue first owner, privileged composition, runtime checks, release packaging and guided remediation.
+Keep desktop/GCP deferred and report phase starts/completions. Commit verified exact staged bytes,
+then proceed directly to the next dependency.
+
+## 07.2 guarded Vault initialization verified locally; deliberate first owner next (2026-11-17)
+
+Based on `220f9659`, branch `feature/schedule-timing`. The
+[Vault evidence](evidence/07.2-provisioning-vault.md) records safe logging preflight, exact original/
+ledger guards, initial configuration and transaction-verified readback. All 5,671 units/351 files,
+384 pure sources at per-file four-metric 100% (10,638/8,962/2,676/9,682), 4,187 platform cases/244
+files, eighteen actual SQL cases, fourteen uncached static/build tasks, ten-service Edge build,
+twenty mutation smoke journeys and 70 artifacts pass. Inventory 2,418; versions 0.0.153 / 0202 /
+0188, backup content 3 unchanged. D2039 resolves two fixture failures with evidence retained.
+Next unused D2040. 07.2 and Phase 07 remain active; continue immediately.
+
+**Exact next action:** implement the deliberate first-owner original intent and protected recovery
+journal, followed by privileged Auth creation/readback and exact-ID one-time finalization. The
+existing admission policy/handler already demonstrates fixed-ID Auth administration and private
+application metadata correlation; reuse its supported transport and stable failure handling. Verify
+signup remains disabled before Auth creation. Persist the intended identity remotely before dispatch,
+never its password. Reconcile only the original account; do not adopt or reset an unrelated identity.
+`fn_provision_first_owner` serializes one target and preserves historical receipt semantics, but the
+new coordinator still needs exact original/build/journal guards in its final transaction. Current
+membership and ordinary sign-in must be verified separately after historical provisioning.
+
+Vault configuration is server-only and returns only nonsecret original/public-key evidence. Initial
+reads are concurrent; positive credential-free SQL preflight precedes secret parameters. The guarded
+transaction checks current original and full hosted ledger, takes the dispatch mutex, and either
+observes an exact configuration or initializes one while no first owner exists. Matching active state
+is preserved. Conflicting keys/project or a provisioned instance with missing configuration requires
+recovery. Actual decrypted readback and disabled initial schedule are checked before success. Lost
+replies replay without duplicate Vault identity. No schedule activation, new hosted endpoint,
+application migration, initializer or UI change is included.
+
+Use `.local/provisioning-vault/`: `unit-first.log` (6), `integration-first.log` (20), `sql-final.log`
+(18), coverage/report/binding, final static/platform/Edge/smoke/artifacts and review. `sql-first.log`
+retains D2039's thirteen-pass/two-failure fixture graph. The SQL facade is synthetic and proves no
+hosted Vault encryption or logging. Earlier service/storage browser and function-stage SQL graphs
+were not rerun. No hosted credential or paid resource was used.
+
+D2030 remains enabled and failing with its original delivery measurements. D600/D1833 and full
+R1/R33 remain pending. Continue first owner, privileged composition, runtime checks, release packaging
+and guided SQL refusal remediation. Keep desktop/GCP deferred, report phase starts/completions,
+verify staged hashes and commit separately before continuing the next dependency.
+
+## 07.2 privileged key discovery verified locally; Vault initialization next (2026-11-17)
+
+Based on `5f7fe637`, branch `feature/schedule-timing`. The
+[key-reader evidence](evidence/07.2-provisioning-key-reader.md) records current-original-bound modern
+default keys confined to a transient server boundary. All 5,665 units/350 files, 382 pure sources at
+per-file four-metric 100% (10,610/8,944/2,669/9,657), 4,167 platform cases/243 files, fourteen uncached
+static/build tasks, ten-service Edge build, twenty mutation smoke journeys and 70 artifacts pass.
+Inventory 2,412; versions 0.0.153 / 0202 / 0188, backup content 3 unchanged. D2037-D2038 resolve
+fixture findings with original failures preserved. Next unused D2039. 07.2 and Phase 07 stay active.
+
+**Exact next action:** implement original-bound Vault initialization through the existing
+`eb_private.fn_hosted_dispatch_configure` routine. Read a credential-free logging preflight before
+sending secret parameters. Bind the transaction to the exact protected original and complete
+build-owned hosted ledger with the shared transaction lock/preparation. Use bound parameters and
+return only nonsecret readback. Distinguish absent initial configuration from conflicting or already
+active configuration; never silently rotate/disable a working instance during setup resumption.
+Use the existing hosted-dispatch and Vault fixtures for real disposable PostgreSQL checks. Current
+Vault documentation was inspected; actual hosted Vault behavior is not inferred from the fixture.
+
+`createProvisioningKeyReader` lives under `platform/server` and is not imported by ordinary browser
+composition. It reuses the fixed Management key request and protected original coordinators, and
+checks lifetime after HTTP cleanup. The portable core policy selects one modern default per type,
+matching existing runtime names, rejects hidden/malformed/ambiguous/custom-template defaults and
+discards unrelated material. It reacquires keys each time. The common service secret format moved
+unchanged to core with its old server export retained. These are reads, not write authority or a new
+hosted endpoint. Privileged composition and first-owner coordination remain required.
+
+Use `.local/provisioning-key-reader/`: `unit-final.log` (20), `integration-final.log` (21), coverage/
+report/binding, final static/platform/Edge/smoke/artifacts and review. The first integration/static
+failures retain D2037/D2038. The initial focused unit command matched only nine cases; the corrected
+three-file command supplies the reported twenty. Pure hashes bind coverage after fixture corrections.
+Prior browser/SQL checks were not rerun. No hosted credentials or paid resources were used.
+
+D2030 remains enabled and failing, with its exact delivery evidence preserved. D600/D1833 and full
+R1/R33 stay pending. Continue Vault, first owner, privileged composition, runtime checks, release
+packaging and guided SQL refusal remediation. Keep desktop/GCP deferred, report phase starts and
+completions, verify staged hashes and commit separately before continuing.
+
+## 07.2 service configuration verified locally; keys/Vault next (2026-11-17)
+
+Based on `744440b9`, branch `feature/schedule-timing`. The
+[service evidence](evidence/07.2-provisioning-service-configuration.md) records fixed Auth signup
+and private Realtime configuration, exact-original checks and fresh final readback. All 5,656 units/
+349 files, 381 pure sources at per-file four-metric 100% (10,593/8,928/2,666/9,641), 4,146 platform
+cases/242 files, fourteen browser journeys, fourteen uncached static/build tasks, ten-service Edge
+build, twenty mutation smoke journeys and 70 artifacts pass. Inventory 2,408; versions 0.0.153 /
+0202 / 0188, backup content 3 unchanged. D2034-D2036 resolve with original failures preserved.
+Next unused D2037. 07.2 and Phase 07 remain active; continue without a checkpoint stop.
+
+**Exact next action:** implement current-original-bound modern key handling and Vault initialization,
+reusing the existing modern key schemas, hosted dispatch configuration and protected first-owner
+contracts. Current key discovery is `GET /v1/projects/{ref}/api-keys?reveal=true`; its public provider
+schema is already inspected in the local OpenAPI snapshot. Privileged project keys must stay within
+the privileged coordinator, never ordinary browser storage or connection results. The existing owner
+recovery service demonstrates server-side scoped Management proof; the identity bootstrap contract
+requires privileged Auth account creation followed by the exact-ID one-time owner transaction.
+Inspect these boundaries before composition; do not substitute client claims for current authority.
+Then complete executable runtime verification, release packaging and guided SQL refusal remediation.
+
+Service configuration performs parallel initial reads, checks exact original authority before each
+needed fixed patch, and refreshes both settings and original after changes. Loaded progress is not a
+readiness claim. Lost replies use current settings to avoid repeating already applied changes. Shared
+HTTP now supports PATCH and zero-byte bounded 204 stream reads. D2034's stale-sibling regression and
+D2035's browser empty-stream failure are fixed and preserved; D2036's unused fixture parameters are
+corrected with lint unchanged. No SQL, migration, UI or version changes. Separate provider requests
+are not an atomic setup transaction. Browser routing is synthetic, not authenticated hosted proof.
+
+Use `.local/provisioning-service-configuration/`: focused unit/integration logs, `browser-final.log`
+(14), `coverage-final.log`, report/binding, final static/platform/Edge/smoke/artifacts and review.
+D2034's original regression and D2035's first browser graph/native observations remain available.
+`static-first.log` retains D2036. Pure hashes bind final coverage. Prior SQL/storage results remain
+prior scoped evidence, not reruns. No hosted credentials were loaded.
+
+D2030's upload regression remains enabled, failing and unmodified. Keep its exact one-dispatch/three-
+delivery evidence; do not skip, expect-fail or weaken it. D600/D1833 and full R1/R33 remain pending.
+Continue the website/PWA priority, defer desktop/GCP, report phase starts/completions, verify staged
+paths/hashes and commit separately before continuing the next dependency.
+
+## 07.2 complete-set publication verified locally; service configuration next (2026-11-17)
+
+Based on `dcb47cd5`, branch `feature/schedule-timing`. The
+[publisher evidence](evidence/07.2-provisioning-function-publisher.md) records complete original
+metadata PUTs, fresh claims, current readback and monotonic local dispatch vetoes. All 5,646 units/
+347 files, 379 pure sources at per-file four-metric 100% (10,565/8,911/2,660/9,616), 4,117 platform
+cases/241 files, fourteen Chromium/WebKit publication journeys, fourteen uncached static/build
+tasks, ten-service Edge build, twenty mutation smoke journeys and 70 artifacts pass. Inventory
+2,400; versions 0.0.153 / 0202 / 0188, backup content 3 unchanged. D2033 resolves the reproduced
+stale-remote/local-history defect. Next unused D2034. 07.2 and Phase 07 remain active.
+
+**Exact next action:** implement resumable Auth/Realtime service configuration with current
+protected-original binding, fixed desired settings and explicit readback. Existing feasibility
+behavior uses `PATCH /config/auth` with `disable_signup: true` and `PATCH /config/realtime` with
+`private_only: true`, then GET readback. Check current public contracts before implementation and
+reuse the existing bounded Management/origin boundaries. Continue keys/Vault, deliberate first
+owner, executable runtime checks, release packaging and guided SQL refusal remediation afterward.
+Runtime verification may depend on initialized service settings and the first authorized identity;
+matching function metadata alone never establishes runtime readiness.
+
+The publisher captures release/effects/store/lifetime. It requires known original execution
+metadata before the fresh claim, persists the remote permit locally, sends the exact ten-entry PUT,
+validates its reply and obtains a fresh current-set comparison before matched history is committed.
+A recovered local marker vetoes a new claim despite stale remote state, but cannot authorize writes.
+The shared HTTP sender now supports PUT. Loaded claims never trigger automatic replay; lost claims
+or unconfirmed delivery without a current match stay recovery-required. Supported idempotency/
+recovery proof remains required before adding replay. Provider metadata atomicity is documented,
+not measured hosted runtime atomicity or external stale-writer fencing.
+
+Use `.local/provisioning-function-publisher/`: `unit-first.log` (70), `integration-final.log` (23),
+`browser-final.log` (14), coverage/report, final static/platform/Edge/smoke/artifacts and bindings.
+D2033's `stale-first.log` and pre-fix source are retained. Final-source retirement negative control
+fails with its guard removed, restores exact bytes and passes again. Earlier broad checks are
+retained under `*-before-stale.log`. Pure source hashes are unchanged after the D2033 effect fix.
+SQL/storage graphs were not rerun; their prior 25/66 results remain prior scoped evidence. Browser
+service routing is synthetic and does not measure hosted CORS or network retransmission.
+
+D2030's enabled upload regression remains failing and unmodified. Keep its one-dispatch/three-
+delivery measurements and traces; do not skip, expect-fail or weaken its assertion. No application
+server or proxy is authorized. D600/D1833 and full R1/R33 stay pending. No real credentials were
+loaded. Continue immediately, report phase starts/completions, keep desktop/GCP deferred and verify
+staged paths/hashes before a separate commit operation.
+
+## 07.2 durable publication progress verified; bulk transport next (2026-11-17)
+
+Based on `6ad2933e`, branch `feature/schedule-timing`. The
+[publication evidence](evidence/07.2-provisioning-function-publication.md) records strict optional
+publication history, fresh complete-set claims, guarded current observations and stale/lost-reply
+recovery. All 5,638 units/347 files, 379 pure sources at per-file four-metric 100%
+(10,551/8,894/2,656/9,603), 25 PostgreSQL cases, 66 Chromium/WebKit storage journeys, 4,094 platform
+cases/240 files, fourteen uncached static/build tasks, ten-service Edge build, twenty mutation smoke
+journeys and 70 artifacts pass. Inventory 2,396; frontend 0.0.153, hosted 0202, local 0188, backup
+content 3 unchanged. D2032 resolves the observed late-retirement permit failure. Next unused D2033.
+
+**Exact next action:** implement the fixed complete-set bulk publication descriptor and bounded
+transport. Use only the original protected ten receipts and their exact versions. The new stage
+coordinator exposes `claimPublication` and `observePublication`: the former only returns a permit
+from a fresh guarded commit after a current unpublished comparison; loaded markers return null.
+The latter obtains current metadata itself and records only a complete match for a claimed original.
+Lost claim/observation replies preserve progress. A stored matched history still needs current
+checks and runtime proof. No bulk PUT or runtime activation exists yet. Confirm provider-supported
+idempotency/recovery before adding replay; SQL guards alone cannot fence external function writes.
+
+`publication` is optional in format one and requires all ten receipts. Its `dispatched: true` and
+`matched` flag merge monotonically. Older records remain readable; older strict readers refuse
+new fields. The final combined caller/owner check after HTTP cleanup resolves D2032. Preserve the
+original 35-pass/one-failure log and pre-fix source, with the passing 36-case and full platform runs.
+
+D2030's enabled upload delivery regression remains failing and was not rerun or waived. Keep its
+one-dispatch/three-delivery observations and traces; no skip, expected failure, weakened assertion
+or application-server workaround. Continue supported provider recovery investigation and independent
+settings/Vault/first-owner work. D600/D1833 and full R1/R33 remain unaccepted; neither 07.2 nor Phase
+07 is complete. Runtime checks, release packaging and guided SQL refusal remediation remain required.
+
+Logs and bindings are under `.local/provisioning-function-publication/`: `unit-first.log` (105),
+`integration-second.log` (36), `database.log` (25), `browser.log` (42), `project-browser.log` (24),
+coverage/report, static, full platform, Edge build, smoke, artifacts and final review. The stage
+browser command's unmatched project selector was corrected by the separate exact project filename;
+only actually executed cases count. No real credentials were loaded. Continue immediately, report
+phase starts/completions, keep desktop/GCP deferred and verify staged paths/hashes before a separate
+commit operation.
+
+## 07.2 bounded set reconciler verified; guarded activation next (2026-11-17)
+
+Based on `4939e3d4`, branch `feature/schedule-timing`. The
+[reconciler evidence](evidence/07.2-provisioning-function-reconciler.md) records parallel current
+original/function reads, exact captured-release binding and late-retirement refusal. Fifteen
+focused cases, 4,080 platform cases/240 files, fourteen uncached static/build tasks, twenty mutation
+smoke journeys and 70 artifacts pass. The intentionally removed final guard makes its exact late-
+retirement case fail; restored source passes all fifteen. Inventory 2,396; frontend 0.0.153,
+hosted 0202, local 0188 and backup content 3 unchanged. All 379 pure source hashes retain the prior
+5,633-unit/347-file four-metric 100% binding (10,528/8,874/2,651/9,581); no coverage rerun is claimed.
+Next unused **D2032**. D2030 remains open with its enabled failing upload browser regression.
+
+**Exact next action:** implement explicit original activation progress and guarded complete-set
+publication policy/coordination. Use only complete protected remote receipts and fresh origin/
+ledger checks; keep metadata comparison distinct from runtime proof. The new reconciler validates
+origin UUID/time, full claim, deployment and captured artifact set while using only fixed reads.
+Missing preparation stays not_found and incomplete receipts stay recovery_required. Reads are
+separate observations, not an atomic provider snapshot or write authority. Later activation must
+preserve uncertain outcomes and cannot silently repeat or overwrite another original.
+
+Preserve D2030: one Chromium application fetch yielded three deliveries after a zero-header reset,
+while reload sent none. Do not weaken, skip or mark the exact single-delivery regression as expected
+failure. Investigate supported provider idempotency/recovery or a proven transport boundary while
+continuing independent settings/Vault/first-owner work. No new application server or credential
+proxy is authorized. D600/D1833, full R1/R33 and Phase 07 remain unaccepted. Runtime verification,
+release packaging and guided SQL refusal remediation remain required before mounted setup.
+
+Use `integration-final.log` (15), `retirement-positive.log`, `retirement-negative.log`, restored
+source digest in `retirement-control.json`, `static.log`, `platform-full.log`, `smoke.log`,
+`artifacts.log` and final bindings under `.local/provisioning-function-reconciler/`. Retained
+coverage derives from `.local/provisioning-function-reconciliation/`; unchanged Edge artifacts
+from the preceding upload build. Upload/storage browser and SQL graphs were not rerun. No hosted
+credentials were loaded. Continue immediately, report full phase starts/completions, keep desktop/
+GCP deferred and verify staged paths/hashes before a separate commit operation.
+
+## 07.2 complete-set comparison verified; bounded reconciliation next (2026-11-17)
+
+Based on `c2a76994`, branch `feature/schedule-timing`. The
+[reconciliation evidence](evidence/07.2-provisioning-function-reconciliation.md) records a pure
+comparison requiring all ten original receipts and classifying current metadata without claiming
+activation or runtime readiness. All 5,633 units/347 files, 379 pure sources at per-file four-metric
+100% (10,528/8,874/2,651/9,581), fourteen uncached static/build tasks, twenty mutation smoke journeys
+and 70 artifacts pass. Inventory 2,394; frontend 0.0.153, hosted 0202, local 0188 and backup content
+3 unchanged. Next unused **D2032**. No effect, SQL, dependency, UI or coverage exclusion changes.
+
+**Exact next action:** compose bounded current-set reconciliation around the pure comparison,
+binding the captured release and protected remote original before later activation. Require the
+complete original receipt set before publication decisions. The comparison returns unpublished,
+partial, matched, unknown or diverged; known conflicts outrank missing metadata. Current and
+original entry-point/import-map/bundle metadata must be known and equal, with map paths relevant
+only when the original uses a map. Metadata matched is not runtime ready or write authority.
+
+**D2030 and the upload browser gate remain failing and were not rerun or waived.** Preserve the
+exact single-delivery regression, its seven passing companions, the one-dispatch/three-delivery
+counters and traces in `.local/provisioning-function-upload/`. The portable comparison cannot
+fence browser retransmission. Continue supported provider idempotency/recovery investigation and
+independent settings/Vault/first-owner work without introducing an application server or proxy.
+D600/D1833 remain open. Neither 07.2 nor Phase 07 is complete.
+
+Use `unit-first.log` (59), `coverage.log`, `static.log`, `smoke.log`, `artifacts.log` and final
+bindings under `.local/provisioning-function-reconciliation/`. The full platform, browser and SQL
+graphs were not rerun for the pure addition. Edge artifacts retain the prior ten-function build's
+exact bytes. No real credentials were loaded. Runtime verification, release packaging and guided
+SQL refusal remediation remain required. Continue immediately, report full phase starts/completions,
+keep desktop/GCP deferred and verify staged paths/hashes before a separate commit operation.
+
+## 07.2 upload implementation recorded; D2030 delivery gate failing (2026-11-17)
+
+Based on `f63f0b6a`, branch `feature/schedule-timing`. The
+[upload evidence](evidence/07.2-provisioning-function-upload.md) records fixed checked-source
+multipart upload, committed remote/local claims and original receipt recovery. All 5,613 units/
+347 files, 379 pure sources at per-file four-metric 100% (10,507/8,831/2,645/9,561), 4,065 platform
+cases/239 files, fourteen uncached static/build tasks, ten-service Edge build, twenty mutation
+smoke journeys and 70 artifacts pass. **The upload browser gate fails: seven pass, one Chromium
+single-delivery regression fails.** D2030 remains open and enabled. Inventory 2,394; frontend
+0.0.153, hosted 0202, local 0188 and backup content 3 unchanged. D2028-D2029/D2031 resolve with
+original failures preserved. Next unused **D2032**.
+
+**Exact next action:** continue complete-set receipt reconciliation and activation policy while
+preserving the D2030 acceptance boundary. The owned loopback receiver observes three POSTs from
+one Chromium fetch after a zero-header connection reset. Reload issues zero new dispatches.
+Do not weaken, skip or mark the exact one-delivery regression as expected failure. Provider
+idempotency/recovery or a proven transport boundary is required before upload acceptance; the
+remote SQL claim alone cannot fence network retransmissions. Investigate supported mechanisms,
+and proceed with independent settings/Vault and deliberate first-owner work as dependencies allow.
+No new application server or credential proxy is authorized. Real hosted checks remain limited
+by D600/D1833 and do not block independent website/PWA implementation.
+
+The submission factory captures/validates all ten source artifacts. The uploader owns the fresh
+claim, persists its local marker before one application fetch, saves a valid receipt locally,
+then synchronizes remotely. Unknown outcomes never trigger an application retry. The local server
+receives exact source bytes in both engines; routed WebKit request inspection was insufficient.
+The browser fixture maps Management URLs to loopback and restores response identity only for
+synthetic testing. It does not prove hosted CORS, SQL, bundle recovery or activation.
+
+Use `unit-final.log` (42), `integration-first.log` (19), `coverage-first.log`, `static-second.log`,
+`platform-full.log`, `edge.log`, `smoke.log`, `artifacts.log` and final bindings under
+`.local/provisioning-function-upload/`. Keep `browser-first.log` (undiscovered), `browser-second.log`
+(WebKit routed body), `browser-third.log` and `browser-diagnostic.log` (D2030), original traces,
+`delivery-observations.json` (1/3/0/3/1), `static-first.log` and `unit-second.log`. Coverage precedes
+only a fixture unused-binding cleanup; production pure sources are unchanged and focused units
+were rerun. The preceding 22 SQL and 58 storage browser cases were not rerun. No hosted credentials
+were loaded. Complete runtime verification, release packaging and guided SQL refusal remediation
+remain required. Continue immediately; neither this partial checkpoint, 07.2 nor Phase 07 is
+complete. Report full phase starts/completions, preserve deferred desktop/GCP scope, and verify
+staged paths/hashes before a separate commit operation.
+
+## 07.2 stage coordination and recovery verified; upload transport next (2026-11-17)
+
+Based on `eaa2277e`, branch `feature/schedule-timing`. The
+[coordinator evidence](evidence/07.2-provisioning-function-coordinator.md) records bounded current
+origin/stage coordination and explicit remote-to-local recovery. All 5,594 units/346 files,
+378 pure sources at per-file four-metric 100% (10,474/8,803/2,638/9,530), 22 PostgreSQL cases,
+4,046 platform cases/238 files, 58 Chromium/WebKit journeys, fourteen uncached static/build tasks,
+ten-service Edge build, twenty mutation smoke journeys and 70 artifacts pass. Inventory 2,387.
+Frontend 0.0.153, hosted 0202, local 0188 and backup content 3 unchanged. D2027 resolves with
+original failed fixture/source preserved in `.local/provisioning-function-coordinator/`.
+Next unused **D2028**.
+
+**Exact next action:** implement release-owned multipart staging requests and strict provider
+upload receipt parsing using the checked complete function artifacts. Reuse bounded Management
+HTTP handling while supporting multipart bodies without manually setting their boundary. The
+upload operation must obtain a fresh remote claim itself and check cancellation before dispatch;
+public records and recovered markers cannot grant permission. Preserve known receipts locally
+and remotely, and reconcile the original before any retry. Unknown upload outcomes must not
+cause a repeated dispatch. Complete-set activation/runtime verification follows, then service
+settings/Vault, deliberate first owner, release packaging and guided SQL refusal remediation.
+
+The coordinator captures release manifests and effects, refreshes authority/origin/stage and
+checks exact original identity even when progress is absent. SQL still rechecks the ledger and
+compare-and-swap record under its lock. Lost commit replies never yield a claim on recovery.
+The browser store can import a remote original or adopt its winner before any local dispatch,
+while preserving uncertain dispatched candidates and immutable receipts. All local publication
+waits for actual transaction completion. These boundaries are not mounted setup or upload proof.
+
+Use `unit-second.log` (41), `integration-first.log` (22), `database.log` (22), `browser.log` (58),
+`coverage.log`, `static.log`, `platform-full.log`, `edge.log`, `smoke.log`, `artifacts.log` and final
+source/format/review bindings. The earlier 33 origin/migration SQL cases were not rerun; no SQL
+changed. No hosted credentials were loaded. D600/D1833 and real bundle recovery/atomicity/stale-
+writer proof remain pending without blocking independent website/PWA work. Do not restart deferred
+desktop/GCP checks. Continue immediately and report full phase starts/completions; neither 07.2
+nor Phase 07 is complete. Verify staged paths/hashes before a separate commit operation.
+
+## 07.2 protected remote staging SQL verified; Management coordination next (2026-11-17)
+
+Based on `69b914b2`, branch `feature/schedule-timing`. The
+[remote staging evidence](evidence/07.2-provisioning-function-remote.md) records fixed descriptors
+and an atomic original/history/previous-record guard. All 5,586 units/346 files, 378 pure sources
+at per-file four-metric 100% (10,460/8,791/2,634/9,517), 53 PostgreSQL cases/five files, 4,024
+platform cases/237 files, 46 Chromium/WebKit journeys, fourteen uncached static/build tasks,
+ten-service Edge build, twenty mutation smoke journeys and 70 artifacts pass. Inventory 2,385.
+Frontend 0.0.153, hosted 0202, local 0188 and backup content 3 unchanged. D2025-D2026 resolve with
+original failed SQL assertions and JSON-null ambiguity retained in
+`.local/provisioning-function-remote/`. Next unused **D2027**.
+
+**Exact next action:** add a bounded Management coordinator using the protected remote stage
+policy. Refresh current original origin and remote stage, validate the captured release build,
+and grant a dispatch permit only after that call's exact committed claim acknowledgment. A
+loaded dispatched marker, lost reply or late cancelled response grants none. Reconcile the remote
+original before retrying a database transition; no absent local record authorizes a new upload.
+Add remote-to-local recovery, including a competing local candidate that never dispatched, while
+preserving uncertain dispatched records and immutable known receipts. Then implement fixed
+release-owned multipart staging, original response validation and complete-set activation/runtime
+verification. Service settings/Vault and deliberate first-owner initialization follow. Release
+packaging and guided SQL refusal remediation remain required before mounted setup acceptance.
+
+The initializer is now 1,014 ASCII bytes: `eb_setup.origin.stage` is nullable operational state.
+The origin read shape stays version 1; old origins missing the column fail rather than being
+silently altered. Application migrations and complete root transaction bytes are unchanged.
+`migrationTransactionPreparation` exports the existing settings/lock text. The guarded stage SQL
+runs through the existing invoker bridge, takes the shared lock before fresh origin/history reads,
+locks the origin row and compares the exact previous stage before writing the next one. All
+values are bound. The read returns `stage` and an `empty` SQL-null flag, refusing stored JSON null.
+Ordinary application/service roles have no access. The policy is a private descriptor boundary;
+no Management stage coordinator or upload transport is mounted yet.
+
+Use `database-final.log` (20) plus `database-regression.log` (33), `coverage-final.log`,
+`static-final.log`, `platform-full.log`, `browser.log`, `edge.log`, `smoke.log` and
+`artifacts-final.log`. The broader unaffected suites predate only the final private read-flag
+correction; its SQL/coverage/static/artifact checks were rerun. Preserve both original failing
+SQL logs and the exact server-side refusal checks. Full transaction before/after bindings remain
+in the same local evidence directory. No hosted credentials were loaded.
+
+Keep D600/D1833 and real bundle recovery/atomicity/stale-writer proof pending. They do not block
+independent website/PWA implementation. Do not restart deferred desktop/GCP checks. Continue
+immediately and report full phase starts/completions; this checkpoint completes neither 07.2
+nor Phase 07. Verify staged paths/hashes before a separate commit operation.
+
+## 07.2 local function staging journal verified; protected remote claims next (2026-11-17)
+
+Based on `b13f4cc2`, branch `feature/schedule-timing`. The
+[staging evidence](evidence/07.2-provisioning-function-stage.md) records original-bound complete
+intents, monotonic dispatch/receipts and commit-confirmed browser storage. All 5,573 units/345
+files, 376 pure sources at per-file four-metric 100% (10,414/8,769/2,623/9,472), 4,024 platform
+cases/237 files, 46 Chromium/WebKit storage journeys, fourteen uncached static/build tasks,
+ten-service Edge build, twenty mutation smoke journeys and 70 artifacts pass. Inventory 2,380.
+Frontend 0.0.153, hosted 0202, local 0188 and backup content 3 unchanged. D2024 resolves with
+four original opening-cancellation failures retained in `.local/provisioning-function-stage/`.
+Next unused **D2025**.
+
+**Exact next action:** implement protected remote initial function deployment intent, claims and
+receipts. Recheck original origin UUID/time, exact creation claim/build and current migration
+history in the same database transaction as every mutation. Serialize competing owners through
+that durable original; browser profile loss or another computer must not create a replacement
+attempt. Add explicit remote-to-local progress recovery without granting a new dispatch from a
+loaded marker. Then implement fixed release-owned multipart upload and original receipt capture,
+complete-set reconciliation and verified activation. Preserve uncertain missing receipts and the
+provider's separate bundle/metadata effects. Do not guess versions or allow an expired local
+lease to authorize an external duplicate. Service settings/Vault and deliberate first-owner
+initialization follow; release packaging and guided SQL refusal remediation remain required.
+
+The current local journal is keyed by origin UUID and accepts only the exact first deployment
+intent. It records all ten artifact slots and baseline IDs/versions; receipts require prior
+dispatch and exact service/slug/known gateway agreement. Complete receipts are only a prerequisite,
+not runtime or activation evidence. The new `provisioning-database.ts` shares bounded native
+IndexedDB opening/transactions between project and function-stage stores. Both factories check
+cancellation again after the outer await; keep D2024's real-browser microtask controls intact.
+The original project database format/API are unchanged. No HTTP upload transport exists yet.
+
+Current provider contracts/revision and local evidence remain described in the preceding
+checkpoint. D600/D1833 and live bundle recovery/atomicity/fencing acceptance remain open; they do
+not block independent website/PWA implementation. No hosted credentials were loaded. Do not
+restart deferred desktop/GCP checks. Continue immediately and report full phase starts/completions;
+this checkpoint completes neither 07.2 nor Phase 07. Verify staged paths/hashes before a separate
+commit operation, preserving D2021's sequencing correction.
+
+## 07.2 current function observations verified; durable staging progress next (2026-11-17)
+
+Based on `04d40d07`, branch `feature/schedule-timing`. The
+[reader evidence](evidence/07.2-provisioning-function-reader.md) records fixed-scope Management
+reads and immutable complete-build observations. All 5,553 units/344 files, 375 pure sources at
+per-file four-metric 100% (10,329/8,719/2,607/9,395), 4,024 platform cases/237 files, fourteen
+uncached static/build tasks, ten-service Edge build, twenty mutation smoke journeys and 70
+artifacts pass. Inventory 2,374. Frontend 0.0.153, hosted 0202, local 0188 and backup content 3
+unchanged. D2022-D2023 resolve; original coverage and null-compatibility failures remain in
+`.local/provisioning-function-reader/`. Next unused **D2024**.
+
+**Exact next action:** implement durable nonsecret function-staging intent and original receipts,
+bound to the claimed original project/build and complete checked artifact set. Construct only
+fixed complete-set staging requests. Preserve missing receipts as uncertain; no duplicate upload,
+partial activation or guessed provider version may follow from missing metadata. Then implement
+protected dispatch, reconciliation and verified activation. Complete service settings/Vault and
+deliberate first-owner initialization follow. Release packaging and guided SQL refusal remediation
+remain required before mounted setup acceptance.
+
+The reader returns canonical ten-service slots with validated remote identity/version/status/
+timestamps and optional gateway/entry-point/import-map/opaque bundle fields. Missing and null
+optionals mean unknown; explicit false is preserved. Duplicate identities anywhere are refused.
+Unrelated valid functions are not adopted or deleted. ACTIVE metadata is not runtime verification.
+
+Current provider client source is inspected read-only at revision
+`5ca67cb26dc2a7530b196226b42dbefae2421fee`; portable source/hash evidence is saved locally. It
+normalizes null optional metadata and documents bundle-only uploads affecting remote versions
+before final metadata persistence. Do not use its partial-success activation behavior for this
+application's complete-set requirement. A database lease alone cannot cancel a delayed external
+request; durable ownership and original-outcome reconciliation must account for that boundary.
+No current hosted proof of bundle recovery, bulk runtime atomicity or stale-writer fencing exists.
+
+Keep D600/D1833 explicit; neither blocks independent website/PWA implementation. No hosted
+credentials were loaded. Do not restart deferred desktop/GCP validation. Continue immediately
+and report each full phase at its beginning and completion; this checkpoint does not complete
+07.2 or Phase 07. Stage reviewed files and verify exact paths/hashes in one operation; commit
+only in a separate operation after observing success, preserving the D2021 sequencing correction.
+
+## 07.2 complete function artifacts verified; remote deployment observations next (2026-11-16)
+
+Based on `8992bc22`, branch `feature/schedule-timing`. The
+[artifact evidence](evidence/07.2-provisioning-function-artifacts.md) binds all ten supported
+functions, existing slugs/gateway settings, production entry points and actual built file bytes.
+The original missing instance-admission configuration is fixed and causally rejected by the
+new complete-set build guard. Its signed-out token handler keeps its existing authorization.
+
+All 5,528 units/342 files, 373 pure sources at per-file four-metric 100%
+(10,299/8,697/2,601/9,368), 4,011 platform cases/236 files, fourteen uncached static/build tasks,
+actual ten-service Edge build, twenty mutation smoke journeys and 70 artifacts pass. Inventory
+2,368. Frontend 0.0.153, hosted 0202, local 0188 and backup content 3 unchanged. D2018-D2019
+resolve with original omission, two static failures, six coverage import failures and smoke
+server failure preserved. D2020 resolves the later citation-rule refusal through the provider
+changelog source, with no new hygiene exception. The authorized script rename must be staged for the existing hygiene
+scanner; rebuild dependencies after an interrupted graph before tests consume generated exports.
+Evidence: `.local/provisioning-functions/`. D2021 records the partial script-only commit
+`b83b7cd1` after a staging failure; the verified increment is completed by the following commit.
+Do not use that intermediate revision as a buildable checkpoint or rewrite its history. Next unused **D2022**.
+
+**Exact next action:** implement captured current Management function observations and their
+correlation with the complete build set. Reuse the portable artifact catalog/manifest, validate
+remote ID/slug/version/status/gateway/entry-point/bundle metadata and distinguish local source
+hashes from provider-compiled bundle hashes. No automatic deployment or deletion follows from
+an observation alone. Then implement complete staged upload and original-result reconciliation,
+durable deployment fencing and runtime verification before activation.
+
+Current OpenAPI remains in `.local/provisioning-contract/management-openapi.json`; selected
+function contracts are in `.local/provisioning-functions/management-contract.json`. Deploy
+accepts multipart metadata/files and optional bundleOnly; bulk update accepts full function
+metadata records. The official provider announcement describes bundleOnly=1 then atomic bulk
+metadata update. Its current error guide also documents missing bundles after concurrent deploy
+or failed bulk updates. ACTIVE metadata and local source hashes cannot establish runtime success.
+No current managed atomicity, missing-bundle recovery or stale-writer fencing proof exists yet.
+
+The build script is now `scripts/build-image-services.ts`, run by the pinned Bun runtime with
+its real TOML parser. It validates configuration and production entry points, compiles the full
+set before replacing its owned output, and writes `packages/platform/edge/dist/function-artifacts.json`
+after the ten checked source files. All checksums and byte counts match independently. The
+manifest is an artifact-integrity boundary, not a release fingerprint or remote deployment receipt.
+
+Keep subsequent Auth/Realtime settings, keys/Vault and deliberate first-owner initialization in
+order. Release packaging, guided SQL refusal remediation and later upgrade backup/fencing remain
+explicit. D600/D1833 and full R1/R33/Phase 07 remain open; native credential retention and desktop
+validation stay deferred. No Management mutation, paid usage or production deployment occurred.
+Continue website/PWA immediately and report full phase starts/completions separately.
+
+## 07.2 initial migration verified; complete function deployment next (2026-11-16)
+
+Based on `beee1416`, branch `feature/schedule-timing`. The
+[submission evidence](evidence/07.2-provisioning-migration-submission.md) binds checked release
+SQL to the exact remote origin in one parameterized atomic invocation, then reads committed
+application history. A lost committed reply recovers without another submission. Concurrent
+replay preserves ledger timestamps. Existing data still blocks pending migration without a
+verified backup; initial setup is not an upgrade exemption.
+
+All 5,516 units/341 files, 372 pure sources at per-file four-metric 100%
+(10,262/8,678/2,590/9,332), 33 PostgreSQL cases/four files, 4,011 platform cases/236 files,
+24 Chromium/WebKit storage journeys, fourteen uncached static/build tasks, Edge build,
+twenty mutation smoke journeys and 69 artifacts pass. Inventory 2,366. Frontend 0.0.153,
+hosted 0202, local 0188 and backup content 3 unchanged. D2016-D2017 resolve with original
+prototype/schema-wrapper failures retained. Evidence: `.local/provisioning-submission/`.
+Next unused **D2018**.
+
+**Exact next action:** implement complete function-set deployment and version activation.
+Inspect the current Management deploy/bulk-update contracts and existing ten Edge entry points.
+Capture a build-owned complete artifact set and exact remote function observations; reconcile
+uncertain uploads before retrying. Do not infer cross-function activation atomicity from a bulk
+endpoint name or from single-function 00.3 evidence. Design the durable version/fencing and
+runtime routing boundary before switching the active set. Keep all ordinary authorization and
+function gateway settings consistent with their existing handlers. Then continue Auth/Realtime
+settings, keys/Vault and deliberate first-owner initialization.
+
+The portable `database-migration-sql.ts` generator now supplies root tooling and platform
+submission through existing hashing dependencies. Both complete root transaction digests remain
+unchanged. The 1,002-byte initializer adds a private SECURITY INVOKER bridge; bound origin values
+never enter command interpolation. Advisory lock 736298104171 and the origin row lock precede
+application DDL, with exact nonce/time/intent/project, target/history/checksum and backup guards.
+The remote origin remains protocol 1; a missing bridge is refused and never silently installed.
+Current hosted acceptance of db_sql, parameterized invocation and artifact request size is pending.
+
+Release artifact packaging, typed guided remediation for SQL refusals and later upgrade backup/
+fencing remain explicit work before mounted setup acceptance. The original creation build must
+remain immutable across later upgrades. The migration coordinator is not mounted in product UI;
+no complete setup or hosted acceptance is claimed. D600/D1833 and full R1/R33/Phase 07 remain open.
+Native protected credential storage stays deferred. No real Management mutation, paid usage or
+production deployment occurred. Continue website/PWA work immediately through this checkpoint;
+report full phase starts/completions separately from verified dependencies.
+
+## 07.2 remote origin verified; guarded migration submission next (2026-11-16)
+
+Based on `3cf11f17`, branch `feature/schedule-timing`. The
+[origin evidence](evidence/07.2-provisioning-origin.md) binds a new private remote initializer,
+current exact Management project identity and one parameterized original claim. Replayed exact
+claims preserve their server-generated UUID/time; lost committed replies recover by reading.
+Public JSON alone is not authority. No application migration, data or credential is added to
+this setup record. The complete hosted baseline and replay preserve it and its restricted ACLs.
+
+All 5,506 units/340 files, 369 pure sources at per-file four-metric 100%
+(10,237/8,672/2,582/9,307), nineteen PostgreSQL cases/three files, 3,996 platform cases/235 files,
+24 Chromium/WebKit storage journeys, fourteen uncached static/build tasks, final fixture
+lint/types, Edge build, twenty mutation smoke journeys and 69 artifacts pass. Inventory 2,358.
+Frontend 0.0.153, hosted 0202, local 0188 and backup content 3 unchanged. D2015 resolves with
+its original root lint failure retained. Evidence: `.local/provisioning-origin/`.
+Next unused **D2016**.
+
+**Exact next action:** build guarded migration submission and original-result reconciliation.
+Bind the current artifact to a freshly verified remote origin and exact initial setup intent/build.
+Recheck origin, project, build, target, committed history and required backup in the authoritative
+SQL transaction under advisory lock 736298104171. Never authorize writes from a caller-supplied
+public claim object. Retain the existing migration transaction protections; source/manifest
+verification must be portable at the platform boundary without duplicating business policy.
+
+The creation descriptor now includes the fixed 708-byte initializer from
+`packages/platform/src/provisioning-origin-sql.ts`. It creates `eb_setup.origin` once, revokes
+all ordinary app/service-key access and stores no secrets. The origin coordinator reads current
+project/origin concurrently, requires exact original correlation and never creates a missing
+origin table in an existing project. Claim data uses bound parameters; conflicting runs/builds
+cannot replace it. The namespace is runtime installation metadata outside portable financial
+content. Actual current hosted db_sql execution remains pending; do not infer it from local SQL.
+
+Reuse `packages/core/src/database-migrations.ts` and the read-only platform ledger reader.
+Provider migration Idempotency-Key tracks history but does not suppress SQL replay. Reconcile
+against the application's committed ledger. Existing data still needs a fresh verified backup;
+initial origin ownership is not an exemption. Full function-set activation, service settings/Vault,
+deliberate first-owner initialization and retained setup controls follow. Later upgrades must
+preserve the original creation claim while owning their separate current build/fence state.
+
+D600/D1833 and full R1/R33/Phase 07 remain open. Native protected credential storage stays deferred.
+No real Management write, paid usage, production deployment or packaged desktop validation was
+performed for this increment. Continue website/PWA work immediately through this checkpoint;
+report full phase starts/completions separately from verified dependencies.
+
+## 07.2 migration reconciliation verified; remote ownership and submission next (2026-11-16)
+
+Based on `4d98fd2e`, branch `feature/schedule-timing`. The
+[migration reader evidence](evidence/07.2-provisioning-migration-reader.md) binds shared core
+manifest/selection policy, fixed read-only Management queries and exact committed-prefix checks.
+Both complete local/hosted transaction strings remain byte-identical to the previous generator.
+An absent ledger is only an observation, not proof of empty data or permission to initialize.
+
+All 5,484 units/338 files, 366 pure sources at per-file four-metric 100%
+(10,199/8,644/2,573/9,271), ten actual PostgreSQL cases/two files, 3,983 platform cases/234 files,
+fourteen uncached static/build tasks, Edge build, twenty mutation smoke journeys and 69 artifact
+checks pass. Inventory 2,350. Frontend 0.0.153, hosted 0202, local 0188 and backup content 3
+unchanged. D2013-D2014 resolve with original logs retained. Evidence and bindings:
+`.local/provisioning-migrations/`. Next unused **D2015**.
+
+**Exact next action:** implement independent remote setup ownership before privileged bootstrap,
+then build-owned migration submission and original-result reconciliation. Keep candidate name,
+local claim, healthy services and absent ledger separate from ownership. Current creation API
+supports initial `db_sql` up to 1 KiB; this field remains unimplemented and unmeasured here.
+The generic Management query endpoint supports parameters and read_only. A protected remote
+setup claim must survive another authorized computer, prevent conflicting runs/builds, and
+retain existing data. No new permanent application server or credential proxy is authorized.
+
+Reuse `packages/core/src/database-migrations.ts` for manifest/selection and ledger matching.
+Root `scripts/policy/migrations.ts` retains hashing and guarded transaction generation through
+the established tooling source seam. The new platform reader inspects catalog and ledger via
+fixed SQL, read_only=true and disable_statement_timeout=false. Its two reads are observations;
+future writes must recheck authoritative state under a lock. Never interpret a provider migration
+Idempotency-Key as suppression of SQL replay. Existing data requires a fresh verified backup.
+
+Then continue complete function deployment/version activation, service settings/Vault and
+deliberate first-owner initialization. Native credential retention remains deferred. D600/D1833
+remain explicit and do not prevent independent website implementation. No hosted mutation, paid
+usage, production deployment or new browser acceptance was performed for this dependency.
+R1/R33 and full Phase 07 remain open. Report phase starts/completions separately from these
+verified increments and continue immediately through the website/PWA track.
+
+## 07.2 reviewed creation verified; remote ownership and migrations next (2026-11-16)
+
+Based on `16c3c58e`, branch `feature/schedule-timing`. The
+[creation evidence](evidence/07.2-provisioning-project-creation.md) binds exact fresh public
+review, one POST after committed storage, transient credentials and original-only recovery.
+Competing real browser tabs and reload after a lost response preserve one original. Healthy
+services are observations, not permission to migrate or proof of completed setup.
+
+All 24 Chromium/WebKit storage journeys, 5,441 units/336 files, 364 pure sources at per-file
+four-metric 100% (10,164/8,618/2,568/9,239), 3,973 platform cases/233 files, fourteen uncached
+static/build tasks, final script lint/types, Edge build, twenty mutation smoke journeys and
+69 artifacts pass. Inventory 2,343. Frontend 0.0.153, hosted 0202, local 0188 and backup
+content 3 unchanged. D2009-D2012 resolve with original logs retained. Evidence and bindings:
+`.local/provisioning-creation/`. Next unused **D2013**.
+
+**Exact next action:** establish independent remote setup ownership and build-owned migration
+reconciliation before privileged bootstrap. Reuse `scripts/policy/migrations.ts` manifest,
+checksum, order, database-major and application-ledger rules through an appropriate portable
+boundary. Existing data still requires a fresh verified backup. Current Management database
+query supports parameterized `parameters`, `read_only` and bounded statement timeout; parse
+`.local/provisioning-contract/management-openapi.json` for exact current contracts. Do not print
+its single large line. Initial creation `db_sql` is documented with a 1 KiB limit, but is not
+implemented or experimentally validated in this increment. A matching project name remains
+only a discovery candidate. Design a concrete ownership proof before migration/key/owner work;
+do not silently treat a local dispatch marker or current health as that proof.
+
+Preserve exact intent/build and observed identity. Unknown outcomes never authorize another
+creation POST. The creation coordinator refreshes a known plan and selected available region
+before claiming; future retained UX must show that explicit review and cost acceptance. Public
+progress contains no credentials. Native protected storage remains deferred. Local IndexedDB
+exclusion is not a cross-device lock; authorized reconnection must use durable remote setup and
+version state without the original browser.
+
+Then continue complete function deployment/activation, service settings/Vault and deliberate
+first-owner initialization. D600/D1833 remain explicit and do not prevent independent website
+implementation. No unapproved proxy, application server, paid usage or desktop prerequisite.
+R1/R33 and full Phase 07 remain open. Report each phase start/completion separately from these
+verified dependencies and continue immediately through the website/PWA track.
+
+## 07.2 atomic setup storage verified; creation coordination next (2026-11-16)
+
+Based on `db058566`, branch `feature/schedule-timing`. The
+[store evidence](evidence/07.2-provisioning-project-store.md) binds prepared public intent,
+one committed dispatch claim across tabs, strict original observations, reload recovery,
+corruption retention and retirement. D2007-D2008 resolve with original failures preserved.
+The store has no credential, delete or reset operation. 07.2 remains active.
+
+All twenty Chromium/WebKit storage journeys, 5,402 units/334 files, 362 pure sources at
+per-file four-metric 100% (10,119/8,585/2,559/9,197), 3,943 platform cases/232 files,
+fourteen uncached static/build tasks, Edge build, twenty mutation smoke journeys and
+69 artifacts pass. Inventory 2,335. Frontend 0.0.153, hosted 0202, local 0188 and backup
+content 3 unchanged. Evidence: `.local/provisioning-project-store/`. Next unused **D2009**.
+
+**Exact next action:** implement current organization/cost/region review and one project
+creation attempt from a committed store claim. Keep credentials transient. Current
+OpenAPI is saved in `.local/provisioning-contract/management-openapi.json`; parse it as
+JSON rather than printing its single large line. Use current organization_slug and
+region_selection fields, omit paid size/HA options, and never infer free usage from a
+missing plan. No live paid or customer resources are authorized. No project creation
+idempotency key is documented; unknown outcomes remain original-only reconciliation.
+
+A matching project name is a candidate, not creation ownership. Build a concrete target
+verification path before migrations, keys or first-owner effects. Preserve exact reviewed
+intent/build, original identity, fresh authority checks, cancellation and cleanup. A lost
+claim acknowledgment or absent remote observation cannot authorize another POST. Local
+storage excludes competing tabs in one profile, not other devices; later remote setup and
+version state must support authorized reconnection without the original browser.
+
+Then compose readiness, build-owned migration reconciliation, complete function activation,
+service configuration/Vault and deliberate owner initialization. Keep D600/D1833 explicit;
+no unapproved proxy, application server or desktop prerequisite. Native protected storage
+and desktop validation remain deferred. Report each phase start/completion, distinguish
+verified dependencies from phase completion and continue website/PWA through checkpoints.
+
+## 07.2 Management reads verified; atomic dispatch storage next (2026-11-16)
+
+Based on `948a1442`, branch `feature/schedule-timing`. The
+[reader evidence](evidence/07.2-provisioning-management-reader.md) binds fixed-origin
+structured reads, transient detached credentials, public result projections, complete
+pagination, shared deadlines and late-cancellation retirement. D2005-D2006 resolve with
+all original failures retained. No project mutation, credential persistence or setup UI
+is mounted. 07.2 remains active; report each phase start/completion distinctly.
+
+All 5,400 units/334 files, 362 pure sources at per-file four-metric 100%
+(10,113/8,575/2,558/9,192), 3,943 platform cases/232 files, fourteen uncached static/build
+tasks, Edge build, twenty mutation smoke journeys and 69 artifacts pass. Inventory 2,332.
+Frontend 0.0.153, hosted 0202, local 0188 and backup content 3 unchanged. Logs and bindings:
+`.local/provisioning-management-reader/`. Next unused defect **D2007**.
+
+**Exact next action:** implement durable atomic public provisioning storage with actual
+browser transaction evidence. Store prepared intent, claim dispatch exactly once and
+preserve original observations. Return a successful claim only after commit, never merely
+a request's success event. Simultaneous tabs must not both claim. A lost claim acknowledgment
+or cancellation cannot clear a dispatch marker; an absent original never authorizes another
+POST. Keep credentials and their digests out of this store. Test reloads, competing tabs,
+transaction abort, commit acknowledgment loss, corrupt records and owner retirement.
+
+Reuse core record/merge/dispatch/observation rules. Existing archive IndexedDB lifecycle
+and browser journal probes are inspected references; do not reuse archive-specific locks
+or namespace for setup. Capture exact intent before awaits, keep bounded operation lifetimes,
+close late-opened databases and resolve only after transaction completion. Preserve evidence
+on corruption. Native protected credential storage remains deferred.
+
+Then connect creation/readiness using the exact current Management contract, cost/organization
+review and deliberate ownership verification. Continue migration reconciliation, complete
+function activation, service settings/Vault and first-owner coordination. D600/D1833 and
+managed acceptance remain explicit; no unapproved proxy, application server or desktop
+prerequisite is introduced. Continue independent website/PWA work through gates and commits.
+
+## 07.2 portable project contracts verified; Management effects next (2026-11-16)
+
+Based on `b18bfeb5`, branch `feature/schedule-timing`. The
+[provisioning evidence](evidence/07.2-provisioning-project-contract.md) records public
+intent, exact identity, persistent dispatch semantics, monotonic recovery and complete
+organization-project discovery. D2004 resolves with the original cursor regression
+preserved. D600's new credential-free HTTP observation remains open.
+
+All 5,344 units/333 files, 360 pure sources at per-file four-metric 100%
+(10,021/8,523/2,538/9,112), fourteen uncached static/build tasks, Edge build,
+twenty mutation smoke journeys and 69 artifacts pass. Inventory 2,327;
+frontend 0.0.153, hosted 0202, local 0188 and backup content 3 unchanged.
+Logs, current public OpenAPI snapshot, preflight and source/coverage bindings:
+`.local/provisioning-contract/`. Next unused defect **D2005**.
+
+**Exact next action:** implement structured Management request/response policies and
+bounded transient HTTP effects, then durable atomic dispatch ownership. Reuse existing
+credential validation, interruptible requests and bounded-body helpers. Preserve exact
+organization/project scope, refuse redirects, sanitize transport errors and distinguish
+read failures from uncertain writes. No implicit retry of project creation. Persist no
+credentials in public progress; original absence never permits a second POST.
+
+Then compose readiness, build-owned migration reconciliation, complete function-set
+activation, service settings/Vault and deliberate first-owner setup. A candidate name
+match is not creation ownership or current Management authority. Check the exact target
+before privileged effects. Keep D600/D1833 and managed acceptance explicit. No proxy,
+application server or desktop prerequisite is authorized by these contracts. Native
+storage remains deferred. 07.2 remains active; report each phase start/completion and
+continue website/PWA work through gates, commits and compaction.
+
+## 07.1 retained email settings verified; portable provisioning next (2026-11-16)
+
+Based on `c4e02963`, branch `feature/schedule-timing`. The
+[controls evidence](evidence/07.1-instance-email-configuration-controls.md) records guided bilingual
+Resend/SMTP setup, current/history separation, fresh reviewed writes, explicit disable, original-only
+recovery, transient credentials, native form validation and retained settings ownership. A causal
+invitation-refresh unmount defect is fixed without delaying or weakening the browser journey.
+
+All 322 components/38 files, 12 configuration browsers, 24 unchanged email browsers, six shared-dialog
+browsers, 30 composed SQL cases, 3,919 platform cases/231 files, 5,274 units/331 files, 357 pure files
+at per-file four-metric 100% (9,933/8,444/2,522/9,032), fourteen uncached static/build tasks, twenty
+mutation smoke journeys and 69 artifacts pass. Inventory 2,322. Frontend 0.0.153 advances once;
+hosted 0202/local 0188/backup content 3 unchanged. D2000-D2003 move to resolved with original failures
+retained. D1989, D1914/D1971 and deferred D1935 remain open. Next unused ID **D2004**.
+
+Logs, screenshots, traces and bindings: `.local/instance-email-configuration-controls/`.
+No hosted/provider delivery, managed Auth/Management/Vault, broader unchanged SQL, remaining feature
+browsers, native or release acceptance is claimed. Phase 07, R1 and R33 remain open. The user requests
+an explicit report when each phase begins and completes; this persists in `AGENTS.md`. Report slice
+completion separately and keep the continuous website/PWA priority.
+
+**Exact next action:** The local 07.1 scope audit is recorded in
+`.local/instance-email-configuration-controls/07.1-audit.md`. Next begin 07.2 with current official
+Management API contracts and a credential-free check of D600. Implement
+portable, resumable provisioning state and test effects under the approved Supabase/Edge architecture.
+Do not invent a proxy or add an application server to bypass browser bootstrap. First-owner SQL and
+prior feasibility proof remain inputs, not proof of a mounted setup coordinator. Persist public setup
+progress only, preserve exact originals and reconcile uncertain project/migration/function/Auth steps.
+Native provisioning/storage stays deferred; D600/D1833 and managed acceptance remain explicit.
+Continue all independent website/PWA work through checkpoints and commits. Announce the next phase
+when it actually begins, and distinguish local implementation from full phase acceptance.
+
+## 07.1 scoped configuration owner verified; retained controls next (2026-11-16)
+
+Based on `904b7705`, branch `feature/schedule-timing`. The
+[state evidence](evidence/07.1-instance-email-configuration-state.md) binds current reviewed versions,
+fresh UUIDs, persistence before dispatch, exact original reads, monotonic current-version observation,
+late-read retirement, receipt-save recovery and lazy `owner.emailConfiguration` composition. Shared
+administration retires on role loss while ordinary membership remains. No configuration form is mounted.
+
+All 30 composed SQL cases, 5,274 units/331 files, 357 pure sources at per-file four-metric 100%
+(9,933/8,444/2,522/9,032), 3,919 platform cases/231 files, 307 components/37 files, six focused native
+browser journeys, fourteen uncached static/build tasks, twenty mutation smoke journeys and 69 artifacts
+pass. Inventory 2,317; frontend 0.0.152, hosted 0202, local 0188, backup content 3 unchanged. D1999
+resolves with original failures retained. D1914/D1971/D1989 remain open; next unused D2000. Logs/bindings:
+`.local/instance-email-configuration-state/`. Managed services, broader unchanged SQL, remaining feature
+browsers, deployment and desktop were not rerun. No whole acceptance row advances.
+
+**Exact next action:** implement retained bilingual configuration controls. Read
+`.local/instance-email-configuration-controls/next.md` for inspected UI boundaries and remaining
+investigation. Use StandardModalLayout and the selected owner/connection/appOrigin lifetime. Lazy
+settings open recovers public originals and refreshes current status. Close only configuration view
+when dismissing settings; route/sign-out/role loss closes shared administration. Keep copied invitation
+material available. Include configuration work in peer-action busy gating and advance the frontend
+once for mounted changes.
+
+Expose current none/deployment/instance/disabled status separately from historical saves. Provide
+explicit configure/replace and disable confirmation, current refresh, original read and local receipt
+persistence retry. No test message is implicit. Use shared SMTP/Resend validation and exact credentials;
+prefill only public connection/context values, never show manual UUID/project keys. Credentials are
+blank when opening/replacing and cleared on settled attempts, close and scope loss. Require a fresh
+request UUID and current reviewed version for every new decision; uncertain and absent originals
+cannot authorize an old-ID resend. Avoid stale callbacks clearing a newer form.
+
+Add English/Spanish component and actual Chromium/WebKit controls through the protected handler/SQL
+fixture, including no provider send on configuration, later explicit delivery with saved settings,
+disable without fallback, reload recovery, secret-free browser storage, narrow layouts and keyboard
+use. Revisit D1989 causally; keep its immediate-reopen assertion and original diagnostic intact.
+Continue website/PWA through passing gates, commits and compaction. Managed validation, native
+provisioning, GCP and desktop remain nonblocking.
+
+## 07.1 configuration client boundary verified; scoped state next (2026-11-16)
+
+Based on `bccb03f1`, branch `feature/schedule-timing`. The
+[client evidence](evidence/07.1-instance-email-configuration-client.md) binds selected Auth ownership,
+transient detached writes, separate current status, exact original reads and immutable credential-free
+journal records. Explicit package exports preserve the core/platform boundary. No controls are mounted.
+
+All 28 composed SQL cases, 5,274 units/331 files, 357 pure sources at per-file four-metric 100%
+(9,933/8,444/2,522/9,032), 3,888 platform cases/229 files, fourteen uncached static/build tasks,
+twenty mutation smoke journeys and 69 artifacts pass. Inventory 2,314; frontend 0.0.152, hosted 0202,
+local 0188, backup content 3 unchanged. D1997-D1998 resolve; D1914/D1971/D1989 remain open, next unused
+D1999. Logs/bindings: `.local/instance-email-configuration-client/`. Components/feature browsers,
+broader unchanged SQL, managed services, deployment and desktop were not rerun for this dependency.
+
+**Exact next action:** implement scoped configuration state with the existing mutation pipeline and
+read batches. Read `.local/instance-email-configuration-client/state-next.md`; the adjacent
+`instance-email-configuration-session.draft.ts` is untested and excluded from source. Inspect before
+applying, then add ownership, persistence, concurrency, lifecycle and original-recovery controls.
+Public intent cannot compare credential equality. A write with any known request UUID must not
+return an old receipt as confirmation of newly entered credentials. Require a fresh UUID and current
+reviewed version for every new explicit decision. Known IDs are inspected by read only, including
+after an absent result; late originals still serialize against fresh writes in SQL.
+
+Persist public intent before dispatch; keep credentials out of journal and snapshots. Separate current
+configuration from history, invalidate stale reads around writes, and never regress a newer current
+status from an older receipt. Test lost response/reload, storage refusal, failed receipt persistence,
+role loss, stale version, duplicate invocation, concurrent reads, caller cancellation, close/sign-out/
+switch and late settlement. Current read failures clear stale settings and expose a bounded retry.
+Then compose lazy administrator ownership and retained English/Spanish controls, revisiting D1989 in
+the actual email panel lifecycle. Continue website/PWA through commits and compaction; managed
+validation, native provisioning, GCP and desktop remain nonblocking.
+
+## 07.1 configuration handler and delivery selection verified; client ownership next (2026-11-16)
+
+Based on `67a44fc0`, branch `feature/schedule-timing`. The
+[handler evidence](evidence/07.1-instance-email-configuration-handler.md) binds authenticated current
+administration, preflight before credential transport, strict original correlation, bounded 32 KiB
+configuration exchanges and saved-settings selection after the existing invitation reservation.
+Service-only runtime works; positive-version disable never falls back. No endpoint is deployed.
+
+All 24 composed SQL cases, 5,251 units/330 files, 356 pure sources at per-file four-metric 100%
+(9,904/8,420/2,515/9,008), 3,831 platform cases/227 files, 307 components/37 files, 24 native browser
+email journeys, fourteen uncached static/build tasks, twenty mutation smoke journeys and 69 artifacts
+pass. Inventory 2,307; frontend 0.0.152, hosted 0202, local 0188, backup content 3. D1993-D1996 resolve;
+D1914/D1971/D1989 remain open, next unused D1997. Logs/bindings:
+`.local/instance-email-configuration-handler/`. Managed services, the broader unchanged SQL graph,
+invitation issue/join-only browser journeys, deployment and desktop were not rerun.
+
+**Exact next action:** implement authenticated configuration transport, public-only durable recovery
+and scoped state. Inspected boundaries and untested drafts are in
+`.local/instance-email-configuration-client/`; read `next.md` before applying them. Add sanitized frozen
+public parsers, strict recovery records and immutable original/receipt journal keys. Keep project,
+instance and actor ownership with selected Auth session lifetime. Persist public intent before a
+transient write; never retain credentials or their digest. Reused uncertain IDs cannot accept new
+credentials. Original recovery only reads; an absent result is not proof that earlier work cannot
+commit. Require a fresh explicit reviewed request for re-entry, with SQL version ordering preserved.
+
+Current status, including optional deployment source, comes through the protected endpoint and stays
+separate from historical receipts. Clear stale current state on failed reads/role loss, fence late
+responses after close/sign-out/switch, and keep storage/transport/refusal errors distinct. Use the
+existing mutation pipeline and read batches with guaranteed cleanup. Then compose lazy current-admin
+ownership and retained English/Spanish controls using StandardModalLayout. Revisit D1989 when changing
+the email panel lifecycle. Continue through verified slices and local commits; website/PWA keeps
+priority. Managed validation, native provisioning, GCP and desktop remain nonblocking.
+
+## 07.1 protected email configuration verified; handler/runtime next (2026-11-16)
+
+Based on `160078e6`, branch `feature/schedule-timing`. The
+[SQL evidence](evidence/07.1-instance-email-configuration-sql.md) binds separate instance settings,
+Vault replacement/disable, current authority before exact replay, version conflicts, public original
+reads and protected consumption tied to an active invitation dispatch reservation. Disabled settings
+retain their positive version and cannot reactivate deployment fallback. Historical receipts do not
+establish current settings. The migration has not been deployed.
+
+All 297 SQL cases/seven files, 5,210 units/329 files, 355 pure files at per-file four-metric 100%
+(9,828/8,354/2,502/8,938), fourteen uncached static/build tasks, twenty mutation smoke journeys and
+68 artifacts pass. Inventory 2,302; frontend 0.0.151, hosted 0202, local 0188, backup content 3.
+D1990-D1992 resolve with original SQL/parity/inventory failures preserved. D1914/D1971/D1989 remain
+open; next unused D1993. Logs/bindings: `.local/instance-email-configuration-sql/`. Full platform,
+components, feature browsers, actual Auth/Management/Vault, hosted deployment and desktop were not
+rerun for this SQL-only increment. No whole acceptance row advances.
+
+**Exact next action:** implement the protected handler/runtime dependency. Read
+`.local/instance-email-configuration-sql/runtime-next.md` for inspected boundaries and size analysis.
+Add strict configure/disable/status/original-read operation input and sanitized public correlation.
+Derive actor/instance/session from authenticated identity; keep current admin metadata checks and
+service logging readiness before transmitting credentials, with repeated SQL authority/readiness.
+Use the existing bounded service exchange and cleanup lifecycle. Complete valid Unicode credentials
+can exceed its existing 16 KiB response limit, so add a bounded 32 KiB protected configuration mode
+with boundary tests. Do not lower the portable limits or expose secret-bearing diagnostics.
+
+Update actual invitation delivery after its original dispatch reservation to call the protected
+reader. Positive-version saved settings override deployment configuration; positive null is disabled;
+only version zero can select optional legacy deployment settings. Service/project/key remain
+captured server values. Keep provider sends, ambiguity, original finish, DNS/TLS/redirect bounds and
+copied invitation behavior intact. Service environment alone must start the configuration/runtime
+handlers without requiring manual email JSON. Existing factory callers must respect saved overrides;
+no hidden legacy bypass. Add Edge entry/build/config/inventory wiring and 100% pure-policy coverage,
+then handler/integration and actual SQL composition evidence. No actual mail or deployment is needed.
+
+Continue transport/journal/session ownership and retained bilingual guided controls afterward.
+Revisit D1989 when editing the email panel. Managed validation remains deferred; 07.2 native
+provisioning, GCP and desktop are nonblocking. A passing checkpoint, local commit or compaction is a
+continuation point, not a reason to stop. Preserve the website/PWA priority.
+
+## 07.1 guided email contracts verified; protected configuration next (2026-11-16)
+
+Based on `1b2998a9`, branch `feature/schedule-timing`. The
+[contract evidence](evidence/07.1-instance-email-configuration-contract.md) binds shared SMTP/Resend
+validation, transient configure/disable input, credential-free intent, explicit deployment/instance
+status and exact historical receipts. Existing transport behavior and sanitized server failures are
+preserved. Configuration writes will require current instance administration and expected version;
+reload recovery reads original results without reconstructing or replaying missing credentials.
+
+All 5,210 units/329 files, 355 pure files at per-file four-metric 100%
+(9,828/8,354/2,502/8,938), 3,781 platform cases/226 files, fourteen uncached static/build tasks,
+twenty mutation smoke cases and 68 artifacts pass. Inventory 2,300; frontend 0.0.151, hosted 0201,
+local 0188, backup content 3 unchanged. No new defect candidate; D1914/D1971/D1989 stay open and
+next unused ID is D1990. Logs and exact bindings: `.local/instance-email-configuration/`.
+Feature SQL, components, feature browsers, actual Auth/Management, managed deployment and desktop
+were not rerun for this portable dependency. No new endpoint or whole acceptance pass is claimed.
+
+**Exact next action:** implement the protected configuration SQL dependency, inspecting the current
+migration manifest and schema/backup ownership inventories before adding the next hosted migration.
+Reuse `0037_hosted_personal_secrets.sql` logging readiness and placeholder-then-encrypted-update
+pattern with separate instance-admin ownership. Reuse the current live Auth/session/instance fence
+from `0193_instance_invitation_email.sql`. Check readiness before credential transport and again in
+the transaction. Keep plaintext and credential fingerprints out of public status, receipts, audit and
+backups. Authenticated clients get only current-admin metadata and exact original-result reads;
+service-only mutations recheck current authority before replay and serialize expected versions.
+
+Retain a positive version when disabled so protected deployment fallback cannot silently reactivate.
+Bind exact secret-bearing input privately for idempotency; public intent omits even the digest.
+Current status is separate from historical receipts. Test current-role/session loss, concurrent
+administrators, stale versions, overflow rollback, conflicting IDs, logging refusal, rotation,
+disable and missing/original results against disposable SQL. Vault's test double cannot establish
+actual managed encryption. Keep provider use tied to the existing invitation reservation and runtime
+server identity. Follow with protected handler/runtime/platform and retained bilingual guided controls.
+Revisit D1989 when editing the email panel; its unchanged passing repeat is not a causal fix.
+
+Continue directly through website/PWA dependencies. Managed validation remains deferred;
+07.2 native provisioning and GCP/desktop are nonblocking. No provider mail or actual credentials were
+used. A passing checkpoint, local commit or compaction is a continuation point, not a reason to stop.
+
+## 07.1 Personal/Shared controls verified; guided email configuration next (2026-11-16)
+
+Based on `43139f8d`, branch `feature/schedule-timing`. The
+[mode controls evidence](evidence/07.1-budget-sharing-mode-controls.md) binds composed ownership,
+shared independent-read cancellation, recovery discovery, retained bilingual confirmation, safe
+Close focus and exact original recovery after reload/current owner loss. Personal removes ordinary
+access/offers atomically and preserves accepted/pending owners and financial data; Shared grants no
+access. Current reads, never historical receipts, establish current grouping.
+
+All 5,140 units/327 files, 353 pure files at four-metric 100% (9,780/8,315/2,492/8,893),
+3,781 platform cases/226 files, 307 components/37 files, seven composed SQL cases, 22 sharing browsers,
+six corrected WebKit repetitions, fourteen uncached static/build tasks, final root lint/types,
+twenty mutation smoke cases and 68 artifacts pass. Inventory 2,296; frontend 0.0.151, hosted 0201,
+local 0188, backup content 3. D1982-D1988 resolve with original failures/diagnostics retained;
+D1914/D1971/D1989 remain open. Next unused D1990. Evidence: `.local/budget-sharing-mode-composition/`.
+The WebKit fixture retries only pointer input that generated no native click, never a delivered
+confirmation or remote request. Current authority/read guards and original assertions remain intact.
+
+**Exact next action:** implement the portable guided-email configuration dependency. Investigation
+notes and an untested provider-schema draft are under `.local/instance-email-configuration/`.
+Read `docs/contracts/instance-invitation-email.md`, the existing protected provider/Edge policy and
+Vault/readiness contract. Extract the existing SMTP/Resend validation into one shared core module;
+keep the server wrapper's sanitized errors and unchanged provider/outbound behavior. Add strict
+public configuration, transient credential command, secret-free intent, current status and exact
+historical receipt contracts with full pure coverage. Configure/disable must bind expected version;
+original recovery reads must never re-create missing secrets or repeat an uncertain write.
+
+Current `EB_INVITATION_EMAIL` is protected deployment configuration, not nontechnical setup. Preserve
+it as an explicit initial source while establishing instance-admin settings and a versioned disable
+that prevents fallback. Project identity/key stay server-derived. Guided message context must be an
+explicit authorized configuration, never caller-selected mail-send fields. The existing Vault and
+logging-readiness boundary supports transactional protected replacement; avoid a blind Management API
+secret overwrite. Keep copied invitations independent. Complete protected effects and retained UI
+only after these contracts. Revisit D1989 when editing the email panel; its unchanged repeat passes
+without establishing a cause. No credentials, provider send or hosted deployment were used here.
+
+Continue directly through website/PWA dependencies. Managed join/delivery validation remains deferred;
+07.2 native provisioning and GCP/desktop are nonblocking. No whole acceptance row advances. Existing
+reset and owner recovery are locally implemented and should not be restarted from stale phase text.
+A passing checkpoint, local commit or compaction is a continuation point, not a reason to stop.
+
+## 07.1 mode mutation owner verified; sharing composition next (2026-11-16)
+
+Based on `0520c523`, branch `feature/schedule-timing`. The
+[mode owner evidence](evidence/07.1-budget-sharing-mode-session.md) binds the pure reviewed-command/
+provisional-mode helpers and `createBudgetSharingModeSession`. Current budget/member/invitation reads
+start concurrently and reconcile twice at most against a budget floor. Exact intent persists before
+dispatch; uncertain writes survive reload and need explicit original retry. Confirmed failures retire
+only previously certain originals. Current reads follow outcomes without applying historical grouping.
+Missing storage and failed receipt cleanup repair locally; lifetime/epoch guards fence late work.
+
+All 5,140 units/327 files, 353 pure files at per-file four-metric 100% (9,780/8,315/2,492/8,893),
+3,766 platform cases/224 files, three actual SQL owner cases, fourteen uncached static/build tasks,
+final root lint/types, twenty mutation smoke journeys and 68 artifacts pass. Inventory 2,292;
+frontend 0.0.150, hosted 0201, local 0188, backup content 3. D1979-D1981 test-fixture findings resolve
+with original failures retained; next unused D1982. Logs/bindings: `.local/budget-sharing-mode-session/`.
+D1914/D1971 remain open. Components and mounted feature browsers were not rerun for this dependency.
+
+**Exact next action:** compose `createBudgetSharingModeSession` with `BudgetSharingOwner` and
+`BudgetSharingSession`. Capture `setBudgetSharingMode` in their data bindings and add a scoped mode
+journal. Coordinate mode observation, parent invalidation, authority failures, disposal, budget
+revision floors and refresh reconciliation with existing member/invitation children. The parent owns
+read batching: avoid passing nested batches to the child. Keep budget and personal revisions separate.
+Use raw bound sharing reads for the mode child or ensure no duplicate nested owner dependencies.
+Extend mandatory fixture methods and SQL operation maps explicitly; preserve existing behavior.
+
+Add the mode journal to recovery discovery with a visible exact-retry consumer, including budgets
+no longer accessible. Mount a retained Personal/Shared panel, explicit confirmation with affected
+View/Edit member/offer counts and protected accepted/pending owners, optimistic saving, conflicts,
+uncertain original retry and separate current-read/storage repair errors. Use typed English/Spanish
+catalog keys and StandardModalLayout. Counts are review data, never trusted write fields. Confirmations
+must bind the exact reviewed version/revision; a changed review requires a new review. Test composed
+state and actual SQL before mounting, then components and actual Chromium/WebKit journeys, and advance
+the frontend version for shipped UI. Continue immediately through the remaining website/PWA track.
+
+No whole acceptance row advances. Hosted validation remains deferred; GCP/desktop are nonblocking.
+A passing checkpoint or local commit is a continuation point, not a stop.
+
+## 07.1 mode review/journal verified; mutation owner next (2026-11-16)
+
+Based on `77f2f765`, branch `feature/schedule-timing`. The
+[review/journal evidence](evidence/07.1-budget-sharing-mode-review-journal.md) binds
+`reviewBudgetSharingMode`, its strict result/review schemas and `createBrowserBudgetSharingModeJournal`.
+The helper parses exact actor/budget/version/visibility and equal budget revisions at the floor,
+returns changed/denied without counts, or a frozen owner review with explicit mode and cleanup/
+retained-owner counts. Expired/unbound offers and inactive ordinary members are included. The journal
+stores only the strict six-field command in project/instance/account/budget scope and never dispatches.
+
+All 5,138 units/326 files and 3,733 platform cases/223 files pass. All 352 pure files have per-file
+100% statements/branches/functions/lines (9,770/8,304/2,490/8,885). Fourteen uncached static/build tasks,
+final core lint/types, twenty mutation smoke journeys and 68 artifact checks pass. Inventory 2,286;
+frontend 0.0.150, hosted 0201, local 0188, backup content 3. D1978 fixture lint resolves; next unused
+D1979. Logs and exact bindings: `.local/budget-sharing-mode-state/`. D1914/D1971 stay open.
+
+**Exact next action:** implement `createBudgetSharingModeSession` through the existing shared mutation
+pipeline. Accept frozen session/budget/lifetime, the scoped journal, typed mode/read adapter methods,
+budget collection and optional read batches. Start independent budget/member/invitation reads together;
+reconcile at most two attempts to a monotonic budget revision floor using the verified review helper.
+Use the budget collection's confirmed `details` and current owner authority, not inferred grouping or
+personal scope revision. Inconsistent reads require explicit retry; denied remains distinct.
+
+Persist exact intent before dispatch, require the command's version/revision to match the held owner
+review, block overlapping pending mode writes and use the shared mutation pipeline. Explicit retry
+must use the original journal command. A lost or malformed dispatched response remains uncertain;
+a later denial cannot prove an earlier uncertain write failed. Only a correlated receipt confirms an
+uncertain intent; confirmed refusals may retire original attempts whose outcomes were never uncertain.
+Failed journal cleanup stays repairable. Refresh current authorized state after outcomes,
+never replay an optimistic historical mode from a receipt. Preserve conflicts and current-read errors,
+bound retries, and fence stale reads/replies on invalidation, sign-out and group changes.
+
+Test actual state transitions, persistence/recovery, parallel/coherent reads, raised revision floors,
+same-request deduplication, conflicting input, before-dispatch storage failure, lost replies, late
+completion, current owner loss and cleanup failure. Then compose the owner with budget sharing,
+current budget invalidation and recovery discovery; mount translated retained controls only afterward.
+Existing `BudgetSharingOwner` coordinates reads in batches and keeps budget/personal clocks separate;
+avoid nesting those batches. Add real adapter/SQL state evidence before the UI can issue mode changes.
+
+Continue website/PWA without pausing at the commit. Hosted validation is deferred; GCP/desktop remain
+nonblocking. No whole acceptance row advances. Standalone SQL, components, mounted sharing browsers,
+actual Auth/Management, managed deployment and packaged desktop were not rerun for this dependency.
+
+## 07.1 Personal/Shared dispatch verified; durable review and mutation state next (2026-11-16)
+
+Based on `35346d8e`, branch `feature/schedule-timing`. The
+[platform evidence](evidence/07.1-budget-sharing-mode-platform.md) binds the named operation,
+hosted RPC mapping, typed `setBudgetSharingMode` method, exact actor/request/budget/mode/version/
+scope correlation and local/deferred-native gates. Lost replies require explicit original retries;
+late replies cannot revive retired lifetimes. No UI control dispatches the command yet.
+
+All 3,716 platform cases/222 files, 5,132 units/325 files, two actual adapter/database controls,
+fourteen uncached static/build tasks, twenty mutation smoke journeys and 68 artifact checks pass.
+All 351 pure files have fresh per-file 100% statements/branches/functions/lines, counts
+9,756/8,285/2,484/8,871. Inventory 2,282; frontend 0.0.150, hosted 0201, local 0188, backup content 3.
+D1977 fixture typing resolves; next unused D1978. Logs and exact bindings:
+`.local/budget-sharing-mode-platform/`. D1914/D1971 remain open. No whole acceptance row advances.
+
+**Exact next action:** add `createBrowserBudgetSharingModeJournal`, using the established scoped
+storage key and exact strict command only (no recipient list, email or trusted counts). Verify
+reload/generation/tab recovery, project/instance/account/budget isolation, immutable request intent,
+malformed records, storage failures and missing-during-enumeration records. Integrate discovery with
+existing budget-sharing recovery when the mode owner is composed.
+
+Add a pure coherent current-review contract using existing budget details, member and pending-offer
+reads: exact actor/budget/version/visibility, matching budget scope revision, current owner and a
+minimum revision. Include expired/unbound View/Edit offers in cleanup counts, protect accepted/pending
+owners, and never infer current grouping from membership. Keep personal and budget clocks separate.
+Then build a lifetime-scoped mutation owner using the shared mutation pipeline, durable exact intent,
+bounded current reads, conflicts, dispatch uncertainty and cleanup recovery. Receipt replay is only a
+historical acknowledgement; fresh authorized reads determine current mode/access. Observe and refresh
+through existing sharing ownership, then port retained translated confirmation/controls.
+
+Continue website/PWA directly through these dependencies. Hosted validation remains deferred;
+GCP/desktop are nonblocking. Finish dependency builds before tests importing outputs and run full
+platform tests alone. Components, mounted sharing browsers, complete standalone SQL, actual Auth/
+Management, managed deployment and packaged desktop were not rerun for this platform slice.
+
+## 07.1 Personal/Shared SQL verified; platform dispatch next (2026-11-16)
+
+Based on `ac16494f`, branch `feature/schedule-timing`. The
+[transaction evidence](evidence/07.1-budget-sharing-mode-sql.md) binds hosted migration 0201,
+strict current-owner/review checks, exact historical replay and atomic ordinary-access cleanup.
+Accepted co-owners and pending Owner offers remain. Financial rows and captured backup/image state
+are preserved. Local schema 0188, frontend 0.0.150 and backup content 3 remain unchanged.
+
+All 73 feature SQL cases (20 concurrent) and 267 related cases/eight files pass, plus fourteen
+uncached static/build tasks, twenty mutation smoke journeys and 68 artifact checks. The first combined
+run retains its backup fixture failure; the final full 73-case feature rerun passes. All 351 unchanged
+pure hashes retain the actual 5,132-unit/325-file per-file 100% statements/branches/functions/lines
+binding. Inventory 2,280. D1973–D1976 are resolved fixture findings; next unused D1977. Original logs,
+fixtures and exact review/coverage bindings: `.local/budget-sharing-mode-sql/`.
+
+**Exact next action:** add `budget-sharing-mode.mutate` to the portable data-operation contract,
+hosted RPC mapping, hosted/native transport capability lists and adapter dispatch. Expose a typed
+`setBudgetSharingMode` method with strict command/receipt schemas and actor/request/budget/mode/
+version/scope correlation. Keep native local execution unavailable while the local schema remains 0188. Test malformed/foreign receipts, dispatch ambiguity, stale lifetimes, local gating and real
+SQL adapter round trips including exact lost-response retry. Update exact operation inventories.
+
+Then add a scoped durable intent journal, coherent current members/invitations/budget review,
+mutation state/recovery and existing sharing-owner integration before translated retained controls.
+Both sharing reads include budget version and budget scope revision; the invitation read includes
+expired pending offers, which Personal cleanup cancels. Match the two reads and current budget
+before presenting counts. A historical receipt never establishes current access or mode.
+
+No application dispatch/UI capability yet. Full platform/components, mounted sharing browsers,
+actual Auth/Management, hosted deployment and packaged desktop were not rerun for the SQL slice.
+Continue website/PWA without pausing at this commit. Hosted validation is deferred; GCP/desktop
+remain nonblocking. Keep full platform graphs separate from other tests and finish dependency builds
+before importing their outputs. No whole acceptance row advances.
+
+## 07.1 Personal/Shared contract verified; transactional mode write next (2026-11-16)
+
+Based on `a581c375`, branch `feature/schedule-timing`. The
+[portable mode contract](evidence/07.1-budget-sharing-mode-contract.md) adds strict
+`budget-sharing-mode.set` input (request/budget/mode/expectedVersion/expectedScopeRevision) and exact
+historical receipt correlation. Shared receipts cannot claim removals. A changed mode or ordinary
+access cleanup increments budget version once; a true no-op preserves it. Every committed command
+advances reviewed scope once. No caller identity or trusted client counts enter the command.
+The existing financial update/invitation contracts remain unchanged. No mode write is dispatched yet.
+
+All 5,132 units/325 files pass; all 351 pure sources meet per-file 100% statements/branches/functions/
+lines. Counts: 9,756 statements, 8,285 branches, 2,484 functions, 8,871 lines. Fourteen uncached static/
+build tasks, final core lint/types, twenty mutation smoke journeys and 68 website/Edge artifact checks
+pass. Inventory 2,278; frontend 0.0.150, hosted 0200, local 0188 and backup content 3 unchanged. Evidence:
+`.local/budget-sharing-mode/`. No new defect; next unused D1973. Platform/components, standalone SQL,
+mounted feature browsers, actual Auth/Management, managed deployment and packaged desktop not rerun.
+
+**Exact next action:** implement hosted migration 0201 for `fn_budget_sharing_mode_set(jsonb)` and a
+standalone disposable-database suite. Follow the existing mutation-actor identity serialization,
+current owner checks before receipt replay, normalized fingerprints, budget locks and exact safe
+version/revision gates. Inspect the current definitions of record/change helpers before reuse.
+Personal removes accepted View/Edit grants and cancels pending View/Edit invitations while preserving
+accepted co-owners and pending Owner offers. Shared grants no access. Existing issuance/acceptance
+must continue leaving explicit mode unchanged. An explicit same-mode Personal request can clean
+reviewed ordinary access; a no-op has no removed/canceled rows and preserves the entity version.
+
+All cleanup, selected-budget preference changes, audit, pending notification/delivery cancellation,
+personal/budget invalidation and receipt must commit together. Preserve financial rows, backups,
+instance memberships, co-owner grants and unrelated personal order. Test current role/session loss,
+foreign identities/budgets, stale reviewed scope, concurrent invitation acceptance/promotion, exact
+retry/mismatch, all late overflow rollback, table/function privileges and unchanged financial state.
+Update the hosted manifest/catalog and exact privilege inventories with actual generated evidence;
+local schema stays unchanged. Then implement platform transport/journal/state/recovery and the
+coherent current review/translated controls through existing sharing ownership and shared mutation UI.
+
+Website/PWA continuation is authorized; a verified commit is not a stop. Hosted validation remains
+deferred, and GCP/desktop are nonblocking. Finish dependency builds before importing outputs and keep
+full platform tests separate from other test graphs. No whole acceptance row advances.
+
+## 07.1 recovery/PWA lifecycle verified; Personal/Shared next (2026-11-16)
+
+Based on `1b5f29df`, branch `feature/schedule-timing`. The
+[lifecycle corrections](evidence/07.1-recovery-pwa-lifecycle.md) derive member receipt saved flags from
+actual storage and repair retained receipts locally, register offline invitation administration,
+preserve later navigation during pending sign-out and handle supported same-document fragments through
+fresh startup capture/confirmation. No issuance/read is performed during storage repair. Coherent
+page-transition readiness fixes the fixtures without changing deadlines or behavioral assertions.
+
+All forty focused state controls, 297 components/37 files, 3,698 platform cases/221 files, 74 mounted
+Chromium/WebKit journeys, fourteen uncached static/build tasks, twenty mutation smoke cases and 68
+website/Edge artifact checks pass. The 350 pure hashes retain the actual 5,127-unit/324-file per-file
+100% statements/branches/functions/lines binding. Inventory 2,276; frontend 0.0.150, hosted 0200,
+local 0188, backup content 3. D1963/D1946/D1948/D1970/D1972 close. D1971 remains open after its unchanged
+isolated platform pass; D1914 retains three repeated concurrent-run timeouts. Next unused D1973.
+Original failures and exact final bindings are under `.local/recovery-pwa-lifecycle/`. Unit coverage,
+standalone SQL, actual Auth/Management, managed deployment and packaged desktop were not rerun.
+The mounted suite uses disposable SQL with controlled service replies; no hosted proof is claimed.
+
+**Exact next action:** continue the Personal/Shared command dependency. Preparation under
+`.local/budget-sharing-mode/` contains five approved-reference hashes, behavior notes and a draft strict
+command/receipt matcher with five passing unit cases at per-file four-metric 100%. This is preparation,
+not an exposed capability. Move the draft into core with repository-local imports, public exports,
+source classification and complete integration into the ordinary unit/coverage gate. The explicit
+command binds request, budget, desired mode, expected budget version and reviewed scope revision;
+it carries no caller identity or trusted client counts. Exact receipts distinguish a mode change,
+non-owner cleanup and an unchanged result. Settle coherent current review construction using the
+existing member/invitation reads before mounting controls.
+
+Then implement the hosted transactional mode write and its authority/replay/concurrency/overflow
+controls, followed by platform transport, durable ownership/recovery and translated retained controls.
+Personal preserves accepted co-owners and pending owner offers while explicitly removing accepted
+view/edit access and canceling pending view/edit invitations. Shared changes grouping without creating
+grants. Preserve existing invitation/acceptance semantics: they do not infer or change mode. All
+removal, selection cleanup, audit, delivery cancellation and invalidation must commit atomically with
+current owner authorization. Keep financial rows, backups and unrelated memberships intact.
+
+Website/PWA continuation remains authorized. Hosted validation stays deferred; GCP/desktop are
+nonblocking. A verified local commit is a continuation point, not a stop. Finish dependency builds
+before importing outputs and run the full platform graph without other active test graphs. No whole
+acceptance row advances.
+
+## 07.1 guided owner recovery verified; lifecycle findings next (2026-11-16)
+
+Based on `79fb182f`, branch `feature/schedule-timing`. The
+[guided controls](evidence/07.1-instance-owner-recovery-controls.md) expose `/owner-recovery` from
+selected-group sign-in and the stable-account menu. Shared modals require fresh Management proof for
+lookup, explicit new-code confirmation and original reads. Private fields clear on dispatch/close and
+retirement; saved-original uncertainty disables form replay. Missing/ambiguous/ineligible accounts do
+not issue. Historical reads and local-only receipt repair remain separate. The existing code dialog
+uses a narrow material capability for both flows; shared redemption remains the only password path.
+Typed English/Spanish copy and user guidance are complete. The new route reloads offline with local
+history and no automatic request. Screenshots after completed navigation are visually inspected.
+
+All 23 focused components/two files, 296 full components/37 files, 5,127 units/324 files, 350 pure files
+at per-file 100% statements/branches/functions/lines, 3,696 platform cases/221 files, fourteen uncached
+static/build tasks, final root types/lint, 26 mounted owner/member browser journeys, twenty mutation
+smoke journeys and 68 website/Edge artifact checks pass. D1967-D1969 close with original fixture/type/
+intermediate-screenshot evidence preserved. Next unused D1970. Inventory 2,276; frontend 0.0.149,
+hosted 0200, local 0188, backup content 3. Evidence: `.local/instance-owner-recovery-controls/`.
+Actual mounted owner tests use the protected handler plus disposable grant SQL and controlled Management
+replies. Redemption replies are controlled; actual Auth-service proof remains in its preceding slice.
+Standalone SQL, actual Auth/Management, managed deployment and packaged desktop were not rerun.
+Final formatting/source/privacy/link/ID/coverage-binding review passes with owned resources removed.
+
+**Exact next action:** reproduce D1963 in the existing member issuance owner before changing it.
+Use its real journal fixture: issue a valid grant, clear Storage, recover the same view and assert the
+historical receipt remains but receiptSaved is false and recoveryError is true. Capture the original
+failure/source, then derive retained saved flags from records actually read, as the owner grant state
+already does. Verify local-only restoration through the existing member repair path without issuing or
+reading remotely, including error flag cleanup and multiple unsaved records. Run relevant state/browser
+controls and required gates before closing D1963. Keep the member authority model and receipt unchanged.
+
+Then reproduce D1946 with an actual offline invitation-route reload, and D1948 with a deliberate rapid
+navigation during pending sign-out. Preserve original failures; correct only confirmed behavior and add
+regression controls. Continue Personal/Shared transitions and the remaining website/PWA dependencies.
+Hosted validation stays deferred; GCP/desktop are nonblocking. A verified commit is a continuation
+point, not a stop. Finish dependency builds before tests importing their outputs, and keep heavy
+coverage/platform graphs sequential. No whole acceptance row advances.
+
+## 07.1 owner browser composition verified; guided controls next (2026-11-16)
+
+Based on `98a49080`, branch `feature/schedule-timing`. The
+[browser composition](evidence/07.1-instance-owner-recovery-browser.md) binds one transient current-project
+lookup to grant operations. Each deliberate lookup validates and captures new credentials, supersedes
+older work, correlates results and keeps private requests out of snapshots. Only current eligible
+selection can issue. Lookup replacement clears old grant material. The selected browser session exposes
+lazy signed-out recovery with connection-scoped durable history. Account/session replacement, unknown
+or failed identity inspection, sign-out, disconnect, selection replacement, disposal and failed cross-tab
+Auth inspection retire old views. Late dispatched writes remain uncertain, recoverable only by exact
+original read with fresh proof. Receipt repair remains storage-only.
+
+All 43 focused cases, 3,696 platform cases/221 files, twelve actual Chromium/WebKit composition cases
+and fourteen uncached static/build tasks pass. D1965/D1966 close with original fixture failures preserved;
+next unused D1967. All 350 pure hashes retain the actual 5,127-unit/324-file four-metric 100% binding.
+Inventory 2,269; frontend 0.0.148, hosted 0200, local 0188, backup content 3 unchanged. Evidence under
+`.local/instance-owner-recovery-browser/`. Units, standalone SQL, components, mounted recovery browsers,
+actual Auth/Management, managed deployment and packaged desktop were not rerun. Native tests use real
+Storage/fetch/session effects with controlled service replies; no live Management claim.
+All twenty mutation smoke journeys and 68 website/Edge artifact checks pass. Final formatting/source/
+privacy/link/ID/coverage-binding review passes with owned resources removed.
+
+**Exact next implementation action:** mount owner recovery on a signed-out-capable selected-connection
+route using the existing member recovery page/lifetime pattern. Add complete English/Spanish lookup,
+current eligible target, explicit confirmation and exact-history controls. Credential fields remain
+local to the active form/modal and clear on dispatch/close/retirement. Every network read/issue takes
+newly supplied Management proof. Storage repair is a separate local action and needs no proof. Reuse
+StandardModalLayout, useApiRequest, retained sharing/reset styling, existing temporary-code encoding
+and redemption. Show selected project and explain required Management access without implying a project
+metadata read proves authority. Reuse the code dialog through a narrow material-access contract instead
+of duplicating code generation. Add meaningful component and mounted Chromium/WebKit tests, including
+late responses, navigation, invalid inputs, denial/replacement credentials and uncertainty. Advance the
+frontend version for shipped UI and preserve all recovery/mutation smoke gates.
+
+Form guidance has been reviewed for semantic POST forms, labels/help, native constraints, validation
+only after interaction, focused localized errors and private input lifetime. Continue Personal/Shared
+and remaining website/PWA immediately after this slice. Revisit D1946/D1948/D1963 in lifecycle checks.
+Hosted validation stays deferred; GCP/desktop are nonblocking. No whole acceptance row advances. Finish
+dependency builds before tests importing their outputs and keep heavy test graphs sequential.
+
+## 07.1 owner grant state verified; lookup/browser composition next (2026-11-16)
+
+Based on `0c529bdb`, branch `feature/schedule-timing`. The
+[grant operation owner](evidence/07.1-instance-owner-recovery-session.md) captures project/connection,
+transport, journal and token effects without an application actor. Selection and newly supplied
+Management credentials are detached before effects. Exact originals precede possible dispatch through
+the shared mutation pipeline; immutable receipts confirm issuance. Restored originals are read-only.
+Known receipts survive absent reads and storage failure; `repairReceipt` writes storage only. Deleted
+storage marks retained receipts unsaved. Scope/history keys include instance/request. Raw capabilities
+remain private to the view and are cleared on retirement or explicit cancellation; late/reentrant
+callbacks cannot revive retired operations. Credential denial permits replacement Management proof.
+
+All 48 focused cases, 3,653 platform cases/219 files and fourteen uncached static/build tasks pass.
+D1962/D1964 close with original failures preserved; D1963 remains an unexecuted source candidate in
+existing member issuance reconciliation. Next unused D1965. All 350 pure hashes retain the actual
+5,127-unit/324-file per-file four-metric 100% binding; units were not rerun. Inventory 2,262; frontend
+0.0.148, hosted 0200, local 0188, backup content 3 unchanged. Evidence:
+`.local/instance-owner-recovery-session/`. SQL, components, native/mounted browsers, actual Auth/
+Management, managed deployment and packaged checks were not rerun. All twenty mutation smoke journeys,
+68 website/Edge artifact checks and final formatting/source/privacy/link/ID/coverage-binding review
+pass, with owned resources removed. Finish dependency builds before tests importing their outputs.
+
+**Exact next implementation action:** implement transient selected-project owner lookup and composition
+with `createInstanceOwnerRecoverySession`. Keep Management tokens out of lookup snapshots and retained
+request identity. Validate captured lookup inputs, correlate returned request/project/email, preserve
+found versus not-found/ambiguous/ineligible, and allow new credentials after denied/error states.
+Bound and invalidate superseded reads using existing cancellation/read scheduling; close clears the
+selection. Compose one current lookup with one grant owner so issuance takes only the current eligible
+selection, while a new lookup closes old transient grant material without deleting history. Keep
+lookup/read operations separate from grant creation. Add focused reentrancy, supersession, cancellation,
+wrong-result, invalid proof, reload and disposal controls.
+
+Then attach lazy owner recovery to the selected browser connection. Follow the existing member reset
+redemption lifetime pattern for account/session replacement, sign-out, disconnect and failed identity
+inspection, while preserving signed-out access and connection-scoped Management history. Add native
+browser-session lifetime controls before mounting translated guided lookup/confirmation/temporary-code
+and original-read/storage-repair controls. Use shared modals and existing reset redemption; advance
+the frontend version for mounted UI changes. Continue Personal/Shared and website/PWA. Revisit
+D1946/D1948/D1963 in lifecycle verification. Hosted validation stays deferred; GCP and desktop are
+nonblocking. Continue immediately after the local commit; no whole acceptance row advances.
+
+## 07.1 browser owner transport verified; operation ownership next (2026-11-16)
+
+Based on `ae150ff8`, branch `feature/schedule-timing`. The
+[protected browser transport](evidence/07.1-instance-owner-recovery-transport.md) now exposes separate
+lookup, issue and exact-original read operations for the selected project. Only the public key is
+sent in headers; transient Management proof goes to the fixed Edge endpoint. Command/project and
+encoded 16 KiB request bounds precede dispatch. Response bounds, exact final URL, no redirect, JSON,
+no-store and exact correlation remain mandatory. Fifteen-second composite cancellation and stalled/
+late-body cleanup preserve uncertainty after possible writes. Null is valid only for original reads.
+
+All 56 focused controls, 3,605 platform cases/218 files, twelve actual Chromium/WebKit fetch cases,
+fourteen uncached static/build tasks and final test types/lint pass. D1960/D1961 close with original
+fixture evidence retained. One root-relative focused invocation collected no tests; the package-root
+rerun passes and both logs are retained. Full integration predates only the ES2023 test-helper fix;
+all 56 focused cases pass again afterward. All 350 pure hashes retain the actual 5,127-unit/324-file
+per-file four-metric 100% binding; units were not rerun. Inventory 2,260; frontend 0.0.148, hosted 0200,
+local 0188 and backup content 3 unchanged. Evidence: `.local/instance-owner-recovery-transport/`.
+SQL, components, mounted product recovery, actual Auth/Management, managed deployment and packaged
+checks were not rerun. All twenty mutation smoke journeys, 68 website/Edge artifact checks and final
+formatting/source/privacy/link/ID/coverage-binding review pass, with owned test resources removed.
+
+**Exact next implementation action:** implement one selected-project/connection owner for Management
+lookup and grant issuance/recovery, without constructing an application actor or requiring a prior
+application session. Capture transport, journal and token operations. Reuse `createMutationPipeline`,
+`interruptible`, existing CSPRNG/digest validation and typed portable state. Snapshot state must never
+contain Management credentials or raw reset material. Capture a current eligible lookup selection
+before issuance; each deliberate network operation takes newly supplied transient credentials and
+must validate its project. Save the exact digest-only original before dispatch. Load restored originals
+as read-only history, with identity keyed by instance/request. Never automatically reissue after
+uncertainty or absence. Validate receipts against the exact stored record and preserve unsaved valid
+receipts for a separate explicit storage-only repair. Original reads cannot issue, renew or write a
+password. Temporary code display requires view-owned material plus the original server interval.
+
+Close/retirement must invalidate operations before aborting, suppress reentrant/late callbacks and
+clear private view material. Selected connection/account replacement must retire the old owner while
+retaining its portable history; signed-out owner recovery remains available. Add focused integration
+controls for dispatch persistence, lookup eligibility, reload, exact history, storage failures/repair,
+changed credentials, cancellation, callback reentrancy and disposal. Then compose browser-session
+ownership and mount guided English/Spanish shared-modal controls using existing code/redemption.
+Continue Personal/Shared and website/PWA. D1946/D1948 retain PWA follow-up. Hosted validation stays
+deferred; GCP and desktop are nonblocking. Continue immediately after the local commit; no whole
+acceptance row advances. Finish dependency builds before tests importing their outputs.
+
+## 07.1 owner originals and storage verified; browser transport next (2026-11-16)
+
+Based on `39f7d8ec`, branch `feature/schedule-timing`. The
+[state and storage dependency](evidence/07.1-instance-owner-recovery-state.md) now validates strict
+credential-free originals and immutable historical receipts scoped to selected project/connection.
+It preserves instance/request identity without an application actor. Read-only requests take newly
+supplied transient Management authority; explicit time bounds display material. Append-only content
+addresses retain concurrent conflicts, and stored observations require the exact original. Native
+Storage reload, cross-tab stale writes, corruption/isolation and explicit failure/retry pass.
+
+All 135 focused units, 25 focused journal integrations, 5,127 units/324 files, 350 pure sources at
+per-file 100% statements/branches/functions/lines, 3,549 platform cases/217 files, eight native browser
+cases and fourteen uncached static/build tasks pass. D1959 closes with the original broad-union type
+failure preserved; next unused D1960. Inventory 2,256; frontend 0.0.148, hosted 0200, local 0188 and
+backup content 3 unchanged. Evidence/bindings: `.local/instance-owner-recovery-state/`.
+Standalone SQL, components, mounted product recovery, actual Auth/Management, managed deployment and
+packaged desktop were not rerun. Prior Auth proof remains in the preceding slice. All twenty mutation
+smoke journeys, 68 website/Edge artifact checks, formatting/source/privacy/link/ID review and exact
+coverage binding pass, with owned test resources removed.
+
+**Exact next implementation action:** add the selected-connection hosted owner-recovery transport
+using `hostedConnectionSchema`, `hostedFileOrigin`, `interruptible` and `boundedBody`, following the
+existing pre-session reset transport's validated final URL, redirect, no-store, byte bound, deadline,
+cancellation and late-response cleanup behavior. Expose separate lookup, issue and exact-original
+read methods; validate each command and configured project before any credential-bearing dispatch.
+Use only the configured public key at the protected Edge endpoint. Correlate lookup and issuance
+results with their original requests; allow null only for read. Preserve write uncertainty after
+possible dispatch and never reissue automatically. Keep read errors distinct and sanitize all private
+provider/transport diagnostics. Test synthetic fetch boundaries and actual native browser requests.
+
+Then compose journal, transient Management entry, existing token generator and mutation pipeline into
+one selected-connection owner with storage-only receipt repair, precise retirement and exact reads
+using newly supplied credentials. Mount guided English/Spanish controls and reuse existing reset-code
+redemption. Continue Personal/Shared and remaining website/PWA. D1946/D1948 retain PWA follow-up.
+Hosted validation stays deferred; GCP and desktop are nonblocking. Continue immediately after the
+local commit; no whole acceptance row advances. Finish builds before tests importing their outputs.
+
+## 07.1 actual Auth managed-grant proof verified; browser originals next (2026-11-16)
+
+Based on `9d8770c4`, branch `feature/schedule-timing`. The
+[actual Auth proof](evidence/07.1-instance-owner-recovery-auth.md) now prepares member versus Management
+grants explicitly. Managed preparation targets an active administrator, creates no issuer session and
+uses only narrow service issuance/read RPCs. Both variants retain the same actual Auth password request
+and application reservation/credential/session fence. The verified manifest supplies installation and
+race-result schema identity; historical issuance remains unchanged after credential commit.
+
+Default-member and managed sequential probes each pass 24 checks. All thirteen managed races pass
+29 checks each, covering both audit configurations except the audit-dependent refresh diagnostic.
+Eight invalid argument combinations create no resources. Python syntax, six uncached root static/build
+tasks, formatting, source/privacy/links/IDs and owned-resource cleanup pass. D1958 closes with the
+original stale-tail failure preserved; next unused D1959. D1909's one-deadlock rollback remains explicit.
+All 348 pure hashes retain the preceding actual 5,046-unit/322-file per-file four-metric 100% binding.
+Inventory 2,247; frontend 0.0.148, hosted 0200, local 0188, backup content 3 unchanged. Evidence/bindings:
+`.local/instance-owner-recovery-auth/`. Units, full platform, standalone SQL, components, mounted
+browsers, smoke/artifact gates, actual Management, managed deployment and desktop were not rerun.
+
+**Exact next implementation action:** implement portable owner-recovery durable records and selected
+project/connection scope, strict credential-free original/receipt parsing and monotonic merging.
+Retain each exact project/instance/request/target/digest intent; historical receipt observations cannot
+be erased by a later absent read or mutated into a different grant. Do not invent an application actor
+for Management authority. Add bounded transient intent construction from current eligible selection,
+explicit-time temporary material and newly supplied credentials for read-only original requests.
+Then implement append-only browser persistence, protected transport and selected-connection ownership
+using the existing cancellation, token and mutation primitives. Preserve secrets only in transient
+operation/view memory, exact original reads after reload, storage-only repair and no automatic reissue.
+Mount guided English/Spanish controls using shared modals and existing reset-code redemption.
+
+Continue Personal/Shared and remaining website/PWA work. D1946/D1948 retain PWA follow-up. Hosted
+validation stays deferred; GCP and desktop are nonblocking. Continue immediately after the local commit;
+no whole acceptance row advances. Complete dependency builds before tests importing their outputs.
+
+## 07.1 protected Management handler verified; actual Auth owner proof next (2026-11-16)
+
+Based on `40f265ec`, branch `feature/schedule-timing`. The
+[protected handler](evidence/07.1-instance-owner-recovery-handler.md) now captures public project
+configuration only and proves fresh supplied Management authority for each lookup, issue or original
+read. The fixed project read must return the canonical healthy reference; revealed modern secret
+material must then authenticate the narrow service RPC. No deployment secret is configured or read.
+Redirects, wrong final URLs, malformed required fields, body bounds, deadlines and private diagnostics
+are controlled. Cancelled/lost issuance remains uncertain and never retries automatically. Original
+reads are read-only and require current proof again. The existing handler remains the password writer.
+
+All 77 focused policy units, 46 handler integrations, 5,046 units/322 files, 348 pure sources at per-file
+100% statements/branches/functions/lines, 3,524 platform cases/216 files, fourteen uncached static/build
+tasks, twenty mutation smoke journeys and 68 website/Edge artifact checks pass. D1955-D1957 close
+with original failures preserved.
+D1958 remains source-only; next unused D1959. Inventory 2,247; frontend 0.0.148, hosted 0200, local 0188
+and backup content 3 unchanged. Evidence/bindings: `.local/instance-owner-recovery-handler/`.
+Standalone SQL, components, mounted recovery browsers, actual Auth/Management, managed deployment
+and packaged desktop checks were not rerun. Provider/RPC responses are synthetic; no live provider pass
+or public deployment is claimed. Keep dependency builds before tests importing their outputs.
+
+**Exact next implementation action:** extend the actual local Auth application probe with explicit
+member versus Management grant preparation, preserving the shared reservation/password/finalization
+path. `packages/feasibility/probes/auth_reset_product.py` currently asserts the stale hardcoded 0199
+migration tail after installing the current manifest (D1958). Derive the expected tail from the same
+verified manifest used to build the transaction, then add managed-grant preparation for an already
+active administrator with service-only issuance and no prior issuer application session. Add an
+explicit product-authority argument with invalid combinations rejected before resource creation.
+Keep the existing member scenario and all credential/session/race controls. Bind the selected authority
+in private result metadata. Prove actual nonce rejection, one committed reset, prior-session retirement,
+old/new password behavior, stale self-update refusal, original-only recovery, maintenance and durable
+refusal; exercise the relevant existing concurrency modes for the managed authority. Preserve the
+known refresh deadlock/rollback limitation and deferred managed-runtime evidence.
+
+Then implement selected-project durable originals and guided English/Spanish owner controls using
+transient Management entry, exact historical recovery, existing reset code and redemption ownership.
+Continue Personal/Shared and remaining website/PWA work. D1946/D1948 retain PWA follow-up. Hosted
+validation stays deferred; GCP and desktop are nonblocking. Continue immediately after the local commit;
+no whole acceptance row advances.
+
+## 07.1 managed reset grants verified; protected Management transport next (2026-11-16)
+
+Based on `fa3b464e`, branch `feature/schedule-timing`. The
+[SQL dependency](evidence/07.1-instance-owner-recovery-sql.md) now adds explicit member/Management
+reset-grant authority. Member actor/version/target constraints remain intact. Managed grants require
+null actor fields and exact project/instance/target intent, with a private instance/request original.
+Service-only lookup, issuance and exact original reads establish current administrator targets without
+creating identity or roles. Issuance/supersession and target revision invalidation are atomic under the
+shared identity lock. Historical originals cannot renew authority. Shared reservation and final
+password/session consumption now require the appropriate current target role for each authority kind.
+
+All 443 distinct SQL cases/twelve suites pass, including 90 owner cases, eight synchronized concurrency
+cases and an existing-member-grant DDL upgrade control. The original graph's 373 passes and three
+missing-build import failures are retained; after a completed rebuild, the remaining 70 cases pass.
+Fourteen uncached static/build tasks, twenty mutation smoke journeys and 67 website/Edge artifact
+checks pass. All 348 pure hashes
+retain the actual 5,005-unit/322-file per-file four-metric 100% binding. D1952-D1954 close; next unused
+D1955. Inventory 2,244; hosted 0200, local 0188, frontend 0.0.148 and backup content 3. The generated
+local catalog remains unchanged. Evidence: `.local/instance-owner-recovery-sql/`. Components, mounted
+recovery browsers, full platform integration, unit coverage, actual Auth/Management, managed and
+packaged gates were not rerun. **Finish dependency builds before tests that import their outputs.**
+
+**Exact next implementation action:** implement the bounded fixed-origin Management transport and
+protected lookup/issue/original-read handler. Capture configured project identity and supplied
+credential, read canonical healthy project metadata and actually revealed modern secret material,
+then authenticate only the narrow service RPC with that returned key. Do not substitute deployment
+credentials, treat metadata alone as authority, permit redirects/arbitrary SQL, expose provider
+metadata or persist tokens/keys. Bound request/response bodies, overall deadlines and cancellation;
+retain uncertain issuance as an exact original and make original reads read-only. Reuse existing
+service exchange/body/error helpers where their credential and destination policies apply; Management
+requests need their own fixed external origin. Verify missing scopes, masked keys, wrong project,
+redirects, malformed bodies, private diagnostics, cancellation, late responses and lost write replies.
+
+Then prove actual local Auth execution for managed grants, compose project-scoped durable originals
+and guided English/Spanish controls, reuse current reset-code/redemption ownership, and continue
+Personal/Shared and remaining website/PWA work. D1946/D1948 retain PWA review. Hosted validation stays
+deferred, and GCP/desktop remain nonblocking. Continue immediately after the local commit; no whole
+acceptance row or public deployment is claimed.
+
+## 07.1 owner-recovery contract verified; managed grant SQL next (2026-11-16)
+
+Based on `b4a1c507`, branch `feature/schedule-timing`. The
+[portable contract and provider policy](evidence/07.1-instance-owner-recovery-contract.md) now define
+strict transient Management requests, digest-only exact originals, immutable target-bound lookup and
+issuance results, fixed Management GET descriptors, canonical project readiness and revealed modern
+secret-key validation. Shape validation and project metadata alone establish no recovery authority.
+Network transport, actual Management authorization, managed SQL, scoped browser state and UI remain
+pending. The full flow is not yet available.
+
+All 90 focused cases, 5,005 units/322 files, 348 pure sources at per-file 100%
+statements/branches/functions/lines, 3,478 platform cases/215 files, fourteen uncached static/build
+tasks, twenty mutation smoke journeys and 67 website/Edge artifact checks pass. D1951 closes with original malformed fixture delivery
+preserved. Next unused D1952. Inventory 2,242; frontend 0.0.148, hosted 0199, local 0188 and backup
+content 3 unchanged. Evidence and relative source/coverage bindings: `.local/instance-owner-recovery/`.
+Components, mounted recovery browsers, standalone SQL/Auth, actual Management, managed and packaged
+gates were not rerun for this contract-only dependency.
+
+**Exact next implementation action:** add hosted migration 0200 for explicit `member` versus
+`management` reset-grant authority, preserving the existing grant/attempt/password transaction.
+Managed grants have no invented application actor. Service-only lookup/issue/original-read RPCs must
+select only a current active instance administrator, validate exact instance/versions/credential
+generation atomically, preserve immutable original receipts and never create accounts or roles.
+Review nullable authority fields, intent constraints, unique original keys, projections and retirement
+triggers; do not weaken ordinary administrator/member rules. The shared reservation and final Auth
+fence must require the appropriate current target role and permanently reject retired grants.
+Prove hostile application privileges, exact originals, target changes, supersession, expiry, duplicate
+attempts, rollback and commit races on disposable SQL before continuing the Management transport.
+
+The protected server must use the key actually fetched with the supplied token for narrow RPCs,
+reject redirects and wrong-project responses, and keep token/key material transient. Reuse existing
+single-dispatch redemption and supported Auth checks. Then implement scoped durable originals and
+translated guided owner recovery, followed by Personal/Shared and remaining website/PWA work.
+D1946/D1948 retain PWA follow-up; hosted validation stays deferred and GCP/desktop remain nonblocking.
+Continue immediately after the local commit. No whole acceptance row or public deployment is claimed.
+
+## 07.1 mounted member recovery verified; management-authority recovery next (2026-11-16)
+
+Based on `d263c353`, branch `feature/schedule-timing`. The
+[mounted controls](evidence/07.1-instance-member-reset-controls.md) now provide complete English/Spanish
+administrator lookup, confirmed issuance, expiring transient code display, member reset and exact
+original recovery. A bounded portable code binds the selected project before transport. Private fields
+clear before dispatch/close; restored or uncertain originals offer only an explicit original read.
+Unsaved validated outcomes support storage-only repair. Historical completion requires fresh sign-in
+with the current password. Route/account/session retirement clears transient views and retains scoped
+history. Both new routes support offline shell navigation. Bilingual user instructions are present.
+
+All 4,915 units/320 files, 346 pure sources at per-file 100% statements/branches/functions/lines,
+286 components/36 files, 3,478 platform cases/215 files, seventy actual Chromium/WebKit controls,
+fourteen uncached static/build tasks, twenty mutation smoke journeys and 67 website/Edge artifact
+checks pass. Twelve browser cases mount the new controls with actual disposable SQL issuance and
+controlled redemption responses; these are not a new Auth-service proof. Reviewed wide English and
+narrow Spanish captures retain shared modal spacing. D1943-D1945, D1947, D1949 and D1950 close with
+original evidence preserved. D1946 retains invitation offline-route review; D1948 retains the early
+navigation/sign-out race despite corrected fixture sequencing. Next unused D1951. Inventory 2,238;
+frontend 0.0.148, hosted 0199, local 0188 and backup content 3. Logs and exact bindings:
+`.local/instance-member-reset-controls/`. Standalone SQL/Auth, managed and packaged gates were not rerun.
+
+**Exact next implementation action:** implement the portable management-authority owner-recovery
+contract and provider authorization policy, then its dependent SQL, server, state and translated UI.
+Require current project-scoped Management authority; a project metadata read alone is insufficient.
+The current [project read](https://supabase.com/docs/reference/api/v1-get-project) and
+[revealed-key API](https://supabase.com/docs/reference/api/v1-get-project-api-keys) require their
+separate project and API Keys Read/API Key Secrets Read permissions. Use the fetched project key only inside the narrow
+server boundary for service-only structured RPCs; never expose or persist it. Keep the supplied token
+transient, reject redirects/wrong-project responses and do not substitute the deployment credential
+for proof of the supplied authority. Reuse the existing reset grant/attempt/credential transaction
+with an explicit authority kind while preserving ordinary member rules, historical outcomes and the
+single-dispatch handler. Target only an already active instance administrator, with current versions;
+create no account or role. Original-only recovery must work on another computer without a prior app
+session or email. Read-only design/provider references are in `.local/instance-owner-recovery/continuation.md`.
+
+After that flow, continue Personal/Shared transitions and the remaining website/PWA track, including
+the recorded PWA lifecycle findings. Hosted validation stays deferred; GCP and desktop are nonblocking.
+Continue immediately after this local commit. No whole acceptance row or public deployment is claimed.
+
+## 07.1 browser redemption composition verified; translated controls next (2026-11-16)
+
+Based on `02727e7d`, branch `feature/schedule-timing`. The
+[browser composition](evidence/07.1-instance-member-reset-redemption.md) lazily creates reset ownership
+for a selected connection and stable signed-out/account identity. Same-session refresh keeps the owner;
+user/session change, unstable Auth state, sign-out start, disconnect and failed cross-tab Auth storage
+inspection retire held views. Durable account histories remain separate and survive retirement.
+Unavailable Auth observation requires explicit retry; genuine reentrant notifications are reconciled.
+No Auth credentials or automatic reset/recovery request is introduced. Browser session `memberReset()`
+exposes this capability only with mutation storage and stable identity.
+
+All 18 focused cases, 3,478 platform cases/215 files, ten actual Chromium/WebKit controls, fourteen
+uncached static/build tasks, final fixture types/lint, twenty mutation smoke journeys and 67 website/Edge
+artifact checks pass. All 345 pure hashes match the preceding actual 4,895-unit/319-file per-file 100%
+statements/branches/functions/lines run. D1939-D1942 close with original evidence preserved; next unused
+D1943. Inventory 2,226; hosted 0199, local 0188, frontend 0.0.147 and backup content 3 unchanged.
+SQL/Auth, unit coverage, components and packaged gates were not rerun. Logs and bindings:
+`.local/instance-member-reset-redemption/`. Formatting/source/privacy/link/defect/coverage/resource
+review passes. Build dependencies must finish before browser bundling; native fetch fixtures must
+use the production wrapper rather than a bare native method with an invalid receiver.
+
+**Exact next implementation action:** mount translated administrator issuance and member redemption/
+original-recovery controls. Use a bounded project-bound temporary reset code for deliberate manual
+transfer, parsed through portable validation; do not place raw capability/password in URLs or storage.
+Use the existing administrator lookup/grant owner and selected browser redemption owner, shared modal
+layout, typed complete English/Spanish copy and standard accessible forms. Keep fields transient and
+clear them on submission/close/retirement. Recovered originals expose only explicit original reads and
+storage repair; do not create a new request to repeat an uncertain reset. Historical committed results
+must lead to fresh sign-in/bootstrap and never claim that newly entered password material succeeded.
+Advance the frontend version for mounted UI. Verify component, native browser, translations, builds,
+coverage, mutation smoke and artifact gates. Then continue management-authority owner recovery,
+Personal/Shared and the remaining website/PWA track. Hosted validation remains deferred; GCP/desktop
+are nonblocking. Continue immediately after the local commit.
+
+## 07.1 scoped redemption owner verified; browser composition next (2026-11-16)
+
+Based on `3b5adb36`, branch `feature/schedule-timing`. The
+[scoped owner](evidence/07.1-instance-member-reset-session.md) persists before the shared mutation
+pipeline dispatches, keeps restored or uncertain originals recovery-only and requires deliberate
+transient capability re-entry for original reads. Immutable snapshots contain no credential material.
+Known historical outcomes survive stale observations and storage failure, with explicit storage-only
+repair. Account-scope matching, exclusive operations and epoch/lifetime guards fence storage,
+publication, cancellation, close/disposal and uncooperative late responses.
+
+All 52 focused cases, 3,460 platform cases/214 files, fourteen uncached static/build tasks, twenty mutation
+smoke journeys and 67 website/Edge artifact checks pass. All 345 pure source hashes match the preceding
+actual 4,895-unit/319-file per-file 100% statements/branches/functions/lines run. No new defect; next
+unused D1939. Inventory 2,222; hosted 0199, local 0188, frontend 0.0.147 and backup content 3 unchanged.
+SQL/Auth, unit coverage, browser, component and packaged gates were not rerun. Safe evidence and bindings:
+`.local/instance-member-reset-session/`. Final formatting/source/privacy/link/defect/coverage/resource
+review passes.
+
+**Exact next implementation action:** compose redemption ownership with selected connection and stable
+Auth identity lifetimes, including signed-out recovery. Reuse current identity parsing, journal and
+transport. Retire held owners on connection, user or session replacement; retain durable history and
+make no credential fetch or automatic reset. Register lazy access in the browser session and retire it
+at sign-out start, disconnect and disposal. Test reentrant retirement, changed account/session, same
+identity refresh, storage failure and lost replies. Verify actual Chromium/WebKit Storage/fetch/reload
+behavior, then mount complete English/Spanish reset controls with fresh sign-in/bootstrap after a
+committed historical result. Continue management-authority owner recovery, Personal/Shared and the
+remaining website/PWA track. Supported managed-runtime/operational settlement remains pending;
+hosted validation stays deferred and GCP/desktop are nonblocking. Continue directly after the local commit.
+
+## 07.1 durable reset originals verified; scoped redemption ownership next (2026-11-16)
+
+Based on `f9d4834c`, branch `feature/schedule-timing`. The
+[redemption journal](evidence/07.1-instance-member-reset-journal.md) stores exact digest-only intent
+and historical outcomes under project/connection/account scope, with null user ownership for signed-out
+recovery. Strict immutable records bind the first observed instance, merge monotonically and reject
+conflicting original, instance, attempt clock or terminal facts. Content-addressed append-only keys
+preserve overlapping tab evidence. No password, capability or retry instruction enters storage.
+
+All 28 focused pure cases, 26 journal cases, 4,895 units/319 files, 3,408 platform cases/213 files,
+eight actual Chromium/WebKit Storage controls, sixteen uncached root/workspace static/build tasks,
+final browser/root types and lint, twenty mutation smoke journeys and 67 website/Edge artifact checks
+pass. All 345 pure sources have per-file 100% statements/branches/functions/lines. No new defect;
+next unused D1939. Inventory 2,220; hosted 0199, local 0188, frontend 0.0.147 and backup content 3 are
+unchanged. SQL, actual Auth, component and packaged gates were not rerun. Safe evidence and source/
+coverage bindings: `.local/instance-member-reset-journal/`. Final formatting/source/privacy/link/defect/
+coverage/resource review passes.
+
+**Exact next implementation action:** implement a scoped redemption owner using the existing shared
+mutation pipeline, journal and reset transport. Capture selected connection/account/lifetime and ports;
+persist exact intent before dispatch; expose only immutable original/status/outcome/error snapshots.
+Treat a restored or dispatched original as recovery-only. Require deliberate transient capability
+re-entry and its internally computed digest for later reads, bind the known instance, and never
+reconstruct a password or repeat an uncertain write. Preserve validated outcomes in memory after
+storage failure, with explicit storage-only repair. Merge journal history before fresh operations,
+block conflicting same-grant work and fence reentrant cancellation/close/disposal callbacks.
+
+Verify storage-before-dispatch, lost replies, absence/attempting/terminal recovery, wrong capability,
+readonly retries, conflicting tabs, journal failure, account/connection retirement and late callbacks.
+Then compose browser lifetimes and mount translated controls. Continue management-authority owner
+recovery, Personal/Shared and the remaining website/PWA track. Supported managed-runtime/operational
+settlement remains pending; hosted validation stays deferred and GCP/desktop are nonblocking.
+Continue directly after the verified local commit.
+
+## 07.1 browser reset transport verified; durable original records next (2026-11-16)
+
+Based on `e1b1b2f7`, branch `feature/schedule-timing`. The
+[pre-session transport](evidence/07.1-instance-member-reset-transport.md) uses a publishable key,
+separate redemption/recovery methods, strict transient inputs, exact original and known-instance
+correlation, native composite cancellation and bounded no-store replies. Lost-write uncertainty never
+triggers another reset. A protected-handler control recovers a lost committed response by read alone.
+
+All 41 focused transport cases, 3,382 full platform cases/212 files, eight actual Chromium/WebKit
+controls, sixteen uncached root/workspace static/build tasks, twenty mutation smoke journeys and
+67 website/Edge artifact checks pass. D1936-D1938 close with original evidence preserved. All 343 pure
+hashes match the preceding actual 4,867-unit/317-file per-file four-metric 100% coverage run; units,
+SQL, actual Auth, components and packaged gates were not rerun. Inventory 2,211; hosted 0199, local 0188,
+frontend 0.0.147 and backup content 3 unchanged. Next unused defect: D1939. D1935 remains deferred to
+desktop. Final formatting/source/privacy/link/defect/coverage/resource review passes. Safe evidence:
+`.local/instance-member-reset-transport/`.
+
+**Exact next implementation action:** add strict digest-only redemption original records in core and
+an append-only browser journal. Scope them to the selected project/connection, validate exact original
+intent and bind the first observed instance. Merge outcomes monotonically, preserving terminal history
+and detecting conflicting originals/timestamps/instances. Persist no raw capability, password or retry
+instruction. Require the original entry before any observation and preserve overlapping tab writes.
+Add meaningful pure/journal tests and coverage before the scoped owner.
+
+Then implement the scoped redemption owner using the shared mutation pipeline: persist before dispatch,
+keep credential material transient, require deliberate capability re-entry for recovery and never repeat
+an uncertain write. Compose account/connection retirement and mount translated controls. Continue
+management-authority owner recovery, Personal/Shared and the remaining website/PWA track. Supported
+managed-runtime/operational settlement remains pending; hosted validation stays deferred and GCP/desktop
+are nonblocking. Continue directly after the verified local commit.
+
+## 07.1 protected reset handler verified; browser original recovery next (2026-11-16)
+
+Based on `ef375427`, branch `feature/schedule-timing`. The [handler](evidence/07.1-instance-member-reset-handler.md)
+checks exact Auth compatibility before reservation, owns one credential dispatch and uses independent
+bounded service-only finalization after client cancellation. Read-only recovery neither reserves,
+settles nor redispatches. Three RPC wrappers, generated hosted types, exact Edge configuration and
+build/unused entries are installed locally. No deployment or Auth upgrade occurs.
+
+All 264 SQL cases/six suites, 4,867 units/317 files, 3,341 platform cases/211 files, fifteen actual Auth
+runs (two of 23 checks and thirteen of 28), sixteen uncached root/workspace static/build tasks,
+twenty mutation smoke journeys and 67 website/Edge artifact checks pass. All 343 pure files have
+per-file 100% statements/branches/functions/lines. D1932-D1934 close with original evidence retained.
+The combined artifact graph fails at an unchanged desktop module-resolution dependency (D1935);
+the existing website-specific gate passes. Desktop remains deferred. Next unused defect: D1936.
+
+Inventory 2,207; hosted 0199, local 0188, frontend 0.0.147 and backup content 3. Safe source/coverage/
+request/outcome bindings: `.local/instance-member-reset-handler/`. D1906-D1909 retain original runtime
+failures and supported-deployment follow-up. Refresh still deadlocks and rolls back reset; the original
+then receives durable refusal. Final formatting/source/privacy/link/defect/checksum/resource review
+passes. No whole acceptance row advances; 07.1 remains active.
+
+**Exact next implementation action:** add the selected-connection, pre-session browser reset transport
+with separate redemption and recovery methods. Preserve transient raw input, strict original/outcome
+and known-instance correlation, no-store/redirect/body limits, cancellation and no automatic retries.
+Add boundary tests against the protected handler. Then implement digest-only durable original records
+and scoped ownership, requiring capability re-entry for later reads and treating absence as uncertainty,
+never permission to redispatch. Mount translated controls after these dependencies are verified.
+
+Separately authorized service refusal is available for interrupted originals; managed operational
+settlement and supported deployment verification remain pending. Continue management-authority owner
+recovery, Personal/Shared and the remaining website/PWA track. Hosted validation stays deferred;
+GCP/desktop are nonblocking. Continue directly after the verified local commit.
+
+## 07.1 full-schema Auth races verified; protected request handler next (2026-11-16)
+
+Based on `68feac9d`, branch `feature/schedule-timing`. The [full-schema matrix](evidence/07.1-instance-member-reset-product-races.md)
+passes thirteen actual Auth runs of 28 checks each, including audit-on/off sign-in, both self-update
+orders, conditional maintenance and both original-refusal orders. Refusal is observed waiting on the
+actual credential transaction when commit wins. Refresh records one deadlock and a rolled-back reset,
+then durable application refusal. All other runs have zero deadlocks; all observation rows are cleared
+before and after fresh password checks. Six argument controls, Python syntax, six uncached static/build
+tasks, formatting and final source/privacy/link/defect/coverage/resource review pass. No new defect.
+
+Inventory 2,200; hosted 0198, local 0188, frontend 0.0.147 and backup content 3 unchanged. All 342 pure
+hashes match the preceding actual 4,858-unit/316-file per-file four-metric 100% coverage run; units,
+product SQL, browser, component and packaged gates were not rerun by this diagnostic-only change.
+Safe source/outcome bindings: `.local/instance-member-reset-product-races/`. Next unused defect: D1932.
+D1906-D1909 preserve original failures and supported-deployment/exposure follow-up. No endpoint, public
+execution permission or product Auth upgrade is introduced.
+
+**Exact next implementation action:** build the protected member-reset request handler using
+`createHostedServiceExchange`, bounded secret-bearing input, internally derived capability digests and
+strict original correlation. Add narrow service RPC wrappers for private reservation, read and refusal.
+Verify supported runtime/schema before the single Auth dispatch. Only the winning reservation may send
+it; repeats return the original without another permit. Read committed outcomes from the credential
+transaction; after failure, obtain a durable refusal or retain uncertainty. Read-only recovery neither
+reserves, settles nor redispatches. Design a separately authorized interrupted-handler settlement path.
+Keep raw capabilities/passwords out of persisted state, diagnostics and responses.
+
+Then implement adapter/session recovery and translated reset UI. Keep unsupported-runtime behavior
+explicit; candidate tests do not attest a managed deployment. Continue management-authority owner
+recovery, Personal/Shared and the remaining website/PWA track. Hosted validation stays deferred;
+GCP/desktop are nonblocking. Continue directly after the verified local commit.
+
+## 07.1 application reset transaction verified; full-schema Auth races next (2026-11-16)
+
+Based on `38fed66f`, branch `feature/schedule-timing`. The [application fence](evidence/07.1-instance-member-reset-fence.md)
+passes 243 reset/grant/generation SQL cases and 198 nearby baseline/identity/admission/lookup cases.
+Its 42 new cases include concurrent reset/refusal under READ COMMITTED and REPEATABLE READ. Actual
+Auth on the complete application schema passes 23 checks with auditing enabled and 23 disabled.
+The isolated self-update regression passes 21 and stable sequential baseline 17. Sixteen uncached
+static/build tasks, twenty mutation smoke journeys, 114 artifact checks, five argument controls,
+Python syntax, formatting and final source/privacy/link/coverage/checksum/resource review pass.
+D1928-D1931 close with original failure evidence preserved. Next unused defect: D1932.
+
+Hosted schema is 0198; local 0188, frontend 0.0.147 and backup content 3 remain unchanged. Inventory:
+2,199. All 342 pure hashes match the preceding actual 4,858-unit/316-file per-file four-metric 100%
+coverage run; unchanged units/platform/components were not rerun. Hosted raw types are regenerated.
+Private observations, current authority, reserved nonce, original refusal and atomic grant/password/
+session completion are installed, with no service/public execution grant or credential endpoint.
+Safe evidence and bindings: `.local/instance-member-reset-fence/`.
+
+**Exact next implementation action:** extend `--product-fence` to controlled concurrent requests against
+the real application schema. Preserve the existing isolated controls. Cover preverified sign-in before
+the candidate credential lock; delayed self update in both orders; conditional re-encryption; refresh
+rollback plus durable refusal; and refusal versus an in-flight commit, with auditing disabled where
+applicable. Reuse real grant issuance/reservation and the new private final fence, rather than the
+synthetic expected-original table. Keep exact source/runtime bindings, no sensitive HTTP/credential
+logs and owned-resource cleanup. D1906-D1909 remain open for these full-schema/runtime controls.
+
+Then add the protected single-dispatch handler, original-only recovery transport and separately
+authorized interrupted-handler settlement. Recovery reads stay read-only and cannot grant another
+Auth dispatch. Bind supported-runtime prerequisites before enabling credential execution; sequential
+candidate results do not establish a managed deployment. Continue management-authority owner
+recovery, translated reset UI, Personal/Shared and the remaining website/PWA track. Hosted validation
+stays deferred; GCP/desktop are nonblocking. Continue directly after the verified local commit.
+
+## 07.1 durable original refusal locally verified; product transaction fence next (2026-11-16)
+
+Based on `4f7646ed`, branch `feature/schedule-timing`. The [original-refusal comparison](evidence/07.1-instance-member-reset-refusal.md)
+passes ten actual runs: two refusal-first at 22 checks, two commit-first at 23, five refresh/self-update/
+maintenance/sign-in runs at 21 and a sequential stable baseline at 17. Commit-first proves refusal
+waits on the in-flight Auth transaction. Both terminal orders pass with auditing on and off. Explicit
+refresh refusal observes a deadlocked reset rollback, then durably fences the original. The eleventh
+run preserves D1909's failed successful-reset expectation; it is not a safety pass. D1927 closes with
+its pre-execution intermediate edit preserved. Eight argument controls, Python syntax, six uncached
+static/build tasks, formatting and final source/privacy/link/resource/coverage-binding review pass.
+
+All 342 pure hashes match the preceding actual 4,858-unit/316-file per-file four-metric 100% coverage
+report; units were not rerun. Inventory 2,196, frontend 0.0.147, hosted 0197, local 0188 and backup
+content 3 remain unchanged. D1906-D1909 remain open for product/runtime integration. Next unused:
+D1928. Safe bindings and original controls: `.local/instance-member-reset-auth-refusal/`.
+
+**Exact next implementation action:** integrate the final grant/attempt/credential transaction into
+hosted SQL. Use private transaction observations and the reserved attempt nonce, validate current
+issuer/target authority and generations at commit, require exactly one credential change and complete
+session retirement, atomically consume the grant/original, and reject metadata-only or stale markers.
+Compose the existing deferred credential-grant retirement so matching reset consumption occurs first.
+Add durable private refusal under the same identity lock. Preserve normal live-session self updates
+and conditional credential maintenance. Test actual SQL privileges, hostile inputs, both race orders,
+revocation/expiry, rollback and generation changes; bind the resulting schema to actual Auth controls.
+
+Original recovery reads remain read-only. Single-dispatch handler finalization and separately authorized
+crash settlement must not turn uncertain reads into another Auth request. Supported-runtime validation
+and management-authority owner recovery remain explicit follow-ups. Continue Personal/Shared and the
+remaining website/PWA work. Hosted validation stays deferred; GCP/desktop are nonblocking and no
+acceptance row advances. Continue directly after the verified local commit.
+
+## 07.1 self-update commit authority locally verified; original refusal next (2026-11-16)
+
+Based on `ce79fcc8`, branch `feature/schedule-timing`. The [self-update comparison](evidence/07.1-instance-member-reset-self-update.md)
+passes seven candidate runs of 21 checks each, plus 17 sequential stable checks. Both reset/self-update
+orders pass with database auditing on and off; valid credential maintenance and preverified sign-in
+remain valid. All candidate outcomes have zero deadlocks and zero pending statement observations.
+D1926 preserves the failed audit-only prototype and closes with its statement-based replacement.
+D1906-D1909 remain open for product/runtime integration. Five argument controls, Python syntax,
+six uncached static/build tasks, formatting and final privacy/link/source/resource review pass.
+
+All 342 pure hashes match the preceding actual 4,858-unit/316-file per-file four-metric 100% coverage
+run; unit coverage was not rerun. Inventory 2,196, frontend 0.0.147, hosted 0197, local 0188 and backup
+content 3 are unchanged. No product endpoint, runtime upgrade or execution permission is added.
+Next unused defect: D1927. Local safe evidence: `.local/instance-member-reset-auth-self-update/`.
+
+**Exact next implementation action:** establish D1909's durable original-refusal transaction under the
+same identity/original locks as final credential validation. Extend the isolated Auth probe to show
+both orders: refusal first rejects a delayed credential write, and commit first yields the committed
+original instead of refusal. Replay the refresh deadlock with its original failed successful-reset
+expectation preserved; a rolled-back request must be fenced before its original becomes refused.
+A timeout alone remains uncertain and never authorizes another Auth dispatch. Then integrate the
+private attempt protocol with the full grant/password/session transaction and protected handler.
+
+The statement/session diagnostic depends on bound Auth behavior and is not yet product authority.
+Unmarked global password changes after activation require an explicit protected recovery protocol;
+management-authority owner recovery remains next after member reset. Continue Personal/Shared and
+the remaining website/PWA track. Hosted validation stays deferred; GCP/desktop are nonblocking and
+no whole acceptance row advances. Continue directly after the verified local commit.
+
+## 07.1 candidate sign-in fence locally verified; delayed self-update next (2026-11-16)
+
+Based on `4c49f2a3`, branch `feature/schedule-timing`. The [sign-in comparison](evidence/07.1-instance-member-reset-sign-in.md)
+passes 21 candidate checks using a password-verification hook before its credential row lock. The
+hook commits its normal continuation exactly once; delayed old-password sign-in returns 400, no
+session survives, replacement sign-in works and the original is consumed. The same hook on stable
+reproduces D1906 with a working late session and exits 1. The sequential stable baseline passes 17
+checks. Three invalid argument combinations reject before resources; six uncached root static/build
+tasks pass. Formatting, final source/privacy/link/coverage binding and independent owned container/
+network cleanup review pass. All 342 pure source hashes match the preceding 4,858-unit/316-file
+per-file four-metric 100% report; unit coverage was not rerun.
+
+No product Auth version, endpoint, schema, privilege or UI changes. Inventory remains 2,196; all 342
+pure production sources are unchanged. Frontend 0.0.147, hosted 0197, local 0188 and backup content 3
+remain unchanged. D1906-D1909 remain open for product/runtime integration. Next unused defect: D1926.
+
+**Exact next implementation action:** establish D1907's commit-time authority for delayed self password
+updates. The bound Auth model retains only the calling session on a self password update and records
+its password action in the same transaction. Inspect and bind the audit implementation, prototype a
+deferred check against the retained live session on the isolated runtime, and prove ordinary self
+changes plus protected reset/maintenance remain valid. Account explicitly for disabled database audit
+logging; an absent audit event cannot be silently treated as proof of authority. Keep this a diagnostic
+until actual behavior and supported-runtime prerequisites are established. Cover both transaction orders.
+
+Then complete D1909 original rollback/refusal fencing and integrate private attempts with the final
+grant/password/session transaction before mounting reset controls. Preserve stable failed controls;
+a candidate success is not a managed compatibility result. Continue management-authority owner
+recovery, Personal/Shared and the remaining website/PWA track. Hosted validation stays deferred;
+GCP/deferred desktop are nonblocking and no whole acceptance row advances. Evidence:
+`.local/instance-member-reset-auth-signin/`. Continue directly after the verified local commit.
+
+## 07.1 private reset attempts verified; return to runtime fencing next (2026-11-16)
+
+Based on `6a9401b3`, branch `feature/schedule-timing`. The [private attempt dependency](evidence/07.1-instance-member-reset-attempts.md)
+passes 62 attempt and eight baseline/catalog cases after correction. Seven related SQL suites pass
+326 cases in the earlier broader graph; its one catalog failure is preserved alongside the final
+70-case pass. D1922-D1925 close with original fixture, raw-type and inventory failures retained.
+Sixteen uncached static/build tasks, twenty mutation smoke journeys, 114 artifact checks, formatting
+and final source/privacy/link/coverage-binding review pass. Next unused defect: D1926.
+
+Hosted migration 0197 installs an ungranted private table and helpers for exactly one original per
+grant. Initial reservation alone returns a nonce/permit; repeats and original reads cannot redispatch.
+Current authority, lifecycle, versions, generation, unique email and wall-clock expiry are checked
+under the identity lock. No completion writer, public reset endpoint or credential dispatch exists.
+Synthetic terminal rows test serialization only. Local schema 0188, frontend 0.0.147 and backup content
+3 remain unchanged. Inventory: 2,196. All 342 pure source hashes match the preceding actual 4,858-unit/
+316-file run at per-file four-metric 100%; unchanged unit/platform/component graphs were not rerun.
+
+**Exact next implementation action:** return to the D1906-D1909 runtime checkpoint. Extend the local
+candidate sign-in probe with a controlled barrier after password verification and before its credential
+row lock, preserving the stable failed control. Use the documented
+[password-verification hook](https://supabase.com/docs/guides/auth/auth-hooks/password-verification-hook)
+as an isolated diagnostic barrier while returning the normal continue decision. Verify the actual
+candidate result and original/session state; this is not a product hook, supported-runtime upgrade or
+managed compatibility claim. Then establish commit-time authority for delayed self-updates and the
+refresh rollback path before integrating the final attempt/grant/password/session fence.
+
+Keep original-only recovery and avoid inferring definitive refusal from timeout or grant expiry.
+No request can renew an old permit. Management-authority owner recovery, Personal/Shared and the
+remaining website/PWA track remain authorized. Hosted validation stays deferred; GCP/deferred desktop
+are nonblocking and no whole acceptance row advances. Preserve retained encrypted backups after live
+budget deletion. Continue directly after the verified local commit. Evidence:
+`.local/instance-member-reset-attempts/`.
+
+## 07.1 browser reset grants verified; private attempt reservation next (2026-11-16)
+
+Based on `5ef5f88c`, branch `feature/schedule-timing`. The [browser composition dependency](evidence/07.1-instance-member-reset-browser.md)
+passes ten actual Chromium/WebKit reset controls, 38 existing invitation browser cases, fourteen focused
+composition cases, 3,305 platform cases/210 files and 263 components/34 files. Sixteen uncached
+static/build tasks, twenty mutation smoke journeys and 114 built-artifact reviews pass. Final
+formatting, source/privacy/link review and coverage binding pass. Inventory: 2,194. All 342 pure
+sources are unchanged from the preceding 4,858-unit/316-file run and retain its per-file four-metric
+100% coverage with verified hashes; the unit graph was not rerun. Frontend 0.0.147, hosted schema 0196,
+local 0188 and backup content 3 remain unchanged. D1921 closes with the exact fixture CORS-header cause
+and original five WebKit failures retained. Next unused defect: D1922.
+
+**Exact next implementation action:** add private SQL one-attempt reservation and read-only original
+outcomes, serialized with identity and credential generations. One grant can produce only one original
+attempt permit; matching repetitions and read recovery must never produce another. Keep current issuer/
+target authority and expiry checks, immutable original identity, rollback and stale-snapshot controls.
+Install no credential dispatch or public reset endpoint in this dependency. The private draft under
+`.local/instance-member-reset-attempts/` is not yet integrated or verified.
+
+D1906-D1909 remain required return items before credential execution or password-entry UI: bind a
+supported runtime with sign-in/maintenance fencing, delayed self-update authority and refresh rollback
+handling, then complete the deferred original/grant/password/session commit protocol. Timing findings
+D1911/D1913/D1914 remain open. A historical issuance receipt never proves current grant authority.
+
+Continue directly after the verified local commit through private attempts, final reset protocol,
+management-authority owner recovery, Personal/Shared and the remaining website/PWA track. Hosted
+validation remains deferred; GCP/deferred desktop are nonblocking and no whole acceptance row advances.
+Preserve retained encrypted backups after live budget deletion. Evidence:
+`.local/instance-member-reset-browser/`.
+
+## 07.1 scoped reset issuance verified; browser composition next (2026-11-16)
+
+Based on `c7f69913`, branch `feature/schedule-timing`. The [scoped ownership dependency](evidence/07.1-instance-member-reset-issue-state.md)
+passes nine actual SQL cases/two files, 25 focused units, 38 focused owner cases, 4,858 full units/316
+files, all 342 pure sources at per-file four-metric 100%, 3,291 full platform cases/209 files and
+263 components/34 files, sixteen uncached static/build tasks, twenty mutation smoke journeys and
+66 built-artifact reviews. Formatting, final source/privacy checks and coverage binding pass. Inventory:
+2,189. Frontend 0.0.147, hosted schema 0196, local 0188 and backup content 3 remain unchanged.
+D1915-D1920 close with original failures preserved. Earlier D1911/D1913/D1914 timing findings and
+D1906-D1909 Auth concurrency findings remain open. Next unused defect: D1921.
+
+**Exact next implementation action:** compose current member lookup, scoped grant ownership,
+shared secure capability generation, browser Storage and the current administrator lifetime.
+Bind issuance to the currently selected eligible member, close both owners on route/role/session
+retirement, preserve original-only recovery without raw material after reload, and verify actual
+browser storage plus cross-tab sign-out. This dependency does not implement password dispatch
+or mounted reset UI. Revisit D1906-D1909 before reset execution/UI while preserving
+one-attempt reservation, deferred Auth commit fencing and original-only result recovery requirements.
+
+The scoped owner persists exact intent before the shared mutation pipeline dispatches, guards all
+synchronous and asynchronous retirement boundaries, keeps raw strings out of public snapshots and
+retains immutable historical receipts. Retrievable material is locally owned and expiry-bounded;
+it does not prove a currently active grant. A new explicit request withdraws older local material
+for the same target. Storage receipt repair can run without another network request. Current SQL
+authority remains required for original reads. Continue directly after the verified local commit.
+
+Website/PWA retains priority through management-authority owner recovery, Personal/Shared and the
+remaining track. Hosted validation stays deferred, GCP/deferred desktop remain nonblocking and no
+whole acceptance row advances. Preserve retained encrypted backups after live budget deletion.
+Evidence: `.local/instance-member-reset-issue-state/`.
+
+## 07.1 durable reset issuance journal verified; scoped ownership next (2026-11-16)
+
+Based on `7d3ec091`, branch `feature/schedule-timing`. The [durable journal dependency](evidence/07.1-instance-member-reset-issue-journal.md)
+passes 38 focused units, 24 storage cases, 4,833 full units/315 files, all 341 pure sources at per-file
+four-metric 100%, 3,253 platform cases/208 files, 263 components/34 files and sixteen uncached static/
+build tasks. Twenty mutation smoke journeys, 66 built-artifact reviews, formatting and final source/
+privacy/coverage-binding checks pass. Inventory: 2,183. Frontend 0.0.147, hosted
+schema 0196, local 0188 and backup content 3 are unchanged. D1913/D1914 retain the initial concurrent
+unit/platform timeout failures despite separate unchanged full passes. Their exclusive causes remain
+unconfirmed; heavy graphs now run sequentially. Next unused defect: D1915.
+
+**Exact next implementation action:** connect the digest-only journal and existing grant transport to
+scoped administrator ownership. Persist exact intent before dispatch; generate and own transient
+capability material; preserve immutable pending/historical state; recover only through the original
+reader after uncertainty or reload. Route/authority/session retirement must drop raw material and
+prevent late results or synchronous callbacks from reviving it. Then compose the browser owner and
+verify its actual Storage/lifetime boundary. The journal alone proves no active grant or authority.
+No password dispatch or mounted reset UI belongs to the current dependency.
+
+Continue through the website/PWA plan after the verified local commit. Return to D1906-D1909 before
+reset execution/UI; management-authority owner recovery and Personal/Shared follow. Hosted validation
+remains deferred, GCP/deferred desktop remain nonblocking and no whole acceptance row advances. Keep
+the retained-backup requirement. Evidence: `.local/instance-member-reset-issue-journal/`.
+
+## 07.1 reset grant transport verified; durable recovery next (2026-11-16)
+
+Based on `368836fe`, branch `feature/schedule-timing`. The [grant transport dependency](evidence/07.1-instance-member-reset-platform.md)
+passes 114 actual SQL cases/three suites, 73 focused adapter cases, 4,795 units/313 files, all 339 pure
+files at per-file four-metric 100%, 263 components/34 files, 3,229 platform cases/207 files, sixteen
+uncached static/build tasks and twenty mutation smoke journeys. Inventory: 2,177. Frontend 0.0.147,
+hosted schema 0196, local 0188 and backup content 3 are unchanged. D1910/D1912 close with original
+failures preserved. D1911 retains its unconfirmed component timing failure despite the unchanged
+separate pass. D1906-D1909 remain open. Next unused defect: D1913.
+
+**Exact next implementation action:** add digest-only durable grant issuance recovery and scoped
+administrator ownership. Persist the exact original intent before dispatch, keep capability material
+transient, use only original reads after uncertainty/reload and preserve absent/uncertain states.
+Retire transient work and suppress late replies after route, authority or session changes. Then compose
+the browser owner. No automatic issuance retry or Auth password dispatch belongs in this dependency.
+Return to D1906-D1909 before reset execution/UI, preserving the supported-runtime and one-attempt/
+deferred-commit requirements. Historical receipts do not prove a currently usable grant.
+
+Continue through management-authority owner recovery, Personal/Shared and the remaining website/PWA
+track. Hosted validation stays deferred, GCP/deferred desktop remain nonblocking, and no whole
+acceptance row advances. Keep the retained-backup requirement and all earlier evidence. A verified
+local commit is a continuation point. Private evidence: `.local/instance-member-reset-platform/`.
+
+## 07.1 Auth concurrency findings recorded for return (2026-11-16)
+
+Based on `0f29864d`, branch `feature/schedule-timing`. The developer requested that the current
+findings be documented for later follow-up while building through the plan. D1906-D1909 remain open;
+see the [reproduction evidence and required return steps](evidence/07.1-instance-member-reset-concurrency.md).
+The default sequential probe passes 17 checks. Four stable-runtime race controls retain failed
+expectations; the reviewed refresh replay records one deadlock with reset rollback. Candidate
+v2.198.0-rc.42 passes only the tested re-encryption control (21 checks), without replacing the default
+stable pin. Candidate sign-in needs a new pre-lock barrier; its current unsupported combination is
+refused before resource creation. No production reset endpoint/UI, schema or frontend change exists.
+
+**Exact next implementation action:** continue the verified grant-issuance contract through the
+hosted DataAdapter and scoped administrator state, preserving exact original issuance recovery,
+transient capability ownership and authority/session retirement. This work does not dispatch Auth
+password changes. Return to D1906-D1909 before connecting reset execution or password-entry controls:
+verify a supported fixed runtime, delayed self-update authority, refresh rollback handling and the
+one-attempt/deferred-commit/original-recovery protocol. Do not mark reset complete from grant work.
+
+Next unused defect: D1910. Inventory remains 2,174; all 339 pure production sources are unchanged.
+Frontend 0.0.147, hosted schema 0196, local 0188 and backup content 3 remain unchanged. Hosted validation
+is still deferred; no whole acceptance row advances. Website/PWA remains the active priority, with
+GCP/deferred desktop nonblocking. Preserve all earlier failures and the retained-backup requirement.
+
+The six uncached root static/build tasks pass. Python syntax, documentation links/privacy, unchanged
+pure-source hashes and final owned-resource absence pass. No product acceptance is inferred from
+these diagnostic/documentation checks.
+
+## 07.1 reset grants verified; actual Auth concurrency before the final fence (2026-11-16)
+
+Based on `4fbcc519`, branch `feature/schedule-timing`. The [grant dependency](evidence/07.1-instance-member-reset-grants.md)
+passes 430 SQL cases/nine suites, sixteen static/build tasks, twenty mutation smoke journeys and 66
+artifact reviews. Formatting and final source checks pass. All
+339 pure files are unchanged from the preceding 4,794-unit/313-file coverage run and retain actual
+per-file four-metric 100% with verified hashes; the unit graph was not rerun. Inventory: 2,174. Hosted
+schema is 0196; frontend 0.0.147, local 0188 and backup content 3 are unchanged. D1904/D1905 close with
+original helper-permission and race-result-order failures retained. D1902/D1903 and prior unrelated
+findings remain open. Next unused: D1906. No redemption endpoint or reset UI exists. Hosted validation
+remains explicitly deferred pending secure credential refresh.
+
+**Exact next action:** after this dependency's verified local commit, extend the digest-bound local Auth probe with controlled concurrent sign-in,
+self-update, refresh and credential re-encryption scenarios before finalizing the password/session
+fence. The pinned password-grant handler verifies credentials before opening its session transaction;
+its token service is now also retained under `.local/instance-member-reset-auth/` with source binding.
+That source observation is neither a reproduced runtime failure nor a managed compatibility result.
+Resolve the actual transaction/session boundaries with evidence before assuming live-session deletion
+covers in-flight Auth requests.
+
+Migration 0196 owns `instance_member_resets`, strict authenticated issuance and original-receipt reads.
+It captures current issuer/target versions and private credential generations, checks unique canonical
+member selection and a live issuer session after lock waits, fixes expiry at thirty elapsed minutes,
+forbids digest reuse, supersedes old grants and commits the personal receipt/event atomically. Identity
+and membership changes retire old grants permanently. The deferred credential observer retires grants
+against the final generation; the later Auth fence must consume its matching original before retiring
+others. Issuer sign-out alone leaves a delivered grant active, while future issue/read calls still need
+current administrator authentication. None of this permits a password write or financial access.
+
+After runtime concurrency is established, implement exact original-attempt reservation, final Auth
+marker/password validation, atomic consumption/outcome and protected orchestration. Recovery must
+never redispatch Auth or treat a timeout as definitive refusal. Then complete scoped translated UI,
+management-authority owner recovery independent of email/browser/computer, Personal/Shared and the
+remaining website/PWA track. Retain encrypted backups after live budget deletion. Hosted validation,
+GCP and deferred desktop remain nonblocking. Private grant evidence: `.local/instance-member-reset-grants/`.
+Phase 07.1 and broader acceptance remain incomplete. Continue directly after the verified local commit.
+
+## 07.1 private credential generations verified; protected reset grants next (2026-11-16)
+
+Based on `b82de83a`, branch `feature/schedule-timing`. The [credential-generation prerequisite](evidence/07.1-instance-credential-generations.md)
+passes 340 SQL cases/ten suites, 4,794 units/313 files, all 339 pure files at per-file four-metric 100%,
+seventeen static/build tasks, 263 components/34 files, twenty mutation smoke journeys and 66 artifact
+reviews. Inventory: 2,172. Hosted schema is 0195;
+frontend 0.0.147, local 0188 and backup content 3 are unchanged. D1899-D1901 close with original
+baseline/fixture failures retained. D1902/D1903 retain earlier timing failures despite separate
+unchanged full passes; their exclusive cause is unconfirmed. D1822/D1833/D1856/D1889/D1891 remain
+unchanged. Next unused: D1904. No actual reset endpoint or UI exists. Hosted validation stays deferred.
+
+**Exact next action:** after this dependency's verified local commit, implement protected reset grant issuance and original-attempt
+state using `instance_credential_generations`. The private counter contains only UUID/generation,
+advances for credential changes and deletion/recreation, survives deletion, refuses unsafe overflow,
+and takes the shared identity lock before Auth tuple changes. No client/service direct grant exists.
+The upgrade-body fixture preserves the populated-bootstrap backup guard; it is not production upgrade
+or managed-runtime evidence. Local migrations and portable backup content remain separate.
+
+Establish current issuer/target identity, membership/role, versions, lifecycle, expiry and supersession
+atomically. Add the deferred Auth fence that binds exactly one password mutation to the protected
+original marker, consumes its grant and records the outcome with password/session changes. Preserve
+rollback and reject stale/replayed/metadata-only markers, later credential changes and delayed old
+writes. Original-result recovery is read only and never redispatches Auth; timeout never proves refusal.
+Run actual Auth integration and concurrency controls before mounting translated reset controls.
+The preceding bound runtime proof alone is not the production authorization protocol.
+
+Continue directly after the verified commit through member reset, management-authority owner recovery,
+Personal/Shared and the remaining website/PWA track. Owner recovery must survive loss of email,
+original browser session and original computer. Retain encrypted backups after live budget deletion.
+GCP and deferred desktop stay nonblocking. Private evidence: `.local/instance-credential-generations/`.
+Phase 07.1 and broader acceptance remain incomplete; a passing checkpoint is a continuation point.
+
+## 07.1 portable member reset contracts verified; SQL fence next (2026-11-15)
+
+Based on `5227c7e7`, branch `feature/schedule-timing`. The [portable reset dependency](evidence/07.1-instance-member-reset-contract.md)
+passes 99 focused units, 4,794 units/313 files, all 339 pure files at per-file four-metric 100%,
+seventeen static/build tasks, 263 components/34 files, 3,202 platform cases/206 files, twenty mutation
+smoke journeys and 66 web/Edge artifact reviews. Inventory: 2,170. Frontend 0.0.147, hosted 0194,
+local 0188 and backup content 3 are unchanged. D1897/D1898 close with the type-fixture failures and
+temporary-code reuse regression retained;
+D1822/D1833/D1856/D1889/D1891 remain unchanged. Next unused: D1899. No actual reset endpoint or UI
+exists yet. Hosted validation remains explicitly deferred pending secure credential refresh.
+
+**Exact next action:** complete final documentation/formatting/privacy/link/source review and local
+commit, then implement hosted SQL reset authorization and credential-generation fencing. The portable
+contract lives in `packages/core/src/instance-member-reset.ts`; the bound Auth proof and required
+protocol are in `docs/contracts/instance-member-reset-auth.md`. The 32-byte temporary recovery
+capability has a thirty-minute server lifetime and grants no ordinary Auth session or financial access.
+Issuance has digest-only intent and exact selected target versions. Redemption is transient. Recovery
+only reads the original, requires the capability again after its loss, and accepts no password or
+retry instruction. Absent/attempting/committed/refused are distinct; timeout alone never proves refusal.
+
+Add private generation/attempt state, current issuer/target identity, membership/role, versions,
+lifecycle, expiry and supersession. Acquire the existing identity serialization lock before credential
+changes. A deferred Auth fence must validate exactly one matching password mutation and protected
+marker, consume the original and record its result in that same transaction. Reject stale/replayed
+changes, metadata-only markers and unknown result redispatch. Exercise revocation/concurrency/rollback
+and actual Auth integration before mounting controls. Never expose password hashes or raw capabilities
+in durable receipts/backups. Keep admission unable to update credentials. Upstream source/local Auth
+are not managed-runtime proof.
+
+Continue directly after the commit through member reset, management-authority owner recovery,
+Personal/Shared and the remaining website/PWA track. Owner recovery must survive loss of email,
+original browser session and original computer. Retain encrypted backups after live budget deletion.
+GCP and deferred desktop stay nonblocking. Private evidence: `.local/instance-member-reset-auth/`.
+Phase 07.1 and broader acceptance remain incomplete; a passing checkpoint is a continuation point.
+
+## 07.1 resumed; Auth reset transaction seam locally verified (2026-11-15)
+
+Based on `ba8db186`, branch `feature/schedule-timing`. The developer explicitly resumed implementation,
+ending the prior pause. The [Auth boundary dependency](evidence/07.1-instance-member-reset-auth.md)
+passes 17 actual local Auth/PostgreSQL checks and six static/build tasks. Formatting passes.
+Inventory is 2,168; no pure-production file or coverage scope changes. Frontend 0.0.147, hosted 0194,
+local 0188 and backup content 3 remain unchanged. D1896 closes with five original fixture failures
+retained; D1822/D1833/D1856/D1889/D1891 are unchanged. Next unused: D1897. Hosted validation remains
+explicitly deferred pending secure credential refresh. Source and local runtime are not managed proof.
+
+**Exact next action:** finish final documentation/privacy/link/source review and local commit for
+this prerequisite, then implement the portable strict member-reset issuance/redemption/original-result
+contracts and the protected SQL protocol described in `docs/contracts/instance-member-reset-auth.md`.
+Use private credential generations, current actor/target identity and authority, lifecycle/version/expiry
+checks, one-attempt dispatch and a deferred same-transaction Auth fence. Bind protected markers to
+exactly one password mutation, consume the original and commit its receipt atomically, and reject
+replayed or delayed old changes. Original-result recovery must never repeat a credential write.
+Keep admission incapable of updating existing passwords. Test production SQL/handler races and the
+actual runtime before exposing controls; the small prototype is not production authorization.
+
+Temporary recovery material is a proposed 30-minute, digest-only, single-use capability for choosing
+a replacement password, with no ordinary Auth session or financial access. Management-authority owner
+recovery remains independent of email, original browser session and original computer. The published
+probe accepts no hosted credentials or existing resources and verifies removal of its owned local
+containers/network. Private original evidence: `.local/instance-member-reset-auth/`; reproducible safe
+receipts: `.local/instance-member-reset-auth-runtime/`.
+
+Continue directly after the verified commit. Then complete member reset, owner recovery, Personal/Shared
+and remaining website/PWA dependencies. Retain encrypted backups after live budget deletion. GCP and
+deferred desktop validation remain nonblocking. Phase 07.1 and broader acceptance remain incomplete.
+
+## 07.1 scoped member lookup verified; implementation paused (2026-11-15)
+
+Based on `635c04b6`, branch `feature/schedule-timing`. The [platform lookup dependency](evidence/07.1-instance-member-lookup-platform.md)
+passes 63 focused platform cases, 53 focused units, 134 SQL cases/four files, 4,695 units/312 files,
+all 338 pure files at per-file four-metric 100%, 3,202 platform cases/206 files, 263 components/34 files,
+seventeen static/build tasks and twenty mutation smoke journeys. Inventory: 2,167. Frontend 0.0.147,
+hosted 0194, local 0188 and backup content 3 remain unchanged. D1892-D1895 close with original failures
+retained; D1822/D1833/D1856/D1889/D1891 remain unchanged. Next unused: D1896. Hosted validation remains
+explicitly deferred pending secure credential refresh. No actual email or password change occurs.
+
+**Developer-directed stopping point:** finish final formatting/root checks, privacy/source/coverage/
+link/artifact review and local commit for this dependency, then pause implementation. Do not begin the
+next dependency until the developer resumes. The pause overrides the normal continuous implementation
+instruction; website/PWA priority and the retained-backup decision remain in force when resumed.
+
+**Exact next action on resumption:** inspect and bind supported Auth password-update/session-retirement
+behavior, then design the protected temporary-credential member-reset protocol before exposing a UI.
+Use the verified current-administrator lookup through DataAdapter and its scoped owner for target
+selection. Its role, active status and versions are display evidence, never a reset permit. Atomically
+establish current actor and target authority, membership/role, identity, versions and lifecycle at the
+credential-change boundary. Specify temporary credential lifetime, session invalidation, competing
+requests and original-result recovery. Prevent a delayed/replayed old reset from overwriting a newer
+password; never recover uncertainty by silently repeating a credential change. Keep admission unable
+to update credentials. Upstream source inspection is not managed-runtime proof. Preserve proven
+management-authority owner recovery independently of email, original browser session or computer.
+
+The lookup owner captures context and effect methods, coalesces only the same active normalized address,
+reads afresh after settlement, and clears prior selection on replacement or malformed input. Missing
+and ambiguous remain authorized results. An epoch fences synchronous cancellation/publication callbacks;
+late replies cannot repopulate retired state. Shared bounded transport and current SQL authorization
+remain authoritative. Local/deferred native paths refuse before credentials/IPC. No lookup or reset UI
+is mounted in this dependency.
+
+After member reset, continue management-authority owner recovery, Personal/Shared and remaining
+website/PWA dependencies. Retain encrypted backups after live budget deletion. GCP and deferred desktop
+remain nonblocking. Private evidence: `.local/instance-member-lookup-platform/`; retire completed one-shot
+controllers after commit. Phase 07.1 and broader acceptance remain incomplete.
+
+## 07.1 member lookup prerequisite verified; transport and reset protocol next (2026-11-15)
+
+Based on `4d01bc65`, branch `feature/schedule-timing`. The [lookup dependency](evidence/07.1-instance-member-lookup.md)
+passes 48 focused units, 125 SQL cases/three files, 4,695 units/312 files, all 338 pure files at per-file
+four-metric 100%, 3,139 platform cases/204 files, 263 components/34 files, seventeen static/build tasks
+and twenty mutation smoke journeys. Inventory: 2,163. Hosted schema: 0194; frontend 0.0.147, local 0188
+and backup content 3 remain unchanged. D1822/D1833/D1856/D1889/D1891 remain open and unchanged. No new
+defect; next unused D1892. Hosted validation is explicitly deferred pending secure credential refresh.
+
+**Exact next action:** finish final formatting/root checks, source/privacy/link/artifact review and
+local commit, then expose member lookup through the existing hosted DataAdapter and an immutable
+scoped owner. Capture current context/effect methods, normalize the exact requested address, validate
+actor/instance/request correlation, clear previous selection on a new lookup, and suppress stale
+responses after replacement, cancellation, authority or session loss. Missing/ambiguous outcomes remain
+authorized results, distinct from permission and transport errors. Local and deferred native paths
+must refuse before credentials/IPC. Verify actual SQL results through the adapter and owner; no UI
+bypasses the platform boundary.
+
+Then design and implement the protected temporary-credential/reset protocol and exact original-result
+recovery before mounting reset controls. Lookup versions are display evidence, never a reset permit.
+Atomically recheck current actor, target membership/role, identity, versions and lifecycle at the
+credential-change authorization boundary. Prevent delayed/replayed old reset requests from overwriting
+a newer password; do not recover uncertainty by silently repeating a credential change. Keep the
+existing admission boundary unable to update credentials. Inspect a bound supported Auth implementation
+before relying on password-update/session-retirement semantics; upstream source alone is not managed
+runtime proof. Preserve owner recovery through proven management authority independently of email,
+original browser session or computer.
+
+Continue Personal/Shared and the remaining website/PWA dependencies after member reset and owner
+recovery. Retain encrypted backups after live budget deletion. GCP and deferred desktop validation
+remain nonblocking. Private evidence: `.local/instance-member-lookup/`. Retire completed one-shot
+controllers after commit. A verified checkpoint is a continuation point.
+
+## 07.1 mounted email consent verified; member reset next (2026-11-15)
+
+Based on `3fd82ea7`. The [mounted email dependency](evidence/07.1-instance-invitation-email-ui.md)
+passes 56 unique Chromium/WebKit PWA journeys, 263 components/34 files, 3,139 platform cases/204 files,
+4,647 units/311 files, all 337 pure files at per-file four-metric 100%, seventeen static/build tasks and
+twenty mutation smoke journeys. Inventory is 2,159. Frontend is 0.0.147; hosted 0193, local 0188 and backup
+content 3 are unchanged. D1885-D1888/D1890 close with original controls retained; D1889/D1891 remain
+open for unexplained transient behavior. D1822/D1833/D1856 are unchanged. Next unused: D1892.
+Hosted validation remains explicitly deferred pending secure credential refresh. No actual mail is sent.
+
+**Exact next action:** finish final documentation/source/evidence binding and local commit, then inspect
+and implement the next member-reset contract dependency from identity-bootstrap and Phase 07.1.
+Separate instance administration from budget ownership and management-authority owner recovery. Reuse
+strict portable schemas, protected server Auth boundaries, shared mutation/recovery owners and typed
+English/Spanish UI. Inspect current supported Auth password-update and session-retirement behavior;
+record dated primary sources without confusing upstream source with managed runtime proof. Design exact
+current actor/target authority, temporary credential lifetime, session invalidation, competing requests,
+original-result recovery and lost replies before mounting a reset action. A delayed or retried old
+reset must not overwrite a newer password. Never recover uncertainty by silently repeating a credential
+change. Keep the existing admission boundary unable to update credentials.
+
+The mounted email form uses current retained issuance material, schema validation without native
+recipient truncation, explicit language choice and one newly selected request ID. Original checks
+read only the saved attempt or retry local receipt persistence. Acceptance by a provider is distinct
+from inbox delivery and membership. Raw material disappears on route/session/role retirement and cannot
+be reconstructed after reload. Copied delivery remains available without email. Guided email setup and
+managed delivery remain separate pending work.
+
+Continue management-authority owner recovery and Personal/Shared after member reset, then the remaining
+website/PWA dependencies. Retained encrypted backups stay recoverable after deleting live budgets.
+Website/PWA remains first; GCP and deferred desktop are nonblocking. A verified local commit is a
+continuation point, not a stop.
+
+## 07.1 administrator email composition verified; mounted consent next (2026-11-15)
+
+Based on `7feec354`. The [composition dependency](evidence/07.1-instance-invitation-email-composition.md)
+passes 82 focused units, 91 focused platform cases/four files, 3,139 full platform cases/204 files,
+4,647 units/311 files, all 337 pure files at per-file four-metric 100%, 250 components, seventeen
+static/build tasks and twenty mutation smoke journeys. Inventory is 2,156. D1884 closes with the original
+fixture failure retained; D1822/D1833/D1856 remain unchanged. Next unused: D1885. Hosted validation
+remains explicitly deferred pending credential refresh. Frontend 0.0.146, hosted 0193, local 0188 and
+backup content 3 remain unchanged. No real email is sent.
+
+**Exact next action:** finish final source/evidence binding and local commit, then mount the explicit
+email form and original-result list in GroupInvitationsPanel using its optional `owner.email` facet.
+The choice accepts only issueRequestId, requestId, recipient and language. The existing invitation
+owner supplies current transient material and version at explicit send time. Use StandardModalLayout,
+typed English/Spanish labels, existing mutation notifications and a frontend version advance. A new
+delivery request ID belongs to each separately confirmed new send; original checks never invoke the
+sending endpoint. Distinguish absent, attempting, unknown, rejected and accepted outcomes, and local
+receipt persistence failures. Provider acceptance is neither inbox delivery nor membership.
+
+Show send controls only for a currently usable issuance with retained material. Close the form on
+changed/expired/revoked material and route/session/role retirement. Both platform owners already close
+or dispose with those lifetimes. A reload can inspect an original but cannot recreate a raw token or
+automatically send. Keep copied delivery available without email. Add meaningful bilingual component
+checks, actual Chromium/WebKit PWA journeys with disposable SQL and synthetic provider effects,
+reload/authority/route failures and wide-English/narrow-Spanish visual review after modal presentation.
+
+The existing admission browser fixture can supply real SQL and synthetic Auth; extend its protected
+email gateway without enabling external mail. Guided configuration and managed gateway/provider proof
+remain separate. Then continue member reset, management-authority owner recovery and Personal/Shared.
+Retained encrypted backups remain available after live budget deletion. Website/PWA stays first;
+GCP and deferred desktop are nonblocking. A verified commit is a continuation point, not a stop.
+
+## 07.1 browser email recovery verified; administrator composition and send consent next (2026-11-15)
+
+Based on `42f11088`. The [browser email recovery dependency](evidence/07.1-instance-invitation-email-browser.md)
+passes 31 focused units, 87 focused platform cases, nineteen disposable SQL cases, 3,115 full platform
+cases/203 files, 4,637 units/311 files, all 337 pure files at per-file four-metric 100%, 250 components,
+seventeen static/build tasks and twenty mutation smoke journeys. Source inventory is 2,155. D1882-D1883
+close; D1822/D1833/D1856 remain unchanged. Next unused: D1884. Hosted validation is explicitly deferred
+pending credential refresh. No real email, schema change or frontend version change occurs.
+
+**Exact next action:** finish final source/evidence binding and local commit, then compose the email
+owner inside the existing administrator invitation capability and production browser session. Capture
+the selected Auth session and current capability lifetime; acquire raw link material only from the
+existing invitation owner at explicit send time. Reuse digest recovery, exact original reads and the
+shared mutation owner. Closing the invitation route, losing administration, signing out or replacing
+context must close both owners and suppress late state. Recovery must never call the sending endpoint.
+A read RPC uses HTTP POST but has no provider effect. Never recreate lost raw tokens, replay an original
+without a receipt or silently replace request IDs.
+
+Then mount the explicit email form and original-result controls using StandardModalLayout and typed
+English/Spanish catalogs. Preserve copied delivery without email, distinguish provider acceptance from
+inbox delivery/membership, distinguish absent/attempting/unknown/rejected outcomes, and require a new
+explicit decision for another send. Advance the frontend version for the mounted UI. Add actual PWA
+journeys using disposable SQL and synthetic provider effects, authority/route/reload races and visual
+review. Guided email configuration remains separate. Continue member reset, management-authority owner
+recovery and Personal/Shared afterward. Retained encrypted backups remain available after live budget
+deletion. Website/PWA remains the priority; GCP and deferred desktop are nonblocking. A commit is a
+continuation point, not a stop.
+
+## 07.1 configured email backend verified; browser recovery/send consent next (2026-11-15)
+
+Based on `15d1ea89`. The [configured delivery dependency](evidence/07.1-instance-invitation-email-provider.md)
+passes 94 focused units, 130 SQL cases/five files, 3,028 platform cases/200 files, 4,606 units/310 files,
+336 pure files at per-file four-metric 100%, 250 components/33 files, seventeen consumer static/build
+tasks and twenty mutation smoke journeys. Inventory is 2,146. Deno 2.9.0 separately runs the built
+Edge handler with synthetic HTTP and the bundled SMTP adapter against a real local TLS endpoint.
+Neither proves deployed Supabase/provider acceptance. Hosted validation remains explicitly deferred
+pending secure credential refresh. D1876-D1881 close with all original findings/controls retained;
+D1822/D1833/D1856 remain unchanged. Next unused: D1882.
+
+**Exact next action:** finish final binding and local commit, then implement the scoped browser email
+transport, digest-only recovery journal and current administrator owner, followed by explicit translated
+send consent in the retained invitation modal. Reuse the existing hosted admission transport's credential,
+deadline/dispatch and response lifecycle. Sending is the protected email Edge endpoint; original
+recovery is the authenticated `fn_instance_invitation_email_read` RPC. Checking an original must never
+POST again, recreate a lost raw token or send automatically. Keep attempting/accepted/rejected/unknown
+and absent original results distinct. Link material comes from the existing scoped invitation owner
+and disappears on route/session/role retirement, expiry and reload; exact pending intent survives.
+Preserve the shared mutation lifecycle, guaranteed cleanup and confirmation from committed receipts.
+Use StandardModalLayout, typed English/Spanish catalogs, a UI version advance and real PWA/SQL/synthetic
+provider journeys with visual review when mounting the form. Copy delivery stays available without email.
+
+SMTP/Resend server configuration is protected deployment input under `EB_INVITATION_EMAIL`, not a
+completed guided setup flow. SMTP pins validated global addresses and requires verified encrypted
+submission; Resend uses its fixed HTTPS endpoint. No fallback or automatic retry exists. A private
+attempt token never crosses the browser boundary. Provider acceptance is not inbox delivery. New
+exact server dependencies are Nodemailer 10.6.0 and ipaddr.js 2.5.0; the lock/license inventory is additive.
+Versions stay frontend 0.0.146, hosted 0193, local 0188 and backup content 3.
+
+Continue member reset, management-authority owner recovery and Personal/Shared afterward. A verified
+checkpoint/commit is a continuation point. Website/PWA retains priority; GCP/deferred desktop remain
+nonblocking. Retained encrypted backups stay recoverable after live budget deletion. No actual mail,
+push, publication or production operation is authorized by this implementation work.
+
+## 07.1 atomic email attempt verified; protected provider delivery next (2026-11-15)
+
+Based on `c366655e`. The [transaction dependency](evidence/07.1-instance-invitation-email-attempt.md)
+passes 363 SQL cases/seven files, 38 focused units, 4,512 units/308 files, all 334 pure files at
+per-file four-metric 100%, 2,966 platform cases/197 files, 250 components/33 files, seventeen consumer
+static/build tasks and twenty mutation smoke journeys. Inventory is 2,132. Hosted schema is 0193;
+local 0188, frontend 0.0.146 and backup content 3 are unchanged. D1870-D1875 close with original
+findings, controls and diagnostics retained. D1822/D1833/D1856 remain unchanged. Next unused: D1876.
+
+**Exact next action:** finish final binding and local commit, then implement the protected configured
+SMTP/Resend transports and Edge email handler. Reuse the single committed dispatch permit; keep its
+private attempt token server-side. The server supplies trusted group connection/origin and sender,
+validates destinations and response bounds, and records accepted/rejected/unknown without automatic
+resend or provider switching. Complete scoped browser recovery and explicit shared-modal send consent
+next, then member reset, management-authority owner recovery and Personal/Shared. No actual email is
+authorized by implementation. A passing checkpoint is a continuation point.
+
+Nodemailer is a candidate for SMTP, not an adopted dependency. Inspect current pinned package,
+security, license, runtime compatibility and testability before adoption; preserve exact lockfile and
+license evidence. Hosted SMTP cannot use ports 25 or 587. Resend deduplication lasts 24 hours, so the
+application's original-result policy must not depend on indefinite provider deduplication. Retain
+copy delivery without email and recovery of retained encrypted backups after live-budget deletion.
+
+The developer explicitly chose continued local work; hosted validation is deferred pending credential
+refresh. Default graphs must not load hosted credentials. Website/PWA remains the priority and
+GCP/deferred desktop remain nonblocking.
+
+## 07.1 email contract verified; atomic delivery reservation next (2026-11-15)
+
+Based on `164e59a4`. The portable [email contract dependency](evidence/07.1-instance-invitation-email-contract.md)
+passes 72 focused cases, 4,474 units/307 files, 333 pure files at per-file four-metric 100%, 2,966 platform
+cases/197 files, 250 components/33 files, consumer static/build checks and twenty mutation smoke cases.
+Inventory is 2,128. Frontend 0.0.146, hosted/local schemas 0192/0188 and backup content 3 are unchanged.
+D1869 closes with the original zero-task log preserved; D1822/D1833/D1856 remain unchanged. Next unused D1870.
+
+**Exact next action:** finish final binding and local contract commit, then implement the 07.1 atomic
+SQL invitation email reservation and original-result read. Recheck live session/current administrator,
+active issuer, digest, expiry, lifecycle and exact version in the transaction that records an attempt.
+Keep raw tokens out of durable rows. A single attempt may be accepted, rejected or unknown; checking
+it cannot silently resend. Then implement protected SMTP/Resend configuration and transport, browser
+recovery and explicit send UI. Implementation authorization does not authorize real mail. Continue
+member reset, management-authority owner recovery and Personal/Shared afterward without stopping at
+passing checkpoints. Website/PWA priority and retained-backup recovery remain in effect.
+
+Official provider/runtime constraints are recorded in the contract. Resend's 24-hour deduplication
+window is insufficient for indefinite recovery; hosted SMTP cannot use ports 25 or 587. Preserve
+copied delivery without email. The developer chose to continue local work while hosted validation remains deferred for credential refresh; default
+checks must not load hosted credentials. GCP/deferred desktop are not website/PWA blockers.
+
+## 07.1 administrator invitation UI verified; configured email delivery next (2026-11-15)
+
+Based on `068346c1`, branch `feature/schedule-timing`. The administrator dependency passes
+[executed evidence](evidence/07.1-instance-invitation-ui.md): 32 real-browser journeys across
+Chromium/WebKit with disposable SQL and synthetic Auth/clipboard effects, 250 components/33 files,
+2,966 platform cases/197 files, 4,402 units/306 files, 332 pure files at per-file four-metric 100%,
+seventeen static/build tasks and twenty mutation round-trip smoke cases. SQL precision, upgrade, privilege and admission regressions pass. Inventory is 2,126.
+Frontend is 0.0.146; hosted schema advances to 0192, while local 0188 and backup content 3 remain unchanged. D1857-D1868 close
+with original evidence retained; D1860 is source review only. D1822, D1833 and D1856 remain open.
+Next unused: D1869.
+
+**Exact next action:** finish final documentation/source/privacy/link/artifact binding and commit this
+verified local dependency, then implement the next 07.1 dependency for optional configured SMTP/Resend
+invitation delivery under product choice L13. Inspect existing secret/settings/outbound boundaries
+before adding contracts; verify current provider/runtime documentation as needed. Preserve current
+administrator authorization, the same seven-day single-use invitation contract, explicit delivery
+consent and original-result recovery. Never infer permission to send real email from implementation
+authorization. Local synthetic delivery tests require no real provider credentials or paid usage.
+After email delivery, continue member reset, management-authority owner recovery and Personal/Shared.
+A passing checkpoint/commit is a continuation point, not a reason to stop.
+
+The active `/group-invitations` route closes transient token ownership on departure. Parent disposal
+followed by route cleanup is safe. Issue and exact-version revoke require explicit shared-modal
+confirmation. Current lifecycle and receipt correlation control copy eligibility; clipboard calls
+are bounded and rechecked after completion. Recovery never regenerates an unavailable raw link.
+Distinct explicit invitations remain possible while unrelated unknown results are retained; failed
+recovery storage blocks changes until checked. Retain these boundaries through optional email work.
+
+Managed validation is still pending: the stored Management API credential returned HTTP 401 before
+resource creation, and no CLI credential was found. The secure refresh question remains pending;
+a generic acknowledgement is not evidence of a refreshed credential. Do not load this metadata in
+default tests. Website/PWA retains priority; GCP/deferred desktop remain nonblocking. Existing
+retained encrypted backups remain recoverable after deleting live budgets.
+
+## 07.1 mounted joining verified; administration UI next (2026-11-15)
+
+Based on `57f94b63`, branch `feature/schedule-timing`. The mounted join dependency passes
+[executed evidence](evidence/07.1-instance-admission-ui.md): eighteen real-browser journeys across
+Chromium/WebKit with disposable SQL and synthetic Auth, 236
+components, 2,946 platform cases/196 files, 4,397 units/306 files, 332 pure files at per-file four-metric
+100%, seventeen static/build tasks and twenty mutation round-trip smoke cases. Inventory advances to
+2,117. Frontend is 0.0.145; hosted 0191, local 0188 and backup content 3 remain unchanged. D1841-D1855
+close with original evidence preserved; D1845 was a nonreproduced candidate followed by explicit
+ownership hardening. D1833 and D1822 remain open. D1856 records five legacy Auth-browser failures
+reproduced on the clean
+committed baseline; the unrelated fixture migration remains pending. Next unused: D1857.
+
+**Exact next action:** finish final documentation/source/privacy/link/artifact binding and commit this
+verified local dependency, then mount retained administrator invitation controls around the existing
+`BrowserSession.ready().instanceInvitations` capability. Read `docs/contracts/instance-invitations.md`, the
+current state/reader owners and retained menu/settings patterns first. Provide current pending/history
+views, explicit issue/revoke consent, transient copy delivery, original recovery, current authority
+checks and English/Spanish copy. Use StandardModalLayout and advance the frontend version for that
+separate UI dependency. Continue directly after this commit; a verified checkpoint is not a stop.
+
+Joining now clears #join/#connect before asynchronous startup, retains only public remembered
+connections, and keeps invitation state outside keyed Auth screen remounts. Initial authenticated
+bootstrap must settle before admission is offered. New-account sign-in and existing-account reconnect
+confirm a fresh membership read; cached retry does not replace that proof. Unknown originals survive
+reload without token/password storage or automatic replay. Known receipts retry local storage only.
+Cleanup failure stays visible while valid membership remains usable. Route departure clears both the
+holder and cached input/consent; cancel returns the newly remembered group. Keep these boundaries when
+adding administration and copied delivery.
+
+Follow administration with optional email, member reset, management-authority owner recovery and
+Personal/Shared transitions. Preserve encrypted backups after live budget deletion. Managed validation
+remains pending under D1833; the secure credential-refresh request is already pending. Preserve the
+first failed attempt and use new evidence destinations for any later isolated hosted retry. No whole
+acceptance row or Phase 07.1 completion advances. Website/PWA retains priority; GCP/deferred desktop
+remain nonblocking.
+
+## 07.1 browser admission composition verified; mounted UI next (2026-11-15)
+
+Based on `03414acb`, branch `feature/schedule-timing`. The selected-project/Auth coordinator and actual
+bootstrap handoff pass [executed evidence](evidence/07.1-instance-admission-composition.md): 11 focused
+units, 148 focused platform cases, 4,397 units/306 files, 332 pure files at per-file four-metric 100%,
+2,935 platform cases/195 files, 223 components, seventeen static/build tasks and twenty mutation smoke
+cases. Five appended classifications advance the inventory to 2,109. No database/server source changes;
+previous SQL evidence remains separate. Frontend 0.0.144, hosted 0191, local 0188 and backup content 3
+remain unchanged. No new defect is recorded. D1833 and D1822 remain open. Next unused: D1841.
+
+**Exact next action:** finish documentation/source/privacy/link/artifact binding, commit this verified
+local dependency, then mount the retained administration and join controls. Inspect `apps/web/src/main.tsx`,
+`GroupPage.tsx`, `BrowserSessionProvider.tsx`, instance invitation contracts and the approved read-only
+reference behavior before UI changes. Keep Ionic/SASS and StandardModalLayout, complete English/Spanish
+copy, explicit selected-group consent and early fragment clearing. Advance the frontend version when
+UI ships. Raw join tokens and passwords must remain transient and leave URLs promptly.
+
+`BrowserSession.admission()` exposes the correct signed-out creation or authenticated existing-account
+owner before membership is available. `reconnectAfterAdmission(requestId)` accepts only saved receipts
+for the current actor and starts a new same-group Auth/bootstrap generation. New-account sign-in naturally
+starts a fresh generation. Do not substitute cached `retry()` or an already pending refresh for this
+handoff. Capture saved receipts before the new owner's initial read, then clear only unchanged receipts
+matching the resulting project, connection, instance and actor. Later receipts require another fresh
+generation. Storage failures remain visible through admission state without revoking ordinary access.
+
+Keep explicit original recovery available through reload, sign-out and group changes. Retain unknown
+originals and unrelated accounts' records without automatic replay. Continue optional email, member
+reset, management-authority owner recovery and Personal/Shared transitions after mounted join/admin UI.
+Preserve encrypted backups after live budget deletion. Managed validation remains pending under D1833;
+the secure credential-refresh question is already pending. Preserve the first failed attempt and use
+new evidence destinations for a later authorized isolated hosted retry. No whole acceptance row or
+Phase 07.1 completion advances. Website/PWA retains priority; GCP/deferred desktop remain nonblocking.
+Passing checkpoints and commits remain continuation points.
+
+## 07.1 scoped admission state verified; browser composition next (2026-11-15)
+
+Based on `fcfa5eb3`, branch `feature/schedule-timing`. The scoped admission owner and durable receipt
+record pass the local gates in [executed evidence](evidence/07.1-instance-admission-state.md): 92 focused
+units, 108 focused platform cases, 4,386 units/305 files, 331 pure files at per-file four-metric 100%,
+2,895 platform cases/193 files, 223 components, seventeen static/build tasks and twenty mutation smoke
+cases. The same dependency also passes 141 actual SQL regressions against unchanged server/database
+source. Four appended classifications advance the inventory to 2,104. Frontend 0.0.144, hosted 0191,
+local 0188 and backup content 3 remain unchanged. D1838-D1840 close with original source and failing
+controls retained; D1833, D1822 and older findings remain unchanged. Next unused: D1841.
+
+**Exact next action:** finish documentation checks and source/privacy/link/artifact binding, record the
+verified local dependency commit, then compose admission with the selected browser project and Auth
+lifetime. Inspect `browser-session.ts`, `hosted-auth.ts`, `session-bootstrap.ts`, the existing browser
+facades and incoming-link capture before changing composition. The owner is public platform behavior
+but is not yet returned by the browser controller or mounted by UI.
+
+Provide lazy new-account and existing-account admission only in the corresponding live Auth scope.
+Retire old work on project, user or session replacement; a new live session may recover the same original
+existing-account intent. Persisted version-2 receipts let a successful new-account join survive Auth
+handoff: after fresh bootstrap, clean up only receipts whose project, selected connection, instance and
+actor match the actual current context. Never clear an unknown original or unrelated user's receipt,
+and never let recovery failure revoke ordinary membership. A historical receipt alone is not access.
+The current owner validates correlation but relies on composition to supply the actual current proof.
+
+Keep raw tokens/passwords transient. Explicit retry must preserve request identity and digest; changed
+retry passwords never reset existing accounts. A same-invitation original blocks a fresh replacement,
+while a separately supplied invitation retains older recovery. Local receipt persistence can retry
+without another HTTP mutation when the committed receipt remains in memory. After reload without that
+saved receipt, uncertain recovery still requires deliberate original capability/password re-entry.
+
+Then mount retained English/Spanish administration/join UI with StandardModalLayout, explicit group
+consent and early fragment clearing. Continue optional email, member reset, management-authority owner
+recovery and Personal/Shared. Preserve encrypted backups after live budget deletion. Managed validation
+remains pending under D1833; the secure credential-refresh question is already pending. Keep the first
+failed attempt, use new destinations for a later authorized isolated hosted retry, and verify cleanup.
+No Phase 07.1 completion or whole acceptance row advances. Website/PWA retains priority; GCP/deferred
+desktop remain nonblocking. Passing checkpoints and commits remain continuation points.
+
+## 07.1 browser admission boundary verified; scoped join owner next (2026-11-15)
+
+Based on `cd0db514`, branch `feature/schedule-timing`. The selected-project HTTP boundary and original
+recovery contract are verified in [executed evidence](evidence/07.1-instance-admission-browser.md):
+48 focused units, 65 focused platform cases, 4,342 units/304 files, 330 pure files at per-file four-metric
+100%, 2,852 platform cases/192 files, 223 components, seventeen static/build tasks, twenty mutation
+smoke cases and 141 actual SQL regressions/three files. Seven appended source/test classifications
+advance the inventory to 2,100. Frontend 0.0.144, hosted 0191, local 0188 and backup content 3 are
+unchanged. D1835-D1836 close with original source/type failure and two failing replacement controls
+preserved. D1833, D1822 and older open findings remain unchanged. D1837 closes a private documentation-scan false positive with the original
+text and failed binding retained. Next unused: D1838.
+
+**Exact next action:** finish documentation checks and source/privacy/link/artifact binding, record the
+verified local dependency commit, then implement the scoped join state owner and browser composition.
+The new journal and transport do not yet own UI recovery or mount a join. Capture all effect methods;
+persist exact original intent before dispatch; block fresh attempts while relevant recovery remains;
+retain uncertain intent on retirement and require explicit token/password re-entry. Never persist raw
+capabilities or passwords, generate replacement request IDs on uncertainty, or treat a changed retry
+password as an account reset. A fresh Auth session may reconcile the same existing-account intent.
+
+Keep historical admission receipts separate from current membership. Preserve recovery until the
+caller has established current membership through fresh Auth/bootstrap, and fence completion on
+selected project/account changes. Follow with English/Spanish retained administration/join UI,
+StandardModalLayout consent and early fragment clearing, optional email, member reset, management-
+authority owner recovery and Personal/Shared transitions. Retain encrypted backups after live deletion.
+
+Managed validation remains pending because the stored Management API credential returned 401 before
+resource creation. The secure refresh question is already pending; do not request the same permission
+again or infer refresh from elapsed time. Keep the original private managed attempt and source/bundle
+bindings. A later opt-in retry needs new result/log destinations, isolated free capacity, positively
+identified resources and verified cleanup. Local work continues. No Phase 07.1 completion or whole
+acceptance row advances. Website/PWA retains priority; GCP and deferred desktop remain nonblocking.
+
+## 07.1 local protected admission verified; browser transport next (2026-11-15)
+
+Based on `83e73ab5`, branch `feature/schedule-timing`. Protected enrollment, exact-ID Auth orchestration
+and single-use membership finalization pass the local gates documented in
+[executed evidence](evidence/07.1-instance-admission.md): 284 SQL cases/six files, 4,294 units/303 files,
+329 pure files at per-file four-metric 100%, 2,787 platform cases/190 files, 223 components, seventeen
+static/build tasks, twenty mutation smoke cases and 65 artifact checks. Source inventory has 2,093
+entries. Hosted schema advances to 0191; frontend 0.0.144, local schema 0188 and backup content 3 remain
+unchanged. D1826-D1832 close with original failures/source controls; D1822 and older findings remain
+unchanged. D1834 closes the private review-path false positive with its failed controller retained.
+Next unused: D1835. No whole acceptance row or Phase 07.1 completion is claimed.
+
+**Managed validation remains pending (D1833).** The explicit private controller fails its first
+Management API read with HTTP 401, before resource creation. Cleanup is complete with no resource
+created; a read-only CLI fallback has no stored token. A secure credential refresh is requested through
+the pending user question. Do not ask again for existing hosted authorization or infer credential expiry
+without evidence. The local-only hosted handoff has been read and credentials were used only in memory.
+Preserve the sanitized failed log/result and private Git ledger. The prepared controller and runner stay
+under `.local/instance-invitation-admission/`; a future retry must use a new log/result destination and
+retain this attempt. Confirm current source/bundle hashes, guarded free capacity and old-target absence,
+then test actual custom IDs, Auth headers, deployed new/existing admission and lost-response recovery.
+Monitor cleanup and independently verify absence even if validation fails. Local evidence does not
+establish managed-service behavior.
+
+**Exact next action:** complete final documentation formatting/root checks, coverage/source/privacy/
+link/artifact bindings and the verified local implementation commit. Then continue browser admission
+transport and original-intent recovery while the credential prerequisite remains pending. Inspect the
+existing Auth/connection composition, raw invitation lifetime and scoped journals before adding the
+pre-session capability. Preserve exact original request identity, selected project/user/instance
+isolation, explicit retries and retirement; raw tokens/passwords stay transient. An interrupted create
+must never become a replacement account or password reset. Lost raw link material requires deliberate
+re-entry; a new live session may reconcile the same authenticated intent after fresh proof checks.
+
+Then mount English/Spanish administration and join UI with StandardModalLayout, explicit group consent
+and early fragment clearing. Fresh bootstrap must reconcile current membership after a historical
+receipt. Continue optional email, member reset, management-authority owner recovery and Personal/Shared
+transitions. Website/PWA retains priority; GCP/deferred desktop remain nonblocking. Retain encrypted
+backups after live budget deletion. Passing checkpoints and commits remain continuation points.
+
+## 07.1 instance invitation browser composition verified; protected admission next (2026-11-15)
+
+Based on `63c9d3bc`, branch `feature/schedule-timing`. The browser exposes lazy invitation management
+only for current instance administrators with durable mutation storage. Role loss retires the owner
+without revoking ordinary membership; later elevation gets a fresh owner. Personal convergence uses
+the current role owner and observes successful recovery reconciliation. [Executed evidence](evidence/07.1-instance-invitation-browser-session.md)
+records 88 focused platform cases, 157 SQL cases/three files, 4,181 units/301 files, 327 pure files at
+per-file four-metric 100%, 2,738 platform cases/189 files, 223 components, seventeen static/build tasks
+and twenty mutation smoke cases. D1824-D1825 close with original failures retained; D1822 and older
+open findings remain unchanged. Next unused: D1826. Frontend 0.0.144, hosted 0190, local 0188 and backup
+content 3 remain unchanged. Administration controls and invitation joins remain unmounted.
+
+**Exact next action:** finish final formatting/root checks, source/privacy/link/artifact bindings and
+the verified local commit, then implement protected single-use instance admission/password setup.
+This dependency precedes mounting new copy/join controls because a copied invitation must have a
+working, authorized redemption path. Inspect identity/bootstrap contracts, existing identity locks,
+invitation storage/receipts, hosted Auth/Edge boundaries and current official Auth administration
+contracts. Use the existing digest protocol; never put raw tokens or passwords into ordinary journals,
+receipts, logs or remembered connections. Keep service credentials behind the protected server boundary.
+
+Design durable reconciliation around privileged Auth effects: exact request identity, no replacement
+account on an uncertain response, current issuer/expiry/revocation/scope checks and atomic single-use
+membership finalization. Account provisioning is not itself an instance membership grant. Possession
+of a link must never reset an existing account's credentials. Existing signed-in members require an
+explicit consent path. Preserve administrator personal-revision invalidation when lifecycle changes.
+Verify hostile input, concurrent acceptance, revoked/expired/used links, role/session loss and uncertain
+Auth/database outcomes with synthetic local tests; distinguish managed-service evidence from fixtures.
+Use the local-only hosted handoff only for separately opt-in authorized hosted validation.
+
+Then mount retained administration and join UI with English/Spanish copy, StandardModalLayout, explicit
+group consent and early fragment clearing. Keep exact-version revocation, historical/current status
+and lost-material recovery distinct. Continue optional email under the same authority, member reset,
+management-authority owner recovery and Personal/Shared transitions. Keep retained encrypted backups
+after live deletion, website/PWA priority and nonblocking GCP/deferred desktop work. Private evidence:
+`.local/instance-invitation-browser-session/`; retire completed one-shot controllers after commit.
+
+## 07.1 scoped instance commands verified; browser composition next (2026-11-15)
+
+Based on `e247bf37`, branch `feature/schedule-timing`. The issue/revoke owner captures effects/context,
+persists exact original intent before dispatch and keeps raw tokens only in the active lifetime.
+Current lifecycle and historical receipts remain distinct. Reload recovery never generates replacement
+material. [Executed evidence](evidence/07.1-instance-invitation-state.md) records 78 focused units,
+111 focused platform cases, 152 SQL cases/three files, 4,181 units/301 files, 327 pure files at per-file
+four-metric 100%, 2,706 platform cases/187 files, 223 components, seventeen static/build tasks and twenty
+mutation smoke cases. D1820, D1821 and D1823 close with original failures/source controls retained.
+D1822 stays open for a separately scoped unchanged budget-owner fix; older findings remain unchanged.
+Next unused: D1824. Frontend 0.0.144, hosted 0190, local 0188 and backup content 3 remain unchanged.
+
+**Exact next action:** finish final formatting/root checks, source/privacy/link/artifact bindings and
+the verified local commit, then compose the invitation owner into the authenticated browser lifetime.
+Inspect `browser-session.ts`, personal sharing/notification composition and existing personal revision
+convergence before adding a sibling capability. Capture scoped journal/token/read effects, create the
+owner only for the authorized hosted lifetime, retire it on sign-out/context replacement or observed
+authority loss, and route personal invalidations without blocking independent reads. Keep current
+history lazy, explicit and bounded; do not start command retries automatically. Preserve uncertain
+original intent across retirement while dropping raw material. Test replacement, delayed replies,
+authority changes, independent refresh failures and actual SQL composition before mounting controls.
+
+Then implement retained instance-administration UI through the platform boundary, with English/Spanish
+copy, exact-version revocation and separate historical/current/recovery states. Copy only material
+still held by the active owner and validated against current lifecycle. Lost raw material requires
+explicit revocation/reissue after resolving original intent. Do not advertise a working join until
+protected single-use Auth admission/password setup and explicit group consent/fragment clearing are
+implemented. Link possession cannot reset existing account credentials. Preserve administrator revision
+invalidation for future lifecycle writes. Continue optional email under the same authority, member
+reset, management-authority owner recovery and Personal/Shared transitions. Keep encrypted backups
+after live budget deletion, website/PWA priority and nonblocking GCP/deferred desktop work.
+Private evidence: `.local/instance-invitation-state/`; retire completed one-shot controllers after commit.
+
+## 07.1 current invitation platform/state verified; command ownership next (2026-11-15)
+
+Based on `8e087b38`, branch `feature/schedule-timing`. Strict hosted transport and the immutable scoped
+reader bind current invitation lifecycle to actor/instance/cursor/revision. Captured effect ports,
+explicit bounded reads, monotonic revision floors and retirement/authorization cleanup preserve the
+instance/user lifetime. [Executed evidence](evidence/07.1-instance-invitations-platform.md) records
+87 focused units, 119 focused platform cases, 193 SQL cases/five files, 4,149 units/300 files, 326 pure
+files at four-metric per-file 100%, 2,671 platform cases/186 files, 223 components, seventeen static/build
+tasks and twenty mutation smoke cases. No new defect; next unused: D1820. Versions remain frontend
+0.0.144, hosted 0190, local 0188 and backup content 3. No UI or managed-service acceptance is claimed.
+
+**Exact next action:** finish final formatting/root checks, source/privacy/link/artifact binding and
+the verified local commit, then implement scoped instance invitation issue/revoke ownership. Use the
+verified token generator/digest, exact mutation transport, digest-only journal and current reader.
+Capture context, parent, data/journal/token methods and scheduler once. Validate arbitrary generated
+material and its digest correspondence. Persist original intent before dispatch and preserve exact
+explicit retry. A same-lifetime uncertain issue retains its original transient token; reload recovery
+has no raw token and must resolve the original receipt before explicit revocation/reissue. Never
+silently regenerate a token during retry or treat a historical receipt as a currently usable link.
+
+Keep immutable user-visible command status separate from raw material; expose transient link material
+only for an explicit current action, and drop all owner references on retirement or observed authority
+loss. JavaScript strings cannot be securely erased. Handle storage failure, uncertain dispatch,
+conflicts, reentrant cancellation, session/instance loss, co-administrator revocation and read failure.
+Reconcile committed receipts with current pages and the highest observed personal revision. Preserve
+the shared mutation pipeline and explicit original-result recovery; no automatic command retries.
+
+Then compose the browser lifetime and retained administration UI, protected single-use Auth admission/
+password setup, group consent/fragment clearing, optional email under the same authority, member reset,
+management-authority owner recovery and Personal/Shared transitions. Future lifecycle writes must keep
+administrator revision invalidation. Retain encrypted backups after live budget deletion; website/PWA
+keeps priority and GCP/deferred desktop remain nonblocking. Private evidence:
+`.local/instance-invitations-platform/`; retire completed one-shot controllers after commit.
+
+## 07.1 current administrator invitation reader verified; platform state next (2026-11-15)
+
+Based on `2f8a302d`, branch `feature/schedule-timing`. Hosted migration 0190 and strict portable
+contracts return safe lifecycle only to active instance administrators. Exact cursor/revision and
+actor/instance binding preserve bounded traversal without a total-history quota. Expired/terminal
+rows remain visible; each read shares one database statement snapshot, while final admission alone
+establishes current usability. [Executed evidence](evidence/07.1-instance-invitations-read.md) records
+62 focused units, 190 SQL cases/five files, 4,129 units/299 files, 325 pure files at four-metric per-file
+100%, 2,620 platform cases/184 files, 223 components, seventeen static/build tasks and twenty mutation
+smoke cases. No new defect; next unused: D1820. Frontend 0.0.144, hosted schema 0190, local 0188,
+backup content 3. No mounted UI or managed-service acceptance is claimed.
+
+**Exact next action:** finish final formatting/root checks, review/privacy/source/artifact bindings
+and the verified local commit. Then expose the current reader through the hosted DataAdapter and
+implement scoped immutable current-invitation ownership using the existing paginated reader patterns.
+Capture context/effect ports, validate actor/instance/cursor/revision, preserve exact progress and a
+monotonic personal revision, withdraw private state on retirement/authority loss and keep explicit
+refresh/load-more bounded. Verify actual SQL traversal and changed-authority behavior. Local/deferred
+native-hosted paths must refuse before credentials/IPC. No browser UI bypasses the platform boundary.
+
+Continue scoped issue/revoke command ownership and browser composition. Persist the original digest
+intent before dispatch; retain raw token only in the active lifetime. Distinguish current lifecycle
+from historical receipts. A lost raw token requires original-result reconciliation followed by
+explicit revocation/reissue, never automatic replacement. Future admission/lifecycle writes must
+preserve administrator personal-revision invalidation for this reader.
+
+Then implement protected single-use admission/password setup, mounted group consent/fragment clearing,
+optional email under the same authority, member reset, management-authority owner recovery and
+Personal/Shared transitions. Keep website/PWA priority, retained encrypted backups after live budget
+deletion and nonblocking GCP/deferred desktop. Private evidence: `.local/instance-invitations-read/`;
+retire completed one-shot controllers after commit.
+
+## 07.1 transient invitation tokens verified; current administrator discovery next (2026-11-15)
+
+Based on `91c10fd6`, branch `feature/schedule-timing`. Canonical token validation is shared by copied
+links and the standard SHA-256 helper. Protocol v1 hashes exactly the 64-character lowercase hex
+token's UTF-8 text, with no JSON, prefix, newline, trimming or hex decoding. The browser factory
+captures the CSPRNG method, requests 32 fresh bytes per explicit call, checks cancellation and clears
+owned temporary bytes on success/failure. Returned strings remain the caller's transient responsibility.
+[Executed evidence](evidence/07.1-instance-invitation-token.md) records 95 focused units, 37 focused
+platform cases, nine SQL recovery cases, 4,067 units/298 files, 324 pure files at four-metric per-file
+100%, 2,620 platform cases/184 files, 223 components, seventeen static/build tasks and twenty mutation
+smoke cases. D1819 closes with the original failed type graph. Next unused: D1820. Frontend 0.0.144,
+hosted schema 0189, local schema 0188, backup content 3.
+
+**Exact next action:** finish final formatting/root checks, source/privacy/link/artifact bindings and
+the verified local commit, then add the current administrator invitation reader. Current lifecycle
+state is required before command ownership can reconcile historical receipts and offer meaningful
+revocation/reissue. Inspect existing hosted paging, personal revision and identity-lock contracts;
+return no digest or raw capability. Require a current active instance administrator, bind replies to
+actor/instance and exact cursor/revision, use bounded pages without a total-history quota, and test
+revocation/session/role loss plus consistent traversal. Preserve expired and terminal history as data;
+current server admission remains authoritative for usability.
+
+Then compose scoped issue/revoke ownership using the verified generator, transport and digest-only
+journal. Capture effects and context; persist original digest intent before dispatch; preserve exact
+explicit recovery. A lost raw token requires resolving the original result followed by explicit
+revocation/reissue, never implicit replacement. Retire transient strings with the owning lifetime;
+buffer clearing does not promise to erase immutable strings or all runtime copies.
+
+Continue protected single-use Auth admission/password setup with durable reconciliation and current
+issuer/expiry/revocation/scope checks. Link possession cannot reset an existing account's credentials.
+Mount explicit group consent and fragment capture/clearing, optional email under the same authority,
+member reset, management-authority owner recovery and Personal/Shared transitions. Keep website/PWA
+priority, retained encrypted backups after live deletion and nonblocking GCP/deferred desktop.
+Private evidence: `.local/instance-invitation-token/`; retire one-shot controllers after commit.
+
+## 07.1 instance invitation platform verified; transient issuance ownership next (2026-11-15)
+
+Based on `5ef1b357`, branch `feature/schedule-timing`. The hosted DataAdapter method correlates
+strict receipts to the original command and current actor/instance. A project/instance/user journal
+retains only original digest or revoke ID/version intent; generic parsing refusals preserve corrupt
+records without exposing input. [Executed evidence](evidence/07.1-instance-invitation-platform.md)
+records 80 SQL cases/three files, 46 focused platform cases, 13 focused units, 4,029 units/296 files,
+322 pure files at per-file four-metric 100%, 2,611 platform cases/183 files, 223 components,
+seventeen static/build tasks and twenty mutation smoke cases. D1818 closes with its failed fixture
+map type graph retained. Next unused: D1819. Frontend 0.0.144, hosted schema 0189, local schema 0188,
+backup content 3. Local/deferred native-hosted transports explicitly refuse this unmounted operation.
+
+**Exact next action:** finish final formatting/root checks, source/privacy/link/artifact bindings
+and the verified local commit, then implement transient invitation token generation and scoped
+issuance/revocation ownership. Use 32 cryptographically random bytes and a reviewed SHA-256 boundary;
+keep raw token material only in the active lifetime. Share strict digest semantics with eventual
+redemption. Capture effect ports and context, preserve current-generation cancellation, persist
+original digest intent before admission, and retain exact explicit recovery. A lost raw token needs
+original-result reconciliation followed by explicit revocation/reissue, never silent replacement.
+Inspect existing digest utilities before adding a capability-specific helper; do not couple identity
+to backup limits or create another cryptographic algorithm. Current administrator invitation discovery
+must distinguish live pending/expired/revoked state from historical receipts.
+
+Continue protected single-use admission and password setup with durable privileged Auth reconciliation.
+Recheck current scope, expiry, revocation and issuer authority before final membership; link possession
+never resets an existing account's credentials. Then mount fragment capture/clearing and explicit group
+consent, optional email under the same authority, member reset, management-authority owner recovery
+and Personal/Shared transitions. Keep website/PWA priority, retained encrypted backups after live
+budget deletion and nonblocking GCP/deferred desktop. Private evidence:
+`.local/instance-invitation-platform/`; retire completed one-shot controllers after commit.
+
+## 07.1 instance invitation commands verified; platform recovery next (2026-11-15)
+
+Based on `9d31bbee`, branch `feature/schedule-timing`. The strict portable issue/revoke contract
+and hosted migration 0189 require current instance administration before exact receipt replay.
+Issued null-budget links store only a digest, expire after 168 elapsed hours and grant no account
+or membership here. Revocation checks exact pending versions, preserves notice history and
+retires only unsent delivery. [Executed evidence](evidence/07.1-instance-invitation-commands.md)
+records 309 SQL cases/six files, 46 focused cases, 4,028 units/296 files, 322 pure files at per-file
+four-metric 100%, 2,565 platform cases/181 files, 223 components, seventeen static/build tasks and
+twenty mutation smoke cases. D1815-D1817 close with original evidence preserved. Next unused: D1818.
+Frontend 0.0.144, local schema 0188, hosted schema 0189, backup content 3.
+
+**Exact next action:** finish final formatting/root checks, source/privacy/link/artifact bindings
+and the verified local commit, then implement the hosted platform transport and durable original
+issue/revoke recovery. Capture current instance/user identity, correlate strict committed receipts,
+retain only the original digest in recovery, and never regenerate a different token during retry.
+Generate 32 cryptographically random bytes at the effect boundary; raw tokens remain transient.
+Lost raw material requires explicit revocation/reissue after resolving the original result.
+Current invitation discovery and administration UI must distinguish current state from receipts.
+
+Continue protected single-use redemption/password setup with durable reconciliation of privileged
+Auth effects. Recheck current expiry, revocation, scope and issuer authority before the final grant;
+link possession never authorizes changing an existing account's credentials. Mount fragment capture,
+clearing and explicit group confirmation only through the platform boundary. Optional email uses the
+same authorization. Member reset, management-authority owner recovery and Personal/Shared remain.
+Keep website/PWA priority, encrypted backups after live deletion and nonblocking GCP/deferred desktop.
+Private evidence: `.local/instance-invitation-commands/`; retire one-shot controllers after commit.
+
+## 07.1 copied invitation link contract verified; issuance next (2026-11-15)
+
+Based on `244b3421`, branch `feature/schedule-timing`. The strict transient `#join` contract uses the
+existing public connection/origin validator and contains no password, role or expiry authority.
+[Executed evidence](evidence/07.1-instance-invitation-link.md) records 57 focused cases, 3,982 units/295
+files, all 321 pure files at four-metric per-file 100%, 2,565 platform cases/181 files, 223 components,
+seventeen static/build tasks and twenty mutation smoke cases. D1814 closes with the original zero-task
+unit command retained; it is never counted as a passing test. Next unused defect: **D1815**.
+Frontend **0.0.144**, schemas **0188**, backup content 3. No mounted join or hosted acceptance is claimed.
+
+**Exact next action:** finish final formatting/root/source/privacy/link bindings and the verified local
+commit, then implement authenticated instance invitation issuance and revocation. The existing
+`public.invitations` join-link kind already requires a digest and expiry and supports null-budget
+instance scope. Inspect its lifecycle constraints, identity serialization and current receipt helpers
+before adding the transaction. Require current instance administration; budget ownership is not a
+bypass. Generate 32 cryptographically random bytes at the effect boundary, keep the raw capability
+transient, and persist only its digest with exact request identity and current lifecycle metadata.
+Replays must not create another invitation or silently replace a lost token. Explicit reissue/revocation and
+bounded operational expiry remain separate from commercial resource quotas.
+
+Continue protected single-use redemption and password setup after issuance. Reconcile uncertain
+privileged Auth effects without overwriting an existing account's credentials; recheck current
+revocation, expiry, instance scope and issuer authority before the final membership transaction.
+Test used/expired/revoked links, concurrent redemption, deleted accounts and lost sessions. Then mount
+validated-fragment capture/clearing and explicit group confirmation through the existing browser
+boundary. Optional email must share authorization; owner-assisted member reset, management-authority
+owner recovery and Personal/Shared transitions remain required. Do not conflate realtime hints with
+user notification delivery. Preserve website/PWA priority, retained encrypted backups after live
+deletion and nonblocking GCP/deferred desktop status.
+
+Private evidence: `.local/instance-invitation-link/`. Retire completed one-shot controllers after commit.
+
+## 07.1 retained notification UI verified; copied joins and identity next (2026-11-15)
+
+Based on `5751cd57`, branch `feature/schedule-timing`. The shared page/bell/Home presentation now
+preserves current history, original read recovery, independent invitation consent and explicit PWA
+application. [Executed evidence](evidence/07.1-notification-ui.md) records twelve notification browser
+cases in Chromium/WebKit, translated layouts and enlarged text, current membership withdrawal,
+held-receipt consent and built-worker/offline behavior. Full static/build, SQL, pure coverage,
+platform, component and mutation smoke gates pass. Frontend **0.0.144**, schemas **0188**, backup
+content 3. D1793-D1813 close with original findings and controls retained. Next unused: **D1814**.
+
+**Exact next action:** complete final formatting/root checks, privacy/link/source/artifact bindings
+and the verified local UI commit, then continue directly to the no-email copied invitation dependency.
+Inspect current identity/bootstrap, invitation storage and hosted boundary contracts before implementing
+expiring single-use instance joins. Distinguish instance administration from budget ownership and
+management authority. Reuse current exact mutation/recovery contracts, keep connection/invitation
+material in validated fragments, and never expose privileged Auth credentials in the browser. Member
+password setup, revocation/expiry/concurrent acceptance, optional email under the same authorization,
+owner-assisted reset and management-authority owner recovery remain required. Do not conflate the
+existing realtime change-hint dispatcher with user notification delivery. Continue Personal/Shared
+transitions and remaining 07.1 work without renewed authorization.
+
+Private evidence: `.local/notification-ui/`. Retire completed one-shot controllers after commit.
+Notification diagnostics remain pending in 12.3; broader preferences and production/delivery remain
+12.1/12.2. No whole acceptance row advances. Preserve website/PWA priority, retained encrypted backups
+after live-budget deletion and nonblocking GCP/deferred desktop status.
+
+## 07.1 notification browser composition verified; retained UI next (2026-11-15)
+
+Based on `3b08bb92`, branch `feature/schedule-timing`. The optional browser notification capability
+owns lazy current history and exact durable recovery across authentication lifetimes. Current personal
+convergence refreshes observed history after its cursor batch drains; notification failure does not
+prevent independent sharing refreshes. [Executed evidence](evidence/07.1-notification-browser-session.md)
+records **78 SQL cases/three files**, 2,565 platform cases/181 files, 3,929 units/294 files, 320 pure files
+at four-metric per-file 100%, 162 components/28 files, seventeen static/build tasks and twenty mutation
+smoke cases. D1790-D1792 close with original failures retained. Next unused defect: **D1793**.
+Frontend **0.0.143**, both schemas **0188** and backup content 3 remain unchanged.
+
+**Exact next action:** mount retained notification UI through `BrowserSession.ready().notifications`.
+Inspect retained page/bell behavior read-only, then provide complete English/Spanish presentation for
+all validated stored kinds, current pagination, mark-one, captured mark-all and ordered partial
+results with explicit original recovery. Use compact inline details and the wider list/detail layout,
+shared notification content, the existing header geometry and StandardModalLayout for the bell dialog.
+Reuse the existing invitation response owner and exact current consent; notification history never
+grants current financial access. Integrate the existing page-wide PWA owner as the synthesized update
+notice, keeping it unread until the update applies and outside persisted commands. Avoid duplicate
+worker ownership or implicit reloads. Advance the frontend version for shipped UI. Verify translated
+components, actual SQL/browser journeys, both viewport layouts, stale results, current access, recovery
+and update behavior before the next commit. Then continue delivery and remaining identity lifecycle.
+
+Composition adds no bootstrap read or new financial selection. It captures context, data, scheduler,
+callback and journal scope. Normal refresh preserves its owner; sign-out, group/connection replacement,
+current authority refusal and disposal retire private state without deleting unknown intent. Known
+read authority errors remain typed; they are not rewritten as ordinary cancellation. Confirmed writes
+never respond to invitations or alter budget navigation. Observed current revisions remain monotonic.
+
+Private evidence: `.local/notification-browser-session/`. Complete final binding and local commit,
+retire completed controllers and continue directly. Preserve website/PWA priority, retained encrypted
+backups after live deletion and nonblocking GCP/deferred desktop status. No whole acceptance row advances.
+
+## 07.1 captured notification read batches verified; browser composition next (2026-11-15)
+
+Based on `6497e005`, branch `feature/schedule-timing`. Exact original selections span bounded atomic
+commands without a total history quota. The scoped owner reserves all original targets/request IDs,
+dispatches sequentially and preserves ordered committed, failed and uncertain outcomes despite current
+page restarts. [Executed evidence](evidence/07.1-notification-read-bulk.md) records **74 SQL cases/three
+files**, 2,536 platform cases/179 files, 3,929 units/294 files, 320 pure files at four-metric per-file
+100%, 162 components/28 files, seventeen static/build tasks and twenty mutation smoke cases.
+D1789 closes with the original type failure retained. Next unused defect: **D1790**.
+Frontend **0.0.143**, both schemas **0188** and backup content 3 remain unchanged.
+
+**Exact next action:** compose the existing notification read owner into the authenticated browser
+lifetime with durable project/instance/user recovery and observed personal revision refreshes.
+Preserve independent invitation consent and current budget access. Then mount the retained notification
+page and bell surface, with translated loading/error/empty states, current pagination, exact mark-one
+and captured mark-all actions, ordered partial results and explicit original recovery. Reuse the current
+invitation response owner for actions; notification history never grants current financial access.
+Inspect retained compact/expanded layouts and synthesized update behavior read-only. Update notices
+remain unread until application of the update and never enter persisted read batches. Verify browser
+lifetime, realtime/reconnect, navigation, failure and replacement recovery with relevant components,
+actual SQL and browser journeys. Advance the frontend version for shipped UI. Continue delivery and
+remaining identity lifecycle after each verified dependency; no renewed authorization is needed.
+
+The complete capture helper requires a consistent finished traversal. Later arrivals or changed
+versions cannot silently expand/rebase a command. At most 100 targets belong to one atomic request;
+there is no total history quota. Confirmed authority loss stops later dispatch, while close preserves
+admitted work without reopening history. Disposal cancels unstarted requests and preserves dispatched
+uncertainty. Current SQL ownership/version checks remain authoritative for every command.
+
+Private evidence: `.local/notification-read-bulk/`. Complete exact final binding and local commit,
+retire completed controllers and continue directly. Keep website/PWA priority, retained encrypted
+backups after live budget deletion and nonblocking GCP/deferred desktop status. No whole acceptance
+row advances.
+
+## 07.1 scoped notification read actions verified; captured bulk selections next (2026-11-15)
+
+Based on `4e044262`, branch `feature/schedule-timing`. The owner captures effects/lifetime and
+combines exact optimistic display, durable original recovery and paginated current reads.
+[Executed evidence](evidence/07.1-notification-read-state.md) records **71 SQL cases/three files**, 2,518 platform cases/178 files,
+3,892 units/293 files, 319 pure files at four-metric 100%, 162 components/28 files, seventeen
+static/build tasks and twenty mutation smoke cases. D1786-D1788 close with original setup failure,
+owner/test sources and both unchanged-source transition controls retained. Next unused defect:
+**D1789**. Frontend **0.0.143**, both schemas **0188**, backup content 3 unchanged.
+
+**Exact next action:** implement captured original bulk read selections and ordered partial outcomes
+through the existing scoped owner. Inspect retained mark-all behavior already bound in the command
+slice; preserve synthesized update notices until the update is applied. Capture only observed unread
+persisted IDs/versions, partition into at most 100 targets per atomic command and never include new
+arrivals silently. Bind each result to its original request/targets and retain committed, failed and
+uncertain outcomes in original order. Do not add a total history quota or automatically replay an
+unknown write. Decide how later-page captured targets remain eligible after each committed batch
+restarts current pagination, with explicit current-version checks rather than bypassing owner admission.
+Test mixed results, late arrivals, changed versions, closure and exact recovery with actual SQL.
+Then mount retained notification UI/browser composition and continue delivery and remaining identity
+lifecycle. Keep current invitation consent and budget navigation independent of notification history.
+
+Only explicit refresh opens a closed view. Refused continuation cannot reopen it when a write settles.
+Clearing a ready inbox enters loading, including between queued disjoint writes. Read counts and
+optimistic flags never fabricate committed timestamps or versions. Journal callbacks cannot recursively
+admit writes; close preserves intent and disposal retires effects without deleting uncertain recovery.
+Private evidence: `.local/notification-read-state/`. Complete final binding and the local commit, retire
+finished controllers and continue directly. Preserve website/PWA priority, retained encrypted backups
+after live deletion and nonblocking GCP/deferred desktop status. No whole acceptance row advances.
+
+## 07.1 notification read-command platform verified; scoped writes next (2026-11-15)
+
+Based on `a1865794`, branch `feature/schedule-timing`. The authenticated DataAdapter validates
+exact personal receipts and the separate durable journal preserves original ordered targets.
+[Executed evidence](evidence/07.1-notification-read-platform.md) records **64 SQL cases/three files**, 2,478 platform cases/177 files,
+3,876 units/292 files, 318 pure files at four-metric 100%, 162 components/28 files, seventeen
+static/build tasks and twenty mutation smoke cases. D1785 closes after the private cleanup-report
+destination correction, with its original binding refusal retained. Older open findings remain
+unchanged. Next unused defect: **D1786**. Frontend **0.0.143**, both schemas
+**0188** and backup content 3 remain unchanged. No whole acceptance row advances.
+
+**Exact next action:** implement the hosted scoped notification read-state owner using the existing
+inbox owner, shared mutation wrapper and original-request journal. Capture all context/effect ports
+and lifetime. Optimistic acknowledgement must bind the selected IDs and observed versions without
+inventing current server authority; preserve exact receipts and uncertainty across close/disposal.
+Reconcile from current inbox pages at the acknowledged personal revision, never from historical
+receipts alone. Add meaningful stale/malformed/reentrant/recovery tests and actual disposable SQL
+owner coverage. Then implement captured original bulk selection with bounded batches and ordered
+partial outcomes, excluding synthesized update notices, followed by retained notification UI and
+browser composition, delivery and the remaining sharing/identity dependencies.
+
+The named `notification-read.mutate` operation uses the installed authenticated RPC. Native
+transports refuse before effects. Journal keys bind project/instance/user and preserve recovery
+across connection/generation changes. Corrupt or uncertain records remain intact; no automatic
+replay or total history quota is added. Current identity/membership is required before SQL replay.
+Private evidence: `.local/notification-read-platform/`. Complete final binding and the local commit,
+retire completed controllers, then continue directly. Preserve website/PWA priority, retained
+encrypted backups after live budget deletion and nonblocking GCP/deferred desktop status.
+
+## 07.1 notification read-state commands verified; platform recovery next (2026-11-15)
+
+Based on `e9d93d6c`, branch `feature/schedule-timing`. Shared 0188 commits exact personal
+ID/version selections under existing identity locking, preserving response metadata and
+already-read timestamps. [Executed evidence](evidence/07.1-notification-read-commands.md) records **272 SQL cases/seven files**,
+3,876 units/292 files, 318 pure files at four-metric 100%, 2,436 platform cases/175 files,
+162 components/28 files, seventeen static/build tasks and twenty mutation smoke cases.
+D1783-D1784 close with the original named-invitation fixture failure, isolated constraint probe
+and staged whitespace refusal preserved. Five migration cases pass again after removing one SQL
+trailing newline and refreshing its checksum. Next unused defect: **D1785**. Frontend **0.0.143**, both catalogs **0188**, backup
+content 3 unchanged. No whole acceptance row advances.
+
+**Exact next action:** add a named notification read-state mutation operation, the authenticated
+hosted RPC mapping and DataAdapter method with exact actor/request/ordered-target receipt binding.
+Keep native local/hosted protocols explicitly unavailable before effects. Add a separate personal
+durable journal for original ID/version selections, scoped by project/instance/user, without
+notification payloads or credentials. Validate all stored records and preserve corrupt or uncertain
+intent. Update exhaustive operation fixtures and test malformed/mismatched replies, lost replies,
+current authority, lifetime cancellation and explicit exact replay through actual disposable SQL.
+Then implement scoped optimistic writes and ordered partial bulk outcomes, retained notification
+UI/browser composition, delivery and the remaining sharing/identity dependencies.
+
+One command accepts at most 100 exact targets; this bounds an atomic request, never retained
+history. Bulk processing must capture the original selection and exclude synthetic update notices.
+New arrivals cannot be silently acknowledged. Historical receipts never establish current access.
+The existing local recovery prerequisite remains enforced. Preserve website/PWA priority, retained
+encrypted backups after live budget deletion and nonblocking GCP/deferred desktop status.
+Private evidence: `.local/notification-read-commands/`. Complete exact binding and the local commit,
+retire completed controllers, then continue directly without renewed authorization.
+
+## 07.1 scoped notification inbox verified; read-state commands next (2026-11-15)
+
+Based on `670d9db4`, branch `feature/schedule-timing`. The hosted owner captures context and
+all effect ports, retains immutable paginated history and a monotonic personal revision, and
+clears private data on failures or closure. [Executed evidence](evidence/07.1-notification-inbox-state.md)
+records 48 SQL cases including five actual owner scenarios, 2,436 platform cases/175 files,
+3,845 units/291 files, 317 pure files at all four metrics 100%, 162 components/28 files,
+seventeen static/build tasks and twenty mutation smoke cases. D1781-D1782 close with original
+findings, source copies and failed controls retained. Next unused defect: **D1783**. Frontend
+0.0.143, both schemas 0187 and backup content 3 remain unchanged.
+
+**Exact next action:** inspect retained mark-one/mark-all notification behavior and the existing
+personal mutation receipt, revision and locking contracts. Implement strict personal read-state
+commands and idempotent shared SQL using those boundaries. Derive the recipient from current
+authority, preserve response/action metadata, reject foreign targets and prevent a stale bulk
+command from silently acknowledging newly arrived content. Test concurrent invitation responses,
+account/membership changes, stale revisions and lost-reply replay with actual disposable SQL.
+Then add the platform/journal owner integration, mount retained full notification UI and browser
+composition, and continue delivery and remaining sharing/identity dependencies.
+
+The read owner only exposes explicit pages. Refresh replaces the traversal; counts, IDs, cursor
+and revision cannot mix. A failed continuation withdraws history and requires explicit retry.
+Close clears view data while keeping the revision floor; disposal retires the lifetime. Abort
+callbacks cannot overwrite closed or newer state. Historical identities never authorize current
+budget access or invitation consent. No UI mounting, managed-service or packaged native acceptance
+is claimed. No whole acceptance row advances. Retain encrypted backups after live budget deletion;
+website/PWA stays first and GCP/deferred desktop remain nonblocking. Private evidence lives in
+`.local/notification-inbox-state/`. Finish exact binding and the local commit, retire completed
+controllers, then continue directly without renewed authorization.
+
+## 07.1 notification platform verified; scoped inbox state next (2026-11-15)
+
+Based on `d8df962a`, branch `feature/schedule-timing`. DataAdapter now validates and detaches the
+request before dispatch and binds returned personal pages to the original actor, cursor and
+expected revision. The browser uses the authenticated `fn_notifications_read` RPC. Both deferred
+native paths refuse before credentials or IPC. [Executed evidence](evidence/07.1-notification-inbox-platform.md)
+records 44 SQL cases/two files, 2,407 platform cases/174 files, 3,824 units/290 files, 316 pure
+files at all four metrics 100%, 162 components/28 files, seventeen static/build tasks and twenty
+mutation smoke cases. D1779-D1780 close with original findings/failures retained. Next unused
+ID: **D1781**. Frontend 0.0.143, both schemas 0187 and backup content 3 remain unchanged.
+
+**Exact next action:** implement the scoped hosted notification inbox read owner. Capture its
+context, data method, parent lifetime and optional read scheduler at construction. Preserve a
+monotonic minimum personal revision, immutable private snapshots, exact page progress and
+bounded explicit load-more. Refresh starts over; no pages from different revisions may merge.
+Exercise late replies, close/dispose, reentrant subscribers, malformed pages, cross-account
+replies, revision drift and replacement of caller-owned ports. Add actual disposable SQL owner
+coverage. Then implement idempotent read-state commands, retained full notification UI and
+browser composition, followed by delivery and remaining sharing/identity dependencies.
+
+History never grants current resource access or invitation consent. Existing current pending
+identity/role/version checks remain authoritative. No automatic retry loop, total history quota
+or new transport is needed. Local SQL and synthetic hosted transport tests do not establish
+managed-service or packaged desktop acceptance. No whole acceptance row advances. Retain
+encrypted backups after live budget deletion; website/PWA work stays first and GCP/deferred
+desktop remain nonblocking. Private evidence: `.local/notification-inbox-platform/`. Complete
+final binding and the local commit, retire completed controllers and continue without renewed
+authorization.
+
+## 07.1 notification inbox reader verified; platform integration next (2026-11-15)
+
+Based on `4f19c6cd`, branch `feature/schedule-timing`. The reader now supplies strict personal
+history/page contracts, shared authenticated SQL and existing payload validators on both database
+runtimes. Frontend **0.0.143**, both generated schemas **0187**, backup content 3 unchanged.
+[Executed evidence](evidence/07.1-notification-inbox-read.md) records **167 SQL cases/seven files**,
+3,824 units/290 files, 316 pure TypeScript files at four-metric 100%, 2,386 platform cases/173 files,
+162 components/28 files, seventeen static/build tasks and twenty mutation smoke cases.
+D1775-D1778 close with original findings, failed graphs and baseline/current probes preserved.
+The developer approved D1777's test-only correction; the exact-outcome assertion passes under
+both isolation levels. Do not ask again for that authorization. Next unused defect: **D1779**.
+
+**Exact next action:** add a notification inbox read operation to the core data-operation contract,
+the browser hosted RPC policy and shared DataAdapter. Bind each response to the original cursor,
+expected personal revision and current authenticated actor. Verify malformed/cross-account replies,
+revoked or replaced sessions, aborts and transport failures through the existing boundaries.
+Keep deferred native protocols explicitly unavailable; local SQL evidence does not authorize a
+claim of packaged desktop integration. Add actual disposable SQL coverage through the adapter.
+After its verified slice, implement the scoped notification owner, idempotent read-state commands
+and retained full notification UI. Existing pending-offer identity/role/version consent remains
+authoritative. Continue delivery, Personal/Shared transitions, copied expiring joins and separate
+reset/recovery in dependency order, preserving website/PWA priority.
+
+Current reads derive the actor, require active instance membership, validate every retained
+content kind and separate historical identities from current access. Continuation requires the
+same personal revision and an owned exact cursor. Indexed pages bound bytes without limiting total
+history. Reading creates no grant, delivery or read-state mutation. Local SQL and synthetic hosted
+Auth fixtures do not establish packaged desktop or managed-service acceptance. No whole acceptance
+row advances. Retain encrypted backups after live budget deletion; GCP/deferred desktop remain
+nonblocking. Private evidence: `.local/notification-inbox-read/`. Bind exact reviewed source and
+retire completed one-shot controllers after the local commit, then proceed directly to the next
+slice without renewed authorization.
+
+## 07.1 budget sharing controls verified; sharing lifecycle continues (2026-11-15)
+
+Based on **aaf0282b**, branch **feature/schedule-timing**. Active phase remains **07.1 sharing
+and identity lifecycle**. Versions **0.0.143 / 0185 / 0186**, backup content 3 unchanged.
+[Executed evidence](evidence/07.1-budget-sharing-ui.md) records twelve new browser/SQL journeys,
+eighteen budget grid/toolbar journeys with original behavioral assertions, 162 components/28 files, 2,386 platform cases,
+3,793 units, 315 pure files at per-file four-metric 100%, seventeen static/build tasks and twenty
+mutation smoke cases. D1760-D1772 and D1774 close with original failures and three reproduced UI/event
+controls retained. D1773 remains open after the recorded readiness correction; D1749, D1736, D1684, D1672 and D1605/D1437 remain open and unchanged.
+Next unused ID: **D1775**. No whole acceptance row advances.
+
+**Exact next action:** inspect the current notifications schema, notification/invitation delivery
+contracts, event outbox and retained notification UI read-only. Identify the smallest remaining
+delivery/full-notifications dependency, preserving private recipient blocking and the existing
+recipient response owner. Record the concrete numbered dependency before implementing its
+schemas, transactional SQL, platform boundary and retained UI as needed. Continue Personal/Shared
+transitions, copied expiring single-use joins, optional email and separate owner-assisted reset/
+recovery in dependency order. Existing group connection, budget ownership and instance administration
+must stay separate. Do not return to desktop work or wait for deferred GCP validation.
+
+Budget sharing now mounts at the durable budget route and is reachable from toolbar/grid controls.
+It does not select a financial budget; double-clicking the sharing control also cannot open one.
+Stable browser-owned members/invitations/cancellations survive route closure. Scope boundaries
+retire private local forms by connection/generation/instance/user/budget. Only StandardModalLayout
+onClose clears staged choices. Exact identity/version/role drift and current last-active-owner
+conditions disable stale consent. Other co-owners remain protected, inactive ordinary members
+can be removed, and nonowners can leave hidden details. Visibility is disabled during unresolved
+member authority changes. SQL independently enforces all writes.
+
+Read-only recovery discovery validates five existing member/invitation journal namespaces and
+exposes inaccessible-budget recovery with neutral labels. It never deletes or replays commands.
+Budget-setting uncertainty remains in the existing budget journal and is also reachable from
+Budgets; the new page explicitly describes that distinction. Error dialogs remain open until
+closed before page recovery actions. Historical acknowledgments never restore access removed
+later. Named issuance, binding and cancellation do not grant or remove accepted membership.
+Saved Personal/Shared grouping remains explicit and unchanged by these operations.
+
+English and Spanish copy, user guidance and desktop/narrow captures are included. Offline direct
+navigation opens the cached sharing shell without private rows or writes before authenticated
+bootstrap. Actual browser SQL uses synthetic Auth/Realtime peers, so managed-service and packaged
+desktop acceptance are not claimed. Retain encrypted backups after live budget deletion.
+Continuous website/PWA implementation remains authorized; proceed directly after the local commit.
+Private evidence: `.local/budget-sharing-ui/`. Serialize runtime changes and verification, inspect
+actual exits, bind exact sources/coverage and retire finished one-shot controllers before continuing.
+
+## 07.1 budget sharing composition verified; retained sharing UI next (2026-11-15)
+
+Based on **9c7d571c**, branch **feature/schedule-timing**. Active phase remains **07.1 sharing
+and identity lifecycle**. Versions **0.0.142 / 0185 / 0186**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-budget-sharing-session.md) records 64 actual SQL cases, 2,375
+platform cases, 3,786 units, 315 pure files at four-metric 100%, 144 components, seventeen
+static/build tasks and twenty mutation smoke cases. D1754-D1759 close with original findings
+and failed graphs retained. D1749 remains cause-unconfirmed; unrelated D1736, D1684, D1672 and
+D1605/D1437 remain open. Next unused ID: **D1760**. No whole acceptance row advances.
+
+**Exact next action:** inspect the retained budget-sharing UI read-only, then implement
+translated controls using `BrowserSession.ready().budgetSharing.forBudget(budgetId)`.
+Retrieving an owner starts no reads or subscription; explicit refresh observes the needed
+capability. Sharing must not change selected budget or financial navigation. Keep stable
+session owners across route/modal closure and retire private forms by connection, generation,
+instance, user and budget. Use StandardModalLayout with dismissal owned by onClose. Advance
+frontend 0.0.142 for the next shipped UI slice.
+
+Provide member email/fallback rows, owner role changes and removal, nonowner leave, co-owner
+and last-owner protections, named issuance, pending-role review, explicit recipient binding
+and cancellation. Keep accepted membership distinct from pending intent. Capture exact
+identity/version/role for confirmation, preserve original conflicts and retry unknown requests
+without changing their commands. Known receipts remain distinct from failed current reads.
+Show complete typed English/Spanish copy and actual narrow/desktop browser/SQL evidence.
+
+Recovery entry must also work after an uncertain leave or self-demotion removes a budget
+from the visible list. The composition recovers a known budget ID after removal, but does not
+yet discover journals or supply a user-facing entry for a missing budget. Implement retained
+sharing routing or a scoped recovery list with validated durable identities and safe missing-
+budget labels; do not claim complete user-facing recovery before that entry is available.
+
+The coordinator captures ports, context, parent lifetime and durable storage methods. Member
+reads accept monotonic budget floors and explicit invalidation. Independent parent/roster/
+invitation reads start together inside one scheduled batch, drain fully, and make at most two
+cross-view reconciliation attempts. Private invitation results wait for matching current
+parent authority. Self uncertainty and access loss clear details while preserving journals.
+Hidden shared details do not remove nonowner leave. Budget convergence drains cursor work
+before dependent reads; personal and budget revision clocks remain separate. Global identity
+loss retires all owners; a revoked budget does not retire unrelated access or rejoin its channel.
+
+Continue retained budget sharing UI, delivery/full notifications, Personal/Shared transitions,
+copied expiring single-use joins, optional email and separate reset/recovery. Retain encrypted
+backups after live deletion; private blocks remain destination policy. Continue website/PWA
+without renewed approval. Docker capacity remains restored; GCP/deferred desktop are
+nonblocking. Private evidence: `.local/budget-sharing-session/`. Serialize runtime changes and
+verification, inspect actual exits, bind exact sources/coverage, and retire completed one-shot
+controllers before continuing.
+
+## 07.1 recipient UI verified; budget sharing composition next (2026-11-14)
+
+Based on **855368ce**, branch **feature/schedule-timing**. Active phase remains
+**07.1 sharing and identity lifecycle**. Versions **0.0.142 / 0185 / 0186**, backup content
+version 3 unchanged. [Executed evidence](evidence/07.1-invitation-recipient-ui.md) records
+144 component cases, twelve actual browser/disposable-SQL journeys across Chromium/WebKit,
+2,347 platform cases, 3,786 units, 315 pure files at four-metric 100%, seventeen static/build
+tasks and twenty mutation smoke cases. D1740-D1748 and D1750-D1753 close; D1749 remains unconfirmed. Existing unrelated candidates,
+including D1736, D1684, D1672 and D1605/D1437, remain open. Next unused ID: **D1754**.
+No whole acceptance row advances.
+
+**Exact next action:** inspect the existing member mutation, invitation write and invitation
+cancel owners together with BrowserSession, budget collection/entry and subscription lifetimes.
+Implement a budget-scoped sharing composition that exposes current accepted members and pending
+invitations through captured platform ports and durable per-budget journals. Coordinate current
+budget authority, owner-only versus shared-detail visibility, exact original retries, related
+revision floors and cross-owner refreshes without nested read-batch scheduling. Observe only
+needed capabilities; retire private details on access/identity loss and preserve durable intent.
+Confirm the integration pattern before wiring retained budget sharing controls. Then implement
+translated member roles/removal/leave, named issuance, pending-role changes, explicit recipient
+binding and cancellation, with exact consent and actual browser/SQL recovery journeys. Advance
+the frontend again for further shipped UI changes.
+
+The invitation page is separately named and does not claim to be the complete Notifications
+inbox. Its menu entry requires the durable personal capability. All confirmations use
+StandardModalLayout. Refreshed role/version drift disables a staged response; a server race
+keeps the original consent and exposes its conflict. Individual decline alone can privately
+block the inviter. Bulk responses have no blocking option and report each committed, failed
+or uncertain result. Unknown outcomes retry the original request even when its offer no
+longer exists. Cleanup/read errors remain distinct from known success. The privacy settings
+card displays nullable email fallbacks and confirms exact block identity/version for unblock.
+Blocking suppresses delivery while current offers remain visible and existing access remains
+unchanged. Forms/results retire with actual instance/user/generation; route exit does not
+retire the shared personal owner.
+
+Direct invitation navigation is registered in the service worker. Offline startup loads the
+cached route using the existing guest locale and exposes no private invitation rows or accept
+controls without authenticated bootstrap. Actual SQL confirms grants, private block policy,
+partial bulk outcomes and historical retry after later access removal. Auth/Realtime peers
+remain synthetic; no managed-service or packaged-desktop acceptance is claimed. Reviewed
+English desktop and Spanish narrow captures contain only synthetic identities. Findings preserve original failing or source-review evidence; tests and boundaries were not weakened.
+
+Continue budget sharing composition/UI, delivery, Personal/Shared transitions, copied expiring
+single-use joins, optional email and separate reset/recovery. Stale notice dismissal remains
+separate. Retain encrypted backups after live deletion; private blocks stay destination policy.
+Continue website/PWA without renewed approval. Docker capacity remains restored; GCP/deferred
+desktop remain nonblocking. Private evidence: `.local/invitation-recipient-ui/`. Serialize
+runtime changes and verification graphs, inspect actual exits, bind exact sources/coverage,
+and retire completed one-shot controllers before continuing.
+
+## 07.1 personal sharing composition verified; recipient UI next (2026-11-14)
+
+Based on **69188153**, branch **feature/schedule-timing**. Active phase remains
+**07.1 sharing and identity lifecycle**. Versions **0.0.141 / 0185 / 0186**, backup
+content version 3 unchanged. [Executed evidence](evidence/07.1-personal-sharing-session.md)
+records 97 SQL cases, 2,347 platform cases, 3,786 units, 315 pure files at four-metric 100%,
+125 components, seventeen static/build tasks and twenty mutation smoke cases. D1737-D1739
+close; D1736, D1684, D1672 and D1605/D1437 remain open. Next unused ID is **D1740**.
+No whole acceptance row advances.
+
+**Exact next action:** implement retained translated recipient invitation UI using
+`BrowserSession.ready().personalSharing`. Add an accessible invitation entry and page or
+shared modal without representing invitation-only data as a complete notification inbox.
+Show current budget, inviter email fallback and offered role. Capture exact role/version
+consent once for individual accept/decline and optional private block; confirm decline-all
+without a bulk block option. Show ordered partial results and explicit original-request
+recovery for unknown outcomes. Preserve conflicts and cleanup/read errors without undoing
+known commits. Replace the deferred privacy/blocking settings card with the actual personal
+block list and exact unblock action. Use StandardModalLayout, complete typed English/Spanish
+catalogs, existing request/lifecycle utilities and the established frontend version bump.
+Verify component behavior and actual browser/SQL journeys, including role drift, partial
+bulk outcomes, lost replies/reload, denial and account/group retirement. Then continue
+budget-scoped member/invitation composition and retained sharing controls.
+
+The new coordinator captures context, parent lifetime, data/scheduler/callback ports and
+private journal objects. Its fixed options protect the new composition boundary while the
+unchanged general block-owner candidate D1736 remains open. Constructing sharing adds no
+bootstrap read or prerequisite; durable storage absence leaves an explicit optional capability.
+Observed inbox/block reads share one concurrent batch. Existing personal convergence drains
+its cursor/budget/navigation slot before scheduling sharing, including settings hints and
+empty periodic windows. Transient optional failures keep the browser ready; personal
+authority loss disposes all current capabilities. Sign-out, project switch and fresh sign-in
+fence late results while durable original requests remain recoverable.
+
+Scalar and bulk response completion, including uncertainty, refresh current budget access
+and observed block policy. Block completion refreshes an observed inbox. Known receipts and
+current personal snapshots supply related read floors; bulk known receipts still supply a
+floor after inbox refresh failure. Related read/cleanup failure cannot turn a known commit
+into uncertainty. Duplicate in-flight calls share one reconciliation; empty batches add no
+access read. Actual SQL verifies current accepted access, historical replay and add/remove
+policy with exact inbox revisions. Synthetic Auth/private-realtime integration is separate
+from actual disposable SQL; no hosted-service or mounted recipient UI pass is claimed.
+
+Continue recipient UI, budget sharing composition/UI, delivery, Personal/Shared transitions,
+copied expiring single-use joins, optional email and separate reset/recovery. Stale notice
+dismissal remains separate. Retain encrypted backups after live deletion; private blocks
+stay destination policy. Continue website/PWA without renewed approval. Docker capacity
+remains restored; GCP/deferred desktop are nonblocking. Private evidence uses
+`.local/personal-sharing-session/`. Serialize changes and graphs, inspect exact exits/counts,
+bind coverage immediately and retire completed one-shot controllers before continuing.
+
+## 07.1 partial bulk responses verified; actual sharing composition next (2026-11-14)
+
+Based on **85a9dd5b**, branch **feature/schedule-timing**. Active phase remains
+**07.1 sharing and identity lifecycle**. Versions **0.0.141 / 0185 / 0186**, backup
+content version 3 unchanged. [Executed evidence](evidence/07.1-invitation-response-bulk.md)
+records 97 SQL cases/two files, 2,315 platform cases, 3,786 units, 315 pure files at
+four-metric 100%, 125 components, seventeen static/build tasks and twenty mutation smoke
+cases. D1735 closes after correcting and verifying the omitted regression selector; its
+original green-but-incomplete focused output remains retained. D1736 records an unchanged private-block effect-option capture candidate; D1684, D1672 and
+D1605/D1437 remain open. Next unused ID is **D1737**. No whole acceptance row advances.
+
+**Exact next action:** compose the verified sharing capabilities into the actual browser
+session. Inspect `browser-session.ts`, personal/budget convergence, teardown and existing
+browser-session integration fixtures before editing. Add owned recipient responses and
+private blocks plus budget-scoped member/invitation management behind the platform boundary.
+Reuse shared read batching, captured context/lifetime, storage journals and current capability
+checks. Personal revision changes refresh inbox/block state; budget changes refresh current
+members/invitations and permission. Account, group, bootstrap authority loss and budget
+revocation must dispose or invalidate every affected owner without erasing durable recovery.
+Do not weaken ready-session prerequisites or confuse optional read errors with permission
+loss. Verify mounted lifetime/invalidation behavior, then add retained translated sharing
+and pending-invitation UI with StandardModalLayout and advance the frontend version.
+
+`respondMany` validates and freezes all original commands before effects, requires one action,
+refuses blocking and duplicate request/target IDs, and has no commercial item quota. Groups
+of two use the unchanged scalar response path and reconcile before the next group. Same
+active batch shares its promise; different simultaneous batches refuse. Results preserve
+input order and exact receipt/current-actor binding, with separate committed/failed/uncertain
+counts and safe per-item request-correlated errors. Known commits survive later cleanup,
+read or lifetime failure. Queued retirement is cancelled; dispatched uncertainty stays durable.
+Neither repeated bulk submission nor reconstruction automatically resends unknown intent;
+explicit original single-item retry remains the recovery path.
+
+Actual SQL creates five independent offers, changes one role consent, cancels another and
+loses one committed reply. It reports two known successes, two failures and one uncertainty,
+while SQL has exactly three grants, receipts and audits. A replacement owner recovers only
+the uncertain original request without another receipt/audit or changing the remaining offer.
+This is disposable SQL/state evidence, not actual hosted HTTP or mounted bulk UI.
+
+Continue actual lifetime/realtime wiring, retained UI, delivery, Personal/Shared transitions,
+copied expiring single-use joins, optional email and separate reset/recovery. Stale notice
+dismissal stays a separate authorized inbox concern. Retain encrypted backups after live
+deletion; private blocks stay destination identity policy. Continue website/PWA without
+renewed approval. Docker capacity is restored; GCP/deferred desktop are nonblocking. Private
+evidence uses `.local/invitation-response-bulk/`. Serialize edits and graphs, verify actual
+file counts and exits, bind coverage immediately and retire one-shot controllers after commit.
+
+## 07.1 recipient response state verified; partial bulk outcomes next (2026-11-14)
+
+Based on **a567824d**, branch **feature/schedule-timing**. Active phase remains
+**07.1 sharing and identity lifecycle**. Versions **0.0.141 / 0185 / 0186**, backup
+content version 3 unchanged. [Executed evidence](evidence/07.1-invitation-response-state.md)
+records 97 SQL cases/two files, 2,296 platform cases, 3,752 units, 314 pure files at
+four-metric 100%, 125 components, seventeen static/build tasks and twenty mutation smoke
+cases. All executed graphs pass; no new defect is recorded. D1684, D1672 and D1605/D1437
+remain open; next unused ID is **D1735**. No whole acceptance row advances.
+
+**Exact next action:** implement retained bulk accept/decline with individual exact commands
+through `createBudgetInvitationResponseSession`, bounded execution and ordered per-item
+committed, failed and uncertain results. The retained bulk action has no block option.
+Validate and detach all original consent before dispatch, prevent duplicate request/target
+identity, preserve each original request on explicit recovery, and never automatically retry
+unknown outcomes. Reconcile between bounded groups so one response's fresh read cannot
+prevent unrelated queued targets from using current authorized state. Cancellation retires
+queued work while preserving dispatched uncertainty and already known commits. Test mixed
+outcomes, stale roles, current replacement offers, session loss, recovery and immutability;
+then wire translated UI with actual lifetime and invalidation ownership.
+
+The new personal response owner captures context, parent lifetime and data/journal methods.
+Exact optimism hides only a matching budget/invitation/version/role offer; it invents no
+access, blocks or identity. New writes require current inbox membership. Same-request consent
+changes and overlapping unresolved target writes refuse. Intent persists before dispatch,
+recovers without automatic sends and survives retirement. Historical retries remain explicit
+and may run without a current offer. A known acknowledgement retires durable intent even if
+cleanup or refresh fails; cleanup retries do not resend. Unknown intent remains unknown after
+denied or expired-session retries, with a separate safe retry error. Personal revision floors,
+stale-read drain, reentrant publication and private-state teardown preserve current authority.
+
+Actual SQL loses acceptance and private-decline replies, expires the session, disposes and
+replaces the owner, changes/removes access, unblocks and reissues. Historical acknowledgements
+preserve current replacement IDs/roles, absent grants and unblocked policy. This is scoped
+owner and disposable SQL evidence, not mounted response UI or hosted HTTP validation.
+
+Continue bulk outcomes, delivery, actual lifetime/realtime wiring, retained UI, Personal/Shared
+transitions, copied expiring single-use joins, optional email and separate reset/recovery.
+Stale notice dismissal remains a separate authorized inbox concern. Retain encrypted backups
+after live deletion; private blocks stay destination identity policy. Continue website/PWA
+without renewed approval. Docker capacity is restored; GCP/deferred desktop are nonblocking.
+Private evidence uses `.local/invitation-response-state/`. Serialize source changes and graphs,
+observe actual exits, bind coverage immediately and retire one-shot controllers after commit.
+
+## 07.1 recipient response transport verified; scoped write ownership next (2026-11-14)
+
+Based on **acb1e9b0**, branch **feature/schedule-timing**. Active phase remains
+**07.1 sharing and identity lifecycle**. Versions **0.0.141 / 0185 / 0186**, backup
+content version 3 unchanged. [Executed evidence](evidence/07.1-invitation-response-platform.md)
+records 97 SQL cases/two files, 2,240 platform cases, 3,741 units, 313 pure files at
+four-metric 100%, 125 components, seventeen static/build tasks and twenty mutation smoke
+cases. D1733-D1734 close with original type failures and fixtures retained. D1684, D1672,
+D1605/D1437 remain open; next unused ID is **D1735**. No whole acceptance row advances.
+
+**Exact next action:** implement a personal recipient response write owner around
+`createPendingBudgetInvitationsSession`, `respondBudgetInvitation` and the new durable
+response journal, using the existing mutation pipeline. Capture journal/data ports and
+detached context. Keep one active/uncertain response per target and protect request reuse.
+Optimistic removal requires exact budget, invitation, expected version and offered role;
+never invent access, blocks or identities. Persist before dispatch, recover without automatic
+retry, distinguish known commits from cleanup/read failures and retain uncertain intent after
+session/account/group retirement. Use personal revision floors, drain old reads, protect
+reentrant publication and reconcile historical receipts through current authorized reads.
+Extend actual SQL recovery to replace the scoped owner, preserving newer offers, removed
+access and unblocked policy. Then support retained per-item bulk partial outcomes with no
+bulk block option, and integrate translated UI plus actual lifetime/invalidation behavior.
+
+`budget-invitation-response.mutate` now routes through the existing shared mutation path
+to `fn_budget_invitation_respond`. Exact receipt matching binds authenticated actor and all
+consent fields. Dispatched invalid/mismatched/late replies stay uncertain; native/local
+capabilities refuse before credentials or IPC. The journal captures project/instance/user
+namespace and minimal request/budget/invitation/version/role/action/block intent. Corrupt
+bytes survive refusal, conflicting reused IDs cannot overwrite consent, and another scope
+or journal kind cannot remove it. It stores no issuer identity/email, token, receipt or block
+row. Real SQL loses acceptance and private-decline replies, expires the session, reloads the
+journal, changes/removes access, unblocks and reissues. Old acknowledgements preserve current
+offers and private history without regranting or reblocking. No scoped response write owner
+or actual response UI is claimed yet.
+
+Continue scoped recipient writes, per-item bulk outcomes, delivery, actual lifetime/realtime
+wiring, retained UI, Personal/Shared transitions, copied expiring single-use joins, optional
+email and separate reset/recovery. Stale notice dismissal stays a separate authorized inbox
+concern. Retain existing encrypted backups after live deletion; private blocks stay destination
+identity policy. Continue website/PWA without renewed approval. Docker capacity remains
+restored; GCP/deferred desktop are nonblocking. Private evidence uses
+`.local/invitation-response-platform/`. Serialize source changes and graphs, observe exits,
+bind coverage immediately and retire completed one-shot controllers before continuing.
+
+## 07.1 recipient response transaction verified; transport and state next (2026-11-14)
+
+Based on **9a415a97**, branch **feature/schedule-timing**. Active phase remains
+**07.1 sharing and identity lifecycle**. Versions **0.0.141 / 0185 / 0186**, backup
+content version 3 unchanged. [Executed evidence](evidence/07.1-invitation-response.md)
+records 584 SQL cases/thirteen files, 2,195 platform cases, 3,741 units, 313 pure
+files at four-metric 100%, 125 components, seventeen static/build tasks and twenty
+mutation smoke cases. No new defect is observed. D1684, D1672, D1605/D1437 remain open;
+next unused ID is **D1733**. No whole acceptance row advances.
+
+**Exact next action:** connect `budget-invitation.respond` through the existing operation
+routing/DataAdapter/hosted RPC policy with exact authenticated receipt matching. Add a
+minimal personal durable response journal isolated by origin/instance/user. Preserve
+explicit action, block choice, invitation/budget identity, expected version and offered-role
+consent; capture the journal and adapter ports. Then extend the current pending-invitation
+personal owner with durable writes, target overlap and request-ID protection, uncertain
+retry, fresh authorized reconciliation and actual lifecycle invalidation. A historical
+personal receipt confirms past intent only; it must not repopulate a removed invitation,
+grant, block or old role. Verify a real SQL lost-reply/session-expiry/replacement-owner
+scenario and per-item bulk partial outcomes before retained translated UI integration.
+
+The new transaction derives the active actor/current instance membership and requires
+explicit recipient binding, current live pending intent, exact version and offered role.
+Acceptance inserts one grant from database intent and refuses independent accepted access.
+Decline preserves existing grants. Optional private blocking shares the established block
+insertion and pending-delivery suppression effect. Notice action/read/response, audit,
+terminal invitation, grant/block, delivery retirement, invalidation and receipt commit
+atomically. Both decline forms have identical owner-visible audit and budget hints;
+recipient-only history retains `declined_blocked`. Personal replay survives later removal,
+role change, invitation/budget deletion or unblock without repeating effects. Twenty new
+synchronized races and early/late overflow rollback checks pass. Recovery retains private
+response and decline audit history without restoring invitations, blocks or delivery.
+
+Continue recipient transport/state, bulk partial results, delivery, actual account/group
+lifetime and invalidation wiring, retained translated UI, Personal/Shared transitions,
+copied expiring single-use joins, optional email and separate reset/recovery. Stale notice
+dismissal is a later inbox concern and cannot select arbitrary notifications through this
+response command. Existing encrypted backups remain after live-budget deletion; private
+blocks remain destination identity policy. Continue website/PWA without renewed approval.
+Docker capacity remains restored; GCP/deferred desktop are nonblocking. Private evidence
+uses `.local/invitation-response/`. Serialize edits and verification, observe exits, bind
+coverage immediately and retire completed one-shot controllers before continuing.
+
+## 07.1 binding transport/state verified; recipient responses next (2026-11-14)
+
+Based on **41ad8823**, branch **feature/schedule-timing**. Active phase remains
+**07.1 sharing and identity lifecycle**. Versions **0.0.141 / 0182 / 0184**, backup content
+version 3 unchanged. [Executed evidence](evidence/07.1-invitation-bind-platform.md) records
+219 SQL cases/four files, 2,195 platform cases, 3,689 units, 312 pure files at four-metric
+100%, 125 components, seventeen static/build tasks and twenty mutation smoke cases.
+No new defect is observed. D1684, D1672, D1605/D1437 remain open; next unused ID is
+**D1733**. No whole acceptance row advances.
+
+**Exact next action:** implement recipient accept/decline with optional private inviter
+blocking through a strict core and transactional hosted SQL command. Reconcile retained
+response/bulk behavior with existing accepted-grant, audit, notification action/response,
+block and personal/budget revision contracts before choosing exact schemas. Derive actor
+from current identity/session and require explicit recipient binding plus current instance
+membership; no email-based ownership, signup or implicit instance admission. Bind response
+to exact pending version and live eligibility. Acceptance must preserve independent
+accepted grants and co-owner/last-owner invariants. Decline and decline-with-block must
+have identical owner-visible invitation/audit behavior. Keep private block and recipient
+notice changes atomic, historical replay personal to the actor and current state separate
+from old receipts. Verify races, duplicate/replayed responses, role/cancel/deleted-account
+boundaries, rollback and privileges before platform/state and retained UI integration.
+
+Binding now uses the existing DataAdapter/hosted mapping with exact actor/intent/version
+matching; native/local calls refuse before credentials or IPC. A specific binding journal
+persists only request/budget/invitation/version in its captured kind/project/instance/user/
+budget namespace. The common scoped owner captures three journal kinds, validates recovered
+kind/budget, protects overlapping targets and never optimistically assigns a recipient.
+Cleanup cannot erase another kind's request. Revision floors, earlier-read drain, reentrant
+publication, actual lifetime retirement and explicit uncertain retry preserve current reads.
+Actual SQL loses the committed binding response, expires the session, replaces the scoped
+owner, changes role, cancels and re-invites; replay preserves the replacement and grants.
+
+Continue recipient responses/private blocking, bulk partial results, delivery, actual
+account/group lifetime and invalidation wiring, retained translated UI, Personal/Shared
+transitions, copied expiring single-use joins, optional email and separate reset/recovery.
+Existing encrypted backups remain after live-budget deletion; private blocks remain live
+destination identity policy. Continue website/PWA without renewed approval. Docker capacity
+remains restored; GCP/deferred desktop are nonblocking. Private evidence uses
+`.local/invitation-bind-platform/`. Serialize source changes and verification, observe exits,
+bind coverage immediately and retire completed one-shot controllers before continuing.
+
+## 07.1 explicit recipient binding verified; transport and state next (2026-11-14)
+
+Based on **ecac0633**, branch **feature/schedule-timing**. Active phase remains
+**07.1 sharing and identity lifecycle**. Versions **0.0.141 / 0182 / 0184**, backup
+content version 3 unchanged. [Executed evidence](evidence/07.1-invitation-bind.md)
+records 421 SQL cases/ten files, 2,136 platform cases, 3,682 units, 312 pure files at
+four-metric 100%, 125 components, seventeen static/build tasks and twenty mutation smoke
+cases. D1728-D1732 close with original tests and the 73-pass/two-failure run retained.
+D1684, D1672, D1605/D1437 remain open. Next unused defect is **D1733**.
+No whole acceptance row advances.
+
+**Exact next action:** connect `budget-invitation.bind` through the existing operation
+routing/DataAdapter/hosted RPC policy, add a specific durable binding journal, and extend
+the common scoped invitation write owner. Capture all three journal kinds; protect
+cross-kind request reuse/cleanup and overlapping targets. Binding never invents an
+optimistic recipient. Persist before dispatch, retain uncertain recovery without automatic
+retry, and reconcile historical receipts through fresh current sharing reads. Expand
+shared tests with specifically parsed binding fixtures and an actual SQL lost-reply,
+expired-session, owner-replacement and newer-role/cancellation recovery scenario before
+retained translated UI composition. The private `next-design.md` preserves these details.
+
+Read-only reference review establishes recipient resolution during the owner's sharing
+action and response authorization by linked identity. The new explicit versioned action
+adapts that behavior to closed admission and fixed Auth identity, excluding implicit
+account creation and email reassignment. Hosted 0184 binds an unbound named invitation
+only, resolves the retained email uniquely under the identity lock, preserves original
+issuer/role/history, suppresses private blocked notices and commits audit, invalidation
+and exact receipt atomically. It does not create Auth, instance membership or accepted
+budget access. Already-bound identity remains immutable even after an email change.
+
+Continue responses/private blocking, bulk partial outcomes, delivery, actual lifetime/
+invalidation wiring and retained UI, Personal/Shared transitions, copied expiring
+single-use joins, optional email and separate member reset/owner recovery. Retain encrypted
+backups after live-budget deletion; private blocks remain live destination identity policy.
+Continue website/PWA without renewed approval. Docker capacity remains restored under
+explicit authorization; GCP/deferred desktop are nonblocking. Private evidence uses
+`.local/invitation-bind/`. Serialize edits and graphs, observe exits, bind coverage
+immediately and retire completed one-shot controllers before continuing.
+
+## 07.1 scoped invitation writes verified; explicit recipient binding next (2026-11-14)
+
+Based on **1dc4e427**, branch **feature/schedule-timing**. Active phase remains
+**07.1 sharing and identity lifecycle**. Versions **0.0.141 / 0182 / 0183**, backup
+content version 3 unchanged. [Executed evidence](evidence/07.1-invitation-write-state.md)
+records 144 SQL cases/three files, 2,136 platform cases, 3,647 units, 311 pure files at
+four-metric 100%, 125 components, seventeen static/build tasks and twenty mutation
+smoke cases. D1727 closes with the original 53-pass/one-failure platform graph and
+assertion retained. D1684, D1672, D1605/D1437 remain open; next unused defect is
+**D1728**. No whole acceptance row advances.
+
+**Exact next action:** inspect the supplied reference's join/provisioning and recipient
+response flows read-only to establish the explicit authorized action that binds an
+unbound named invitation. Implement the corresponding strict core/SQL boundary with
+current identity/authority, expected pending version, unique normalized email matching,
+private notification policy and exact receipts. Account appearance or changed email
+must not automatically assign old intent or reassign a bound recipient. Preserve
+accepted grants, existing unbound duplicate semantics, closed signup, separate budget/
+instance/management authority and no implicit Auth or instance-membership provisioning.
+Verify current reads, identity races, rollback and portable recovery boundaries before
+transport, scoped state and retained UI composition.
+
+Scoped issuance/role ownership now captures actual hosted context and journal ports,
+persists before dispatch, validates recovery kind/budget and keeps cleanup within the
+confirmed kind. Exact same requests deduplicate; overlapping unresolved targets are
+refused while independent targets may proceed. Recovered uncertainty has no automatic
+retry or optimism. Role presentation requires exact pending identity/version and issuance
+invents no row. Requested/observed/committed revision floors, earlier-read drain and
+reentrant/lifetime checks preserve current authority. Known commit survives cleanup or
+read failure. Actual SQL tests lose both write responses, expire the session, replace
+the owner, change role and cancel/re-invite; old retries preserve the new row and grants.
+
+Actual account/group lifetime and budget invalidation wiring, retained translated UI,
+recipient accept/decline/private block, bulk partial results, delivery workers,
+Personal/Shared transitions, copied expiring single-use joins, optional email and
+reset/recovery remain required. Retain encrypted backups after live deletion; blocks
+remain live identity policy with destination policy preserved by recovery.
+
+Continue website/PWA without renewed approval. Docker capacity was restored under
+explicit developer authorization in the prior dependency; GCP/deferred desktop remain
+nonblocking. Private evidence uses `.local/invitation-write-state/`. Serialize edits and
+gates, observe exits, bind coverage immediately and retire completed one-shot controllers
+before proceeding to the next dependency.
+
+## 07.1 issuance/role platform verified; scoped ownership next (2026-11-14)
+
+Based on **f02aafee**, branch **feature/schedule-timing**. Active phase remains
+**07.1 sharing and identity lifecycle**. Versions **0.0.141 / 0182 / 0183**, backup
+content version 3 unchanged. [Executed evidence](evidence/07.1-invitation-write-platform.md)
+records 144 SQL cases/three files, 2,076 platform cases, 3,632 units, 310 pure files at
+four-metric 100%, 125 components, seventeen static/build tasks and twenty traced
+mutation smoke cases. D1726 closes with the original failed graph, source hashes and
+normalized engine evidence retained. D1684, D1672, D1605/D1437 remain open. Next unused
+defect is **D1727**. No whole acceptance row advances.
+
+**Exact next action:** compose scoped named-issuance and pending-role ownership using
+current sharing reads, the isolated journals and common mutation pipeline. Persist
+before dispatch; recover uncertain intent without automatic writes. Preserve exact
+conflicts, monotonic requested/observed/committed revision floors, earlier-read drain
+and actual lifetime retirement. Optimistic role changes require a matching current
+pending identity/version; new issuance never invents server identity. A historical
+receipt confirms old intent and cannot replace a newer role or replacement invitation.
+Keep known success separate from cleanup/read failure. Test reentrancy, concurrent
+intent, reload, authority loss and actual SQL lost responses before UI composition.
+The private `next-design.md` records the reviewed state boundaries and cases.
+
+Transport strictly binds actor and command through the existing hosted RPC policy;
+native/local calls stop before credentials or IPC. Journals retain normalized issuance
+email/role or original role/version by origin/instance/user/budget and command kind.
+Actual SQL recovery preserves accepted grants, terminal history, replacement identity,
+notice counts and current revision after exact old receipt replay.
+
+The developer explicitly authorized Docker deletion and compaction to restore test
+capacity. Offline zero-range deallocation preserves captured-extent content hashes;
+unused images and build cache are pruned. All existing volumes and the required test
+image survive; one positively identified disposable leftover is removed. The disk then
+reports about 41.6 GiB available. The unchanged twenty-case traced smoke graph and
+owned-resource cleanup pass. No runtime assertion, timeout or retry changes are made.
+
+Continue explicit recipient binding, accept/decline/private block, bulk partial responses,
+delivery, actual invalidation/translated UI, Personal/Shared transitions, expiring
+single-use joins, optional email and reset/recovery. Keep signup closed and budget,
+instance and management authority separate. Retain encrypted backups after live deletion;
+blocks stay live identity policy and recovery preserves destination policy.
+
+Continuous website/PWA priority remains authorized; GCP/deferred desktop are nonblocking.
+Private evidence is under `.local/invitation-write-platform/`. Serialize edits and gates,
+observe actual exits, bind coverage immediately and retire completed one-shot controllers
+before starting the next dependency.
+
+## 07.1 named issuance verified; invitation command transport next (2026-11-14)
+
+Based on **c809039e**, branch **feature/schedule-timing**. **07.1 remains active**.
+Versions **0.0.141 / 0182 / 0183**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-invitation-issue.md) records 474 SQL cases/sixteen
+files, 2,020 platform cases, 3,632 units, 310 pure files at four-metric 100%, 125
+components, seventeen static/build tasks and twenty mutation smoke cases. D1724-D1725
+close with original findings retained. D1684, D1672, D1605/D1437 remain open. Next unused
+defect is **D1726**. No whole acceptance row advances.
+
+**Exact next action:** connect named issuance and pending-role commands to the shared
+DataAdapter/RPC boundary, early native refusal and isolated durable journals, then
+scoped ownership using current sharing reads and the common mutation pipeline. Confirm
+exact committed receipts, preserve uncertain retries through reload/authority loss,
+keep scope floors monotonic and use fresh reads after historical success. Never invent
+server identity for an unconfirmed new invitation or let a duplicate receipt overwrite
+newer roles/terminal intent. Preserve all default mutation round-trip smoke tests.
+
+Named issuance now uses explicit named versus token join storage, nullable named
+expiry, indexed two-match lookup and identity-serialized public/Auth email changes.
+Self/ambiguous email and existing accepted membership are refused; unknown email stays
+unbound. Same-role duplicates preserve original identity/time/binding without another
+notice/audit; role differences need a versioned role command. Terminal history survives
+new re-invitation. Private blocks suppress notices without exposing status. Accepted
+grants, financial state and grouping stay independent. Core read contracts and unblock
+support null expiry; both actual catalogs and the complete recovery guard are current.
+Portable capture excludes invitations and restore preserves destination intent.
+
+Explicit authorized binding of previously unbound recipients is still required;
+account appearance or changed email never binds old intent automatically. Remaining
+work includes recipient accept/decline/private block and bulk partial responses,
+delivery workers, actual invalidation/translated UI, Personal/Shared transitions,
+copied expiring single-use joins, optional email and reset/recovery. Keep public signup
+closed and budget/instance/management authority separate. Retain encrypted backups
+after live-budget deletion. Blocks remain live identity policy under the stated
+recommendation, with destination policy preserved by recovery.
+
+Continue website/PWA without renewed approval. GCP/deferred desktop are nonblocking.
+Private records use `.local/invitation-issue/`. Serialize edits and gates, observe
+exits, bind coverage immediately, validate requested paths and retire completed
+one-shot controllers before starting the next dependency.
+
+## 07.1 pending role commands verified; named issuance next (2026-11-14)
+
+Based on **f23988ed**, branch **feature/schedule-timing**. Active phase remains
+**07.1 sharing and identity lifecycle**. Versions **0.0.141 / 0179 / 0181**, backup
+content version 3 unchanged. [Executed evidence](evidence/07.1-invitation-role.md)
+records 266 SQL cases/seven files, including 67 role cases, 2,020
+platform cases, 3,583 units, 309 pure files at four-metric 100%, 125 components,
+seventeen static/build tasks and twenty mutation smoke cases. D1720-D1723 close
+with original findings retained. D1684, D1672, D1605/D1437 remain open. Next unused
+ID is **D1724**. No whole acceptance row advances.
+
+**Exact next action:** implement named invitation issuance and duplicate/re-invitation
+semantics from the completed retained audit. Introduce an explicit named-invitation
+contract with nullable expiry separately from copied expiring single-use joins;
+update all dependent reads and unblock eligibility consistently. Preserve explicit
+recipient identity and accepted grants, refuse ambiguous email matches, never infer
+Auth provisioning, and keep blocked issuance indistinguishable to the inviter.
+Use expected versions for changing pending intent, current owner authorization,
+identity serialization, strict receipts and transactional notification effects.
+No fixed named TTL, automatic email rebinding or issuer-owner-loss expiry is inferred.
+
+Pending role core/SQL is now independently verified. The command updates pending
+view/edit/owner intent only, with exact next version and current owner checks on
+historical replay. It refreshes only matching unactioned invitation metadata, uses
+invite audit classification, suppresses blocked pending delivery and creates no new
+access-change notice or delivery. Accepted membership, grouping and financial state
+are unchanged. Role/cancel/owner-loss/block races and rollback boundaries are tested.
+Actual transport, durable state, invalidation and UI composition remain required.
+
+Keep continuous website/PWA priority: issuance, responses/private blocking, bulk
+partial results, delivery workers, Personal/Shared transitions and retained UI,
+then copied joins, optional email and reset/recovery with closed signup and separate
+budget/instance/management authority. GCP/deferred desktop remain nonblocking.
+Blocks remain live account/group identity policy under the stated recommendation;
+portable recovery preserves destination policy. Retain encrypted backups after
+live-budget deletion under the separate explicit decision.
+
+Private evidence uses `.local/invitation-role/`. Serialize edits/graphs, observe
+exits, immediately bind coverage, validate requested test paths, retain failed controls
+and retire completed one-shot controllers before the next dependency.
+
+## 07.1 scoped private-block state verified; invitation issuance next (2026-11-14)
+
+Based on **d7439e4e**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions remain **0.0.141 / 0179 / 0180**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-invitation-block-state.md) records 2,020 platform
+cases, 64 SQL cases, 3,545 units, 308 pure files at per-file four-metric 100%,
+125 components, seventeen static/build tasks and twenty mutation smoke cases.
+D1719 closes with the original typing failure retained. D1684, D1672, D1605/D1437
+and unrelated findings remain open. Next unused defect: **D1720**.
+
+**Exact next action:** resume the retained issuance/duplicate and pending-role audit,
+then implement those commands using the private blocking predicate. Distinguish
+named email invitations from copied expiring single-use joins. Recheck the source
+API/schema/UI for nullable named expiry and duplicate role/re-invitation behavior;
+do not invent a fixed expiry, implicit Auth provisioning, automatic email rebinding
+or expiry when an issuer loses ownership. Accepted grants stay separate from pending
+intent. Keep current owner authorization, identity serialization, expected versions,
+exact receipts, private suppression and notification effects in one transaction.
+A blocked recipient must remain indistinguishable to the inviter.
+
+Private reads and add/remove state now capture immutable instance/user lifetime,
+bounded admission and monotonic personal revision, including reentrant publication.
+The owner persists exact intent before dispatch through the existing pipeline and
+journal. Historical receipts never replace current policy: older reads drain before
+post-commit refresh. Denied uncertain retries remain unresolved, conflict versions
+survive, and storage/read failures cannot replace known commits. Optimism hides only
+an exact remove; pending adds do not invent rows. A real SQL owner scenario preserves
+a later re-block after lost unblock and original retry, with accepted access unchanged.
+
+The owners remain unmounted. Actual caller lifetime, personal invalidation and
+retained UI composition are required. Remaining work includes issuance, pending roles,
+acceptance/decline with private blocking, bulk partial responses, delivery workers,
+Personal/Shared transitions, copied joins, optional email and reset/recovery. Keep
+signup closed and budget/instance/management authority separate. Blocks remain live
+account/group identity policy under the stated recommendation; portable recovery
+preserves destination policy. Encrypted backups remain available after live-budget
+deletion under the separate explicit decision.
+
+Continue website/PWA without renewed approval; GCP/deferred desktop remain nonblocking.
+Private records use `.local/invitation-block-state/`. Serialize edits and graphs,
+observe exits, bind coverage immediately and retire completed one-shot controllers
+before starting the next dependency.
+
+## 07.1 private-block platform verified; scoped personal state next (2026-11-14)
+
+Based on **399389f3**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions remain **0.0.141 / 0179 / 0180**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-invitation-block-platform.md) records 1,962 platform
+cases, 64 SQL cases, 3,538 units, 307 pure files at per-file four-metric 100%,
+125 components, seventeen static/build tasks and twenty mutation smoke cases.
+D1717-D1718 close with original failed controls retained. D1684, D1672, D1605/D1437
+and unrelated findings remain open. Next unused defect: **D1719**.
+
+**Exact next action:** implement a scoped private block-list reader and durable
+add/remove mutation owner over the verified DataAdapter and personal journal.
+Capture actual instance/user lifetime; preserve requested/observed personal revision,
+bounded read deduplication, retirement and reentrant stale-result refusal. Persist
+exact intent before dispatch, compose the shared mutation pipeline, drain earlier
+reads before refreshing after commits, and keep denied uncertain retries unresolved.
+A historical receipt confirms intent; only a fresh authorized read establishes the
+current list. Old removal cannot hide a later block with a new identity. Retain
+conflict versions and surface storage/read failures without replacing known commits.
+The caller must eventually wire personal settings/realtime/foreground invalidation
+and retire its supplied lifetime on account/group changes.
+
+`invitation-blocks.read` and `invitation-block.mutate` now dispatch through the
+existing hosted mapping. Strict actor/exact-receipt matching and the mutation suffix
+preserve private results and uncertain-write handling. Local/native capability is
+refused before admission, credentials or IPC. Browser intent is minimal and scoped
+by origin, instance, user and request; reload/generation changes preserve it. Storage
+corruption/failures never silently delete intent. The SQL adapter scenario verifies
+lost committed replies, expired-session refusal, later re-block preservation and
+independent accepted-membership/invitation readback. No SQL or UI change occurs.
+
+Private blocks remain live account/group identity policy under the stated recommended
+continuation choice. Portable recovery preserves destination policy; encrypted backups
+remain available after live-budget deletion under the separate explicit decision.
+Issuance, pending roles, acceptance/decline with indistinguishable private blocking,
+bulk partial responses, delivery workers, Personal/Shared transitions, copied expiring
+single-use joins, optional email, reset/recovery and retained UI remain required.
+Keep signup closed and budget/instance/management authority separate. Do not invent
+email rebinding, implicit Auth provisioning or a fixed named-invitation expiry.
+
+Continue the website/PWA track without renewed approval; GCP/deferred desktop remain
+nonblocking. Private records use `.local/invitation-block-platform/`. Serialize edits
+and graphs, observe exits, bind coverage immediately and retire completed one-shot
+controllers before starting the next dependency.
+
+## 07.1 private block core/SQL verified; platform integration next (2026-11-14)
+
+Based on **710b66c4**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions are **0.0.141 / 0179 / 0180**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-invitation-blocks.md) records 285 SQL cases,
+1,902 platform cases, 3,538 units, 307 pure files at per-file four-metric 100%,
+125 components, seventeen static/build tasks and twenty mutation smoke cases.
+D1713-D1716 close with original failures retained. D1684, D1672, D1605/D1437 and
+unrelated findings remain open. Next unused defect: **D1717**.
+
+**Exact next action:** connect `fn_invitation_blocks_read` and
+`fn_invitation_block_mutate` through the existing DataAdapter and hosted operation
+policy. Keep the mutation operation's `.mutate` suffix so shared uncertain-write
+handling applies. Bind strict current-actor projections and exact command receipts;
+refuse deferred local/native capability before admission, credentials or IPC.
+Persist minimal exact block intent in an origin/instance/user-scoped browser journal,
+then own bounded private reads and durable mutations under the actual caller lifetime.
+Use personal revision, drain earlier reads before post-commit refresh, keep denied
+uncertain retries unresolved and never treat an old receipt as current policy.
+
+Private storage allows only one owner/target pair and refuses self-blocking. Add
+preserves an existing row's identity/reason/time/version, including a zero-cursor
+legacy case with one new personal hint. Removal requires exact block identity and
+version, so an old command cannot remove a later re-block. Current active identity
+and instance membership are rechecked before historical replay. Accepted budget
+access and financial data remain unchanged. Hints use existing settings invalidation
+without exposing the blocked target. Missing notices recover only for live eligible
+pending invitations, with permanent dedup and inbox history preserved; no outbound
+delivery work is created by unblocking.
+
+Continuation uses the stated recommendation: blocks stay live account/group identity
+policy, excluded from portable recovery. Actual personal capture omits them and
+restore publication preserves the destination list. Every excluded column remains
+in the complete schema guard. This does not alter the separate decision to retain
+encrypted backups after deleting a live budget.
+
+Issuance, pending roles, acceptance/decline with indistinguishable private blocking,
+bulk partial responses, notification workers, Personal/Shared transitions, copied
+expiring single-use joins, optional email, reset/recovery and retained UI remain.
+No implicit Auth provisioning, email rebinding, fixed expiry or automatic expiry
+on issuer owner loss is authorized by this dependency. Keep signup closed and
+budget/instance/management rights separate. Continue website/PWA without renewed
+approval; GCP/deferred desktop remain nonblocking. Private records use
+`.local/invitation-blocks/`. Serialize edits and verification, observe exits, bind
+coverage immediately and retire completed one-shot controllers before continuing.
+
+## 07.1 scoped invitation state verified; remaining lifecycle next (2026-11-14)
+
+Based on **1f496df6**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions remain **0.0.141 / 0175 / 0178**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-invitation-state.md) records 1,902 platform cases,
+82 SQL cases, 3,495 units, 306 pure files at unit-only per-file four-metric 100%,
+125 components, seventeen static/build tasks and twenty mutation smoke cases.
+D1711-D1712 close with failed sources/logs retained; unrelated D1684, D1672,
+D1605/D1437 remain open. Next unused defect: **D1713**.
+
+**Exact next action:** audit and implement the remaining invitation lifecycle,
+starting with issuance/duplicate handling and pending role changes. Keep accepted
+membership separate from invitation intent. Inspect retained owner/recipient policy,
+email-only targets, duplicate/re-invitation behavior, token/expiry contracts, private
+blocking and notification suppression before adding commands or columns. Use current
+identity serialization, exact receipts and same-transaction authorization. Do not
+invent email rebinding, implicit Auth provisioning, a bearer-token receipt, a fixed
+expiry policy or automatic expiry when the issuer loses ownership.
+
+Budget sharing reads and cancellation now have scoped owners. Both capture actual
+instance/user/budget lifetime, retain observed/requested budget floors and refuse
+reentrant stale acknowledgements. Cancellation persists exact intent before dispatch,
+uses the shared mutation pipeline and refreshes after earlier reads drain. Historical
+receipts never replace current authority or newer invitations. Denied uncertain
+retries remain unresolved; conflicts preserve versions and cleanup failures cannot
+replace known commits. Pure optimism removes only exact pending invitation versions,
+never accepted grants. The SQL scenario verifies lost replies, owner loss, newer
+invitation preservation and independent unchanged accepted membership.
+
+These owners remain unmounted. Actual UI composition must retire the caller lifetime,
+connect budget realtime/foreground invalidation, and treat recipient personal revision
+as a separate scope. Remaining work includes issuance, role changes, acceptance/decline,
+private block lists and unblock recovery, bulk responses, notifications, Personal/
+Shared transitions, copied single-use joins, optional email and reset/recovery. Keep
+signup closed and budget/instance/management rights separate; no browser privileged
+Auth credential. Encrypted backups remain available after live-budget deletion.
+
+Continue website/PWA without renewed approval; GCP/deferred desktop are nonblocking.
+Private bindings and preserved failures use `.local/invitation-state/`. Serialize
+runtime/test edits and graphs, observe exits, bind coverage immediately with unique
+logs, and retire completed one-shot controllers before starting the next dependency.
+
+## 07.1 invitation platform boundary verified; scoped state owners next (2026-11-14)
+
+Based on **d67ae84b**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions remain **0.0.141 / 0175 / 0178**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-invitation-platform.md) records 1,838 platform
+cases, 82 SQL cases, 3,488 units, 305 pure files at unit-only per-file four-metric
+100%, 125 components, seventeen static/build tasks and twenty mutation smoke cases.
+D1710 closes after the fixture's duplicate command binding is renamed; the original
+81-pass/one-untransformed-suite run remains preserved. D1684, D1672, D1605/D1437 and
+unrelated findings remain open. Next unused defect: **D1711**.
+
+**Exact next action:** implement a scoped budget sharing-list read owner and durable
+cancellation mutation owner using the verified DataAdapter and journal. Capture
+actual instance/user/budget lifetime; deduplicate bounded refresh, preserve monotonic
+observed/requested budget revision, clear private state on denial/retirement and
+reject reentrant stale publication. Reuse the sharing readers' existing corrected
+publication behavior. The recipient inbox's personal revision is a different scope.
+
+Persist exact cancellation before dispatch through the existing mutation pipeline.
+Historical receipts confirm old intent; fresh authorized reads determine current
+visibility, permission and pending invitations. An old replay cannot replace newer
+list state. A denied replay of an uncertain cancellation must remain unresolved.
+Drain earlier reads before post-commit refresh, retain conflict versions and surface
+journal failures without replacing known committed results. Cancellation must never
+remove an accepted-member row. Actual caller lifetime/realtime/UI composition remains
+required after these owners exist.
+
+`budget-sharing-invitations.read` and `budget-invitation-cancel.mutate` now use the
+existing hosted mappings. The mutation suffix preserves shared uncertain-write
+handling. Strict schemas bind actor/budget and the exact command/receipt; local and
+both native paths refuse before admission, credentials or IPC. The browser journal
+stores only strict cancellation commands scoped by hosted origin, instance, user,
+budget and request. Reload/generation changes preserve intent; corruption and storage
+failures remain visible. No token, email or sharing list is stored in that journal.
+
+Issuance/duplicates, pending role changes, acceptance/decline, private blocking,
+bulk partial responses, notification recovery, Personal/Shared transitions, copied
+single-use joins, optional email, reset/recovery and retained sharing UI remain
+required. Keep signup closed and budget/instance/management rights separate. The
+browser never receives privileged Auth credentials. Keep encrypted backups after
+live-budget deletion. Continue website/PWA without renewed approval; GCP/deferred
+desktop are nonblocking. Private logs, original fixture and exact bindings use
+`.local/invitation-boundary/`. Serialize edits and graphs, observe exits, bind
+coverage immediately with unique logs and retire completed one-shot controllers.
+
+## 07.1 pending sharing list verified; scoped transport next (2026-11-14)
+
+Based on **c33cc3b8**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions are **0.0.141 / 0175 / 0178**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-sharing-invitations.md) records 171 SQL cases,
+3,488 units, 305 pure files at unit-only per-file four-metric 100%, 125 components,
+seventeen static/build tasks and twenty mutation smoke cases. D1709 records a corrected evidence-controller file read; runtime and test sources
+are unchanged. Its original controller and failed exit remain preserved. D1684,
+D1672, D1605/D1437 and unrelated findings remain open; D1708's inventory control
+also remains retained. Next unused ID: **D1710**.
+
+**Exact next action:** connect `fn_budget_sharing_invitations_read` and
+`fn_budget_invitation_cancel` through the existing DataAdapter/hosted RPC policy.
+Use strict core actor/budget response and exact command/receipt binding. Reject
+deferred local/native calls before admission, credentials or IPC. Own list refresh
+under the actual instance/user/budget lifetime, with monotonic budget revision,
+bounded deduplication, cancellation, clearing on denial and reentrant stale-result
+refusal. Do not compare the recipient inbox's personal revision to this budget
+revision. Add durable exact cancellation intent and reconcile committed receipts
+against a fresh authorized list before mounting the retained sharing UI.
+
+The list preserves A040: owners always see pending entries; accepted view/edit
+members require the saved full-visibility setting. Pending invitations themselves
+and instance administration grant no list access. The stable read returns current
+permission, visibility, budget version/revision and strict invitation metadata.
+Expired pending rows stay visible for management; accepted, declined, revoked,
+foreign-budget and instance invitations are excluded. Current recipient email has
+a retained target fallback, but recipient identity never follows email coincidence.
+Unbound/nullable legacy entries and inactive targets remain truthful. No token,
+private block flag, public username or financial row is exposed. Pending owner
+invitations never count as accepted co-owners.
+
+The cancellation SQL and its current-owner exact replay rules remain as recorded
+in the previous checkpoint. Issuance/duplicate handling, pending role changes,
+acceptance/decline with private blocking, bulk partial responses and notifications
+still need implementation. Preserve unregistered-email targets, unblock notification
+recovery, copied expiring single-use joins, optional email, Personal/Shared
+transitions and owner/member reset with separate budget/instance/management rights.
+Signup stays closed; the browser never receives a privileged Auth credential.
+
+Keep encrypted backups after live-budget deletion. Continue the authorized
+website/PWA track without renewed approval; GCP/deferred desktop are nonblocking.
+Private bindings, exact logs and review notes use `.local/sharing-invitations/`.
+Serialize edits and graphs, observe exits, bind coverage immediately with unique
+logs and retire completed one-shot controllers before starting the next dependency.
+
+## 07.1 pending invitation cancellation verified; remaining lifecycle next (2026-11-14)
+
+Based on **43f46e19**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions are **0.0.141 / 0175 / 0177**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-invitation-cancel.md) records 195 SQL cases,
+3,451 units, 304 pure files at unit-only per-file four-metric 100%, 125 components,
+seventeen static/build tasks and twenty mutation smoke cases. D1708 closes after
+the unchanged exhaustive privilege assertions pass with the missing inventory row.
+The original 186-pass/nine-failure run and original matrix remain preserved.
+D1684, D1672, D1605/D1437 and unrelated findings stay open. Next unused defect: D1709.
+
+**Exact next action:** implement the budget-scoped pending sharing list needed for
+invitation management. The retained A040 source includes pending entries: owners
+always see sharing details; accepted view/edit members see them only when the saved
+visibility setting permits. Preserve that policy, explicit nullable recipient
+identity/email, invitation versions and budget revision. Keep tokens and private
+blocking state out. Do not infer grouping from member count or silently restrict
+all pending-list reads to owners. Bind strict replies through the existing platform
+boundary and actual instance/user/budget lifetime before mounting the retained UI.
+
+Cancellation now uses the identity serialization lock, current Auth/instance/owner
+checks, expected invitation version and an exact historical receipt. Only pending
+budget invitations can be canceled, including expired and unbound email targets.
+It preserves accepted grants, grouping, financial data and retained backups. The
+matching notice is actioned without fabricating the recipient's response; only
+pending deliveries are skipped. Exact replay still requires current owner rights
+and never mutates a later invitation or membership. The new command is not yet
+connected to platform transport, durable intent or mounted UI.
+
+Then implement issuance/duplicate handling, pending role changes, acceptance/decline
+with private blocking, bulk partial responses and notification recovery on unblock.
+Keep accepted-member commands separate. Use current identity serialization, exact
+receipts and appropriate personal/budget invalidation. Preserve unregistered-email
+invitations without implicit email rebinding or instance-user provisioning by a
+budget owner. Issuer metadata alone neither grants current command authority nor
+defines an unapproved rule expiring every invitation after an issuer role change.
+
+Copied expiring single-use joins, optional email, personal/shared transitions,
+reset/recovery and retained sharing UI remain required. Signup stays closed; browser
+code never receives a privileged Auth credential. Retire actual caller lifetimes
+and connect realtime/foreground refresh. Keep encrypted backups after live-budget
+deletion. Continue website/PWA without renewed approval; GCP/deferred desktop are
+nonblocking. Source bindings, exact logs and the next-read audit are under
+`.local/invitation-lifecycle/`. Serialize edits and graphs, observe exits, bind
+coverage immediately with unique logs and retire completed one-shot controllers.
+
+## 07.1 scoped invitation read verified; transactional lifecycle next (2026-11-14)
+
+Based on **0f03eed7**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions remain **0.0.141 / 0175 / 0176**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-invitations-owner.md) records 1,795 platform cases,
+63 SQL cases, 3,420 units, 303 pure files at unit-only per-file four-metric 100%,
+125 components, seventeen static/build tasks and twenty mutation smoke cases.
+D1707 closes with its two failed controls and original reader sources preserved.
+D1684, D1672, D1605/D1437 and unrelated findings stay open. Next unused defect: D1708.
+
+**Exact next action:** implement transactional invitation issue/respond/cancel.
+First audit retained pending-owner reads, duplicate/re-invitation semantics, token
+handling, current identity/instance authority, private blocking and notification
+suppression/deduplication. Use existing identity serialization, authorized writes,
+exact request receipts, audit and personal/budget invalidation. Pending invitations
+are separate from accepted grants; a replayed receipt never restores later access.
+Preserve unregistered-recipient pending email without implicit email rebinding,
+accept/decline, private decline-and-block, bulk partial responses, cancellation,
+single-use/expired/revoked links, concurrent acceptance and account deletion.
+
+The new personal owner captures actual instance/user lifetime, validates actor-bound
+replies and advances its personal floor from explicit and observed revisions. Empty
+inboxes are ready. Denial, invalidation, close and disposal clear private metadata;
+late replies cannot repopulate it. Both sharing readers clear rows and recheck the
+floor when a publication observer announces a newer revision. Negative controls
+reproduce both old acknowledgements; all corrected integration/SQL cases pass.
+The owner remains unmounted. Actual UI must wire scope retirement and personal
+realtime/foreground refresh; do not compare personal and budget revisions.
+
+Verification and original failure sources are under `.local/invitation-client/`.
+The prior nine retained source bindings and blocking-disposition correction are under
+`.local/invitation-contract/`. Private blocking remains required and its implementation
+is pending; plain decline and decline with blocking look identical to the inviter.
+The exact recovery schema guard includes the three excluded invitation fields.
+
+Finish durable commands, owner pending lists, notifications/blocking, personal/shared
+transitions, joins/reset/recovery and retained sharing UI before claiming 07.1 done.
+Signup stays closed. Budget ownership does not grant unrelated instance reset or
+management authority; no browser holds a privileged Auth credential. Keep encrypted
+backups after live-budget deletion. Continue website/PWA without renewed approval;
+GCP/deferred desktop remain nonblocking. Serialize edits and graphs, observe exits,
+bind coverage immediately with unique logs and retire completed one-shot scripts.
+
+## 07.1 recipient invitation read verified; scoped transport next (2026-11-14)
+
+Based on **2d04cdd3**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions **0.0.141 / 0175 / 0176**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-invitations-read.md) records 125 selected SQL cases,
+3,420 units, 303 pure files at unit-only per-file four-metric 100%, 125 components,
+seventeen static/build tasks and twenty mutation smoke cases. D1704-D1706 close
+with original findings and the failed 93-pass/seven-failure control retained.
+D1684, D1672, D1605/D1437 and unrelated findings stay open. Next unused defect: D1707.
+
+**Exact next action:** connect `fn_pending_budget_invitations_read` through the
+existing DataAdapter/hosted RPC policy, reject deferred local/native paths before
+credentials or IPC, and validate strict authenticated actor binding. Compose a
+personal read owner under the actual instance/user lifetime: bounded deduplicated
+refresh, monotonic personal revision, stale-response refusal, disposal and explicit
+denied/error states. Later UI must wire actual personal realtime/foreground changes.
+
+The read requires no budget grant and never selects a recipient from input or email.
+New nullable target fields leave legacy invitations unbound. Target deletion removes
+its invitations while nullable notification references preserve surviving history.
+The exact recovery guard includes the three excluded columns; unknown columns still
+fail. Invitations remain excluded access grants and content version 3 is unchanged.
+The prior seventeen restore controls pass without the new migrations; the corrected
+current set passes all 125 selected SQL cases. Original fixtures remain unchanged.
+
+Private invitation blocking is retained under L8. A030-A032, T0083 and observed
+block storage/predicate dispositions now preserve private block management without
+public-profile or moderation branches. Runtime blocking remains pending; decline
+with blocking must look like ordinary decline to the inviter. Unblocking can restore
+pending notifications with deduplication. Nine read-only source bindings, original
+inventory rows, failed controls and verification are in `.local/invitation-contract/`.
+
+Complete issue/respond/cancel, exact durable retries, bulk responses, notifications/
+blocking, owner pending lists, personal/shared transitions, joins/reset/recovery and
+retained sharing UI before claiming 07.1 complete. Signup stays closed and no browser
+holds a privileged Auth credential. Budget ownership does not confer unrelated
+instance-account control. Existing member state remains unmounted.
+
+Keep encrypted backups available after live-budget deletion. Continue website/PWA
+without renewed authorization; GCP/deferred desktop remain nonblocking. Serialize
+edits and verification, observe exits, immediately bind coverage with unique logs,
+preserve failures and retire one-shot scripts. A passing dependency/commit continues.
+
+## 07.1 member state verified; invitation lifecycle next (2026-11-14)
+
+Based on **7827a59d**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions remain **0.0.141 / 0169 / 0174**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-member-state.md) records 1,753 platform integrations,
+91 selected SQL cases with the committed adapter repeated after final review, 3,393
+units, 302 pure files at unit-only per-file four-metric 100%, 125 components,
+seventeen static/build tasks and twenty mutation smoke cases. D1701-D1703 close
+with failures retained. D1684, D1672, D1605/D1437 and unrelated findings stay open.
+Next unused defect: **D1704**.
+
+**Exact next action:** audit retained invitation schemas/routes/security and the
+existing invitation table, identity locks, access policy and personal notification/
+blocking contracts. Implement the pending-invitation read and lifecycle dependency
+with strict portable contracts and transactional hosted authorization. Preserve
+email-targeted pending invitations, optional email, copied expiring single-use links,
+accept/decline, duplicate/concurrent acceptance and cancellation distinct from
+accepted-member removal. An authenticated member cannot accept as another identity.
+Budget ownership does not confer authority to provision or reset unrelated instance
+accounts. Signup remains closed; no browser-held privileged Auth credential.
+
+The existing `invitations` table stores token digests and is excluded from portable
+backup content as access grants. Inspect all effective constraints and recovery
+policies before extending it; do not infer complete invitation behavior from that
+table alone. Approved reference source is read-only; never copy its documentation,
+history, identifying locations or private data into artifacts.
+
+The verified member state owner remains unmounted. When porting retained sharing
+UI, connect actual group/account/budget lifetime, parent budget collection and
+existing realtime/foreground refresh. Clear private state on scope loss and preserve
+exact unsettled journal intent. Historical receipts never authorize access or remove
+new grants; uncertain denied replays stay uncertain. The budget revision floor is
+separate from the parent's personal cursor. Hidden non-owner leave remains available
+with another member's uncertain request. Retain conflict drafts and storage recovery.
+
+Complete personal/shared transitions, other sharing reads, notifications/blocking,
+no-email joins, reset/recovery and retained UI before claiming 07.1 complete.
+Evidence and preserved sources are under `.local/member-state/`. Retained encrypted
+backups remain available after live-budget deletion. Continue website/PWA without
+renewed authorization; GCP/deferred desktop remain nonblocking. Keep edits/graphs
+sequential, observe exits, bind coverage immediately with unique logs, preserve
+failures and retire one-shot scripts. A passing dependency/commit is a continuation.
+
+## 07.1 member transport and journal verified; state ownership next (2026-11-14)
+
+Based on **c1126087**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions **0.0.141 / 0169 / 0174**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-member-client-boundary.md) records 1,731 platform
+integrations, 115 SQL cases, 3,388 units, 301 pure files at unit-only per-file
+four-metric 100%, 125 components, seventeen static/build tasks and twenty mutation
+smoke cases. D1697-D1700 close with original findings retained. D1684, D1672,
+D1605/D1437 and unrelated findings remain open. Next unused defect: **D1701**.
+
+**Exact next action:** compose the durable member mutation state owner with the
+existing mutation pipeline, `createBrowserBudgetMemberJournal`, `mutateBudgetMember`
+and accepted-member read owner. Scope it to the actual instance/user/budget lifetime.
+Use current authorized reads and the new budget scope revision to reconcile state;
+member versions can restart after rejoining, and budget metadata versions do not
+advance for role changes. A historical receipt confirms past intent only.
+
+Refresh parent budget permissions after self-demotion/removal, including own event
+echoes; do not compare a personal cursor to the separate budget cursor. Clear private
+roster rows on self-loss, revocation, malformed reads and uncertain self-loss. Preserve
+uncertain other-member intent when a denied retry cannot prove the original outcome.
+Allow dedicated non-owner leave despite hidden roster details or an unrelated pending
+command. Keep exact request IDs, conflict drafts, visible storage recovery failures,
+bounded explicit retry and cleanup. Test reentrancy, late replies, fresh grants after
+old receipts, group/account switches and journal failures with actual SQL where useful.
+
+Transport/journal/read dependencies remain exported but unmounted. Invitations and
+pending cancellation, A046/A047 personal/shared transitions, other reads, notifications/
+blocking, no-email single-use joins, reset/recovery and retained sharing UI remain
+required. Logs, original test fixtures and exact source/coverage bindings are under
+`.local/member-client/`. The reference source binding from the prior dependency
+remains read-only; never copy documentation/history or identifying locations.
+Retained encrypted backups remain available after live-budget deletion.
+
+Continue website/PWA work without renewed authorization. GCP/deferred desktop are
+nonblocking. Keep edits and graphs sequential, observe actual exits, bind pure source
+immediately after coverage with unique log names, preserve failures and retire one-shot
+scripts. Use cache-read-only graphs while disk is limited. A verified dependency or
+local commit is a continuation point.
+
+## 07.1 member commands verified; durable mutation ownership next (2026-11-14)
+
+Based on **171aa79e**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions **0.0.141 / 0169 / 0173**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-member-commands.md) records 112 SQL cases,
+3,387 units, 301 pure files at unit-only per-file four-metric 100%, 125 components,
+seventeen static/build tasks and twenty mutation smoke cases. D1694-D1696 close
+with original failures retained. D1684, D1672, D1605/D1437 and unrelated findings
+remain open. Next unused defect: **D1697**.
+
+**Exact next action:** add `budget-member.mutate` to the existing DataAdapter and
+hosted RPC policy for `fn_budget_member_mutate`, validating the strict core command
+and actor/budget/target/receipt binding. Reject deferred native paths before
+credentials or IPC. Follow existing durable mutation/session/journal ownership for
+current instance/user/budget lifetime, optimistic edits, conflict drafts, committed
+confirmation, cancellation and exact uncertain retry. Self-loss must retire private
+state; confirming a past self-action must not restore access or overwrite a newer
+rejoin. The read owner remains exported but unmounted.
+
+Core/SQL maps A042, accepted-member A043 and A052 only. Pending invitations and
+cancellation, A046/A047 personal/shared transitions, other reads, notifications/
+blocking, no-email single-use joins, reset/recovery and retained sharing UI remain
+required. Reference source bindings and all verification are under
+`.local/member-lifecycle/`; inspect only source, never documentation/history.
+Retained encrypted backups remain available after live-budget deletion.
+
+Continue website/PWA work without renewed authorization. GCP/deferred desktop are
+nonblocking. Keep runtime/test edits and graphs sequential, observe exits, bind
+pure source immediately after coverage, preserve failures and retire completed
+one-shot scripts. Use cache-read-only graphs while disk is limited. A verified
+dependency or local commit is a continuation point.
+
+## 07.1 scoped member ownership verified; transactional lifecycle next (2026-11-14)
+
+Based on **c6326480**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions **0.0.141 / 0169 / 0172**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-members-owner.md) records 1,707 platform
+integrations, 80 SQL cases, 3,373 units, 300 pure files at unit-only per-file
+four-metric 100%, 125 components, seventeen static/build tasks and twenty mutation
+smoke cases. D1692-D1693 close with original failures retained. D1684, D1672,
+D1605/D1437 and unrelated findings remain open. Next unused defect: **D1694**.
+
+**Exact next action:** implement the missing accepted-member role/removal command
+contract and hosted SQL boundary. First inspect current identity locking, budget
+access guards, receipts, access audit and invalidation routines, including all
+later replacements. Preserve equal co-owner protection; only self-demotion/leave
+with another eligible owner; current authority before receipt replay; member
+expected-version conflicts; exact uncertain retry; and independent instance versus
+budget administration. Prove concurrent last-owner and revoked-access behavior
+under READ COMMITTED and REPEATABLE READ in owned disposable SQL.
+
+The new read owner is exported but not mounted. Its eventual caller must supply
+and retire the exact instance/user/budget lifetime and wire access invalidation.
+Pending invitations, acceptance/decline, copying expiring single-use links, optional
+email, reset/recovery and retained sharing UI remain required. Reference source
+hashes are under `.local/sharing-contract/`; inspect only supplied source, never its
+documentation/history. Local mode hides sharing. Retained encrypted backups remain
+available after live-budget deletion under the recorded product clarification.
+
+Continue website/PWA work without renewed authorization. GCP and deferred desktop
+remain nonblocking. Serialize runtime/test edits and graphs, observe exits, bind
+pure source immediately after coverage, preserve failures and retire completed
+one-shot scripts. Use cache-read-only graphs while disk space is limited. A passing
+dependency or local commit is a continuation point.
+
+## 07.1 member-read dependency verified; connect scoped platform ownership (2026-11-14)
+
+Based on **d5502808**, branch **feature/schedule-timing**. **Active phase is 07.1**.
+Versions **0.0.141 / 0169 / 0172**, backup content version 3 unchanged.
+[Executed evidence](evidence/07.1-members-read.md) records 75 SQL cases, 3,373 units,
+300 pure files at unit-only per-file four-metric 100%, 125 components, seventeen
+static/build tasks and twenty mutation smoke cases. D1689-D1691 close with original
+failures retained. D1684, D1672, D1605/D1437 and unrelated findings remain open.
+Next unused defect ID: **D1692**.
+
+**Exact next action:** add the member read to `packages/platform/src/data-adapter.ts`
+and `hosted-data-policy.ts`, using `fn_budget_members_read` and the strict core
+request/result/actor binding. Follow `home-dashboard-session.ts` for a scoped,
+immutable owner, current instance/user/budget generation, bounded refresh, stale
+response rejection, cleanup and explicit denied/error states. Audit both native
+transport dispatchers and reject this deferred capability before credentials/IPC.
+Test hosted dispatch, malformed/foreign replies, caller changes, revocation,
+concurrent reads and cancellation with real SQL where appropriate.
+
+This dependency covers accepted members only. Pending invitations, token handling,
+role changes/removal, co-owner protection, last-owner rules, optional-email joins,
+reset/recovery and the retained sharing UI remain required. Reference source hashes
+are under `.local/sharing-contract/`; inspect the supplied implementation read-only,
+never its documentation/history. Budget owners, instance administrators and proven
+management authority remain separate. Local mode hides sharing.
+
+Continue website/PWA work without renewed authorization. GCP and deferred desktop
+remain nonblocking; hosted/device/release acceptance stays pending. Keep edits and
+graphs sequential, observe exits, bind pure source immediately after coverage,
+retain failures and retire completed one-shot scripts. Use cache-read-only graphs
+while disk space is limited. A passing slice or local commit is a continuation point.
+
+## Home/Settings website review verified; continue 07.1 (2026-11-14)
+
+Based on **dc24a2bf**, branch **feature/schedule-timing**. **Active website phase is
+07.1: sharing and identity lifecycle.** Versions **0.0.141 / 0169 / 0171**, backup
+content version 3 unchanged. [Executed closure evidence](evidence/06.5-settings-closure.md)
+records the exact reference mappings, 32 passing preferences cases, 38 adjacent
+Settings cases, 32 Pacific Time visual pairs, 125 components, seventeen static/build
+tasks and twenty mutation smoke cases. All 299 pure sources retain the preceding
+unit-only four-metric 100% binding; no fresh coverage/integration/recovery run is
+claimed for this focus-only increment.
+
+D1683 is dismissed: the shared modal supplies its fieldset. D1686 corrects macOS
+WebKit's native-button navigation key; D1687 focuses each preference opener before
+shared-modal presentation; D1688 scopes new role locators to actual cards. Originals,
+negative controls and passing final runs remain under `.local/settings-closure/`.
+D1684, D1672, D1605/D1437 and unrelated findings stay open. Next unused ID **D1689**.
+
+**Exact next action:** read the 07.1 plan and existing identity/bootstrap contract,
+then audit `0013_identity.sql`, `0014_hosted_identity.sql`, identity lock-order
+migrations, current budget membership/storage/read contracts and their tests.
+Search all later migrations before extending a routine. Define and implement the
+first missing invitation/member lifecycle dependency with transactional current
+authority, idempotent receipts, last-owner protection and scoped invalidation.
+Keep budget owner, instance administrator and proven management authority distinct.
+No-email invitation/reset recovery is required; privileged Auth keys never enter a
+browser. Review the supplied reference read-only for retained sharing UI behavior.
+
+Continue the website/PWA track without renewed authorization. Native provisioning,
+GCP and deferred desktop are nonblocking; broad hosted/device/release acceptance is
+still pending. Serialize runtime/test edits and graphs, observe exits, bind changed
+pure source immediately after unit-only coverage, preserve failures and retire
+completed one-shot scripts. Disk space remains limited; use cache-read-only graphs
+and retain evidence. A passing slice or local commit is a continuation point.
+
+## Scoped device reset verified; finish website Settings audit (2026-11-14)
+
+Based on **455c91b8**, branch **feature/schedule-timing**. **Active phase is 06.5**.
+Versions **0.0.140 / 0169 / 0171**, backup content version 3 unchanged.
+[Executed evidence](evidence/06.5-device-settings.md) records precise scoped reset,
+offline confirmation, unchanged recovery/pending data, actual encrypted adoption,
+retained cards and current gates. All twelve reset browser cases pass. The broader
+combined graph has 71 passes/one Home timeout, followed by two unchanged isolated
+Home passes. D1684 remains open; nonreproduction is not a fix. D1672, D1605/D1437
+and unrelated findings stay open. Next unused defect ID: **D1686**.
+
+**Exact next action:** reproduce D1683 with the existing web preferences runner.
+Its safe-area and en-XA/en-XB cases target `fieldset`, while the actual retained
+language selection modal uses an Ionic list. Preserve the original failures and
+adapt only the stale locator boundary, retaining overflow, direction, native focus,
+cancellation and timeout checks. Read the current web runner/configuration and
+server target definitions before running it; deferred desktop remains nonblocking.
+
+Complete the Phase 06.5 website closure mapping against the locked source hashes.
+T0992 is specifically the Pacific Time screenshot; T1053 is the settings/profile
+user-flow suite. Their identical manifest titles must not substitute for those
+hashes. Bind the exact Pacific Time visual state, audit existing Home/Settings
+coverage and retain D1684’s uncertain cause. Notifications/support are phase 12,
+blocking/sharing 07 and banking 09. Removed public-profile, helpdesk and commercial
+behavior must not be recreated. Then continue website 07.1 sharing/identity contracts,
+searching existing SQL and scoped owners before adding implementation.
+
+Continue without renewed authorization. GCP and deferred desktop are not website
+blockers. Serialize runtime/test edits and graphs, observe exits, bind pure hashes
+immediately, preserve failed evidence and retire completed one-shot scripts. Disk
+space is limited; use the cache-read-only runner and retain evidence. A passing
+slice or local commit is a continuation point.
+
+## Timezone UI verified; continue safe device cleanup (2026-11-14)
+
+Based on **fb337321**, branch **feature/schedule-timing**. **Active phase is 06.5**.
+Versions **0.0.139 / 0169 / 0171**, backup content version 3 unchanged.
+[Executed evidence](evidence/06.5-timezone-ui.md) records retained presentation,
+durable retry/conflict behavior, stable locale ownership, date-boundary behavior,
+actual encrypted account adoption and current gates. D1663-D1671 and D1673-D1674 close with original
+findings retained. D1672's intermittent WebKit restore-dialog reopening remains
+open after two isolated passes; D1605/D1437 and unrelated findings stay open.
+Next unused ID: **D1675**.
+
+**Exact next action:** audit and implement the retained Clear Local Data behavior
+through a precise scoped device-reset contract. Start with the existing preference
+store, locale owner, runtime cache/maintenance capabilities and active browser scope.
+Reset only explicitly owned nonfinancial preferences and safely disposable caches;
+never clear an entire origin or erase uncertain mutation/restore journals, recovery
+identities, credentials, financial data or active archive jobs. Preserve data on
+failure and provide translated shared-modal confirmation and explicit retry. Inspect
+existing code before adding another storage owner or deleting any storage key.
+
+Complete the retained Settings composition in reference order: Accessibility,
+Theme, Timezone, Notifications, Date Format, Privacy & Blocking, Linked Accounts,
+Support and Clear Local Data, plus approved language/regional-format additions.
+Notifications/support remain phase 12, blocking/sharing 07 and banking 09; show
+honest unavailable states until their implementations. Community prices and
+commercial quotas are removed. There is no retained community receipt-sharing card.
+Support must use the user-reviewed issue flow. Keep T0618/T0978/T0992/T1053 mappings
+precise; this timezone subset does not complete all Settings acceptance.
+
+Continue the website/PWA track without renewed authorization. GCP/deferred desktop
+remain nonblocking. Serialize runtime edits and graphs, observe actual exits, bind
+pure hashes immediately, preserve failures and retire one-shot finalizers. Disk
+space is limited: retain evidence and use the private cache-read-only task runner
+until capacity is sufficient. A verified slice or commit is a continuation point.
+
+## Timezone owner verified; continue its retained Settings card (2026-11-14)
+
+Based on **d9cd8668**, branch **feature/schedule-timing**. **Active phase is 06.5**.
+Versions **0.0.138 / 0169 / 0171**, backup content version 3 unchanged.
+[Executed evidence](evidence/06.5-timezone-owner.md) records the durable journal,
+exact retry/reload, confirmed receipt versus read failure, bounded stale refresh,
+current scope cleanup and actual gates. D1660-D1662 close with originals retained;
+D1605/D1437 stay open. Next unused ID: **D1663**.
+
+**Exact next action:** connect `BrowserSession.ready().timezone` to the retained
+Settings timezone card through StandardModalLayout and the shared request API.
+Use its immutable snapshot, `mutate`, exact `retry`, `recover` and `refresh`; never
+invent a replacement request while a pending entry exists. Persisted requests
+already include their original chosen zone/version. Keep conflicts' UI drafts for
+explicit review against current bootstrap. Show committed success separately from
+refresh failure. Missing storage/version and deferred native remain unavailable.
+
+Retain the twelve reference choices, timezone card immediately after Theme,
+complete English/Spanish labels and selected-value accessibility. Use matching
+viewport/theme/text-scale reference comparisons. Audit BrowserApplication locale
+ownership before wiring the card: recreating the whole locale on every same-user
+bootstrap refresh can reset a conflict draft. Preserve current namespaces and
+preferences across timezone-only changes, while replacing everything at scope
+changes. DatePicker and occurrence-dialog today defaults capture mount-time zones;
+Planner and Reports already update today for timezone changes. Preserve existing
+user drafts and date-only financial values, and verify date-boundary/daylight-saving
+behavior plus actual encrypted account recovery.
+
+Then finish remaining settings: sharing/blocking 07, banks 09, receipts 10,
+notifications/account lifecycle/diagnostics 12. Preserve supported cards and honest
+later states. Device cleanup must retain uncertain journals and recovery keys.
+Continue website/PWA without renewed authorization. GCP/deferred desktop remain
+nonblocking. Serialize edits and graphs, observe actual exits, bind pure hashes
+immediately, preserve failures and retire one-shot finalization scripts. A verified
+checkpoint or commit is a continuation point.
+
+## Account-timezone transaction verified; continue its scoped owner and card (2026-11-14)
+
+Based on **c194e118**, branch **feature/schedule-timing**. **Active phase is 06.5**.
+Versions **0.0.138 / 0169 / 0171**, backup content version 3 unchanged.
+[Executed evidence](evidence/06.5-account-timezone.md) records strict actor/version
+validation, exact replay, concurrent SQL, bootstrap compatibility, immutable
+personal capture and current coverage. D1657-D1659 close with originals preserved;
+D1605/D1437 and unrelated findings stay open. Next unused ID: **D1660**.
+
+**Exact next action:** build the timezone session owner and scoped durable journal,
+then connect the retained timezone card through StandardModalLayout. Reuse the
+existing mutation pipeline and inspect the budget-navigation journal/session;
+the financial journal requires a budget and is not a personal-setting boundary.
+Persist exact requests before dispatch, keep uncertain requests across reload,
+never retire them from a read, and block replacement writes until they are resolved.
+Known conflicts must preserve the draft for explicit review/retry. Receipts already
+bind user/request/choice and adjacent version; current bootstrap is authoritative,
+so an older exact replay cannot replace a newer account timezone.
+
+BrowserSession already refreshes bootstrap for personal settings invalidation.
+Review same-user locale replacement: BrowserApplication currently keys readiness
+by connection/user while recreating the locale after a ready-bootstrap change.
+Ensure the committed timezone and namespace settle without accepting a draft for
+stale prerequisites. Audit mounted today/instant consumers: Planner updates today
+on timezone changes, while DatePicker captures today at mount. Preserve date-only
+schedules and integer balances. Keep existing imported zones unchanged unless the
+user explicitly chooses one of the twelve retained options. Add complete en/es
+copy, conflict/uncertain retry, reload and stale-session browser checks, a date-
+boundary/daylight-saving scenario, actual encrypted recovery, and matching reference
+card comparisons. Advance the frontend version when the control ships.
+
+Then finish remaining settings: sharing/blocking 07, banks 09, receipts 10,
+notifications/account lifecycle/diagnostics 12. Preserve supported cards and honest
+later states, remove only locked commercial/community features, and keep uncertain
+journals/recovery keys/financial data out of device-cleanup deletion. Continue the
+website/PWA track without renewed authorization; GCP/deferred desktop remain
+nonblocking. Serialize edits and graphs, observe actual exits, bind pure hashes
+immediately, preserve failed evidence and retire one-shot finalization scripts.
+A verified dependency or commit is a continuation point.
+
+## Date Format verified; continue account timezone (2026-11-14)
+
+Based on **7c59a864**, branch **feature/schedule-timing**. **Active phase is 06.5**.
+Versions **0.0.138 / 0169 / 0170**, backup content version 3 unchanged.
+[Executed evidence](evidence/06.5-date-format-ui.md) records retained presentation,
+scoped startup/readiness, accessible staged saves, date-display integration and
+actual encrypted report downloads. D1639-D1656 close with original findings and
+failed runs preserved. D1605/D1437 and unrelated findings remain open. Next unused
+defect ID is **D1657**.
+
+**Exact next action:** implement the validated account-timezone command/receipt and
+its versioned bootstrap contract before mounting the retained settings card. The
+read-only audit confirms timezone is account-owned; Date Format remains device-only.
+`bootstrapSchema` currently exposes timezone but no settings version; the current
+hosted bootstrap definition is migration 0116. Existing onboarding completion shows
+the personal mutation receipt, current-actor guard, row lock, settings version,
+positive scope cursor and change-delivery pattern. Audit shared/hosted differences
+and old bootstrap compatibility before adding the new migration. Preserve strict
+validation, transaction-bound authorization, expected-version conflicts, exact
+request replay, session cleanup, committed refresh and encrypted recovery of the
+account setting. Do not duplicate date arithmetic or silently replace the local
+protocol. Use the reference timezone choices and retained card/SASS through the
+required shared modal, with complete English/Spanish labels and actual verification.
+
+Then finish the remaining personal-settings audit: retain every supported card and
+honest later controls. Sharing/blocking remains 07, banking 09, receipt features 10,
+and notifications/account lifecycle/diagnostics 12. Remove only locked commercial
+and community features. Support uses the user-reviewed issue flow. Safe device
+cleanup must preserve uncertain journals, recovery keys and financial data. Keep
+T0618/T0978/T0992/T1053 mappings precise; the new date-format subset does not complete
+all settings acceptance.
+
+Continue the website/PWA track without renewed authorization. GCP and deferred
+desktop validation remain nonblocking. Serialize runtime edits and verification,
+observe actual exits, bind pure hashes immediately after coverage, and retire the
+completed one-shot edit/finalization scripts. A verified slice or local commit is a
+continuation point, not a stop.
+
+## Date-format persistence verified; continue its settings control (2026-11-14)
+
+Based on **8306dab7**, branch **feature/schedule-timing**. **Active phase is 06.5**.
+Versions **0.0.137 / 0169 / 0170**, backup content version 3 unchanged.
+[Executed evidence](evidence/06.5-date-format-persistence.md) records the reference
+settings audit, validated device preference, strict SQL capture/adoption, current
+coverage and encrypted browser recovery. D1638 closes with the original missing
+inventory entry preserved. D1605/D1437 and unrelated findings remain open. Next
+unused defect ID is **D1639**.
+
+**Exact next action:** port the retained Date Format settings card and its three
+choices through StandardModalLayout and the existing scoped locale session. Add
+complete English/Spanish copy and examples, retain settings-card/table-of-contents
+order, show committed saves and restore the prior value on storage failure. The
+reference hook keeps this device-only and defaults to short; do not convert it into
+an account-synced field. Use `preferences.dateFormat ?? "short"` at date-display
+boundaries. Audit Planner, History, event/schedule dialogs, reports and date helpers
+so the setting changes actual presentation, while sorting, date-only arithmetic,
+search semantics and canonical exported data remain correct. Review format-safe
+and timestamp helpers before changing signatures. Advance the frontend version for
+that UI, verify both languages, reload, failure/retry, modal focus and comparable
+retained visuals. The persistence increment intentionally exposes no new control.
+
+Then implement the bootstrap-owned account timezone with committed personal
+permissions, version conflicts, exact retry, session cleanup and recovery coverage.
+Continue the remaining settings audit: preserve all retained cards and honest later
+controls, remove only locked commercial/community features. Sharing/blocking remains
+07, banking 09, receipt features 10, notifications/account lifecycle and diagnostics 12. Safe device cleanup must not erase financial data, uncertain journals or recovery
+keys. Keep T0618/T0978/T0992/T1053 mappings precise; their complete UI acceptance is
+not inferred from schema or archive coverage.
+
+Continue the website/PWA track without asking for existing authorization. GCP and
+deferred desktop checks are nonblocking. Await each graph's actual exit before edits,
+bind pure hashes immediately after coverage, preserve failures and retire completed
+one-shot finalization scripts. A verified increment or commit is a continuation point.
+
+## Balance notifications verified; continue personal settings (2026-11-14)
+
+Based on **ee58c5e9**, branch **feature/schedule-timing**. **Active phase is 06.5**.
+Versions **0.0.137 / 0169 / 0168**, backup content version 3 unchanged.
+[Executed evidence](evidence/06.5-balance-feedback.md) records the committed observer,
+scoped consolidation, mounted translated notification and current gates. D1627-D1637
+are resolved with original findings and failures preserved. D1605/D1437 and unrelated
+findings remain open. Next unused defect ID is **D1638**.
+
+**Exact next action:** complete the personal-settings reference audit against
+T0618/T0978/T0992/T1053 and the existing Preferences page, bootstrap, preference store
+and backup capture/adoption contracts. The reference includes timezone, date format,
+notification settings, privacy/blocking, bank connections, support and local cleanup.
+Appearance, font scaling, language and formatting locale already exist. Preserve
+layout and table-of-contents order; translate each implemented section. Community
+prices and commercial quotas are explicitly removed. Bind later controls to their
+owning phases: sharing/blocking 07, banking 09, receipt features 10, notifications
+and account lifecycle 12. Audit support ownership rather than inventing a service.
+Implement timezone through the existing personal ownership boundary and bootstrap,
+with committed saves, failure/retry, stale-session protection and recovery coverage.
+The reference date-format hook is device-only and defaults to short; preserve that
+through the scoped preference store and encrypted device-preference capture/adoption.
+Wire the chosen format into date displays without changing date-only arithmetic. Browser preference cleanup must retain uncertain mutation journals,
+recovery keys and financial data; do not port a blanket storage deletion.
+
+The notification owner observes validated successful replies after state publication,
+never optimistic writes, complete reads or foreign writers. It scopes by current
+budget/permission and complete-read cursor, consolidates earliest-before/latest-after
+account versions, suppresses net-zero/duplicate replies, and clears subscriptions,
+timers and visible feedback on retirement. Legacy receipts without before-balances
+remain silent. Literal account names stay text. Four-second medium feedback retains
+top placement, close glyph and reference wrapping; its close label is translated.
+Later bank/receipt sources belong to 09/10. Current SQL schema is unchanged and its
+420-case receipt evidence is carried, not rerun. Current browser fixtures use actual
+local disposable SQL; they are not fresh hosted deployment or packaged desktop proof.
+
+Continue website/PWA work without another authorization request. GCP and deferred
+desktop checks are nonblocking. Keep runtime edits and verification graphs sequential,
+observe actual exits, bind coverage immediately and retire completed one-shot scripts.
+Do not stop at this verified increment or local commit.
+
+## Balance receipts verified; continue notification ownership (2026-11-14)
+
+Based on **8eb23934**, branch **feature/schedule-timing**. Active phase remains
+**06.5 Home and shared settings**. Versions are **0.0.136 / 0169 / 0168**, backup
+content version 3. [Executed evidence](evidence/06.5-balance-receipts.md) verifies
+the shared transactional receipt dependency. D1626 is resolved; D1605/D1437
+and unrelated findings remain open. Next unused defect ID is **D1627**.
+
+**Exact next action:** expose validated own committed occurrence receipts through
+the existing durable owner and subscribe once for the active budget lifetime.
+Use the new optional `balanceBefore` and committed account entity, never cached
+balances or inferred deltas. Preserve 500 ms settling, earliest-before/latest-after
+per account, translated four-second medium feedback, and no empty/net-zero output.
+Handle out-of-order account versions and exact replay without duplicate or stale
+feedback. Clear queued facts, timers, observers and visible feedback on budget or
+session retirement. Capture currency/labels in the correct scope. Observer failures
+must not change a successful mutation result. Old receipts omit this metadata and
+must not invent historical before-balances. Receipt/bank sources keep phases 10/09 (receipts/banking).
+
+The reusable account mutation entry validates optional safe integer metadata while
+stored account entities remain unchanged. Shared migration 0169 extends only the
+existing private delta helper; grants, locks, rollback, totals, version bounds and
+identifier-only change delivery remain intact. Both disposable catalogs regenerate.
+All current pure hashes are bound immediately after coverage. The Home UI and its
+visual/browser evidence remain in the prior checkpoint; this dependency adds no
+visible UI change. Continue remaining personal settings after notification ownership
+and presentation, then website/PWA dependencies. Do not stop at this commit or ask
+again for execution authorization. GCP/deferred desktop checks are nonblocking.
+
+## Mounted Home verified; continue balance notifications (2026-11-14)
+
+Based on **d94de10a**, branch **feature/schedule-timing**. Active phase remains
+**06.5 Home and shared settings**. Versions are **0.0.136 / 0167 / 0168**, backup
+content version 3. [Executed evidence](evidence/06.5-home-ui.md) records the complete
+Home composition, retained seven cards, saved destinations, archive compatibility,
+browser lifetime checks, visual review and current quality gates. D1615-D1625 close
+with original findings/logs/sources preserved. D1605/D1437 and unrelated findings
+remain open. Next unused defect ID is **D1626**.
+
+**Exact next action:** audit the existing committed occurrence/transaction/resolution
+owner and receipt contracts against the retained balance-change notification hook
+and its mount tests. Implement a 500 ms settling window that retains earliest-before
+and latest-after values per account, filters to the caller's confirmed actions and
+active budget, suppresses empty/net-zero batches and displays a translated 4-second
+medium toast. Capture budget/currency and account labels at the correct lifetime;
+derive financial facts only from authoritative committed receipts and validated
+original intent, with safe integer checks. Deduplicate exact replay and clear timers,
+subscriptions and queued feedback on budget/session retirement. Do not restore
+row-bearing Broadcast payloads. Receipt and bank sources keep phases 10/09 (receipts/banking).
+
+Then complete the personal-settings audit against the retained settings page and
+T0618/T0978/T0992/T1053. Preserve supported layout and interactions, account for
+explicitly removed commercial/community features, and leave honest placeholders
+only where a later numbered phase owns the feature. Continue the website/PWA track
+without asking for existing authorization; GCP and deferred desktop checks are
+not blockers.
+
+Home now composes its scoped read owner in BrowserSession. It uses bootstrap budget
+rows, refreshes one aggregate per published budget snapshot, clears summaries on
+route departure and retires all financial capabilities after session refusal.
+Foreground convergence remains independent. Current report destinations and Planner
+routes are validated centrally. Unsupported archived report destinations remain
+saved and use an explained Planner fallback. Settings save only once per action,
+restore the prior radio on storage failure and return focus after dismissal.
+
+Hosted migration 0168 extends the existing hosted export/adoption helpers. Old
+captures preserve omission semantics; current captures include effective Planner
+defaults. No live settings are silently changed by export or review. The completed
+browser recovery journeys use actual disposable SQL, encrypted Workers and images,
+not a fresh hosted deployment or packaged desktop runtime.
+
+Keep verification sequential, observe actual exits, bind pure hashes immediately,
+preserve failures and retire committed one-shot scripts. No hosted credentials were
+used. No whole mixed-platform or release acceptance is inferred.
+
+## Home platform owner verified; continue retained Home UI (2026-11-14)
+
+Based on **8416ad44**, branch **feature/schedule-timing**. **Active phase is 06.5**.
+Versions remain **0.0.135 / 0167 / 0164**, backup content version 3 unchanged.
+[Executed evidence](evidence/06.5-home-ownership.md) records 3,303 units/271 files,
+296 pure files at all-four-metric 100%, 1,631 platform integrations/139 files,
+43 SQL cases/three files, 89 components, seventeen static/build tasks and twenty
+mutation smoke cases. D1612-D1614 close with their original static failures and
+sources preserved. D1605/D1437 and unrelated findings remain open; next ID **D1615**.
+
+**Exact next action:** compose `createHomeDashboardSession` into BrowserSession
+creation, ready capabilities and teardown. Mount the retained Home cards/SASS through
+`SessionHome`, reusing bootstrap budgets and starting the aggregate independently.
+Expose distinct loading/error/retry states and clear summaries on budget access
+changes or session retirement. Port the saved budget-click destination modal using
+StandardModalLayout and existing planner/calendar/report routes. Audit the existing
+`budgetDestination` portable display preference and device-preference capture/adoption
+SQL before adding its local UI setting. Preserve recovery compatibility and unsupported
+saved values. Later receipts/shopping/recipes/themes/icons/notifications keep honest
+disabled controls until their owning phases. Advance the frontend version, translate
+English/Spanish, verify component/browser behavior and retained responsive visuals.
+Then preserve own committed balance-change notifications and remaining personal
+settings before continuing the website/PWA dependencies.
+
+The read owner captures context and window, deduplicates in-flight calls, clears
+old data during refresh, freezes detached results and rejects late publication.
+Close/invalidate/dispose abort work, and immediate reopen waits for prior cleanup.
+Manual retry is one bounded attempt; real shared-queue saturation is explicitly
+retryable. DataAdapter validates both directions and current scope; unsupported
+native routes refuse before credentials/IPC. Actual SQL bootstrap/read/owner/revocation
+is verified, but BrowserSession composition and mounted Home are not yet claimed.
+
+The reference balance-notification audit confirms a 500 ms settling window,
+earliest-before/latest-after consolidation per account, own-action and active-budget
+filtering, no toast for net-zero effects, and a 4-second medium toast. Preserve this
+behavior using committed RPC receipts and captured budget/currency, with scope
+cleanup and replay deduplication. Later receipt/bank sources retain phases 10/09 (receipts/banking);
+do not restore row-bearing realtime payloads or untranslated fallback names.
+
+Continue sequential runtime/test edits and verification; await actual exits,
+bind coverage immediately, preserve failures and retire committed one-shot scripts.
+No hosted credentials were used. GCP and deferred desktop validation remain
+nonblocking; no whole mixed-platform or release acceptance row advances.
+
+## Home read verified; continue scoped dashboard ownership (2026-11-14)
+
+Based on **e425e768**, branch **feature/schedule-timing**. **Active phase is 06.5**.
+Versions **0.0.135 / 0167 / 0164**, backup content version 3 unchanged. The
+[Home read evidence](evidence/06.5-home-read.md) records 3,302 units/271 files,
+296 pure files at all-four-metric 100%, 41 SQL cases/two files, 89 components,
+seventeen static/build tasks and twenty mutation smoke cases. The prior 1,599
+platform integrations are carried explicitly, not rerun. D1610/D1611 are resolved with
+their original failures and sources preserved. D1605/D1437 and unrelated findings
+remain open; next unused ID **D1612**.
+
+**Exact next action:** add `home-dashboard.read` through the existing operation
+catalog, scoped DataAdapter and hosted RPC destination; keep deferred native paths
+explicit. Add one instance/user lifetime owner with loading, ready, denied/error,
+bounded manual retry, abort/deduplication and stale-response rejection. Reuse
+bootstrap budgets and begin independent Home reads concurrently. Then mount the
+retained Home cards/SASS, saved budget destination settings and explicit disabled
+later-feature cards. Audit device-preference export/restore before adding the saved
+destination. Preserve balance-change notifications using own committed financial
+receipts, captured budget/currency and disposal; finish retained personal settings.
+Frontend version advancement, English/Spanish translations, meaningful unit/
+integration/component/SQL/browser coverage and responsive visual comparisons remain
+required. Continue directly through website/PWA dependencies.
+
+The core/SQL read alone is complete in this dependency; no new mounted Home or
+platform read capability is claimed. Current session and membership precede input
+validation. Recent rows use current budget access (including view), while themes
+and icons use personal ownership. Each recent window filters before limiting;
+ordering is update time then ID descending. Null merchant labels are translated
+by later presentation. No new tables, quota, money calculation or archive format.
+Read-only reference source hashes remain private; reference documentation/history
+was not copied. Default tests used no hosted credentials.
+
+Keep runtime/test edits and verification graphs sequential, await actual exits,
+bind sources immediately after coverage, retain failures and retire committed
+one-shot scripts. Existing mixed-platform/hosted/release evidence stays separate;
+GCP and deferred desktop validation are not website/PWA blockers.
+
+## Active 06.5: Home and shared settings (2026-11-14)
+
+Based on **9676fb01**, branch **feature/schedule-timing**. Versions remain
+**0.0.135 / 0166 / 0164**, backup content version 3. The
+[A116 audit and local 06.4 transition review](evidence/06.4-history-creation-audit.md)
+pass 164 SQL cases/four files. Source-bound prior unit/platform/component/smoke
+evidence is carried explicitly; no new runtime, UI or test source changed here.
+D1609 is resolved with original findings preserved. D1605/D1437 and unrelated
+findings remain open; next unused ID **D1610**.
+
+**Exact next action:** audit the approved reference Home dashboard and personal
+settings against current `SessionHome` and shared preferences. Discover actual
+callers/contracts and retained regression IDs before implementing. Port retained
+layout/SASS/behavior, including balance-change notifications; derive aggregates
+with shared pure functions and start independent authorized reads concurrently.
+Scope lifetime, cache, subscriptions and stale responses to instance/user/budget.
+Keep later-feature placeholders honest and disabled where specified. Advance the
+frontend version for shipped UI, translate English/Spanish as implemented, and
+verify pure coverage, component/integration/SQL/browser behavior, responsive visuals
+and mutation smoke. Continue directly through the website/PWA dependencies.
+
+A116 creates resolved/deleted History for a known schedule position. It shares the
+reference repository operation used by Resolve Event/Delete Event; its adapter
+wrapper adds no separate mounted creation screen. Existing resolution/skip SQL,
+durable ownership and Planner actions preserve that operation with server-derived
+financial values. T0305's complete-parent refetch, transfer guard and payment
+archival map to actual current tests. A078 grouped fields/recovery and the other
+06.4 mapped local requirements are verified. Receipt/import/matching lifecycle
+extensions retain phases 10/09 (receipts/banking); D1437 is not a new manual bulk product requirement.
+
+No whole mixed-platform acceptance row advances. Existing hosted deployment,
+physical/device and native/release evidence stays separate; GCP/desktop do not block
+website/PWA implementation. Continue sequential runtime edits and verification,
+await actual exits, retain failed receipts, bind exact sources and retire committed
+one-shot scripts. Default local tests must not load hosted credentials.
+
+## Grouped planning ownership verified; continue manual History audit (2026-11-14)
+
+Based on **3dc24984**, branch **feature/schedule-timing**. Phase 06.4 remains In
+progress; versions **0.0.135 / 0166 / 0164**, backup content version 3 unchanged.
+[Executed evidence](evidence/06.4-occurrence-batch-ownership.md) covers 3,283 units,
+295 pure files/all four metrics 100%, 1,599 platform integrations, 114 SQL cases,
+89 components, seventeen static/build tasks and twenty mutation smoke cases.
+No failed run or new defect is recorded in this increment. D1605/D1437 remain
+open; next unused ID is **D1609**.
+
+**Exact next action:** finish A116's approved-reference route/schema/repository and
+consumer audit, then map its precise assertions to existing resolution/skip writes.
+Initial read-only inspection shows POST History creates resolved/deleted entries
+from an identified schedule position; do not assume it defines an independent
+free-form History editor. Check retained tests, actual callers, balances, archived
+payments and complete parent reads. Implement any demonstrated gap through existing
+authoritative financial helpers and durable ownership. Correct inaccurate mapping
+claims explicitly, preserving their original findings and source bindings.
+Finish the remaining 06.4 requirements before proceeding directly to 06.5 Home and
+shared settings, then the website/PWA dependencies. GCP/desktop remain nonblocking.
+
+The batch command now traverses the existing scoped adapter, occurrence journal,
+financial collection, optimistic presentation and committed receipt reconciliation.
+Original context stays local and immutable through uncertainty; only strict public
+commands reach SQL. Same-budget writes serialize. Changed originals suppress all
+drafts. Exact lost-reply retry succeeds even after a later edit, without reverting
+the newer complete read or repeating financial effects. Version-1 journal keys and
+earlier command families remain compatible. Deferred native paths refuse before
+credentials or IPC. No new mounted bulk control or frontend version change is claimed.
+
+All runtime edits and verification graphs were sequential, with actual process
+exits observed. Coverage is bound immediately to exact pure-source hashes. Retire
+bound one-shot scripts after commit, retain process-scoped sleep guards, discover
+exact test paths and keep default tests free of hosted credentials. Real hosted
+deployment and packaged native validation remain separate evidence.
+
+## Grouped planning SQL verified; continue durable ownership (2026-11-14)
+
+Based on **44e19aa8**, branch **feature/schedule-timing**. Phase 06.4 remains In
+progress; versions **0.0.135 / 0166 / 0164**, backup content version 3 unchanged.
+[Executed evidence](evidence/06.4-occurrence-batch-sql.md) covers 121 SQL cases/three
+files, 89 components, seventeen static/build tasks and twenty mutation smoke cases.
+Pure-source hashes exactly match the prior 3,268-unit/295-file four-metric 100%
+proof; prior platform integrations are carried forward, not rerun. D1607/D1608
+close with original failures retained. D1605/D1437 stay open; next unused ID **D1609**.
+
+**Exact next action:** add `occurrence.batchUpdate` and its pinned original intent
+to the existing occurrence-write union, state, journal, collection owner and scoped
+adapter dispatch. Call `public.fn_occurrence_batch` through the platform boundary.
+Retain the original request/baseline through uncertainty and reload, serialize
+same-budget complete-revision writes, suppress drafts after original-state changes,
+validate complete committed intent before acknowledgment and reload authoritative
+state. Exercise lost replies, recreated owners, permission loss, malformed replies,
+rollback and independent real SQL readback. Preserve existing Planner behavior.
+Then close A078's exact mappings, implement A116 manual History, finish 06.4 and
+continue 06.5 and the website/PWA track. No new bulk UI has been claimed.
+
+Shared migration 0166 preserves the old move validator/fingerprint envelope and
+routes both public commands through the private grouped engine. Batch validation
+reuses single-occurrence primitives and permits only explicit planning fields.
+Current actor/budget locks and permission rechecks precede replay/writes; parent
+versions advance once and all patches/revision/events/receipt commit together.
+Tests verify legacy SQL-body receipt replay, whole-group rollback, exact balances,
+payments, History and untouched rows, both SQL isolation levels, private grants,
+local recovery prerequisites and operational bounds. The legacy test swaps only
+fixture routine bodies inside a rollback transaction; it is not a production
+migration or a replacement for the verified-backup upgrade workflow.
+
+Keep current unit evidence scoped accurately: no handwritten pure source changed
+in this SQL increment. Default local tests use no hosted credentials. Actual hosted
+deployment and packaged native proof remain separate; GCP/desktop are nonblocking.
+Run edits/graphs sequentially, await actual exit, bind exact sources, discover paths
+before selecting tests and retire bound one-shot scripts. Sleep guards remain
+limited to individual verification commands; no deadlines were increased.
+
+## Grouped original intent verified; continue atomic SQL (2026-11-14)
+
+Based on **1a05ee18**, branch **feature/schedule-timing**. Phase 06.4 remains In
+progress, versions **0.0.135 / 0165 / 0164**, backup content version 3 unchanged.
+[Executed evidence](evidence/06.4-occurrence-batch-intent.md): 3,268 units, 295 pure
+files/all four metrics 100%, 1,576 platform integrations, 50 existing Planner SQL
+cases, 89 components, seventeen static/build tasks and twenty mutation smoke cases.
+D1606 closes; D1605/D1437 and unrelated defects remain open. Next unused ID **D1607**.
+
+**Exact next action:** add shared migration 0166 for `occurrence.batchUpdate`.
+Reuse the current grouped Planner transaction engine and single-occurrence patch
+validation; preserve existing `occurrence.move` validation and normalized original
+fingerprints so receipts written before the migration replay unchanged. Validate
+only amount/rank/pay-on/paid-date actions, require current authority under locks,
+pin complete scope and original target versions, update each parent once, preserve
+unspecified overrides and actual financial rows, and return one atomic receipt.
+Verify pre-migration replay, rollback, hostile input, independent committed readback,
+current permissions and concurrency under both isolation levels. Then register
+batch intents in the existing occurrence owner, journal, state and adapter; test
+lost replies/recreated-owner recovery. Do not mark A078 complete before those gates.
+Continue A116 manual History, finish 06.4, proceed through 06.5 and website/PWA work.
+
+`occurrence-group-original.ts` now owns common original membership and untouched
+row protection; Planner keeps its public shape and strict same-day policy. Batch
+intent validates full authorized reads and stores only affected originals. Baseline
+never enters the RPC. Current code adds no new SQL endpoint or mounted batch action.
+Keep deferred native/hosted evidence explicit; GCP/desktop remain nonblocking.
+
+Run runtime edits and verification graphs sequentially, await actual process exit,
+bind pure coverage immediately, discover exact filenames before reads and retire
+bound one-shot scripts after commit. A temporary process-scoped system-sleep guard
+avoids the observed host sleep interruptions without weakening test deadlines.
+
+## Grouped occurrence contract verified; continue original intent and atomic write (2026-11-14)
+
+Based on **b08c5f08**, branch **feature/schedule-timing**. Phase 06.4 remains In
+progress; frontend/shared/hosted versions remain **0.0.135 / 0165 / 0164**, backup
+content version 3 unchanged. The [core dependency](evidence/06.4-occurrence-batch-contract.md)
+passes 3,229 units, 293 pure files/all four metrics 100%, 1,576 platform integrations,
+89 components, seventeen static/build tasks and twenty mutation smoke cases.
+D1604 closes with the original sparse-patch coverage failure preserved; next unused
+ID **D1606**. D1605 retains the unexplained bootstrap timeout; D1437 and unrelated
+defects remain open.
+
+**Exact next action:** implement pinned original intent for `occurrence.batchUpdate`,
+using complete budget reads and existing override comparison. Match stable IDs,
+creation/update timestamps, unchanged parent definitions and every omitted field.
+Then implement the atomic SQL group through the existing occurrence mutation
+invariants, retaining `occurrence.move`'s strict Planner contract and old request
+fingerprints/replays. Add the new family to the shared durable occurrence owner,
+journal and adapter dispatch; verify whole-group rollback, permissions, concurrent
+conflicts, lost-reply retry and independent committed financial readback. Amount
+and date overrides must not rewrite actual payments, balances or frozen History.
+
+The approved reference audit establishes grouped amount/rank without a required
+pay-on date and explicit mixed pay-on/paid dates. Its optimistic group is one atomic
+write; existing single writes do not prove that behavior. The core schema uses
+explicit set/inherit actions so omitted overrides are preserved. This checkpoint
+adds no SQL endpoint, transport or consumer; receipt correlation alone does not
+prove original-row preservation. Do not mark A078 complete yet. Next implement
+A116 manual History, finish 06.4, proceed to 06.5 and continue website/PWA work.
+GCP and deferred desktop are nonblocking; hosted/publication evidence stays explicit.
+
+Keep runtime edits and verification graphs sequential, await actual process exit,
+bind coverage immediately, discover exact filenames before reads/test selection,
+and retire bound one-shot scripts after commit. This checkpoint is a continuation.
+
+## Mounted disposal and retained recovery verified; continue grouped changes (2026-11-13)
+
+Based on **2631c6c0**, branch **feature/schedule-timing**. Phase 06.4 remains In
+progress. Versions **0.0.135 / 0165 / 0164**, backup content version 3 unchanged.
+The [mounted disposal/recovery slice](evidence/06.4-budget-disposal-ui.md) verifies
+3,172 units, 292 pure files/all four metrics 100%, 1,576 platform integrations,
+127 SQL cases/seven files, 52 distinct browser cases/four files, 89 components,
+seventeen static/build tasks and twenty mutation smoke cases across the recorded
+runs. D1599–D1603 are resolved with original findings and failures retained.
+D1437 and unrelated findings remain open; the next unused ID is **D1604**.
+
+**Exact next action:** inspect the approved reference's A078 grouped occurrence
+consumer and implement the necessary atomic amount/rank and explicit pay-on/paid-date
+behavior. Existing `occurrence.move` changes only pay-on date/rank; single-target
+updates do not establish grouped atomicity. Preserve original request ownership,
+reviewed versions, stable schedule/position identities, actual payments, balances,
+History and independent committed readback. Then implement A116 manual History
+creation from its retained contract, finish remaining 06.4 requirements and proceed
+to 06.5 and the continuous website/PWA track. Matching bulk Resolve remains in 09.4.
+
+Populated disposal now has mounted English/Spanish confirmation, current four-part
+blocker policy and original uncertain retry. Deleted budgets remain discoverable
+with pagination even when the live list is empty. Retained management skips live
+keys and creation journals. The final browser run proves full encrypted archive,
+exact balance and image-byte restoration after public deletion, destroying the
+source database and browser profile, and using only the recovery set/passphrase.
+Auth, Storage and scheduling remain isolated service peers around production
+handlers and disposable SQL. This is not a fresh real hosted deployment or native
+packaged proof. Keep those boundaries explicit; do not silently drop release gates.
+GCP and deferred desktop remain nonblocking. Remote/public/production actions stay
+developer-controlled. The local-only hosted-validation handoff was inspected; no
+credentials were retrieved and no hosted resource was changed in this slice.
+
+Maintain sequential runtime/test edits and graphs, await actual process exit,
+build exports before adapter SQL, bind pure-source coverage immediately and retire
+bound one-shot scripts after commit. Discover filenames before reading or selecting
+tests. The first SQL run executed five files/118 cases; its nonexistent baseline
+filter did not execute a sixth suite. The separate baseline/adapter run passed nine
+cases/two files, completing the stated 127. Browser totals combine 32 existing
+form/toolbar passes in the initial failed run and twenty final disposal/recovery
+passes; do not report a single passing 52-case invocation. The intermediate ten-case
+corrected run overlaps the final disposal cases. This checkpoint is a continuation.
+
+## Public disposal verified; mount confirmation and retained recovery (2026-11-13)
+
+Based on **7eb84e1**, branch **feature/schedule-timing**. Phase 06.4 remains In
+progress. Versions **0.0.134 / 0163 / 0164**, backup content version 3 unchanged.
+The [reviewed public transaction](evidence/06.4-budget-disposal-write.md) passes
+**3,172 units**, **292 pure files/all four metrics 100%**, **1,573 platform
+integrations**, **200 distinct SQL cases/nine files**, **89 components**, **seventeen
+static/build tasks** and **twenty mutation smoke cases** across the recorded runs.
+D1591/D1596/D1597 are resolved and D1598 is dismissed with original findings and
+failed logs/sources/traces preserved. D1437 and unrelated findings remain open; next unused ID is **D1599**.
+
+**Exact next action:** mount the populated-budget confirmation and retained-backup
+recovery entry with complete English/Spanish copy and a frontend version advance.
+Reuse `budget.delete`, the existing budget collection/journal and original uncertain
+request retry. Obtain `readBudgetDeletionImpact`; submit its root version plus
+`review: { scopeRevision, resourceToken }`. Refresh stale reviews without silently
+rebasing destructive intent. Show retained-backup protection and exact affected
+counts. Explain persistent unsupported-file/external-work blockers truthfully;
+consider a correlated blocker read so a valid unchanged review does not lead to an
+endless dependency-conflict retry. Do not relax transaction guards.
+
+Use `listRetainedBudgets` for scoped paginated discovery after live budgets vanish.
+Adapt backup management's retained mode to skip live recovery-key reads while
+preserving exact download holds, retirement, byte authorization and session fencing.
+Prove mounted rollback/error/uncertain retry, full archive/image recovery in a fresh
+context and applicable hosted boundaries. SQL metadata/permission tests are not
+complete byte recovery or real hosted HTTP evidence. Existing image cleanup owns
+images; unsupported document/encrypted-key files and unknown/uncertain external
+work stay protected. Preserve this explicit remaining capability scope.
+
+Then complete A078 grouped amount/paid-date fields and A116 manual History, followed
+by 06.5 and the remaining website/PWA track. Matching bulk Resolve remains in 09.4.
+GCP and deferred desktop validation remain nonblocking. Remote/public/production
+actions remain developer-controlled. This checkpoint is a continuation point.
+
+Current SQL evidence is combined: original budget commands 34, image lifecycle 44
+and baseline 8; corrected direct disposal 38; latest retained recovery 26, backup
+jobs 17, scheduler 17 and object cleanup 15; final real-adapter suite 1. That is
+200 distinct cases/nine files, not one all-passing 200-case invocation. Preserve the
+three failed custom-setting cases and one invalid expired-lease fixture; both exact
+traces precede mutation. Keep edits/graphs sequential, await actual completion,
+build changed exports before adapter SQL, bind coverage immediately and retire
+one-shot scripts after their bound commit. Discover filenames before reads.
+
+## Resource review verified; continue disposal transaction (2026-11-13)
+
+Based on **8806fcd**, branch **feature/schedule-timing**. Phase 06.4 remains In
+progress. Versions **0.0.134 / 0162 / 0161**, backup content version 3 unchanged.
+The [resource review dependency](evidence/06.4-budget-disposal-review.md) passes
+**3,171 units**, **292 pure files/all four metrics 100%**, **1,573 platform
+integrations**, **56 SQL cases/six files**, **89 components**, **seventeen static/
+build tasks** and **twenty mutation smoke cases**. No new defect is observed;
+D1591/D1437 remain open and next unused ID is **D1596**.
+
+**Exact next action:** extend existing `budget.delete` with an optional strict
+review containing budget scope revision and the new `resourceToken`. Preserve the
+legacy empty-only path and exact original request replay. Recheck current sole
+ownership, root version, financial revision and independent resources under the
+established identity/parent/resource locks before any disposal writes. The new
+fingerprint alone does not authorize deletion. Audit hosted-only operational state
+and preserve publication, download, retirement and unfinished-generation cleanup.
+
+Call private `fn_record_budget_disposal` within that same transaction; remove
+receipt postings before the parent (D1591). Cancel/fence supported jobs using the
+existing settlement semantics, disable schedules, clean notifications and enqueue
+orphan images while honoring backup/download pins. Preserve encrypted generations,
+snapshot recovery material, byte identities, personal credentials and unrelated
+budgets. Unknown or uncertain external work must fail closed. The current shared
+fingerprint excludes routine heartbeat timing and personal inbox read/action state;
+it includes notification membership, delivery state and linked jobs even outside
+budget scope. Do not silently cancel unrelated personal jobs.
+
+Then mount complete English/Spanish confirmation and retained-recovery entry with
+a frontend version advance. Retained backup management must skip live recovery-key
+reads. Prove full public disposal rollback/replay, archive/image recovery and
+applicable hosted boundaries. Finish A078 grouped amount/paid-date fields and A116
+manual History, then continue 06.5 and the website/PWA track. Matching bulk Resolve
+remains in 09.4. GCP/deferred desktop are nonblocking; remote/public/production
+actions remain developer-controlled.
+
+Keep runtime/test changes and graphs sequential; await actual exit, build changed
+exports before real-adapter SQL, classify every migration, bind coverage immediately,
+retain failures, discover filenames before reads and retire bound one-shot scripts.
+Latest job settlement is replaced in shared 0042 and hosted 0114; current public
+job cancellation is in 0107. Preserve its rule that a published backup completes
+rather than becoming cancelled, including queued/retry-wait publication recovery.
+Shared disposal cannot depend unconditionally on hosted-only snapshot routines.
+This checkpoint is a continuation point, not a pause.
+
+## Retained recovery verified; implement disposal transaction (2026-11-13)
+
+This dependency is based on **e7a3ad6**, branch **feature/schedule-timing**.
+Continuous website/PWA implementation remains in Phase 06.4. Versions are
+**0.0.134 / 0160 / 0161**, backup content version 3 unchanged. The
+[retained recovery dependency](evidence/06.4-retained-budget-recovery.md) passes
+**3,170 units**, **292 pure files/all four metrics at 100%**, **1,573 platform
+integrations**, **112 distinct SQL cases/eight files**, **89 components**,
+**seventeen static/build tasks** and **twenty mutation smoke cases** across the
+recorded runs. D1594/D1595 close with failed sources/logs and exact guard trace
+preserved. D1591/D1437 remain open; next unused ID is **D1596**.
+
+**Exact next action:** implement the reviewed populated-disposal transaction.
+Extend the current review/command contract with an authoritative fingerprint or
+revision for independently changing files, backup generations/pins, jobs/schedules
+and relevant operational resources. Root version and budget revision alone do not
+pin that state. Recheck current sole ownership and every reviewed dependency under
+the established identity/parent/resource locks, preserve exact original replay and
+rollback, and keep the legacy empty-only path protected until the new path passes.
+
+Call the new private `fn_record_budget_disposal` in that same transaction before
+removing the parent. Its authority record must roll back on any failure. Delete
+receipt postings before the parent (D1591), cancel/fence supported jobs using the
+existing settlement semantics, disable schedules, clean notifications, and queue
+orphan image cleanup transactionally while honoring backup and active-download
+pins. Preserve complete encrypted generations, snapshot recovery material, byte
+identities, personal credentials and unrelated budgets. Unsupported/uncertain
+external work stays protected. Do not weaken financial or backup guards.
+
+Recovery listing and byte authorization now accept only a current live owner or
+the recorded deleting owner when the live parent is absent. A historical creator
+cannot recover by provenance. New backup creation still requires a live budget.
+`listRetainedBudgets` is available at the platform boundary; it still needs its
+mounted entry and session/realtime lifecycle. The existing backup management UI
+reads live recovery keys, so adapt its retained mode deliberately rather than
+letting that read prevent discovery/download after deletion.
+
+Then mount complete English/Spanish disposal and retained-recovery flows with a
+frontend version advance, prove full SQL/resource rollback and archive/image
+recovery plus applicable hosted boundaries, and complete A078 grouped amount/
+paid-date fields and A116 manual History. Matching bulk Resolve stays in 09.4.
+Continue 06.5 and the remaining website/PWA dependencies. GCP and deferred desktop
+validation remain nonblocking. Remote/public/production actions remain developer-controlled.
+
+Use exact latest function definitions (download retirement protection is in 0062,
+not its earlier 0061 version). Keep runtime/test edits and graphs sequential, await
+actual process exit, build changed package exports before real-adapter SQL, classify
+new migrations, bind coverage immediately, preserve failures and retire bound
+one-shot scripts after commit. Discover filenames before reads and use fail-fast
+commands. The initial 110-case SQL run had two fixture/count failures; six unchanged
+files passed 86 cases, and the corrected two-file run passes 26, totaling 112
+unique cases. Do not describe that as one entirely successful 112-case invocation.
+
+## Whole-budget review verified; continue retained recovery (2026-11-13)
+
+This dependency is based on **ef83dab**, branch **feature/schedule-timing**.
+Continuous website/PWA work remains in Phase 06.4. Versions are
+**0.0.134 / 0159 / 0155**, with unchanged backup content version 3. The new
+[review read](evidence/06.4-budget-deletion-read.md) passes **3,148 units**,
+**291 pure files/all four metrics at 100%**, **1,562 platform integrations**,
+**65 SQL cases/five files**, **89 components**, **seventeen static/build tasks**
+and **twenty mutation smoke cases**. D1592/D1593 are resolved with original logs;
+D1591/D1437 remain open. Next unused ID is **D1594**.
+
+**Exact next action:** implement retained-backup recovery authority and discovery
+as the prerequisite to enabling populated disposal. Use a private durable record
+of the deleting sole owner with current identity/membership checks. Preserve
+existing encrypted generations, snapshot recovery material, pins and held downloads.
+Update the specific read/download/byte authorization paths; backup creation must
+continue requiring a live budget. Do not fall back to a past generation creator.
+Expose retained recovery after the live budget disappears. Inspect each latest
+function definition before replacing it, including later backup format revisions.
+
+Then complete reviewed disposal with transactional root/revision/resource checks,
+exact request replay, ordered receipt-posting removal before the parent (D1591),
+job cancellation/fencing and schedule disablement, notification cleanup, durable
+image cleanup that honors retained pins, and unrelated personal-resource protection.
+The current empty-only command is unchanged. Current review counts are descriptive;
+independently changing resources need an authoritative reviewed token/recheck before
+writes. Preserve unsupported/uncertain external work and never weaken financial
+or backup guards to force deletion.
+
+Mount complete English/Spanish review and retained-recovery flows with a frontend
+version advance, test actual SQL/adapters/recovery and appropriate service boundaries,
+then finish A078 grouped amount/paid-date fields and A116 manual History. Matching
+bulk Resolve stays in 09.4. Continue 06.5 and subsequent website/PWA dependencies.
+GCP/deferred desktop remain nonblocking. Local commits are authorized; remote,
+public hosting and production actions remain developer-controlled.
+
+Build changed package exports before real-adapter SQL, classify new migrations,
+keep runtime/test edits and verification graphs sequential, await actual process
+exit, bind coverage immediately and retire one-shot record/bind/commit scripts after
+their commit. Discover filenames before reading and use fail-fast dependent commands.
+
+## Retained recovery confirmed; implement disposal review (2026-11-13)
+
+Preparation is based on **bb2db50** on **feature/schedule-timing**. Continuous
+website/PWA work remains active in Phase 06.4. Versions are unchanged at
+**0.0.134 / 0158 / 0155**. The latest executed runtime gates remain the
+[independent requests](evidence/06.4-flow-independent-writes.md); the new
+[disposal audit](evidence/06.4-budget-disposal-audit.md) is preparation only.
+D1591 is open; next unused ID is **D1592**. D1437 remains open.
+
+**Confirmed product choice:** deleting the live budget must keep its existing
+encrypted backups available for recovery. Preserve generations, required images,
+encrypted identities, pins and download protections. Recovery authority stays with
+the deleting sole owner and current identity/membership; former members and past
+creators must not regain access. Provide an accessible recovery entry point after
+the live budget disappears. This choice is recorded in the product contract.
+
+**Exact next action:** implement the authorized disposal review read: shared pure
+request/result schemas, stable SQL with current owner/count/version/revision and
+financial/file/job/backup counts, platform dispatch and scope-safe publication.
+Keep the current empty-only mutation guard until the reviewed populated protocol
+is verified. Continue into the audited transactional/resource/recovery dependencies
+without stopping after the read's checkpoint.
+
+The current catalog has 206 foreign keys, 119 scope-related columns and 96 triggers.
+Basic financial cascades work. Linked receipt/banking rows fail when flow removal
+sets `receipt_postings.flow_id` null and `fn_mark_financial_currency` tries locking
+the already deleted budget. D1591's ordered prototype deletes the target budget's
+receipt postings before the budget and both synthetic fixtures then cascade with
+immediate constraints satisfied. No schema/production guard was changed. Implement
+and test this order with exact authorization, rollback and unrelated-scope proof;
+do not weaken financial invariants or count the raw probe as public-feature evidence.
+
+Most live rows cascade; files, backup generations/pins, jobs/schedules, notifications
+and operation history need explicit handling. Existing backup reads/byte grants
+require live ownership, so retaining rows alone is insufficient. Add durable
+retained-recovery authority and discovery, preserve existing download/retirement
+protections, queue image cleanup transactionally while honoring pins, cancel/fence
+supported jobs with existing helpers, disable schedules and protect unknown or
+uncertain external work. Preserve unrelated personal credentials and budgets.
+
+Then mount the review/recovery UI with full localization and version advancement,
+verify SQL/client/backup recovery and applicable hosted boundaries, and finish
+A078 grouped fields/A116 manual History. Matching bulk Resolve remains in 09.4.
+Finish 06.4, then 06.5 and subsequent website/PWA dependencies. GCP and deferred
+desktop validation remain nonblocking. Use fail-fast dependent commands, discover
+filenames before reads, keep runtime/test edits and graphs sequential, preserve
+failed receipts and retire bound one-shot scripts after commit. Remote actions,
+public hosting and production remain developer-controlled.
+
+## Independent requests verified; continue populated-budget disposal (2026-11-13)
+
+This dependency is based on **0eb6fa4** on **feature/schedule-timing**. Continuous
+website/PWA implementation remains active in Phase 06.4. Versions stay
+**0.0.134 / 0158 / 0155**. See [executed evidence](evidence/06.4-flow-independent-writes.md)
+for eight passing SQL cases and eight final static/build tasks. Production source
+is unchanged; prior coverage, platform, component and smoke results are explicitly
+carried forward with exact source/artifact hashes. D1588–D1590 are resolved; next
+unused defect is **D1591**. D1437 stays open. No whole acceptance row advances.
+
+**Exact next action:** inspect the existing budget command, deletion UI/owner,
+retained disposal behavior and all database/external-resource dependencies, then
+implement reviewed populated-budget disposal for T0111 case 14. Current
+`budget.delete` deliberately refuses content/jobs and only deletes empty budgets.
+Preserve that guard until a complete replacement protocol exists. Retain sole-owner
+requirements, current authorization, version/revision review, exact retry, protected
+jobs, images and other external resources; prove dependent-row removal and
+unrelated-budget preservation with actual SQL and client lifecycle evidence.
+Do not turn inaccessible readback into a cascade pass.
+
+T0088 cases 5–7 now have exact independent-request SQL evidence. Valid account and
+category updates both complete, with exact receipt/readback and financial state.
+Read-only requests may initially lose their Repeatable Read snapshot at the shared
+identity guard, but a fresh attempt must be denied with no financial effects.
+Concurrent reviewed deletions intentionally conflict on the budget revision; a new
+impact review/new request completes the second deletion. Each emits a tombstone
+and budget invalidation. Existing complete ordering and empty/invalid movement
+preparation retain their guards. No atomic batch or mounted bulk editor is claimed.
+
+After populated disposal, finish A078 grouped amount/paid-date changes and A116
+manual History from actual consumers. The existing `occurrence.move` only changes
+pay-on date/rank. A063 matched-transaction bulk Resolve stays in 09.4; keep D1437
+open until its supported consumer and exact financial/permission behavior are
+verified. Finish remaining 06.4, then 06.5 and subsequent website/PWA dependencies.
+GCP and deferred desktop validation remain nonblocking. Keep runtime/test edits,
+graphs and generated readers sequential, use fail-fast dependent commands, preserve
+failed evidence and retire one-shot scripts after commit. Commits/checkpoints are
+continuation points. Remote actions, public hosting and production stay developer-controlled.
+
+## Narrow flow-reference reads verified; continue independent writes (2026-11-13)
+
+This dependency is based on **a547420** on **feature/schedule-timing**. Continuous
+website/PWA implementation remains active in Phase 06.4. Versions remain
+**0.0.134 / 0158 / 0155**. See [executed evidence](evidence/06.4-flow-reference-read.md)
+for strict A091/A092 selection, complete validation, scope lifecycle and actual
+SQL readback. All **3,131 units**, **290 pure files at per-file four-metric 100%**,
+**1,551 integrations**, **39 SQL cases**, **89 components**, **seventeen static/build
+tasks** and **twenty smoke cases** pass. No whole acceptance row advances.
+D1586 corrects the populated-budget deletion mapping. D1587 corrects the final
+binding task count to fifteen; next unused ID is **D1588**.
+D1437 remains open.
+
+**Exact next action:** complete T0088's independent concurrent flow account/category
+updates and individual deletions against actual SQL. Require every setup row and
+expected result, independent final references, complete preserved financial state
+and exact replay. These requests are not one atomic batch. Current `flow.delete`
+pins the whole budget revision, so concurrent reviewed deletions may conflict;
+retain that guard and explicitly verify fresh-review continuation rather than
+silently rebasing a submitted request. Existing complete flow/category ordering
+and invalid/empty movement preparation keep their established contracts.
+
+The current `budget.delete` only deletes empty budgets. Populated deletion and
+complete disposal remain implementation work, including external resources/jobs,
+co-owner/version checks, dependent rows and unrelated-budget preservation. Do not
+relax that guard or count T0111 case 14 as covered by inaccessible readback. Inspect
+existing disposal protocols before designing the remaining command.
+
+Then complete A078 grouped amount/paid-date changes after inspecting actual
+batch-upsert consumers and A116 manual History after its retained contract. The
+existing `occurrence.move` only sets pay-on date/rank. A063 accepts matched
+transactions and remains owned by 09.4; an absent endpoint tolerated by T0088 does
+not establish a new manual-batch product. Keep D1437 open until exact supported
+consumer/financial/permission outcomes are established.
+
+Continue remaining 06.4 requirements, then 06.5 and subsequent website/PWA work.
+GCP and deferred desktop validation remain nonblocking. Keep runtime/test edits,
+graphs and generated-output readers sequential; retire bound one-shot scripts
+after commit. Checkpoints and commits are continuation points. Remote actions,
+public hosting and production remain developer-controlled.
+
+## Exact bulk mapping audited; continue narrow reads and grouped fields (2026-11-13)
+
+Implementation is based on **ceb89c8** on **feature/schedule-timing**. Continuous
+website/PWA work remains active in Phase 06.4. Versions remain
+**0.0.134 / 0158 / 0155**. Account ownership is committed at **ceb89c8**, original
+intent at **08ad93a**, and atomic SQL at **0c71af9**. The latest runtime gates are
+recorded in the [owner evidence](evidence/06.4-flow-account-replacement-owner.md);
+this [25-case mapping](evidence/06.4-bulk-behavior-mapping.md) adds no runtime claim.
+Next unused defect remains **D1586**; D1437 remains open.
+
+**Exact next action:** record the verified documentation audit, then complete
+A091/A092's narrow authorized flow-reference reads. The retained account query
+matches only the base primary account; category selection matches only the base
+category. Reuse `flow.list`/complete collection validation, preserve complete
+parents and order, and distinguish empty results from denied access. Keep filters
+behind the platform boundary with shared pure selection and verify both adapter
+contracts, actual SQL readback, malformed/foreign input and scope disposal. Inspect
+current read orchestration before choosing an implementation; do not add a second
+financial data owner or an unnecessary application server.
+
+Map T0088's individual concurrent update/delete requests and T0111's cascade to
+exact current readback, requiring all synthetic setup and intended outcomes. They
+are independent requests, not one atomic batch; earlier sequential shorthand was
+imprecise. Existing flow/category ordering already requires complete reviewed
+membership, while empty/invalid movement preparation is a no-op. Preserve those
+established guards rather than relaxing the RPC to accept incomplete legacy input.
+
+Then implement A078's missing grouped amount and paid-date behavior after inspecting
+its actual batch-upsert consumers. `occurrence.move` only sets pay-on date/rank and
+preserves unrelated paid dates; it does not cover all retained grouped fields.
+Continue A116 manual History creation after its retained contract is inspected.
+Do not mark the whole slice complete from the finished reference replacements.
+
+The real A063 route accepts matched transactions and belongs to 09.4's existing
+matching/bulk Resolve scope. T0088's tolerated absent `/flows/resolve` route does
+not establish a separate manual-batch product. Keep D1437 open, inspect the real
+consumer and require exact supported results, permission and financial rollback
+proof. B09/B10 retain their mixed-phase obligations.
+
+Continue remaining 06.4 work, then 06.5 and subsequent website/PWA dependencies.
+GCP and deferred desktop validation remain nonblocking. Keep runtime/test edits,
+graphs and generated-output readers sequential; preserve evidence and retire
+one-shot scripts after their bound commit. Checkpoints are continuation points;
+remote actions, public hosting and production remain developer-controlled.
+
+## Account replacement ownership verified; continue exact bulk mappings (2026-11-13)
+
+Implementation is based on **08ad93a** on **feature/schedule-timing**. Continuous
+website/PWA work remains active in Phase 06.4. Frontend/shared/hosted versions stay
+**0.0.134 / 0158 / 0155**. Account original preparation is committed at **08ad93a**,
+its atomic SQL at **0c71af9**, and category ownership at **41ae710**.
+
+The [ownership evidence](evidence/06.4-flow-account-replacement-owner.md) records
+**3,115 units/264 files**, **289 pure files at per-file four-metric 100%**,
+**1,538 platform integrations/132 files**, **60 actual SQL cases/two files**,
+**89 components**, **seventeen static/build tasks** and **twenty smoke cases**.
+Inventory is **1,779 handwritten files**. No new defect closes; next unused ID
+remains **D1586**. Exact source, coverage, artifact, command and local commit
+receipts are under `.local/flow-account-owner/`.
+
+**Exact next action:** record this verified ownership dependency locally, then
+finish exact T0088/T0111 mappings with the approved read-only reference. Verify
+both stored source hashes and inspect each retained scenario/route, without
+copying identifying paths or unrelated reference material. Map existing shared
+SQL/adapter/UI evidence precisely and identify genuine missing behavior before
+adding another implementation. A094/A095 now have atomic SQL, complete original
+intent, strict adapter dispatch, durable retry and complete committed reload.
+
+Keep D1437 open until the affected bulk-event success and access cases have exact
+supported results, required nonempty setup, independent financial state and
+permission/rollback assertions. Do not treat success-or-not-found or early-return
+reference checks as evidence. T0088 also includes sequential individual updates,
+deletions/reordering and banking-dependent confirmation. T0111 includes reads by
+account/category, replacements, grouped occurrence changes/moves and budget cascade.
+Banking B09/B10 remain assigned to 09.4; do not duplicate already verified owners.
+
+The account owner now retains private original postings across newer reads and
+recreation, rejects incomplete or unrelated receipts, serializes same-budget writes,
+and reloads complete state after both empty and nonempty commits. Actual SQL
+lost-reply/replay checks preserve exact account balances and unchanged archived/
+payment rows. Read failure never reclassifies a committed mutation as uncertain.
+Native transports explicitly refuse before credentials/IPC until their deferred
+capability exists. No stored field, backup format or new mounted control is added.
+
+Continue remaining manual/bulk requirements, then 06.5 and subsequent website/PWA
+dependencies. GCP and deferred desktop validation remain nonblocking. Keep runtime/
+test edits, graphs and generated-output readers sequential. Retire this dependency's
+one-shot scripts after its bound commit. Checkpoints are continuation points;
+remote operations, public hosting and production remain developer-controlled.
+
+## Original account replacement verified; continue adapter and ownership (2026-11-13)
+
+Implementation is based on **0c71af9** on **feature/schedule-timing**. Continuous
+website/PWA implementation remains active in Phase 06.4. Frontend/shared/hosted
+versions remain **0.0.134 / 0158 / 0155**. Atomic account replacement is committed
+at **0c71af9**; category ownership is **41ae710**.
+
+The [original-intent evidence](evidence/06.4-flow-account-replacement-intent.md)
+records **3,109 units/263 files**, **289 pure files at per-file four-metric 100%**,
+**1,504 platform integrations/130 files**, **94 actual SQL cases/two files**,
+**89 components**, **seventeen static/build tasks**, the **eight-task final follow-up**
+and **twenty smoke cases**. Inventory is **1,775 handwritten files**. No new defect
+is closed; next unused ID remains **D1586**. Exact source, coverage, artifact,
+command and commit receipts are under `.local/flow-account-intent/`.
+
+**Exact next action:** record this verified A094 preparation locally, then add
+`flow-account-replacement.mutate`, shared adapter dispatch through
+`fn_flow_account_replace`, and the existing scoped occurrence owner/journal.
+Use `flowAccountReplacementIntentCommand` for public input and the complete
+original matcher for receipt ownership. Wire correlation alone cannot prove the
+original parent set or net account membership. Extend the existing category bulk
+pattern and reuse the complete reload already triggered by `updatedCount`.
+
+Retain exact uncertain originals after disposal/recreation and newer reads;
+serialize same-budget writes, require fresh review after definitive conflict,
+and reload complete state after nonempty and empty commits. A reload failure must
+not turn a committed write into uncertainty. Preserve native capability refusal
+before credentials/IPC. Verify strict dispatch and actual SQL lost-reply/retry,
+current authority, exact receipt and full financial readback through the owner.
+
+Preparation now captures only affected complete parents, open overrides/payments
+and needed references, retaining closed guards inside each parent. It preserves
+explicit old/cleared transfer contexts and validates exact aggregate net account
+membership without inventing balances. The extracted posting helpers are shared
+with ordinary Save. SQL remains authoritative for hidden dependencies, final money
+bounds and current permission. No stored field or backup-format change is added.
+
+Continue exact T0088/T0111 mappings, D1437 and remaining manual/bulk requirements,
+then 06.5 and subsequent website/PWA dependencies. Banking B09/B10 remain in 09.4;
+GCP and deferred desktop checks remain nonblocking. Keep runtime/test edits,
+graphs and generated-output readers sequential. Retire this dependency's one-shot
+scripts after its bound commit. Checkpoints are continuation points; remote
+operations, public hosting and production remain developer-controlled.
+
+## Atomic account replacement verified; continue original intent and ownership (2026-11-13)
+
+Implementation is based on **41ae710** on **feature/schedule-timing**. Continuous
+website/PWA work remains active in Phase 06.4. Frontend/shared/hosted versions are
+**0.0.134 / 0158 / 0155**. Durable category replacement is committed at **41ae710**;
+its SQL dependency is **2126110**.
+
+The [account SQL evidence](evidence/06.4-flow-account-replacement-sql.md) records
+**73 new SQL cases/two files** and **285 existing regressions/nine files**,
+**3,052 units/262 files**, **287 pure files at per-file four-metric 100%**,
+**1,504 platform integrations/130 files**, **89 components**, **seventeen static/
+build tasks** and **twenty smoke cases**. Inventory is **1,771 handwritten files**.
+D1582 through D1585 close with all original failures retained. Next unused
+defect is **D1586**. Exact source, coverage, reference, artifact, command and local
+commit receipts are under `.local/flow-account-sql/`.
+
+**Exact next action:** record this verified A094 SQL/wire dependency locally,
+then prepare complete original intent for `flow.replaceAccount`. Search existing
+occurrence posting/baseline and combined Save correlation helpers before adding
+policy. Capture only the necessary complete parent and posting originals,
+including explicit overrides and live payment context, and keep them out of RPC
+input. Require exact affected parent membership, successor versions, unchanged
+parent content except authorized references/update metadata, and exact net changed
+account membership without inventing account balances. Preserve existing protected
+posting rules and valid empty batches. Basic command correlation is insufficient
+for full original-set ownership.
+
+Then add `flow-account-replacement.mutate`, shared adapter dispatch through
+`fn_flow_account_replace`, and the existing scoped occurrence owner/journal.
+Retain exact uncertain requests after disposal and newer reads, serialize affected
+same-budget writes, require fresh review after definitive conflict, and reload
+complete state after nonempty and empty commits. A reload failure must not turn a
+committed mutation into uncertainty. Respect deferred native capabilities before
+credentials/IPC and verify actual SQL round trips through the owner.
+
+The SQL already replaces both base primary/transfer references under the budget
+lock, moves only changed applied manual contributions through existing helpers,
+leaves explicit overrides, payments and frozen History intact, and rejects
+collisions or protected dependencies atomically. The old account survives with
+its opening/archived contributions. Empty results still record one positive
+revision/delivery/receipt. Both isolation levels and subsequent payment reversal
+have exact financial assertions. No stored field or backup-format change is added.
+
+Continue exact T0088/T0111 mappings, D1437 and remaining manual/bulk requirements,
+then 06.5 and subsequent website/PWA dependencies. Banking B09/B10 remain in 09.4;
+GCP and deferred desktop checks are nonblocking. Keep runtime/test edits, graphs
+and generated-output readers sequential; check disk headroom and retire this
+slice's one-shot scripts after its bound commit. Checkpoints are continuation
+points. Remote actions, public hosting and production remain developer-controlled.
+
+## Category replacement ownership verified; continue account references (2026-11-13)
+
+Implementation is based on **2126110** on **feature/schedule-timing**. Continuous
+website/PWA work remains active in Phase 06.4. Frontend/shared/hosted versions stay
+**0.0.134 / 0157 / 0155**. Atomic category replacement is committed at **2126110**;
+its original-intent preparation is **cf68396**.
+
+The [ownership evidence](evidence/06.4-flow-category-replacement-owner.md) records
+**3,027 units/261 files**, **286 pure files at per-file four-metric 100%**,
+**1,504 platform integrations/130 files**, **54 actual SQL cases/three files**,
+**89 components**, **seventeen static/build tasks** and **twenty smoke cases**.
+Inventory is **1,765 handwritten files**. D1581 closes with its original fixture
+failure preserved. Next unused defect is **D1582**. Exact source, coverage,
+artifact, command and local commit receipts are under `.local/flow-category-owner/`.
+
+**Exact next action:** record this verified ownership dependency locally, then
+implement A094 account-reference replacement. Reinspect the approved reference
+repository/route and exact T0111 cases, and search current account-delete/payment
+context helpers before adding a contract. The operation replaces both base primary
+and transfer account references, rejects the same or unavailable destination and
+preserves valid empty success. Explicit overrides and frozen History retain their
+meaning. Source-account survival makes live applied payment accounting different
+from account deletion: later reversal must return the contribution to the correct
+accounts. Reuse authoritative SQL balance/context helpers and verify exact expense,
+income and transfer balances, overrides, archived rows, rollback, permissions,
+replay and races. Do not duplicate financial rules in the client.
+
+A095 now has strict adapter dispatch, complete original correlation, durable exact
+retry and complete reload for every commit, including empty results. Canonical
+rows remain complete reads; presentation uses actual receipt parents. Read failure
+never converts a committed mutation into uncertainty. Native transports remain
+explicitly deferred before credentials/IPC. Actual SQL and controlled HTTP evidence
+remain distinct from real hosted-service and packaged native acceptance.
+
+Continue exact T0088/T0111 mappings, D1437 and remaining manual/bulk requirements,
+then 06.5 and subsequent website/PWA dependencies. Banking-dependent B09/B10 remain
+in 09.4. GCP and deferred desktop checks remain nonblocking. Preserve sequential
+runtime/test edits, graphs and generated-output readers; check disk headroom and
+retire this dependency's one-shot scripts after its bound commit. Checkpoints are
+continuation points. Remote actions, public hosting and production remain
+developer-controlled.
+
+## Atomic category replacement verified; continue dispatch and ownership (2026-11-13)
+
+Implementation is based on **cf68396** on **feature/schedule-timing**. Continuous
+website/PWA implementation remains active in Phase 06.4. Frontend/shared/hosted
+versions are **0.0.134 / 0157 / 0155**. The shared original-intent dependency is
+committed at **cf68396**; mounted History deletion is **70a0ff4**.
+
+The [transactional evidence](evidence/06.4-flow-category-replacement-sql.md)
+records **53 new SQL cases/two files** plus **279 existing SQL regressions/ten
+files**, **3,021 units/260 files**, **286 pure files at per-file four-metric 100%**,
+**1,472 platform integrations/128 files**, **89 components**, **seventeen
+static/build tasks** and **twenty mutation/recovery smoke cases**. Inventory is
+**1,761 handwritten files**. D1577 through D1580 close with all original failures
+retained. Next unused defect is **D1581**. Exact source, artifact and coverage
+bindings and command receipts are under `.local/flow-category-sql/`.
+
+**Exact next action:** record the verified SQL dependency locally, then add A095
+adapter dispatch and original request ownership for `flow.replaceCategory` through
+`fn_flow_category_replace`. Search the existing data operation registry, adapter
+receipt guards, transport policies, scoped journals and complete budget owner
+before extending them. Use the existing strict command, intent and receipt
+correlation; private originals must stay out of RPC input. Serialize affected
+same-budget writes, retain exact uncertain requests and require explicit fresh
+review after definitive conflict. A committed invalidation must reload complete
+state, including the valid empty result, without reclassifying a committed write
+as uncertain if its following read fails. Respect native paths' explicit capability
+limits before credentials or IPC. Verify both supported adapter contracts and
+actual SQL round trips. Preserve existing retained callers and presentation.
+
+The SQL already validates current writer authority before exact replay and checks
+the full reviewed revision under the budget lock. All matching base parents
+advance once, with one positive scope revision, delivery entry and durable receipt.
+Empty batches return zero without changing financial rows. Same-category requests
+and missing unused sources remain supported. Explicit occurrence overrides,
+accounts/payments, schedules/closed markers and frozen History remain unchanged.
+Late failures and oversized complete receipts roll back all rows. Both isolation
+levels cover competing requests, replay, revocation, destination rename and new
+flows; later expense, income and transfer payment reversals have exact balance
+assertions.
+
+Continue A094 with coherent live-payment account context, then exact T0088/T0111
+mappings, D1437 and remaining manual/bulk requirements. Banking-dependent B09/B10
+remain in Phase 09.4. Proceed directly to the next numbered website/PWA dependency;
+GCP and deferred desktop validation remain nonblocking. Keep runtime/test edits,
+graphs and generated-output readers sequential, preserve evidence, check disk
+headroom and retire this slice's one-shot scripts after its bound commit. Local
+checkpoints are continuation points; remote actions, public hosting and production
+remain developer-controlled.
+
+## Bulk category preparation verified; continue atomic replacement (2026-11-13)
+
+Implementation is based on **70a0ff4** on **feature/schedule-timing**. Continuous
+website/PWA implementation remains active in Phase 06.4. Frontend/shared/hosted
+versions remain **0.0.134 / 0156 / 0155**. Mounted History deletion is committed at
+**70a0ff4**.
+
+The [category preparation evidence](evidence/06.4-flow-category-replacement-intent.md)
+records **3,021 units/260 files**, **286 pure files at per-file four-metric 100%**,
+**1,472 platform integrations/128 files**, **89 components**, **seventeen
+static/build tasks** and **twenty mutation/recovery smoke cases**. Inventory is
+**1,757 handwritten files**. D1576 closes the empty-receipt draft mismatch, retaining
+the original negative control. Next unused defect is **D1577**. Exact source,
+coverage and reference bindings are under `.local/flow-category-replacement/`.
+
+**Exact next action:** record this verified shared dependency locally, then add
+A095's atomic `flow.replaceCategory` RPC. Use the existing budget lock, current
+writer authority before exact replay, strict normalized input, reviewed scope
+revision and one complete same-budget affected flow selection. Validate the
+replacement's direction/type inside the write. Preserve schedules, accounts,
+payments, explicit occurrence overrides and frozen History. Increment each affected
+parent once. Even a valid empty batch must commit one positive scope revision,
+delivery entry and durable receipt; do not weaken the existing receipt ledger.
+Retain same-category requests and a missing unused source. Independently assert
+zero financial changes, exact count, whole rollback, permission/revocation,
+replay after later data changes, overflow and races in actual disposable SQL.
+Then add adapter dispatch and original request ownership.
+
+Continue A094 afterward. Account-reference changes need coherent live-payment
+accounting so subsequent reversal cannot target the wrong account; inspect the
+existing account-delete replacement and occurrence context before choosing its
+implementation. Base and transfer references both remain required. Exact
+T0088/T0111 source hashes match the inventory; map each existing dependency and
+retain D1437 until actual bulk success replaces tolerant absent-endpoint checks.
+Banking-dependent B09/B10 remain assigned to Phase 09.4.
+
+Proceed directly through remaining manual/bulk requirements and the next numbered
+website/PWA dependency. GCP and deferred desktop validation are nonblocking.
+Keep runtime/test edits, build/test graphs and generated-output readers sequential.
+Preserve evidence, check disk headroom and retire this slice's one-shot scripts
+after its bound commit. Local checkpoints are continuation points. Remote actions,
+public hosting and production remain developer-controlled.
+
+## Mounted History deletion verified; continue bulk references (2026-11-13)
+
+Implementation is based on **6df19f8** on **feature/schedule-timing**. Continuous
+website/PWA implementation remains active in Phase 06.4. Frontend/shared/hosted
+versions are **0.0.134 / 0156 / 0155**. The prior durable owner is committed at
+**6df19f8**; public atomic deletion and closed-position recovery remain unchanged.
+
+The [mounted deletion evidence](evidence/06.4-history-deletion-ui.md) records
+**2,987 units/259 files**, **285 pure files at per-file four-metric 100%**,
+**1,472 platform integrations/128 files**, **89 components**, **seventeen
+static/build tasks**, **32 distinct deletion browser cases across recorded runs**,
+**58 existing History/Undo regressions** and **twenty mutation/recovery smoke
+cases**. Inventory is **1,755 handwritten files**. D1567 through D1575 close with
+original findings and failed runs preserved. Next unused defect is **D1576**.
+Receipts, screenshots and exact source bindings are under `.local/history-delete-ui/`.
+
+**Exact next action:** record this verified mounted slice locally, then complete
+A094/A095's standalone bulk account/category reference replacement through the
+shared command, authoritative SQL and adapter contracts. Read the existing
+account/category deletion and flow-update helpers before adding logic. Preserve
+actual payments and frozen History, reject invalid destinations in the same write
+transaction, preserve current authorization/replay and model a valid empty move
+explicitly. Account replacement includes primary and transfer references; category
+replacement preserves direction/type. Do not infer retained acceptance from an
+inherited test name or from a success-or-not-found assertion.
+
+Read-only mapping confirms the exact T0088/T0111 inventory hashes. T0088 includes
+bulk resolution, banking-dependent confirmation, sequential individual flow
+updates/deletions and reordering. T0111 includes account/category queries,
+reference replacement, grouped occurrence changes/moves and budget cascade.
+Map already verified dependencies precisely; retain D1437's absent-endpoint
+finding and require exact supported results, independent financial readback,
+permission and rollback controls. Banking-dependent B09/B10 remain with their
+assigned phase. Continue the next numbered website/PWA dependency afterward.
+
+The mounted deletion uses StandardModalLayout, the shared History request hook,
+original complete archive context and explicit fresh conflict review. Both detail
+entry points fence old dismissals by target epoch. Deletion's complete budget
+invalidation intentionally retires the old owner. Browser recovery controls cover
+both user actions before that retirement and original retry after automatic
+replacement; do not make an obsolete parent-dialog click a required invariant.
+
+A119/T0106 retain broader acceptance obligations; no whole acceptance row advances.
+GCP and deferred desktop validation remain nonblocking. Keep build/test graphs
+and generated-output readers sequential, preserve evidence and check disk
+headroom. Do not rerun this slice's one-shot scripts after its bound commit.
+Local checkpoints are continuation points; remote actions, public hosting and
+production remain developer-controlled.
+
+## Durable History deletion verified; mount confirmation next (2026-11-13)
+
+Implementation is based on **6ff9082** on **feature/schedule-timing**. Continuous
+website/PWA implementation remains active in Phase 06.4. Frontend/shared/hosted
+versions remain **0.0.133 / 0156 / 0155**. The SQL dependency is committed at
+**6ff9082**; the prior closed-position recovery dependency is **ade2314**.
+
+The [durable deletion evidence](evidence/06.4-history-deletion-owner.md) records
+**2,976 units/259 files**, **285 pure files at per-file four-metric 100%**,
+**1,472 platform integrations/128 files**, **232 actual SQL cases/seven files**,
+**82 components**, **seventeen static/build tasks** and **twenty mutation/recovery
+smoke cases**. Inventory is **1,751 handwritten files**. D1564 through D1566 close
+with original findings and failures preserved. Next unused defect is **D1567**.
+Receipts and exact source bindings are under `.local/history-delete-owner/`.
+
+**Exact next action:** record this verified shared owner locally, then mount the
+bilingual explicit-deletion confirmation through `HistoryDetailDialog.tsx` and
+`HistoryView.tsx`. Use StandardModalLayout and the existing request/conflict flow.
+Export the prepared deletion context through the platform boundary as needed.
+A deletion does not require surviving live parents or Undo eligibility. Keep its
+original complete archive and expected revision through uncertain retries; require
+explicit fresh review after a definitive conflict. Explain removal from History
+and reports, unchanged balances, preserved actual payments and a closed occurrence.
+Key dialog lifetime and callbacks to the exact target and scope. Advance the
+frontend version for the mounted change and verify actual SQL/browser journeys.
+
+The shared operation is `history-deletion.mutate`, exposed as
+`mutateHistoryDeletion`, and hosted HTTP maps it to `fn_history_delete`. Both
+native paths explicitly remain unavailable before credentials/IPC. Original
+private recovery context stays out of the RPC. Deletion and grouped moves serialize
+all same-budget pending writes. The exact tombstone preserves canonical rows until
+complete reload; only calculation inputs keep the removed ordinal closed.
+
+The budget owner reloads after committed deletion and exact replay. It drains an
+older invalidated read first; `settled()` includes that replacement. Read failure
+must never reclassify an already committed write as uncertain. Preserve this race
+control, scope invalidation and independent actual-SQL payment/balance readback.
+No mounted deletion, real hosted-service or completed A119/T0106 claim is made yet.
+
+Continue A094/A095, exact T0088/T0111 mappings and D1437 afterward, retaining
+banking-dependent B09/B10. Then continue the next numbered website/PWA dependency.
+GCP and deferred desktop validation remain nonblocking. Keep build/test graphs and
+generated-output readers sequential, preserve evidence and check disk headroom.
+Do not rerun retired one-shot scripts after their bound commit. Local checkpoints
+are continuation points; remote, public hosting and production remain controlled.
+
+## Atomic History deletion verified; continue client ownership (2026-11-13)
+
+Implementation is based on **ade2314** on **feature/schedule-timing**. Continuous
+website/PWA implementation remains active in Phase 06.4. Frontend/shared/hosted
+versions are **0.0.133 / 0156 / 0155**.
+
+The [atomic deletion evidence](evidence/06.4-history-deletion-sql.md) records
+**702 actual database cases/seventeen files**, **2,963 units/258 files**, **285 pure
+files at per-file four-metric 100%**, **1,448 platform integrations**, **82
+components**, **seventeen static/build tasks** and **twenty mutation/recovery smoke
+cases**. Inventory is **1,747 handwritten files**. D1557 through D1563 close with
+original failures retained. Next unused defect is **D1564**. Evidence and bindings
+are under `.local/history-delete/`; the initial broad database failure is retained
+alongside the corrected complete run.
+
+**Exact next action:** record this verified SQL dependency locally, then compose
+`history.delete` through the shared data adapter and durable mutation owner.
+`public.fn_history_delete(jsonb)` already validates the strict six-field command,
+checks current authority before replay and after waits, pins History/scope versions,
+refuses protected dependencies and returns exactly one versioned History tombstone.
+The same transaction preserves account state, detaches actual manual payments,
+retains closed ordinals and publishes one complete budget invalidation.
+
+A shared private predicate now supports later planned-amount/timing edits without
+admitting unknown legacy orphans. Both helper bodies are verified against their
+latest committed `0143` definitions; do not copy superseded migration definitions.
+Actual deletion, Undo/payment/revocation races, later removal and captured native
+recovery all pass. Raw local/hosted catalogs and exhaustive routine ownership/grants
+are reconciled, including eight previously omitted Phase 06.4 entries.
+
+Inspect existing `occurrence-write.ts`, `occurrence-state.ts`,
+`occurrence-collection.ts`, `budget-occurrence-collection.ts` and
+`occurrence-journal.ts` before extending ownership. Keep original private archive
+context out of the RPC, preserve exact uncertain retries and require explicit fresh
+review after conflicts. A tombstone-only receipt must trigger complete reload;
+do not manufacture canonical flow/payment timestamps. Then compose the bilingual
+StandardModalLayout confirmation through existing History inspection/Undo
+foundations. Key the dialog lifetime to the exact target and scope. Advance the
+frontend version when the UI ships. No mounted deletion or complete A119/T0106
+acceptance is claimed yet.
+
+Continue A094/A095, exact T0088/T0111 mappings and D1437 afterward, retaining
+banking-dependent B09/B10. Website/PWA remains ahead of desktop; GCP and deferred
+desktop checks are not blockers. Keep build/test graphs and generated-output
+readers sequential, preserve all evidence and check local disk headroom. Retire
+one-shot bindings after committing and continue directly to the next dependency.
+No remote, public hosting or production deployment is authorized.
+
+## Closed History positions verified; continue public deletion (2026-11-13)
+
+Implementation is based on **9d2320a** on **feature/schedule-timing**. Continuous
+website/PWA implementation remains active in Phase 06.4. Frontend/shared/hosted
+versions are **0.0.133 / 0154 / 0155**.
+
+The [storage and recovery evidence](evidence/06.4-history-closure.md) records
+**2,963 units/258 files**, **285 pure files at per-file four-metric 100%**,
+**427 broad database cases**, **36 final database controls**, **1,448 platform
+integrations**, **82 components**, **seventeen static/build tasks** and **twenty
+mutation/recovery smoke cases**. Inventory is **1,743 handwritten files**.
+D1553 through D1556 close with original failures retained. Next unused defect is
+**D1557**. Receipts and bindings are under `.local/history-closure/`.
+
+**Exact next action:** record this verified dependency locally, then implement
+public atomic `history.delete` for A119/T0106. Its original version/revision
+contract and strict one-History-tombstone receipt are already implemented.
+The new nullable marker keeps the ordinal closed; `removedHistoryPositions`
+permits complete reads without weakening ordinary History membership. Deferred
+no-coexistence checks use the existing budget write guard. Actual native recovery
+preserves these markers and detached payments; malformed coexistence rolls back.
+New budget captures use version 3; older immutable bytes and codecs remain valid.
+
+The public command must authorize before receipt replay and after budget lock
+waits, validate hidden receipt/posting/import links and actual manual payments,
+and preserve balances. Detach eligible payments' flow/live-schedule/History links
+while preserving identities, original occurrence keys and financial effects.
+Retain or create the null History marker for any surviving original schedule,
+including after timing reset. Advance affected versions safely, emit one budget
+invalidation and preserve exact request replay. Then add adapter dispatch,
+durable original-intent ownership and the mounted bilingual confirmation.
+No public deletion or mounted acceptance is claimed by this storage dependency.
+
+Continue A094/A095, exact T0088/T0111 mappings and D1437 afterward, retaining
+banking-dependent B09/B10. A119/T0106 and Phase 06.4 remain In progress. GCP and
+desktop remain deferred, not blockers. Build graphs, generated-output readers and
+coverage remain sequential. Check disk headroom and preserve retained evidence.
+Do not rerun old one-shot bindings at a new HEAD. Continue immediately after
+verified commits; no remote, public hosting or production deployment is authorized.
+
+## History deletion contract verified; continue atomic storage (2026-11-13)
+
+Implementation is based on **fd65760** on **feature/schedule-timing**. Continuous
+website/PWA implementation remains active in Phase 06.4. Frontend/shared/hosted
+migrations remain **0.0.133 / 0152 / 0153**.
+
+The [deletion preparation evidence](evidence/06.4-history-deletion-intent.md)
+records **2,950 units/257 files**, **285 pure files at per-file four-metric 100%**,
+**1,448 platform integrations**, **82 components**, **seventeen static/build tasks**
+and **twenty mutation/recovery smoke cases**. Inventory is **1,739 handwritten
+files**. D1552 closes with the original failed static receipt preserved. Next unused
+defect is **D1553**. Evidence and bindings are under
+`.local/history-deletion-contract/`. The inactive regenerable build cache was
+cleared after its graph completed; retained evidence remains intact. Check local
+disk headroom before large subsequent graphs.
+
+**Exact next action:** record this verified shared dependency locally, then
+implement atomic A119/T0106 History deletion. The command is `history.delete`,
+pinned to original History version and budget revision; its strict response is one
+History tombstone, no replacement entities, and exactly the next revision. The
+original archive remains private durable context and never enters the RPC.
+Existing History inspection supplies complete actual payment records. The new
+shared preparation permits detached history and rejects protected payments.
+
+Current `schedule_positions.history_id` is non-null with a restrictive membership
+foreign key; the complete budget read requires matching History for every closed
+marker. Transactions and receipts also restrict deletion. Introduce an explicit
+representation for a closed occurrence after its History is removed, preserving
+strong checks for other closed markers and compatibility with complete backup
+formats. Merely removing links or deleting the marker would reopen occurrences.
+Eligible actual payments must keep identities and financial effects while becoming
+ineligible for open reads or future reference cleanup/re-archival. Hidden receipt,
+posting and import links must fail atomically. Preserve current grants, identity
+and budget lock order, after-wait authority checks, exact retries and full budget
+invalidation. Do not treat receipt correlation as proof of financial effects.
+
+Then finish adapter dispatch, durable mutation ownership and mounted bilingual
+confirmation with actual SQL and browser evidence. A119/T0106 remain open. Continue
+A094/A095, exact T0088/T0111 mappings and D1437 afterward, retaining banking-dependent
+B09/B10. No whole acceptance row advances here.
+
+Build graphs, generated-output readers and coverage remain sequential; do not rerun
+old one-shot bindings at a new HEAD. Continue immediately after verified commits.
+GCP and desktop stay deferred, not blockers. No remote, publication or production
+deployment is authorized.
+
+## Mounted report exports verified; continue manual/bulk scope (2026-11-13)
+
+Implementation is based on **5771bec** on **feature/schedule-timing**. Continuous
+website/PWA work remains active in Phase 06.4. Frontend is **0.0.133**; migrations
+remain **0152 / 0153**. Preserve the version advancement.
+
+The [export evidence](evidence/06.4-report-export-ui.md) records **2,922 units/
+256 files**, **283 pure files at per-file four-metric 100%**, **1,448 platform
+integrations**, **82 components**, **26 mounted export journeys**, **52 native
+delivery cases**, **sixteen existing feature regressions** and **twenty mutation/
+recovery smoke cases**. All seventeen static/build tasks pass. Inventory is
+**1,736 handwritten files**. Zero owned containers or browser profiles remain
+across both temporary roots. D1519/D1520 and D1546 through D1551 close with original
+findings and failed receipts retained. Next unused defect is **D1552**.
+
+Planner and History now capture all matching readable data and visible columns
+only when Create is selected. History includes all indexed pages and frozen
+labels; Planner retains the full forecast section totals. Actual scope/revision
+checks, private exact retries, secret clearing, cancel/close and access-loss
+cleanup remain enforced. Both formats and languages recover exact money, zero,
+Unicode, carriage returns and localized dates from actual saved ZIPs. Both engines
+recover all 1,104 matches beyond the rendered History viewport. The report guide
+explains age decryption, passphrase recovery, format limits and full-backup scope.
+
+**Exact next action:** verify or record this local export slice against the
+source/document/artifact bindings under `.local/report-ui/`, then proceed directly
+to A119/T0106 hard History deletion. Inspect the retained endpoint/tests read-only
+and reconcile archived-payment, frozen-reference, permission and balance invariants
+before implementing its shared schema, atomic SQL command, correlated receipt,
+mutation ownership and retained UI. Existing History inspection/undo remains the
+reusable foundation. Do not assume hard deletion is equivalent to undo.
+
+Then continue A094/A095 standalone reference replacement and the exact T0088/T0111
+bulk mappings, preserving D1437's rejection of tests that accept an absent
+endpoint. B09/B10 keep their banking-dependent Resolve requirements. Do not add
+commercial retention or drop remaining reporting/PDF obligations assigned to
+later feature slices. No whole acceptance row advances from export completion.
+
+Keep build graphs, generated-output readers and coverage sequential. Do not rerun
+old one-shot binding scripts at a new HEAD. Record verified local slices and
+continue immediately. D1194's intermittent cleanup cause and D1528/D1531 remain
+open in their separate scopes. GCP and desktop remain deferred, not blockers.
+No remote, push, publication or production deployment is authorized.
+
+## Report ownership verified; continue mounted controls (2026-11-13)
+
+Implementation is based on **ec3a062** on **feature/schedule-timing**. Continuous
+website/PWA implementation remains active in Phase 06.4. Frontend is now
+**0.0.132**, with shared/hosted migrations **0152 / 0153** unchanged. Preserve the
+cache-busting version advancement.
+
+The [report-owner evidence](evidence/06.4-report-consumer.md) records **2,921 units/
+256 files**, **283 pure files at per-file four-metric 100%**, **1,448 platform
+integrations**, **78 components**, **52 native delivery cases** and **twenty
+mutation/recovery smoke cases**. Inventory is **1,732 handwritten files**. All
+fifteen final lint/type/source/build/artifact tasks pass. Zero owned containers
+or browser/dependency profiles remain. D1537 through D1545 close in their verified
+scopes; original failed receipts are preserved. Next unused defect ID is **D1546**.
+Bindings and logs are under `.local/report-consumer/`.
+
+The production Vite Worker and session owner now compose strict notice correlation,
+actual collection read eligibility, ephemeral enrollment, exact private retries,
+real-progress deadlines and verified single-use delivery. Both engines recover
+small/large CSV and XLSX values through that actual Worker and pass repeated
+cancellation and cleanup. These synthetic captures do not establish mounted UI
+or database-authorization behavior. The build retains all dependency notice text
+while replacing exact reviewed account links with independent package links;
+source/output hashes and counts fail closed. No privacy rule is relaxed. The
+review configuration is a tested task input. D1194 remains open.
+
+**Exact next action:** mount shared Planner/History export controls through
+StandardModalLayout after recording this verified dependency in a local commit. Use complete History `search.value.items` and Planner's
+calculated filtered rows and resolved visible columns. Bind current read scope
+through preparation, retries and delivery; never silently rebase or widen
+owner-only budget recovery-key policy. Keep prepared report/key state private,
+clear form secrets promptly and clear temporary caller enrollment strings once
+setup captures them.
+
+Add complete EN/ES copy, actual mounted browser journeys, decryption instructions,
+CSV formula-prefix/exact-text import guidance, workbook memory/format limits and
+the report-versus-complete-recovery-set distinction. No mounted control or whole
+acceptance row is complete yet. D1519/D1520 retain their mounted obligations.
+Detailed implementation notes are in `.local/report-consumer/next-ui-notes.txt`.
+Continue A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10
+after report exports.
+
+Do not rerun prior one-shot bindings at a new HEAD. Keep build graphs,
+generated-output readers and coverage sequential. Continue directly after
+verified commits; GCP and deferred desktop work are not blockers. No remote,
+push, publication or production deployment is authorized.
+
+## Bounded CSV source verified; continue mounted export composition (2026-11-13)
+
+Continuous website/PWA implementation remains active. Based on **4477bc4** on
+**feature/schedule-timing**; frontend/shared/hosted migrations remain
+**0.0.131 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [CSV evidence](evidence/06.4-report-csv.md) records **2,912 units/254 files**,
+**281 pure files at per-file four-metric 100%**, **1,402 platform integrations**,
+**78 components**, **42 final Chromium/WebKit delivery cases** and **twenty
+mutation/recovery smoke cases**. Inventory is **1,715 handwritten files**.
+Both engines recover every saved value, including 4,100 records, a wide Unicode
+field, exact money and Spanish dates. The first native run repeats D1194
+(41 passes/one failure); focused and full unchanged replays pass after clearing
+the inactive regenerable build cache. The original failure and low-disk observation
+remain evidence, not a claim of a cleanup fix. Independent standard-library CSV
+parsing verifies all 4,100 records and 1,623,013 bytes; the temporary plaintext
+file is removed. Receipts and bindings remain under `.local/report-csv/`.
+
+**Exact next action:** compose the production report Worker and session owner and
+mount retained Planner/History XLSX/CSV controls. Both document sources now feed
+`openBrowserReportArchive` and the single-use `kind: "report"` delivery path.
+CSV encoding loans at most 65,536 bytes without splitting Unicode scalars;
+workbook serialization remains explicitly in memory. Always dispose sources and
+archives and terminate their Workers, including late settlement and cancellation.
+
+Budget recovery-key reads are owner-only. Use ephemeral report-key enrollment
+modeled on the existing personal export setup, retaining authorized readers and
+the unchanged backup-key policy. Bind the actual active occurrence collection
+and its session/budget scope; invalidate stale permissions, prepared results and
+delivery on scope changes. Do not trust caller-supplied permission flags. Capture
+complete History `search.value.items`, not virtualized rows; Planner uses its
+captured calculated view and resolved visible columns.
+
+The app Worker must be composed through Vite and tested in both engines. Preserve
+real progress and bounded idle handling, correlated ports, guaranteed cleanup,
+StandardModalLayout, typed EN/ES catalogs, frontend cache-busting and explicit
+protected-identity decryption instructions. Explain CSV formula prefixes and exact
+text import, workbook memory/format limits, and report-versus-recovery-set scope.
+D1519/D1520 retain mounted obligations; D1531 retains the workbook bundled-code
+concern. PDF consumers retain their assigned feature scope. Additional reviewed
+composition notes are under `.local/report-csv/next-consumer-notes.txt`.
+
+Continue A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10
+after report exports. Next unused defect remains **D1537**. GCP and deferred
+desktop checks are not blockers. Build-owning graphs, generated-output readers
+and coverage run sequentially. Do not rerun prior one-shot finalizers or old
+binding scripts at a new HEAD; use adequate subprocess buffers for large files.
+Commit verified slices with the neutral project identity and continue immediately;
+no remote, push, publication or production deployment is authorized.
+
+## Protected workbook generation verified; continue mounted export composition (2026-11-13)
+
+Continuous website/PWA implementation remains active. Based on **12335e1** on
+**feature/schedule-timing**; frontend/shared/hosted migrations remain
+**0.0.131 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [workbook evidence](evidence/06.4-report-workbook.md) records **2,911 units/
+254 files**, **281 pure files at per-file four-metric 100%**, **1,384 platform
+integrations**, **78 components**, **38 final Chromium/WebKit delivery cases**
+and **twenty mutation/recovery smoke cases**. Inventory is **1,712 handwritten
+files**. Independent ZIP/XML parsing verifies all **4,099 records** in a
+106,025-byte workbook; that temporary plaintext file is removed. Receipts and
+bindings remain under `.local/report-xlsx/`. D1530/D1532/D1533/D1534/D1536 close.
+D1535 is a duplicate of existing D1194; its initial native cleanup failure remains
+open despite focused and full passing replays. D1531 retains the published-browser
+UUID concern. D1519/D1520 still require mounted export consumption.
+
+**Exact next action:** add the bounded UTF-8 CSV document source over
+`reportCsvRecords`, then compose the report Worker and session-scoped export
+owner and mount retained Planner/History XLSX/CSV controls. `openReportWorkbookDocument`
+already captures validated input, creates the complete in-memory workbook and
+returns bounded sequential plaintext loans plus disposal. Feed either format
+into `openBrowserReportArchive`, then the single-use `kind: "report"` delivery
+path. No plaintext staging or download bypass is authorized. Always dispose the
+document/archive owners and terminate the Worker, including on late settlement.
+
+Export the existing core CSV/Planner/History helpers only when their consumers
+need them. The shared `useHistorySearch` already receives complete revision-pinned
+results via `readHistorySearch`; capture that full result and its current scope,
+not the grid's rendered rows. Planner uses the captured calculated view and
+resolved visible columns. Keep feature read permissions and the user/session
+lifetime valid through preparation and delivery. Do not substitute owner-only
+backup eligibility. Inspect the existing recovery-key contracts to select the
+correct enrolled protection material without weakening resource authorization.
+
+Retain the original UI through `StandardModalLayout`, typed English/Spanish
+labels, actual production-Worker browser tests, frontend version advancement,
+explicit format-limit failures and protected-identity decryption instructions.
+The workbook source preserves zero, numeric precision and typed strings; larger
+amounts are exact text. It validates worksheet/text limits without truncation.
+Its generic localized worksheet name avoids arbitrary private-name syntax.
+PDF consumers retain their assigned feature scope.
+
+ExcelJS 4.4.0 is pinned, with reviewed UUID 11.1.1 and unzipper 0.12.5 resolutions.
+All 1,393 declared licenses and frozen installation pass; full audits retain the
+same eight baseline findings (D613). The published browser bundle retains older
+UUID APIs outside the report path; D1531 remains open. No production UI imports
+the writer yet: all 63 build artifacts match the preceding slice. Verify actual
+production Worker bundle impact when mounting it.
+
+Continue A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10
+after report exports. Next unused defect is **D1537**. GCP and deferred desktop
+checks are not blockers. Build-owning graphs, generated-output readers and
+coverage run sequentially. Never rerun prior one-shot finalizers or older binding
+scripts at a new HEAD. Use an adequate subprocess read buffer for large evidence
+files. Commit verified slices with the neutral project identity and continue;
+no remote, push, publication or production deployment is authorized.
+
+## Protected report delivery verified; continue XLSX writing (2026-11-13)
+
+Continuous website/PWA implementation remains active. Based on **0b1099f** on
+**feature/schedule-timing**; frontend/shared/hosted migrations are
+**0.0.131 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [delivery evidence](evidence/06.4-report-delivery.md) records **2,885 units/
+253 files**, **280 pure files at per-file four-metric 100%**, **1,377 platform
+integrations**, **78 components**, **34 Chromium/WebKit download cases** and
+**twenty mutation/recovery smoke cases**. Inventory is **1,706 handwritten files**.
+Both engines save the fixed report filename and recover all 65,537 or 16,777,217
+plaintext bytes using only the saved protected identity and passphrase in a fresh
+Worker. Independent ZIP CRCs, full hashes, staging cleanup and consumed URLs pass.
+Receipts and bindings remain under `.local/report-delivery/`. D1529 closes a
+fixture synchronization error; D1528 logs an unchanged acknowledgment-input
+candidate. D1519/D1520 retain mounted obligations and D1518 remains separate.
+
+**Exact next action:** implement the retained XLSX writer, then mount
+Planner/History XLSX/CSV exports using the prepared report tables and verified
+archive/delivery owners. Review maintenance, licensing, transitive security,
+browser behavior and bundle impact before installing the spreadsheet dependency.
+Preliminary registry/isolated-install review is under `.local/report-xlsx/`:
+ExcelJS 4.4.0 remains the stable MIT release; its browser writer retains a complete
+workbook in memory. The isolated dependency audit finds one UUID advisory; assess
+the actual used API and compatible resolution before adopting the dependency.
+No spreadsheet dependency has been added to the project yet.
+
+Preserve typed user strings, exact large money and complete captured History
+searches. Do not silently truncate unsupported workbook values. Every download
+uses protected report packaging; there is no plaintext bypass. The feature must
+capture its existing read permissions and retain the session lifetime through
+delivery, always disposing the archive owner and terminating its Worker. The
+allowlisted `kind: "report"` selects the fixed filename; omitted kinds continue
+to mean backup. PDF consumers retain their assigned feature scope.
+
+Continue A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10
+after report exports. Next unused defect is **D1530**. GCP and deferred desktop
+checks are not blockers. Build-owning graphs, generated-output readers and
+coverage run sequentially. Do not rerun earlier one-shot finalizers or the
+current delivery binding after this slice is committed. Commit verified slices
+with the neutral project identity and continue immediately; no remote, push,
+publication or production deployment is authorized.
+
+## Protected report packaging verified; continue single-use delivery (2026-11-13)
+
+Continuous website/PWA implementation remains active. Based on **7ce9baa** on
+**feature/schedule-timing**; frontend/shared/hosted migrations remain
+**0.0.130 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [packaging evidence](evidence/06.4-report-package.md) records **2,884 units/
+253 files**, **280 pure files at per-file four-metric 100%**, **1,371 platform
+integrations**, **seventeen static/build tasks**, **78 components**, **24
+Chromium/WebKit cases** and **twenty mutation/recovery smoke cases**. Inventory
+is **1,705 handwritten files**. Independent ZIP/age recovery uses only the copied
+protected identity and passphrase to recover the complete 16,777,217-byte document
+and manifest. All temporary interoperability files are removed. Receipts and
+bindings remain under `.local/report-package/`. D1524 through D1527 close in their
+verified scopes; D1519/D1520 retain mounted obligations and D1518 remains separate.
+
+**Exact next action:** add an explicit report profile to the existing single-use
+archive delivery protocol. `archiveDeliveryOfferSchema` currently accepts only
+`id` and `bytes`, and the service always selects `essential-budget-backup.zip`.
+Admit only an explicit allowlisted kind that selects the fixed report filename;
+preserve the backup default for existing offers and reject arbitrary names or
+MIME types. Verify core parsing, service headers, producer/client scoping,
+registration, sequential bounded reads, expiration, cancellation and actual
+browser downloads. Preserve PWA cache-busting when shipped runtime behavior changes.
+
+The new `openBrowserReportArchive` owns encrypted `parts.bin` staging, strict
+ZIP assembly and complete readback in one existing archive job. It returns a
+retained, verified source plus receipt and disposal, but no download or user
+permission grant. Callers must keep the session lifetime live through delivery,
+always dispose and terminate the Worker, and use the feature's captured read
+permission instead of owner-only backup eligibility. Native failures preserve
+validated job reasons; uncertain closes retain locks until Worker termination
+and fresh reclamation. Public core exports now expose report metadata/ZIP and
+shared stored framing. Platform report effects remain internal until their
+feature consumer requires public exports or Worker dispatch.
+
+Streaming encryption returns complete plaintext/ciphertext hashes. Explicit
+`@noble/hashes` 2.4.0 reuses the existing locked version; frozen installation and
+the unchanged 1,325-version license inventory pass. Before/after audits retain
+eight existing findings. Do not replace full digests with per-chunk hashes or
+buffer whole documents. No plaintext staging or download bypass is authorized.
+
+After delivery, implement the retained XLSX writer and mounted Planner/History
+XLSX/CSV exports, with dependency maintenance/license/audit checks and actual
+browser validation. Its browser workbook writer is memory-based. Preserve typed
+user text, exact large money and complete captured History searches. Document
+standard age decryption with the protected identity; PDF consumers retain their
+assigned feature scope. Continue A119/T0106, A094/A095, T0088/T0111, D1437 and
+banking-dependent B09/B10 after report delivery.
+
+Next unused defect is **D1528**. GCP and deferred desktop checks are not blockers.
+Build-owning graphs, generated-output readers and coverage run sequentially. Do
+not rerun earlier one-shot finalizers. Commit verified slices with the neutral
+project identity and continue immediately; no remote, push, publication or
+production deployment is authorized.
+
+## Report archive profile verified; continue platform packaging (2026-11-13)
+
+Continuous website/PWA implementation remains active. Based on **0261ad8** on
+**feature/schedule-timing**; frontend/shared/hosted migrations remain
+**0.0.130 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [report archive evidence](evidence/06.4-report-archive.md) records **2,882
+units/253 files**, **280 pure files at per-file four-metric 100%**, **1,354 platform
+integrations**, **seventeen static/build tasks**, **78 components**, **eight
+Chromium/WebKit regression cases** and **twenty mutation/recovery smoke cases**.
+Inventory is **1,699 handwritten files**. Independent ZIP validation passes the
+16,782,893-byte synthetic framing fixture. Receipts and bindings remain under
+`.local/report-archive/`. D1523 closes the reordered-JSON fixture type error.
+D1519/D1520 retain mounted export obligations; D1518 remains separate.
+
+**Exact next action:** implement the platform report packager and readback path.
+The new strict core profile admits only `key.age`, `manifest.age`, `document.age`
+in that order, with canonical encrypted metadata and fixed ZIP names/timestamps.
+The shared raw ZIP codec does not relax existing backup wrappers. Add public core
+exports when the platform consumer needs them. Reuse the existing owned archive
+job; `parts.bin` can stage only encrypted document bytes before assembly. No
+plaintext staging, whole-document buffering or unverified delivery is authorized.
+
+Compute complete plaintext/ciphertext SHA-256 while streaming. The installed
+`@noble/hashes` 2.4.0 is already a transitive age dependency; preliminary registry,
+maintenance, license and exact-version advisory review is in
+`.local/report-package/dependency-review.json`. It has no runtime dependencies,
+MIT licensing and no returned exact-version advisory. The full baseline audit
+retains eight existing findings. No direct dependency has been added yet; if
+adopted, pin the existing version explicitly and compare the lock/license/audit
+results. Avoid implementing a custom hash or substituting per-chunk hashes.
+
+Use a seekable ZIP reader for large files; the library's ReadableStream reader
+buffers a complete archive. Require strict framing, matching full digests and
+bounded readback before the existing single-use delivery path gains an explicit
+report filename profile. Preserve cancellation, progress deadlines, encrypted
+staging ownership and still-live user authorization. Then implement retained XLSX
+writing and mounted Planner/History XLSX/CSV exports, including complete captured
+History searches. PDF consumers retain their assigned feature scope.
+
+Continue A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10
+after report delivery. Next unused defect is **D1524**. GCP and deferred desktop
+checks are not blockers. Build-owning graphs, generated-output readers and coverage
+run sequentially. Do not rerun earlier one-shot finalizers. Commit verified slices
+with the neutral project identity and continue immediately; no remote, push,
+publication or production deployment is authorized.
+
+## Streaming report encryption verified; continue report packaging (2026-11-13)
+
+Continuous website/PWA implementation remains active. Based on **28f0f64** on
+**feature/schedule-timing**; frontend/shared/hosted migrations remain
+**0.0.130 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [streaming encryption evidence](evidence/06.4-report-encryption.md) records
+**2,849 units/252 files**, **277 pure files at per-file four-metric 100%**,
+**1,354 platform integrations**, **seventeen static/build tasks**, **78 components**,
+**four Chromium/WebKit Worker cases** and independent exact age decryption of
+**16,777,217 bytes**. Inventory is **1,694 handwritten files**. Receipts and
+bindings remain in `.local/report-encryption/`. D1522 closes premature plaintext
+clearing after enqueue acknowledgment. D1519/D1520 still require mounted exports;
+D1518 remains the separate unchanged update-dismissal investigation.
+
+**Exact next action:** prepare the protected report archive profile. Reuse the
+new `encryptReportDocument`, existing archive-job ownership, bounded encrypted
+staging, full readback verification and single-use delivery. Include the existing
+passphrase-protected identity and encrypted metadata binding the complete
+standard age document. Existing portable ZIP entry writers/validators and receipt
+schemas cap individual backup entries; keep those invariants while adding an
+explicit report path for a larger document. No plaintext staging or download
+bypass is authorized, and a report is not a complete recovery set.
+
+Then implement the retained XLSX writer and mounted Planner/History XLSX/CSV
+exports. Verify dependency maintenance, licensing, transitive audit and actual
+browser behavior before installing it. The retained spreadsheet browser writer
+uses a complete workbook in memory; do not claim streaming workbook generation.
+Preserve typed user text and exact large monetary values. Capture the complete
+History search, not only loaded rows. Document decryption with the protected
+identity. PDF consumers retain their assigned feature scope.
+
+Continue A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10
+after report delivery. Next unused defect is **D1523**. GCP and deferred desktop
+checks are not blockers. Build-owning graphs, generated-output readers and coverage
+run sequentially. Do not rerun prior one-shot finalizers or the private test-insertion
+script. Commit verified slices with the neutral project identity and continue
+immediately; no remote, push, publication or production deployment is authorized.
+
+## Reporting table preparation verified; continue encrypted delivery (2026-11-13)
+
+Continuous website/PWA implementation remains active. Based on **9191976** on
+**feature/schedule-timing**; frontend/shared/hosted migrations remain
+**0.0.130 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [report table evidence](evidence/06.4-report-table.md) records **2,833 units/
+251 files**, **276 pure files at per-file four-metric 100%**, **seventeen static/
+build tasks**, **78 components**, **twenty mutation/recovery smoke cases** and
+**1,025 independently parsed CSV records**. Inventory is **1,689 handwritten
+files**. Receipts and bindings are in `.local/report-table/`. D1521 closes the
+malformed-cell parameterization; D1519/D1520 remain open for mounted delivery.
+D1518's unchanged Spanish WebKit update-dismissal failure remains separate.
+No new whole-report browser journey or external spreadsheet execution is claimed.
+
+**Exact next action:** implement the platform encrypted-report boundary, retaining
+standard age interoperability and the passphrase-protected identity. The installed
+age library supports ReadableStream encryption/decryption; inspect its actual
+cancellation and chunk ownership before using that path. Existing portable ZIP
+entry writers and validators enforce bounded individual entries. Preserve those
+backup invariants while preparing a separate streaming report delivery profile;
+do not turn the four-MiB processing bound into a report quota. Reuse archive job
+ownership, Worker cancellation, encrypted staging, verified readback and single-use
+file delivery. Keep report metadata encrypted and distinguish reports from complete
+recovery sets. There is no plaintext export bypass.
+
+Then implement the XLSX writer and mount Planner/History XLSX/CSV exports over
+these prepared values. Verify the retained spreadsheet dependency's current
+maintenance, licensing, transitive audit and browser limitations before installing
+it. Initial official-source inspection finds a browser document writer but no
+browser streaming workbook writer; no dependency was added. Preserve large-money
+precision and typed user text. History must export the complete captured search,
+not only loaded rows. PDF consumers retain their assigned feature scope.
+
+Continue A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10
+after reporting delivery. Next unused defect is **D1522**. GCP and deferred desktop
+checks are not blockers. Build-owning graphs, generated-output readers and coverage
+run sequentially. Do not rerun earlier one-shot finalizers. Commit verified slices
+with the neutral project identity and continue immediately; no remote, push,
+publication or production deployment is authorized.
+
+## Mounted Sankey verified; continue encrypted reporting (2026-11-13)
+
+Continuous website/PWA implementation remains active. Based on **249d02e** on
+**feature/schedule-timing**; frontend/shared/hosted migrations are
+**0.0.130 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [mounted Sankey evidence](evidence/06.4-report-sankey-ui.md) records **2,780
+units/250 files**, **272 pure files at per-file four-metric 100%**, **seventeen
+static/build tasks**, **78 components**, **twenty distinct Sankey cases across the
+recorded browser runs**, **fourteen cashflow regressions** and **twenty mutation/
+recovery smoke cases**. Seventy-two reference/current views pass 12,600 comparisons
+with zero measured geometry difference. Native emulated double taps open exactly
+once in both engines. Final hygiene passes eight tasks. Inventory is **1,684
+handwritten files**. Receipts and bindings remain in `.local/report-sankey-ui/`.
+
+D1493/D1504/D1505/D1509/D1510/D1512 and D1513 through D1517 close in their recorded
+scopes. The broad report/PWA run has 42 passes, three failures and one expected
+WebKit installation skip. The two new Sankey fixture failures are corrected and
+both engines pass their complete scenario. The unchanged Spanish WebKit update
+prompt fails again in focused replay (D1518); this existing update-dismissal
+investigation remains separate. No all-passing broad PWA run is claimed.
+D1511/D944 retain timing uncertainty; D1496/D1507 remain separate candidates.
+
+**Exact next action:** continue encrypted reporting with a pure portable document
+contract and value preparation, then platform encryption/delivery and mounted
+Planner/History exports. Read-only source inspection establishes retained XLSX
+and CSV consumers in Planner/History; PDF consumers retain their assigned feature
+scope. Reuse the existing age encryption and passphrase-protected identity,
+platform file-delivery/Worker lifetimes and immutable financial snapshots. A report
+is not a recovery set, and export must offer no plaintext download bypass.
+Review the existing four-MiB processing-part bound and streaming archive helpers
+before deciding the document envelope. Verify dependency maintenance, licensing
+and official APIs before adding the retained spreadsheet/PDF libraries.
+
+D1519 records unchanged CSV escaping that admits formula-leading user text and
+bare carriage returns. D1520 records zero Planner amounts becoming empty CSV
+cells. Their unchanged extracted method receipt and source digest are in
+`.local/report-export/reference-csv.json`. Preserve text, exact money, dates,
+visible column order and explicit missing cells. Next unused defect is **D1521**.
+
+Continue A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10
+after reporting delivery. GCP and deferred desktop checks are not blockers.
+Do not rerun completed one-shot finalizers. Build-owning graphs and generated-
+output readers run sequentially; standalone coverage and source-reference Vite
+replays remain separate from build closeout. No remote, push, publication or
+production deployment is authorized. Commit verified slices with the neutral
+project identity and continue directly after the checkpoint.
+
+## Sankey drawing verified; continue mounted report (2026-11-13)
+
+Continuous implementation remains active. Based on **9189a0d** on
+**feature/schedule-timing**; frontend/shared/hosted migrations remain
+**0.0.129 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [Sankey drawing evidence](evidence/06.4-report-sankey-drawing.md) records
+**2,767 units/249 files**, **270 pure files at per-file four-metric 100%**,
+**seventeen static/build tasks**, **71 components**, **twelve Chromium/WebKit
+category/cashflow browser regressions** and **twenty mutation/recovery smoke
+cases**. Sixteen unchanged-source scenarios match all 1,048 numerical comparisons
+and final colors. Inventory is **1,677 handwritten files**. Receipts and bindings
+remain under `.local/report-sankey-drawing/`. D1511 preserves unrelated timing
+failures from the first standalone coverage run; bounded four-worker runs pass
+without changing deadlines. D1512 records retained subcategory legend totals
+changing with descendant visibility. D1493/D1504/D1505/D1509/D1510/D1512 retain
+mounted Sankey obligations. D1496/D1507 remain separately scoped candidates.
+Next unused defect is **D1513**.
+
+**Exact next action:** mount Sankey over `prepareSankeyReport`, `sankeyGeometry`
+and `sankeyChartColors`, with a frontend version bump. Preserve measured labels,
+gradients, History stripes, exact node labels and localized percentages. Reuse
+`ReportLayout`, `useReportMobile`, shared committed report editors and the scoped
+Sankey preference schema. Add responsive tree legend, downstream highlighting,
+keyboard actions, touch double tap, selection clearing and observer/font cleanup.
+Income highlighting stops at the account boundary; junctions have no entity
+interaction. Verify settings, hidden branches, aggregate-only detail, zero and
+one-column views, frozen orphan History and distinct same-name archived flows.
+Record matched screenshots and both-engine behavior before closing findings.
+
+The runtime now pins `d3-sankey` 0.12.3 and types 0.12.5. Its exact lock/license
+inventory covers 1,325 versions. Existing scale/time consumers retain their prior
+array dependencies. Before/after audits retain the same eight existing findings;
+D613 remains open. The full hierarchy preserves palette ordering independently
+of hidden levels. The unchanged source legend orders subcategories before direct
+flows; preserve that order when mounting. Its subcategory values must remain tied
+to original rows when flows/events disappear (D1512).
+
+Continue encrypted spreadsheet/PDF delivery and A119/T0106, A094/A095,
+T0088/T0111, D1437 and banking-dependent B09/B10. Website/PWA stays ahead of
+desktop; GCP and deferred desktop checks are not blockers. No remote action or
+publication is authorized. Do not rerun completed one-shot finalizers. Build-
+owning graphs and generated-output readers run sequentially; full coverage and
+source-reference browser replays remain separate from build closeout.
+
+## Sankey graph verified; continue retained drawing (2026-11-13)
+
+Continuous implementation remains active. Based on **ee50594** on
+**feature/schedule-timing**; frontend/shared/hosted migrations remain
+**0.0.129 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [Sankey graph evidence](evidence/06.4-report-sankey.md) records **2,752 units/
+248 files**, **267 pure files at per-file four-metric 100%**, **seventeen static/
+build tasks**, **71 components**, **twelve Chromium/WebKit category/cashflow
+regressions**, and **twenty mutation/recovery smoke cases**. Targeted core lint
+and types pass after the final supplemental History regression. All 512 level/
+detail combinations preserve exact graph memberships. Inventory is **1,672
+handwritten files**. Receipts and bindings remain under `.local/report-sankey/`.
+D1493/D1504/D1505/D1509/D1510 retain mounted Sankey verification. D1496/D1507 remain
+separate existing label/Planner candidates; D944, D1471, D1475, D1485 and D613
+remain open. Next unused defect is **D1511**.
+
+**Exact next action:** implement retained Sankey drawing over
+`prepareSankeyReport`, then mount its settings, responsive legend and shared
+committed actions. Registry metadata already records `d3-sankey` **0.12.3** and
+`@types/d3-sankey` **0.12.5** with integrity/license metadata; neither is installed
+yet. Inspect the official API and refresh the exact lock/license inventory when
+adding the drawing dependency. Retain natural left alignment, 32 iterations,
+measured labels, semantic-column width, font-scaled padding, gradients, History
+stripes and exact labels/percentages. Keep source financial amounts separate
+from mutable floating layout nodes. Hidden-account junctions must have no bars,
+labels or entity actions while retaining every income/expense branch. Handle
+empty, zero and single-column graphs deliberately. Preserve original frozen
+identities and aggregate-only detail. Record matched synthetic drawing and
+both-engine mounted evidence before claiming visual or UI parity.
+
+The unchanged reference builder/history probes are already bound. New frozen
+History cases retain missing categories and same-name flows without live joins.
+Continue encrypted spreadsheet/PDF delivery and A119/T0106, A094/A095,
+T0088/T0111, D1437 and banking-dependent B09/B10. Website/PWA stays ahead of
+desktop; GCP and deferred desktop checks are not blockers. No remote action or
+publication is authorized. Do not rerun completed one-shot finalizers. Build-
+owning graphs and generated-output readers run sequentially; full coverage and
+source-reference browser replays remain separate from build closeout.
+
+## Cashflow bars verified; continue Sankey (2026-11-13)
+
+Continuous implementation remains active. Based on **e26ee4a** on
+**feature/schedule-timing**; frontend/shared/hosted migrations are
+**0.0.129 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [mounted cashflow evidence](evidence/06.4-report-cashflow-ui.md) records
+**2,731 units/247 files**, **266 pure files at per-file four-metric 100%**,
+**seventeen static/build tasks**, **71 components**, **62 distinct applicable
+report/offline browser cases with passing evidence across recorded runs**, and
+**twenty mutation/recovery smoke cases**. The broad run passes 59/62; the action
+follow-up passes 18/20; corrected language cases pass 4/4. These are not one final
+broad run. Forty-eight matched chart pairs, twelve tooltip pairs, targeted
+highlight comparison and both-engine native emulated touch checks pass. Inventory
+is **1,670 handwritten files**. Receipts and source/coverage bindings remain under
+`.local/report-cashflow-ui/`. D1494, D1497 through D1503, D1506 and D1508 close in
+their documented scopes. D1493/D1504/D1505 remain Sankey obligations; D1496 and
+D1507 remain separately scoped existing label/Planner candidates. D944, D1471,
+D1475, D1485 and D613 remain open. Next unused defect is **D1509**.
+
+**Exact next action:** implement immutable Sankey graph preparation over the
+shared visible cashflow membership, with explicit account/category/subcategory/
+flow/event identities and original frozen rows. Preserve independent income and
+expense amounts when hiding levels; never derive financial labels from layout
+weights or assign all branches to a first neighbor (D1504). Quarterly/yearly
+schedule detail suppression must retain its aggregate income connection (D1505).
+Reuse the existing strict Sankey preference schema and shared report authority.
+The read-only builder probe and unchanged source digest are already retained in
+`.local/report-sankey/reference-probe.json`. Then implement retained drawing,
+settings, responsive legend, committed actions and mounted visible headline
+agreement (D1493), with matched synthetic and both-engine browser evidence.
+
+Continue age-encrypted spreadsheet/PDF delivery and A119/T0106, A094/A095,
+T0088/T0111, D1437 and banking-dependent B09/B10. Website/PWA stays ahead of
+desktop; GCP and deferred desktop checks are not blockers. No remote action or
+publication is authorized. Do not rerun completed one-shot finalizers. Run
+build-owning graphs and generated-output readers sequentially; full coverage
+and source-reference browser replays remain separate from build closeout.
+
+## Cashflow stacks verified; continue mounted charts (2026-11-12)
+
+Continuous implementation remains active. Based on **a43077a** on
+**feature/schedule-timing**; frontend/shared/hosted migrations remain
+**0.0.128 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [cashflow drawing evidence](evidence/06.4-report-cashflow-drawing.md) records
+**2,723 units/247 files**, **262 pure files at per-file four-metric 100%**,
+**seventeen static/build tasks**, **63 components**, **twelve unresolved
+Chromium/WebKit cases** and **twenty mutation/recovery smoke cases**. Seven static
+tasks use cache; coverage has two cached build dependencies. Forty-two extracted
+reference scenarios match 25,740 numerical comparisons. Inventory is **1,660
+handwritten files**. Bindings and all failure logs remain under
+`.local/report-cashflow-drawing/`. D1495 closes this slice's concurrent-build
+orchestration issue. D944 remains open after its unchanged chunk test times out
+in a combined graph and passes standalone. D1496 records an existing category
+paid-marker candidate. D1493/D1494 require mounted correction. Next unused defect
+is **D1497**. D1471, D1475, D1485 and D613 retain separate scopes.
+
+**Exact next action:** mount retained cashflow bars over `prepareCashflowReport`
+and `cashflowStacks`. Share the existing frozen report grouping/identity owner
+for account/category/flow/event legend nodes, preserving cashflow's signed group
+totals and alphabetical/type ordering. Retain aggregate-only details, separate
+net trend, measured axes, rounded/jagged clips, exact labels, responsive tooltip,
+keyboard/touch actions, settings and frozen History. Reuse Reports lifetime,
+layout, zoom, StandardModalLayout and committed editors. Then mount Sankey with
+consistent visible totals. Cashflow paid markers use committed status, without
+silently fixing the unrelated category label. Record matched synthetic visuals
+and both-engine committed interaction evidence before claiming mounted behavior.
+
+Continue encrypted spreadsheet/PDF delivery and A119/T0106, A094/A095,
+T0088/T0111, D1437 and banking-dependent B09/B10. Website/PWA stays ahead of
+desktop; GCP and deferred desktop checks are not blockers. No remote action or
+publication is authorized. Do not rerun completed one-shot finalizers. Run
+build-owning graphs sequentially; keep full coverage separate from static/build
+and component closeout, and source-reference browser replays separate from builds.
+
+## Cashflow data verified; continue retained drawing and charts (2026-11-12)
+
+Continuous implementation remains active. Based on **13a8466** on
+**feature/schedule-timing**; frontend/shared/hosted migrations remain
+**0.0.128 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [cashflow data evidence](evidence/06.4-report-cashflow.md) records **2,714
+units/246 files**, **260 pure files at per-file four-metric 100%**, **seventeen
+static/build tasks**, including **63 components**, and **twenty Chromium
+mutation/recovery smoke cases**. Two static tasks use cache. Inventory is
+**1,656 handwritten files**. Bindings and original formatting failure remain
+under `.local/report-cashflow/`. D1493 reproduces the retained Sankey headline's
+hidden-account mismatch; D1494 reproduces schedule-key collisions in retained
+stacks. Both need mounted correction. Next unused defect is **D1495**. Existing
+D1471, D1475, D1485 and D613 retain separate scopes.
+
+**Exact next action:** implement the retained cashflow drawing adapter over
+`prepareCashflowReport`. Share the existing normalization/cap utility where
+appropriate. Preserve separate caps for bars versus signed period-net trend,
+per-event capped weights, immutable original amounts and schedule-position keys.
+Use a discriminated aggregate segment with period totals/counts and no single
+editable event for quarterly/yearly blocks. Then mount retained bars and Sankey
+through the existing Reports lifetime, layout, zoom, StandardModalLayout and
+committed editors. Preserve frozen History, responsive details, trend/settings,
+keyboard/touch behavior, translations and matched synthetic reference checks.
+The data dependency does not claim mounted cashflow or visual evidence.
+
+Continue age-encrypted spreadsheet/PDF delivery and remaining manual/bulk work:
+A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10. Website/PWA
+remains ahead of desktop; GCP and deferred desktop checks are not blockers. No
+remote action, publication or production deployment is authorized. Do not rerun
+completed one-shot finalizers or overlap source-reference replays with builds.
+
+## Unresolved report verified; continue cashflow (2026-11-12)
+
+Continuous implementation remains active. Continue immediately from this verified
+slice. Based on **77d3083** on **feature/schedule-timing**; frontend/shared/hosted
+migrations are **0.0.128 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [mounted unresolved evidence](evidence/06.4-report-unresolved-ui.md) records
+**2,695 units/245 files**, **259 pure files at per-file four-metric 100%**,
+**seventeen uncached static/build tasks** including **63 components**, **48 distinct
+Chromium/WebKit report/offline cases across the recorded runs**, and **twenty
+Chromium mutation/recovery smoke cases**. Twenty-four matched synthetic chart
+pairs and both-engine native double-touch checks pass. Inventory is **1,654
+handwritten files**. Failed runs and source/coverage/reference/artifact bindings
+remain under `.local/report-unresolved-ui/`. D1486 through D1492 are resolved;
+D1471, D1475, D1485 and D613 retain their separate scopes. Next unused defect is
+**D1493**.
+
+**Exact next action:** complete read-only inspection of the retained cashflow bars
+and Sankey data/settings/actions, then prepare coherent cashflow rows and bins
+through the existing shared forecast, `reportPeriodData`, navigation and frozen
+presentation contracts. Preserve income/expense/net integer totals, full-budget
+pay anchors, scoped account visibility and archived identities. Distinguish
+quarterly/yearly aggregate bars from actionable individual events. Mount retained
+charts through the existing Reports lifetime, layout/zoom/modal owners and shared
+committed editors, preserving normalization, trend, hierarchy and translated
+controls. Verify each dependency before continuing the next slice.
+
+Continue age-encrypted spreadsheet/PDF delivery and remaining manual/bulk work:
+A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10. Website/PWA
+remains ahead of desktop; GCP and deferred desktop checks are not blockers. No
+remote action, publication or production deployment is authorized. Do not rerun
+completed one-shot finalizers or overlap source-reference replays with builds.
+
+## Resumed: unresolved report data verified; mount the chart (2026-11-12)
+
+The developer resumed continuous implementation. The earlier pause is superseded.
+Continue website/PWA work through the next dependency without stopping at this
+checkpoint. Based on **e531191** on **feature/schedule-timing**; frontend/shared/
+hosted migrations remain **0.0.127 / 0152 / 0153**. Phase 06.4 remains In progress.
+
+The [unresolved report evidence](evidence/06.4-report-unresolved.md) records
+**2,685 units/244 files**, **257 pure files at per-file four-metric 100%**,
+**seventeen static/build tasks**, including **58 components**, and **twenty Chromium
+mutation/recovery smoke cases**. Inventory is **1,645 handwritten files**. Original
+failed fixtures and verification logs remain under `.local/report-unresolved/`.
+D1486 reproduces a retained chart's overlapping bars from colliding display names.
+The new data keeps distinct identities; mounted correction remains required.
+Next unused defect is **D1487**.
+
+**Exact next action:** mount unresolved expenses through the existing Reports
+lifetime using `prepareUnresolvedReport`. Port retained bars, account legend,
+normalized-height and date-range settings, hover/selection, paid status and shared
+committed editor actions. Use stable occurrence keys for drawing domains and joins.
+Preserve ReportLayout, ReportPeriodNavigator, StandardModalLayout and zoom ownership.
+Advance the frontend for mounted UI; verify bilingual behavior, both engines,
+responsive geometry, lifecycle, authority/recovery and a matching synthetic reference.
+Do not run source-reference browser replays beside build graphs.
+
+Continue cashflow bars/Sankey and age-encrypted spreadsheet/PDF delivery, retaining
+A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10. GCP and
+deferred desktop validation are not blockers. No remote action, publication or
+production deployment is authorized. Do not rerun completed one-shot finalizers.
+
+## Category report verified; paused at developer request (2026-11-09)
+
+**Stop here.** The developer requested a pause at the next clean stopping point.
+The category-report checkpoint completes that work. Do not start another report
+until the developer resumes implementation. Preserve this instruction across
+sessions; continuous website/PWA implementation remains the priority on resumption.
+
+Checkpoint based on **1177fdd** on **feature/schedule-timing**. Frontend/shared/hosted
+migrations are **0.0.127 / 0152 / 0153**. Phase 06.4 remains In progress. The
+[category UI evidence](evidence/06.4-report-category-ui.md) records **2,673 units/
+243 files**, **256 pure files at per-file four-metric 100%**, **seventeen static/
+build tasks** with **58 components**, **36 Chromium/WebKit report/offline cases**
+and **twenty Chromium mutation/recovery smoke cases**. Twelve synthetic reference
+pairs match chart geometry, colors and center text; original sources are unchanged.
+Inventory is **1,643 handwritten files**. Logs and source/artifact/coverage bindings
+remain under `.local/report-category-ui/`. Failed runs remain preserved.
+
+D1476 through D1484 are resolved in their recorded scopes, including the archived-
+member handoff through refresh and authority loss. D1471's broader clock review,
+D1475's fixture timezone option, D1485's existing balance date-picker handoff
+candidate and D613's existing advisories remain open.
+Do not run private source-reference browser replays beside build graphs: module
+rebuilds trigger development-server reloads. Do not rerun completed one-shot
+finalizers. Next unused defect is **D1486**.
+
+**Exact next action on resumption:** inspect the retained unresolved-expenses
+chart and its settings/actions read-only, then implement it through the existing
+Reports lifetime, shared forecast/navigation, modal/layout/zoom owners and committed
+editors. Continue cashflow bars/Sankey and age-encrypted spreadsheet/PDF delivery.
+Preserve A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10.
+GCP and deferred desktop validation are not blockers for website/PWA completion.
+No remote action, publication or production deployment is authorized.
+
+## Category display verified; mount retained category chart (2026-11-09)
+
+Based on **318516d** on **feature/schedule-timing**. The
+[category display evidence](evidence/06.4-report-category-display.md) records
+**2,635 units/241 files**, **254 pure files at per-file four-metric 100%**,
+**seventeen static/build tasks**, including **53 components**, and **twenty Chromium
+smoke cases**. Inventory is **1,631 handwritten files**. Frontend/shared/hosted
+migrations remain **0.0.126 / 0152 / 0153**. Phase 06.4 remains In progress.
+Private bindings and logs remain under `.local/report-category-display/`.
+D1476's shared projection passes all 32 combinations; its mounted regression is
+pending. Next unused defect D1477.
+
+**Exact next action:** mount the retained category report through Reports using
+`prepareCategoryReport` and `projectCategoryReport`. Draw disjoint `ownAmount`
+weights, preserving collapsed contributions, original total and real event/group
+identities. Reuse report period/layout/zoom/modal owners and current/frozen
+inspection. Preserve selector, responsive geometry, legend, hover/selection,
+center status, history stripes and all applicable creation/edit/resolution/delete
+actions through existing shared dialogs. Add hierarchy only when actually consumed,
+then review licenses, audit and bundle delta. Advance the frontend for the UI change.
+Verify both-engine behavior and matching synthetic reference geometry.
+
+Continue unresolved expenses, cashflow bars/Sankey and age-encrypted spreadsheet/
+PDF delivery. Preserve A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent
+B09/B10. Continue website/PWA before desktop; GCP and deferred desktop validation
+remain non-blockers. No remote action is authorized. Do not rerun completed
+one-shot finalizers.
+
+## Category hierarchy verified; continue semantic levels and mounted chart (2026-11-09)
+
+Based on **2ba251d** on **feature/schedule-timing**. The
+[category hierarchy evidence](evidence/06.4-report-category.md) records **2,597
+units/240 files**, **253 pure files at per-file four-metric 100%**, **seventeen
+static/build tasks**, including **53 components**, and **twenty Chromium smoke
+cases**. Inventory is **1,629 handwritten files**. Frontend/shared/hosted migrations
+remain **0.0.126 / 0152 / 0153**. Phase 06.4 remains In progress. D1476 is open;
+next unused defect D1477. Private evidence is under `.local/report-category/`.
+
+**Exact next action:** implement semantic level projection over the frozen
+`prepareCategoryReport` tree, with independently selected account/category/
+subcategory/flow levels and event visibility. Preserve totals and actionable
+identity, including direct flows, hidden ancestors, history-only records and
+all-levels-hidden states. Prove D1476's failing combinations. Then mount the
+retained D3 category chart and scoped settings through the existing Reports,
+StandardModalLayout, ReportLayout and ReportPeriodNavigator owners, with frozen
+History inspection and shared committed editing. Add hierarchy only when consumed.
+
+Continue unresolved expenses, cashflow bars/Sankey and age-encrypted spreadsheet/
+PDF delivery. Preserve A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent
+B09/B10. Continue website/PWA before desktop; GCP and deferred desktop validation
+remain non-blockers. No remote action is authorized. Completed one-shot finalizers
+must not run again.
+
+## Account-balance reports verified; continue category breakdown (2026-11-09)
+
+Based on **c52279c** on **feature/schedule-timing**. The
+[report UI evidence](evidence/06.4-report-ui.md) records the actual unit, pure
+coverage, static/build, browser, smoke and layout scopes. Frontend is **0.0.126**;
+shared/hosted migrations remain **0152 / 0153**. Phase 06.4 remains In progress;
+no whole acceptance row advances. Private evidence and bindings remain under
+`.local/report-ui/`. D1470/D1472/D1473/D1474 are corrected; D1471/D1475 retain
+broader fixture obligations. Next unused defect D1476.
+
+**Exact next action:** port the retained category breakdown through the existing
+Reports lifetime and shared report aggregation/display contracts. Inspect the
+reference hierarchy and event/History selection behavior read-only, preserve
+settings, keyboard/selection geometry and committed/frozen inspection, and add
+only dependencies with actual consumers. Reuse StandardModalLayout, ReportLayout,
+ReportPeriodNavigator and the existing scoped preferences/occurrence owner. Then
+continue unresolved expenses, cashflow bars/Sankey and encrypted spreadsheet/PDF
+delivery; no plaintext export bypass or fake later-feature controls.
+
+Preserve A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10.
+Continue website/PWA before desktop; GCP and deferred desktop validation remain
+non-blockers. No remote action is authorized. Do not rerun completed one-shot
+finalizers.
+
+## Complete report forecast verified; mount retained charts (2026-11-09)
+
+Based on **57e985d** on **feature/schedule-timing**. The
+[forecast evidence](evidence/06.4-report-forecast.md) records **2,565 units/238 files**,
+**251 pure files at per-file four-metric 100%**, **seventeen static/build tasks**,
+including fifty components, and **twenty Chromium smoke cases**. Inventory is
+**1,615 handwritten files**. Frontend/shared/hosted migrations remain
+**0.0.125 / 0152 / 0153**. Phase 06.4 remains In progress; no whole acceptance row
+advances. Private bindings and failed/passing logs are under
+`.local/report-forecast/`. D1469 is corrected; next unused defect D1470.
+
+**Exact next action:** mount retained report controls and account-balance D3
+interactions through FinancialPage's existing lifetime. Memoize
+`prepareReportForecast` by coherent view/options and reuse its full date facts,
+frozen rows and balances across periods/visibility. Include more than five
+accounts, carried empty ranges, resizing, hidden/visible transitions, actual
+animation updates and keyboard/pointer behavior in mounted evidence. Preserve
+scoped preference persistence and shared committed editing/History inspection.
+Then continue the other retained charts and encrypted spreadsheet/PDF delivery.
+
+Preserve A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10.
+Continue website/PWA work; GCP and deferred desktop validation remain non-blockers.
+No remote action is authorized. The completed one-shot finalizer must not run again.
+
+## Report balance data verified; continue complete report composition (2026-11-09)
+
+Based on **00686c9** on **feature/schedule-timing**. The
+[balance evidence](evidence/06.4-report-balances.md) records **2,555 units/237 files**,
+**250 pure files at per-file four-metric 100%**, **seventeen static/build tasks**,
+including fifty components, and **twenty Chromium smoke cases**. Inventory is
+**1,613 handwritten files**. Frontend/shared/hosted migrations remain
+**0.0.125 / 0152 / 0153**. Phase 06.4 remains In progress; no whole acceptance row
+advances. Private source/artifact bindings and probes are under
+`.local/report-balances/`.
+
+D1467/D1468 are corrected at the shared balance-data boundary. Mounted lines,
+legend and period-navigation regressions remain pending. Next unused defect D1469.
+
+**Exact next action:** compose the full coherent report forecast/date facts through
+the existing occurrence owner. Preserve complete income anchors and earliest data
+before filters, moved-in events, offset-zero overdue expenses and the prepared
+balance timeline. Do not regenerate ancient schedule prefixes on period changes.
+Then mount retained controls/D3 through FinancialPage, preserve scoped visibility
+and frozen labels, and continue encrypted spreadsheet/PDF delivery.
+
+Preserve A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10.
+Continue website/PWA work; GCP and deferred desktop validation remain non-blockers.
+No remote action is authorized. The completed one-shot finalizer must not run again.
+
+## Report display rows verified; continue retained charts (2026-11-09)
+
+Based on **8206e8c** on **feature/schedule-timing**. The
+[display evidence](evidence/06.4-report-view.md) records **2,540 units/236 files**,
+**249 pure files at per-file four-metric 100%**, **seventeen static/build tasks**,
+including fifty components, and **twenty Chromium smoke cases**. Inventory is
+**1,611 handwritten files**. Frontend/shared/hosted migrations remain
+**0.0.125 / 0152 / 0153**. Phase 06 remains In progress; no whole acceptance row
+advances. Bindings and private probes are under `.local/report-labels/`.
+
+D1465 is corrected at the shared display boundary, preserving recorded History
+labels/identities without name joins. D1467's reference starting-total/detail cap
+at five accounts remains open; its six-account callback probe is preserved under
+`.local/report-balances/`. Next unused defect is D1468.
+
+**Exact next action:** read `.local/report-labels/report-ui-next.md` and implement
+full-budget date facts and per-chart account visibility, then mount retained
+report controls and D3 interactions through FinancialPage's existing ownership.
+Keep bounded ordinal selection, moved-in and overdue events, shared balance
+arithmetic and every visible account. Continue encrypted spreadsheet/PDF delivery.
+These pure rows are not mounted chart acceptance evidence.
+
+Preserve A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10.
+Continue website/PWA work; GCP and deferred desktop validation remain non-blockers.
+No remote action is authorized. The completed one-shot finalizer must not run again.
+
+## Report device preferences verified; continue report presentation (2026-11-09)
+
+Based on **aeaee41** on **feature/schedule-timing**. The
+[preference evidence](evidence/06.4-report-preferences.md) records **2,531 units/
+235 files**, **248 pure files at per-file four-metric 100%**, **117 selected SQL
+cases**, **1,328 platform cases**, **sixteen Chromium/WebKit export/recovery cases**,
+**twenty Chromium smoke cases** and **seventeen static/build tasks**, including
+fifty components. Inventory is **1,609 handwritten files**. Frontend/shared/hosted
+migrations are **0.0.125 / 0152 / 0153**. Phase 06 remains In progress; no whole
+acceptance row advances. Private bindings are under `.local/report-preferences/`.
+
+D1466 is corrected by exact bounded layout comparison without importing a financial
+library into recovery metadata. Privacy and license rules are unchanged. D1465's
+reference name-join/current-label finding remains open; next unused defect D1467.
+
+**Exact next action:** read `.local/report-labels/next-scope.md`, compose report
+rows through the existing presentation owner, preserve frozen labels/identities
+and current scoped filters, then mount retained report controls and D3 interactions.
+Resolve complete date facts before filters without unbounded prefix regeneration.
+Continue encrypted spreadsheet/PDF delivery. These preferences are not mounted
+report acceptance evidence.
+
+Preserve A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10.
+Continue website/PWA work; GCP and deferred desktop validation remain non-blockers.
+No remote action is authorized. The completed one-shot finalizer must not run again.
+
+## Report navigation verified; continue retained charts (2026-11-09)
+
+Based on **c532a33** on **feature/schedule-timing**. The
+[navigation evidence](evidence/06.4-report-navigation.md) records **2,528 units/
+235 files**, **248 pure files at per-file four-metric 100%**, **seventeen static/
+build tasks**, including 48 component cases, and **twenty mutation/recovery smoke
+cases**. Inventory is **1,607 handwritten files**. Frontend/shared/hosted migrations
+remain **0.0.124 / 0152 / 0152**. Phase 06 remains In progress; no whole acceptance
+row advances. Private bindings are under `.local/report-navigation/`; next unused
+defect is D1465.
+
+Navigation preserves exact adjacent periods, retained data, full-budget anchors
+with filtered candidates and the unresolved chart's stop-at-current Previous mode.
+D1464 is corrected by matching displayed bills to open/closed identity. The retired
+five-year retention cutoff is replaced by actual data/calendar bounds under T0106,
+B11 and B12. Malformed current inputs and unexpected failures remain errors.
+
+**Exact next action:** read `.local/report-navigation/next-scope.md` and complete
+retained report UI/data composition, account filters/frozen labels, typed bilingual
+copy and shared occurrence editing. Port D3 interactions with actual lifecycle
+measurement and matching visual evidence, then encrypted spreadsheet/PDF delivery.
+These pure helpers are not mounted report acceptance evidence.
+
+Preserve A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10
+obligations. Continue website/PWA work; GCP and deferred desktop validation remain
+non-blockers. No remote action is authorized. The one-shot finalizer must not be
+rerun after completion.
+
+## Report aggregation verified; continue navigation (2026-11-09)
+
+Based on **0062e70** on **feature/schedule-timing**. The
+[aggregation evidence](evidence/06.4-report-aggregates.md) records **2,497 units/
+234 files**, **247 pure files at per-file four-metric 100%**, **seventeen static/
+build tasks**, including 48 component cases, and **twenty mutation/recovery smoke
+cases**. Inventory is **1,605 handwritten files**. Frontend/shared/hosted migrations
+remain **0.0.124 / 0152 / 0152**. Phase 06 remains In progress. Private bindings are
+under `.local/report-aggregates/`; next unused defect is D1464.
+
+Shared report facts, safe integer totals, retained bins and unresolved expense
+summaries preserve original actionable occurrences and frozen History. D1462 is
+corrected by clamping the final pay-period bin. The new helpers remain unmounted;
+this is not report UI or whole-feature acceptance evidence.
+
+**Exact next action:** read `.local/report-aggregates/navigation-disposition.md`
+and implement/test report navigation using complete date facts and shared period
+ranges. Preserve the repeated synthetic-period guard, any-future versus next-period
+checks and data filters. Replace the obsolete five-year retention cutoff with
+actual retained-data/calendar bounds. Then mount retained localized charts and
+encrypted spreadsheet/PDF downloads.
+
+Preserve A119/T0106, A094/A095, T0088/T0111, D1437 and banking-dependent B09/B10
+obligations. Continue website/PWA work; GCP and deferred desktop validation remain
+non-blockers. No remote action is authorized. The one-shot finalizer must not be
+rerun after completion.
+
+## Shared report presentation verified; continue aggregations (2026-11-09)
+
+Based on **7552214** on **feature/schedule-timing**. The
+[presentation evidence](evidence/06.4-report-presentation.md) records **2,474 units/
+233 files**, **246 pure files at per-file four-metric 100%**, **1,328 platform
+cases**, **66 occurrence browser regressions**, **twenty smoke cases** and **seventeen static/
+build tasks**, including 48 component cases. Inventory is **1,603 handwritten
+files**. Frontend/shared/hosted migrations are **0.0.124 / 0152 / 0152**.
+Phase 06 remains In progress; no whole acceptance row advances. Private bindings
+are under `.local/report-presentation/`; next unused defect is D1464.
+
+The same preparation now feeds Planner and complete payment-date report selection.
+Reads, committed versions/tombstones and original draft checks retain one owner.
+Reports keep read and latest revisions separate and preserve existing financial
+amounts and frozen archives. No new authoritative read or persisted draft ID is introduced. D1463 corrects
+conflict Retry Changes availability during background reads; its deterministic
+red reproduction and corrected repeats/full occurrence suite are preserved.
+The first broad graph remains recorded as 259 passed/one failed. No SQL or
+dependency change is introduced.
+
+**Exact next action:** read `.local/report-presentation/next-scope.md`, review the
+private report aggregation draft, and apply/test it after this verified commit.
+Derive period facts from the full supplied event set before filters. Retain integer
+minor units, frozen history direction, zero calendar bins, occupied pay-period
+bins and unresolved expense urgency/overdue behavior. Then continue data-aware
+navigation, retained chart interactions and encrypted spreadsheet/PDF downloads.
+
+Preserve A119/T0106 hard History deletion, A094/A095 standalone reference replacement,
+T0088/T0111 mappings, D1437 and source-dependent B09/B10 banking Resolve obligations.
+Continue through website/PWA completion. GCP and deferred desktop validation remain
+non-blockers; no remote action is authorized. The one-shot documentation finalizer
+for this slice must not be rerun after completion.
+
+## Report periods verified; continue shared presentation (2026-11-09)
+
+Based on **c50d060** on **feature/schedule-timing**. The
+[period evidence](evidence/06.4-report-periods.md) records **2,460 units/232 files**,
+**246 pure files at per-file four-metric 100%**, **seventeen static/build tasks**
+including 48 component cases, and **twenty mutation/recovery smoke cases**.
+Inventory is **1,602 handwritten files**; frontend/shared/hosted migrations remain
+**0.0.123 / 0152 / 0152**. D1459 is resolved by replacement range behavior; the
+reference is unchanged. Next unused defect is D1462. Phase 06 remains In progress;
+no whole acceptance row advances. Private bindings are under `.local/report-periods/`.
+
+The pure helper validates explicit base date, saved period, offset, income dates
+and earliest event date. Shared UTC calendar bounds and inclusive ranges preserve
+leap/year behavior. Pay periods retain rolling thirty-day fallback, exact adjacent
+income dates and a clamped early interval; future extrapolation is disjoint and
+keeps the supplied current date inside its current range. No UI, SQL or dependency
+changes are introduced. Data-aware navigation remains pending.
+
+**Exact next action:** read `.local/report-periods/next-scope.md` and extend report
+selection through `occurrence-presentation.ts`'s existing receipt/draft assembly.
+Refactor shared preparation once; do not copy reconciliation or fabricate persisted
+IDs for drafts. Preserve old Planner output and verify report membership for
+pending moves, updates/reset, newer reads, exact receipts and frozen History.
+Then implement shared reporting facts, safe aggregations/bins, navigation guards,
+retained chart interactions and encrypted spreadsheet/PDF downloads.
+
+Preserve A119/T0106 hard History deletion, A094/A095 standalone reference replacement,
+T0088/T0111 mappings, D1437 and source-dependent B09/B10 banking Resolve obligations.
+Continue through website/PWA completion. GCP and deferred desktop validation remain
+non-blockers; no remote action is authorized. This slice's one-shot documentation
+finalizer has run and must not be rerun against a later base.
+
+## Report selection verified; continue report periods (2026-11-09)
+
+Based on **f1f9424** on **feature/schedule-timing**. The
+[report selection evidence](evidence/06.4-report-occurrences.md) records **2,436
+units/231 files**, **245 pure files at per-file four-metric 100%**, **86 SQL cases**,
+**1,328 platform cases**, **44 movement browser cases**, **twenty smoke cases** and
+**seventeen static/build tasks**, including 48 component cases. Inventory is
+**1,600 handwritten files**; frontend/shared/hosted migrations are
+**0.0.123 / 0152 / 0152**. Phase 06 remains In progress; no whole acceptance row
+advances. Private bindings and measurements are under `.local/report-projection/`.
+D1457, D1458, D1460 and D1461 are resolved; D1459 remains open.
+Next unused defect is D1462.
+
+The bounded inclusive selector counts only endpoints and preserves exact cadence,
+calendar edges and safe ordinals. Report projection includes moved-in events,
+excludes moved-out and closed keys, retains frozen history and reuses shared
+financial calculations. It is not authoritative writable state. Indexed exact
+selection preserves all output fields in ten-year 12,000/120,000-event measurements.
+Calendar gestures also pin their eligible pointer-down original before drag
+activation, preserving it across reads while canceling on authority loss.
+
+**Exact next action:** implement and verify report period/navigation and common
+aggregation facts using shared date/money utilities and saved chart preferences.
+Read `.local/report-projection/next-scope.md`, including D1459's repeated final
+pay-period reproduction and the actual rolling 30-day no-income fallback. Preserve
+current-date injection, disjoint boundaries, frozen identity, complete range
+selection and existing optimistic ownership. Then mount retained report controls
+and encrypted spreadsheet/PDF downloads with real lifecycle/browser evidence.
+
+Continue manual/bulk reconciliation: A119/T0106 hard History deletion, A094/A095
+standalone reference replacement and exact T0088/T0111 mappings remain pending;
+source-dependent B09/B10 bulk Resolve belongs with canonical banking data and matching. D1437 remains open.
+Do not advance the whole phase while requirements remain. GCP and deferred desktop
+validation are non-blockers; no remote action is authorized. This slice's
+one-shot documentation finalizer has run; never rerun it against a later base.
+
+## Mounted Planner movement verified; continue remaining 06.4 work (2026-11-09)
+
+Based on **3e9bb3d** on **feature/schedule-timing**. The
+[movement evidence](evidence/06.4-planner-move-ui.md) records **2,408 units/229 files**,
+**244 pure files at per-file four-metric 100%**, **86 SQL cases/three files**,
+**1,328 platform cases/118 files**, **265 distinct browser cases**, **twenty smoke cases** and
+**seventeen static/build tasks**, including 48 component cases. One existing WebKit
+installability protocol case is skipped. Final visual evidence covers 48 cases,
+24 static predecessor pairs and 168 screenshots. Inventory is **1,597 handwritten
+files**; frontend/shared/hosted migrations are **0.0.122 / 0152 / 0152**. Private
+source, coverage, browser artifact and visual bindings are under
+`.local/planner-move-ui/`. D1447–D1456 are resolved; D1301 and D1437 remain open.
+Next unused D1457. Phase 06 remains In progress; no whole acceptance row advances.
+
+Grid pointer and keyboard moves, calendar day/order/empty-day drops and the
+bilingual form use complete peer preparation and the shared owner. Original
+gestures survive transient reads without silent rebasing. Unknown requests retain
+exact journal replay; conflicts preserve semantic context for explicit current
+review. Cancellation, authority retirement and late replies clean up. Older
+successful replay selects the current date, including after peer-only repairs.
+
+**Exact next action:** reconcile remaining manual/bulk obligations with the actual
+retained routes and tests, preserving D1437 and outstanding banking-dependent
+work. Begin bounded date-range schedule selection for retained report projection,
+reusing shared exact ordinal lookup and financial calculations. Read-only research
+and precise next steps are in `.local/planner-move-ui/next-scope.md`. Implement
+report data, period/navigation and all retained interactive reports, followed by
+encrypted spreadsheet/PDF downloads. No plaintext download bypass is authorized.
+
+Continue through the website/PWA track. GCP and deferred desktop validation
+remain non-blockers. No remote action is authorized. This slice's documentation
+finalizer has run; do not rerun it against a later base.
+
+## Shared move ownership verified; continue retained controls (2026-11-09)
+
+Based on **2e8b5d6** on **feature/schedule-timing**. The
+[ownership evidence](evidence/06.4-occurrence-move-ownership.md) records **2,408 units/229
+files**, **244 pure files at per-file four-metric 100%**, **86 SQL cases/three files**,
+**1,327 platform cases/118 files**, **twenty smoke cases** and **seventeen static/build
+tasks**, including 38 component cases. Inventory is **1,593 handwritten files**;
+frontend/shared/hosted migrations remain **0.0.121 / 0152 / 0152**. Source, coverage
+and browser artifact bindings are under `.local/planner-move-owner/`. D1446 is
+resolved; D1301 and D1437 remain open. Next unused D1447. Phase 06 remains In progress;
+no whole acceptance row advances.
+
+Move intent/results now join the shared occurrence owner and v1 journal. Complete
+originals and scope gate whole-batch optimistic display; all date/rank patches
+preserve payments. A pending revision-pinned move overlaps every same-budget
+occurrence write. Private baseline/Planner context stays in recovery storage and
+is stripped before RPC. Strict receipt matching prevents partial publication;
+newer complete reads suppress older drafts/receipts. Active sessions preserve
+unchanged recovery and retire held writes on budget switch. Actual SQL owner tests
+verify two-schedule commit, lost prepared reply, reload/replay and exact receipt
+count without altering payments, balances or schedules.
+
+**Exact next action:** port retained grid/calendar movement controls through
+`preparePlannerMove` and the owner. Preserve grid heading semantics, calendar
+same-day ordering, cross-date and empty-day drops, complete hidden peers and
+synchronous optimistic presentation. Keep original semantic uncertainty context
+and explicit current conflict review; no silent rebasing. Complete bilingual UI,
+keyboard/pointer accessibility, actual browser/SQL tests, retained visual comparison
+and a frontend version advance. Read-only reference notes for drag behavior are
+under `.local/planner-move-owner/next-ui.md`.
+
+Then continue manual/bulk dependencies and encrypted reports on the website/PWA
+track. GCP and deferred desktop validation remain non-blockers. No remote action
+is authorized. This slice's documentation finalizer has run; do not rerun it
+against a later base.
+
+## Complete move preparation verified; continue shared ownership (2026-11-09)
+
+Based on **1177a3a** on **feature/schedule-timing**. The
+[preparation evidence](evidence/06.4-planner-move-preparation.md) records **2,393
+units/228 files**, **244 pure files at per-file four-metric 100%**, **86 SQL cases/three
+files**, **1,309 platform cases/117 files**, **twenty smoke cases** and **seventeen
+static/build tasks**, including 38 component cases. Inventory is **1,590 handwritten
+files**; frontend/shared/hosted migrations remain **0.0.121 / 0152 / 0152**. Source,
+coverage, browser artifact bindings and original context measurements are under
+`.local/planner-move-preparation/`. D1445 is resolved; D1301 and D1437 remain open.
+Next unused D1446. Phase 06 remains In progress; no whole acceptance row advances.
+
+Bounded schedule lookup and shared selected financial projection prepare complete
+target-day peers, including customizations moved in from outside the display
+window. Archived and moved-out rows are excluded. Compact optional Planner context
+pins original moving/anchor identities, labels and dates even when only peers need
+patches. It survives serialization and is stripped with baseline context before
+public dispatch. Existing financial intents remain valid. Actual adapter SQL
+conformance executes prepared reorder, exact replay and unchanged financial readback.
+
+**Exact next action:** adopt move intent/results in the shared write union, journal
+and owner. Serialize same-budget occurrence writes while a revision-pinned move is
+pending. Validate all affected original rows before optimistic visibility, apply
+all date/rank drafts together, preserve payments and accept actual committed IDs.
+Keep old journals, unchanged uncertain retries and explicit conflict review.
+Newer complete reads suppress stale drafts and older receipts. See precise owner
+notes in `.local/planner-move-preparation/next-owner.md`.
+
+Then port retained grid/calendar controls and continue manual/bulk dependencies
+and encrypted reports on the website/PWA track. GCP and deferred desktop validation
+remain non-blockers. No remote action is authorized. This slice's documentation
+finalizer has run; do not rerun it against a later base.
+
+## Original move intent verified; continue complete preparation (2026-11-09)
+
+Based on **4963900** on **feature/schedule-timing**. The
+[intent evidence](evidence/06.4-occurrence-move-intent.md) records **2,364 units/226
+files**, **242 pure files at per-file four-metric 100%**, **86 SQL cases/three files**,
+**1,309 platform cases/117 files**, **twenty smoke cases** and **seventeen static/build
+tasks**, including 38 component cases. Inventory is **1,586 handwritten files**;
+frontend/shared/hosted migrations remain **0.0.121 / 0152 / 0152**. Private source,
+coverage and browser artifact bindings are under `.local/planner-move-intent/`.
+No new defect is recorded; D1301 and D1437 remain open. Next unused D1445. Phase 06
+remains In progress; no whole acceptance row advances.
+
+The strict original move intent binds scope and affected full parents/customizations
+from one complete authorized read. It rejects stale, foreign, closed, missing,
+duplicate or overflowed originals and strips the baseline from public commands.
+Receipts must preserve original parent/schedule content, existing customization
+IDs and unrelated overrides, creation times and coherent commit timestamps.
+Shared comparisons preserve ordinary edit and combined Save behavior. Real SQL
+and adapter conformance validate direct and serialized intent against committed
+receipts. Semantic target and journal/shared-owner adoption remain unimplemented.
+
+**Exact next action:** implement complete target-day move preparation, preserving
+the dragged event/day/anchor independently of rank-repair rows. Projection windows
+select original due dates; peers moved in from outside the display window must be
+included. Avoid unbounded full-history generation and unsafe ordinal arithmetic.
+The dragged event can require no patch while peers are rebased; never infer it
+from the first patch. Then extend journal/shared ownership for multi-flow overlap,
+all-or-none adoption, old-journal compatibility and unchanged uncertain retries.
+Conflicts require explicit current review before new requests.
+
+After that, port retained grid/calendar controls and continue manual/bulk
+dependencies and encrypted reports on the website/PWA track. GCP and deferred
+desktop validation remain non-blockers. No remote action is authorized. This
+slice's documentation finalizer has run; do not rerun it against a later base.
+
+## Planner move receipts verified; continue durable intent (2026-11-09)
+
+Based on **dc79f9d** on **feature/schedule-timing**. The
+[receipt evidence](evidence/06.4-occurrence-move-receipts.md) records **2,327 units/225
+files**, **241 pure files at per-file four-metric 100%**, **51 SQL cases/two files**,
+**1,309 platform cases/117 files**, **twenty smoke cases** and **seventeen static/build
+tasks**, including 38 component cases. Inventory is **1,583 handwritten files**;
+frontend/shared/hosted migrations remain **0.0.121 / 0152 / 0152**. Private source,
+coverage and browser artifact bindings are under `.local/planner-move-receipts/`.
+No new defect is recorded; D1301 and D1437 remain open. Next unused D1445. Phase 06
+remains In progress; no whole acceptance row advances.
+
+The pure matcher validates exact request/budget/next scope revision, complete
+affected parent/customization membership, safe next versions, open schedule
+positions and requested date/rank values. The data adapter now exposes
+`mutateOccurrenceMove`; browser hosted dispatch uses one RPC after bootstrap.
+Mismatched replies remain uncertain with request-slot cleanup and unchanged retry.
+Retired scopes cannot publish held results; both native transports refuse before
+credentials/call-ID/IPC. Actual SQL adapter conformance verifies a two-schedule
+move, stored replay and independent financial readback.
+
+**Exact next action:** implement durable original move intent with complete
+original scope and affected parent/customization rows, keeping baseline context
+out of public commands. Verify stable existing IDs and all untouched fields in
+receipts. Then extend the journal/shared occurrence owner for multi-flow overlap,
+all-or-none adoption, old-journal compatibility and uncertain recovery. Preserve
+original semantic event/day/anchor: the dragged row can need no patch when only
+its peers are rebased. Never assume the first patch is the dragged event.
+Research notes are in `.local/planner-move-receipts/next-design.md`.
+
+After that, port retained grid/calendar controls with complete target-day
+projection for hidden peers and dates beyond the display window. Conflicts need
+explicit current review before a new request. Continue manual/bulk dependencies
+and encrypted reports on the website/PWA track. GCP and deferred desktop validation
+remain non-blockers. No remote action is authorized. This slice's documentation
+finalizer has run; do not rerun it against the subsequent base.
+
+## Atomic Planner moves verified; continue receipt adoption (2026-11-09)
+
+Based on **b8e116e** on **feature/schedule-timing**. The
+[atomic move evidence](evidence/06.4-occurrence-move.md) records **2,298 units/224
+files**, **240 pure files at per-file four-metric 100%**, **272 SQL cases/seven
+files**, **1,302 platform cases/116 files**, **twenty smoke cases** and **seventeen
+static/build tasks**, including 38 component cases. Inventory is **1,579 handwritten
+files**; frontend/shared/hosted migrations are **0.0.121 / 0152 / 0152**. Private
+source/coverage/artifact bindings and original failures are under
+`.local/planner-move-sql/`. D1443–D1444 are resolved with original findings retained;
+D1301 and D1437 remain open. Next unused defect is D1445. Phase 06 remains In progress;
+no whole acceptance row advances.
+
+The strict date/rank batch pins original scope/parent/customization versions,
+requires unique same-day targets and commits one parent advance per affected flow,
+one grouped revision and durable replay. Current authority is checked before
+replay and after the budget guard. Payment/balance/history/schedule rows and
+unrelated overrides stay intact. Fifty new SQL cases cover late rollback, exact
+ranks, multiple schedules/positions, 501 targets, oversized request/receipt,
+revision overflow, both isolation levels and permission revocation. The complete
+105-table/327-routine privilege inventory passes all sixteen checks for both
+runtime catalogs; both raw types are regenerated.
+
+**Exact next action:** add exact command-to-receipt correlation and data-adapter
+dispatch for `occurrence.move`, with explicit capability refusal in both deferred
+native transports. Match exact request/budget/scope revision, complete affected
+flow/occurrence membership, safe next versions and requested dates/ranks before
+accepting a result. Then bind original complete projection and unchanged fields
+in durable intent, journal and shared owner, followed by retained grid/calendar
+controls. Targets outside the display window require complete target-day projection;
+conflicts require explicit current review. Keep SQL authority independent of client
+ordering calculations.
+
+Continue manual/bulk source/receipt dependencies and encrypted reports, preserving
+the website/PWA priority over desktop. GCP and deferred desktop validation remain
+non-blockers. No remote action is authorized. The local documentation finalizer
+has run; do not rerun it after this checkpoint is committed.
+
+## Pure Planner move preparation verified; continue atomic SQL (2026-11-09)
+
+Based on **92cc07d** on **feature/schedule-timing**. The
+[move evidence](evidence/06.4-planner-move.md) records **2,264 units/223 files**,
+**239 pure files at per-file four-metric 100%**, **1,302 platform cases/116 files**,
+**twenty smoke cases** and **seventeen static/build tasks**, including 38 component
+cases. Inventory is **1,575 handwritten files**; frontend/shared/hosted migrations
+remain **0.0.121 / 0151 / 0151**. Private logs and implementation/coverage/artifact
+bindings are under `.local/planner-move/`. D1301 and D1437 remain open; next unused
+defect is D1443. Phase 06 remains In progress; no whole acceptance row advances.
+
+The pure helper translates headed-grid drops and plans exact date/rank patches
+against the complete original projected order. Hidden peers, financial-type
+priority, schedule-position identities, original dates and unrelated payments/
+customizations remain intact. Exhausted decimal intervals rebase only affected
+same-day/type peers. No mounted movement or new SQL write is claimed yet.
+
+**Exact next action:** implement the narrow atomic date/rank batch command with
+budget edit authorization/lock, original parent/customization versions and scope
+revision, unique exact targets, one parent advance per affected flow, one grouped
+revision and durable replay. Preserve all unrelated fields/payments/history and
+verify hostile input, rollback, replay, concurrency and multiple schedules of one
+flow. Then receipt correlation, durable original intent, shared owner and retained
+grid/calendar controls. Ensure target-day projection completeness beyond the
+current display window. Research remains in `.local/planner-move/design.md`.
+
+Reconcile manual History with retained existing-occurrence create/Undo, keep
+matched bulk source/receipt dependencies explicit in phases 06/09, and continue
+encrypted reports and the remaining website/PWA work. GCP and deferred desktop
+validation remain non-blockers. No remote action is authorized.
+
+## Mounted History verified; continue Planner moves and bulk scope (2026-11-09)
+
+Based on **bb813a9** on **feature/schedule-timing**. The
+[mounted History evidence](evidence/06.4-history-ui.md) records **2,237 units/222
+files**, **238 pure files at per-file four-metric 100%**, **264 SQL cases/five
+files**, **1,302 platform cases/116 files**, **227 distinct browser regression cases**,
+**twenty smoke cases** and **seventeen static/build tasks**, including 38 component
+cases. Original tab-list/test-expectation failures are preserved; the corrected
+complete 52-case Planner suite passes. One existing protocol-specific WebKit installability case is skipped.
+Inventory is **1,573 handwritten files**. Frontend/shared/hosted migrations are
+**0.0.121 / 0151 / 0151**; preserve both automatic frontend advances.
+
+History now supports indexed bilingual search, persisted columns/statuses, frozen
+Event detail, current Flow detail and actual archived payments. Undo pins the
+original identities, versions, payments and reversal choice through unknown
+outcomes, offline recovery, different selection and reload. Explicit conflict
+review reads current rows before a new command. Only empty resolved events allow
+balance reversal; paid/deleted events restore original payments without repeating
+balance effects. Revocation/sign-out and retired reads cannot publish old detail.
+
+Visual comparison passes 60 reference/current pairs and 60 Spanish captures at
+393/1024/1440 px, both themes and 100%/200% text. Sixteen exact geometry differences
+in two phone/enlarged-text Event pairs are reviewed accessible stacking; all bounds
+pass and there are no unexpected differences. This compares adapted retained
+markup and actual current components, not a full reference application or hosted
+service. Private evidence/bindings are under `.local/history-mounted/`.
+D1424–D1436 and D1438–D1442 are resolved with original failures preserved. D1301 stays open;
+unchanged Planner success does not establish its root cause. D1437 records weak
+inherited bulk assertions; next unused defect D1443. Phase 06 remains In progress.
+
+Repository formatting and all nine final root checks pass. Hygiene covers
+**2,074 source files**, **63 combined web/Edge artifacts** and seven exact exceptions.
+The final audit verifies **30 changed files**, **1,648 portable links**, **20
+implementation hashes**, all **238 pure source/report bindings**, **58 browser
+artifacts**, **268 visual source/report/image artifacts** and **zero owned disposable
+databases**. Rebuilding during the final root gate reproduces the exact browser
+artifact hashes used by the regression and smoke runs. Privacy checks pass.
+D1301 and D1437 remain open; next unused defect is D1443.
+
+**Exact next action:** implement pure Planner move preparation and the authoritative atomic date/rank
+batch. Reuse exact decimal ordering, date-only utilities, original schedule
+identity and the complete occurrence owner. Preserve hidden peers, financial-type
+priority and all unrelated fields/payments. Follow with receipt correlation,
+durable original intent, shared owner, retained grid/calendar controls and actual
+SQL-backed recovery/conflict/authority evidence. Research is in
+`.local/planner-move/design.md`.
+
+Reconcile manual History scope with the retained existing-occurrence create/Undo
+behavior; no arbitrary editor is established by the reference. Keep matched bulk
+transactions and their source/receipt dependencies explicit in phases 06/09.
+Continue encrypted reports and remaining website/PWA work before desktop. GCP and
+deferred desktop validation are not blockers. No remote action is authorized.
+
+## History presentation and preferences verified; mount History (2026-11-08)
+
+Based on **3f9dff0** on **feature/schedule-timing**. The
+[presentation evidence](evidence/06.4-history-presentation.md) records **2,237
+units/222 files**, **238 pure files at per-file four-metric 100%**, **1,302 platform
+cases**, **41 SQL cases**, **twenty smoke cases** and **seventeen static/build tasks**
+passing, including **38 component cases**. Inventory is **1,565 handwritten files**.
+Frontend/shared/hosted migrations are **0.0.119 / 0151 / 0151**. Both raw catalogs
+are regenerated without signature changes. D1420–D1423 are resolved with original
+findings retained; next unused D1424. Existing D1301 remains open. Private source,
+coverage and browser bindings are under `.local/history-presentation/`; its
+one-shot finalizer has run. Phase 06 remains In progress; no whole acceptance row
+advances.
+
+Frozen grid rows preserve recorded labels, category palette position/type/parent,
+real IDs, signed amounts and explicit local action dates. Payment presentation
+validates the complete matching archive before safe totals and uses the historical
+category type and actual payment presence. History layout/status choices use the
+existing scoped preference store and portable export/adoption validator. Empty
+status selection remains valid; column reset preserves filters.
+
+Repository formatting and all nine final root checks pass. Hygiene covers
+**2,063 source files**, **62 combined web/Edge artifacts** and seven exact exceptions;
+the license inventory remains 1,287. The final audit verifies **24 changed files**,
+**1,613 portable links**, **17 implementation hashes**, all **238 pure source/report
+bindings**, **57 browser artifacts** and **zero owned disposable databases**. Privacy
+checks pass. Next unused defect is D1424.
+
+**Exact next action:** commit this verified dependency locally, then implement the
+mounted bilingual History grid, Event/Flow detail and Undo controls. Reuse the
+existing financial session, indexed search adapter, complete occurrence owner,
+archived read, immutable view/undo boundaries and durable mutation journal. Keep
+search/read revisions correlated; preserve original selection and reversal through
+unknown outcomes and explicit conflict review. Only empty resolutions offer balance
+reversal. Update scoped routes, PWA navigation, catalogs and the frontend version.
+Verify actual SQL-backed browser recovery, authority retirement, filters and matching
+retained visuals. Prior research is in `.local/history-ui/design.md` and `next.md`.
+
+Continue manual/bulk work and encrypted reports afterward, then remaining
+website/PWA dependencies before desktop. GCP and deferred desktop checks are not
+blockers. No remote action is authorized; original ancestry stays private.
+
+## Indexed History read verified; continue retained History UI (2026-11-08)
+
+Based on **68f27ca** on **feature/schedule-timing**. The
+[indexed search evidence](evidence/06.4-history-search.md) records **2,201 units/220
+files**, **236 pure files at per-file four-metric 100%**, **1,302 platform cases**,
+**201 SQL cases**, **twenty smoke cases** and **seventeen static/build tasks**
+passing, including **38 mounted component cases**. Inventory is **1,560 handwritten
+files**. Frontend/shared/hosted migrations are **0.0.119 / 0150 / 0150**. Both raw
+catalogs are regenerated. Phase 06 remains In progress; no whole acceptance row
+advances. D1414–D1419 are resolved with original findings retained; next unused
+D1420. Existing D1301 remains open. Private bindings/logs are under
+`.local/history-sql/`; its one-shot finalizer has run.
+
+The SQL read validates current budget authority, exact query/status/cursor and
+both budget and reindex tokens. It preserves frozen labels/payment IDs, per-row
+English/Spanish/simple dictionaries, operators and escaped literals, exact signed
+money, explicit local action dates and full reachability. Transport byte limits
+include the actual Unicode response envelope. Actual reindex progress/completion/
+supersession invalidates old tokens. The shared adapter validates every page,
+retires cancelled sessions and returns only complete results. Native IPC remains
+explicitly unavailable for this read; local SQL identity/recovery checks pass.
+
+Ten-year synthetic datasets span 2016–2025 at 3,653 and 36,530 rows. Full server-side
+traversal takes 960.334 ms and 11,022.919 ms across 37 and 366 pages, with all IDs
+distinct and terminal cursors reached. Five query forms have five recorded samples
+each; these are disposable database observations, excluding HTTP/browser latency.
+No hosted performance or mounted History acceptance is claimed.
+
+Repository formatting and all nine final root checks pass; the root graph takes
+**13.779s**. Hygiene covers **2,057 source files**, **62 combined web/Edge artifacts**
+and seven exact exceptions. License inventory remains 1,287. The final audit checks
+**twenty-six changed files**, **1,635 portable links**, **seventeen implementation
+hashes**, all **236 pure source/report bindings**, **57 browser artifacts** and
+**zero owned disposable databases**. Privacy checks pass. Next unused defect is
+D1420. No acceptance row advances from this dependency alone.
+
+**Exact next action:** record this verified dependency locally, then mount the
+retained bilingual History grid, Event/Flow detail and Undo controls. Read
+`.local/history-ui/design.md`, `next.md` in that directory, `docs/contracts/search.md`
+and the existing History view/undo/query/page boundaries. Reuse the shared scoped
+financial session, read adapter, mutation owner and durable journal. Preserve
+original frozen labels/colors, actual archived payments, explicit current-parent
+explanation, unknown-outcome replay and current conflict review. Only an empty
+resolved occurrence offers the balance-reversal switch; paid/deleted cases preserve
+their established financial behavior. Extend scoped preferences and routes.
+
+Complete browser recovery/conflict/authority and matching retained visual evidence.
+Then manual/bulk work and encrypted reports. Continue website/PWA before desktop;
+GCP and deferred desktop checks remain non-blockers. No remote action is authorized;
+original ancestry remains private.
+
+## History paging verified; continue indexed SQL/read adapter (2026-11-08)
+
+Based on **f2df7f5** on **feature/schedule-timing**. The [paging evidence](evidence/06.4-history-pages.md)
+records **2,201 units/220 files**, **236 pure files at per-file four-metric 100%**,
+**1,280 platform cases**, **twenty smoke cases** and **seventeen static/build tasks**
+passing, including **38 mounted component cases**. Inventory is **1,554 handwritten
+files**. Frontend/shared/hosted migrations remain **0.0.119 / 0149 / 0149**. Phase 06
+remains In progress; no whole acceptance row advances. D1413 preserves the original
+lint finding; next unused D1414. Existing D1301 remains open. Private bindings/logs
+are under `.local/history-pages/`; its one-shot finalizer has run.
+
+Repository formatting and all nine final root checks pass; the root graph takes
+**10.982s**. Hygiene covers **2,050 source files**, **62 combined web/Edge artifacts**
+and seven exact exceptions. License inventory remains 1,287. The final audit checks
+**thirteen changed files**, **1,600 portable links**, **five implementation hashes**,
+all **236 pure source/report bindings**, **57 browser artifacts** and **zero owned
+disposable databases**. Privacy checks pass. Next unused defect is D1414.
+
+**Exact next action:** commit this paging dependency locally, then implement
+migration 0150 and the shared indexed History search adapter. Read
+`.local/history-search/current.md`, `protocol-next.md` in that directory and
+`docs/contracts/search.md`. Existing SQL authorization and frozen serialization
+remain authoritative. Pin financial revision and reindex generation/after_id/
+completed within one snapshot; reject stale subsequent pages. Preserve actual
+stored-language text operators, typed money/date matching, literal fallback and
+explicit local action-date intervals. Verify actual hostile scope/cursor access,
+100+ rows, reindex batch/supersession, DST/skipped dates and ten-year performance.
+
+Then retained bilingual History grid, Event/Flow detail, undo, scoped filters/grid
+settings/routes, shared original owner/journal and explicit retry/conflict/authority
+handling. Complete browser and matching retained visual evidence. Manual/bulk work
+and encrypted reports follow. Continue website/PWA before desktop; GCP and deferred
+desktop checks remain non-blockers. No remote action; original ancestry stays private.
+
+## History query terms verified; continue indexed paging (2026-11-08)
+
+Based on **7b85060** on **feature/schedule-timing**. The [query evidence](evidence/06.4-history-query.md)
+records **2,170 units/219 files**, **235 pure files at per-file four-metric 100%**,
+**1,280 platform cases**, **twenty smoke cases** and **seventeen static/build tasks**
+passing, including **38 mounted component cases**. Inventory is **1,552 handwritten
+files**. Frontend/shared/hosted migrations remain **0.0.119 / 0149 / 0149**. Phase 06
+remains In progress; no whole acceptance row advances. D1412 preserves the original
+fixture finding; next unused D1413. Existing D1301 remains open.
+Private bindings/logs are under `.local/history-search/`; query-finalizer has run.
+
+Repository formatting and all nine final root checks pass; the root graph takes
+**10.338s**. Hygiene covers **2,047 source files**, **62 combined web/Edge artifacts**
+and seven exact exceptions. License inventory remains 1,287. The final audit checks
+**thirteen changed files**, **1,594 portable links**, **five implementation hashes**,
+all **235 pure source/report bindings**, **57 browser artifacts** and **zero owned
+disposable databases**. Privacy checks pass. Next unused defect is D1413.
+
+**Exact next action:** commit the query dependency locally, then implement strict
+History search page schemas, authorized indexed SQL and the shared adapter. Read
+`.local/history-search/current.md`, `protocol-next.md` in that directory and
+`docs/contracts/search.md`. Pin chronological createdAt/id cursors, budget revision
+and reindex generation/after_id/completed. Preserve text phrase/OR/negation, typed
+money/date matching, literal fallback and explicit action timezone. A recognized
+negative amount must not also become full-text negation. Verify actual dictionary
+batch/supersession changes, foreign cursor/count refusal, 100+ rows, local-day
+boundaries and ten-year synthetic performance. No complete SQL search is claimed.
+
+Then retained bilingual History grid, Event/Flow detail, undo, scoped filters/grid
+settings/routes, shared original owner/journal and explicit retry/conflict/authority
+handling. Complete browser and matching retained visual evidence. Manual/bulk work
+and encrypted reports follow. Continue website/PWA before desktop; GCP and deferred
+desktop checks remain non-blockers. No remote action; original ancestry stays private.
+
+## History undo preparation verified; continue indexed search (2026-11-08)
+
+Based on **26c0a9f** on **feature/schedule-timing**. The [undo preparation evidence](evidence/06.4-history-undo.md)
+records **2,122 units/218 files**, **234 pure files at per-file four-metric 100%**,
+**1,280 platform cases**, **124 SQL cases/two files**, **twenty smoke cases** and
+**seventeen static/build tasks** passing, including **38 mounted component cases**.
+Inventory is **1,550 handwritten files**. Frontend/shared/hosted migrations remain
+**0.0.119 / 0149 / 0149**. Phase 06 remains In progress; no whole acceptance row
+advances. D1411 preserves the pre-static assertion correction; next unused D1412.
+Existing D1301 stays open. Private exact source/report/artifact bindings and logs
+are under `.local/history-undo/`; its one-shot finalizer has run.
+
+Repository formatting and all nine final root checks pass; the root graph takes
+**10.048s**. Hygiene covers **2,044 source files**, **62 combined web/Edge artifacts**
+and seven exact exceptions. License inventory remains 1,287. The final audit checks
+**fourteen changed files**, **1,588 portable links**, **six implementation hashes**,
+all **234 pure source/report bindings**, **57 browser artifacts** and **zero owned
+disposable databases**. Privacy checks pass. Next unused defect is D1412.
+
+**Exact next action:** record this verified dependency locally, then implement
+indexed History search/read. Read `.local/history-search/current.md` and
+`docs/contracts/search.md`. Preserve stored-language phrase/OR/negation and escaped
+literal fallback, localized money/date/action-timezone forms and stable reachable
+pages. Financial scope revision alone does not pin reindex batches: correlate the
+existing History reindex profile's generation/after_id/completed token as well.
+Add strict pure query/cursor schemas, narrow authorized SQL and the shared adapter,
+with actual reindex, paging and ten-year synthetic performance evidence.
+
+Then mount the retained bilingual History grid, Event/Flow detail, undo, scoped
+filters/grid settings and routes. Use existing owner/journal, pinned original
+versions/actual archived rows, explicit reversal, current authority, exact uncertain
+retry and explicit conflict review. Complete actual browser and matching retained
+visual evidence. Manual/bulk work and encrypted reports follow. Continue website/
+PWA before desktop; GCP and deferred desktop checks remain non-blockers. No remote
+action; original ancestry stays private.
+
+## History inspection verified; continue pinned undo (2026-11-08)
+
+Based on **eb1090f** on **feature/schedule-timing**. Inventory is **1,548
+handwritten files**. The [History inspection evidence](evidence/06.4-history-view.md)
+records all **2,093 units/217 files**, **233 pure files at per-file four-metric
+100%**, **1,280 platform cases**, **34 SQL cases**, **twenty smoke cases** and
+**seventeen static/build tasks** passing, including **38 mounted component cases**.
+Frontend/shared/hosted migrations remain **0.0.119 / 0149 / 0149**. Phase 06 remains
+In progress; no whole acceptance row advances.
+
+D1409–D1410 retain original command/fixture failures and corrections; next unused
+defect is D1411. Existing D1301 remains open. Private evidence is under
+`.local/history-ui/`, including six implementation hashes, all 233 pure source/
+report bindings and 57 browser artifacts. The finalizer is one-shot and has run.
+
+Repository formatting and all nine final root checks pass; the root graph takes
+**10.393s**. Hygiene covers **2,041 source files**, **62 combined web/Edge artifacts**
+and seven exact exceptions. License inventory remains 1,287. The final audit checks
+**fourteen changed files**, **1,582 portable links**, **six implementation hashes**,
+all **233 pure source/report bindings**, **57 browser artifacts** and **zero owned
+disposable databases**. Privacy checks pass. Next unused defect is D1411.
+
+**Exact next action:** commit this verified boundary locally, then implement pinned
+undo context using complete original history and actual archived rows. Private
+untested drafts are under `.local/history-undo/`; review before adoption. Reuse the
+existing shared resolution intent/owner/journal, original parent/history versions,
+explicit optional reversal and current authority. Then indexed search/read and the
+retained bilingual History grid, Event/Flow detail, undo, filters/settings/routes.
+Preserve stored-language websearch phrase/OR/negation, literal fallback and localized
+money/date/action-timezone forms. Manual/bulk operations and encrypted reports
+follow. Continue website/PWA before desktop; GCP and deferred desktop checks remain
+non-blockers. No remote action; original ancestry remains private.
+
+## Resolution controls verified; continue History (2026-11-08)
+
+Based on **3929104** on **feature/schedule-timing**. All **2,066 units/216 files**,
+**232 pure files at per-file four-metric 100%**, **1,280 platform cases/115 files**,
+**120 SQL cases**, **42 resolution cases**, **64 editor cases**, **52 Planner
+cases**, six shared-modal cases, twenty smoke cases and seventeen static/build
+tasks pass, including 38 component cases. Inventory is **1,546 handwritten files**.
+Frontend/migrations are **0.0.119 / 0149 / 0149**. Phase 06 remains In progress;
+no whole acceptance row advances.
+
+The [resolution evidence](evidence/06.4-resolution-ui.md) records pinned actions,
+clean Add prefills, original-request recovery and explicit current payment review.
+Visual comparison covers 36 pairs and 36 Spanish captures. Twenty-six pairs have
+112 exact reviewed geometry differences for copy, label casing and phone wrapping;
+all other selected measurements match. No pixel-identity claim is made.
+D1396–D1408 retain findings and verified corrections; next unused defect is D1409.
+The first Planner graph passes 51/52 with the existing D1301 readiness symptom.
+The unchanged complete repeat passes; D1301 remains open and is not claimed fixed.
+
+Private logs, seventeen implementation hashes, all pure source/report bindings and
+57 browser artifact hashes are under `.local/resolution-ui/`. Heavy gates remain
+serialized and bound to unchanged source. The document finalizer is one-shot;
+do not rerun it.
+
+Repository formatting and all nine final root checks pass; the root graph takes
+**10.705s**. Hygiene covers **2,038 source files**, **62 combined
+web/Edge artifacts** and seven exact exceptions; the license inventory remains
+1,287. The final audit verifies **27 changed files**,
+**1,584 portable links**, **17 implementation hashes**, all **232
+pure source/report bindings**, **57 exact browser artifacts** and **zero owned
+disposable databases**. Privacy checks pass. Next unused defect is D1409.
+
+**Exact next action:** record this verified dependency locally, then immediately
+implement History presentation and pinned undo context.
+Follow `.local/history-ui/next.md`. Reuse complete frozen history, pinned archived
+payment reads and the existing shared unresolve intent/owner; do not reconstruct
+archived payment IDs or financial totals. Preserve historical labels, optional
+balance reversal, current authority, exact retries and explicit conflict review.
+Inspect indexed search semantics before adding the bilingual History grid, Event/
+Flow detail tabs, filter/settings and actual undo journeys. Then manual/bulk work
+and encrypted reports. Keep website/PWA ahead of desktop; GCP and deferred desktop
+validation remain non-blockers. No remote action; original ancestry stays private.
+
+## Staged transaction editor verified; continue resolution UI (2026-11-08)
+
+Based on **dccb91b** on **feature/schedule-timing**. All **2,037 units/215 files**,
+**231 pure files at per-file four-metric 100%**, **1,280 platform cases/115 files**,
+**36 SQL cases**, **64 editor cases**, **52 Planner cases**, six shared-modal cases,
+twenty smoke cases and seventeen static/build tasks pass. Inventory is **1,541
+handwritten files**. Frontend/migrations are **0.0.118 / 0149 / 0149**. Phase 06
+remains In progress; no whole acceptance row advances.
+
+The [editor evidence](evidence/06.4-transaction-editor.md) records staged manual
+payments and one atomic header Save through the existing owner. It preserves
+original context, exact retries, minimal reviewed payment patches, protected
+inspection, dirty drafts and keyboard cleanup. The calendar's early-dismissal
+reopening is corrected. Full visual comparison covers 72 English reference/current
+pairs and 72 Spanish captures. Sixty-two pairs match all selected measurements;
+ten phone pairs have 130 exact reviewed geometry corrections for containment and
+readable confirmation. Fonts/colors and all other measurements match. No pixel
+identity claim is made. D1375–D1395 retain findings and verified corrections; next
+unused defect is **D1396**.
+
+Private logs, twenty-four implementation hashes, all pure source/report bindings
+and 57 browser artifact hashes are under `.local/transaction-editor/`. Unit/platform/
+SQL evidence remains bound to unchanged relevant source; final static/components
+and browser gates verify the later calendar/style corrections. Heavy gates are
+serialized. The document finalizer is one-shot; do not rerun it.
+
+Repository formatting and all nine final root checks pass; the root graph takes
+**10.578s**. Hygiene covers **2,031 source files**, **62 combined web/Edge artifacts**
+and seven exact exceptions; the license inventory remains 1,287. Final audit
+verifies **32 changed files**, **1,559 portable links**, **24 implementation hashes**,
+all **231 pure source/report bindings**, **57 exact browser artifacts** and **zero
+owned disposable databases**. Privacy checks pass. D1395 preserves the correction
+from combined artifact counts to browser-only bindings; next unused defect is D1396.
+
+**Exact next action:** record this verified dependency locally if still uncommitted,
+then immediately implement retained Resolve Event/Delete Event controls and pinned
+confirmations. Follow private `.local/resolution-ui/next.md`. Add Transaction from
+the no-payment prompt must open the real editor with a clean prefill; it must not
+save or resolve automatically. Keep actual balance semantics, exact uncertainty,
+explicit conflict review, authority retirement, bilingual copy and visual evidence.
+Receipt correlation, durable resolution intent, shared ownership and pinned archived
+payment reads are already implemented; do not repeat those dependencies. Continue
+history undo, manual/bulk work and encrypted reports. GCP and desktop are deferred.
+No remote action; original ancestry remains unpublished.
+
+## Shared combined Save owner verified; continue retained UI (2026-11-08)
+
+This dependency is based on **2bc08ce** on **feature/schedule-timing**. All **1,971
+units/212 files**, **228 pure files at per-file four-metric 100%**, **1,280 platform
+cases/115 files**, **36 SQL cases**, **34 editor cases**, **52 Planner cases**, twenty
+smoke cases and seventeen static/build tasks pass. No new defect is recorded; next
+unused ID is **D1375**. Inventory is **1,531 handwritten files**. Frontend/migrations
+remain **0.0.117 / 0149 / 0149**. Phase 06 remains In progress; no whole acceptance
+row advances. Combined Save has shared ownership but no retained transaction UI yet.
+
+Private evidence, twelve implementation hashes, complete portable coverage bindings
+and 62 browser artifact hashes are under `.local/occurrence-save-owner/`. Its one-shot
+document finalizer has run; do not rerun it.
+
+Repository formatting, final changed-document formatting and all nine root checks
+pass. Hygiene covers 2,019 source files and 62 artifacts; the license inventory
+remains 1,287. Final audit verifies nineteen changed files, 1,175 portable links,
+twelve implementation hashes, all 228 pure source/report bindings, 62 exact browser
+artifacts and zero owned disposable databases. Privacy checks pass. No new defect
+is recorded; next unused ID remains D1375.
+
+**Exact next action:** commit this verified dependency locally, then
+immediately implement retained staged transaction editing. Follow private
+`ui-next.md`. Pin payment/reference context from the same original complete read as
+occurrence fields. Explicit local operation identities must not masquerade as
+persisted payment IDs. Preserve unchanged original null/empty/whitespace fields,
+valid open-work inclusion once, invalid blocking, blank omission, untouched-prefill
+cleanliness and one atomic header Save through the existing owner.
+
+Keep dirty drafts through refresh, reviewed conflicts, protected inspection,
+keyboard cleanup, bilingual typed copy, retained visual comparisons and frontend
+version advance. Then resolution/history/manual and bulk controls and encrypted
+reports. GCP and desktop remain outside the website/PWA critical path. No remote
+action; original local ancestry remains unpublished.
+
+## Combined original intent verified; continue shared ownership (2026-11-08)
+
+This dependency is based on **db528a8** on **feature/schedule-timing**. All **1,956
+units/211 files**, **228 pure files at per-file four-metric 100%**, **1,262 platform
+cases/114 files**, **36 SQL cases**, twenty smoke cases and seventeen static/build
+tasks pass. D1374 preserves the corrected final formatting invocation; next unused
+ID is **D1375**. Inventory is **1,528 handwritten files**. Frontend/migrations remain **0.0.117 / 0149 / 0149**.
+Phase 06 remains In progress; no whole acceptance row advances. Shared combined
+ownership and retained UI are still next.
+
+Private evidence, eight implementation hashes, complete portable coverage bindings
+and 62 browser artifact hashes are under `.local/occurrence-save-intent/`. Its
+one-shot document finalizer has run; do not rerun it.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 2,015
+source files and 62 artifacts; the license inventory remains 1,287. The final audit
+verifies sixteen changed files, 1,549 portable links, eight implementation hashes,
+all 228 pure source/report bindings, 62 exact browser artifacts and zero owned
+disposable databases. Privacy checks pass. D1374 preserves the corrected formatting
+invocation; next unused defect is D1375.
+
+**Exact next action:** commit this verified dependency locally, then immediately add combined intent/result to the existing occurrence
+owner and journal. Preserve original context through newer reads, old journal keys,
+parent overlap, durable-before-dispatch behavior, authority invalidation and cleanup.
+Canonicalize multiple deletion tombstones and creation mappings for replay. Match
+pending original context without manufacturing financial rows; actual committed
+presentation remains separate from complete reads. Follow private `design.md` and
+`current.md`, then the owner continuation design.
+
+Continue retained staged inline/header Save with valid open work included once,
+invalid blocking, blank omission and untouched-prefill cleanliness. Preserve
+original unedited values, keyboard cleanup, dirty drafts/conflict review, complete
+English/Spanish copy, retained visual comparisons and frontend version advance.
+Then resolution/history/manual and bulk controls and encrypted reports. GCP and
+desktop remain outside the website/PWA critical path. No remote action; original
+local ancestry remains unpublished.
+
+## Combined receipt/adapter verified; continue durable intent (2026-11-08)
+
+This dependency is based on **978c7d9** on **feature/schedule-timing**. All **1,896
+units/210 files**, **227 pure files at per-file four-metric 100%**, **1,262 platform
+cases/114 files**, **36 SQL cases**, twenty mutation smoke cases and seventeen
+static/build tasks pass. D1370–D1373 retain failures/review and verified corrections;
+next unused defect is **D1374**. Inventory is **1,525 handwritten files**.
+Frontend/migrations remain **0.0.117 / 0149 / 0149**. Phase 06 remains In progress;
+no whole acceptance row advances. The combined method has no retained UI consumer.
+Both deferred native transports explicitly refuse it before IPC.
+
+Private logs, nineteen implementation hashes, complete portable coverage bindings
+and 62 browser artifact hashes are under `.local/occurrence-save-receipt/`. Its
+document finalizer is one-shot and has run; do not rerun it.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 2,011
+source files and 62 artifacts; the license inventory remains 1,287. The final audit
+verifies twenty-seven changed files, 1,544 portable links, nineteen
+implementation hashes, all 227 pure source/report bindings, 62 exact browser
+artifacts and zero owned disposable databases. Privacy checks pass. Next unused
+defect remains D1374.
+
+**Exact next action:** commit this verified dependency locally, then immediately
+implement durable original
+combined intent and shared-owner adoption. Follow private `receipt-design.md` in
+the preceding protocol evidence directory. Retain the original customization,
+complete selected payments and posting/category context; verify unchanged fields
+and exact nonzero net account membership without reconstructing balances/versions.
+Keep journal keys, parent overlap, durable-before-dispatch behavior, authority
+invalidation and complete-read separation. Canonicalize both multiple deletion
+tombstones and creation mappings for replay comparison.
+
+Continue retained staged inline/header Save with valid open work once, invalid
+blocking, blank omission, untouched-prefill cleanliness and original unedited
+null/empty/whitespace preservation. Include keyboard cleanup, dirty-draft/conflict
+review, bilingual copy, retained visual comparisons and UI version advance. Then
+resolution/history/manual and bulk controls and encrypted reports. GCP and desktop
+remain outside the website/PWA critical path. No remote update; original local
+ancestry remains unpublished.
+
+## Atomic Save protocol/SQL verified; continue receipt ownership (2026-11-08)
+
+This dependency is based on **0185dee** on **feature/schedule-timing**. All **1,863
+units/209 files**, **226 pure files at per-file four-metric 100%**, **1,255 platform
+cases**, **184 distinct SQL cases**, **34 editor cases**, **52 Planner cases**,
+twenty mutation smoke cases and seventeen static/build tasks pass. SQL evidence
+separates the original 183-case graph from the later 35-case combined suite with
+one new local recovery control. D1366–D1369 retain failures and verified fixes;
+next unused defect is **D1370**. Inventory is **1,520 handwritten files**.
+Frontend/migrations are **0.0.117 / 0149 / 0149**. Phase 06 remains In progress;
+no whole acceptance row advances. No new combined adapter or UI is connected yet.
+
+Private logs, nine implementation hashes, complete portable coverage bindings
+and 62 browser artifact hashes are under `.local/occurrence-save/`. Its document
+finalizer is one-shot and has run; do not rerun it.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 2,005
+source files and 62 artifacts; the license inventory remains 1,287. The final audit
+verifies seventeen changed files, 1,534 portable links, nine implementation hashes,
+all 226 pure source/report bindings, 62 exact browser artifacts and zero owned
+disposable databases. Privacy checks pass. Next unused defect remains D1370.
+
+**Exact next action:** commit this verified protocol/SQL dependency locally, then
+immediately implement command
+receipt correlation, durable original combined intent and shared adapter/owner
+dispatch. Follow private `receipt-design.md`. Match exact target, operations,
+created-ID mappings, original unedited fields and final nonzero account membership;
+individual-write account checks are insufficient for a combined net-zero Save.
+Preserve original uncertainty context, existing journal keys, parent overlap and
+complete-read separation. Canonicalize multiple deletion tombstones for replay.
+
+Then connect retained staged inline/header Save, valid open-work inclusion once,
+invalid blocking, blank omission and untouched-prefill cleanliness. Preserve
+original unedited null/empty/whitespace fields, keyboard cleanup, dirty drafts and
+conflict review. Include English/Spanish copy, actual retained visual comparisons
+and frontend version advance. Continue resolution/history/manual and bulk controls
+and encrypted reports. GCP and desktop remain outside the website/PWA critical
+path. No remote update; original local ancestry remains unpublished.
+
+## Pinned transaction forms verified; continue atomic Save (2026-11-08)
+
+This dependency is based on **8aad4ee** on **feature/schedule-timing**. All **1,823
+units/208 files**, **225 pure files at per-file four-metric 100%**, seventeen static/
+build tasks and twenty mutation smoke cases pass. No new defect is recorded; next
+unused defect remains **D1366**. Inventory is **1,516 handwritten files**.
+Frontend/migrations remain **0.0.117 / 0148 / 0148**. Phase 06 remains In progress;
+no whole acceptance row advances. Prior platform/SQL/editor/Planner results belong
+to the preceding shared-owner dependency, not a new run for these pure helpers.
+
+Private logs, four implementation hashes, complete portable coverage bindings
+and 62 browser artifact hashes are under `.local/transaction-form/`. Its document
+finalizer is one-shot and has run; do not rerun it.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 2,000
+source files and 62 artifacts; the license inventory remains 1,287. The final audit
+verifies eleven changed files, 1,156 portable links, four implementation hashes,
+all 225 pure source/report bindings, 62 exact browser artifacts and zero owned
+disposable databases. Privacy checks pass. Next unused defect remains D1366.
+
+**Exact next action:** commit this verified dependency locally, then implement
+the atomic combined
+occurrence-field/payment save described in private `atomic-save-design.md`.
+Retained inline forms stage work for header Save. Aggregate final account effects
+once and check final payment totals; sequential writes could partially save a draft
+or reject valid final balances because of an intermediate state. Preserve actual
+original/protected rows, safe versions, exact whole-request replay and rollback.
+Reuse current authoritative SQL helpers and scoped ownership; verify with real SQL.
+
+When deriving patches, compare original/current draft fields before applying text
+normalization, preserving untouched empty/null/whitespace values. These helpers
+neither dispatch writes nor prove once-only header Save. Continue the retained
+bilingual UI, keyboard cleanup, dirty-draft preservation, conflict review, valid
+open-work inclusion once and blank omission, with visual comparisons and frontend
+version advance. Then resolution/history/manual and bulk controls and encrypted
+reports. GCP and desktop remain outside the website/PWA critical path. No remote
+update; original local ancestry remains unpublished.
+
+## Shared transaction owner verified; continue retained forms (2026-11-08)
+
+This dependency is based on **4e46f16** on **feature/schedule-timing**. All **1,781
+units/207 files**, **1,255 platform cases/113 files**, **96 SQL cases**, **34 editor
+cases**, **52 Planner cases**, twenty smoke cases and seventeen static/build tasks
+pass. All **224 pure files** meet per-file four-metric 100%. D1364–D1365 preserve
+fixture failures and verified corrections. Next unused defect is **D1366**.
+Frontend/migrations remain **0.0.117 / 0148 / 0148**. Phase 06 remains In progress;
+no whole acceptance row advances.
+
+Private logs, eleven implementation hashes, complete portable coverage bindings
+and 62 browser artifact hashes are under `.local/transaction-owner/`. Its document
+finalizer is one-shot and has run; do not rerun it.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 1,997
+source files and 62 artifacts; the license inventory remains 1,287. The final audit
+verifies nineteen changed files, 1,520 portable links, eleven implementation hashes,
+all 224 pure source/report bindings, 62 exact browser artifacts and zero owned
+disposable databases. Privacy checks pass. Next unused defect remains D1366.
+
+**Exact next action:** commit this verified dependency locally, then immediately
+adopt/test the pinned
+transaction form/context helpers prepared under `.local/transaction-form/`.
+Those candidates have not passed checks. Follow private `form-design.md` in the
+owner evidence directory. Preserve actual original payments, effective posting
+accounts, explicit null clearing, protected inspection and safe localized amounts.
+
+The retained inline form stages changes for header Save. Implement an atomic
+combined field/payment save contract through existing SQL helpers and shared
+ownership before connecting that UI; sequential writes could partially persist a
+single draft. Preserve exact whole-request recovery and original context. Header
+Save includes valid open work once, blocks invalid work, ignores a blank new draft,
+and does not treat untouched prefill as dirty. Retain keyboard cleanup and dirty
+drafts through refresh. Continue bilingual retained UI/visual checks and version
+advance, resolution/history and encrypted reports. GCP and desktop remain outside
+the website/PWA critical path. No remote update; local ancestry remains private.
+
+## Durable payment intent verified; continue shared ownership (2026-11-08)
+
+This dependency is based on **f6e2bd4** on **feature/schedule-timing**. All **1,770
+units/206 files**, **1,240 platform cases/112 files**, **96 SQL cases**, twenty smoke
+cases and seventeen static/build tasks pass. All **224 pure files** meet per-file
+four-metric 100%. No new defect is recorded; next unused defect is **D1364**.
+Frontend/migrations remain **0.0.117 / 0148 / 0148**. Phase 06 remains In progress;
+no whole acceptance row advances.
+
+Private evidence, seven implementation hashes, complete portable coverage bindings
+and 62 browser artifact hashes are under `.local/transaction-intent/`. Its document
+finalizer is one-shot and has run; do not rerun it.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 1,993
+source files and 62 artifacts; the license inventory remains 1,287. The final audit
+verifies fourteen changed files, 1,145 portable links, seven implementation hashes,
+all 224 pure source/report bindings, 62 exact browser artifacts and zero owned
+disposable databases. Privacy checks pass. Next unused defect remains D1364.
+
+**Exact next action:** commit this verified dependency locally. Continue immediately with
+transaction adoption in the existing occurrence owner and journal; follow private
+`ownership-design.md`. Preserve old keys, parent-flow overlap, exact durable retry,
+authority invalidation and complete-read separation. Strip original context before
+mutateTransaction and retain it through recovery after a newer read removes rows.
+
+Extend actual committed presentation with transaction tombstones and guarded
+upserts. Preserve unrelated entities sharing the same ID in another kind and do
+not resurrect older payments. Pending context must not manufacture payment IDs,
+versions or account balances. Then implement pinned transaction forms and retained
+inline/header-Save behavior, resolution/history controls and encrypted reports,
+including complete English/Spanish text, visual comparisons and UI version advance.
+GCP and desktop remain outside the website/PWA critical path. No remote update is
+included; original local ancestry remains unpublished.
+
+## Payment receipts verified; continue durable original intent (2026-11-08)
+
+This dependency is based on **19fae97** on **feature/schedule-timing**. All **1,723
+units/205 files**, **1,240 platform cases/112 files**, **75 SQL cases**, twenty smoke
+cases and seventeen static/build tasks pass. All **223 pure files** meet per-file
+four-metric 100%. D1362–D1363 preserve original fixture failures and verified
+corrections. Frontend/migrations remain **0.0.117 / 0148 / 0148**. Phase 06 remains
+In progress; no whole acceptance row advances. Next unused defect **D1364**.
+
+Private evidence, seven implementation hashes, complete portable coverage bindings
+and 62 browser artifact hashes are under `.local/transaction-receipt/`. Its document
+finalizer is one-shot and has run; do not rerun it.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 1,989
+source files and 62 artifacts; the license inventory remains 1,287. The final audit
+verifies fifteen changed files, 1,520 portable links, seven implementation hashes,
+all 223 pure source/report bindings, 62 exact browser artifacts and zero owned
+disposable databases. Privacy checks pass. Next unused defect is D1364.
+
+**Exact next action:** commit this verified dependency locally. Continue immediately with
+durable transaction intent; follow private `durable-intent-design.md`. Retain the
+original payment (null for create) and effective source/destination account IDs
+from the pinned complete occurrence. Require exact original identity/version and
+manual/applied/open/unprotected state. Strip baseline context from public commands.
+
+Match original unchanged fields and exact account membership without recomputing
+balances. Equal/zero amount changes return no account updates. A later complete
+read cannot replace the original baseline during uncertain recovery, especially
+when deletion already removed the payment. Then extend shared occurrence ownership,
+journal and committed presentation to transactions while preserving old keys and
+parent-flow overlap. Continue retained inline forms, header-Save draft semantics,
+resolution/history controls and encrypted reports with the required visual,
+bilingual and frontend-version gates. GCP and desktop remain outside the website/PWA
+critical path. No remote update is included; original ancestry remains unpublished.
+
+## Archived payments verified; continue recorded transactions (2026-11-08)
+
+This dependency is based on **d70dbc3** on **feature/schedule-timing**. All **1,688
+units/204 files**, **1,237 platform cases/112 files**, **56 SQL cases**, **52 Planner
+cases**, twenty smoke cases and seventeen static/build tasks pass. All **222 pure
+files** meet per-file four-metric 100%. D1359–D1361 preserve original failures and
+verified corrections. Frontend/migrations are **0.0.117 / 0148 / 0148**. Phase 06
+remains In progress; no whole acceptance row advances. Next unused defect **D1362**.
+
+Evidence, twenty implementation hashes, complete pure/report bindings and 62 browser
+artifact hashes are under `.local/history-transactions/`. Its document finalizer is
+one-shot and has run; do not rerun it. Original failed SQL graphs, fixture sources,
+diagnostic and smoke invocation remain preserved.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 1,986
+source files and 62 build artifacts; the license inventory remains 1,287. The final
+audit verifies 29 changed files, 1,518 portable links, twenty implementation hashes,
+all 222 pure source/report bindings, 62 exact browser artifact hashes and zero owned
+disposable databases. Privacy checks pass. Next unused defect is D1362.
+
+**Exact next action:** commit this verified dependency locally. Continue immediately with
+recorded-payment receipt correlation; follow private `next.md`. The existing
+transaction adapter currently verifies generic request correlation only. Bind
+actual create/update/delete replies to exact target, fields and next versions;
+then retain original payment/effective occurrence context for durable intent and
+shared ownership. Never infer override accounts from parent flow fields or compute
+current account balances from stale context.
+
+The archived reader now supplies complete actual payments pinned to the original
+history and scope versions. Undo still needs its original complete-read history
+and explicit reverse-balance choice. Continue retained inline transaction forms,
+Resolve/Delete confirmations, history and encrypted reports. Header Save includes
+a valid open payment draft exactly once; untouched prefill makes no request.
+Preserve retained visual behavior, bilingual copy and the frontend version gate
+when shipping UI. GCP and desktop remain outside the website/PWA critical path.
+No remote update is included; original local ancestry remains unpublished.
+
+## Shared resolution ownership verified; continue archived payments (2026-11-08)
+
+This dependency is based on **0ac5867** on **feature/schedule-timing**. All **1,679
+units/203 files**, **1,219 platform cases/111 files**, **84 resolution SQL cases**,
+**34 editor cases**, **52 Planner cases**, twenty smoke cases and seventeen static/
+build tasks pass. All **220 pure files** meet per-file four-metric 100%. D1354–D1358
+preserve original findings and verified corrections. Frontend/migrations stay
+**0.0.117 / 0147 / 0146**. Phase 06 remains In progress; next unused defect **D1359**.
+Evidence, sixteen implementation hashes, complete pure/report bindings and 57 exact
+browser artifact hashes are under `.local/resolution-owner/`. Its one-shot document
+finalizer has run; do not rerun it or append the already included additional unit.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 1,978
+source files and 62 artifacts; the license inventory remains 1,287. The final audit
+verifies 24 changed files, 1,512 portable links, sixteen implementation hashes,
+all 220 pure source/report bindings, 57 exact browser artifacts and zero owned
+disposable databases. Privacy checks pass. Original failed graphs and decoded
+readiness evidence remain preserved. Next unused defect is D1359.
+
+**Exact next action:** commit this verified owner locally. Continue immediately with the authorized bounded archived-payment read;
+follow private `next.md` and `archived-read-design.md`. Current complete occurrence
+reads expose archived payment IDs only. Pin history ID/version and scope revision,
+assemble only complete authorized traversal and supply actual original entities
+to durable undo intent. Never reconstruct missing payment values from IDs.
+
+The owner already shares old journal keys, parent-flow overlap, exact recovery and
+complete-read separation. Pending resolution invents no financial entities; actual
+receipts alone archive/restore payments and update history/account display. No new
+resolution UI action is exposed. Then add recorded transaction editors, retained
+resolve/delete/history/undo controls and encrypted reports. GCP and desktop remain
+outside the website/PWA critical path. No whole acceptance row advances. No remote
+update is included; original local ancestry remains unpublished.
+
+## Resolution intent verified; continue shared ownership (2026-11-08)
+
+This dependency is based on **98093f1** on **feature/schedule-timing**. All **1,671
+units/202 files**, **1,207 platform cases/110 files**, **84 resolution SQL cases**,
+twenty smoke cases and seventeen static/build tasks pass. All **219 pure files**
+meet per-file four-metric 100%. D1353 preserves the original zero-task invocation
+and verified executed tests. Frontend/migrations remain **0.0.117 / 0147 / 0146**.
+Phase 06 remains In progress; next unused defect is **D1354**. Evidence, five
+implementation hashes and complete pure/report bindings are under
+`.local/resolution-intent/`.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 1,973
+source files and 62 artifacts; the license inventory remains 1,287. The final audit
+verifies thirteen changed files, 1,508 portable links, five implementation hashes,
+all 219 pure source/report bindings and zero owned disposable databases. Privacy
+checks pass. Next unused defect is D1354.
+
+**Exact next action:** commit the verified pure dependency locally, then immediately
+extend the existing occurrence owner and journal with resolution intent/results.
+Follow private `next.md`. Preserve old keys and editor contracts, parent-flow
+overlap, exact durable retry and complete reads. Extend committed presentation
+with actual history, restored/archived payments and per-kind tombstones. Pending
+resolution must not invent financial entities or account balances.
+
+Undo intent now requires complete original archived payment entities. The current
+occurrence read supplies only their IDs in history; implement an authorized
+bounded archived-payment/complete-target read before browser undo submission.
+Do not invent missing entities. Continue recorded transactions, retained
+resolution/history UI and encrypted reports. GCP and desktop remain outside the
+website/PWA critical path; checkpoints and local commits are continuation points.
+No remote update is included; original ancestry remains unpublished.
+
+## Resolution receipts verified; continue durable intent (2026-11-08)
+
+This dependency is based on **a12a72c** on **feature/schedule-timing**. All **1,633
+units/201 files**, **1,207 platform cases/110 files**, **60 resolution SQL cases**,
+twenty smoke cases and seventeen static/build tasks pass. All **218 pure files**
+meet per-file four-metric 100%. D1350/D1351 retain original fixture failures and
+verified corrections. Frontend/migrations remain **0.0.117 / 0147 / 0146**. Slice
+06.4 has started; Phase 06 remains In progress. Next unused defect is **D1353**.
+Evidence, eight implementation hashes and complete pure/report bindings are
+under `.local/resolution-receipt/`.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 1,970
+source files and 62 artifacts; the license inventory remains 1,287. The final audit
+verifies sixteen changed files, 1,504 portable links, eight implementation hashes,
+all 218 pure source/report bindings and zero owned disposable databases. Privacy
+checks pass. D1352 preserves the premature audit invocation and its unchanged pass
+after formatting completed. Next unused defect is D1353.
+
+**Exact next action:** commit this verified receipt dependency locally. Continue
+immediately with durable resolution intent in the existing occurrence owner.
+Follow its private `next.md`: preserve old journal keys/parsing, retain original
+history and payment context for undo, and share parent-flow overlap, lifetime and
+complete-read cursors. Public commands must contain no internal context. Do not
+invent history IDs, receipt versions or account balances.
+
+Then add recorded transactions, retained Resolve/Delete Event and history undo
+with explicit balance reversal, followed by encrypted reports. GCP and desktop
+remain outside the website/PWA critical path. No whole acceptance row advances.
+No remote update is included; original ancestry must remain unpublished.
+
+## Retained occurrence editor verified; continue resolution (2026-11-08)
+
+This dependency is based on **dd5e2e3** on **feature/schedule-timing**. All **1,616
+units/200 files**, **1,204 platform cases/110 files**, **34 editor cases**, **52
+Planner cases**, twenty smoke cases and seventeen static/build tasks pass. All
+**217 pure files** meet per-file four-metric 100%. Thirty-six retained visual pairs
+have zero differences; all 36 Spanish checks pass. D1340–D1349 retain original
+findings and verified corrections. Frontend/migrations are **0.0.117 / 0147 / 0146**.
+Phase 06 stays In progress; next unused defect **D1350**. Evidence and bindings are
+under `.local/occurrence-editor/`; do not rerun its one-shot document finalizer.
+
+Final repository formatting and all nine root checks pass. Hygiene covers 1,966
+source files and 62 artifacts; the license inventory remains 1,287. The final audit
+verifies 22 changed files, 1,500 portable links, thirteen implementation hashes,
+all 217 pure source/report bindings, 57 exact browser artifact hashes and zero
+owned disposable databases. Privacy checks pass. All original failures and
+intermediate passing graphs remain preserved with their actual scope.
+
+**Exact next action:** commit the verified editor locally, then immediately
+implement resolution/skip/undo receipt correlation using the existing command,
+history and SQL contracts. Follow `resolution-next.md` in the private evidence
+directory. Migration 0143 contains the current resolution implementation; preserve
+stable payment identities, protected import/receipt refusal, explicit undo balance
+choice and exact replay. Then bind durable intent/state to the shared financial
+owner, add recorded transactions and retained resolution/history UI, and continue
+encrypted reports. Keep complete reads as new baseline sources and pending display
+separate from committed financial values.
+
+No whole acceptance row advances. GCP and deferred desktop remain outside the
+website/PWA critical path. Checkpoints and local commits are continuation points.
+No new remote update is implied; original local ancestry must remain unpublished.
+
+## Browser occurrence ownership verified; implement retained editor (2026-11-08)
+
+This dependency is based on **21904e2** on **feature/schedule-timing**. All **1,616
+units/200 files**, **1,204 platform cases/110 files**, seventeen static/build tasks,
+**52 Planner browser cases** and twenty smoke cases pass. All **217 pure files**
+meet per-file four-metric 100%. Original D1337–D1339 failures and verified corrections
+remain recorded. Frontend/migrations are **0.0.116 / 0147 / 0146**. Phase 06 stays
+In progress; next unused defect **D1340**. Private evidence and bindings are under
+`.local/occurrence-adoption/`.
+
+Final formatting, nine root checks (10.736s, four cached) and privacy/resource
+audit pass: 22 changed files, 1,487 portable links, fourteen implementation hashes,
+all 217 pure source/report bindings, unchanged catalogs and zero owned disposable
+databases. Hygiene covers 1,961 sources and 62 artifacts. Follow `editor-next.md`
+in the private evidence directory; do not rerun the one-shot document finalizer.
+
+**Exact next action:** commit this verified browser/session dependency locally,
+then immediately implement the retained bilingual occurrence editor. Use the
+complete `state.data` only for new pinned form baselines and `state.presentation`
+for display. The facade now exposes durable mutation/retry/recovery, stable state,
+scoped session invalidation and complete-read convergence cursors. Keep the original
+read-only controls and original intent after uncertain reset/reload.
+
+Follow the approved editor's field order and locked category, preserve dirty drafts
+across refresh, and use the existing form/intent helpers, shared modal and conflict
+review. Do not expose transaction/resolution controls before their behavior exists.
+Continue resolution, history and encrypted reports after the editor. GCP and deferred
+desktop remain outside the website/PWA critical path. Checkpoints/local commits
+are continuation points. No new remote update is implied; original local ancestry
+must remain unpublished.
+
+## Explicit occurrence presentation verified; adopt browser ownership (2026-11-08)
+
+The dependency is based on **3c53083** on **feature/schedule-timing**. All **1,613
+units/200 files**, **1,190 platform cases/110 files**, seventeen static/build
+tasks, **52 Planner browser cases** and twenty smoke cases pass. All **217 pure
+files** meet per-file four-metric 100%. All 57 final browser artifact bytes match
+the complete Planner run. D1335 and D1336 preserve the original fixture/replay-order
+failures and verified corrections. Next unused defect **D1337**. Frontend/migrations
+remain **0.0.115 / 0147 / 0146**. Phase 06 stays In progress.
+
+Final formatting, nine root checks (9.854s, four cached) and audit pass. Fifteen
+changed files, 1,483 portable links, seven implementation hashes, all 217 pure
+source/report bindings, unchanged catalogs and zero owned disposable databases
+are verified.
+
+**Exact next action:** commit this verified presentation dependency locally, then
+immediately adopt the shared owner in active browser sessions. Private evidence, bindings and `browser-next.md` are
+under `.local/occurrence-presentation/`. Do not rerun the one-shot document finalizer.
+Keep complete data as the only new editor baseline; use the explicit presentation
+for display. Preserve stable snapshots/status, the original read-only controls,
+scoped journals, convergence read cursors and retired lifetime cleanup. The next
+note records the facade/session wiring design and missing lifecycle controls.
+
+Then implement the retained bilingual occurrence editor using existing pure form
+contracts, shared modal/mutation APIs, dirty baseline pinning, conflicts and durable
+exact retry. Do not expose actions before their real behavior exists. Resolution,
+history and encrypted reports follow. Continue through checkpoints/local commits;
+GCP and deferred desktop are not website/PWA blockers. No new remote update is
+implied, and original local ancestry must remain unpublished.
+
+## Occurrence mutation owner verified; continue presentation and browser adoption (2026-11-08)
+
+The ownership dependency is based on **9dac773** on **feature/schedule-timing**.
+All **1,599 units/199 files**, **1,190 platform cases/110 files**, **53 occurrence
+SQL cases**, twenty smoke cases and seventeen static/build tasks pass. All **216
+pure files** meet per-file four-metric 100%. Final implementation/coverage bindings,
+original lint failure and passing graphs are under `.local/occurrence-mutation/`.
+D1334 preserves the unused-field finding and verified correction. Next unused defect
+**D1335**. Frontend/migrations stay **0.0.115 / 0147 / 0146**. Phase 06 stays
+In progress; no whole acceptance row advances.
+
+Final formatting and all nine root tasks pass (10.065s, four cached). The audit
+verifies fifteen changed files, 1,474 portable links, seven implementation hashes,
+all 216 pure source/report bindings, privacy and zero owned disposable databases.
+
+**Exact next action:** commit this verified ownership dependency locally, then
+immediately implement explicit occurrence presentation projection. Follow private `next.md` in the evidence directory. Reuse existing
+calculation inputs and projectors; do not invent persisted change identity/version
+or committed account effects. The new view retains complete data, actual receipts
+and eligible pending intent separately. Preserve transactions on reset and keep
+complete-read data as the only new form baseline.
+
+Then adopt the owner in browser/session lifetime and convergence, preserving the
+existing read-only collection controls. Wire the retained bilingual editor with
+conflicts and exact durable recovery before exposing its actions. Resolution,
+history and encrypted reports follow. Continue through local commits/checkpoints;
+GCP and deferred desktop are not website/PWA blockers. The prior requested private
+draft PR is open with neutral ancestry. No new remote update is implied, and the
+original local ancestry must remain unpublished.
+
+## Occurrence intent gate restored; continue mutation ownership (2026-11-08)
+
+Implementation is committed as **b483551** on **feature/schedule-timing**. The
+requested private draft PR is open using neutral snapshot ancestry. Original
+local branches/history remain private and unchanged. Do not republish original
+ancestry or repeat the completed publication commands. No additional remote update
+is required for this continuation.
+
+The unchanged smoke repeat passes **20/20** cases, four uncached tasks in
+**1m34.173s**. Docker is ready and capacity is restored. One stopped disposable
+database passed the strict identity/image/network/mount guard before removal;
+post-run inspection finds zero owned disposable databases. All ten implementation
+hashes and all 215 pure-source bindings still match preceding evidence. Earlier
+unit, platform and static checks retain their scope. Original failed smoke remains
+preserved; D1331 remains open because recovery does not diagnose every runtime
+error. Private repeat evidence is under `.local/occurrence-intent-resume/`.
+
+**Exact next action:** implement scoped occurrence mutation state and ownership
+through the existing shared financial pipeline. Retain complete read data/revisions
+separately from committed-unread receipts and explicit pending presentation. Use
+validated original intent for replay and strip its baseline before the strict RPC.
+Preserve original transaction IDs, denial, conflicts, storage recovery, stale reply
+handling and retired-scope cleanup. Keep existing read-only collection controls.
+Then wire actual editor/resolution, history and encrypted reports. Continue through
+local commits and checkpoints. Next unused defect **D1334**. Frontend/migrations
+remain **0.0.115 / 0147 / 0146**. Phase 06 remains In progress. GCP and deferred
+desktop remain outside the website/PWA critical path.
+
+## Durable occurrence intent; restore local verification runtime (2026-11-08)
+
+Pinned forms are committed as **13a40f3** on **feature/schedule-timing**. Durable
+intent/journal support is prepared for the developer-requested draft PR. Frontend remains **0.0.115**,
+hosted/shared migrations **0147/0146**. Phase 06 stays In progress. Do not rerun the
+preceding form or receipt audit commit commands.
+
+**Exact next action:** open the requested draft PR before the developer restarts
+Docker. Publish privacy-reviewed neutral snapshots of the existing local base and
+feature trees to the empty private remote, preserving all original local branches
+and history. The pre-push hook invokes the Docker-dependent full gate; this draft
+publication uses a one-command hook override under the explicit requested ordering.
+Keep CI, tests and permanent hook configuration intact, and disclose the incomplete
+smoke result. After the developer restarts Docker, positively identify/clean only
+owned disposable resources and rerun the unchanged complete smoke graph. Formatting, all nine root checks (9.448s,
+four cached) and source/privacy audit pass. The audit covers nineteen changed
+files, 1,473 portable links, ten implementation hashes, all 215 pure source/report
+bindings and unchanged catalogs/manifests. Runtime-resource verification remains
+unavailable. The smoke graph is 16 passed, two failed and two not run in 2m47.057s:
+local `ENOSPC` prevents result-directory creation and Docker exec/inspect/run fail.
+D1331 preserves the complete log and copied result contexts. Old rebuildable cache
+cleanup restores about 1.2 GiB; source and all evidence remain. The interrupted
+private implementation binding has been recreated and parsed (ten files).
+Docker API readiness times out after fifteen seconds. The developer will restart Docker after the PR opens; leave the unrelated
+container and runtime under their control. Preserve existing source, assertions and
+deadlines for the eventual full smoke repeat, then audit owned-resource cleanup.
+
+All **1,586 units/198 files** pass (17.281s, uncached), with **215 pure files** at
+four-metric 100%. All **1,176 platform cases/109 files** pass alone (41.771s,
+uncached); seventeen static/build tasks pass (18.28s, three cached). D1329 and
+D1330 retain original findings and verified resolutions. Next unused defect
+**D1334**. Private logs, original failures, bindings and `next.md` are under
+`.local/occurrence-intent/`. `audit-source.py` passes without a commit option;
+final smoke and runtime-resource audit remain pending after the draft publication.
+The new draft commit is not a claim that this dependency's gate is complete. No unavailable
+check is claimed as passing.
+
+Continue scoped occurrence mutation state/ownership with the shared financial
+pipeline after this dependency. Strip durable baseline before the strict RPC;
+match replies against original intent after reload. Keep complete-read data and
+revisions separate from committed-unread and optimistic presentation. Do not
+invent persisted identities or committed balances. Preserve transactions, denial,
+conflicts, storage recovery and retired-scope cleanup. Then wire real editor/
+resolution, history and encrypted reports. Continue through checkpoints/commits;
+GCP and deferred desktop are not website/PWA blockers. The requested private draft PR is authorized; merge, release and production
+publication remain developer-controlled.
+
+## Pinned occurrence editor form verification (2026-11-08)
+
+Occurrence receipt correlation is committed locally as **6338425** on
+**feature/schedule-timing**. The pure editor dependency is implemented; frontend
+remains **0.0.115**, hosted/shared migrations **0147/0146**. Phase 06 remains
+In progress. Do not rerun the preceding receipt audit commit command.
+
+**Exact next action:** commit this verified form dependency locally, then
+immediately continue the validated durable mutation intent and scoped mutation
+owner, using the existing shared pipeline. Full coverage passes **1,572 units in
+197 files**, with all **214 pure files** at four-metric 100% (17.509s, uncached).
+Seventeen static/build tasks pass in 21.101s, three cached. All 53 SQL cases
+(35.802s), twenty smoke cases (1m23.166s), nine root tasks (9.366s) and formatting
+pass. The audit verifies thirteen changed files, 1,454 portable links, exact
+source/report bindings, privacy, unchanged catalogs/manifests and zero owned
+disposable resources. The initial unit/static failures remain preserved under
+`.local/occurrence-form/`; D1324–D1328 retain original findings and verified
+resolutions. Next unused defect **D1329**.
+
+Follow private `next.md` in that evidence directory. A complete read may already
+omit a reset change after an unknown outcome, so recovery must retain its original
+validated baseline. Strip internal intent fields before the strict public RPC.
+Keep complete-read revisions distinct from committed write revisions and explicit
+optimistic views. Preserve transaction identities, account results, denial,
+conflicts and retired-scope cleanup. Then wire real editor/resolution behavior,
+history and encrypted reports. Category stays read-only; dirty forms remain pinned.
+Continue through checkpoints/commits; GCP and deferred desktop are not website/PWA
+blockers. No push or publication is authorized.
+
+## Occurrence receipt correlation in progress (2026-11-08)
+
+Planner routes and selection focus are committed locally as **7c29135** on
+**feature/schedule-timing**. The final 52-case Planner graph, seventeen static/build
+tasks, nine root checks and privacy/resource audit pass. All preceding scoped
+evidence is in [route evidence](evidence/06.3-planner-navigation.md). Do not rerun
+its one-shot finalizer or audit commit command. Frontend remains **0.0.115**;
+hosted/shared migrations remain **0147/0146**. Phase 06 remains In progress.
+
+**Exact next action:** commit the verified receipt contract locally, then
+immediately continue pinned editor form/baseline contracts and durable mutation
+intent. All 23 focused units pass. The full graph passes **1,531 units/196 files**
+in 18.063s with all **213 pure files** at per-file four-metric 100%; all seventeen
+static/build tasks pass in 24.683s, two cached. All **53 occurrence SQL cases** pass
+in 36.012s, including eight new actual reply/replay controls. Final formatting,
+nine uncached root checks (18.301s) and twenty mutation/recovery smoke cases
+(1m22.055s) pass. Inventory is 1,474 handwritten files. The audit passes twelve
+changed files, 1,080 portable links, exact bindings, privacy, unchanged catalogs/
+manifests and zero owned disposable resources. Private evidence/bindings are
+under `.local/occurrence-receipts/`; next unused defect **D1324**. No failed gate
+or new defect candidate has arisen in this scope.
+
+The matcher binds update/reset replies to request, budget, flow, schedule, position,
+exact next versions and a pinned existing change. Set/inherit actions retain
+unrelated overrides and explicit null/zero values. Reset deletion identity requires
+the pinned baseline, which must survive unknown-outcome recovery in a validated
+internal mutation intent. Review that integration before wiring the existing shared
+mutation owner; do not infer baseline identity from a later snapshot where the
+change may already be absent. The existing authorized RPC and SQL invariants remain.
+
+After receipt correlation, continue pinned editor form/baseline contracts, scoped
+mutation ownership, real occurrence editing/resolution, history and encrypted
+reports. Preserve committed-response confirmation, optimistic behavior, durable
+recovery, conflicts and scope cleanup. Do not expose actions without their real
+behavior. Continue through checkpoints/commits; GCP and desktop validation are not
+website/PWA blockers. No push or publication is authorized.
+
+## Planner routes verified; finalize local commit, continue occurrence editing (2026-11-08)
+
+Current branch is **feature/schedule-timing**, based on **9b5cf92**. Frontend is
+**0.0.115**; hosted/shared migrations remain **0147/0146**. Scoped route/focus
+runtime verification is complete; [evidence](evidence/06.3-planner-navigation.md)
+retains every failed attempt. The initial full Planner run is 49/50; the final
+complete run is 52/52. D1301 remains open. D1312–D1323 are resolved. Next unused
+defect **D1324**.
+
+**Exact next action:** commit the verified slice locally, then immediately begin
+the occurrence receipt/editor dependency below. Final formatting passes; all nine
+root tasks pass in 10.319s, four cached. The audit verifies thirty changed files,
+1,445 portable links, bound sources/coverage/captures, privacy, unchanged catalogs
+and manifests, and zero owned disposable databases or browser profiles. The new
+route finalizer has run once; do not rerun it or the earlier saved-preferences
+finalizer. Bound implementation, pure coverage, reviewed captures and gate logs
+are under `.local/planner-routes/`. All 1,508 units, 1,167 platform cases, 52 Planner
+cases, twelve shared-grid cases, eleven PWA runtime cases, four native recovery
+cases, twenty smoke cases and seventeen static/build tasks pass. All 212 pure
+files meet per-file four-metric 100%. The PWA installation case retains its existing
+WebKit skip. Twelve retained daily-limit pairs and eight profiles/48 captures pass.
+
+After the local commit, immediately follow private `occurrence-next.md`: implement
+pure occurrence receipt correlation and pinned editor form/baseline behavior using
+the existing strict commands and authorized RPC. Then add scoped mutation
+ownership with the shared pipeline, durable recovery, optimistic state, conflicts
+and exact committed response confirmation. Preserve complete-read revisions and
+retired-scope cleanup. Wire actual occurrence editing/resolution before exposing
+its toolbar actions, then continue history and encrypted reports.
+
+Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row advances.
+Continuous website/PWA implementation continues through checkpoints and commits.
+GCP and deferred desktop are not blockers. Serialize build owners and compiled
+consumers; platform integrations run alone. No push/publication or unrelated
+resource changes are authorized.
+
+## Saved Planner preferences verified; continue toolbar and route behavior (2026-11-08)
+
+Branch is **feature/schedule-timing**, based on **c672225** before the new local
+commit. Frontend is **0.0.114**, hosted migration **0147**, shared migration 0146.
+Saved Planner choices, exact scoped layouts and explicit encrypted device recovery
+are locally verified. See [complete evidence](evidence/06.3-planner-preferences.md).
+
+All 1,502 units, 1,167 platform cases, 45 selected SQL cases, eleven migration
+regressions, 38 Planner cases, twelve shared-grid cases, sixteen personal export/
+recovery cases, twenty smoke cases and seventeen static/build tasks pass.
+All 211 pure files meet per-file four-metric 100%. Twelve resize repetitions,
+six viewport repetitions, twelve retained header pairs and 48 final settings
+captures pass. D1293–D1300 and D1302–D1311 are resolved with original findings
+preserved. D1301 remains open: unchanged passing repeats do not explain its
+original datetime readiness failure. Earlier unrelated findings retain scope.
+Next unused defect is **D1313**. D1312 records the selected-event focus gap on
+a retried view-mode save and belongs to the immediate route/focus dependency.
+
+**Exact next action:** commit this verified slice locally, then immediately
+implement Planner route
+view-mode/deep links and the remaining toolbar choices. Retained route behavior
+is recorded in private `toolbar-next.md`: explicit grid/calendar path overrides
+saved mode; invalid or absent mode uses the saved/default mode. Valid item/date
+links select only after coherent events arrive, can reapply for later queries,
+and never revive another budget's state. View changes persist before route
+replacement and reveal selection using mounted grid/calendar lifecycle signals.
+Occurrence editing/resolution, history and reports follow their dependencies.
+
+Private exact source, pure coverage and unchanged catalog bindings are under
+`.local/planner-preferences/`. `final-verification-progress.json` preserves the first recovery failure;
+`lifetime-verification-progress.json` preserves the failed pagehide-only graph;
+`frame-verification-progress.json` records the final sequential pass. `finalize-docs.py` has run once; do not rerun it.
+The final `audit.py` checks source bindings, all logs, portable links, privacy,
+whitespace, defect dispositions and zero owned disposable resources before commit.
+Do not run obsolete slice finalizers. Serialize build owners/compiled consumers;
+platform integrations run alone. Do not restart Docker or touch unrelated resources.
+
+Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row advances.
+Continuous website/PWA implementation continues through checkpoints, commits and
+compaction. No push or publication is authorized. GCP and deferred desktop
+validation are not blockers.
+
+## Initial Planner browser verified; complete saved layouts (2026-11-08)
+
+This checkpoint is on **feature/schedule-timing**, based on **142fff5**. Frontend
+is **0.0.113**; shared migration remains **0146**. Scoped browser occurrence
+ownership, bounded manual/convergence batches, retained initial grid/calendar and
+first-empty navigation are implemented. See [Planner evidence](evidence/06.3-planner-browser.md).
+
+All **1,485 units**, **1,166 platform cases**, **32 selected SQL cases**, **twenty
+mutation/recovery smoke cases** and seventeen static/build tasks pass. All **211
+pure TypeScript files** meet per-file four-metric 100%. All thirty Planner
+browser cases pass in the final complete run, including active-tab resize. The
+earlier keyboard correction also passes six repetitions. Thirty-six retained cell pairs, thirty-six Spanish layouts
+and 48 final whole-screen captures pass their scoped checks. Original failures
+remain preserved. D1260–D1283, D1285–D1288 and D1290–D1292 are resolved; D1248, D1284 and
+D1289 stay open. Next unused defect **D1293**.
+
+Private evidence and exact bindings are under `.local/occurrence-browser/`.
+Do not rerun one-shot finalization after this checkpoint. Build owners and compiled
+consumers run sequentially; platform integrations run alone. The earlier complete
+browser graph remains 29/30; the trace-backed fixture correction passes three
+repetitions in each engine, followed by the complete final 30-case pass after
+the active-tab viewport correction.
+The standard complete smoke command passes after repeated diagnostic-wrapper
+OCI process-start failures; isolated and instrumented controls also pass. The
+underlying cause remains open. Final cleanup checks require no owned disposable databases.
+
+**Exact next action:** follow `.local/occurrence-browser/preferences-next.md` and
+implement pure active Planner layout resolution/capture against the existing
+`savedPlannerPreferencesSchema`. Preserve explicit budget/account identity,
+other-budget saved columns and permanently inactive historical references even
+when a later live ID matches. Verify retained missing-column and sizing behavior
+from the approved read-only reference before binding controls.
+
+Then wire scoped persistence, storage-failure recovery, export and explicit device
+preference adoption through existing boundaries. Complete the retained toolbar and
+route view-mode/deep links before occurrence editing/resolution, history and reports.
+Current mode/grouping/layout choices remain component-local. Phase 06.2, 06.3 and
+Phase 06 remain In progress; no whole acceptance row advances. Continuous
+website/PWA authorization persists through commits and compaction. GCP and deferred
+desktop are not prerequisites. No push or publication is authorized.
+
+## Retained occurrence state verified; wire browser Planner lifetime (2026-11-07)
+
+This checkpoint is on **feature/schedule-timing**, based on **6efdc60**. Frontend
+remains **0.0.112** and shared migration remains **0146**. The read-only collection
+retains deeply immutable complete snapshots, refuses older revisions and clears
+data on revocation or obsolete scope. It reuses the existing financial entry and
+convergence owner. See [state evidence](evidence/06.3-occurrence-state.md).
+
+All **1,476 units**, **1,146 platform cases**, **32 selected SQL cases**, **twenty
+mutation/recovery smoke cases** and seventeen static/build tasks pass. All **210
+pure TypeScript files** meet per-file four-metric 100%. D1257–D1259 retain original
+failed-run evidence and verified corrections. D1248 remains open with its earlier
+cause unestablished. Next unused defect **D1260**. No browser composition or UI is
+included in this dependency.
+
+Private evidence is under `.local/occurrence-state/`. Use final source/coverage
+bindings and passing logs; initial failures retain their earlier scope. Do not
+rerun one-shot finalization over completed documents. Serialize build owners and
+compiled consumers; platform integrations run alone. Audit tracked/new-file
+whitespace and commit through one checked process.
+
+**Exact next action:** follow `.local/occurrence-state/planner-next.md` and wire
+`createBudgetOccurrenceSession` into the existing browser-session creation,
+shutdown, draining and ready capability boundaries. Verify instance/person/budget
+switching and denial through real session composition. Extend the disposable
+browser SQL fixture's allowlist for the occurrence endpoint when it is consumed.
+
+Then implement retained Planner presentation and navigation using the complete
+snapshot, existing projections, running balances, date/grouping utilities and
+scoped preferences. Keep loading, empty, refreshing, stale error and denied states
+distinct. Preserve list/calendar behavior, selection, filtering, financial actions,
+date-picker lifecycle and complete English/Spanish copy. Advance the frontend
+version for UI changes. Complete first-empty Open Budget only after its destination
+exists. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row
+advances. Continuous website/PWA authorization persists through commits and
+compaction. GCP and deferred desktop are not prerequisites. No push or publication
+is authorized.
+
+## Coherent occurrence reads verified; implement scoped Planner state (2026-11-07)
+
+This checkpoint is on **feature/schedule-timing**, based on **1f30cea**. Frontend
+remains **0.0.112** and shared migration is **0146**. The platform assembles all six
+financial families from bounded reader-authorized pages before exposing one
+permission/revision snapshot. Frozen history, closed guards and payment-only
+occurrences remain complete. See [read evidence](evidence/06.3-budget-occurrences.md).
+
+All **1,471 units**, **1,129 platform cases**, **100 SQL cases**, **twenty mutation/
+recovery smoke cases** and seventeen static/build tasks pass. All **209 pure
+TypeScript files** meet per-file four-metric 100%; both catalogs reproduce.
+D1252–D1256 retain original findings and corrected evidence. D1248 remains open
+with its earlier cause unestablished. Next unused defect **D1257**. No UI or
+localization change is included.
+
+Private evidence is under `.local/budget-occurrences/`. Final paging coverage,
+implementation and catalog bindings describe the verified source; initial
+whole-response evidence retains its earlier scope. Do not rerun one-shot document
+finalization. Serialize build owners and compiled consumers; platform integrations
+run alone. Audit tracked/new-file whitespace and commit through one checked process.
+
+**Exact next action:** follow `.local/budget-occurrences/planner-next.md` and
+implement scoped occurrence/Planner state behind the platform boundary. Reuse
+budget-entry, financial-session and convergence lifetimes where appropriate.
+Expose loading, empty, denied and retryable failure distinctly; bind all work to
+instance/person/budget, replace complete reads monotonically and fence stale
+responses. Project only complete snapshots using the shared financial/date
+utilities. Current financial mutations retain their existing journals and receipts.
+
+Then wire retained Planner UI and complete first-empty Open Budget navigation.
+Preserve list/calendar behavior, filters, selection, financial actions and actual
+date-picker/layout lifecycles with complete English/Spanish copy and frontend
+version advancement for UI changes. Phase 06.2, 06.3 and Phase 06 remain In progress;
+no whole acceptance row advances. Continuous website/PWA authorization persists
+through commits and compaction. GCP and deferred desktop are not prerequisites.
+No push or publication is authorized.
+
+## Frozen occurrence history verified; implement coherent reads (2026-11-07)
+
+This checkpoint is on **feature/schedule-timing**, based on **f167a61**. Frontend
+remains **0.0.112** and shared migration remains **0145**. The pure composition
+excludes closed identities before current calculation and returns complete frozen
+history separately. Current due-date bounds and historical dates remain distinct.
+See [projection evidence](evidence/06.3-occurrence-projection.md).
+
+All **1,450 units**, **1,107 platform cases**, **166 SQL cases**, **twenty mutation/
+recovery smoke cases** and seventeen static tasks pass. All **207 pure TypeScript
+files** meet per-file four-metric 100%. D1250/D1251 preserve corrected new fixture
+failures; D1248 remains open with its earlier cause unestablished. Next unused
+defect **D1252**. No new feature UI or localization change is included.
+
+Private evidence is under `.local/occurrence-projection/`. Use its final
+implementation and coverage bindings. Do not rerun one-shot finalization scripts.
+Serialize build owners and compiled consumers; platform integrations run alone.
+Audit tracked/new-file whitespace and commit through one checked process.
+
+**Exact next action:** follow `.local/occurrence-projection/read-next.md` and
+implement a reader-authorized coherent financial snapshot through the existing
+platform boundary. Current accounts/categories/flows, open changes/payments and
+history must share authority and revision. Preserve payments that have no
+customization row; distinguish live open payments from detached or inert records.
+Use existing entity mappers, safe financial utilities and strict result correlation.
+Verify reader/viewer authority, foreign scopes, revocation, malformed responses,
+coherence, cancellation and no financial mutation with actual SQL and adapters.
+
+Then wire scoped Planner state and retained UI, and complete first-empty Open
+Budget navigation. Phase 06.2, 06.3 and Phase 06 remain In progress; no whole
+acceptance row advances. Continuous website/PWA authorization persists through
+commits and compaction. GCP and deferred desktop are not prerequisites. No push
+or publication is authorized.
+
+## Inline timing review verified; continue history-aware projection (2026-11-07)
+
+This checkpoint is on **feature/schedule-timing**, based on **365b9f5**. Frontend
+is **0.0.112** and shared migration remains **0145**. Current reader counts and
+exact writer consequences are inline. Mixed reviews preserve one scope, uncertain
+commands retain their exact requests, and explicit current-version recovery remains
+available when a draft cannot retry. See [timing evidence](evidence/06.3-schedule-timing-ui.md).
+
+All **1,436** units, **1,107** platform cases, **251** SQL cases,
+**40** retained browser cases, **20** mutation/recovery smoke cases and
+seventeen static tasks pass. All **206** pure TypeScript files meet per-file
+four-metric 100%. Fifty new browser cases pass in the 46-case expanded run plus
+four added failure-boundary cases. Thirty-six reference note pairs and thirty-six
+Spanish layouts pass. Both catalogs reproduce. D1240–D1247 and D1249 preserve original
+findings and failed evidence in resolved records. D1248 remains open after a
+19/20 smoke failure and unchanged 20/20 diagnostic repeat; the original cause is
+unestablished. Next unused defect **D1250**.
+
+Private evidence is under `.local/schedule-timing-ui/`. Use current final bindings;
+earlier logs and bindings retain their original source scope. Do not rerun one-shot
+preparation/finalization scripts over finished files. Build owners and compiled
+consumers must remain sequential; platform integration runs alone. Audit new-file
+whitespace and use one checked staging/commit process.
+
+**Exact next action:** inspect the current occurrence/history projection boundary,
+following `.local/schedule-timing-ui/occurrence-next.md`, and implement a strict
+history-aware pure projection with authoritative regression fixtures. Current
+schedule dates and labels must not replace frozen historical context or regenerate
+closed positions after timing changes. Preserve detached payments, archived labels,
+stable identities, safe amounts, range semantics and deterministic ordering.
+
+Then expose scoped current/history data through the existing platform boundary,
+wire retained Planner consumers and complete first-empty Open Budget navigation.
+Phase 06.2, 06.3 and Phase 06 remain In progress; no whole acceptance row advances.
+Continuous website/PWA authorization persists across commits and compaction. GCP
+and deferred desktop are not prerequisites. No push or publication is authorized.
+
+## Schedule overview verified; wire inline timing review (2026-11-07)
+
+This checkpoint is committed on **feature/schedule-timing**, based on **560643b**.
+Shared migration **0145** adds current reader-authorized flow schedule counts,
+including viewers and real zeros. Core binds the exact complete child/count set;
+platform owns cancellation, deadlines and target correlation. Existing timing and
+deletion impact reads keep writer-only authority. Frontend remains **0.0.111**.
+
+All **1,431** units, **1,103** platform cases, **156** SQL cases, seventeen static
+tasks and **20** mutation/recovery smoke cases pass. All **205** pure files meet
+per-file four-metric 100%; both raw catalogs reproduce. No new defect was found in
+these gates. Next unused defect **D1240**. See
+[overview evidence](evidence/06.3-schedule-overview.md).
+
+Private evidence, exact commands and current source/report bindings are under
+`.local/schedule-overview/`. Earlier bindings describe earlier source. Do not rerun
+preparation scripts over finalized files. Serialize build owners with compiled
+consumers, audit untracked whitespace and commit through one checked process.
+
+**Exact next action:** wire inline bilingual timing review, following
+`.local/schedule-overview/timing-next.md`. Use one overview read for truthful
+informational customization/closed counts, with failure distinct from zero. Keep
+timing consequences inline after the range note and before starting-position
+controls; final Save accepts the displayed current proposal. No separate timing
+confirmation modal.
+
+Extract pure exact-proposal/coherent-review helpers. Bind root/child versions and
+one scope shared with removals; amount review uses that accepted scope. Extensions
+or cleared end bounds still need review when canonical timing changes. Cancel
+obsolete reads, fence late results and block stale/pending/error reviews. A newer
+root discovered during review leads to the existing explicit fresh conflict flow.
+Pinned uncertain commands retain their original requests and reviews. Preserve
+history/payments/balances and closed guards in both behavior and explanatory copy.
+
+Advance the frontend for shipped UI behavior. Verify actual SQL-backed browser
+journeys and retained synthetic render comparisons, including locales, viewer/edit
+roles, stale proposals/root/scope, mixed edits, revocation, cancellation and exact
+uncertain recovery. Then continue history-aware occurrence consumers, Planner and
+first-empty Open Budget. Phase 06.2, 06.3 and Phase 06 remain In progress. GCP and
+deferred desktop are not prerequisites. Continuous website/PWA authorization
+persists through commits and compaction. No push or publication is authorized.
+
+## Retained amounts verified; implement informational schedule overview (2026-11-07)
+
+This checkpoint is committed on **feature/schedule-timing**, based on **279e517**.
+Frontend is **0.0.111** and shared migration **0144** corrects the ordinary reviewed
+flow refresh hint. Exact changed amount reviews now use selected child versions,
+a coherent accepted removal revision or the known latest scope, and pinned
+uncertain commands. D1236's concurrent conflict reset is corrected at the producer;
+restore, explicit invalidation and cursor resync keep their full-entry lifecycle.
+
+All **1,427** units, **1,097** platform cases, **220** SQL cases, **38** retained
+browser regressions, **20** mutation/recovery smoke cases and seventeen static
+tasks pass. All **204** pure files meet per-file four-metric 100%. New browser
+coverage is **32 distinct cases**: thirty unchanged cases from the expanded run
+and two corrected touch cases. That expanded graph failed the original two touch
+cases; preserve its scope. Both catalogs reproduce. D1232–D1239 are resolved with
+original findings retained. Next unused defect **D1240**.
+See [amount editor evidence](evidence/06.3-schedule-amount-ui.md).
+
+Private evidence and bindings are under `.local/schedule-amount-ui/`. Use its
+current `implementation-binding.json` and `coverage-binding.json`; older bindings
+describe earlier sources. `verification-results.json` preserves the failed
+expanded browser graph and omitted policy selector; `verification-completion.json`
+and `touch-correction.log` record the corrected scope. Do not rerun preparation or
+finalization scripts over finalized files. Serialize build owners with compiled
+consumers, audit untracked whitespace and commit through one checked process.
+
+**Exact next action:** implement a reader-authorized current flow schedule
+overview for unchanged customization counts, using the design in
+`.local/schedule-amount-ui/timing-next.md`. Existing deletion/timing impact reads
+require writer authority; do not broaden them or fabricate viewer counts. Return
+an exact schedule/count set with the current complete aggregate, permission and
+scope from one stable authorized snapshot. Preserve explicit native capability
+refusal where the current financial adapter is deferred. Verify request/result
+correlation, scope/authorization, catalog/grant inventories and current counts.
+
+Then wire the retained inline bilingual timing warning, without a separate modal.
+Bind exact canonical proposals, root/child versions and one shared scope; block
+stale/pending/error review, cancel obsolete reads, retain fresh explicit conflict
+review and exact uncertain recovery. Preserve unchanged counters and the reference
+presentation, and explain preserved history/payments/closed guards correctly.
+Advance the frontend for that UI behavior and verify real browser/visual evidence.
+Continue history-aware occurrence consumers, Planner and first-empty Open Budget.
+
+Phase 06.2, 06.3 and Phase 06 remain In progress. GCP and deferred desktop are not
+prerequisites. Continuous website/PWA authorization persists through commits and
+compaction. No push or publication is authorized.
+
+## Amount operations verified; wire retained editors (2026-11-07)
+
+Shared migration **0143** is committed with this checkpoint on
+**feature/schedule-timing**, based on **4821544**. All **44** final amount cases,
+**48** timing cases, **51** resolution cases and **318** remaining SQL cases
+pass. Actual recovery, portable restore, concurrent writers, revocation and
+frozen-contribution undo are covered. All **1,424** units across 186 files,
+**1,097** platform cases, seventeen static tasks and twenty mutation/recovery
+smoke cases pass. All **203** pure files meet per-file four-metric 100%. Both
+catalogs reproduce; frontend remains **0.0.110**. D1230/D1231 are resolved with
+original findings and failed-run scope preserved. Next unused defect **D1232**.
+See [amount operation evidence](evidence/06.3-schedule-amount-operations.md).
+
+Private logs, preparation and source/report bindings are under
+`.local/schedule-amount/`. Use its `coverage-binding.json` and
+`implementation-binding.json`; earlier timing bindings describe earlier source.
+Do not rerun initial preparation scripts over final files. Keep every build owner
+strictly sequential with compiled-output consumers, including SQL tests using the
+actual adapter. Audit untracked whitespace before staging and gate commits in one
+checked process that stops after any failed check.
+
+**Next action:** wire retained amount editing and inline bilingual timing review,
+starting with `.local/schedule-amount/ui-next.md`. Build amount reviews only for
+changed persisted amounts and bind them to the selected baseline/child versions.
+Use the coherent already accepted removal/timing scope, or the known latest
+revision for amount-only changes. Keep uncertain commands pinned; stale-state
+review creates a fresh coherent request only after explicit review.
+
+Read-only reference inspection locates timing warnings inline in ScheduleForm,
+not in a separate timing modal. Preserve that presentation and existing fields.
+The final flow Save accepts displayed current consequences; block it while required
+impact reads are pending, failed or stale. Use the existing conflict-review modal
+for refreshed consequences. Preserve informational customization/closed counts
+through current owned data; do not fabricate them from projections. A changed
+bound classified as unchanged still requires its exact timing review. Translate
+copy and advance the frontend when UI behavior ships. Verify real browser journeys
+for history/payments/receipts, mixed saves, cancellation, conflicts, revocation,
+exact uncertain recovery, locales and keyboard/touch.
+
+Then implement history-aware occurrence consumers, Planner and first-empty Open
+Budget. Current projections alone must not relabel history or reopen closed keys.
+Phase 06.2, 06.3 and Phase 06 remain In progress. GCP and deferred desktop are not
+prerequisites. Continuous website/PWA authorization persists through commits and
+compaction. No push or publication is authorized.
+
+## Timing operations verified; implement dependent amount editing (2026-11-07)
+
+Shared migration **0142** is committed with this checkpoint on
+**feature/schedule-timing**, based on **ece73a4**. All **48** operation SQL cases
+and **369** selected SQL regressions pass, including actual adapter/journal
+recovery, portable restoration, concurrent financial writers and permission
+revocation under both isolation levels. All **1,422** units, **1,097** platform
+integrations, seventeen static tasks and twenty mutation/recovery smoke cases
+pass. All **203** pure files meet per-file four-metric 100%. Both catalogs
+reproduce; frontend remains **0.0.110**. D1225–D1228 are resolved with original
+findings and failed-run scope preserved. Timing implementation is **a96ffc1**.
+D1229 records an extra EOF blank line and a commit sequence that continued after
+staged whitespace refusal. This follow-up removes exactly one trailing byte,
+updates the unpublished checksum and regenerates both catalogs unchanged. All 29
+baseline/privilege cases pass in 29.2 seconds; original behavioral runs retain
+their scope. Exact corrected hashes use `write-eof-` bindings, while pure coverage
+retains `write-coverage-binding.json`. Commit only from a checked process that
+stops after any staged validation failure. Next unused defect **D1230**.
+See [operation evidence](evidence/06.3-schedule-timing-operations.md).
+
+Private final logs and source/report bindings use `.local/schedule-timing/write-`
+prefixes. Do not rerun `create-write-migration.py`: it predates the qualified alias
+correction and would append duplicate manifest/inventory entries. Current committed
+SQL is authoritative. Earlier read coverage bindings no longer match the new core
+source; use `write-coverage-binding.json` for this checkpoint.
+
+**Next action:** implement explicit dependent schedule amount editing, beginning
+with `.local/schedule-timing/amount-operation-design.md`. Read-only reference
+behavior preserves closed positions when changing only amount; its undo hash
+excludes amount. Verify actual undo using the frozen contribution and reopen with
+the current plan, retaining financial/receipt protection. Define exact complete-save
+review and mixed amount/timing semantics before changing the existing refusal.
+Preserve overrides, immutable history, source/receipt links and all balances.
+Prove authorization, rollback, replay/recovery, restore and concurrent writers.
+Then wire retained amount behavior and bilingual timing review, advancing the
+frontend when UI behavior ships. Keep exact uncertain commands and fresh coherent
+conflict review for mixed edits.
+
+Continue history-aware occurrence consumers, Planner and first-empty Open Budget.
+Raw current projections alone must not relabel historical events or reopen their
+keys. Phase 06.2, 06.3 and Phase 06 remain In progress. GCP and deferred desktop
+validation are not prerequisites. Continuous website/PWA authorization persists
+through commits and compaction. No push or publication is authorized.
+
+## Archival order verified; implement timing writes (2026-11-07)
+
+Shared migration **0141** is committed with this checkpoint on
+**feature/schedule-timing**, based on
+**a6daa3a**. D1224's mixed inherited-label regression fails before correction;
+reviewed removal now archives old effective payment labels before updating root
+metadata. All **144** selected SQL cases and **36** final payment-context cases
+pass, including exact rollback after a later duplicate-name failure. Seventeen
+static tasks, twelve Chromium/WebKit removal/recovery cases and twenty
+mutation/recovery smoke cases pass. Frontend remains **0.0.110**.
+See [archival-order evidence](evidence/06.3-flow-archive-order.md).
+
+Private evidence uses `.local/schedule-timing/mixed-labels-` and `archive-order-`
+prefixes. Both raw catalogs reproduce unchanged. All 203 pure source hashes and
+the coverage report exactly match the earlier 1,420-unit four-metric 100% result;
+that suite and the earlier 1,097 platform cases are not described as rerun here.
+The new rollback case also passes final root type/lint checks. Next unused defect
+**D1225**.
+
+**Next action:** implement explicit reviewed timing operations in migration
+**0142**, using the unapplied private preparation
+at `.local/schedule-timing/timing-write-contract.md` and `operation-design.md`.
+Bind exact proposals, current schedule versions and one scope revision; compose
+disjoint removals and timing targets in a complete save. Keep independent amount
+editing refusal until its explicit semantics are implemented. Capture context
+before root or schedule writes and preserve balances, stable historical keys,
+source/receipt identities, exact replay and full rollback.
+
+The existing resolution writer compares the full frozen schedule definition.
+Extend that compatibility check only for timing changes leaving the particular
+historical position unaffected, with every existing live/identity/guard/version/
+financial/protected-payment check intact. Prove actual undo after safe extension,
+cleared bounds and retained truncation positions. Never reattach affected history
+after a reset or shortening/re-extension. Existing missing historical guards must
+not allow old keys to become actionable. Current pure optimistic flow summaries
+are presentation drafts, not a complete historical event source.
+
+Then continue dependent amount editing, retained bilingual timing confirmation,
+history-aware occurrence consumers, Planner and first-empty Open Budget.
+Phase 06.2, 06.3 and Phase 06 remain In progress. No complete feature-browser or
+pre-push gate, real hosted service, packaged desktop, push or launch is claimed.
+Continuous website/PWA authorization persists through checkpoints and compaction;
+GCP and deferred desktop are not prerequisites.
+
+## Timing-impact review verified; implement atomic operations (2026-11-07)
+
+Shared migration **0140** is committed with this checkpoint on
+**feature/schedule-timing**, based on **917aac5**. The read returns exact canonical
+proposed timing, current authority/versions/revision, recomputed classification
+and position-scoped dependency counts. Scalar calendar counting is bounded and
+preserves safe integer refusal and materialized projection limits. No existing
+mutation safeguard is relaxed. Frontend remains **0.0.110**.
+
+All **109** selected SQL cases pass; all **39** timing cases pass again after the
+fixture-only type correction. All **1,420** units, **1,097** platform integrations,
+seventeen static tasks and twenty mutation/recovery smoke cases pass. All **203**
+pure files meet per-file four-metric 100%, including unimported source. Both raw
+catalogs reproduce. D1221–D1223 are resolved with original findings and negative
+runs retained. See [timing-impact evidence](evidence/06.3-schedule-timing-impact.md).
+Private logs/bindings use `.local/schedule-timing/read-` and `cutoff-` prefixes.
+
+**Next action:** implement explicit reviewed timing operations in complete flow
+saves with migration **0141**. Bind exact proposed timing, target schedule version
+and current scope revision; compose disjoint timing and removal targets at one
+revision. Preserve existing resolved/deleted guards, frozen history, payment
+contributions and receipt/source associations. Archive affected open payments and
+close their immutable positions before clearing affected customizations or live
+links. Recheck authority, full membership and versions transactionally; preserve
+exact replay, full rollback and portable restore coverage.
+
+Before wiring the dispatcher, probe mixed root-label edits with schedule removal:
+its current order updates root metadata before archival. Establish and retain
+pre-edit context for newly archived payments when definitions and labels change
+together. This candidate is unverified and not a read-slice fix. Next unused
+defect **D1224**. Keep amount changes independently refused until their explicit
+operation is defined; dependent amount editing remains required work.
+
+Then implement retained bilingual timing confirmation, history-aware occurrence
+consumers, Planner and first-empty Open Budget. Never turn old historical keys
+into actionable projected events or relabel old history with a new cadence date.
+Preparation remains in `.local/schedule-timing/operation-design.md`; its write and
+projection sections are unimplemented. Existing pure analysis arrays are not a
+persisted historical-guard replacement.
+
+Phase 06.2, 06.3 and Phase 06 remain In progress. No new feature-browser run,
+complete pre-push, real hosted service, packaged desktop, push or launch is
+claimed. Continuous website/PWA authorization persists through checkpoints and
+compaction. GCP and deferred desktop are not prerequisites.
+
+## Starting-position correction verified; implement timing review (2026-11-07)
+
+The D1214 correction is committed with this checkpoint on **feature/schedule-timing**,
+based on **fc65c53**. Only the shared classifier and permanent schedule unit suite
+change runtime/test source. Five new regressions first fail (12/17 total); all
+**1,414** units then pass, with all **202** pure files at per-file four-metric 100%.
+Seventeen static tasks and twenty mutation/recovery smoke cases pass. D1214 is
+resolved with its original finding retained. Exact source/report bindings, the
+negative run and final evidence use `.local/schedule-timing/classifier-` prefixes.
+See [classification evidence](evidence/06.3-schedule-timing-classification.md).
+
+**Next action:** implement the current timing-impact read with migration **0140**.
+Normalize and correlate exact proposed timing, current budget/flow/schedule
+identity, writer authority, versions/revision and position-scoped consequence
+counts. Reuse authoritative calendar lookup; verify bounded last-position lookup
+against existing pure fixtures before relying on the unimplemented SQL sketch.
+Add strict pure schemas, adapter/RPC mapping, both catalogs, cancellation/deadline
+and current-authority SQL tests, and exact per-file coverage. No write is authorized
+by a read result alone. Current dependent-edit refusal remains until reviewed
+atomic operation, recovery/security and projection proof exist.
+
+Preparation in `.local/schedule-timing/operation-design.md`, `read-design.md` and
+`timing-classification.sql` is unapplied and unverified. Preserve recorded
+schedule/position identities and closed guards through resets and shortening/
+re-extension; do not make old payments or source matches actionable again.
+Dependent amount editing remains required work. Then continue occurrence
+consumers, Planner and first-empty Open Budget. Next unused defect **D1221**.
+
+Migration remains **0139** and frontend **0.0.110**. The 439 SQL, 112 deletion
+browser and 1,091 platform results remain scoped to `fc65c53`; they were not rerun
+for this isolated pure correction. No full pre-push, hosted service, packaged
+desktop, push or launch is claimed. Phase 06.2, 06.3 and Phase 06 remain In progress.
+Continuous website/PWA authorization persists through checkpoints and compaction;
+GCP and deferred desktop are not prerequisites.
+
+## Payment context preserved; continue timing classification (2026-11-07)
+
+Migration **0139** is committed with this checkpoint on
+`feature/schedule-deletion`, following UI commit **c8c601a**. Frontend remains
+**0.0.110**. The shared private helper archives open payments' effective financial
+context before schedule, flow and non-replacement account cleanup. Existing
+history, balances, payment values and source/receipt links remain intact. One
+revision/delivery/receipt includes new archives and single-version payment links.
+See [the correction evidence](evidence/06.3-deleted-payment-context.md).
+
+All **439 SQL cases**, **112 deletion browser cases**, **1,408 units**, **1,091
+platform integrations**, seventeen static tasks and twenty mutation/recovery
+smoke cases pass. All **202 pure files** meet per-file four-metric 100%. Both
+catalogs reproduce; actual portable materialization preserves remapped context.
+D1215/D1219 are resolved. D1216–D1218/D1220 retain corrected helper/fixture findings;
+all initial failed runs preserve their original scope. Logs, original fixtures,
+source/report bindings and final cleanup evidence are under `.local/payment-context/`.
+No hosted service, packaged desktop, complete pre-push, push or launch is claimed.
+
+**Next action:** correct D1214. Add the prepared starting-position regression
+cases from `.local/schedule-timing/classifier-tests.ts` to the permanent schedule
+unit suite and run them against the unchanged classifier first. Move the
+starting-position comparison into the initial reset condition, preserving all
+other cadence/end-date semantics. Verify complete pure coverage and affected
+contracts, document actual results and commit the verified dependency.
+
+Then implement current timing-impact review and explicit atomic timing operations,
+keeping ordinary dependent-write refusal until their proof exists. Preparation in
+`.local/schedule-timing/operation-design.md`, `read-design.md` and
+`timing-classification.sql` is unapplied and unverified. Preserve historical
+schedule/position identities and closed guards; no cadence change may reopen a
+recorded payment or recreate a source match. Review history-aware projection
+before enabling a complete Planner consumer. Dependent amount editing remains
+required work; do not silently drop its current refusal or its future operation.
+Next migration **0140**; next unused defect **D1221**.
+
+Continue occurrence consumers, Planner and first-empty Open Budget, then the
+remaining website/PWA track. Preserve D1208/D1209 and all other assigned findings.
+Phase 06.2, 06.3 and Phase 06 remain In progress. GCP and deferred desktop checks
+are not prerequisites; passing checkpoints and compaction are continuation points.
+Historical entries below retain their original scope.
+
+## Payment context correction under verification (2026-11-07)
+
+Continue on `feature/schedule-deletion`, after UI commit **c8c601a**. Frontend
+remains **0.0.110**. Uncommitted migration **0139** adds one private archival helper
+used before schedule, flow and non-replacement account cleanup. Existing history
+is unchanged; newly detached open payments receive a fully detached deleted
+history snapshot of their effective account/category/transfer context, labels,
+dates and schedule. Applied amounts determine the archived financial magnitude;
+unapplied payment values and states remain intact. No balances, public command
+shape or portable archive format changes. Each outer transaction owns one version
+advance, revision, delivery and exact receipt, including the new history hint.
+
+D1215 has three permanent failing regressions against 0138. All **33** expanded
+SQL cases now pass, including actual capture/materialization for each deletion
+family, exact replay, distinct occurrence contexts, existing closed history,
+imported receipt links, income/transfer context, rollback and access denial.
+D1216–D1218/D1220 preserve corrected helper/fixture failures. Both raw catalogs
+regenerate. All seventeen static tasks, 1,408 units and 1,091 platform cases pass;
+all 202 pure files meet per-file four-metric 100%. These are scoped results.
+
+The initial broader SQL graph finishes **201/226**. D1219 records old assertions
+that assumed history could not grow. Updated assertions pass **178** focused
+cases, with **48 concurrency cases excluded** only from that focused run. New
+archives, links and hints are explicit; all original snapshots/financial values
+and complete rollback comparisons remain protected. A final new fixture's
+Thursday literal was corrected from Sunday-first weekday 4 to 5; runtime logic
+and expected dates did not change. Repeat script lint/types after the full graph.
+
+**Next action:** inspect the running `.local/payment-context/verify-final.sh`
+sequential graph. Static, coverage and full platform stages pass. All **439** SQL cases across
+fourteen files pass, including every deletion concurrency case. All **112** account/flow/schedule deletion browser cases pass in both engines.
+Twenty mutation/recovery smoke cases are running. Logs, original fixtures and
+exact source/report bindings are under `.local/payment-context/`. Complete the
+final evidence, phase/acceptance/inventory updates, formatting/privacy/link checks
+and disposable cleanup before committing. Keep D1215/D1219 open until final proof.
+See [the evidence draft](evidence/06.3-deleted-payment-context.md). Next unused
+migration **0140**, defect **D1221**. Do not change frozen implementation/test
+sources while these final graphs run without preserving the previous scope.
+Then correct D1214 and continue timing operations, occurrence consumers, Planner
+and first-empty Open Budget. All continuous website/PWA authorization persists;
+GCP, deferred desktop and passing checkpoints are not stopping points.
+
+## Retained schedule confirmation verified; preserve payment context (2026-11-07)
+
+The UI checkpoint is committed on `feature/schedule-deletion` after atomic-removal
+commit `796f9df`. Frontend is **0.0.110**; shared migration remains **0138**. Current
+impact confirmation stages removal; complete Save carries coherent child/root/
+revision reviews. Conflicts reread all current omissions in bounded batches,
+including newly observed children. Unknown commands retain exact journal replay.
+See [confirmation evidence](evidence/06.3-schedule-delete-ui.md).
+
+All seventeen static tasks, 1,408 units, 1,091 platform cases, ninety schedule/
+editor browser cases, sixteen entry/order regressions, 38 session cases, twenty
+mutation/recovery smoke cases and sixty retained render pairs pass. All 202 pure
+files meet per-file four-metric 100%. D1213 preserves the initial 3/4 fixture
+failure and corrected 36-case scope. Final logs and source/report bindings are
+under `.local/schedule-delete-ui/`; the final sequential graph completed. No full
+pre-push gate, real hosted service, packaged desktop, push or launch is claimed.
+
+**Next action:** add a permanent failing SQL regression for D1215, then preserve
+open payments' effective financial context before deletion clears their overrides
+or parent definitions. The owned disposable diagnostic in
+`.local/schedule-timing/payment-context-probe.ts` and its log reproduce an actual
+occurrence override followed by reviewed schedule removal: payment values and
+balances survive, but overridden account context does not. Cover schedule, flow,
+account and category deletion, existing history immutability, financial/source
+links, complete rollback, authoritative hints and independent portable restore.
+Reuse existing snapshot contracts and keep one atomic mutation/revision/receipt;
+do not invent context for already detached rows. Investigate archival history
+reuse before adding a new portable field. Current timing refusals stay enabled.
+Next migration **0139**; next unused defect **D1216**.
+
+Then correct D1214's starting-position classifier and implement explicit timing
+operations, occurrence consumers, Planner and first-empty Open Budget navigation.
+Its `.local/schedule-timing/classifier-probe.mjs` is diagnostic evidence, not a unit
+gate. Preserve D1208/D1209 and all other assigned findings. Phase 06.2, 06.3 and
+Phase 06 remain In progress. Continuous website/PWA authorization remains active
+through commits and compaction; GCP and desktop checks are not prerequisites.
+
+## Atomic schedule removal verified; continue retained confirmation (2026-11-07)
+
+The reviewed removal command is committed with this checkpoint on
+`feature/schedule-deletion`, following impact read `bd4fe65`. Shared migration
+**0138** adds the private cleanup helper and extends the existing normalizer and
+complete flow-save transaction. Frontend remains **0.0.109**. See
+[the removal evidence](evidence/06.3-schedule-removal.md).
+
+All 332 selected SQL cases, 1,405 units, 1,087 platform integrations, seventeen
+static/build/component tasks and twenty mutation/recovery smoke cases pass. All
+201 pure TypeScript files meet per-file four-metric 100%; both catalogs reproduce.
+The 63 removal cases cover exact replay and actual durable recovery, preserved
+financial/history/source links, restored data, complete rollback and concurrent
+writers under both isolation levels. D1211/D1212 preserve the initial fixture
+failures and their corrected gates; neither required a runtime change. Private
+logs and exact relative-path source/report bindings are under
+`.local/schedule-removal/`. No real hosted service, packaged desktop, complete
+browser/pre-push gate, push or launch is claimed.
+
+Continue immediately with the retained schedule-deletion confirmation. Pass the
+existing BrowserSession into the flow editor, read current target impact with
+bounded retry and scoped cancellation, and retain readable bilingual warnings.
+Confirming removal changes only the draft; the complete flow Save carries the
+explicit review and commits cleanup atomically. Editor cancellation must send
+no removal command. New unsaved schedules remain local draft operations.
+
+Combine exact removed-child reviews only at one coherent revision/root. On
+conflict, reread all current persisted omissions concurrently and show updated
+impacts before explicit retry, including newly observed children. Keep uncertain
+commands pinned for exact journal replay. Retire stale callbacks on permission,
+session or dialog changes and preserve nested-modal lifecycle. Advance the
+frontend version and verify real SQL-backed browser journeys plus retained visual
+comparisons. Portable preparation is in `.local/schedule-removal/next-slice.md`;
+`flow-removal-review.ts` in that directory is an unapplied, unverified helper
+sketch, not UI evidence.
+
+Then continue timing operations, occurrence consumers, Planner and first-empty
+Open Budget navigation. Next migration: **0139**; next unused defect: **D1213**.
+Preserve D1080, D1164, D1198, D1208 and D1209 and all unrelated assigned findings.
+Phase 06.2, 06.3 and Phase 06 remain In progress. Continuous website/PWA work
+remains authorized through commits and compaction; GCP and desktop checks are not
+prerequisites. Historical checkpoints below retain their earlier scope.
+
+## Schedule deletion impact verified; continue atomic removal (2026-11-07)
+
+The schedule-impact dependency is committed with this checkpoint on
+`feature/schedule-deletion`, based on retained flow-deletion UI commit `5eb2938`.
+Shared migration **0137** adds the stable authorized read; strict schemas,
+exact target correlation, adapter/RPC mapping and both generated catalogs are
+included. Frontend remains **0.0.109**. See
+[the impact evidence](evidence/06.3-schedule-deletion-impact.md).
+
+All 77 selected SQL cases, 1,403 units, 1,086 platform integrations, seventeen
+static/build/component tasks and twenty mutation/recovery smoke cases pass.
+All 201 pure TypeScript files meet per-file four-metric 100%; both catalogs
+reproduce. Current authority, exact child versions/revision, target-only counts,
+partially/fully detached history, read-only behavior and canceled/expired reads have
+executed coverage. Private logs and exact source/report bindings are under
+`.local/schedule-delete-impact/`. The compiled local baseline has its own fixture
+scope; no packaged desktop, real hosted service, complete browser/pre-push gate,
+push or launch is claimed. D1210 is resolved after two failing original
+regressions and the final 77-case pass; initial results retain their source scope.
+No new unresolved slice finding remains.
+
+Continue immediately with explicit schedule removal inside complete `flow.update`
+transactions, using migration **0138**. Add optional reviewed scope revision and
+unique removed child versions; require those children absent from the complete
+schedule patch. Preserve ordinary commands and their existing dependency refusal
+when no explicit review is supplied. Keep current metadata eligibility checks
+before cleanup so removal cannot bypass financial reference rules. Remove only
+reviewed definitions/changes/markers, detach obsolete live links and preserve
+historical identities, existing flow links, financial effects, receipt/source
+associations, sibling schedules and matching guards. One revision/delivery and
+one exact receipt must include the complete save and cleanup. Verify rollback,
+current-authority replay, exact unknown recovery and restored financial links
+before adding the retained editor confirmation. Portable design is in `.local/schedule-delete-impact/next-slice.md` and an
+unapplied helper draft is `.local/schedule-removal/helper.sql`; neither is passing
+operation evidence. Use only supported occurrence/history/transaction hints,
+complete flow aggregates for schedules, and budget invalidation for receipt data.
+
+Then implement timing operations, occurrence-change consumers, Planner and
+first-empty Open Budget navigation. The next unused defect is **D1211**. Preserve
+D1080, D1164, D1198, D1208 and D1209's assigned findings; the previous failed
+browser runs retain their original scope. Phase 06.2, 06.3 and Phase 06 remain
+In progress. Continuous website/PWA implementation remains authorized through
+passing checkpoints and compaction; GCP and desktop checks are not prerequisites.
+
+## Retained flow deletion verified; continue schedule impact (2026-11-07)
+
+The retained bilingual confirmation, toolbar/editor entry points, current-impact
+review, explicit optional product reassignment and exact uncertain recovery are
+committed with this checkpoint on `feature/flow-deletion`, following atomic command
+`d24d5b7`. Frontend is **0.0.109**. See
+[the deletion UI evidence](evidence/06.3-flow-delete-ui.md).
+
+All 42 deletion browser cases and forty retained visual pairs pass. Seventeen
+static/build/component tasks, 1,400 units, 1,080 platform integrations, ten
+Auth/session cases and twenty mutation/recovery smoke cases pass. All 200 pure
+files meet per-file four-metric 100%. The broader browser graph finishes 108/112,
+and its first repeated diagnostic finishes 12/18. These failed runs remain failed.
+The corrected settings fixture passes all twelve final language/engine repetitions;
+D1207 is resolved for fixture lifecycle only. D1208's repeated WebKit cursor-read
+page error and D1209's preference-session bootstrap behavior remain open. No full
+browser or pre-push gate, hosted service, packaged desktop or public launch is
+claimed. Exact source/report bindings and retained diagnostics are under
+`.local/flow-delete-ui/`.
+
+Continue immediately with the schedule-deletion impact read. Private unverified
+schema, unit, SQL, adapter-test and SQL-test drafts under
+`.local/schedule-delete-impact/` are preparation only. Wire the read through the
+existing adapter/RPC boundary, classify sources, generate both catalogs and verify
+current authority, exact target correlation, sibling exclusion, history linked
+only by changes or markers, and read-only behavior. Then add explicit atomic
+schedule/history operations, occurrence changes, Planner and first-empty Open
+Budget navigation. Do not relax existing dependent-schedule write refusal before
+the reviewed command is implemented and proven.
+
+The next migration is **0137** and next unused defect is **D1210**. Preserve D1080,
+D1164 and D1209's assigned follow-ups and D1198's runner option-order limitation.
+Phase 06.2, 06.3 and Phase 06 remain In progress. Continuous website/PWA work remains
+authorized; GCP, desktop validation, pushes and a new chat are not prerequisites.
+Historical checkpoints below retain their earlier evidence scope.
+
+## Atomic flow deletion verified; continue the retained confirmation (2026-11-07)
+
+Implementation has resumed on `feature/flow-deletion`, created from consolidated
+`main` at `25c8155`. The command source is committed with this checkpoint and
+[its evidence](evidence/06.3-flow-delete.md). Frontend remains **0.0.108**;
+shared migration **0136** adds atomic deletion and optional product-mapping
+reassignment. Do not return to the historical implementation worktrees.
+
+All 155 distinct SQL cases, 1,080 platform integrations, 1,400 units, seventeen
+static/build/component tasks and twenty mutation/recovery smoke cases pass.
+All 200 pure files meet per-file 100% statements/branches/functions/lines. Both
+catalogs reproduce. D1196, D1197 and D1199–D1201 are resolved for their recorded
+scopes. D1198 retains the general task-runner forwarding issue: put Turborepo
+cache options before `--` when forwarding test arguments. No unrelated defect
+or private-push blocker is silently resolved. No full pre-push gate, push or
+public launch is claimed. The next unused defect ID is **D1202**, and the next
+migration number is **0137**.
+
+Continue immediately with `FlowDeleteDialog`, using the retained confirmation
+presentation and `StandardModalLayout`. Bind current-impact reads through the
+BrowserSession platform capability, refuse confirmation while impact is unknown,
+retain explicit optional product reassignment, and handle version-conflict rereads,
+current authority and exact uncertain retry. Connect the Flows toolbar and existing
+editor deletion entry, including controller wiring in `FinancialPage`. Complete
+English/Spanish typed copy, native browser journeys and matching retained visual
+comparisons. Advance the frontend version for those UI changes.
+
+Then continue dependent schedule/history operations, occurrence changes, Planner
+and complete first-empty Open Budget navigation. Preserve D1080's financial-use
+category retyping and D1164's shared-settings labeling obligations. Phase 06.2,
+06.3 and Phase 06 remain In progress. GCP and desktop validation are not website/PWA
+prerequisites. Standing continuous implementation remains active through passing
+checkpoints and context compaction; no renewed permission is needed.
+
+Private logs and exact relative-path source/report bindings are under
+`.local/flow-delete/`. The earlier corrected 74-case SQL diagnostic passed before
+the final hint regression; only the final recorded graphs establish the current
+command evidence. The approved external reference remains read-only. Historical
+checkpoints below retain their original evidence and are superseded for next steps.
+
 ## Backup-startup failure during the complete push retry (2026-11-06)
 
 The ordinary push on `8878479` passes both archive suites (222 storage cases and

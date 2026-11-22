@@ -1,14 +1,23 @@
 import { z } from "zod";
 import { countSchema, DomainError, uuidSchema } from "./primitives.js";
 import { platformErrorSchema } from "./errors.js";
+import { reportArchiveFilename } from "./report-archive.js";
 export const archiveDeliveryChunkBytes = 65536;
 export const archiveDeliveryFilename = "essential-budget-backup.zip";
 const route = "__eb_archive__/";
 export const archiveDeliveryOfferSchema = z.strictObject({
   id: uuidSchema,
   bytes: countSchema.positive(),
+  kind: z.enum(["backup", "report"]).optional(),
 });
 export type ArchiveDeliveryOffer = z.infer<typeof archiveDeliveryOfferSchema>;
+
+/** Legacy offers remain backups; a profile can select only a fixed ZIP name. */
+export function archiveDeliveryAttachmentName(value: unknown): string {
+  return archiveDeliveryOfferSchema.parse(value).kind === "report"
+    ? reportArchiveFilename
+    : archiveDeliveryFilename;
+}
 export const archiveDeliveryRequestSchema = z.discriminatedUnion("operation", [
   z.strictObject({
     id: uuidSchema,

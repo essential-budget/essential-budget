@@ -1,4 +1,6 @@
 import { createPwaGateway, type PwaGateway } from "./pwa-gateway-fixture.js";
+import { reportNavigationPattern } from "../../packages/core/src/report-route.js";
+import { plannerNavigationPattern } from "../../packages/core/src/planner-navigation.js";
 import { once } from "node:events";
 import { existsSync } from "node:fs";
 import { createServer, type Server } from "node:http";
@@ -58,9 +60,11 @@ export const test = base.extend<{ syntheticGateway: boolean }>({
       const path = new URL(request.url ?? "/", "http://fixture.invalid")
         .pathname;
       const name =
-        /^\/(?:groups|budgets(?:\/[0-9a-f-]{36}\/(?:accounts|categories|flows))?|preferences|user\/settings)?$/.test(
+        /^\/(?:groups|group-invitations|reset-password|owner-recovery|group-member-recovery|notifications|invitations|sharing-requests|budgets(?:\/[0-9a-f-]{36}\/(?:accounts|categories|flows|planner|history|reports|open|sharing))?|preferences|user\/settings)?$/.test(
           path,
-        )
+        ) ||
+        plannerNavigationPattern.test(path) ||
+        reportNavigationPattern.test(path)
           ? "/index.html"
           : path;
       let bytes = files.get(name);

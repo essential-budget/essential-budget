@@ -66,6 +66,17 @@ no visual parity. This clarification applies to every UI-owning phase and R16.
 
 The [engineering standards](../../architecture/STANDARDS.md) define the approved technology baseline, utility reuse, design principles, testing obligations, and completion gates for these decisions. Their enforcement is tracked by R36-R38.
 
+Developer clarification, 2026-11-13: deleting a live budget must keep its existing
+encrypted backups available for recovery. Deleting live data does not authorize
+discarding backup history. This extends L32/L34/L44 and applies to populated-budget
+disposal in 06.4.
+
+Implementation must preserve complete generation contents, required images,
+encrypted recovery identities and download/pin protections. Recovery remains
+available to the sole owner authorized to delete the budget, with current identity
+and membership checks. Former members and earlier creators must not regain access.
+Provide a recovery entry point after the live budget has disappeared.
+
 ## Repository layout to build
 
 - `apps/web`: shared Ionic React PWA and feature UI.

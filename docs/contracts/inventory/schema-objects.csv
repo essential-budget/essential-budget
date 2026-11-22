@@ -7,7 +7,7 @@ relation,app_settings,exclude,01.5,commercial,L9/L33 remove billing; credits; st
 relation,app_updates,replace,04;13,update,Service-worker or signed desktop updates; no global announcement database,real SQL/adapter contracts; feature regressions
 relation,attestations,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
 relation,audit_logs,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
-relation,blocked_users,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+relation,blocked_users,replace,07;12,identity-sharing,Personal invitation blocking remains required; public-profile and moderation uses are excluded,personal ownership; private block status; invite response and notification suppression
 relation,budget_access,replace,02;07,sharing,Auth/local identity and atomic membership/invitation authorization,real SQL/adapter contracts; feature regressions
 relation,budget_access_audit_log,replace,02;07,sharing,Auth/local identity and atomic membership/invitation authorization,real SQL/adapter contracts; feature regressions
 relation,budget_creation_log,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
@@ -192,7 +192,7 @@ routine,fn_icon_set_usage,adapt,02;11,assets,Personal ownership and PNG files; n
 routine,fn_increment_plaid_balance_calls,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
 routine,fn_increment_version,adapt,02;06,budget,Budget permissions; same-budget references; immutable history; safe minor units,real SQL/adapter contracts; feature regressions
 routine,fn_is_last_day_indicator,adapt,02;12,notification,Recipient ownership; retained event kinds; current access at delivery,real SQL/adapter contracts; feature regressions
-routine,fn_is_user_blocked,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
+routine,fn_is_user_blocked,replace,07;12,identity-sharing,Personal invitation blocking remains required; public-profile and moderation uses are excluded,personal ownership; private block status; invite response and notification suppression
 routine,fn_is_username_available,exclude,01.5,public,L9/L10 remove public profiles; galleries; likes; pooled data and moderation,absence/dependency scan
 routine,fn_list_consultants,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan
 routine,fn_list_manual_premium_users,exclude,01.5,commercial,L9/L33 remove billing; credits; staff; commercial telemetry and quotas,absence/dependency scan

@@ -4,6 +4,8 @@ import {
   addHours,
   addMonths,
   addWeeks,
+  differenceInCalendarMonths,
+  differenceInCalendarWeeks,
   getDaysInMonth,
   setDate,
   startOfMonth,
@@ -22,9 +24,12 @@ import {
 import {
   addTime,
   dateOnlyToNoonUtc,
+  dateRangeSchema,
   getDateRange,
   setDayOfMonth,
 } from "./dates.js";
+
+const maxMaterializedScheduleDates = 100000;
 
 const positions = z
   .array(positionSchema)
@@ -94,6 +99,26 @@ export const scheduleSchema = z
   );
 export type Schedule = z.infer<typeof scheduleSchema>;
 
+/** Shared period selection preserves clamped duplicates and partial first periods. */
+function recurringCalendar(
+  schedule: Exclude<ScheduleTiming, { kind: "one-time" }>,
+) {
+  const weekly = schedule.kind === "weekly";
+  const start = dateOnlyToNoonUtc(schedule.startDate);
+  const anchor = addHours(
+    weekly ? startOfWeek(start, { weekStartsOn: 0 }) : startOfMonth(start),
+    12,
+  );
+  const selected = weekly ? schedule.weekdays : schedule.monthDays;
+  const dates = (period: typeof anchor) =>
+    selected.map((day) =>
+      weekly
+        ? addDays(period, day - 1)
+        : setDate(period, Math.min(day, getDaysInMonth(period))),
+    );
+  return { weekly, start, anchor, selected, dates };
+}
+
 /** Weekdays are 1=Sunday..7=Saturday; month day 32 is the last day. */
 export function generateScheduleDueDates(
   input: ScheduleTiming,
@@ -107,46 +132,127 @@ export function generateScheduleDueDates(
     schedule.endDate === null || schedule.endDate > until
       ? until
       : schedule.endDate;
-  const period = schedule.kind === "weekly" ? "week" : "month";
-  const startDate = dateOnlyToNoonUtc(schedule.startDate);
+  const { weekly, start, anchor, dates } = recurringCalendar(schedule);
   const endDate = dateOnlyToNoonUtc(end);
-  let cursor = addHours(
-    period === "week"
-      ? startOfWeek(startDate, { weekStartsOn: 0 })
-      : startOfMonth(startDate),
-    12,
-  );
+  let cursor = anchor;
   let firstPeriod = true;
   const result: string[] = [];
   while (cursor <= endDate) {
-    const candidates =
-      schedule.kind === "weekly"
-        ? schedule.weekdays.map((day) => addDays(cursor, day - 1))
-        : schedule.monthDays.map((day) =>
-            setDate(cursor, Math.min(day, getDaysInMonth(cursor))),
-          );
-    const eligible = candidates.filter((day) => day >= startDate);
+    const eligible = dates(cursor).filter((day) => day >= start);
     for (const day of eligible) {
       if (day <= endDate) result.push(day.toISOString().slice(0, 10));
-      if (result.length > 100000) throw new DomainError("invalid_schedule");
+      if (result.length > maxMaterializedScheduleDates)
+        throw new DomainError("invalid_schedule");
     }
     // The first active period is the first with an eligible selection.
     const increment =
       firstPeriod && eligible.length === 0 ? 1 : schedule.intervalEvery;
-    cursor =
-      period === "week"
-        ? addWeeks(cursor, increment)
-        : addMonths(cursor, increment);
+    cursor = weekly
+      ? addWeeks(cursor, increment)
+      : addMonths(cursor, increment);
     firstPeriod = false;
   }
   return result;
 }
 export function lastPositionOnOrBefore(
+  input: ScheduleTiming,
+  cutoff: string,
+): number {
+  const schedule = scheduleTimingSchema.parse(input);
+  dateOnlySchema.parse(cutoff);
+  const count = countSchedulePositions(schedule, cutoff);
+  return safeInteger(BigInt(schedule.startingPosition) + BigInt(count) - 1n);
+}
+/** Only the first and last active periods need inspection, even across centuries. */
+function countSchedulePositions(
   schedule: ScheduleTiming,
   cutoff: string,
 ): number {
-  const count = generateScheduleDueDates(schedule, cutoff).length;
-  return safeInteger(BigInt(schedule.startingPosition) + BigInt(count) - 1n);
+  if (schedule.kind === "one-time")
+    return schedule.oneTimeDate <= cutoff ? 1 : 0;
+  const end = dateOnlyToNoonUtc(
+    schedule.endDate === null || schedule.endDate > cutoff
+      ? cutoff
+      : schedule.endDate,
+  );
+  const { weekly, start, anchor, selected, dates } =
+    recurringCalendar(schedule);
+  if (end < start) return 0;
+  const first = dates(anchor).filter((day) => day >= start);
+  const nextStep = first.length === 0 ? 1 : schedule.intervalEvery;
+  const distance = weekly
+    ? differenceInCalendarWeeks(end, anchor, { weekStartsOn: 0 })
+    : differenceInCalendarMonths(end, anchor);
+  if (distance < nextStep) return first.filter((day) => day <= end).length;
+  const fullPeriods = Math.floor(
+    (distance - nextStep) / schedule.intervalEvery,
+  );
+  const lastStep = nextStep + fullPeriods * schedule.intervalEvery;
+  const last = weekly
+    ? addWeeks(anchor, lastStep)
+    : addMonths(anchor, lastStep);
+  return (
+    first.length +
+    fullPeriods * selected.length +
+    dates(last).filter((day) => day <= end).length
+  );
+}
+
+/** Resolve one ordinal without generating every earlier occurrence. */
+export function scheduleDueDateAtPosition(
+  input: ScheduleTiming,
+  position: number,
+): string | null {
+  const schedule = scheduleTimingSchema.parse(input);
+  positionSchema.parse(position);
+  const offset = BigInt(position) - BigInt(schedule.startingPosition);
+  if (
+    offset < 0n ||
+    offset >= BigInt(countSchedulePositions(schedule, "9999-12-31"))
+  )
+    return null;
+  if (schedule.kind === "one-time") return schedule.oneTimeDate;
+  const { weekly, start, anchor, selected, dates } =
+    recurringCalendar(schedule);
+  const first = dates(anchor).filter((day) => day >= start);
+  const index = Number(offset);
+  if (index < first.length) return first[index]!.toISOString().slice(0, 10);
+  const remaining = index - first.length;
+  const step =
+    (first.length === 0 ? 1 : schedule.intervalEvery) +
+    Math.floor(remaining / selected.length) * schedule.intervalEvery;
+  const period = weekly ? addWeeks(anchor, step) : addMonths(anchor, step);
+  return dates(period)[remaining % selected.length]!.toISOString().slice(0, 10);
+}
+
+/** Every ordinal in inclusive date-only bounds, without generating preceding dates. */
+export function schedulePositionsInRange(
+  input: ScheduleTiming,
+  rangeInput: unknown,
+): number[] {
+  const schedule = scheduleTimingSchema.parse(input);
+  const range = dateRangeSchema.parse(rangeInput);
+  const before =
+    range.start === "0001-01-01"
+      ? 0
+      : countSchedulePositions(schedule, addTime(range.start, -1, "day"));
+  const through = countSchedulePositions(schedule, range.end);
+  const count = through - before;
+  if (count > maxMaterializedScheduleDates)
+    throw new DomainError("invalid_schedule");
+  if (count > 0)
+    safeInteger(BigInt(schedule.startingPosition) + BigInt(through) - 1n);
+  return Array.from({ length: count }, (_, index) =>
+    safeInteger(BigInt(schedule.startingPosition) + BigInt(before + index)),
+  );
+}
+
+/** Every selected ordinal on this day, including distinct clamped monthly selections. */
+export function schedulePositionsOnDate(
+  input: ScheduleTiming,
+  day: string,
+): number[] {
+  return schedulePositionsInRange(input, { start: day, end: day });
 }
 export function calculateEventDateRange(
   input: ScheduleTiming,
@@ -211,7 +317,10 @@ export function classifyScheduleTimingChange(
     startingPosition: newStart,
     ...newCadence
   } = newSchedule;
-  if (JSON.stringify(oldCadence) !== JSON.stringify(newCadence))
+  if (
+    oldStart !== newStart ||
+    JSON.stringify(oldCadence) !== JSON.stringify(newCadence)
+  )
     return { kind: "reset" };
   if (
     oldEnd === newEnd ||
@@ -219,8 +328,7 @@ export function classifyScheduleTimingChange(
     (oldEnd !== null && newEnd > oldEnd)
   )
     return { kind: "unchanged" };
-  if (oldSchedule.kind === "one-time" || oldStart !== newStart)
-    return { kind: "reset" };
+  if (oldSchedule.kind === "one-time") return { kind: "reset" };
   return {
     kind: "truncate",
     cutoff: newEnd,

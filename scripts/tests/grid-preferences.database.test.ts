@@ -5,6 +5,7 @@ import {
   defaultBudgetGridLayout,
   defaultAccountGridLayout,
   defaultFlowGridLayout,
+  defaultHistoryGridLayout,
   gridLayoutsSchema,
 } from "../../packages/core/src/grid-preferences.js";
 import { restoreStageResultSchema } from "../../packages/core/src/restore-staging.js";
@@ -51,7 +52,24 @@ const flowLayout = {
     { colId: "name", hide: false, width: 300 },
   ],
 };
-const grids = { budgets: layout, accounts: accountLayout, flows: flowLayout };
+const historyLayout = {
+  ...defaultHistoryGridLayout(true),
+  autoSizedOnce: true,
+  statuses: ["deleted"],
+  columns: defaultHistoryGridLayout(true)
+    .columns.toReversed()
+    .map((column, index) => ({
+      ...column,
+      hide: index === 2,
+      width: 150 + index,
+    })),
+};
+const grids = {
+  budgets: layout,
+  accounts: accountLayout,
+  flows: flowLayout,
+  history: historyLayout,
+};
 const device = {
   language: "es",
   formatLocale: "es-MX",
@@ -107,6 +125,49 @@ describe("archived grid layouts", () => {
       { budgets: flex },
       { accounts: defaultAccountGridLayout(false) },
       { accounts: accountLayout },
+      { history: defaultHistoryGridLayout(false) },
+      { history: historyLayout },
+      ...[
+        [],
+        ["resolved"],
+        ["deleted"],
+        ["deleted", "resolved"],
+        null,
+        "resolved",
+        ["pending"],
+        [null],
+        ["resolved", "resolved"],
+        ["resolved", "deleted", "resolved"],
+      ].map((statuses) => ({ history: { ...historyLayout, statuses } })),
+      { history: { ...historyLayout, sizingMode: "flex" } },
+      {
+        history: { ...historyLayout, columns: historyLayout.columns.slice(1) },
+      },
+      {
+        history: {
+          ...historyLayout,
+          columns: [...historyLayout.columns, historyLayout.columns[0]],
+        },
+      },
+      {
+        history: {
+          ...historyLayout,
+          columns: historyLayout.columns.map(() => historyLayout.columns[0]),
+        },
+      },
+      { history: { ...historyLayout, extra: true } },
+      { history: accountLayout },
+      { accounts: historyLayout },
+      { flows: { ...flowLayout, statuses: ["resolved"] } },
+      ...[null, "60", 59, 10001, 60.5].map((width) => ({
+        history: {
+          ...historyLayout,
+          columns: [
+            { colId: "actionDate", hide: false, width },
+            ...historyLayout.columns.slice(1),
+          ],
+        },
+      })),
       { flows: defaultFlowGridLayout(false) },
       { flows: flowLayout },
       { flows: null },
@@ -276,6 +337,36 @@ describe("archived grid layouts", () => {
       ),
     ).toBe("t");
   });
+  it.each(
+    [[], ["resolved"], ["resolved", "deleted"]].map((statuses) => ({
+      statuses,
+    })),
+  )(
+    "preserves explicit History selection $statuses through archived adoption",
+    async ({ statuses }) => {
+      const gridLayouts = { ...grids, history: { ...historyLayout, statuses } };
+      const selected = setup({
+        rows: {
+          "user-settings": [
+            {
+              ...settings,
+              display_preferences: JSON.stringify({ ...display, gridLayouts }),
+            },
+          ],
+        },
+      });
+      const reply: unknown = JSON.parse(
+        (await runRestoreControl(
+          database,
+          `${selected}SET LOCAL ROLE authenticated;SELECT public.fn_restore_stage(jsonb_build_object('operation','device-preferences','stageId',${target}));`,
+        ))!,
+      );
+      expect(restoreStageResultSchema.parse(reply)).toMatchObject({
+        operation: "device-preferences",
+        preferences: { gridLayouts },
+      });
+    },
+  );
   it("keeps validators private", async () => {
     expect(
       await database.sql(

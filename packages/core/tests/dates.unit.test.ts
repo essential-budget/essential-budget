@@ -149,6 +149,21 @@ describe("date-only and instant boundaries", () => {
     expect(
       D.formatDateTime("2026-01-01T17:00:00.000Z", "en-US", "America/New_York"),
     ).toContain("12:00");
+    expect(D.formatDateSafe(range.start, "Unknown", "en-US", "long")).toBe(
+      "January 1, 2026",
+    );
+    expect(D.formatDateSafe(null, "Unknown", "es-ES", "short")).toBe("Unknown");
+    expect(
+      D.formatDateTime(
+        "2026-01-01T01:00:00.000Z",
+        "en-US",
+        "America/Los_Angeles",
+        "long",
+      ),
+    ).toContain("December 31, 2025");
+    expect(
+      D.formatDateTime("2026-01-01T01:00:00.000Z", "es-ES", "UTC", "short"),
+    ).toContain("1/1/26");
     expect(D.formatDateRange(range, "en-US")).toBe("Jan 1, 2026 - Jan 5, 2026");
     expect(D.formatDateRange(range, "en-US", "short")).toBe("1/1/26 - 1/5/26");
     expect(D.formatCompactDateRange(range, "en-US")).toContain("Jan");

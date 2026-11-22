@@ -46,6 +46,7 @@ const applicationCodes = new Map<string, DomainErrorCode>([
   ["23503:EB_CATEGORY_PARENT_NOT_FOUND", "missing_reference"],
   ["23503:EB_DEPENDENCY_CONFLICT", "dependency_conflict"],
   ["23503:EB_FILE_UNAVAILABLE", "file_unavailable"],
+  ["23503:EB_FLOW_NOT_FOUND", "missing_reference"],
   ["23503:EB_HISTORY_NOT_FOUND", "not_found"],
   ["23503:EB_OCCURRENCE_CLOSED", "dependency_conflict"],
   ["23503:EB_SCHEDULE_NOT_FOUND", "missing_reference"],

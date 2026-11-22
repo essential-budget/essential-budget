@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { historyStatusSchema } from "./history-status.js";
 import {
   countSchema,
   dateOnlySchema,
@@ -42,7 +43,7 @@ export const historyEntitySchema = z
     flowId: uuidSchema.nullable(),
     scheduleId: uuidSchema,
     position: positionSchema,
-    status: z.enum(["resolved", "deleted"]),
+    status: historyStatusSchema,
     dueDate: dateOnlySchema,
     payOnDate: dateOnlySchema,
     paidDate: dateOnlySchema.nullable(),

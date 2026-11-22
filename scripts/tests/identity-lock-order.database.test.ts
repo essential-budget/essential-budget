@@ -18,6 +18,12 @@ describe.each(["local", "hosted"] as const)(
       ["REPEATABLE READ", "delete-revoke"],
       ["READ COMMITTED", "create-user-delete"],
       ["REPEATABLE READ", "create-user-delete"],
+      ...(mode === "hosted"
+        ? ([
+            ["READ COMMITTED", "credential-write"],
+            ["REPEATABLE READ", "credential-write"],
+          ] as const)
+        : []),
     ] as const)(
       "serializes %s %s before acquiring lifecycle tuple locks",
       async (isolation, operation) => {
@@ -45,7 +51,9 @@ describe.each(["local", "hosted"] as const)(
           const expectedLocks = [
             "public.budget_access.tr_budget_access_00_lock",
             "public.instance_members.tr_instance_members_00_lock",
+            "public.invitation_blocks.tr_invitation_blocks_00_lock",
             "public.users.tr_users_00_lock",
+            "public.users.tr_users_01_email_lock",
             "public.budgets.tr_budgets_00_lock",
             "public.file_objects.tr_file_objects_00_lock",
             ...[
@@ -69,6 +77,10 @@ describe.each(["local", "hosted"] as const)(
             ...(mode === "hosted"
               ? [
                   "auth.users.tr_auth_users_00_lock",
+                  "auth.users.tr_auth_users_01_email_lock",
+                  "auth.users.tr_auth_users_02_enrollment_lock",
+                  "auth.users.tr_auth_users_03_credential_lock",
+                  "public.users.tr_users_02_version_lock",
                   "auth.sessions.tr_auth_sessions_00_lock",
                   "public.user_settings.tr_user_settings_00_lock",
                   "public.notification_preferences.tr_notification_preferences_00_lock",
@@ -99,7 +111,9 @@ describe.each(["local", "hosted"] as const)(
           const commandSql =
             operation === "delete-revoke"
               ? "DELETE FROM public.budgets"
-              : `INSERT INTO public.budgets(id, name, currency) VALUES ('${nextBudget}', 'Synthetic new scope', 'JPY');
+              : operation === "credential-write"
+                ? `SELECT id FROM auth.users WHERE id='${member}' FOR UPDATE`
+                : `INSERT INTO public.budgets(id, name, currency) VALUES ('${nextBudget}', 'Synthetic new scope', 'JPY');
           INSERT INTO public.budget_access(budget_id, user_id, role) VALUES ('${nextBudget}', '${member}', 'owner')`;
           command =
             database.sql(`SET application_name = 'synthetic-authorization-command';
@@ -111,7 +125,9 @@ describe.each(["local", "hosted"] as const)(
           const lifecycleSql =
             operation === "delete-revoke"
               ? "DELETE FROM public.budget_access WHERE role = 'view'"
-              : `DELETE FROM ${mode === "hosted" ? "auth" : "public"}.users WHERE id = '${member}'`;
+              : operation === "credential-write"
+                ? `UPDATE auth.users SET encrypted_password='synthetic-replacement' WHERE id='${member}'`
+                : `DELETE FROM ${mode === "hosted" ? "auth" : "public"}.users WHERE id = '${member}'`;
           lifecycle =
             database.sql(`SET application_name = 'synthetic-authorization-lifecycle';
         CREATE FUNCTION pg_temp.change_identity() RETURNS text LANGUAGE plpgsql AS $test$
@@ -135,9 +151,9 @@ describe.each(["local", "hosted"] as const)(
           expect(results[1].split("\n").at(-2)).toBe(
             isolation === "REPEATABLE READ"
               ? "stale-snapshot"
-              : operation === "delete-revoke"
-                ? "changed"
-                : "protected-owner",
+              : operation === "create-user-delete"
+                ? "protected-owner"
+                : "changed",
           );
           expect(results[2]).toBe("cancelled");
           if (operation === "delete-revoke") {
@@ -147,6 +163,17 @@ describe.each(["local", "hosted"] as const)(
             expect(
               await database.sql("SELECT count(*) FROM public.budget_access"),
             ).toBe("0");
+          } else if (operation === "credential-write") {
+            expect(
+              await database.sql(
+                `SELECT generation FROM eb_private.instance_credential_generations WHERE user_id='${member}'`,
+              ),
+            ).toBe(isolation === "READ COMMITTED" ? "2" : "1");
+            expect(
+              await database.sql(
+                `SELECT count(*) FROM auth.users WHERE id='${member}'`,
+              ),
+            ).toBe("1");
           } else {
             expect(
               await database.sql(`SELECT count(*) FROM public.budget_access a JOIN public.users u ON u.id = a.user_id

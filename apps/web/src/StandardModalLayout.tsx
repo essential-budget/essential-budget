@@ -14,12 +14,17 @@ import "./StandardModalLayout.scss";
 interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onPresenting?: () => void;
   onPresented?: () => void;
   title: string;
   children: ReactNode;
   dirty?: boolean;
   onSave?: (signal: AbortSignal) => Promise<void>;
   saveDisabled?: boolean;
+  saveLabel?: string;
+  saveIcon?: string;
+  formId?: string;
+  dismissOnSave?: boolean;
   onBack?: () => void;
   onBeforeClose?: (signal: AbortSignal) => Promise<void>;
   busy?: boolean;
@@ -27,6 +32,7 @@ interface ModalProps {
   className?: string;
   variant?: "sheet" | "calendar";
   keepContentsMounted?: boolean;
+  initialFocus?: "close";
 }
 
 // React can remove an open overlay before Ionic runs its dismissal lifecycle.
@@ -50,12 +56,17 @@ function releasePageAfterModalRemoval() {
 export function StandardModalLayout({
   isOpen,
   onClose,
+  onPresenting,
   onPresented,
   title,
   children,
   dirty = false,
   onSave,
   saveDisabled = false,
+  saveLabel,
+  saveIcon = saveOutline,
+  formId,
+  dismissOnSave = true,
   onBack,
   onBeforeClose,
   busy = false,
@@ -63,13 +74,16 @@ export function StandardModalLayout({
   className = "",
   variant = "sheet",
   keepContentsMounted = false,
+  initialFocus,
 }: ModalProps) {
   const { t } = useTranslation();
   const modal = useRef<HTMLIonModalElement>(null);
+  const closeFrame = useRef<number | null>(null);
   const operation = useRef<AbortController | null>(null);
   const confirmation = useRef<((value: boolean) => void) | null>(null);
   const dismissConfirmed = useRef(false);
   const confirmButton = useRef<HTMLIonButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
   const discardButton = useRef<HTMLIonButtonElement>(null);
   const [pending, setPending] = useState(false);
   const [confirming, setConfirming] = useState(false);
@@ -82,6 +96,12 @@ export function StandardModalLayout({
   };
   useEffect(synchronizeLabel, [title]);
   useEffect(() => releasePageAfterModalRemoval, []);
+  useEffect(
+    () => () => {
+      if (closeFrame.current !== null) cancelAnimationFrame(closeFrame.current);
+    },
+    [],
+  );
   useEffect(() => {
     if (isOpen) {
       dismissConfirmed.current = false;
@@ -152,7 +172,8 @@ export function StandardModalLayout({
       ]);
       if (operation.current !== controller || controller.signal.aborted)
         return false;
-      if (saved) await modal.current?.dismiss(undefined, "saved");
+      if (saved && dismissOnSave)
+        await modal.current?.dismiss(undefined, "saved");
       return true;
     } catch (failure) {
       if (operation.current === controller)
@@ -194,8 +215,10 @@ export function StandardModalLayout({
         if (!busy && !pending && !confirming)
           void modal.current?.dismiss(undefined, "backdrop");
       }}
+      onWillPresent={() => onPresenting?.()}
       onDidPresent={() => {
         synchronizeLabel();
+        if (initialFocus === "close") closeButton.current?.focus();
         onPresented?.();
       }}
       onWillDismiss={() => {
@@ -205,7 +228,14 @@ export function StandardModalLayout({
       onDidDismiss={() => {
         dismissConfirmed.current = true;
         releasePageAfterModalRemoval();
-        onClose();
+        // Ionic restores its inline host after emitting dismissal. Remove the
+        // React owner only after that work completes, before opening a sibling.
+        if (closeFrame.current !== null)
+          cancelAnimationFrame(closeFrame.current);
+        closeFrame.current = requestAnimationFrame(() => {
+          closeFrame.current = null;
+          onClose();
+        });
       }}
       {...(variant === "sheet"
         ? { breakpoints: [0, 1], initialBreakpoint: 1 }
@@ -226,15 +256,18 @@ export function StandardModalLayout({
             )}
             {onSave && (
               <IconButton
-                ionIcon={saveOutline}
-                ariaLabel={pending ? t("saving") : t("save")}
+                ionIcon={saveIcon}
+                type={formId ? "submit" : "button"}
+                {...(formId ? { form: formId } : {})}
+                ariaLabel={pending ? t("saving") : (saveLabel ?? t("save"))}
                 disabled={busy || pending || confirming || saveDisabled}
                 onClick={() => {
-                  void save();
+                  if (!formId) void save();
                 }}
               />
             )}
             <IconButton
+              ref={closeButton}
               ionIcon={closeOutline}
               ariaLabel={t("close")}
               disabled={busy || pending || confirming}
@@ -249,7 +282,20 @@ export function StandardModalLayout({
         <div className="calendar-modal-content">{children}</div>
       ) : (
         <IonContent>
-          <div className="modal-content" aria-busy={busy || pending}>
+          <div
+            className="modal-content"
+            aria-busy={busy || pending}
+            onSubmit={(event) => {
+              if (
+                formId &&
+                event.target instanceof HTMLFormElement &&
+                event.target.id === formId
+              ) {
+                event.preventDefault();
+                void save();
+              }
+            }}
+          >
             <fieldset
               disabled={busy || pending || confirming}
               inert={busy || pending || confirming}

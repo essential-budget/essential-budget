@@ -10,6 +10,7 @@ import {
   RowApiModule,
   RowStyleModule,
   RenderApiModule,
+  ScrollApiModule,
   ValidationModule,
 } from "ag-grid-community";
 // Loaded with the budget grid chunk, before its first render.
@@ -24,5 +25,6 @@ ModuleRegistry.registerModules([
   RowApiModule,
   RowStyleModule,
   RenderApiModule,
+  ScrollApiModule,
   ...(import.meta.env.DEV ? [ValidationModule] : []),
 ]);

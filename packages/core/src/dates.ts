@@ -31,7 +31,8 @@ export const dateRangeSchema = z
   .strictObject({ start: dateOnlySchema, end: dateOnlySchema })
   .refine((value) => value.start <= value.end);
 export type DateRange = z.infer<typeof dateRangeSchema>;
-export type DateStyle = "short" | "medium" | "long";
+export const dateStyleSchema = z.enum(["short", "medium", "long"]);
+export type DateStyle = z.infer<typeof dateStyleSchema>;
 
 export const timeZoneSchema = z
   .string()
@@ -199,9 +200,10 @@ export function formatDateSafe(
   value: unknown,
   fallback: string,
   locale: string,
+  style: DateStyle = "medium",
 ): string {
   const result = dateOnlySchema.safeParse(value);
-  return result.success ? formatDate(result.data, locale) : fallback;
+  return result.success ? formatDate(result.data, locale, style) : fallback;
 }
 export function formatWeekdayDate(value: string, locale: string): string {
   return new Intl.DateTimeFormat(locale, {
@@ -216,11 +218,12 @@ export function formatDateTime(
   value: string,
   locale: string,
   timezone: string,
+  style: DateStyle = "medium",
 ): string {
   z.string().min(1).parse(locale);
   validateTimezone(timezone);
   return new Intl.DateTimeFormat(locale, {
-    dateStyle: "medium",
+    dateStyle: style,
     timeStyle: "short",
     timeZone: timezone,
   }).format(fromISO(value));

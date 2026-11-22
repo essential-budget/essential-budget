@@ -85,6 +85,7 @@ for (const [, origin] of browserTestTargets) {
 
 test("keyboard focus, Escape and discard confirmation use one dismissal boundary", async ({
   page,
+  browserName,
 }) => {
   await page.goto(`${browserTestOrigins.web}/preferences`);
   const trigger = page
@@ -93,7 +94,12 @@ test("keyboard focus, Escape and discard confirmation use one dismissal boundary
   await openModal(page, trigger);
   const modal = page.locator("ion-modal.show-modal");
   await modal.getByRole("button", { name: "Save", exact: true }).focus();
-  await page.keyboard.press("Tab");
+  // Default macOS WebKit uses Option-Tab to include native buttons.
+  await page.keyboard.press(
+    browserName === "webkit" && process.platform === "darwin"
+      ? "Alt+Tab"
+      : "Tab",
+  );
   await expect(
     modal.getByRole("button", { name: "Close", exact: true }),
   ).toBeFocused();
@@ -127,6 +133,33 @@ test("keyboard focus, Escape and discard confirmation use one dismissal boundary
   await expect(trigger).toBeFocused();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
+
+for (const label of [
+  "Interface language",
+  "Number and date format",
+  "Date Format",
+]) {
+  test(`${label} restores pointer-opened dialog focus after Escape and Save`, async ({
+    page,
+  }) => {
+    await page.goto(`${browserTestOrigins.web}/preferences`);
+    const trigger = page
+      .locator(".app-settings-page")
+      .getByRole("button", { name: label, exact: true });
+    const home = page.getByRole("button", { name: "Go to home", exact: true });
+    const modal = page.locator("ion-modal.show-modal");
+    await home.focus();
+    await openModal(page, trigger);
+    await page.keyboard.press("Escape");
+    await expect(modal).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+    await home.focus();
+    await openModal(page, trigger);
+    await modal.getByRole("button", { name: "Save", exact: true }).click();
+    await expect(modal).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  });
+}
 
 test.describe("settings catalog network recovery", () => {
   test.use({ serviceWorkers: "block" });

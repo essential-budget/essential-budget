@@ -4,7 +4,7 @@ import {
   archiveDeliveryId,
   archiveDeliveryPathPrefix,
   archiveDeliveryUrl,
-  archiveDeliveryFilename,
+  archiveDeliveryAttachmentName,
   matchesArchiveDeliveryClient,
   type ArchiveDeliveryOffer,
 } from "@essential-budget/core/archive-delivery";
@@ -142,7 +142,11 @@ export function createArchiveDeliveryService(input: {
           finish = resolve;
         });
         const entry: Offer = {
-          value: { id: parsed.data.id, bytes: parsed.data.bytes },
+          value: {
+            id: parsed.data.id,
+            bytes: parsed.data.bytes,
+            kind: parsed.data.kind,
+          },
           clientId: live.data.id,
           port: producer,
           consuming: false,
@@ -236,7 +240,7 @@ export function createArchiveDeliveryService(input: {
           response: new Response(delivered.stream, {
             headers: {
               "Content-Type": "application/zip",
-              "Content-Disposition": `attachment; filename="${archiveDeliveryFilename}"`,
+              "Content-Disposition": `attachment; filename="${archiveDeliveryAttachmentName(entry.value)}"`,
               "Content-Length": String(entry.value.bytes),
               "Cache-Control": "no-store",
               "X-Content-Type-Options": "nosniff",

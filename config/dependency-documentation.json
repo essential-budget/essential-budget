@@ -1,0 +1,83 @@
+[
+  {
+    "module": "exceljs/dist/exceljs.min.js",
+    "sourceSha256": "7e49da68588e250dbb8bba190d2caa8ab3787cc0284bda1d8b2f805c4df742c9",
+    "outputSha256": "4d15f844f66a136cd72472c7cb9d0fdf81f34569bb6d22f7a04d51d327e4b896",
+    "links": [
+      {
+        "sha256": "cfb3fb155f5b56fead980d4131983a5d0743f579d6014b35eadd95ff23f24136",
+        "count": 2,
+        "target": "https://www.npmjs.com/package/exceljs"
+      },
+      {
+        "sha256": "3ed4d43f8992e3977fc6c1916d96ac0bf0871e2a619f3f5f0cde9cb63052de11",
+        "count": 1,
+        "target": "https://cdn.jsdelivr.net/npm/core-js@3.33.0/LICENSE"
+      },
+      {
+        "sha256": "5f232b5abac171d44030a7463d12ea3f2aa4faa916358e34265baa20ed84475b",
+        "count": 1,
+        "target": "https://www.npmjs.com/package/core-js"
+      },
+      {
+        "sha256": "843f5a2a78d3c6a66f374f30e130474850fc08c43905b69c2672e986cd3cc99c",
+        "count": 1,
+        "target": "https://www.npmjs.com/package/crypto-browserify"
+      },
+      {
+        "sha256": "5b1fa9a8202d27dc7ac01338e0f6f2086eff6cd26b50bb062dd7c27fc762c597",
+        "count": 1,
+        "target": "https://www.npmjs.com/package/elliptic"
+      },
+      {
+        "sha256": "661cd540e98032e60d068cf6b04f847815ba3f3b4689b86006d5be3b8bbed55c",
+        "count": 1,
+        "target": "https://www.npmjs.com/package/elliptic"
+      },
+      {
+        "sha256": "e3c4ecf02293719c9e6233b0e33fce6293701381484d9f14c27cbcddd2c070c9",
+        "count": 1,
+        "target": "https://www.npmjs.com/package/pako"
+      },
+      {
+        "sha256": "8e08673b7e168ada9ea02b6dcc43c9dddf28dba8b4682809ac696743340d490d",
+        "count": 1,
+        "target": "https://www.npmjs.com/package/uuid"
+      }
+    ]
+  },
+  {
+    "module": "decimal.js/decimal.mjs",
+    "sourceSha256": "45e6ecc0a500fee6439acdf67ee2e9322aab57e6ea0409ef52993dedbba8cf19",
+    "outputSha256": "eae92445a870fe63f749e44166c08a5b243f2d634dfee3b72454255dfaef7bbf",
+    "links": [
+      {
+        "sha256": "9d8d845640730b2a256da94b43707ee5b4148184a107129da7f88c69dadde62a",
+        "count": 1,
+        "target": "https://www.npmjs.com/package/decimal.js"
+      },
+      {
+        "sha256": "68e88363903de4e8fa7c5b0f1385fab6d60f120611eb97ad221c54d1a8f78a71",
+        "count": 1,
+        "target": "https://www.npmjs.com/package/decimal.js"
+      }
+    ]
+  },
+  {
+    "module": "decimal.js/decimal.js",
+    "sourceSha256": "6e99821f8204c5f611b56077e3fce056a1562d22bc341a1f4af01afe7e527d83",
+    "outputSha256": "945a44c1e1cd39a08a2be2bd14df1fffb5872acd1d1c09aeabeeef16ba09ae5a",
+    "links": [
+      {
+        "sha256": "9d8d845640730b2a256da94b43707ee5b4148184a107129da7f88c69dadde62a",
+        "count": 1,
+        "target": "https://www.npmjs.com/package/decimal.js"
+      },
+      {
+        "sha256": "68e88363903de4e8fa7c5b0f1385fab6d60f120611eb97ad221c54d1a8f78a71",
+        "count": 1,
+        "target": "https://www.npmjs.com/package/decimal.js"
+      }
+    ]
+  }
+]

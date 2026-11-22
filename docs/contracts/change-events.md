@@ -10,6 +10,14 @@ Private channel admission and each subsequent fetch are authorized independently
 
 The SQL mutation atomically commits entities, versions, a scope revision, tombstone/change records and the durable mutation receipt. Its RPC result confirms the caller's own write. Broadcast is an invalidation hint; it cannot settle or veto the mutation. An aborted transaction emits no committed change. Publisher failure after commit is recoverable through revisions.
 
+Reviewed complete flow saves use ordinary flow and budget `upsert` refresh hints
+from migration `0144`, alongside any affected historical or financial identities.
+These changes refresh authorized collections while retaining an open editor and
+its explicit conflict review. A budget `invalidate` has a stronger meaning:
+replace the complete entry and retire its collections. Restore, explicit budget
+invalidation and cursor resync retain that behavior. Ordinary schedule amount,
+timing and removal edits must not use it merely to request a projection refresh.
+
 ## Complete retained event matrix
 
 | Entity/change family                                        | Scope                                                              | Invalidate/refetch                                                                                                                     | Owning phases |

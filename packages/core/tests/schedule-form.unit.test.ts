@@ -2,6 +2,7 @@ import { expect, it } from "vitest";
 import {
   initialScheduleForm,
   scheduleFormInput,
+  scheduleFormTiming,
   scheduleFormValidation,
   scheduleFormSelection,
 } from "../src/schedule-form.js";
@@ -403,4 +404,30 @@ it("identifies recurrence fields, deduplicates day issues and preserves selected
     monthDays: [1, 32],
     endDate: "2026-04-01",
   });
+});
+
+it("validates current timing independently of unfinished monetary entry without changing the draft", () => {
+  const draft = initialScheduleForm(
+    monthly,
+    "2026-11-06",
+    "USD",
+    "en-US",
+    "key",
+  );
+  const before = structuredClone(draft);
+  const expected = scheduleFormInput(draft, "USD", "en-US", false)!.timing;
+  for (const amountText of [
+    "",
+    "-",
+    "invalid",
+    "1.23",
+    "999999999999999999999999999",
+  ])
+    expect(
+      scheduleFormTiming({ ...draft, amountText }, "USD", "en-US", false),
+    ).toEqual(expected);
+  expect(
+    scheduleFormTiming({ ...draft, startDate: "" }, "USD", "en-US", false),
+  ).toBeNull();
+  expect(draft).toEqual(before);
 });

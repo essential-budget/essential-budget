@@ -62,3 +62,29 @@ protected them when they were created. Changing the passphrase does not update
 those copies. Keep password-manager history or the appropriate recovery sheet for
 as long as you keep each backup. A forgotten old passphrase cannot be reset to
 open an old backup.
+
+## Delete a budget and recover its saved backups
+
+Only the last remaining owner can delete a budget. Select the budget and choose
+**Delete Budget**. Review the record counts and the number of completed backups.
+Deletion removes the live budget and its financial records. It does not create a
+new backup. Cancel and create a backup first if you need a recovery copy of the
+current data.
+
+Existing encrypted backups and the images they contain remain available. After
+deleting the budget, choose **Deleted budgets** on the Budgets page, then open its
+backups and use the dated download button. This entry is available even when you
+have no live budgets. If the welcome dialog opens, close it to reach the Budgets
+page. On a narrow screen, use **More Options** to find an action that is not shown.
+
+The owner who deleted the budget can recover those backups while their account
+still belongs to the group. Former members and earlier creators do not gain
+recovery access. Each saved backup requires its original passphrase and contains
+only the records saved when it was created. Restoring it creates a new budget;
+it does not undo deletion or recover later changes absent from that backup.
+
+If the budget changes during confirmation, choose **Review again** and check the
+new counts before confirming. A pending notification, unfinished background work,
+or a file that cannot yet be safely removed can prevent deletion. The dialog
+explains the blocker. Do not assume the budget was deleted after an error. If the
+result is unconfirmed, **Try again** checks the original request.

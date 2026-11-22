@@ -1,4 +1,10 @@
+import { createWorkbookDeliveryFixture } from "./report-workbook-fixture.js";
+import { createCsvDeliveryFixture } from "./report-csv-fixture.js";
 import { z } from "zod";
+import {
+  createReportDeliveryFixture,
+  recoverReportDeliveryFixture,
+} from "./report-delivery-fixture.js";
 import { uuidSchema } from "@essential-budget/core/primitives";
 import {
   encodeRecoveryIdentity,
@@ -64,7 +70,17 @@ function job(runId: string) {
   };
 }
 const requestSchema = z.strictObject({
-  operation: z.enum(["export", "recover", "reclaim"]),
+  operation: z.enum([
+    "export",
+    "recover",
+    "reclaim",
+    "report-export",
+    "report-recover",
+    "workbook-export",
+    "workbook-recover",
+    "csv-export",
+    "csv-recover",
+  ]),
   runId: uuidSchema,
   large: z.boolean(),
   slow: z.boolean().optional(),
@@ -99,6 +115,22 @@ async function absent(runId: string) {
 }
 async function run(value: unknown) {
   const request = requestSchema.parse(value);
+  if (
+    request.operation === "report-recover" ||
+    request.operation === "workbook-recover" ||
+    request.operation === "csv-recover"
+  ) {
+    check(request.file !== undefined, "saved report file required");
+    return recoverReportDeliveryFixture(
+      request.file,
+      request.large,
+      request.operation === "workbook-recover"
+        ? "xlsx"
+        : request.operation === "csv-recover"
+          ? "csv"
+          : "binary",
+    );
+  }
   if (request.operation === "reclaim") {
     let state: string = "pending";
     for (let n = 0; n < 8 && state === "pending"; n++)
@@ -252,25 +284,58 @@ async function run(value: unknown) {
       await absent(request.runId);
     }
   }
-  const fixture = await createPortableExportFixture(
-    await prepareExportFixtureKey(),
-    request.large ? 254 : 2,
-    true,
-    request.slow === true,
-  );
-  const owned = await openBrowserPortableExport(
-    environment,
-    job(request.runId),
-    fixture,
-    lifetime.signal,
-  );
-  // The host generation lease ends before download. Only this user-session owner
-  // and its read handle retain the independently verified encrypted archive.
-  fixture.owner.abort();
+  async function prepare() {
+    if (request.operation === "csv-export")
+      return createCsvDeliveryFixture(
+        environment,
+        job(request.runId),
+        request.large,
+        lifetime.signal,
+      );
+    if (request.operation === "workbook-export")
+      return createWorkbookDeliveryFixture(
+        environment,
+        job(request.runId),
+        request.large,
+        lifetime.signal,
+      );
+    if (request.operation === "report-export")
+      return createReportDeliveryFixture(
+        environment,
+        job(request.runId),
+        request.large,
+        lifetime.signal,
+      );
+    const fixture = await createPortableExportFixture(
+      await prepareExportFixtureKey(),
+      request.large ? 254 : 2,
+      true,
+      request.slow === true,
+    );
+    const owned = await openBrowserPortableExport(
+      environment,
+      job(request.runId),
+      fixture,
+      lifetime.signal,
+    );
+    // The host generation lease ends before download; the user-session owner
+    // retains the independently verified encrypted archive.
+    fixture.owner.abort();
+    return owned;
+  }
+  const owned = await prepare();
   let result: string;
   try {
     const channel = new MessageChannel();
-    const offer = { id: request.runId, bytes: owned.byteLength };
+    const offer = {
+      id: request.runId,
+      bytes: owned.byteLength,
+      ...(request.operation === "report-export" ||
+      request.operation === "workbook-export" ||
+      request.operation === "csv-export"
+        ? { kind: "report" as const }
+        : {}),
+    };
     const serving = serveArchiveDelivery({
       offer,
       source: request.slow

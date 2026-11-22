@@ -1,3 +1,4 @@
+import type { ReadBatches } from "./read-batches.js";
 import {
   combineBudgetContents,
   type BudgetEntry,
@@ -30,6 +31,7 @@ export function createBudgetEntrySession(input: {
   lifetime: AbortSignal;
   data: Pick<DataAdapter, "listAccounts" | "listCategories" | "listFlows">;
   beforeRead?(): Promise<void>;
+  readBatches?: ReadBatches;
 }) {
   const events = new EventTarget(),
     listeners = new Set<() => void>();
@@ -132,7 +134,12 @@ export function createBudgetEntrySession(input: {
     // Aborted adapter reads must release their shared slots before replacement work.
     const start = async () => {
       if (previous) await previous.promise.catch(() => {});
-      return load(operation);
+      return input.readBatches
+        ? input.readBatches.run(
+            () => load(operation),
+            operation.controller.signal,
+          )
+        : load(operation);
     };
     void start().then(resolve, reject);
     return promise;

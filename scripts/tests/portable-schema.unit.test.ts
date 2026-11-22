@@ -62,8 +62,30 @@ const row = {
     search_vector: "tsvector?",
   },
 };
-const inventory = { format: 1, contentVersion: 2, tables: [row] };
+const inventory = { format: 1, contentVersion: 3, tables: [row] };
 describe("portable SQL column inventory", () => {
+  it("classifies live identity policy explicitly while preserving exact column validation", () => {
+    const excluded = {
+      schema: "public",
+      table: "accounts",
+      scope: "excluded",
+      reason: "identity-policy",
+      columns: row.columns,
+    };
+    expect(
+      verifyPortableSchemaInventory(
+        { ...inventory, tables: [excluded] },
+        catalog,
+      ).tables[0],
+    ).toEqual(excluded);
+    expect(() =>
+      verifyPortableSchemaInventory(
+        { ...inventory, tables: [{ ...excluded, columns: { id: "uuid" } }] },
+        catalog,
+      ),
+    ).toThrow("Portable column inventory mismatch");
+  });
+
   it("reconciles exact storage types, array/nullability and disposition without mutating input", () => {
     const before = structuredClone(inventory);
     expect(verifyPortableSchemaInventory(inventory, catalog)).toEqual(

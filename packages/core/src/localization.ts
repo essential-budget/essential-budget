@@ -1,6 +1,16 @@
+import { savedChartPreferencesSchema } from "./chart-preferences.js";
 import { gridLayoutsSchema } from "./grid-preferences.js";
 import { z } from "zod";
-import { fontScaleSchema } from "./display-preferences.js";
+import { dateStyleSchema } from "./dates.js";
+import {
+  fontScaleSchema,
+  budgetDestinationSchema,
+} from "./display-preferences.js";
+import {
+  savedPlannerPreferencesSchema,
+  plannerHeaderTypeSchema,
+  plannerMaxEventsSchema,
+} from "./planner-preferences.js";
 
 export const uiErrorCodeSchema = z.enum([
   "unexpected",
@@ -35,9 +45,35 @@ export const preferencesSchema = z.strictObject({
   formatLocale: formatLocaleSchema,
   theme: z.enum(["system", "light", "dark"]),
   fontScale: fontScaleSchema.optional(),
+  dateFormat: dateStyleSchema.optional(),
+  budgetDestination: budgetDestinationSchema.optional(),
   gridLayouts: gridLayoutsSchema.optional(),
+  plannerPreferences: savedPlannerPreferencesSchema.optional(),
+  chartPreferences: savedChartPreferencesSchema.optional(),
+  plannerHeaderType: plannerHeaderTypeSchema.optional(),
+  maxEventsPerDay: plannerMaxEventsSchema.optional(),
 });
 export type Preferences = z.infer<typeof preferencesSchema>;
+
+/** Explicit device capture includes effective defaults without changing stored choices. */
+export function captureDevicePreferences(input: unknown) {
+  const preferences = preferencesSchema.parse(input);
+  return {
+    ...preferences,
+    dateFormat: preferences.dateFormat ?? "short",
+    budgetDestination: preferences.budgetDestination ?? {
+      kind: "planner" as const,
+    },
+    plannerPreferences: preferences.plannerPreferences ?? {},
+    chartPreferences: preferences.chartPreferences ?? {},
+    plannerHeaderType: preferences.plannerHeaderType ?? 1,
+    maxEventsPerDay:
+      preferences.maxEventsPerDay === undefined
+        ? 5
+        : preferences.maxEventsPerDay,
+  };
+}
+
 export const preferenceScopeSchema = z.strictObject({
   instance: z.string().min(1).max(2048),
   user: z.string().min(1).max(128),
@@ -60,6 +96,22 @@ export function initialPreferences(
     language: spanish ? "es" : "en",
     formatLocale: spanish ? "es-ES" : "en-US",
     theme: "system",
+  };
+}
+
+/** A device reset retains only its trusted scope's language, locale and appearance seed. */
+export function devicePreferenceDefaults(
+  seed: unknown,
+  browserLanguage: string,
+): Preferences {
+  const base =
+    seed === undefined
+      ? initialPreferences(undefined, browserLanguage)
+      : preferencesSchema.parse(seed);
+  return {
+    language: base.language,
+    formatLocale: base.formatLocale,
+    theme: base.theme,
   };
 }
 

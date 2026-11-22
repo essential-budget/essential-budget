@@ -199,6 +199,7 @@ export default function FlowsGrid({
     applyCurrent,
   } = useGridLayout<Row, FlowGridLayout>({
     layout,
+    columns: (value) => value.columns,
     persist: session.saveFlowGrid,
     capture: captureFlowGridLayout,
     flex: {

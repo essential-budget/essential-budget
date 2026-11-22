@@ -319,6 +319,72 @@
       "scopeRule": "private-fenced-budget-owner",
       "test": "scripts/tests/backup-capacity.database.test.ts",
       "tables": ["backup_source_rows"]
+    },
+    {
+      "family": "budget-disposal-recovery",
+      "schema": "eb_private",
+      "scopeRule": "private-deleting-owner-recovery",
+      "test": "scripts/tests/retained-budget-recovery.database.test.ts",
+      "tables": ["budget_disposals"]
+    },
+    {
+      "family": "private-invitation-policy",
+      "schema": "public",
+      "scopeRule": "personal-owner",
+      "test": "scripts/tests/invitation-blocks.database.test.ts",
+      "tables": ["invitation_blocks"]
+    },
+    {
+      "family": "instance-invitation-enrollment",
+      "schema": "eb_private",
+      "scopeRule": "private-service-reservation-before-auth-and-atomic-instance-admission",
+      "test": "scripts/tests/instance-admission.database.test.ts",
+      "tables": ["instance_invitation_enrollments"]
+    },
+    {
+      "family": "instance-invitation-email",
+      "schema": "eb_private",
+      "scopeRule": "private-current-administrator-email-attempt-and-original-outcome",
+      "test": "scripts/tests/instance-invitation-email.database.test.ts",
+      "tables": ["instance_invitation_emails"]
+    },
+    {
+      "family": "instance-credential-generations",
+      "schema": "eb_private",
+      "scopeRule": "private-auth-lifecycle-fence-with-retained-identity-tombstones",
+      "test": "scripts/tests/instance-credential-generations.database.test.ts",
+      "tables": ["instance_credential_generations"]
+    },
+    {
+      "family": "instance-member-reset-grants",
+      "schema": "eb_private",
+      "scopeRule": "private-member-or-management-authority-grants-with-current-target-fences-and-permanent-retirement",
+      "test": "scripts/tests/instance-member-reset-grants.database.test.ts",
+      "tables": ["instance_member_resets"]
+    },
+    {
+      "family": "instance-member-reset-attempts",
+      "schema": "eb_private",
+      "scopeRule": "private-one-attempt-reservation-and-original-only-outcomes-without-credential-dispatch",
+      "test": "scripts/tests/instance-member-reset-attempts.database.test.ts",
+      "tables": ["instance_member_reset_attempts"]
+    },
+    {
+      "family": "instance-member-reset-credential-fence",
+      "schema": "eb_private",
+      "scopeRule": "private-transaction-observations-with-deferred-current-authority-and-original-terminal-fencing",
+      "test": "scripts/tests/instance-member-reset-fence.database.test.ts",
+      "tables": ["instance_credential_statements"]
+    },
+    {
+      "family": "instance-email-configuration",
+      "schema": "eb_private",
+      "scopeRule": "private-instance-administrator-metadata-vault-binding-and-original-receipts",
+      "test": "scripts/tests/instance-email-configuration.database.test.ts",
+      "tables": [
+        "instance_email_settings",
+        "instance_email_configuration_receipts"
+      ]
     }
   ],
   "functions": [
@@ -1783,6 +1849,11 @@
       "hostedExecute": ["authenticated"]
     },
     {
+      "name": "public.fn_budget_deletion_read",
+      "test": "scripts/tests/budget-deletion-impact.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
       "name": "eb_private.fn_portable_row_profile_version",
       "test": "scripts/tests/budget-sharing-storage.database.test.ts",
       "hostedExecute": []
@@ -1838,6 +1909,11 @@
       "hostedExecute": ["authenticated"]
     },
     {
+      "name": "public.fn_schedule_deletion_read",
+      "test": "scripts/tests/schedule-deletion-impact.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
       "name": "eb_private.fn_account_delete",
       "test": "scripts/tests/account-delete.database.test.ts",
       "hostedExecute": []
@@ -1855,6 +1931,526 @@
     {
       "name": "eb_private.fn_category_delete",
       "test": "scripts/tests/category-delete.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_flow_delete",
+      "test": "scripts/tests/flow-delete.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_flow_schedule_remove",
+      "test": "scripts/tests/schedule-removal.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_archive_removed_payments",
+      "test": "scripts/tests/deletion-payment-context.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_schedule_timing_read",
+      "test": "scripts/tests/schedule-timing-impact.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_last_schedule_position",
+      "test": "scripts/tests/schedule-timing-impact.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_schedule_timing_change",
+      "test": "scripts/tests/schedule-timing-impact.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_flow_schedule_timing",
+      "test": "scripts/tests/schedule-timing-operations.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_flow_schedule_amount",
+      "test": "scripts/tests/schedule-amount-operations.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_flow_schedule_overview_read",
+      "test": "scripts/tests/flow-schedule-overview.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_budget_occurrences_read",
+      "test": "scripts/tests/budget-occurrences.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_budget_occurrence_ids",
+      "test": "scripts/tests/budget-occurrences.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_guard_removed_history_position",
+      "test": "scripts/tests/history-closure.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_history_delete",
+      "test": "scripts/tests/history-deletion.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_history_delete_input",
+      "test": "scripts/tests/history-deletion.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_apply_occurrence_save",
+      "test": "scripts/tests/occurrence-save.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_occurrence_save_input",
+      "test": "scripts/tests/occurrence-save.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_occurrence_save",
+      "test": "scripts/tests/occurrence-save.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_occurrence_move_input",
+      "test": "scripts/tests/occurrence-move.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_occurrence_move",
+      "test": "scripts/tests/occurrence-move.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_history_search_input",
+      "test": "scripts/tests/history-search.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_history_search_read",
+      "test": "scripts/tests/history-search.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_history_transactions_read",
+      "test": "scripts/tests/history-transactions.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_removed_history_payment",
+      "test": "scripts/tests/history-deletion.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_flow_category_replace",
+      "test": "scripts/tests/flow-category-replacement.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_flow_category_replacement_input",
+      "test": "scripts/tests/flow-category-replacement.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_flow_account_replace",
+      "test": "scripts/tests/flow-account-replacement.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_flow_account_replacement_input",
+      "test": "scripts/tests/flow-account-replacement.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_record_budget_disposal",
+      "test": "scripts/tests/retained-budget-recovery.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_budget_recovery_allowed",
+      "test": "scripts/tests/retained-budget-recovery.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_require_budget_recovery_owner",
+      "test": "scripts/tests/retained-budget-recovery.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_retained_budgets_read",
+      "test": "scripts/tests/retained-budget-recovery.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_budget_disposal_token",
+      "test": "scripts/tests/budget-disposal-review.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_cancel_disposal_job",
+      "test": "scripts/tests/budget-disposal.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_dispose_budget_job",
+      "test": "scripts/tests/budget-disposal.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_dispose_budget_contents",
+      "test": "scripts/tests/budget-disposal.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_budget_disposal_blockers",
+      "test": "scripts/tests/budget-disposal-blockers.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_occurrence_batch_input",
+      "test": "scripts/tests/occurrence-batch.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_occurrence_group_mutate",
+      "test": "scripts/tests/occurrence-batch.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_occurrence_batch",
+      "test": "scripts/tests/occurrence-batch.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_home_dashboard_read",
+      "test": "scripts/tests/home-dashboard.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_budget_members_read",
+      "test": "scripts/tests/budget-members.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_timezone_mutate",
+      "test": "scripts/tests/account-timezone.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_budget_member_mutate",
+      "test": "scripts/tests/budget-member-commands.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_pending_budget_invitations_read",
+      "test": "scripts/tests/budget-invitations.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_budget_invitation_cancel",
+      "test": "scripts/tests/budget-invitation-cancel.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_budget_sharing_invitations_read",
+      "test": "scripts/tests/budget-sharing-invitations.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_invitation_is_blocked",
+      "test": "scripts/tests/invitation-blocks.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_invitation_preferences_changed",
+      "test": "scripts/tests/invitation-blocks.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_invitation_blocks_read",
+      "test": "scripts/tests/invitation-blocks.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_invitation_block_mutate",
+      "test": "scripts/tests/invitation-blocks.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_budget_invitation_role_set",
+      "test": "scripts/tests/budget-invitation-role.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_budget_invitation_issue",
+      "test": "scripts/tests/budget-invitation-issue.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_budget_invitation_bind",
+      "test": "scripts/tests/budget-invitation-bind.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_add_invitation_block",
+      "test": "scripts/tests/budget-invitation-response.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_budget_invitation_respond",
+      "test": "scripts/tests/budget-invitation-response.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_notifications_read",
+      "test": "scripts/tests/notification-inbox.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_notifications_mark_read",
+      "test": "scripts/tests/notification-read.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_instance_invitation_mutate",
+      "test": "scripts/tests/instance-invitation-commands.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_instance_invitations_read",
+      "test": "scripts/tests/instance-invitations-read.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_require_instance_invitation",
+      "test": "scripts/tests/instance-admission.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_instance_invitation_enroll",
+      "test": "scripts/tests/instance-admission.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_instance_admission_identity",
+      "test": "scripts/tests/instance-admission.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_instance_invitation_admit",
+      "test": "scripts/tests/instance-admission.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "eb_private.fn_instance_invitation_email_intent",
+      "test": "scripts/tests/instance-invitation-email.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_instance_invitation_email_receipt",
+      "test": "scripts/tests/instance-invitation-email.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_instance_invitation_email_reserve",
+      "test": "scripts/tests/instance-invitation-email.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_instance_invitation_email_finish",
+      "test": "scripts/tests/instance-invitation-email.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_instance_invitation_email_read",
+      "test": "scripts/tests/instance-invitation-email.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_instance_member_lookup",
+      "test": "scripts/tests/instance-member-lookup.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_record_auth_credential_generation",
+      "test": "scripts/tests/instance-credential-generations.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_instance_member_reset_issue_intent",
+      "test": "scripts/tests/instance-member-reset-grants.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_instance_member_reset_issue_receipt",
+      "test": "scripts/tests/instance-member-reset-grants.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_instance_member_reset_issue",
+      "test": "scripts/tests/instance-member-reset-grants.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_instance_member_reset_issue_read",
+      "test": "scripts/tests/instance-member-reset-grants.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_retire_instance_member_reset_identity",
+      "test": "scripts/tests/instance-member-reset-grants.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_retire_instance_member_reset_credential",
+      "test": "scripts/tests/instance-member-reset-grants.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_instance_member_reset_attempt_intent",
+      "test": "scripts/tests/instance-member-reset-attempts.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_require_instance_member_reset_original",
+      "test": "scripts/tests/instance-member-reset-attempts.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_instance_member_reset_attempt_outcome",
+      "test": "scripts/tests/instance-member-reset-attempts.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_instance_member_reset_attempt_reserve",
+      "test": "scripts/tests/instance-member-reset-attempts.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_instance_member_reset_attempt_read",
+      "test": "scripts/tests/instance-member-reset-attempts.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_observe_instance_credential_statement",
+      "test": "scripts/tests/instance-member-reset-fence.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_observe_instance_credential_logout",
+      "test": "scripts/tests/instance-member-reset-fence.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_instance_member_reset_authorized",
+      "test": "scripts/tests/instance-member-reset-fence.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_finalize_instance_credential",
+      "test": "scripts/tests/instance-member-reset-fence.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_check_instance_reset_metadata",
+      "test": "scripts/tests/instance-member-reset-fence.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_instance_member_reset_attempt_refuse",
+      "test": "scripts/tests/instance-member-reset-fence.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_instance_member_reset_reserve",
+      "test": "scripts/tests/instance-member-reset-service.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_instance_member_reset_read",
+      "test": "scripts/tests/instance-member-reset-service.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_instance_member_reset_refuse",
+      "test": "scripts/tests/instance-member-reset-service.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "eb_private.fn_instance_owner_recovery_intent",
+      "test": "scripts/tests/instance-owner-recovery.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_instance_owner_recovery_receipt",
+      "test": "scripts/tests/instance-owner-recovery.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_instance_owner_recovery_lookup",
+      "test": "scripts/tests/instance-owner-recovery.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_instance_owner_recovery_issue",
+      "test": "scripts/tests/instance-owner-recovery.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_instance_owner_recovery_read",
+      "test": "scripts/tests/instance-owner-recovery.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_budget_sharing_mode_set",
+      "test": "scripts/tests/budget-sharing-mode.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_instance_email_configuration_input",
+      "test": "scripts/tests/instance-email-configuration.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_instance_email_configuration_authority",
+      "test": "scripts/tests/instance-email-configuration.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_instance_email_configuration_receipt",
+      "test": "scripts/tests/instance-email-configuration.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "public.fn_instance_email_configuration_set",
+      "test": "scripts/tests/instance-email-configuration.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_instance_email_configuration_use",
+      "test": "scripts/tests/instance-email-configuration.database.test.ts",
+      "hostedExecute": ["service_role"]
+    },
+    {
+      "name": "public.fn_instance_email_configuration_status",
+      "test": "scripts/tests/instance-email-configuration.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "public.fn_instance_email_configuration_read",
+      "test": "scripts/tests/instance-email-configuration.database.test.ts",
+      "hostedExecute": ["authenticated"]
+    },
+    {
+      "name": "eb_private.fn_instance_email_text_valid",
+      "test": "scripts/tests/instance-email-configuration.database.test.ts",
       "hostedExecute": []
     }
   ]

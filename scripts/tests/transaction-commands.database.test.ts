@@ -1,6 +1,11 @@
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { z } from "zod";
+import {
+  transactionMutationIntent,
+  matchesTransactionIntent,
+} from "../../packages/core/src/transaction-intent.js";
+import { matchesTransactionReceipt } from "../../packages/core/src/transaction-receipt.js";
 import { transactionMutationResultSchema } from "../../packages/core/src/transactions.js";
 import { DisposableDatabase } from "../../packages/feasibility/src/disposable-database.js";
 import { readMigrations } from "../database-inputs.js";
@@ -95,6 +100,140 @@ describe("authorized manual transactions and atomic balance effects", () => {
         `BEGIN; ${fixture} ${setup} ${claims(actor)} ${body} RESET ROLE; SELECT to_jsonb(${query}); ROLLBACK;`,
       ),
     );
+  it.each(
+    ["expense", "income", "transfer"].flatMap((direction) =>
+      [
+        "create-zero",
+        "create",
+        "update-zero",
+        "update-same",
+        "update",
+        "metadata",
+        "delete",
+      ].flatMap((operation) =>
+        ["parent", "override"].map((context) => ({
+          direction,
+          operation,
+          context,
+        })),
+      ),
+    ),
+  )(
+    "correlates original $context context and replayed $direction/$operation receipts",
+    async ({ direction, operation, context }) => {
+      const command = operation.startsWith("create")
+        ? {
+            ...create,
+            input: {
+              ...create.input,
+              amount: operation === "create-zero" ? 0 : 25,
+            },
+          }
+        : operation === "delete"
+          ? remove
+          : {
+              ...update,
+              patch:
+                operation === "metadata"
+                  ? { description: "" }
+                  : {
+                      amount:
+                        operation === "update-zero"
+                          ? 0
+                          : operation === "update-same"
+                            ? 30
+                            : 70,
+                    },
+            };
+      const category =
+        direction === "income"
+          ? income
+          : direction === "transfer"
+            ? transfer
+            : expense;
+      const contextSetup =
+        context === "parent"
+          ? `UPDATE public.flows SET category_id='${category}',transfer_to_account_id=${direction === "transfer" ? `'${destination}'` : "NULL"} WHERE id='${flow}';`
+          : `INSERT INTO public.occurrence_changes(id,budget_id,flow_id,schedule_id,position,patch) VALUES ('${id(85)}','${budget}','${flow}','${schedule}',1,${json({ accountId: destination, categoryId: category, transferToAccountId: direction === "transfer" ? account : null })});`;
+      const setup =
+        seed +
+        (operation.startsWith("create") ? "" : transactionSeed) +
+        contextSetup +
+        `SELECT set_config('synthetic.baseline',jsonb_build_object('transaction',eb_private.fn_transaction_json('${budget}','${transaction}'),
+          'posting',jsonb_build_object('accountId',value->'accountId','transferToAccountId',value->'transferToAccountId'))::text,true)
+          FROM (SELECT eb_private.fn_open_occurrence_context('${budget}','${flow}','${schedule}',1) value) context;`;
+      const execution = z
+        .strictObject({
+          baseline: z.unknown(),
+          results: z.array(transactionMutationResultSchema).length(2),
+        })
+        .parse(
+          await run(
+            `${save(command)} SELECT set_config('synthetic.first',current_setting('synthetic.result'),true); ${save(command)}`,
+            `jsonb_build_object('baseline',current_setting('synthetic.baseline')::jsonb,'results',jsonb_build_array(current_setting('synthetic.first')::jsonb,current_setting('synthetic.result')::jsonb))`,
+            1,
+            setup,
+          ),
+        );
+      const intent = transactionMutationIntent(command, execution.baseline);
+      expect(intent.baseline.posting.accountId).toBe(
+        context === "parent" ? account : destination,
+      );
+      expect(execution.results[1]).toEqual(execution.results[0]);
+      for (const result of execution.results) {
+        expect(matchesTransactionReceipt(command, result)).toBe(true);
+        expect(matchesTransactionIntent(intent, result)).toBe(true);
+        for (const entry of result.entities.filter(
+          (row) => row.kind === "account",
+        ))
+          expect(entry.balanceBefore).toBe(
+            entry.entity.id === account ? 100 : 200,
+          );
+      }
+    },
+  );
+  it("keeps original before/after values on replay after another writer moves the same account", async () => {
+    const second = {
+      ...create,
+      requestId: id(705),
+      expectedFlowVersion: 2,
+      input: { date: "2011-12-30", amount: 11 },
+    };
+    const results = z
+      .array(transactionMutationResultSchema)
+      .length(3)
+      .parse(
+        await run(
+          `${save(create)} SELECT set_config('synthetic.first',current_setting('synthetic.result'),true);
+       RESET ROLE; ${claims(2)} ${save(second)} SELECT set_config('synthetic.second',current_setting('synthetic.result'),true);
+       RESET ROLE; ${claims(1)} ${save(create)}`,
+          `jsonb_build_array(current_setting('synthetic.first')::jsonb,current_setting('synthetic.second')::jsonb,current_setting('synthetic.result')::jsonb)`,
+        ),
+      );
+    expect(results[2]).toEqual(results[0]);
+    expect(
+      results.map((result) =>
+        result.entities
+          .filter((entry) => entry.kind === "account")
+          .map((entry) => [
+            entry.balanceBefore,
+            entry.entity.balance,
+            entry.entity.lastModifiedBy,
+          ]),
+      ),
+    ).toEqual([[[100, 77, id(1)]], [[77, 66, id(2)]], [[100, 77, id(1)]]]);
+  });
+  it("keeps balance receipt construction private to transactional command owners", async () => {
+    const allowed = await database.sql(
+      `SELECT jsonb_agg(jsonb_build_object('role',r,'allowed',has_function_privilege(r,'eb_private.fn_apply_account_deltas(uuid,jsonb,uuid,timestamptz)','EXECUTE'))) FROM unnest(ARRAY['anon','authenticated','service_role']) r;`,
+    );
+    const grants: unknown = JSON.parse(allowed);
+    expect(grants).toEqual([
+      { role: "anon", allowed: false },
+      { role: "authenticated", allowed: false },
+      { role: "service_role", allowed: false },
+    ]);
+  });
   it.each([1, 2, 4])(
     "allows current budget writer %s to post an authoritative complete result",
     async (actor) => {

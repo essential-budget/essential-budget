@@ -5,6 +5,29 @@ verification, not a completed financial command API or product acceptance gate.
 The [foundation contract](database-foundation.md) defines migration selection,
 initialization-only upgrades, raw types and the disposable database boundary.
 
+## Planner date and rank batches
+
+Migration `0152_occurrence_move` checks the acting identity and current budget
+edit/owner permission in the mutation transaction, acquires the shared budget
+guard and rechecks permission after waiting. The original scope revision protects
+all ordering peers; each target also requires exact original parent/customization
+versions and valid open-occurrence membership. Missing, closed, foreign, duplicate
+or stale targets reject the whole batch. Stable parent/target lock order composes
+with the existing financial writers.
+
+Only `payOnDate` and `sortOrder` overrides change. Original schedule definitions,
+due dates, paid dates, unrelated overrides, payments, balances and history remain
+intact. Each affected parent advances once, each target customization advances
+once, and all entity change rows share one revision and delivery record. The
+receipt is stored in that transaction. Exact decimal/date validators and safe
+version/revision bounds remain authoritative. Requests and expanded receipts use
+the existing 8 MiB transport protection; there is no commercial item quota.
+
+Private input validation has no application-role grants. Only the public entry
+point is executable by the intended authenticated/local role, with a hardened
+search path. Local recovery enrollment remains a prerequisite. The operation uses
+existing occurrence-change storage and archive fields; no backup format changes.
+
 ## Resource and privilege matrix
 
 `supabase/access-matrix.json` enumerates every installed application/private
@@ -134,7 +157,19 @@ deleting an original clears its live links without deleting unrelated receipts.
 Receipt identity and budget remain immutable. These links do not authorize or
 calculate a financial posting.
 
-Schedule-position state must match its history's schedule, position and status.
+Linked schedule-position state must match its history's schedule, position and status.
+Migration `0154` additionally represents explicitly removed History with a null
+marker reference. Its closed state remains, and a serialized deferred constraint
+forbids any History at that budget/schedule/position, including concurrent writes
+under repeatable-read isolation. Complete reads declare these removed positions
+explicitly; ordinary missing History still fails validation. Native backup recovery
+applies the same invariant under content version 3. Migration `0156` implements
+atomic authorized removal with preserved account state, detached actual manual
+payments, safe version successors and exact idempotent receipts. Later timing and
+amount edits, plus schedule/flow removal, preserve these payments without
+fabricating another archive.
+Adapter ownership and mounted delivery remain pending in the
+[deletion contract](history-deletion.md).
 Transactions, receipt history associations and occurrence changes must identify
 the matching history occurrence, rather than merely share its budget. Live flow
 and schedule references must agree when present. History identity, budget and
@@ -142,7 +177,8 @@ original schedule/position cannot change. Deleting live flows, schedules,
 accounts or categories preserves stored labels, amounts and historical occurrence
 IDs. Migration `0022` extends that retention proof with complete snapshot checks
 and a typed mapper below. The resolution/restoration boundary is described below;
-arbitrary manual history editing remains pending.
+scheduled manual History creation uses the resolution/skip boundary below. The
+A116 audit establishes no independent free-form History editing operation.
 
 A source identity can outlive its transaction. While linked, deferred composite
 foreign keys require both directions to identify the same pair at commit, and
@@ -177,10 +213,11 @@ entity, explicit nulls, exact safe money, ISO dates, UTC millisecond timestamps
 and ordered transaction IDs. It returns no row for a foreign budget or unknown
 history ID. Database fixtures parse its actual result with `historyEntitySchema`,
 including a non-UTC session and non-ISO database date display. The mapper has no
-client execution grant and does not authorize access by itself. Future callers
-must authenticate and authorize within the same transaction. Authorized reads,
-arbitrary manual history edits remain pending. The resolution/restoration
-boundary below adds scoped history creation, reversal, versions and receipts.
+client execution grant and does not authorize access by itself. Callers must
+authenticate and authorize within the same transaction. Authorized
+History reads and the resolution/restoration boundary below provide scoped
+scheduled History creation, reversal, versions and receipts. See the
+[A116 operation audit](../plans/migration/evidence/06.4-history-creation-audit.md).
 
 ## Authorized budget metadata commands
 

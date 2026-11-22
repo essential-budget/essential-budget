@@ -1,4 +1,5 @@
 import { createBudgetExportWorker } from "./budget-export-worker.js";
+import { createReportExportWorker } from "./report-export-worker.js";
 import { createBrowserArchiveMaintenance } from "@essential-budget/platform/browser-archive-maintenance";
 import { createArchiveMaintenanceWorker } from "./archive-maintenance-worker.js";
 import { createPersonalExportWorker } from "./personal-export-worker.js";
@@ -12,6 +13,8 @@ import {
   createBrowserSession,
   createBrowserArchiveDelivery,
   createBrowserConnections,
+  captureBrowserGroupLinks,
+  createBrowserGroupLinks,
   previewLocale,
   runtimeSchema,
 } from "@essential-budget/platform";
@@ -38,6 +41,21 @@ setupIonicReact({
   animated: !matchMedia("(prefers-reduced-motion: reduce)").matches,
 });
 const runtime = runtimeSchema.parse(import.meta.env.VITE_APP_RUNTIME);
+const groupLinks =
+  runtime === "web"
+    ? captureBrowserGroupLinks({ location, history })
+    : createBrowserGroupLinks();
+// A link opened on the current document must pass through the same early capture
+// and confirmation flow as a new page, before restoring a remembered account.
+const openIncomingGroupLink = () => {
+  if (
+    runtime === "web" &&
+    (location.hash.startsWith("#join=") ||
+      location.hash.startsWith("#connect="))
+  )
+    location.reload();
+};
+window.addEventListener("hashchange", openIncomingGroupLink);
 const container = document.getElementById("root");
 if (!container) throw new Error("Application mount is missing");
 document.documentElement.dataset.version = import.meta.env.VITE_APP_VERSION;
@@ -73,6 +91,7 @@ const browser =
         createRecoveryWorker,
         createPersonalExportWorker,
         createBudgetExportWorker,
+        createReportExportWorker,
         createPortableRecoveryWorker,
         ...("serviceWorker" in navigator
           ? {
@@ -126,31 +145,37 @@ const maintenance =
         createId: () => crypto.randomUUID(),
       })
     : undefined;
-const pauseMaintenance = () => maintenance?.cancel();
-const resumeMaintenance = (event: PageTransitionEvent) => {
-  if (event.persisted) void maintenance?.start();
+const pauseMaintenance = () => {
+  groupLinks.clear();
+  maintenance?.cancel();
+  // Page navigation does not unmount React; cancel owned reads before unloading.
+  browser?.disconnect();
 };
+const resumeMaintenance = (event: PageTransitionEvent) => {
+  if (event.persisted) {
+    restoreRememberedConnection();
+    void maintenance?.start();
+  }
+};
+window.addEventListener("beforeunload", pauseMaintenance);
 window.addEventListener("pagehide", pauseMaintenance);
 window.addEventListener("pageshow", resumeMaintenance);
 void maintenance?.start();
 const connections = createBrowserConnections(storage);
-let incomingLink: string | null = null;
-if (browser) {
-  if (location.hash.startsWith("#connect=")) {
-    incomingLink = location.href;
-    history.replaceState(null, "", "/groups");
-  } else {
-    try {
-      const remembered = connections.read();
-      const selected = remembered.connections.find(
-        (entry) => entry.id === remembered.selectedId,
-      );
-      if (selected) browser.select(selected);
-    } catch {
-      // The group screen exposes corrupt or inaccessible browser storage.
-    }
+function restoreRememberedConnection() {
+  if (!browser) return;
+  try {
+    const remembered = connections.read();
+    const selected = remembered.connections.find(
+      (entry) => entry.id === remembered.selectedId,
+    );
+    if (selected) browser.select(selected);
+  } catch {
+    // The group screen exposes corrupt or inaccessible browser storage.
   }
 }
+if (browser && groupLinks.getSnapshot().incoming === null)
+  restoreRememberedConnection();
 createRoot(container).render(
   <StrictMode>
     {browser ? (
@@ -159,7 +184,11 @@ createRoot(container).render(
         connections={connections}
         storage={storage}
         guestSession={session}
-        incomingLink={incomingLink}
+        groupLinks={groupLinks}
+        invitationDelivery={{
+          appOrigin: window.location.origin,
+          clipboard: navigator.clipboard,
+        }}
         pwa={pwa}
         maintenance={maintenance}
       />
@@ -170,6 +199,9 @@ createRoot(container).render(
 );
 if (import.meta.hot)
   import.meta.hot.dispose(() => {
+    groupLinks.dispose();
+    window.removeEventListener("hashchange", openIncomingGroupLink);
+    window.removeEventListener("beforeunload", pauseMaintenance);
     window.removeEventListener("pagehide", pauseMaintenance);
     window.removeEventListener("pageshow", resumeMaintenance);
     maintenance?.dispose();

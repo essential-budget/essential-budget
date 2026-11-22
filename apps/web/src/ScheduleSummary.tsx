@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import {
   DateUtils,
+  type DateStyle,
   NumberUtils,
   scheduleFormPreview,
   type ScheduleFormDraft,
@@ -18,12 +19,14 @@ const weekdays = [
 ] as const;
 
 export function ScheduleSummary({
+  dateFormat = "medium",
   draft,
   currency,
   locale,
   spansPeriod,
   number,
 }: {
+  dateFormat?: DateStyle;
   draft: ScheduleFormDraft;
   currency: string;
   locale: string;
@@ -41,11 +44,11 @@ export function ScheduleSummary({
   if (timing.kind === "one-time")
     return t(spansPeriod ? "scheduleSummaryRange" : "scheduleSummaryOnce", {
       amount,
-      start: DateUtils.formatDate(timing.oneTimeDate, locale),
+      start: DateUtils.formatDate(timing.oneTimeDate, locale, dateFormat),
       end:
         timing.endDate === null
           ? ""
-          : DateUtils.formatDate(timing.endDate, locale),
+          : DateUtils.formatDate(timing.endDate, locale, dateFormat),
     });
   const frequency =
     timing.kind === "weekly"
@@ -76,11 +79,11 @@ export function ScheduleSummary({
   const dates =
     timing.endDate === null
       ? t("scheduleSummaryStarting", {
-          start: DateUtils.formatDate(timing.startDate, locale),
+          start: DateUtils.formatDate(timing.startDate, locale, dateFormat),
         })
       : t("scheduleSummaryBounds", {
-          start: DateUtils.formatDate(timing.startDate, locale),
-          end: DateUtils.formatDate(timing.endDate, locale),
+          start: DateUtils.formatDate(timing.startDate, locale, dateFormat),
+          end: DateUtils.formatDate(timing.endDate, locale, dateFormat),
         });
   const events =
     preview.count === null

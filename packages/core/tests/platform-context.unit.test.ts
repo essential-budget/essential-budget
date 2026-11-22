@@ -20,12 +20,14 @@ describe("selected connection and established session contexts", () => {
     for (const name of [
       "bootstrap",
       "budget.list",
+      "home-dashboard.read",
       "budget.mutate",
       "account.mutate",
       "category.mutate",
       "flow.mutate",
       "transaction.mutate",
       "occurrence.mutate",
+      "occurrence-save.mutate",
       "resolution.mutate",
     ])
       expect(dataOperationSchema.parse(name)).toBe(name);
@@ -126,6 +128,11 @@ it("isolates preferences for cloned instance and user IDs in different projects"
 it("separates read outcomes from uncertain mutation outcomes", () => {
   expect(isDataMutation("bootstrap")).toBe(false);
   expect(isDataMutation("budget.list")).toBe(false);
+  expect(isDataMutation("home-dashboard.read")).toBe(false);
+  expect(dataOperationSchema.parse("notifications.read")).toBe(
+    "notifications.read",
+  );
+  expect(isDataMutation("notifications.read")).toBe(false);
   expect(isDataMutation("budget.mutate")).toBe(true);
 });
 
@@ -134,4 +141,27 @@ it("classifies job reads separately from cancellable/replayable mutations", () =
   expect(isDataMutation("job.read")).toBe(false);
   expect(isDataMutation("job.mutate")).toBe(true);
   expect(isDataMutation("search.mutate")).toBe(true);
+});
+
+it("classifies instance invitation commands as explicit mutations", () => {
+  expect(dataOperationSchema.parse("instance-invitation.mutate")).toBe(
+    "instance-invitation.mutate",
+  );
+  expect(isDataMutation("instance-invitation.mutate")).toBe(true);
+  expect(
+    dataOperationSchema.safeParse("fn_instance_invitation_mutate").success,
+  ).toBe(false);
+});
+
+it("separates member reset issuance from original-only receipt reads", () => {
+  for (const operation of [
+    "instance-member-reset-issue.mutate",
+    "instance-member-reset-issue.read",
+  ] as const)
+    expect(dataOperationSchema.parse(operation)).toBe(operation);
+  expect(isDataMutation("instance-member-reset-issue.mutate")).toBe(true);
+  expect(isDataMutation("instance-member-reset-issue.read")).toBe(false);
+  expect(
+    dataOperationSchema.safeParse("instance-member-reset.redeem").success,
+  ).toBe(false);
 });

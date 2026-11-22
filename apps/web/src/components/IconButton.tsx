@@ -9,6 +9,8 @@ interface IconButtonProps extends Pick<
   "ionIcon" | "icon"
 > {
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
+  type?: "button" | "submit";
+  form?: string;
   disabled?: boolean;
   ariaLabel: string;
   className?: string;
@@ -22,6 +24,8 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
       ionIcon,
       icon,
       onClick,
+      type = "button",
+      form,
       disabled = false,
       ariaLabel,
       className = "",
@@ -34,7 +38,8 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
     return (
       <button
         ref={ref}
-        type="button"
+        type={type}
+        form={form}
         className={`eb-icon-button ${disabled ? "disabled" : ""} ${className}`}
         onClick={onClick}
         disabled={disabled}

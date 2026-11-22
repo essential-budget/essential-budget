@@ -1,5 +1,99 @@
 # Portable recovery sets
 
+## Live private invitation policy
+
+Private invitation blocks remain tied to the live account and group under the
+stated recommended policy used for continued implementation. Portable personal
+export excludes these identity relationships; recovery preserves any existing
+destination block list. `public.invitation_blocks` is classified as excluded
+`identity-policy`, with every column still covered by the complete schema guard.
+Unknown tables or fields continue to fail closed. No exported row profile or
+backup content version changes. See the [private blocking contract](budget-invitations.md#private-invitation-blocking).
+
+This policy does not remove encrypted backups after live-budget deletion. Those
+backups remain available under the separate retained-recovery decision.
+
+## Reviewed live-budget disposal
+
+`budget.delete` accepts an optional strict `review` with budget `scopeRevision`
+and `resourceToken`. Omitting it preserves the legacy empty-only command. The
+reviewed path rechecks current identity/membership, sole ownership, root version,
+financial revision and independently changing resources under the established
+identity/parent serialization locks. Exact original receipts remain replayable;
+a changed request identifier/body never silently reuses a successful deletion.
+
+The same transaction records retained recovery authority, removes receipt postings
+before the guarded parent, settles supported jobs, disables schedules, removes
+safe terminal notifications with personal invalidations, clears selected settings
+and enqueues budget images. It preserves encrypted generations, private snapshot
+material, immutable archive identity and backup/active-download pins. Published
+backup work settles successfully even if its producer has not acknowledged it;
+unpublished cancelled captures remain eligible for the existing bounded discard
+service. Other personal credentials, resources and budgets remain untouched.
+
+Pinned images stay confirmed with durable cleanup intents. Cleanup revisits only
+explicitly queued images after their live parent is absent and every reference/pin
+has released. Unknown active work, uncertain external delivery, populated tables
+without a disposal policy and unsupported non-image files fail closed. This does
+not add a document/encrypted-key byte cleanup capability. Shared migration 0165
+returns the current budget name and four strict blockers from the same policy used
+by disposal: unclassified data, unsupported files, unsettled delivery and unsupported
+work. The mounted confirmation shows exact affected counts and retained backups,
+requires explicit rereview after a stale review, and retries an uncertain original
+command without rereading a deleted parent. See
+[executed evidence](../plans/migration/evidence/06.4-budget-disposal-ui.md).
+
+## Recovery authority after budget disposal
+
+Shared migration 0160 adds a private operational disposal identity. The internal
+recorder requires the current authenticated sole owner, locks identity and parent,
+and captures the budget label/currency/version in the disposal transaction. The
+record has no live-budget foreign key, no application/service DML or helper grants,
+and is excluded from portable financial content. It is not a restored permission.
+The reviewed populated-disposal command calls it before parent removal; mounted
+confirmation now consumes the same reviewed transaction.
+
+Hosted migration 0161 accepts current live ownership or that recorded deleting
+owner only after the live parent is absent. Every access still requires an active
+session and current instance membership. A historical generation creator, former
+member or unrelated administrator gains no access. A retained record never bypasses
+current ownership while a live parent exists. New backup creation continues to
+require live-budget ownership through its unchanged guard.
+
+Generation reads/listing, owned job listing, held-download begin/inspect/renew,
+export metadata and captured image/object byte predicates use this authority.
+Existing exact replay, expiry, release, publication and retirement protections stay
+in force. A former owner may release their own hold but cannot read its material.
+Deleting live rows must preserve generations, snapshot encrypted recovery material,
+files, image pins, publication descriptors and active hold protections.
+
+`listRetainedBudgets(context, { limit, cursor })` exposes only the current user's
+removed budgets with published logical generations outside retirement. Its stable
+SQL read returns labels, currency, deletion time and published-generation counts,
+ordered by deletion time then budget identifier descending. Bounded pages have
+strict correlated cursors. It returns no actor identifiers; invalid or discontinuous
+pages fail before publication and retired sessions cannot publish late results.
+The native capability remains deferred. **Deleted budgets** on the Budgets page
+now provides scoped, paginated discovery, including when no live budget remains.
+Retained backup management reads generations/jobs concurrently, skips live-key and
+creation-journal reads, and refuses new creation/cancellation operations. Existing
+held archive download and verified save paths remain unchanged. The complete
+recovery tests restore exact balances and image bytes in a fresh browser after
+public deletion and source-database destruction. Their Auth/Storage/scheduler peers
+are synthetic; they do not establish a new real hosted deployment. See
+[executed evidence](../plans/migration/evidence/06.4-budget-disposal-ui.md).
+
+## Report choices in explicit device capture and adoption
+
+Hosted migration 0153 carries validated chart choices through existing personal
+settings capture and complete projected device adoption. New explicit captures
+include effective empty defaults; old omitted fields preserve saved settings.
+An explicit empty object resets chart choices. Adoption returns projected budget/
+account identities without remapping twice, preserving inactive historical filters.
+It rechecks complete selected projection and authority. Live settings, public RPCs,
+private grants and archive format are unchanged. See
+[verification](../plans/migration/evidence/06.4-report-preferences.md).
+
 Status: versioned encrypted archives, private hosted capture/publication,
 current-owner management/download access, immutable browser staging and indexed
 authentication are implemented. Exact row validation, isolated staging, durable
@@ -15,24 +109,34 @@ authentication alone never establishes a verified domain restore.
 
 ## Budget grouping and content versions
 
-Budget captures made after migrations `0119`/`0120` use content version 2 and retain
+Budget captures introduced by migrations `0119`/`0120` use content version 2 and retain
 `sharing_mode` as `personal` or `shared`. This is a budget setting, not a grant;
 restoring a shared budget still gives access only to the authenticated restoring
 owner. Membership changes do not erase the persisted Shared state. Personal asset
 exports retain content version 1 because their row contract is unchanged.
 
-Each hosted snapshot records its own immutable content version. Existing snapshots
-remain version 1, including unfinished catalogs, and export carries that version
-through to the portable root. Readers accept only supported versions 1 and 2.
+New budget captures after `0154`/`0155` use content version 3. This adds an explicit
+nullable `schedule-position.history_id` for a closed occurrence whose History was
+removed. Its state and stable ordinal remain; existing History references keep
+their exact membership checks. Removed markers cannot coexist with History at
+the same ordinal. Complete native recovery enforces that invariant and preserves
+detached actual payment amounts without applying balances again.
+
+Each hosted snapshot records its own immutable content version. Existing version-1
+and version-2 snapshots, including unfinished catalogs, retain their version and
+captured bytes. Export carries that version through to the portable root. Both
+hosted and portable readers share the supported-version schema for 1, 2 and 3.
 The outer encrypted archive/page formats are unchanged.
 
-Version 1 requires the original budget fields; version 2 requires the additional
-sharing field. Staging selects the strict field profile from the authenticated
+Version 1 requires the original budget fields; versions 2 and 3 require the additional
+sharing field. Versions 1 and 2 require a nonnull History reference for every
+schedule-position row; only version 3 permits the explicit removed marker.
+Staging selects the strict field profile from the authenticated
 manifest, rejects missing/extra/duplicate fields and keeps source payloads and
 byte receipts unchanged. Native source constraint checks use that same profile.
 A version-1 destination projection receives Personal state, since no sharing state
 was saved in that format. Already projected version-1 sessions receive the same
-explicit compatibility conversion during the schema change. Current version-2
+explicit compatibility conversion during the schema change. Version-2 and version-3
 projections preserve the saved setting. No version reconstructs live access grants.
 
 See [grouping storage evidence](../plans/migration/evidence/06.2-budget-sharing-storage.md).

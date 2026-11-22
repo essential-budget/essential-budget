@@ -10,6 +10,7 @@ import {
 import { StandardModalLayout } from "./StandardModalLayout.js";
 import { useApiRequest } from "./useApiRequest.js";
 import { useLocaleSession } from "./LocaleProvider.js";
+import { useArchiveDownloadTarget } from "./components/useArchiveDownloadTarget.js";
 import "./BudgetBackupDialog.scss";
 
 type BackupJob = NonNullable<BudgetBackupState["activeJob"]>;
@@ -28,10 +29,12 @@ export function BudgetBackupDialog({
   create,
   onClose,
   onRecovery,
+  retained = false,
 }: {
   budgetId: string;
   name: string;
-  create(budgetId: string): BudgetBackupScreen;
+  create(budgetId: string, retained?: boolean): BudgetBackupScreen;
+  retained?: boolean;
   onClose(): void;
   onRecovery?: () => void;
 }) {
@@ -41,7 +44,7 @@ export function BudgetBackupDialog({
   useEffect(() => {
     let current: BudgetBackupScreen | undefined;
     try {
-      current = create(budgetId);
+      current = create(budgetId, retained);
       setScreen(current);
       setFailure(null);
       void current.management.refresh().catch(() => {});
@@ -49,7 +52,7 @@ export function BudgetBackupDialog({
       setFailure(error);
     }
     return () => current?.dispose();
-  }, [create, budgetId]);
+  }, [create, budgetId, retained]);
   return screen ? (
     <BackupForm
       screen={screen}
@@ -81,6 +84,7 @@ function BackupForm({
   const { t } = useTranslation(),
     { session, preferences } = useLocaleSession(),
     { request } = useApiRequest();
+  const download = useArchiveDownloadTarget(t("personalExportSave"));
   const state = useSyncExternalStore(
       screen.management.subscribe,
       screen.management.getSnapshot,
@@ -102,7 +106,12 @@ function BackupForm({
       checkOffline: false,
     });
   const date = (value: string) =>
-    DateUtils.formatDateTime(value, preferences.formatLocale, session.timeZone);
+    DateUtils.formatDateTime(
+      value,
+      preferences.formatLocale,
+      session.timeZone,
+      preferences.dateFormat ?? "short",
+    );
   function jobCard(job: BackupJob, tracked = false) {
     return (
       <li key={job.id} className="budget-backup-card">
@@ -123,7 +132,7 @@ function BackupForm({
             {t(errorTranslationKey(job.error), { ns: "errors" })}
           </p>
         )}
-        {job.finishedAt === null && (
+        {job.finishedAt === null && !state.retained && (
           <div className="budget-backup-actions">
             <IonButton
               fill="outline"
@@ -164,11 +173,18 @@ function BackupForm({
       onClose={onClose}
     >
       <div className="budget-backup-fields" aria-busy={busy || exportBusy}>
+        {download.frame}
         <p>
           <strong>{t("recoveryBudget", { name })}</strong>
         </p>
-        <p>{t("budgetBackupHelp")}</p>
-        <p>{t("budgetBackupBackgroundHelp")}</p>
+        {state.retained ? (
+          <p role="status">{t("budgetBackupRetainedHelp")}</p>
+        ) : (
+          <>
+            <p>{t("budgetBackupHelp")}</p>
+            <p>{t("budgetBackupBackgroundHelp")}</p>
+          </>
+        )}
         {state.key === "missing" && (
           <div role="status">
             <p>{t("budgetBackupMissingKey")}</p>
@@ -180,14 +196,16 @@ function BackupForm({
           </div>
         )}
         <div className="budget-backup-actions">
-          <IonButton
-            disabled={
-              blocked || state.key !== "ready" || state.pending.length > 0
-            }
-            onClick={() => void run(() => screen.management.create())}
-          >
-            {t("budgetBackupCreate")}
-          </IonButton>
+          {!state.retained && (
+            <IonButton
+              disabled={
+                blocked || state.key !== "ready" || state.pending.length > 0
+              }
+              onClick={() => void run(() => screen.management.create())}
+            >
+              {t("budgetBackupCreate")}
+            </IonButton>
+          )}
           <IonButton
             fill="outline"
             disabled={blocked}
@@ -196,7 +214,7 @@ function BackupForm({
             {t("budgetBackupRefresh")}
           </IonButton>
         </div>
-        {state.pending.length > 0 && (
+        {!state.retained && state.pending.length > 0 && (
           <div role="status">
             <p>{t("budgetBackupPending", { count: state.pending.length })}</p>
             <IonButton
@@ -298,6 +316,7 @@ function BackupForm({
             <p role="status">{t("personalExportReady")}</p>
             <IonButton
               href={archive.url}
+              target={download.target}
               onClick={(event) => {
                 if (!screen.archive.beginDownload()) event.preventDefault();
               }}

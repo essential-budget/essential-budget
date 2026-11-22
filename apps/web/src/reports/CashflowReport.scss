@@ -1,0 +1,163 @@
+.report-cashflow-chart {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+
+  svg {
+    display: block;
+    font-family: var(--eb-theme-font-data, var(--ion-font-family));
+  }
+
+  text {
+    pointer-events: none;
+  }
+}
+
+.report-cashflow-axis {
+  flex-shrink: 0;
+  background: var(--ion-background-color);
+  fill: var(--ion-text-color);
+}
+
+.report-cashflow-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.report-cashflow-grid {
+  stroke: var(--ion-color-light);
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+}
+
+.report-cashflow-baseline {
+  stroke: var(--ion-color-medium);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.report-cashflow-placeholder {
+  fill: none;
+  stroke: #888;
+  stroke-dasharray: 3 2;
+}
+
+.report-cashflow-separator {
+  stroke: var(--ion-background-color);
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.report-cashflow-history,
+.report-cashflow-trend {
+  pointer-events: none;
+}
+
+.report-cashflow-amount {
+  fill: var(--ion-text-color);
+  font-weight: 500;
+}
+
+.report-cashflow-count {
+  fill: var(--ion-color-medium);
+}
+
+.report-cashflow-net-label {
+  font-weight: 600;
+}
+
+.report-cashflow-date {
+  fill: var(--ion-text-color);
+}
+
+.report-cashflow-tick {
+  stroke: var(--ion-text-color);
+  pointer-events: none;
+}
+
+.report-cashflow-hit {
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &:focus-visible {
+    outline: 2px solid var(--ion-color-primary);
+    outline-offset: -2px;
+  }
+}
+
+.report-cashflow-tooltip {
+  position: absolute;
+  top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 8px 12px;
+  background: var(--ion-background-color);
+  border: 1px solid var(--ion-color-light);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+  pointer-events: none;
+  z-index: 10;
+
+  strong {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    margin-right: 12px;
+  }
+
+  > div {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--ion-color-medium);
+  }
+}
+
+.report-cashflow-tooltip-mobile {
+  flex-direction: column;
+  gap: 4px;
+
+  strong {
+    margin-right: 0;
+  }
+}
+
+.report-cashflow-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 500;
+  background: var(--ion-background-color);
+}
+
+.report-cashflow-help {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.report-cashflow-aggregate {
+  padding: 16px;
+
+  p {
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  p:last-child {
+    color: var(--ion-color-medium);
+    margin-bottom: 0;
+  }
+}

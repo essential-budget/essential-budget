@@ -25,8 +25,9 @@ function check(condition: boolean, message: string): asserts condition {
 }
 export function controlledSpoolEnvironment(
   kind: string,
-  quotaFile = "parts.bin",
+  targetFile = "parts.bin",
 ): ArchiveJobEnvironment {
+  const opened = new Map<string, number>();
   function directory(value: ArchiveJobDirectory): ArchiveJobDirectory {
     return {
       async getDirectoryHandle(name, options) {
@@ -38,12 +39,28 @@ export function controlledSpoolEnvironment(
           getFile: () => file.getFile(),
           async createSyncAccessHandle() {
             const native = await file.createSyncAccessHandle();
+            const count = (opened.get(name) ?? 0) + 1;
+            opened.set(name, count);
+            let delayedClose: Promise<void> | undefined;
             return {
               getSize: () => native.getSize(),
               flush: () => native.flush(),
-              close: () => native.close(),
+              close() {
+                if (
+                  name === targetFile &&
+                  count === 2 &&
+                  kind.startsWith("spool-late-reader-close")
+                ) {
+                  delayedClose ??= (async () => {
+                    await native.close();
+                    await new Promise<void>(() => {});
+                  })();
+                  return delayedClose;
+                }
+                return native.close();
+              },
               async write(bytes, options) {
-                if (name === quotaFile && kind === "spool-quota")
+                if (name === targetFile && kind === "spool-quota")
                   throw new DOMException(
                     "Synthetic quota",
                     "QuotaExceededError",
@@ -52,7 +69,14 @@ export function controlledSpoolEnvironment(
               },
               async read(bytes, options) {
                 const read = await native.read(bytes, options);
-                if (name === "parts.bin" && kind === "spool-tamper" && read > 4)
+                if (name === targetFile && kind === "spool-tamper" && read > 4)
+                  bytes[0] = bytes[0]! ^ 1;
+                if (
+                  name === targetFile &&
+                  kind === "spool-late-reader-close-tamper" &&
+                  options.at > 0 &&
+                  read > 4
+                )
                   bytes[0] = bytes[0]! ^ 1;
                 return read;
               },

@@ -1,0 +1,309 @@
+.history-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.history-view > .eb-toolbar {
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.history-grid-container {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  position: relative;
+}
+
+.history-grid-container > .history-grid {
+  min-height: 0;
+}
+
+.history-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  ion-badge {
+    flex: none;
+    font-weight: 400;
+    font-size: 0.75em;
+    border-radius: 0.25rem;
+    padding: 2px 6px;
+  }
+}
+
+.history-status-resolved {
+  color: var(--ion-color-success);
+}
+
+.history-status-deleted {
+  color: var(--ion-color-danger);
+}
+
+.history-field {
+  width: 100%;
+  padding-block: 0.5rem;
+}
+
+.history-field-value {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block: 0.5rem 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.history-amounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  width: 100%;
+  padding-block: 0.5rem;
+
+  > div {
+    flex: 1 1 8rem;
+  }
+}
+
+.history-payments {
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--ion-color-step-200);
+  }
+}
+
+.history-payment-description {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+}
+
+.history-notes {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.history-undo-content {
+  overflow-wrap: anywhere;
+}
+
+// Retained History field layout, with wrapping for enlarged text.
+.history-detail {
+  padding-top: 0;
+  overflow-x: hidden;
+
+  > ion-segment {
+    margin-bottom: 16px;
+  }
+
+  ion-list {
+    margin-inline: 32px !important;
+    margin-bottom: 16px;
+  }
+
+  ion-item {
+    --border-radius: 0;
+    --background: var(--ion-color-background);
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --inner-padding-end: 0;
+  }
+
+  .history-field {
+    padding-block: 0;
+  }
+
+  .history-field-value {
+    margin-block: 8px 12px;
+    gap: 12px;
+  }
+
+  ion-text {
+    margin: 8px 0;
+    display: block;
+  }
+
+  .icon-container {
+    margin-inline-end: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+  }
+
+  .field-label {
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .history-field-group .field-label,
+  .history-amounts .field-label {
+    margin-inline-end: 0;
+    overflow-wrap: anywhere;
+
+    > span {
+      min-width: 0;
+    }
+  }
+
+  .history-name-field .history-field-value {
+    display: block;
+    font-size: 1rem;
+  }
+
+  .history-simple-field .history-field-value {
+    display: block;
+    margin: 0;
+  }
+
+  .history-name-field ion-text {
+    font-family: var(
+      --eb-theme-font-body,
+      var(--ion-font-family, system-ui, sans-serif)
+    );
+    font-size: calc(var(--eb-theme-font-body-size, 1) * 1em);
+    font-weight: var(--eb-theme-font-body-weight, 600);
+  }
+
+  .history-field-group,
+  .history-amounts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding-block: 0;
+
+    > div {
+      flex: 1 1 8rem;
+      min-width: 0;
+    }
+  }
+
+  .history-actual-value {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .history-difference {
+    font-size: 0.85em;
+  }
+
+  .history-progress {
+    margin: 0;
+    padding-block: 16px;
+  }
+
+  .history-progress-label {
+    padding-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .history-payments {
+    margin: 0;
+
+    li {
+      flex-wrap: nowrap;
+      border: 0;
+      padding: 12px;
+    }
+  }
+
+  .transaction-row-amount {
+    padding-inline-start: 12px;
+  }
+
+  .history-undo-section {
+    margin-top: 24px;
+  }
+
+  .history-current-note {
+    border: 2px solid var(--ion-color-warning, #ffc409);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 16px 0;
+    font-size: 0.875rem;
+    font-style: italic;
+    color: var(--ion-color-medium-shade);
+  }
+
+  .history-schedule-item {
+    margin-inline-start: 0;
+
+    > div {
+      width: 100%;
+    }
+
+    p {
+      font-family: var(
+        --eb-theme-font-body,
+        var(--ion-font-family, system-ui, sans-serif)
+      );
+      font-size: calc(var(--eb-theme-font-body-size, 1) * 0.875rem);
+      font-weight: var(--eb-theme-font-body-weight, 400);
+      color: var(--ion-text-color);
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+      text-align: start;
+      margin: 8px 0;
+      padding-inline-start: 0;
+    }
+  }
+
+  .history-missing {
+    text-align: center;
+  }
+}
+
+.history-undo-effects {
+  margin-bottom: 20px;
+
+  h5 {
+    margin-bottom: 12px;
+  }
+
+  ion-list {
+    background: transparent;
+  }
+
+  ion-item {
+    --background: transparent;
+    --padding-start: 0;
+  }
+
+  ion-label {
+    white-space: normal;
+  }
+}
+
+.history-reversal-note {
+  padding: 0 16px 8px 56px;
+  margin-top: -4px;
+
+  p {
+    font-size: 0.85em;
+    font-style: italic;
+    margin: 0;
+  }
+}
+
+@media (width <= 768px) {
+  .history-detail .history-schedule-item p {
+    font-size: 0.75rem;
+  }
+}

@@ -1,15 +1,13 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { IonButton, IonCard, IonInput } from "@ionic/react";
 import { useTranslation } from "react-i18next";
-import { walletOutline } from "ionicons/icons";
 import {
   errorTranslationKey,
   type BrowserSession,
-  type BudgetCollection,
 } from "@essential-budget/platform";
 import { useBrowserSnapshot } from "./BrowserSessionProvider.js";
 import { useNavigation } from "./useNavigation.js";
-import HomeCard from "./home/HomeCard.js";
+import { ReadyHome } from "./home/ReadyHome.js";
 import "./LoginPage.scss";
 
 function SignIn({
@@ -105,6 +103,7 @@ export function SessionHome({ controller }: { controller: BrowserSession }) {
   const state = useBrowserSnapshot(controller);
   const { t } = useTranslation();
   const { navigate } = useNavigation();
+  if (state.status === "ready") return <ReadyHome ready={controller.ready()} />;
   if (state.status === "unselected")
     return (
       <section>
@@ -146,35 +145,19 @@ export function SessionHome({ controller }: { controller: BrowserSession }) {
       {state.status === "required" && (
         <p role="status">{t("groupMembershipRequired")}</p>
       )}
-      {state.status === "ready" && (
-        <BudgetHome store={controller.ready().budgets} />
+      {state.status === "signed-out" && (
+        <>
+          <IonButton fill="outline" onClick={() => navigate("/reset-password")}>
+            {t("memberResetUseCode")}
+          </IonButton>
+          <IonButton fill="outline" onClick={() => navigate("/owner-recovery")}>
+            {t("ownerRecoveryTitle")}
+          </IonButton>
+        </>
       )}
       <IonButton fill="clear" onClick={() => navigate("/groups")}>
         {t("switchGroup")}
       </IonButton>
     </section>
-  );
-}
-
-function BudgetHome({ store }: { store: BudgetCollection }) {
-  const state = useSyncExternalStore(store.subscribe, store.getSnapshot);
-  const { t } = useTranslation();
-  const { navigate } = useNavigation();
-  return (
-    <HomeCard
-      title={t("budgets")}
-      icon={walletOutline}
-      count={state.rows.length}
-      items={state.rows.map((budget) => ({
-        id: budget.id,
-        label: budget.name,
-        sublabel: budget.currency,
-      }))}
-      emptyTitle={t("noBudgets")}
-      emptyMessage={t("noBudgetsHelp")}
-      ariaLabel={t("budgets")}
-      onHeaderClick={() => navigate("/budgets")}
-      onItemClick={() => navigate("/budgets")}
-    />
   );
 }

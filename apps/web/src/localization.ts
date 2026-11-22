@@ -6,13 +6,18 @@ import {
   errorsEn,
   errorsEs,
   initialPreferences,
+  devicePreferenceDefaults,
   preferencesSchema,
   pseudoCatalog,
   type PreferenceStore,
   type BudgetGridLayout,
   type AccountGridLayout,
   type FlowGridLayout,
+  type HistoryGridLayout,
+  type SavedPlannerPreferences,
+  type SavedChartPreferences,
   type Preferences,
+  type BudgetDestination,
   type PreviewLocale,
   UiError,
 } from "@essential-budget/platform";
@@ -20,6 +25,7 @@ import {
 interface SessionOptions {
   store: PreferenceStore;
   browserLanguage: string;
+  defaultPreferences?: Preferences;
   timeZone: string;
   preview?: PreviewLocale;
   development: boolean;
@@ -30,6 +36,10 @@ interface SessionOptions {
 
 /** Bootstrap creates one instance per instance/user scope and disposes the previous session. */
 export async function createLocaleSession(options: SessionOptions) {
+  const defaultPreferences = devicePreferenceDefaults(
+    options.defaultPreferences,
+    options.browserLanguage,
+  );
   const i18n = createInstance();
   let stored: unknown;
   let readFailed = false;
@@ -72,22 +82,51 @@ export async function createLocaleSession(options: SessionOptions) {
   });
   let settings: Promise<void> | undefined;
   let cancelLoad = () => {};
-  function saveGrid(
-    kind: "budgets" | "accounts" | "flows",
-    layout: BudgetGridLayout | AccountGridLayout | FlowGridLayout,
-  ) {
+  function savePresentation(input: Preferences) {
     if (disposed || saving) throw new UiError("preferences_save");
-    const next = preferencesSchema.parse({
+    const next = preferencesSchema.safeParse(input);
+    if (!next.success) throw new UiError("invalid_input");
+    saving = true;
+    try {
+      options.store.write(next.data);
+      if (disposed) throw new UiError("preferences_save");
+      preferences = next.data;
+      for (const listener of listeners) listener();
+    } catch {
+      throw new UiError("preferences_save");
+    } finally {
+      saving = false;
+    }
+  }
+  function saveGrid(
+    kind: "budgets" | "accounts" | "flows" | "history",
+    layout:
+      BudgetGridLayout | AccountGridLayout | FlowGridLayout | HistoryGridLayout,
+  ) {
+    savePresentation({
       ...preferences,
       gridLayouts: { ...preferences.gridLayouts, [kind]: layout },
     });
-    try {
-      options.store.write(next);
-    } catch {
+  }
+  async function save(input: Preferences, signal: AbortSignal) {
+    if (disposed || signal.aborted || saving)
       throw new UiError("preferences_save");
+    const next = preferencesSchema.safeParse(input);
+    if (!next.success) throw new UiError("invalid_input");
+    saving = true;
+    try {
+      await i18n.changeLanguage(options.preview ?? next.data.language);
+      if (disposed || signal.aborted) throw new UiError("preferences_save");
+      options.store.write(next.data);
+      preferences = next.data;
+      for (const listener of listeners) listener();
+    } catch {
+      if (!disposed)
+        await i18n.changeLanguage(options.preview ?? preferences.language);
+      throw new UiError("preferences_save");
+    } finally {
+      saving = false;
     }
-    preferences = next;
-    for (const listener of listeners) listener();
   }
   const session = {
     i18n,
@@ -141,30 +180,23 @@ export async function createLocaleSession(options: SessionOptions) {
         });
       return settings;
     },
-    save: async (input: Preferences, signal: AbortSignal) => {
-      if (disposed || signal.aborted || saving)
-        throw new UiError("preferences_save");
-      const next = preferencesSchema.safeParse(input);
-      if (!next.success) throw new UiError("invalid_input");
-      saving = true;
-      try {
-        await i18n.changeLanguage(options.preview ?? next.data.language);
-        if (disposed || signal.aborted) throw new UiError("preferences_save");
-        options.store.write(next.data);
-        preferences = next.data;
-        for (const listener of listeners) listener();
-      } catch {
-        if (!disposed)
-          await i18n.changeLanguage(options.preview ?? preferences.language);
-        throw new UiError("preferences_save");
-      } finally {
-        saving = false;
-      }
-    },
+    save,
+    reset: (signal: AbortSignal) => save(defaultPreferences, signal),
     saveBudgetGrid: (layout: BudgetGridLayout) => saveGrid("budgets", layout),
+    saveBudgetDestination: (budgetDestination: BudgetDestination) =>
+      savePresentation({ ...preferences, budgetDestination }),
     saveAccountGrid: (layout: AccountGridLayout) =>
       saveGrid("accounts", layout),
     saveFlowGrid: (layout: FlowGridLayout) => saveGrid("flows", layout),
+    saveHistoryGrid: (layout: HistoryGridLayout) => saveGrid("history", layout),
+    saveChartPreferences: (chartPreferences: SavedChartPreferences) =>
+      savePresentation({ ...preferences, chartPreferences }),
+    savePlannerPreferences: (plannerPreferences: SavedPlannerPreferences) =>
+      savePresentation({ ...preferences, plannerPreferences }),
+    savePlannerHeaderType: (plannerHeaderType: number) =>
+      savePresentation({ ...preferences, plannerHeaderType }),
+    savePlannerMaxEvents: (maxEventsPerDay: number | null) =>
+      savePresentation({ ...preferences, maxEventsPerDay }),
     dispose: () => {
       disposed = true;
       cancelLoad();

@@ -259,3 +259,300 @@ describe("flow aggregate and schedule command contracts", () => {
       ).toBe(false);
   });
 });
+
+it("requires an explicit unique review disjoint from the complete retained schedule patch", () => {
+  const review = {
+    expectedScopeRevision: 7,
+    schedules: [{ scheduleId: id(4), expectedVersion: 1 }],
+  };
+  const command = {
+    ...update,
+    patch: { schedules: [] },
+    scheduleRemovals: review,
+  };
+  expect(flowCommandSchema.parse(command)).toEqual(command);
+  expect(
+    flowCommandSchema.parse({
+      ...command,
+      patch: {
+        schedules: [
+          { id: id(8), amount: 123, timing },
+          { amount: 5, timing },
+        ],
+      },
+    }),
+  ).toMatchObject({ scheduleRemovals: review });
+  for (const invalid of [
+    { ...command, patch: { name: "Synthetic only metadata" } },
+    { ...command, patch: { schedules: [{ id: id(4), amount: 123, timing }] } },
+    { ...command, scheduleRemovals: null },
+    { ...command, scheduleRemovals: {} },
+    { ...command, scheduleRemovals: { ...review, schedules: [] } },
+    {
+      ...command,
+      scheduleRemovals: {
+        ...review,
+        schedules: [...review.schedules, ...review.schedules],
+      },
+    },
+    { ...command, scheduleRemovals: { ...review, expectedScopeRevision: -1 } },
+    {
+      ...command,
+      scheduleRemovals: {
+        ...review,
+        expectedScopeRevision: Number.MAX_SAFE_INTEGER + 1,
+      },
+    },
+    {
+      ...command,
+      scheduleRemovals: {
+        ...review,
+        schedules: [{ scheduleId: "invalid", expectedVersion: 1 }],
+      },
+    },
+    {
+      ...command,
+      scheduleRemovals: {
+        ...review,
+        schedules: [{ scheduleId: id(4), expectedVersion: 0 }],
+      },
+    },
+    {
+      ...command,
+      scheduleRemovals: {
+        ...review,
+        schedules: [
+          { scheduleId: id(4), expectedVersion: 1, transactionAmount: 0 },
+        ],
+      },
+    },
+    { ...command, scheduleRemovals: { ...review, actorId: id(7) } },
+    { ...create, scheduleRemovals: review },
+  ])
+    expect(flowCommandSchema.safeParse(invalid).success).toBe(false);
+});
+
+it("binds unique timing reviews to exact retained proposals and one mixed-save revision", () => {
+  const review = {
+    expectedScopeRevision: 7,
+    schedules: [{ scheduleId: id(4), expectedVersion: 1, timing }],
+  };
+  const command = {
+    ...update,
+    patch: { schedules: [{ id: id(4), amount: 123, timing }] },
+    scheduleTimings: review,
+  };
+  expect(flowCommandSchema.parse(command)).toEqual(command);
+  const removal = {
+    expectedScopeRevision: 7,
+    schedules: [{ scheduleId: id(8), expectedVersion: 2 }],
+  };
+  expect(
+    flowCommandSchema.parse({ ...command, scheduleRemovals: removal }),
+  ).toMatchObject({ scheduleTimings: review, scheduleRemovals: removal });
+  const monthly = {
+    kind: "monthly",
+    startDate: "2026-01-01",
+    endDate: null,
+    startingPosition: 1,
+    intervalEvery: 1,
+    monthDays: [32, 1],
+  };
+  expect(
+    flowCommandSchema.parse({
+      ...command,
+      patch: { schedules: [{ id: id(4), amount: 123, timing: monthly }] },
+      scheduleTimings: {
+        ...review,
+        schedules: [
+          {
+            ...review.schedules[0],
+            timing: { ...monthly, monthDays: [1, 32] },
+          },
+        ],
+      },
+    }),
+  ).toMatchObject({
+    scheduleTimings: { schedules: [{ timing: { monthDays: [1, 32] } }] },
+  });
+  for (const invalid of [
+    { ...command, patch: { name: "Synthetic metadata" } },
+    { ...command, patch: { schedules: [] } },
+    { ...command, patch: { schedules: [{ id: id(8), amount: 123, timing }] } },
+    {
+      ...command,
+      patch: {
+        schedules: [
+          {
+            id: id(4),
+            amount: 123,
+            timing: { ...timing, startingPosition: 2 },
+          },
+        ],
+      },
+    },
+    { ...command, scheduleRemovals: { ...removal, expectedScopeRevision: 8 } },
+    {
+      ...command,
+      scheduleRemovals: {
+        ...removal,
+        schedules: [{ scheduleId: id(4), expectedVersion: 1 }],
+      },
+    },
+    { ...command, scheduleTimings: null },
+    { ...command, scheduleTimings: { ...review, schedules: [] } },
+    {
+      ...command,
+      scheduleTimings: {
+        ...review,
+        schedules: [...review.schedules, ...review.schedules],
+      },
+    },
+    { ...command, scheduleTimings: { ...review, expectedScopeRevision: -1 } },
+    {
+      ...command,
+      scheduleTimings: {
+        ...review,
+        schedules: [{ ...review.schedules[0], expectedVersion: 0 }],
+      },
+    },
+    {
+      ...command,
+      scheduleTimings: {
+        ...review,
+        schedules: [{ ...review.schedules[0], change: { kind: "reset" } }],
+      },
+    },
+    {
+      ...command,
+      scheduleTimings: {
+        ...review,
+        schedules: [
+          {
+            ...review.schedules[0],
+            timing: { ...timing, oneTimeDate: "invalid" },
+          },
+        ],
+      },
+    },
+    { ...command, scheduleTimings: { ...review, actorId: id(9) } },
+    { ...create, scheduleTimings: review },
+  ])
+    expect(flowCommandSchema.safeParse(invalid).success).toBe(false);
+});
+
+it("binds amount reviews to exact retained amounts and coherent mixed review versions", () => {
+  const review = {
+    expectedScopeRevision: 7,
+    schedules: [{ scheduleId: id(4), expectedVersion: 1, amount: 456 }],
+  };
+  const command = {
+    ...update,
+    patch: { schedules: [{ id: id(4), amount: 456, timing }] },
+    scheduleAmounts: review,
+  };
+  expect(flowCommandSchema.parse(command)).toEqual(command);
+  const mixed = {
+    ...command,
+    scheduleRemovals: {
+      expectedScopeRevision: 7,
+      schedules: [{ scheduleId: id(8), expectedVersion: 2 }],
+    },
+    scheduleTimings: {
+      expectedScopeRevision: 7,
+      schedules: [{ scheduleId: id(4), expectedVersion: 1, timing }],
+    },
+  };
+  expect(flowCommandSchema.parse(mixed)).toEqual(mixed);
+  expect(
+    flowCommandSchema.parse({
+      ...command,
+      patch: {
+        schedules: [
+          ...command.patch.schedules,
+          { id: id(9), amount: 123, timing },
+        ],
+      },
+      scheduleTimings: {
+        expectedScopeRevision: 7,
+        schedules: [{ scheduleId: id(9), expectedVersion: 2, timing }],
+      },
+    }).command,
+  ).toBe("flow.update");
+  for (const amount of [0, Number.MAX_SAFE_INTEGER]) {
+    expect(
+      flowCommandSchema.parse({
+        ...command,
+        patch: { schedules: [{ id: id(4), amount, timing }] },
+        scheduleAmounts: {
+          ...review,
+          schedules: [{ ...review.schedules[0], amount }],
+        },
+      }),
+    ).toMatchObject({ scheduleAmounts: { schedules: [{ amount }] } });
+  }
+  for (const invalid of [
+    { ...command, patch: { name: "Synthetic metadata" } },
+    { ...command, patch: { schedules: [] } },
+    { ...command, patch: { schedules: [{ id: id(8), amount: 456, timing }] } },
+    { ...command, patch: { schedules: [{ id: id(4), amount: 457, timing }] } },
+    {
+      ...mixed,
+      scheduleRemovals: { ...mixed.scheduleRemovals, expectedScopeRevision: 8 },
+    },
+    {
+      ...mixed,
+      scheduleTimings: { ...mixed.scheduleTimings, expectedScopeRevision: 8 },
+    },
+    {
+      ...mixed,
+      scheduleTimings: {
+        ...mixed.scheduleTimings,
+        schedules: [
+          { ...mixed.scheduleTimings.schedules[0], expectedVersion: 2 },
+        ],
+      },
+    },
+    {
+      ...mixed,
+      scheduleRemovals: {
+        ...mixed.scheduleRemovals,
+        schedules: [{ scheduleId: id(4), expectedVersion: 1 }],
+      },
+    },
+    { ...command, scheduleAmounts: null },
+    { ...command, scheduleAmounts: { ...review, schedules: [] } },
+    {
+      ...command,
+      scheduleAmounts: {
+        ...review,
+        schedules: [...review.schedules, ...review.schedules],
+      },
+    },
+    { ...command, scheduleAmounts: { ...review, expectedScopeRevision: -1 } },
+    {
+      ...command,
+      scheduleAmounts: {
+        ...review,
+        schedules: [{ ...review.schedules[0], expectedVersion: 0 }],
+      },
+    },
+    ...[-1, 0.5, Number.MAX_SAFE_INTEGER + 1].map((amount) => ({
+      ...command,
+      scheduleAmounts: {
+        ...review,
+        schedules: [{ ...review.schedules[0], amount }],
+      },
+    })),
+    { ...command, scheduleAmounts: { ...review, actorId: id(9) } },
+    {
+      ...command,
+      scheduleAmounts: {
+        ...review,
+        schedules: [{ ...review.schedules[0], preserveHistory: false }],
+      },
+    },
+    { ...create, scheduleAmounts: review },
+  ])
+    expect(flowCommandSchema.safeParse(invalid).success).toBe(false);
+});
