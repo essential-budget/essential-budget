@@ -36,6 +36,8 @@ Before opt-in hosted validation, check for a local-only handoff at the path retu
 
 Always use a conventional branch such as `feature/budget-import` or `fix/backup-recovery`. The initial planning branch is `release/1-0-0`. Never commit directly to `main`, force-push, or rewrite history.
 
+Use one dedicated branch for each phase. Before starting implementation in a subsequent phase, complete the current phase's required review, documentation, evidence, and validation; open a pull request; merge it into `main`; and update the next phase branch from that merged `main`. Do not stack phase branches or defer phase integration.
+
 The planning bootstrap authorizes creating this local repository and committing these plans. Local implementation commits are permitted under the migration's execution authorization; record meaningful verified slices. A remote, pushes, pull requests, public hosting, and release publication remain developer-controlled actions. Real hosted validation is authorized when useful, using isolated test resources and developer-provided accounts. Test hosting is separate from public launch. Do not infer authorization for paid usage or production/customer data.
 
 Do not deploy manually to production or run destructive production migrations. Release and production migration procedures must go through the approved automated workflows. Destructive local test commands must positively identify a disposable test database.
