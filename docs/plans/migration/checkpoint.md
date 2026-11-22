@@ -1,5 +1,23 @@
 # Migration session checkpoint
 
+## 07.2 main handoff; browser sign-in/bootstrap next (2026-11-22)
+
+The completed phase branches are integrated on `main` and synchronized with the remote. This is an
+integration and handoff checkpoint, not Phase 07.2 completion. A fresh `bun run test:unit` passes all
+**5,743 units/358 files**. The current full `bun run verify` result is not recorded as passing and
+must be rerun before release or completion claims.
+
+**Phase 07.2 and Phase 07 remain active.** D2030 remains enabled and failing: Chromium can redeliver a
+claimed upload after a connection reset. The assertion remains required and must not be waived. The
+next implementation action is ordinary browser owner sign-in followed by a fresh session-wide bootstrap
+generation for the public handoff. It must verify the selected connection, current user, instance and
+administrator access, while suppressing stale selection, sign-out and cleanup results. Then continue
+guided recovery, release packaging, SQL-refusal remediation and the remaining acceptance work.
+
+Do not claim the full release gate, hosted acceptance, D600/D1833, D2030 or R1/R33 is complete. The
+incoming developer should begin with this browser handoff and retain the exact D2030 regression while
+seeking a supported provider idempotency or transport resolution.
+
 ## 07.2 deliberate owner composition verified; browser sign-in handoff next (2026-11-17)
 
 Based on `670c112c`, branch `feature/schedule-timing`. The
