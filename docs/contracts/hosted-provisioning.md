@@ -15,9 +15,54 @@ Bounded history discovery and deliberate completion of a selected prior attempt 
 Private initialized-runtime observations and execution of all built functions are verified locally.
 The complete remote runtime reader and existing-project initialization composition are verified locally.
 Deliberate owner composition and public sign-in handoff are verified locally.
-Ordinary browser sign-in/fresh bootstrap and managed activation acceptance remain pending.
+Ordinary browser owner sign-in with a fresh session-wide bootstrap generation is verified locally.
+Managed activation acceptance, a supported browser Management path (D600) and D2030 remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
+
+## Browser owner sign-in and fresh bootstrap
+
+`createBrowserSession(...).signInProvisionedOwner(handoff, password, options)` is the only browser
+consumer of the public handoff. It performs ordinary password sign-in through the selected
+connection's existing Auth client, then asks the session for a new session-wide bootstrap generation
+and verifies that generation's own read with `requireProvisioningOwnerAccess`. No alternate Auth
+client, privileged credential, stored readiness flag or setup-complete record is introduced. The
+password is passed once to the existing sign-in call and is never retained, returned or logged.
+
+`requireProvisioningOwnerConnection` runs before sign-in. The selected connection must equal the
+handoff's connection exactly (ID, name, project reference and publishable key), so an owner password
+is never sent to a project other than the one the handoff names. A malformed or secret-bearing handoff
+and an unusable password are refused before any request.
+
+Freshness is structural, not inferred. A repeated `SIGNED_IN` for the same session deliberately keeps
+the existing prerequisites, and a cached ready snapshot may predate a role change. After sign-in
+returns, the session therefore retires its current generation and starts a new adapter scope,
+data adapter and bootstrap owner from the current Auth session; the verified value is that owner's
+own read, dispatched after the sign-in reply. Current membership absence or administrator loss is
+`denied`; a different instance or user is `duplicate_request_mismatch`; a local or malformed
+bootstrap is `capability_unavailable`. A refused verification leaves ordinary access exactly as the
+server reported it: a member stays signed in as a member.
+
+The result is a frozen record of connection ID, project reference, instance ID, user ID and the
+handoff's request ID. It is a statement about that one read, bound to the session lifetime that
+produced it. It is not persisted and does not survive a reload; guided recovery must repeat the
+verification rather than store an outcome. It is not a lease: a result already delivered is not
+recalled when the session later changes. Sign-in uses the handoff's email, so an owner whose email
+changed after provisioning cannot complete through this method even though the access helper would
+accept the same user ID.
+
+Stale results are rejected rather than delivered. A changed or cleared selection, sign-out, disposal,
+a different sign-in that replaces the Auth session, and a caller's cancellation each end the
+operation with `cancelled`, including when the late sign-in or bootstrap reply would have succeeded.
+One owner operation runs at a time per selection; a second receives retryable `retry_later` without
+another sign-in request. A wrong password or a failed bootstrap read changes neither the completed
+owner nor the handoff, and the same call can be repeated. The existing Auth and adapter deadlines
+bound each step; there is no polling or automatic retry.
+
+This composition consumes a handoff; it does not produce one in the browser. The privileged owner
+setup remains a server-only package subpath, and D600 (no direct browser path to the Management API)
+is unchanged. Synthetic Auth and RPC replies do not establish managed Auth or gateway acceptance. See
+the [sign-in evidence](../plans/migration/evidence/07.2-provisioning-owner-sign-in.md).
 
 ## Deliberate owner composition and sign-in handoff
 
@@ -39,8 +84,8 @@ Management credentials, project secrets, passwords and Auth sessions cannot ente
 hosted bootstrap. Instance and user must match and current administrator access must be present;
 missing membership, demotion, a different restored instance/account or local/malformed bootstrap is
 refused. An email change on the same user ID is allowed. This pure helper does not authenticate or
-establish freshness: browser composition must perform ordinary sign-in, obtain its actual fresh
-session-wide bootstrap and retain the connection/session lifetime before reporting setup completion.
+establish freshness: the browser composition above performs ordinary sign-in, obtains its actual fresh
+session-wide bootstrap and retains the connection/session lifetime before reporting setup completion.
 A loaded public handoff is never a mutation permit or current-access proof. See the
 [owner composition evidence](../plans/migration/evidence/07.2-provisioning-owner-setup.md).
 

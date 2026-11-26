@@ -1,5 +1,13 @@
 # Engineering inventory
 
+Browser owner sign-in adds one pure connection-binding helper to the existing handoff contract, one
+effect module, one session method and two integration suites. Inventory **2,455**; **393 pure
+sources** meet per-file four-metric 100% across **5,744 units/358 files**. All **4,476 platform cases/252 files** pass. The full gate was not
+completed and is not passing; see the
+[owner sign-in evidence](../plans/migration/evidence/07.2-provisioning-owner-sign-in.md) for each
+stage, including the unattributed browser failures in D2056. D2030 remains open. No new dependency,
+SQL migration, UI/version, Edge function or coverage exclusion.
+
 Deliberate owner composition adds one pure handoff/access contract, its unit suite, a privileged
 orchestrator, synthetic fixture and integration suite. The existing password outcome enum moves to
 core without changing its values. Inventory **2,452**; **393 pure sources** meet per-file four-metric

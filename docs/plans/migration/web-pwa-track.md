@@ -1,5 +1,17 @@
 # Website and PWA execution track
 
+The [browser owner sign-in](evidence/07.2-provisioning-owner-sign-in.md) now consumes the public
+handoff: ordinary sign-in through the selected connection, a new session-wide bootstrap generation
+started after that sign-in returns, and verified current instance, user and administrator access.
+Stale selection, sign-out, concurrent-operation and cleanup results are refused. All **5,744 units/358 files**,
+**393 pure sources at four-metric 100%** and **4,476 platform cases/252 files** pass.
+**`bun run verify` is not passing and was not completed**: the browser stage was stopped with 186
+Chromium failures that are not yet attributed (D2056), the desktop build fails (D1935) and no Rust
+toolchain was available. Archive delivery, database, end-to-end and smoke stages were not measured.
+Inventory **2,455**; versions **0.0.153 / 0202 / 0188**, backup content 3 unchanged. D2056-D2058 are
+open; next unused D2059. **07.2 and Phase 07 remain active** for guided recovery, release packaging,
+SQL-refusal remediation and managed acceptance. D2030 remains enabled and failing.
+
 The [deliberate owner composition](evidence/07.2-provisioning-owner-setup.md) now connects verified
 initialization to exact owner provisioning or explicit archived-attempt completion, ending at a public
 sign-in-required handoff. All **5,743 units/358 files**, **393 pure sources at four-metric 100%**,

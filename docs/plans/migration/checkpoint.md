@@ -1,5 +1,48 @@
 # Migration session checkpoint
 
+## 07.2 browser owner sign-in verified by local suites; gate not passing (2026-11-25)
+
+Based on `59249190`, branch `feature/phase-07-groups`. The
+[owner sign-in evidence](evidence/07.2-provisioning-owner-sign-in.md) records ordinary browser owner
+sign-in through the selected connection's existing Auth client, a new session-wide bootstrap
+generation started after that sign-in returns, and verification of the selected connection, current
+user, instance and administrator role from that generation's own read. All **5,744 units/358 files**, 393 pure files at
+four-metric 100%, **4,476 platform cases/252 files** and **20 feasibility cases/6 files** pass. Format, lint, both type checks, source and unused checks,
+322 component cases, the network check and 240 archive-storage cases pass. Inventory 2,455; versions
+0.0.153 / 0202 / 0188, backup content 3 unchanged. Next unused D2059. 07.2 and Phase 07 remain
+active. Continue and report phase starts/completions.
+
+**`bun run verify` is not passing and was not completed.** The desktop build and the artifact check
+that needs it fail (D1935, same on untouched `main`). The Rust coverage probe and native check need a
+toolchain the verification machine lacks. The browser stage was stopped by developer direction with
+186 Chromium failures of 664 and 5 WebKit failures of 180 run; apart from D2030 they are
+unattributed (D2056). Archive delivery, database, end-to-end and smoke stages were not measured. The
+hosted `Validate` workflow fails on `main` (D2058). Do not describe this slice or the phase as
+gate-verified.
+
+**Exact next action:** attribute D2056 before relying on the browser stage. On a quiet machine and
+untouched `main`, run `accounts.spec.ts:413` and one failing case each from the planner, history and
+occurrences specs, once under `TZ=UTC` and once under local time. That separates failures already on
+`main`, failures that depend on the clock, and failures introduced on this branch. Then measure
+`check:archive-delivery`, `check:database`, `check:smoke-readiness` and `check:web-artifacts` for
+this slice. Then guided recovery: on reload or return, repeat the owner verification from the stored
+public handoff instead of trusting a stored outcome, show retryable refusals apart from denied
+access, and decide how an owner whose email changed after provisioning proceeds. Then release
+packaging, SQL-refusal remediation and the remaining website/PWA slices.
+
+The session method `signInProvisionedOwner` is the only browser consumer of the handoff and no screen
+calls it yet. The effect module owns step order, caller cancellation, the one-operation guard and
+stable codes; the session alone owns liveness through the generation it starts. Thirteen guards were
+removed one at a time: twelve removals fail a case, and the selection check before retiring data is
+retained without proof. An independent read-only review found no defect in the access path; its test
+findings are applied and its remaining limits are listed in the evidence.
+
+Use `.local/provisioning-owner-sign-in/`: `baseline-main/` stage logs, `branch-gate/` stage logs and
+summary, `final/` unit, coverage and integration logs, `mutations.log`, and
+`pwa-browser-results-stopped/` failure reports. No hosted credentials loaded. D600/D1833 and full
+R1/R33 remain pending; desktop/GCP deferred. A pull request and merge remain developer-controlled,
+and the phase is not complete.
+
 ## 07.2 main handoff; browser sign-in/bootstrap next (2026-11-22)
 
 The completed phase branches are integrated on `main` and synchronized with the remote. This is an

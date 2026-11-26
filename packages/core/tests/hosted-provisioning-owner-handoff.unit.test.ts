@@ -4,6 +4,7 @@ import {
   provisioningOwnerHandoff as handoff,
   parseProvisioningOwnerHandoff as parse,
   requireProvisioningOwnerAccess as access,
+  requireProvisioningOwnerConnection as selected,
 } from "../src/hosted-provisioning-owner-handoff.js";
 import { createProvisioningFirstOwnerIntent } from "../src/hosted-provisioning-first-owner.js";
 const uuid = (index: number) =>
@@ -148,6 +149,26 @@ it("requires a strict canonical nonsecret handoff shape", () => {
     { ...value(), connection: { ...connection(), secretKey: "private" } },
   ])
     expect(() => parse(input)).toThrow("invalid_input");
+});
+it("binds a handoff to its exact selected connection before any credential is used", () => {
+  const input = connection(),
+    result = selected(value(), input);
+  expect(result).toEqual({ handoff: value(), connection: connection() });
+  expect(Object.isFrozen(result)).toBe(true);
+  expect(Object.isFrozen(result.connection)).toBe(true);
+  input.name = "changed";
+  expect(result.connection.name).toBe(setup.groupName);
+  for (const change of [
+    { id: uuid(9) },
+    { projectReference: "b".repeat(20) },
+    { publishableKey: "sb_publishable_" + "q".repeat(32) },
+    { name: "Changed" },
+  ])
+    expect(() => selected(value(), { ...connection(), ...change })).toThrow(
+      "duplicate_request_mismatch",
+    );
+  for (const input of [null, {}, { ...value(), password: "private" }])
+    expect(() => selected(input, connection())).toThrow("invalid_input");
 });
 it("requires actual hosted administrator bootstrap while allowing an email change on the same identity", () => {
   const result = access(value(), connection(), ready());

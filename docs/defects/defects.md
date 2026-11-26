@@ -1,5 +1,54 @@
 # Open defects
 
+## D2058: Hosted validation workflow fails on main in every job
+
+Found 2026-11-25 while preparing the owner sign-in slice for review. The five most recent `Validate`
+runs fail, including both pushes to `main` on 2026-11-22. In the latest `main` run all four jobs
+fail: the three desktop build jobs at `bun run build` and the local gate job at
+`bun run verify:foundation`. The desktop step is consistent with D1935, which fails the same build
+locally; the local gate job's cause was not read. No workflow or source changes in this slice. A
+pull request from any branch will report a failing check until this is resolved, so a red check
+there is not evidence about that branch. Read the failing job logs, link the cause to D1935 or a new
+entry, and do not treat an unrelated green rerun as resolution.
+
+## D2057: WebKit personal export archive case times out in its fixture worker on main
+
+Found 2026-11-25 in the stage-by-stage baseline on untouched `main` at `59249190`.
+`check:archive-storage` reports 239 passes and one failure:
+`[webkit] archive-storage.spec.ts:291 personal-export-many composes a verified owned personal archive`
+ends after 30.7 seconds with `Fixture worker timeout`, and its teardown then reports
+`NoModificationAllowedError`. Two later runs of the same stage on the owner sign-in branch pass all
+240 cases. The teardown error matches D1194, a different spec; no shared cause is established. Other
+browser suites were running on the same machine at the time, which is context and not an established
+cause. Preserve `.local/provisioning-owner-sign-in/baseline-main/turbo-check-archive-storage.log`.
+No archive source changes in this slice. Passing repeats do not erase the original failure.
+
+## D2056: Browser stage reports 186 Chromium failures concentrated in planner and history grids
+
+Found 2026-11-25 in the owner sign-in gate run on `feature/phase-07-groups`, under `TZ=UTC`, at
+about 03:00 to 05:00 UTC on 2026-11-26. `check:pwa` completes its Chromium pass with 478 passes and
+186 failures of 664. The run was then stopped by developer direction after 175 passes and 5 failures
+of 180 WebKit cases; 484 WebKit cases did not run. One Chromium failure is D2030. The rest
+concentrate in occurrences (33), history (29), resolution (26), planner (21), planner-move (21),
+history-deletion (16), report-export (13) and budget-backup (9), with one or two each in twelve other
+specs. Of 192 saved failure reports, 59 wait for a planner grid row by ID, 45 for a history grid
+row, 20 for planner grid text and 15 fail a deep equality in budget backup.
+
+**Not attributed.** `accounts.spec.ts:413` fails the same way on untouched `main`, where the
+baseline browser stage was stopped after 48 cases, and fails in both engines here. No other failing
+case was compared with `main`. The owner sign-in slice adds a session method that no screen calls,
+which makes it an unlikely cause but does not measure it. Unverified possibilities: affected specs
+fix the page clock at 2026-11-07 while the disposable database uses the real date, which had moved
+to a later week and, in UTC, a later day than local time; and the machine was shared with another
+browser suite. The WebKit pass stopped before the affected specs, so whether they fail in both
+engines is unknown.
+
+Preserve `.local/provisioning-owner-sign-in/branch-gate/turbo-check-pwa.log` and
+`pwa-browser-results-stopped/` beside it. On a quiet machine and untouched `main`, run
+`accounts.spec.ts:413` and one failing case each from the planner, history and occurrences specs
+under `TZ=UTC` and under local time. Do not change deadlines, fixtures or assertions before the
+cause is reproduced, and do not record the browser stage as passing from a partial rerun.
+
 ## D2030: Chromium can redeliver one claimed upload after a connection reset
 
 The actual loopback multipart graph passes seven cases but fails the exact single-delivery
@@ -23,6 +72,19 @@ exactly-once delivery remain unaccepted. Continue independent provisioning work 
 weakening the regression, treating an expected failure as passing, or introducing an application
 server. Add direct application-dispatch counts and server-delivery counts to the regression
 evidence and preserve both the failing original and any later resolution.
+
+D2030 follow-up (2026-11-25): no resolution is available to adopt, and no source or assertion
+changes. The provider's [function deployment reference](https://supabase.com/docs/reference/api/v1-deploy-a-function),
+read on this date, documents no idempotency key, request identifier or deduplication for the
+operation. Its success reply lists `version` and `ezbr_sha256` without stating whether an identical
+repeated deployment converges, so convergence is unmeasured, not supported. `fetch` exposes no
+control over the resend of a request on a reused connection. A streaming request body is unmeasured,
+depends on HTTP/2 and is not available in WebKit. D600 separately shows the static app origin cannot
+call the Management API, so this browser transport is not yet a production caller. A resolution
+therefore depends on the caller chosen for D600, which could move the upload out of a browser
+network stack, or on measured provider convergence against an isolated test project. Record that
+decision here before any transport change. The owner sign-in gate run records the same enabled
+failure in Chromium (`provisioning-function-upload.spec.ts:267`); its WebKit case was not reached.
 
 ## D1989: Existing email component cannot reopen a form immediately after the first send
 

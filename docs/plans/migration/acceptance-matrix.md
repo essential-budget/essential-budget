@@ -1,17 +1,30 @@
 # Acceptance and evidence matrix
 
-## Current handoff (2026-11-22)
+## Current handoff (2026-11-25)
 
-Completed phase branches are integrated on `main` and synchronized with the remote. This is not Phase
-07 completion. A fresh `bun run test:unit` passes all **5,743 units/358 files**. No current successful
-full `bun run verify` result is recorded; rerun that gate before release or completion claims.
+Phase 07 continues on its dedicated branch `feature/phase-07-groups`, started from `main` at
+`59249190`. This is not Phase 07 completion. `bun run test:unit` passes all **5,744 units/358 files**. No successful
+full `bun run verify` result is recorded: the latest attempt was stopped in its browser stage with
+failures that are not yet attributed (D2056). Rerun that gate before release or completion claims.
 
-**Phase 07.2 and Phase 07 remain active.** D2030 remains enabled and failing: Chromium can redeliver a
-claimed upload after a connection reset. Keep the exact assertion enabled. Next, compose ordinary
-browser owner sign-in with a fresh session-wide bootstrap generation for the public handoff, verifying
-the selected connection, current user, instance and administrator access while rejecting stale results.
-Then continue guided recovery, release packaging, SQL-refusal remediation and remaining acceptance.
-Hosted acceptance, D600/D1833, D2030 and full R1/R33 remain unaccepted.
+**Phase 07.2 and Phase 07 remain active.** Ordinary browser owner sign-in with a fresh session-wide
+bootstrap generation is implemented and verified by local unit and integration suites. D2030 remains
+enabled and failing: Chromium can redeliver a claimed upload after a connection reset. Keep the exact
+assertion enabled. Next, attribute D2056 on untouched `main`, then continue guided recovery, release
+packaging, SQL-refusal remediation and remaining acceptance. Hosted acceptance, D600/D1833, D2030 and
+full R1/R33 remain unaccepted.
+
+The [browser owner sign-in](evidence/07.2-provisioning-owner-sign-in.md) now consumes the public
+handoff: ordinary sign-in through the selected connection, a new session-wide bootstrap generation
+started after that sign-in returns, and verified current instance, user and administrator access.
+Stale selection, sign-out, concurrent-operation and cleanup results are refused. All **5,744 units/358 files**,
+**393 pure sources at four-metric 100%** and **4,476 platform cases/252 files** pass.
+**`bun run verify` is not passing and was not completed**: the browser stage was stopped with 186
+Chromium failures that are not yet attributed (D2056), the desktop build fails (D1935) and no Rust
+toolchain was available. Archive delivery, database, end-to-end and smoke stages were not measured.
+Inventory **2,455**; versions **0.0.153 / 0202 / 0188**, backup content 3 unchanged. D2056-D2058 are
+open; next unused D2059. **07.2 and Phase 07 remain active** for guided recovery, release packaging,
+SQL-refusal remediation and managed acceptance. D2030 remains enabled and failing.
 
 The [deliberate owner composition](evidence/07.2-provisioning-owner-setup.md) now connects verified
 initialization to exact owner provisioning or explicit archived-attempt completion, ending at a public

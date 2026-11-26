@@ -9806,5 +9806,17 @@
   "packages/platform/tests/provisioning-owner-setup.integration.test.ts": {
     "kind": "test",
     "reason": "Deliberate composed owner completion, historical selection, public handoff and bounded lifetime/recovery controls."
+  },
+  "packages/platform/src/browser-provisioning-owner-access.ts": {
+    "kind": "effect",
+    "reason": "Orders ordinary owner sign-in before a session-owned fresh bootstrap generation and reports current handoff access or a stable refusal."
+  },
+  "packages/platform/tests/browser-provisioning-owner-access.integration.test.ts": {
+    "kind": "test",
+    "reason": "Owner access ordering, single operation, caller cancellation and stable refusal controls over a deliberately permissive session."
+  },
+  "packages/platform/tests/browser-session-provisioning-owner.integration.test.ts": {
+    "kind": "test",
+    "reason": "Actual browser-session owner sign-in with fresh generation, stale selection, sign-out, concurrent operation and cleanup controls."
   }
 }

@@ -3,6 +3,10 @@ import {
   type BrowserInstanceOwnerRecovery,
 } from "./browser-instance-owner-recovery.js";
 import {
+  createBrowserProvisioningOwnerAccess,
+  type BrowserProvisioningOwnerAccess,
+} from "./browser-provisioning-owner-access.js";
+import {
   createBrowserInstanceAdmission,
   type BrowserInstanceAdmission,
 } from "./browser-instance-admission.js";
@@ -222,6 +226,7 @@ export function createBrowserSession(
   let instanceAdmission: BrowserInstanceAdmission | undefined;
   let memberResetRedemption: BrowserInstanceMemberResetRedemption | undefined;
   let ownerRecovery: BrowserInstanceOwnerRecovery | undefined;
+  let provisioningOwnerAccess: BrowserProvisioningOwnerAccess | undefined;
   let budgetSharing: BudgetSharingSession | undefined;
   let budgetNavigation: BudgetNavigationSession | undefined;
   let timezone: TimezoneSession | undefined;
@@ -308,6 +313,7 @@ export function createBrowserSession(
     scope.clear();
   }
   function clearSelection() {
+    provisioningOwnerAccess = undefined;
     retireOwnerRecovery();
     retireMemberResetRedemption();
     retireAdmission();
@@ -1251,6 +1257,29 @@ export function createBrowserSession(
       update();
       void currentBootstrap.ensure().catch(() => {});
     };
+    provisioningOwnerAccess = createBrowserProvisioningOwnerAccess({
+      connection,
+      auth: currentAuth,
+      renew() {
+        // This closure outlives its selection; it must never clear a later one.
+        const selected = () =>
+          !closed &&
+          !signingOut &&
+          auth === currentAuth &&
+          selection === connection;
+        if (!selected()) throw platformError("cancelled");
+        // A repeated SIGNED_IN keeps its earlier generation, so retire it here
+        // and let the current Auth session start a new scope and bootstrap owner.
+        clearData();
+        changed();
+        const owned = bootstrap;
+        // A listener may have replaced the selection while the new state published.
+        if (!selected()) throw platformError("cancelled");
+        if (!owned) throw platformError("unauthenticated");
+        // Its own read: the owner refuses once this generation is replaced or retired.
+        return owned;
+      },
+    });
     unsubscribeAuth = currentAuth.subscribe(changed);
     changed();
   }
@@ -1325,6 +1354,19 @@ export function createBrowserSession(
       await activeAuth().signIn(input);
     },
     signOut,
+    /**
+     * Ordinary owner sign-in for a public provisioning handoff, verified by a bootstrap
+     * generation started after that sign-in. See `browser-provisioning-owner-access.ts`.
+     */
+    async signInProvisionedOwner(
+      handoff: unknown,
+      password: unknown,
+      options: { signal?: AbortSignal } = {},
+    ) {
+      activeAuth();
+      if (!provisioningOwnerAccess) throw platformError("retry_later");
+      return provisioningOwnerAccess.signIn(handoff, password, options);
+    },
     ownerRecovery() {
       activeAuth();
       if (!ownerRecovery) throw platformError("retry_later");

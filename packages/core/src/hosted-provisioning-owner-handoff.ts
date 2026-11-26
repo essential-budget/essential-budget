@@ -81,17 +81,31 @@ export function provisioningOwnerHandoff(
     passwordOutcome,
   });
 }
+/**
+ * The owner's password may be sent only to the handoff's own project, so the selected
+ * connection must match exactly before any sign-in request is prepared.
+ */
+export function requireProvisioningOwnerConnection(
+  handoffInput: unknown,
+  connectionInput: unknown,
+) {
+  const handoff = parseProvisioningOwnerHandoff(handoffInput),
+    connection = hostedConnectionSchema.parse(connectionInput);
+  if (JSON.stringify(connection) !== JSON.stringify(handoff.connection))
+    throw new DomainError("duplicate_request_mismatch");
+  return Object.freeze({ handoff, connection: Object.freeze(connection) });
+}
 /** The caller must supply its actual fresh, lifetime-owned bootstrap; this helper performs no authentication. */
 export function requireProvisioningOwnerAccess(
   handoffInput: unknown,
   connectionInput: unknown,
   bootstrapInput: unknown,
 ) {
-  const handoff = parseProvisioningOwnerHandoff(handoffInput),
-    connection = hostedConnectionSchema.parse(connectionInput),
+  const { handoff, connection } = requireProvisioningOwnerConnection(
+      handoffInput,
+      connectionInput,
+    ),
     parsed = bootstrapSchema.safeParse(bootstrapInput);
-  if (JSON.stringify(connection) !== JSON.stringify(handoff.connection))
-    throw new DomainError("duplicate_request_mismatch");
   if (!parsed.success || parsed.data.mode !== "hosted")
     throw new DomainError("capability_unavailable");
   const bootstrap = parsed.data,
