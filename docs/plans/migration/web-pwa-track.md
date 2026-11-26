@@ -1,5 +1,13 @@
 # Website and PWA execution track
 
+The [release packaging](evidence/07.2-provisioning-release-packaging.md) gives the provisioning
+initializer a release-owned build record whose build ID is derived from its verified migration and
+function content, written and verified by the Edge build. All **5,837 units/360 files**, **395 pure
+sources at four-metric 100%** and **4,538 platform cases/252 files** pass, with three load-related
+timeouts that pass alone. **`bun run verify` was not run and is not passing**; D2056 is
+unattributed. Inventory **2,461**; next unused D2060. **07.2 and Phase 07 remain active**; upgrades
+between releases are next unless browser suites are allowed for D2056.
+
 The [migration remediation](evidence/07.2-provisioning-migration-remediation.md) adds a read-only
 diagnosis for refused initial migrations: `diagnoseMigrations` observes the state the guards check
 and a pure function names one cause and one non-destructive step for a guided screen. All **5,804

@@ -1,5 +1,13 @@
 # Engineering inventory
 
+Release packaging adds one pure release module and its unit suite, one effect build script chained
+into the platform's Edge build, and one exported schema in an existing core module. Inventory
+**2,461**; **395 pure sources** meet per-file four-metric 100% across **5,837 units/360 files**. All
+**4,538 platform cases/252 files** ran, with three load-related timeouts that pass alone. The full
+gate was not run and is not passing; see the
+[release packaging evidence](../plans/migration/evidence/07.2-provisioning-release-packaging.md).
+No new dependency, SQL migration, UI/version, Edge function source or coverage exclusion.
+
 Migration remediation adds one pure diagnosis module and its unit suite, a shared ledger comparison
 and guard table fragment in existing core modules, a read-only probe, two platform methods and one
 PostgreSQL suite. Inventory **2,458**; **394 pure sources** meet per-file four-metric 100% across

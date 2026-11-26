@@ -3,6 +3,14 @@ import {
   markProvisioningFunctionStageDispatched,
 } from "@essential-budget/core/hosted-provisioning-function-stage";
 import { expect, it } from "vitest";
+import { createHash } from "node:crypto";
+import { createProvisioningRelease } from "@essential-budget/core/hosted-provisioning-release";
+import { hostedFunctionCatalog } from "@essential-budget/core/hosted-function-artifacts";
+import {
+  createHostedFunctionRuntimeBuild,
+  hostedFunctionRuntimePlaceholder,
+} from "@essential-budget/core/hosted-function-runtime";
+import { createProvisioningInitializer } from "../src/server/provisioning-initializer.js";
 import {
   initializerFixture as fixture,
   secretKey,
@@ -514,4 +522,52 @@ it("ends a diagnosis when the initializer's owner ends", async () => {
     f.initialize.diagnoseMigrations(record, credential, signal()),
   ).rejects.toThrow("cancelled");
   expect(f.calls).toHaveLength(0);
+});
+
+it("is constructed from a verified release, refuses a record naming another build and diagnoses one naming its own", async () => {
+  const f = fixture(),
+    hash = (text: string) => createHash("sha256").update(text).digest("hex"),
+    // The fixture's own function set is not sealed, so the release seals synthetic sources.
+    sealed = createHostedFunctionRuntimeBuild(
+      Object.fromEntries(
+        hostedFunctionCatalog.map(({ service }) => [
+          service,
+          `const fingerprint = "${hostedFunctionRuntimePlaceholder}";\nexport const service = "${service}";\n`,
+        ]),
+      ),
+      hash,
+    ),
+    release = createProvisioningRelease(
+      {
+        migrations: f.build.migrations,
+        functions: { runtime: sealed.binding, sources: sealed.sources },
+      },
+      hash,
+    );
+  expect(release.buildId).not.toBe(record.intent.buildId);
+  const initializer = createProvisioningInitializer(
+    release,
+    {},
+    f.effects,
+    f.store,
+    f.owner.signal,
+  );
+  await expect(
+    initializer.initialize(record, credential, signal()),
+  ).rejects.toThrow("duplicate_request_mismatch");
+  await expect(
+    initializer.diagnoseMigrations(record, credential, signal()),
+  ).rejects.toThrow("duplicate_request_mismatch");
+  expect(f.calls).toHaveLength(0);
+  // A record and claimed origin naming the release's build pass the same guard and are diagnosed.
+  const own = {
+    ...record,
+    intent: { ...record.intent, buildId: release.buildId },
+  };
+  f.state.original = { ...f.state.original, intent: own.intent };
+  f.state.claimed = true;
+  expect(
+    (await initializer.diagnoseMigrations(own, credential, signal())).step,
+  ).toBe("retry");
+  expect(f.calls.length).toBeGreaterThan(0);
 });

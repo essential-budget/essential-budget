@@ -9830,5 +9830,17 @@
   "scripts/tests/provisioning-migration-diagnosis.database.test.ts": {
     "kind": "test",
     "reason": "Disposable PostgreSQL pairing of each initial migration refusal with the read-only diagnosis that names its cause."
+  },
+  "packages/core/src/hosted-provisioning-release.ts": {
+    "kind": "pure",
+    "reason": "Builds and verifies the release-owned provisioning record whose build ID is derived from its migration and function content."
+  },
+  "packages/core/tests/hosted-provisioning-release.unit.test.ts": {
+    "kind": "test",
+    "reason": "Content-derived build ID, canonical order, exact sources and tampered or malformed release refusal controls."
+  },
+  "scripts/build-provisioning-release.ts": {
+    "kind": "effect",
+    "reason": "Packages the built Edge function set and migrations into the release-owned provisioning record and verifies the written file."
   }
 }

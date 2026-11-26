@@ -18,6 +18,7 @@ Deliberate owner composition and public sign-in handoff are verified locally.
 Ordinary browser owner sign-in with a fresh session-wide bootstrap generation is verified locally.
 Guided recovery (repeated verification from the current session and recovery steps) is verified locally.
 Typed remediation for refused initial migrations (a read-only diagnosis and one step) is verified locally.
+A release-owned provisioning record whose build ID is derived from its content is verified locally.
 Managed activation acceptance, a supported browser Management path (D600) and D2030 remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
@@ -412,6 +413,54 @@ for a partly applied ledger with rows; on this initial-setup path a partial ledg
 because the origin binds one build and each submission is all or nothing, and later upgrades will
 need their own backed-up remediation. See the
 [remediation evidence](../plans/migration/evidence/07.2-provisioning-migration-remediation.md).
+
+## Release-owned provisioning record
+
+`createProvisioningInitializer` is constructed from one build record: a build ID, the hosted
+migration manifest and sources, and the function manifest, sources and runtime binding. The
+creation intent, the remote origin claim and the guarded migration all trust that build ID to name
+exactly one release, and the initializer refuses a record naming another build as
+`duplicate_request_mismatch`. So the ID cannot be a value a composer supplies.
+
+`createProvisioningRelease(input, sha256)` in `@essential-budget/core/hosted-provisioning-release`
+builds the record. It requires the hosted migration selection (every migration, in order), exactly
+one source per manifest file and one per catalog service, every migration source matching its
+manifest checksum, and every function source matching the runtime binding. It also requires the
+runtime fingerprint to be the one the sources were sealed with: each source must carry the
+fingerprint exactly once, and replacing it with the placeholder and sealing again through
+`createHostedFunctionRuntimeBuild` must give the same fingerprint. Without that check a binding
+could name a fingerprint no deployed function reports, and setup would stall after deployment.
+
+The build ID is the SHA-256 of a domain-separated canonical text: the PostgreSQL major, each
+migration's ID, scope, file and checksum in manifest order, the runtime fingerprint, and each
+function's service, slug, gateway JWT setting, checksum and byte count in catalog order. Every byte
+the initializer submits or uploads is bound through those checksums, and the deploy settings it
+submits come from the same catalog, so two records with any differing source, manifest field,
+fingerprint or deploy setting have different IDs. The record is frozen and stores its sources,
+function manifest and runtime binding in manifest and catalog order, so neither the ID nor the
+written bytes depend on input order. Any refusal is `invalid_input`.
+
+`requireProvisioningRelease(input, sha256)` is the only way a stored record is used. It parses the
+stored shape strictly, rebuilds the record from its own contents, and refuses it unless the build
+ID and the serialized migration manifest, function manifest and runtime binding are all identical
+to the rebuilt ones. A stored record therefore cannot carry a build ID, an extra field or a
+manifest other than the one its sources produce. This proves consistency, not origin: a file
+rebuilt as a whole loads under its own new build ID, so its authenticity has to come from how it is
+delivered, and a record naming the original build is then refused.
+
+The platform's `build:image-services` runs `scripts/build-provisioning-release.ts` after the Edge
+build, which first removes its output directory. It reads the sealed function sources and
+`function-runtime.json` from `packages/platform/edge/dist/` and the migrations through the same
+reader as the other database inputs, writes `provisioning-release.json.pending`, reads it back,
+verifies it with `requireProvisioningRelease`, and only then renames it into place. A refused
+release fails the build. The artifact hygiene check scans the same directory.
+
+Limits: a refusal reports only `invalid_input`, not which migration or function failed, so a
+build failure is diagnosed by rerunning the steps by hand. A record of a future format is refused
+like a corrupt one; telling them apart belongs with upgrades. Which client ships and loads the file
+depends on D600, since initialization needs a Management token the browser cannot use while D600 is
+open. Project creation must put this build ID into the intent, which 07.3 wires. See the
+[release evidence](../plans/migration/evidence/07.2-provisioning-release-packaging.md).
 
 ## Complete local function artifacts
 

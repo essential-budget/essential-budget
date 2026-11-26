@@ -3,17 +3,30 @@
 ## Current handoff (2026-11-26)
 
 Phase 07 continues on its dedicated branch `feature/phase-07-groups`, started from `main` at
-`59249190`. This is not Phase 07 completion. `bun run test:unit` passes all **5,804 units/359 files**.
+`59249190`. This is not Phase 07 completion. `bun run test:unit` passes all **5,837 units/360 files**.
 No successful full `bun run verify` result is recorded: the latest attempt (2026-11-25) was stopped
 in its browser stage with failures that are not yet attributed (D2056), and no browser stage has run
 since. Rerun that gate before release or completion claims.
 
-**Phase 07.2 and Phase 07 remain active.** Ordinary browser owner sign-in, guided recovery and typed
-remediation for refused initial migrations are implemented; the local unit, integration and
-migration PostgreSQL suites pass. D2030 remains enabled and failing: Chromium can redeliver a
-claimed upload after a connection reset. Keep the exact assertion enabled. Next, release packaging;
-D2056 attribution waits for a developer go-ahead for browser suites. Hosted acceptance, D600/D1833,
-D2030 and full R1/R33 remain unaccepted.
+**Phase 07.2 and Phase 07 remain active.** Ordinary browser owner sign-in, guided recovery, typed
+remediation for refused initial migrations and the release-owned build record are implemented; the
+local unit, integration and migration PostgreSQL suites pass. D2030 remains enabled and failing:
+Chromium can redeliver a claimed upload after a connection reset. Keep the exact assertion enabled.
+Next, D2056 attribution once the developer allows browser suites; otherwise scope upgrades between
+releases. Hosted acceptance, D600/D1833, D2030 and full R1/R33 remain unaccepted.
+
+The [release packaging](evidence/07.2-provisioning-release-packaging.md) gives the initializer a
+release-owned build record. `createProvisioningRelease` verifies every migration and function
+source and the seal of the runtime fingerprint, and derives the build ID from the content, including
+each function's deploy settings; `requireProvisioningRelease` loads a stored record only when it
+rebuilds to the same one. The platform's Edge build now writes and verifies
+`provisioning-release.json`. A load proves consistency, not origin; which client ships the file
+waits on D600, and creation's use of the ID belongs to 07.3. All **5,837 units/360 files**, **395
+pure sources at four-metric 100%** and **4,538 platform cases/252 files** pass, with three
+load-related timeouts that pass alone (D1914, D1971, D2059); 26 of 28 planted defects are detected.
+**`bun run verify` was not run for this slice and is not passing.** Inventory **2,461**; versions
+**0.0.153 / 0202 / 0188**, backup content 3 unchanged. D2056-D2059 are open; next unused D2060.
+**07.2 and Phase 07 remain active** for upgrades between releases and managed acceptance.
 
 The [migration remediation](evidence/07.2-provisioning-migration-remediation.md) adds a read-only
 diagnosis a guided screen calls after initialization refuses: `diagnoseMigrations` observes again

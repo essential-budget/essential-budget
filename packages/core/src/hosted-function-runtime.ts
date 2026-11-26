@@ -14,13 +14,14 @@ const digestSchema = z.string().regex(/^[a-f0-9]{64}$/);
 const sourcesSchema = z
   .record(hostedFunctionServiceSchema, z.string().min(1))
   .readonly();
-const bindingSchema = z
+export const hostedFunctionRuntimeBindingSchema = z
   .strictObject({
     format: z.literal(1),
     fingerprint: digestSchema,
     manifest: hostedFunctionManifestSchema,
   })
   .readonly();
+const bindingSchema = hostedFunctionRuntimeBindingSchema;
 export type HostedFunctionRuntimeBinding = z.infer<typeof bindingSchema>;
 export function hostedFunctionRuntimePath(serviceInput: unknown): string {
   const service = hostedFunctionServiceSchema.parse(serviceInput),

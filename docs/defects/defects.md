@@ -1,5 +1,16 @@
 # Open defects
 
+## D2059: Sankey combination unit case exceeds its five-second deadline under heavy load
+
+Found 2026-11-26 in the release packaging coverage stage. `sankey-chart.unit.test.ts`, case "keeps
+every level/detail combination finite with exact original path amounts", ends with `Test timed out
+in 5000ms` in two coverage runs, at load averages of about 50 to 70 while another project's browser
+suite ran on the same machine. The same file passes all 15 cases run alone, and a later coverage run
+passes all 5,837. No Sankey source changes in this slice. Load is observed context, not an
+established cause. Preserve `.local/provisioning-release-packaging/final/coverage.log` and
+`rerun-sankey.log`. Do not raise the deadline or shrink the combination set; measure the case's own
+duration first.
+
 ## D2058: Hosted validation workflow fails on main in every job
 
 Found 2026-11-25 while preparing the owner sign-in slice for review. The five most recent `Validate`
@@ -113,6 +124,12 @@ The unchanged full platform suite passes all 3,698 cases/221 files when run alon
 candidate open because a passing rerun does not establish the cause or prove cleanup under the
 original timing. The first failure is retained; no assertion, deadline or unrelated source changed.
 
+Recurred 2026-11-26 in the release packaging integration graph, at load averages of 40 to 50 from
+another project's browser run: the descriptor-page case timed out and the native-append control
+again observed one timer instead of zero. Both files pass alone (21 cases with
+`report-workbook.integration.test.ts`). Preserve
+`.local/provisioning-release-packaging/final/integration.log`. No source in these features changed.
+
 ## D1935: Combined artifact graph cannot load the web documentation plugin from desktop
 
 Found 2026-11-16 when the reset handler verification invokes `check:hygiene-artifacts`. Its desktop
@@ -137,6 +154,10 @@ observed context, not an established exclusive cause. Do not enlarge deadlines o
 
 The separate unchanged full platform graph passes all 3,253 cases/208 files. Original failures remain
 preserved and their exclusive cause is unconfirmed. Subsequent heavy graphs run sequentially.
+
+Recurred 2026-11-26 in the release packaging integration graph: the report-workbook consumed-loan
+cleanup case timed out, with D1971's personal export cases, under load from another project's
+browser run. It passes alone. Preserve `.local/provisioning-release-packaging/final/integration.log`.
 
 The 2026-11-16 recovery/PWA lifecycle run repeats three unchanged timeout failures (report workbook,
 personal descriptor recovery and large report archive) while full components and native browsers are

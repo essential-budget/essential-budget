@@ -1,5 +1,44 @@
 # Migration session checkpoint
 
+## 07.2 release packaging passes local suites; upgrade scope or D2056 next (2026-11-26)
+
+Based on `f968b7c4`, branch `feature/phase-07-groups`. The
+[release packaging evidence](evidence/07.2-provisioning-release-packaging.md) records the
+release-owned record `createProvisioningInitializer` is constructed from. `createProvisioningRelease`
+verifies every migration and function source, the seal of the runtime fingerprint, and derives the
+build ID from the content: migrations, fingerprint, and each function's checksum and deploy
+settings. `requireProvisioningRelease` loads a stored record only when it rebuilds to the same one.
+The platform's `build:image-services` now writes and verifies
+`packages/platform/edge/dist/provisioning-release.json`; the real output is release `5f5b3752…318dd`
+(202 migrations, 10 functions), stable across rebuilds. All **5,837 units/360 files**, 395 pure files
+at four-metric 100%, **4,538 platform cases/252 files** and **20 feasibility cases** pass; three
+platform cases and one coverage case timed out under another project's load and pass alone (D1914,
+D1971, new D2059). Format, lint, both type checks, source and unused checks pass. Inventory 2,461;
+versions 0.0.153 / 0202 / 0188, backup content 3 unchanged. Next unused D2060. 07.2 and Phase 07
+remain active. Continue and report phase starts/completions.
+
+**`bun run verify` was not run for this slice and is not passing.** No browser suite has run since
+the stopped attempt of 2026-11-25; by developer direction none runs on the shared machine without a
+new go-ahead. No SQL changed, so no PostgreSQL suite ran. D2056 is still unattributed.
+
+**Exact next action:** if the developer gives the go-ahead for browser suites on a quiet machine,
+attribute D2056 with the runs listed two sections below. Otherwise scope, in a new evidence file
+before building, the upgrade of an existing group between releases that 07.2 still requires: the
+instance version ledger, a fresh verified backup before existing data is migrated, and a durable
+owner upgrade lock or fencing. If that needs the desktop build, a Rust toolchain, hosted credentials
+or a browser suite, record exactly what here and stop. Managed acceptance needs hosted credentials.
+
+Twenty-eight guards were planted one at a time: 26 fail a case. A doubled fingerprint is also
+refused by resealing, and the build's read-back shows only when its write is wrong. An independent
+read-only review found no build-ID collision; its fixes (the seal check, deploy settings in the
+identity, canonical stored order, a pending file renamed after verification, a positive initializer
+path) and recorded limits are in the evidence.
+
+Use `.local/provisioning-release-packaging/`: `final/` stage logs, summaries and reruns,
+`mutations.log`, `mutations.json`, and the suite, rerun and planted-defect runners. No hosted
+credentials loaded. D600/D1833 and full R1/R33 remain pending; desktop/GCP deferred. Pushes, pull
+request changes and the merge remain developer-controlled, and the phase is not complete.
+
 ## 07.2 migration remediation passes local suites; release packaging next (2026-11-26)
 
 Based on `22a8a94d`, branch `feature/phase-07-groups`. The

@@ -551,6 +551,10 @@
     "./hosted-provisioning-migration-remediation": {
       "types": "./dist/hosted-provisioning-migration-remediation.d.ts",
       "default": "./dist/hosted-provisioning-migration-remediation.js"
+    },
+    "./hosted-provisioning-release": {
+      "types": "./dist/hosted-provisioning-release.d.ts",
+      "default": "./dist/hosted-provisioning-release.js"
     }
   },
   "scripts": {
