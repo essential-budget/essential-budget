@@ -17,6 +17,7 @@ The complete remote runtime reader and existing-project initialization compositi
 Deliberate owner composition and public sign-in handoff are verified locally.
 Ordinary browser owner sign-in with a fresh session-wide bootstrap generation is verified locally.
 Guided recovery (repeated verification from the current session and recovery steps) is verified locally.
+Typed remediation for refused initial migrations (a read-only diagnosis and one step) is verified locally.
 Managed activation acceptance, a supported browser Management path (D600) and D2030 remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
@@ -332,10 +333,85 @@ acceptance of that initializer, bound multi-statement bridge invocation and comp
 request size still require opt-in hosted evidence. Database-administrator authority can alter
 this metadata; public JSON is not an independent grant of that authority.
 
-Release artifact packaging, typed user-facing remediation for database refusals, later upgrade
-backup/fencing, complete function-set activation and mounted setup controls remain subsequent
-work. The creation claim remains immutable across later upgrades. See the
+Release artifact packaging, later upgrade backup/fencing, complete function-set activation and
+mounted setup controls remain subsequent work. Typed remediation for refused initial migrations is
+described in the next section. The creation claim remains immutable across later upgrades. See the
 [submission evidence](../plans/migration/evidence/07.2-provisioning-migration-submission.md).
+
+## Typed remediation for refused initial migrations
+
+Every refusal of the initial migration reaches the caller as one code, usually
+`capability_unavailable`, and the Management reply to a refused query is discarded unread. The
+shape of that reply has not been measured, so nothing here parses it. Instead a guided screen, after
+`initialize` refuses with anything other than `cancelled` or `denied`, calls
+`createProvisioningInitializer(...).diagnoseMigrations(record, credential, signal)`. It takes the
+same record and credential, refuses another build's record as `duplicate_request_mismatch`, and
+shares the initializer's one-operation guard: while an initialization runs it is refused as
+`retry_later`, and the reverse.
+
+The diagnosis is read only. It reads the current origin with the same check `apply` makes, then
+one fixed read-only probe: the catalog columns of the existing reader, whether the private bridge
+`eb_setup.apply_migrations(text,jsonb)` exists, and whether any table the migration guard checks
+holds a row. The guard and the probe select those tables from one shared text,
+`applicationDataTables` in `packages/core/src/database-migration-sql.ts`, so seeded currencies,
+extension-owned tables and other schemas are excluded by both. Only when both ledger tables exist
+does it read the ledger, through the existing fixed query, observing a local or missing
+installation row instead of refusing it. A malformed reply is `capability_unavailable`, as for every
+other read.
+
+The pure `provisioningMigrationRemediation` in `@essential-budget/core/hosted-provisioning-migration-remediation`
+names the first cause in the order the coordinator meets it, and the one step to offer:
+
+| Reason                    | Step                     | Meaning                                                                            |
+| ------------------------- | ------------------------ | ---------------------------------------------------------------------------------- |
+| `database-too-old`        | `choose-another-project` | The project's PostgreSQL major is older than this release supports                 |
+| `database-too-new`        | `update-app`             | The major is newer; only a later release could support it                          |
+| `incomplete-installation` | `unavailable`            | One ledger table, or a missing or duplicated installation row                      |
+| `wrong-installation`      | `choose-another-project` | The database was installed for local mode                                          |
+| `changed-history`         | `unavailable`            | The applied ledger is modified, reordered, gapped or foreign                       |
+| `newer-history`           | `update-app`             | This build's ledger followed by later ascending entries, as a later release leaves |
+| `current`                 | `continue`               | Nothing is pending; neither the bridge nor existing rows matter                    |
+| `setup-bridge-missing`    | `unavailable`            | The project was claimed without the private bridge                                 |
+| `existing-data`           | `choose-another-project` | Migrations are pending and an application table already holds a row                |
+| `hidden-data`             | `choose-another-project` | No row is visible, but row security may hide rows from the diagnosing role         |
+| `pending`                 | `retry`                  | Migrations are pending and nothing observed would refuse them                      |
+
+`continue` says only that the migrations need nothing; a refusal from a later initialization step
+(functions, settings, Vault, runtime) keeps its own code and is not explained by this diagnosis.
+No step deletes, empties, repairs or reinitializes a project. `choose-another-project` means the
+project is intact but cannot be set up by this path; `unavailable` means its setup state was changed
+by something other than this app. A changed origin is not a reason: the diagnosis refuses it as
+`duplicate_request_mismatch`, exactly as `apply` does.
+
+**Two roles.** The service runs a `read_only` query as its managed read-only role, while the
+guard runs inside the submission as the role that writes. The two may see different rows of a
+table with row security. So the probe also reports `rows_hidden`: some guarded table has row
+security enabled, the probing role neither bypasses it nor is a superuser, and the table is either
+owned by another role or forces row security. Then no visible row is not taken to mean no data, and
+the reason is `hidden-data`, not `pending`. This check reads the role's actual attributes at run
+time; which attributes the managed read-only role has is not measured. A table whose rows the
+probing role cannot read at all makes the probe fail, and the diagnosis is then
+`capability_unavailable`.
+
+A ledger ID is any text in the table, so a ledger entry whose ID no release uses is named
+`changed-history`, not refused as a malformed reply.
+
+`pending` also covers what leaves no trace to observe: a lock or statement timeout, a lost reply,
+a concurrent submission, a refused request and a migration statement that failed and rolled back.
+A release defect in a migration therefore looks like `pending`, and a screen bounds how often it
+offers the retry. An unknown entry appended after this build's complete ledger is indistinguishable
+from a later release and is reported as `newer-history`. Applied-ledger comparison is one function,
+`compareMigrationLedger`, shared with the existing reconciliation, whose behavior is unchanged. The
+guard text and the generated root transactions are byte-identical to the previous release.
+
+Limits: current managed-service acceptance of the probe (`query_to_xml`, `to_regprocedure` and the
+catalog reads under the read-only role) is unmeasured, like every other Management query here. The
+probe sets no lock timeout, so a submission holding table locks from another device makes it wait
+until the statement or request timeout, which ends as `retry_later`. `existing-data` is also named
+for a partly applied ledger with rows; on this initial-setup path a partial ledger cannot arise,
+because the origin binds one build and each submission is all or nothing, and later upgrades will
+need their own backed-up remediation. See the
+[remediation evidence](../plans/migration/evidence/07.2-provisioning-migration-remediation.md).
 
 ## Complete local function artifacts
 

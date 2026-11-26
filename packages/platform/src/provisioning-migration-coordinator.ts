@@ -1,4 +1,5 @@
 import { DomainError } from "@essential-budget/core/primitives";
+import { provisioningMigrationRemediation } from "@essential-budget/core/hosted-provisioning-migration-remediation";
 import {
   provisioningMigrationOrigin,
   provisioningOriginTarget,
@@ -6,6 +7,11 @@ import {
 import { createProvisioningManagementHttp } from "./provisioning-management-http.js";
 import { createProvisioningOriginCoordinator } from "./provisioning-origin-coordinator.js";
 import { createProvisioningMigrationReader } from "./provisioning-migration-reader.js";
+import {
+  provisioningMigrationObservedLedger,
+  provisioningMigrationProbe,
+  provisioningMigrationRead,
+} from "./provisioning-migration-policy.js";
 import {
   createProvisioningMigrationSubmission,
   requireProvisioningMigrationCommit,
@@ -72,6 +78,49 @@ export function createProvisioningMigrationCoordinator(
         if (committed.status !== "current")
           throw new DomainError("retry_later");
         return committed;
+      });
+    },
+    /**
+     * Read-only: observes again what the submission's guards check and names the one cause and
+     * step a guided screen offers. The refused submission's reply is never read for this.
+     */
+    diagnose(recordInput: unknown, credential: unknown, caller: AbortSignal) {
+      const record = provisioningOriginTarget(recordInput),
+        signal = AbortSignal.any([caller, lifetime]),
+        projectReference = record.project.reference;
+      return http.perform(credential, signal, async (captured, owned) => {
+        const [origin, probe] = await Promise.all([
+          origins.read(record, captured, owned),
+          http.send(
+            provisioningMigrationRead(
+              { projectReference, operation: "probe" },
+              captured,
+            ),
+            owned,
+            201,
+          ),
+        ]);
+        owned.throwIfAborted();
+        provisioningMigrationOrigin(origin, record, buildId);
+        const observed = provisioningMigrationProbe(probe),
+          ledger =
+            observed.installationExists && observed.ledgerExists
+              ? provisioningMigrationObservedLedger(
+                  await http.send(
+                    provisioningMigrationRead(
+                      { projectReference, operation: "ledger" },
+                      captured,
+                    ),
+                    owned,
+                    201,
+                  ),
+                )
+              : null;
+        owned.throwIfAborted();
+        return provisioningMigrationRemediation(build.manifest, {
+          ...observed,
+          ledger,
+        });
       });
     },
   });

@@ -1,5 +1,13 @@
 # Website and PWA execution track
 
+The [migration remediation](evidence/07.2-provisioning-migration-remediation.md) adds a read-only
+diagnosis for refused initial migrations: `diagnoseMigrations` observes the state the guards check
+and a pure function names one cause and one non-destructive step for a guided screen. All **5,804
+units/359 files**, **394 pure sources at four-metric 100%**, **4,537 platform cases/252 files** and
+**46 PostgreSQL cases** pass. **`bun run verify` was not run and is not passing**; D2056 is
+unattributed. Inventory **2,458**; next unused D2059. **07.2 and Phase 07 remain active**; release
+packaging is next.
+
 The [guided owner recovery](evidence/07.2-provisioning-owner-recovery.md) now repeats the owner
 verification after a reload or return: `verifyProvisionedOwner` uses the Auth session already
 present, starts a new session-wide bootstrap generation and never reads a stored outcome. A pure

@@ -1,5 +1,13 @@
 # Engineering inventory
 
+Migration remediation adds one pure diagnosis module and its unit suite, a shared ledger comparison
+and guard table fragment in existing core modules, a read-only probe, two platform methods and one
+PostgreSQL suite. Inventory **2,458**; **394 pure sources** meet per-file four-metric 100% across
+**5,804 units/359 files**. All **4,537 platform cases/252 files** pass. The full gate was not run and
+is not passing; see the
+[migration remediation evidence](../plans/migration/evidence/07.2-provisioning-migration-remediation.md).
+No new dependency, SQL migration, UI/version, Edge function or coverage exclusion.
+
 Guided owner recovery adds one pure recovery-step mapping to the existing handoff contract, one
 verification operation to the existing owner effect module and one session method; it adds no source
 file. Inventory **2,455** is unchanged; **393 pure sources** meet per-file four-metric 100%

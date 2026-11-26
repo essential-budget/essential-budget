@@ -106,6 +106,7 @@ export function initializerFixture(configuration: unknown = {}) {
     loggingSafe: true,
     applyPublication: true,
     failRead: false,
+    applicationData: false,
     onResponse,
     onStore,
     nonceOverride: undefined as string | undefined,
@@ -268,6 +269,18 @@ export function initializerFixture(configuration: unknown = {}) {
             event = "migration-write";
           }
           data = [{ committed: true }];
+        } else if (body.query.includes("bridge_exists")) {
+          event = "probe";
+          data = [
+            {
+              postgres_major: 17,
+              installation_exists: state.initialized,
+              ledger_exists: state.initialized,
+              bridge_exists: true,
+              application_data: state.applicationData,
+              rows_hidden: false,
+            },
+          ];
         } else if (body.query.includes("installation_exists")) {
           event = "catalog";
           data = [

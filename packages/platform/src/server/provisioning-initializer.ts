@@ -289,6 +289,31 @@ export function createProvisioningInitializer(
       if (parent.aborted) throw new DomainError("cancelled");
       return result;
     },
+    /**
+     * After `initialize` refuses, names why the initial migration cannot proceed and the one step
+     * to offer. Read only, and refused while an initialization holds the one-operation guard.
+     */
+    async diagnoseMigrations(
+      recordInput: unknown,
+      credentialInput: unknown,
+      caller: AbortSignal,
+    ) {
+      const record = provisioningOriginTarget(recordInput),
+        credential = provisioningManagementCredential(credentialInput),
+        parent = AbortSignal.any([caller, owner]);
+      if (record.intent.buildId !== buildId)
+        throw new DomainError("duplicate_request_mismatch");
+      if (parent.aborted) throw new DomainError("cancelled");
+      if (busy) throw new DomainError("retry_later");
+      busy = true;
+      try {
+        const result = await migrations.diagnose(record, credential, parent);
+        if (parent.aborted) throw new DomainError("cancelled");
+        return result;
+      } finally {
+        busy = false;
+      }
+    },
   });
 }
 export type ProvisioningInitializer = ReturnType<

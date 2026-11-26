@@ -547,6 +547,10 @@
     "./hosted-provisioning-owner-handoff": {
       "types": "./dist/hosted-provisioning-owner-handoff.d.ts",
       "default": "./dist/hosted-provisioning-owner-handoff.js"
+    },
+    "./hosted-provisioning-migration-remediation": {
+      "types": "./dist/hosted-provisioning-migration-remediation.d.ts",
+      "default": "./dist/hosted-provisioning-migration-remediation.js"
     }
   },
   "scripts": {

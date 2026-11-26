@@ -1,5 +1,40 @@
 # Migration session checkpoint
 
+## 07.2 migration remediation passes local suites; release packaging next (2026-11-26)
+
+Based on `22a8a94d`, branch `feature/phase-07-groups`. The
+[migration remediation evidence](evidence/07.2-provisioning-migration-remediation.md) records
+`diagnoseMigrations`: after initialization refuses, it observes again, read only, what the initial
+migration's preflight and guards check, and the pure `provisioningMigrationRemediation` names one
+cause and one step. The refused reply is never parsed: its shape is unmeasured. The guard and the
+probe share one table selection; both root transactions are byte-identical. Row security that may
+hide rows from the read-only role is `hidden-data`. All **5,804 units/359 files**, 394 pure files at
+four-metric 100%, **4,537 platform cases/252 files**, **20 feasibility cases** and **46 PostgreSQL
+cases** in five migration suites pass. Format, lint, both type checks, source and unused checks pass.
+Inventory 2,458; versions 0.0.153 / 0202 / 0188, backup content 3 unchanged. Next unused D2059. 07.2
+and Phase 07 remain active. Continue and report phase starts/completions.
+
+**`bun run verify` was not run for this slice and is not passing.** No browser suite has run since
+the stopped attempt of 2026-11-25; by developer direction none runs on the shared machine without a
+new go-ahead. Only five suites of `check:database` ran. D2056 is still unattributed.
+
+**Exact next action:** release packaging, as the 07.2 evidence files use the term: the release-owned
+build input (build ID, migration manifest and sources, function artifacts and runtime binding) that
+`createProvisioningInitializer` is constructed from, which today only tests supply. Write its scope in
+a new evidence file before building. If it needs the desktop build, a Rust toolchain, hosted
+credentials or a browser suite, record exactly what in this checkpoint and stop there. D2056
+attribution (the runs listed in the next section) still waits for a developer go-ahead.
+
+Forty guards were planted one at a time: 37 fail a case. Three cancellation and lifetime checks sit
+behind the shared HTTP boundary, which already refuses the same thing. An independent read-only
+review found no data-loss or wrong-order path; its three fixes and three recorded limits are in the
+evidence. The machine rebooted mid-slice; Docker was restarted and the database suites rerun.
+
+Use `.local/provisioning-migration-remediation/`: `final/` stage logs and summary, `mutations.log`,
+`mutations-review.log`, the suite and planted-defect runners, and the transaction hash records. No
+hosted credentials loaded. D600/D1833 and full R1/R33 remain pending; desktop/GCP deferred. Pushes,
+pull request changes and the merge remain developer-controlled, and the phase is not complete.
+
 ## 07.2 guided owner recovery passes local suites; gate not run (2026-11-26)
 
 Based on `b2eaefda`, branch `feature/phase-07-groups`. The

@@ -25,6 +25,11 @@ function fixture() {
     commit: true,
     onRead: () => {},
     onWrite: () => {},
+    bridge: true,
+    data: false,
+    mode: "hosted",
+    probe: undefined as unknown,
+    probeStatus: 201,
   };
   const effects = {
     async fetch(url: string, init: RequestInit & { cache: "no-store" }) {
@@ -41,7 +46,18 @@ function fixture() {
         if (state.loseReply) throw new Error("private upstream body");
         data = state.acknowledgment;
       } else if (init.method === "GET") data = state.project;
-      else if (body.query.includes("FROM eb_setup.origin")) {
+      else if (body.query.includes("bridge_exists")) {
+        data = state.probe ?? [
+          {
+            postgres_major: 17,
+            installation_exists: state.initialized,
+            ledger_exists: state.initialized,
+            bridge_exists: state.bridge,
+            application_data: state.data,
+            rows_hidden: false,
+          },
+        ];
+      } else if (body.query.includes("FROM eb_setup.origin")) {
         const value = state.origin as typeof origin;
         data = [
           {
@@ -65,7 +81,7 @@ function fixture() {
           {
             ledger: {
               postgresMajor: 17,
-              installation: [{ singleton: true, mode: "hosted" }],
+              installation: [{ singleton: true, mode: state.mode }],
               migrations: build.manifest.migrations
                 .slice(0, state.applied)
                 .map((m, index) => ({
@@ -80,7 +96,13 @@ function fixture() {
       }
       if (!write) state.onRead();
       const response = Response.json(data, {
-        status: write ? state.writeStatus : init.method === "GET" ? 200 : 201,
+        status: write
+          ? state.writeStatus
+          : init.method === "GET"
+            ? 200
+            : body.query.includes("bridge_exists")
+              ? state.probeStatus
+              : 201,
       });
       Object.defineProperty(response, "url", { value: url });
       return response;
@@ -246,3 +268,141 @@ it("treats cancellation during dispatch as uncertain and recovers a committed or
   );
   expect(f.writes()).toHaveLength(1);
 });
+
+const kind = (call: { init: RequestInit }) => {
+  if (call.init.method === "GET") return "project";
+  const query = String(JSON.parse(String(call.init.body)).query);
+  if (query.includes("bridge_exists")) return "probe";
+  if (query.includes("FROM eb_setup.origin")) return "origin";
+  return query.includes("FROM eb_private.schema_migrations")
+    ? "ledger"
+    : "other";
+};
+it("diagnoses through read-only requests, reading the ledger only after the probe finds one", async () => {
+  const f = fixture(),
+    token = { ...credential },
+    input = structuredClone(record);
+  const operation = f.coordinator.diagnose(input, token, signal());
+  input.intent.groupName = "Changed after dispatch";
+  token.managementToken = "Changed";
+  expect(await operation).toEqual({ reason: "pending", step: "retry" });
+  expect(f.calls.map(kind).sort()).toEqual(["origin", "probe", "project"]);
+  f.state.initialized = true;
+  f.state.applied = 1;
+  expect(await f.coordinator.diagnose(record, credential, signal())).toEqual({
+    reason: "pending",
+    step: "retry",
+  });
+  expect(f.calls.slice(3).map(kind).at(-1)).toBe("ledger");
+  for (const call of f.calls) {
+    if (call.init.method !== "GET")
+      expect(JSON.parse(String(call.init.body))).toMatchObject({
+        read_only: true,
+      });
+    expect(call.init.headers).toMatchObject({
+      Authorization: "Bearer " + credential.managementToken,
+    });
+    expect(call.init.signal!.aborted).toBe(true);
+    expect(call.init.redirect).toBe("error");
+  }
+  expect(f.writes()).toHaveLength(0);
+});
+it("names the cause the submission would meet without submitting", async () => {
+  const f = fixture();
+  f.state.data = true;
+  expect(await f.coordinator.diagnose(record, credential, signal())).toEqual({
+    reason: "existing-data",
+    step: "choose-another-project",
+  });
+  f.state.bridge = false;
+  expect(
+    (await f.coordinator.diagnose(record, credential, signal())).reason,
+  ).toBe("setup-bridge-missing");
+  f.state.initialized = true;
+  f.state.applied = 2;
+  expect(await f.coordinator.diagnose(record, credential, signal())).toEqual({
+    reason: "current",
+    step: "continue",
+  });
+  f.state.checksum = "b".repeat(64);
+  expect(
+    (await f.coordinator.diagnose(record, credential, signal())).reason,
+  ).toBe("changed-history");
+  f.state.checksum = undefined;
+  f.state.mode = "local";
+  expect(
+    (await f.coordinator.diagnose(record, credential, signal())).reason,
+  ).toBe("wrong-installation");
+  expect(f.writes()).toHaveLength(0);
+});
+it("refuses a changed origin or another release build exactly as submission does", async () => {
+  const f = fixture();
+  f.state.origin = { ...origin, intent: null, project: null };
+  await expect(
+    f.coordinator.diagnose(record, credential, signal()),
+  ).rejects.toThrow("duplicate_request_mismatch");
+  f.state.origin = origin;
+  const other = create(
+    { ...f.build, buildId: "b".repeat(64) },
+    {},
+    f.effects,
+    f.lifetime.signal,
+  );
+  await expect(other.diagnose(record, credential, signal())).rejects.toThrow(
+    "duplicate_request_mismatch",
+  );
+  expect(f.calls.map(kind)).not.toContain("ledger");
+});
+it.each([
+  [[], "capability_unavailable"],
+  [
+    [{ postgres_major: 17, installation_exists: false, ledger_exists: false }],
+    "capability_unavailable",
+  ],
+] as const)(
+  "refuses a malformed probe rather than guessing a cause %#",
+  async (probe, code) => {
+    const f = fixture();
+    f.state.probe = probe;
+    await expect(
+      f.coordinator.diagnose(record, credential, signal()),
+    ).rejects.toThrow(code);
+  },
+);
+it("refuses a ledger reply that does not match a present ledger", async () => {
+  const f = fixture();
+  f.state.initialized = true;
+  f.state.applied = 1;
+  f.state.checksum = "not a checksum";
+  await expect(
+    f.coordinator.diagnose(record, credential, signal()),
+  ).rejects.toThrow("capability_unavailable");
+});
+it.each([
+  [401, "denied"],
+  [404, "not_found"],
+  [429, "retry_later"],
+  [500, "retry_later"],
+  [400, "capability_unavailable"],
+] as const)("reports a refused probe (HTTP %s) as %s", async (status, code) => {
+  const f = fixture();
+  f.state.probeStatus = status;
+  await expect(
+    f.coordinator.diagnose(record, credential, signal()),
+  ).rejects.toThrow(code);
+});
+it.each(["caller", "lifetime"] as const)(
+  "retires %s cancellation during the diagnosis without reading on",
+  async (scope) => {
+    const f = fixture(),
+      caller = new AbortController();
+    f.state.initialized = true;
+    f.state.applied = 1;
+    f.state.onRead = () => (scope === "caller" ? caller : f.lifetime).abort();
+    await expect(
+      f.coordinator.diagnose(record, credential, caller.signal),
+    ).rejects.toThrow("cancelled");
+    expect(f.calls.map(kind)).not.toContain("ledger");
+    expect(f.writes()).toHaveLength(0);
+  },
+);

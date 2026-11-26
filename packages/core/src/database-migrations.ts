@@ -39,24 +39,52 @@ export function selectMigrations(
   return selected;
 }
 
+export const migrationLedgerEntrySchema = z.strictObject({
+  id: migrationSchema.shape.id,
+  ordinal: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
+  scope: migrationSchema.shape.scope,
+  checksum: migrationSchema.shape.sha256,
+});
+export const migrationLedgerEntriesSchema = z
+  .array(migrationLedgerEntrySchema.readonly())
+  .readonly();
+export type MigrationLedgerEntries = z.infer<
+  typeof migrationLedgerEntriesSchema
+>;
 const ledgerSchema = z
   .strictObject({
     postgresMajor: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
     mode: migrationTargetSchema,
-    migrations: z
-      .array(
-        z
-          .strictObject({
-            id: migrationSchema.shape.id,
-            ordinal: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
-            scope: migrationSchema.shape.scope,
-            checksum: migrationSchema.shape.sha256,
-          })
-          .readonly(),
-      )
-      .readonly(),
+    migrations: migrationLedgerEntriesSchema,
   })
   .readonly();
+
+/**
+ * How an applied ledger relates to a build's selection. `prefix` is the only relation this build
+ * may continue from. `newer` is this build's complete selection followed by contiguous later
+ * entries, the shape a later release leaves; this build cannot verify those entries. Anything else
+ * is `changed`: a modified, reordered, gapped or foreign history.
+ */
+export function compareMigrationLedger(
+  selected: readonly Migration[],
+  applied: MigrationLedgerEntries,
+): "prefix" | "newer" | "changed" {
+  let previous = "";
+  for (const [index, entry] of applied.entries()) {
+    const expected = selected[index];
+    if (
+      entry.ordinal !== index + 1 ||
+      entry.id <= previous ||
+      (expected !== undefined &&
+        (entry.id !== expected.id ||
+          entry.scope !== expected.scope ||
+          entry.checksum !== expected.sha256))
+    )
+      return "changed";
+    previous = entry.id;
+  }
+  return applied.length > selected.length ? "newer" : "prefix";
+}
 
 /** Read-only reconciliation is an observation. The write transaction must recheck history and backup requirements. */
 export function reconcileMigrationLedger(
@@ -70,20 +98,10 @@ export function reconcileMigrationLedger(
   if (
     !ledger.success ||
     ledger.data.postgresMajor !== manifest.postgresMajor ||
-    ledger.data.mode !== target
+    ledger.data.mode !== target ||
+    compareMigrationLedger(selected, ledger.data.migrations) !== "prefix"
   )
     throw new DomainError("capability_unavailable");
-  for (const [index, applied] of ledger.data.migrations.entries()) {
-    const expected = selected[index];
-    if (
-      !expected ||
-      applied.ordinal !== index + 1 ||
-      applied.id !== expected.id ||
-      applied.scope !== expected.scope ||
-      applied.checksum !== expected.sha256
-    )
-      throw new DomainError("capability_unavailable");
-  }
   const pending = Object.freeze(
     selected
       .slice(ledger.data.migrations.length)

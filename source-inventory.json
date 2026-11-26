@@ -9369,7 +9369,7 @@
   },
   "packages/core/src/database-migrations.ts": {
     "kind": "pure",
-    "reason": "Shared build-owned migration identity, selection and exact remote ledger reconciliation."
+    "reason": "Shared build-owned migration identity, selection, applied-ledger comparison and exact remote ledger reconciliation."
   },
   "packages/core/tests/database-migrations.unit.test.ts": {
     "kind": "test",
@@ -9818,5 +9818,17 @@
   "packages/platform/tests/browser-session-provisioning-owner.integration.test.ts": {
     "kind": "test",
     "reason": "Actual browser-session owner sign-in with fresh generation, stale selection, sign-out, concurrent operation and cleanup controls."
+  },
+  "packages/core/src/hosted-provisioning-migration-remediation.ts": {
+    "kind": "pure",
+    "reason": "Names the first observed cause that would refuse an initial migration and the one guided step to offer, never a destructive one."
+  },
+  "packages/core/tests/hosted-provisioning-migration-remediation.unit.test.ts": {
+    "kind": "test",
+    "reason": "Every remediation reason and step, cause precedence, current groups with data and malformed observation controls."
+  },
+  "scripts/tests/provisioning-migration-diagnosis.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL pairing of each initial migration refusal with the read-only diagnosis that names its cause."
   }
 }

@@ -3,17 +3,31 @@
 ## Current handoff (2026-11-26)
 
 Phase 07 continues on its dedicated branch `feature/phase-07-groups`, started from `main` at
-`59249190`. This is not Phase 07 completion. `bun run test:unit` passes all **5,748 units/358 files**.
+`59249190`. This is not Phase 07 completion. `bun run test:unit` passes all **5,804 units/359 files**.
 No successful full `bun run verify` result is recorded: the latest attempt (2026-11-25) was stopped
 in its browser stage with failures that are not yet attributed (D2056), and no browser stage has run
 since. Rerun that gate before release or completion claims.
 
-**Phase 07.2 and Phase 07 remain active.** Ordinary browser owner sign-in and guided recovery
-(repeated verification from the current session, with distinct recovery steps) are implemented;
-the local unit and integration suites pass. D2030 remains enabled and failing: Chromium can
-redeliver a claimed upload after a connection reset. Keep the exact assertion enabled. Next,
-attribute D2056 on untouched `main`, then continue release packaging, SQL-refusal remediation and
-remaining acceptance. Hosted acceptance, D600/D1833, D2030 and full R1/R33 remain unaccepted.
+**Phase 07.2 and Phase 07 remain active.** Ordinary browser owner sign-in, guided recovery and typed
+remediation for refused initial migrations are implemented; the local unit, integration and
+migration PostgreSQL suites pass. D2030 remains enabled and failing: Chromium can redeliver a
+claimed upload after a connection reset. Keep the exact assertion enabled. Next, release packaging;
+D2056 attribution waits for a developer go-ahead for browser suites. Hosted acceptance, D600/D1833,
+D2030 and full R1/R33 remain unaccepted.
+
+The [migration remediation](evidence/07.2-provisioning-migration-remediation.md) adds a read-only
+diagnosis a guided screen calls after initialization refuses: `diagnoseMigrations` observes again
+what the initial migration's guards check, through one fixed read-only probe, and a pure function
+names one cause and one step (`continue`, `retry`, `update-app`, `choose-another-project`,
+`unavailable`). No step deletes or repairs a project, and the refused reply is still never read.
+The guard and the probe share one table selection, and both root transactions are byte-identical.
+Row security that may hide rows from the service's read-only role is reported as `hidden-data`,
+not as a retry. All **5,804 units/359 files**, **394 pure sources at four-metric 100%**, **4,537
+platform cases/252 files** and **46 PostgreSQL cases** in the five migration suites pass; 37 of 40
+planted defects are detected. **`bun run verify` was not run for this slice and is not passing.**
+Inventory **2,458**; versions **0.0.153 / 0202 / 0188**, backup content 3 unchanged. D2056-D2058 are
+open; next unused D2059. **07.2 and Phase 07 remain active** for release packaging and managed
+acceptance.
 
 The [guided owner recovery](evidence/07.2-provisioning-owner-recovery.md) now repeats the owner
 verification after a reload or return: `verifyProvisionedOwner` uses the Auth session already

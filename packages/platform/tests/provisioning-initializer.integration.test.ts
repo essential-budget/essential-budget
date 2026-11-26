@@ -403,3 +403,115 @@ it.each(["claim", "receipt"] as const)(
     expect(f.state.prepared).toBe(1);
   },
 );
+
+const writeEvents = (events: string[]) =>
+  events.filter((event) => event.endsWith("-write") || event === "publish");
+it("diagnoses the initial migration through the composed coordinator with reads only", async () => {
+  const f = fixture();
+  f.state.claimed = true;
+  expect(
+    await f.initialize.diagnoseMigrations(record, credential, signal()),
+  ).toEqual({ reason: "pending", step: "retry" });
+  f.state.applicationData = true;
+  expect(
+    await f.initialize.diagnoseMigrations(record, credential, signal()),
+  ).toEqual({ reason: "existing-data", step: "choose-another-project" });
+  expect(writeEvents(f.events)).toEqual([]);
+  expect(f.events).not.toContain("ledger");
+  f.state.applicationData = false;
+  await f.run();
+  const before = f.events.length;
+  expect(
+    await f.initialize.diagnoseMigrations(record, credential, signal()),
+  ).toEqual({ reason: "current", step: "continue" });
+  expect(f.events.slice(before)).toContain("ledger");
+  expect(writeEvents(f.events.slice(before))).toEqual([]);
+  expect(f.calls.every((call) => call.init.signal!.aborted)).toBe(true);
+});
+it.each([
+  [
+    { ...record, intent: { ...record.intent, buildId: "b".repeat(64) } },
+    credential,
+    "duplicate_request_mismatch",
+  ],
+  [{ ...record, format: 2 }, credential, "invalid_input"],
+  [record, { managementToken: "not-a-management-token" }, "invalid_input"],
+] as const)(
+  "refuses another build's record or malformed input before any request %#",
+  async (input, token, code) => {
+    const f = fixture();
+    await expect(
+      f.initialize.diagnoseMigrations(input, token, signal()),
+    ).rejects.toThrow(code);
+    expect(f.calls).toHaveLength(0);
+  },
+);
+it("shares the one-operation guard with initialization in both directions and releases it", async () => {
+  const f = fixture();
+  f.state.claimed = true;
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => (release = resolve));
+  f.state.onResponse = async (event) => {
+    if (event === "probe") await held;
+  };
+  const diagnosis = f.initialize.diagnoseMigrations(
+    record,
+    credential,
+    signal(),
+  );
+  await expect(f.run()).rejects.toThrow(/^retry_later$/);
+  release();
+  expect((await diagnosis).step).toBe("retry");
+  let resume!: () => void;
+  const paused = new Promise<void>((resolve) => (resume = resolve));
+  f.state.onResponse = async (event) => {
+    if (event === "origin-read") await paused;
+  };
+  const initialization = f.run();
+  await expect(
+    f.initialize.diagnoseMigrations(record, credential, signal()),
+  ).rejects.toThrow(/^retry_later$/);
+  resume();
+  f.state.onResponse = async () => {};
+  expect((await initialization).functions).toHaveLength(10);
+  f.state.onResponse = async (event) => {
+    if (event === "probe") throw new Error("private upstream outcome");
+  };
+  await expect(
+    f.initialize.diagnoseMigrations(record, credential, signal()),
+  ).rejects.toThrow(/^retry_later$/);
+  f.state.onResponse = async () => {};
+  expect(
+    (await f.initialize.diagnoseMigrations(record, credential, signal())).step,
+  ).toBe("continue");
+});
+it.each(["before", "during"] as const)(
+  "ends a diagnosis cancelled %s its reads",
+  async (when) => {
+    const f = fixture(),
+      caller = new AbortController();
+    f.state.claimed = true;
+    if (when === "before") caller.abort();
+    else
+      f.state.onResponse = async (event) => {
+        if (event === "probe") caller.abort();
+      };
+    await expect(
+      f.initialize.diagnoseMigrations(record, credential, caller.signal),
+    ).rejects.toThrow("cancelled");
+    if (when === "before") expect(f.calls).toHaveLength(0);
+    expect(writeEvents(f.events)).toEqual([]);
+    expect(
+      (await f.initialize.diagnoseMigrations(record, credential, signal()))
+        .step,
+    ).toBe("retry");
+  },
+);
+it("ends a diagnosis when the initializer's owner ends", async () => {
+  const f = fixture();
+  f.owner.abort();
+  await expect(
+    f.initialize.diagnoseMigrations(record, credential, signal()),
+  ).rejects.toThrow("cancelled");
+  expect(f.calls).toHaveLength(0);
+});
