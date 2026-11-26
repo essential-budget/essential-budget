@@ -1,5 +1,36 @@
 # Migration session checkpoint
 
+## D2056 history failure reproduces on main; upgrade scope next (2026-11-26)
+
+Based on `0ac96f38`, branch `feature/phase-07-groups`. By developer go-ahead in this session, the
+[D2056 attribution](evidence/07.2-d2056-attribution.md) ran `accounts.spec.ts:413`,
+`planner.spec.ts:990`, `history.spec.ts:338` and `occurrences.spec.ts:349` (both languages) on
+untouched `main` at `59249190` and on this branch, each under `TZ=UTC` and local time, Chromium
+only, at load 6 to 12. The one grid failure that reproduced, history, fails once in four runs on
+each tree with the original signature, so this branch is not needed to cause it. The planner and
+occurrences cases pass 16 of 16; their original failures remain unattributed. The accounts case
+fails in all four runs from a strict-mode locator violation (two `Synthetic original` buttons),
+split out as D2060. No source, test, fixture or deadline changed. D2056 stays open for the history
+failure and the unreproduced grids. Next unused D2061. 07.2 and Phase 07 remain active. Continue and report
+phase starts/completions.
+
+**`bun run verify` was not run for this slice and is not passing.** No WebKit run; the full
+`check:pwa` stage was not rerun. Further browser runs still need the developer's go-ahead in that
+session.
+
+**Exact next action:** scope, in a new evidence file before building, the upgrade of an existing
+group between releases that 07.2 still requires: the instance version ledger, a fresh verified
+backup before existing data is migrated, and a durable owner upgrade lock or fencing. If that needs
+the desktop build, a Rust toolchain, hosted credentials or a browser suite, record exactly what here
+and stop. Test-only follow-ups, each needing a browser go-ahead: trace the history grid's first
+render in a failing run (D2056), and confirm the second budget button before scoping the accounts
+locator (D2060). Managed acceptance needs hosted credentials.
+
+Use `.local/d2056-attribution/`: `run.sh`, per-run `run.log`, `report.json`, load and start stamps,
+retained failure traces, and each tree's head and status. No hosted credentials loaded. D600/D1833
+and full R1/R33 remain pending; desktop/GCP deferred. Pushes, pull request changes and the merge
+remain developer-controlled, and the phase is not complete.
+
 ## 07.2 release packaging passes local suites; upgrade scope or D2056 next (2026-11-26)
 
 Based on `f968b7c4`, branch `feature/phase-07-groups`. The

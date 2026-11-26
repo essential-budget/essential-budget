@@ -5,15 +5,23 @@
 Phase 07 continues on its dedicated branch `feature/phase-07-groups`, started from `main` at
 `59249190`. This is not Phase 07 completion. `bun run test:unit` passes all **5,837 units/360 files**.
 No successful full `bun run verify` result is recorded: the latest attempt (2026-11-25) was stopped
-in its browser stage with failures that are not yet attributed (D2056), and no browser stage has run
-since. Rerun that gate before release or completion claims.
+in its browser stage (D2056); of its failing cases, history and accounts also fail on `main` and
+planner and occurrences did not reproduce (D2056, D2060). Rerun that gate before release or completion claims.
 
 **Phase 07.2 and Phase 07 remain active.** Ordinary browser owner sign-in, guided recovery, typed
 remediation for refused initial migrations and the release-owned build record are implemented; the
 local unit, integration and migration PostgreSQL suites pass. D2030 remains enabled and failing:
 Chromium can redeliver a claimed upload after a connection reset. Keep the exact assertion enabled.
-Next, D2056 attribution once the developer allows browser suites; otherwise scope upgrades between
-releases. Hosted acceptance, D600/D1833, D2030 and full R1/R33 remain unaccepted.
+Next, scope upgrades between releases in a new evidence file before building; the D2056 history failure and the D2060 locator are test-only follow-ups. Hosted acceptance, D600/D1833, D2030 and full R1/R33 remain unaccepted.
+
+The [D2056 attribution](evidence/07.2-d2056-attribution.md) ran the four cases D2056 names on
+untouched `main` and on this branch, under `TZ=UTC` and local time, in Chromium at load 6 to 12. The one grid failure that reproduced, `history.spec.ts:338`, fails once in four runs on each tree,
+so this branch is not needed to cause it; the planner and occurrences cases pass 16 of 16 and their
+original failures remain unattributed. `accounts.spec.ts:413` fails in every run on both trees from
+a probable locator ambiguity, split out as D2060. No source, test or deadline changed. No WebKit
+run, and the full browser stage was not rerun. **`bun run verify` was not run for this slice and is not
+passing.** D2056-D2060 are open; next unused D2061. **07.2 and Phase 07 remain active** for upgrades
+between releases and managed acceptance.
 
 The [release packaging](evidence/07.2-provisioning-release-packaging.md) gives the initializer a
 release-owned build record. `createProvisioningRelease` verifies every migration and function

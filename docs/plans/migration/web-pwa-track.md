@@ -1,5 +1,11 @@
 # Website and PWA execution track
 
+The [D2056 attribution](evidence/07.2-d2056-attribution.md) finds the one grid failure that
+reproduced, history, fails once in four runs on both `main` and the branch; the planner and
+occurrences cases pass and their original failures remain unattributed. The accounts case fails
+everywhere, probably from its locator (D2060). **`bun run verify` was not run and is not passing.** Next unused D2061. **07.2 and
+Phase 07 remain active**; upgrades between releases are next.
+
 The [release packaging](evidence/07.2-provisioning-release-packaging.md) gives the provisioning
 initializer a release-owned build record whose build ID is derived from its verified migration and
 function content, written and verified by the Edge build. All **5,837 units/360 files**, **395 pure

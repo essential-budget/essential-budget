@@ -1,5 +1,21 @@
 # Open defects
 
+## D2060: Accounts return case's budget locator matches two buttons
+
+First seen 2026-11-25 in the stopped browser stage recorded in D2056, in both engines; split out
+2026-11-26 after the attribution runs. `accounts.spec.ts:413` ("leaving an opening route
+drains its reads and never renders the old budget on return") fails at line 433 in all four runs:
+untouched `main` at `59249190` and `feature/phase-07-groups` at `0ac96f38`, each under `TZ=UTC` and
+local time, Chromium only, at load averages of 6 to 12. Every run reports the same strict-mode
+violation: `getByRole('button', { name: 'Synthetic original', exact: true })` resolves to the
+budgets grid's name cell (`aria-pressed="true"`) and a second button inside a list item. The
+first element meets the assertion's expectation, so the locator is probably what is ambiguous; that
+is unconfirmed until the second button is identified. It fails identically on both trees, in both
+time zones and at every load seen, so load and date are not involved. Which change added the
+second button was not traced. Preserve `.local/d2056-attribution/*/results/accounts-*`. Scope the
+locator to the budgets grid only after confirming the list item is the intended second rendering,
+and keep the assertion on `aria-pressed`.
+
 ## D2059: Sankey combination unit case exceeds its five-second deadline under heavy load
 
 Found 2026-11-26 in the release packaging coverage stage. `sankey-chart.unit.test.ts`, case "keeps
@@ -59,6 +75,30 @@ Preserve `.local/provisioning-owner-sign-in/branch-gate/turbo-check-pwa.log` and
 `accounts.spec.ts:413` and one failing case each from the planner, history and occurrences specs
 under `TZ=UTC` and under local time. Do not change deadlines, fixtures or assertions before the
 cause is reproduced, and do not record the browser stage as passing from a partial rerun.
+
+**Attribution, 2026-11-26.** The four listed cases ran on untouched `main` at `59249190` and on
+this branch at `0ac96f38`, each under `TZ=UTC` and under local time (UTC-7, the same calendar day
+as UTC at the time), Chromium only, one worker, at load averages of 6 to 12 with one other
+project's browser worker running. Each run covered seven cases: the accounts case and both
+languages of `planner.spec.ts:990`, `history.spec.ts:338` and `occurrences.spec.ts:349`.
+
+- `accounts.spec.ts:413` fails in all four runs with a strict-mode locator violation, now D2060.
+  It is not part of this defect's grid failures.
+- Both planner and both occurrences cases pass in all four runs on both trees (16 of 16).
+- `history.spec.ts:338` fails once on each tree, with the same signature as the original run (the
+  grid is mounted but the seeded `Groceries` row never appears within five seconds): `en` on `main`
+  under local time and `es` on this branch under UTC. The other six history executions pass.
+
+The one grid failure that reproduced, history, also fails intermittently on untouched `main`, once
+in four runs on each tree, so this branch is not needed to cause it. It seeds fixed dates and passes
+most runs from the same seed on one calendar day, so it is timing-dependent, not a calendar effect;
+both failing traces show every RPC answered 200. The planner and occurrences failures did not
+reproduce on either tree at load 6 to 12, on a day when UTC and local time agreed, so they remain
+unattributed; load or the UTC-ahead-of-local date may explain them, and neither is established. The
+specs pin the page to `America/New_York` with a frozen clock, so `TZ` reached only the Node side.
+The defect stays open for the history failure and the unreproduced grids.
+Logs: `.local/d2056-attribution/`. Next: trace the history grid's first render in a failing run
+(which read or subscription leaves the rows unpublished) before any deadline change.
 
 ## D2030: Chromium can redeliver one claimed upload after a connection reset
 
