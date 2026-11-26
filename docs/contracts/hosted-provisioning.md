@@ -16,14 +16,16 @@ Private initialized-runtime observations and execution of all built functions ar
 The complete remote runtime reader and existing-project initialization composition are verified locally.
 Deliberate owner composition and public sign-in handoff are verified locally.
 Ordinary browser owner sign-in with a fresh session-wide bootstrap generation is verified locally.
+Guided recovery (repeated verification from the current session and recovery steps) is verified locally.
 Managed activation acceptance, a supported browser Management path (D600) and D2030 remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
 
 ## Browser owner sign-in and fresh bootstrap
 
-`createBrowserSession(...).signInProvisionedOwner(handoff, password, options)` is the only browser
-consumer of the public handoff. It performs ordinary password sign-in through the selected
+`createBrowserSession(...).signInProvisionedOwner(handoff, password, options)` and
+`verifyProvisionedOwner(handoff, options)` are the only browser consumers of the public handoff.
+The first performs ordinary password sign-in through the selected
 connection's existing Auth client, then asks the session for a new session-wide bootstrap generation
 and verifies that generation's own read with `requireProvisioningOwnerAccess`. No alternate Auth
 client, privileged credential, stored readiness flag or setup-complete record is introduced. The
@@ -39,17 +41,19 @@ the existing prerequisites, and a cached ready snapshot may predate a role chang
 returns, the session therefore retires its current generation and starts a new adapter scope,
 data adapter and bootstrap owner from the current Auth session; the verified value is that owner's
 own read, dispatched after the sign-in reply. Current membership absence or administrator loss is
-`denied`; a different instance or user is `duplicate_request_mismatch`; a local or malformed
-bootstrap is `capability_unavailable`. A refused verification leaves ordinary access exactly as the
-server reported it: a member stays signed in as a member.
+`denied`; a different instance or user is `duplicate_request_mismatch`; a local bootstrap is
+`capability_unavailable`. `denied` is reported only from a completed read. A read the server itself
+refuses (for example a missing function grant in a project that is not fully initialized) says
+nothing about membership and is `capability_unavailable`. A malformed reply is refused by the
+transport as retryable `retry_later`, and a reply naming a user other than the Auth session's is
+`unauthenticated`. A refused verification leaves ordinary access exactly as the server reported it:
+a member stays signed in as a member.
 
 The result is a frozen record of connection ID, project reference, instance ID, user ID and the
 handoff's request ID. It is a statement about that one read, bound to the session lifetime that
-produced it. It is not persisted and does not survive a reload; guided recovery must repeat the
-verification rather than store an outcome. It is not a lease: a result already delivered is not
-recalled when the session later changes. Sign-in uses the handoff's email, so an owner whose email
-changed after provisioning cannot complete through this method even though the access helper would
-accept the same user ID.
+produced it. It is not persisted and does not survive a reload; guided recovery repeats the
+verification and never stores an outcome. It is not a lease: a result already delivered is not
+recalled when the session later changes.
 
 Stale results are rejected rather than delivered. A changed or cleared selection, sign-out, disposal,
 a different sign-in that replaces the Auth session, and a caller's cancellation each end the
@@ -63,6 +67,59 @@ This composition consumes a handoff; it does not produce one in the browser. The
 setup remains a server-only package subpath, and D600 (no direct browser path to the Management API)
 is unchanged. Synthetic Auth and RPC replies do not establish managed Auth or gateway acceptance. See
 the [sign-in evidence](../plans/migration/evidence/07.2-provisioning-owner-sign-in.md).
+
+### Guided recovery
+
+`verifyProvisionedOwner` is the reload and return path. It uses the Auth session already present,
+with no password, and otherwise follows the same steps as sign-in: the connection check, a new
+session-wide bootstrap generation started inside the call, and `requireProvisioningOwnerAccess` on
+that generation's own read. A ready snapshot found on entry is retired, not trusted. The two methods
+share one operation guard per selection.
+
+Verification is disruptive by design: it retires the caller's current generation, for an owner and
+a non-owner alike, so requests in flight on that generation end as cancelled or uncertain and its
+subscriptions and workers are rebuilt. A screen calls it on entry to setup or on a deliberate
+action, never from a state subscription and never during ordinary work. Nothing is retired and no
+state is published when the call is refused first: a malformed handoff, a handoff naming another
+project, a cancelled caller, a second concurrent operation, or no Auth session.
+
+Without an Auth session the refusal says why. A signed-out client is `unauthenticated`: the owner
+signs in. A client still restoring its stored session is retryable `retry_later`. A client that
+failed reports its own error, which is `unauthenticated` when the stored session is unusable (a
+password sign-in replaces it) and otherwise usually `retry_later`.
+
+`provisioningOwnerRecoveryStep` maps a refusal to the one step a guided screen offers:
+
+| Refusal                                   | Step             | Meaning                                                   |
+| ----------------------------------------- | ---------------- | --------------------------------------------------------- |
+| `unauthenticated`                         | `sign-in`        | No usable session, or the password was refused            |
+| Any retryable code, or an unknown failure | `retry`          | Nothing is known about access                             |
+| `duplicate_request_mismatch`              | `mismatch`       | Another group is selected, or another account or instance |
+| `denied`                                  | `access-removed` | A completed read shows no membership or administration    |
+| Any other code                            | `unavailable`    | The handoff or the project cannot be used as it is        |
+| `cancelled`                               | none             | Superseded, or no active selection; nothing is shown      |
+
+A retryable or unrecognized failure is never presented as removed access, and removed access is
+never presented as retryable: historical completion does not restore it.
+
+The `retry` step is the session's own `retry()` followed by the same verification. `retry()`
+restarts a failed Auth client or repeats a failed read; repeating the verification alone does not
+restart a failed Auth client and would be refused the same way each time. `cancelled` also covers a
+session with no selected group, a sign-out in progress and a disposed session; the screen reads
+those from the session state, not from this mapping. An empty or overlong password is refused as
+`invalid_input` before any request and would map to `unavailable`; the sign-in form validates the
+password so that this refusal means only an unusable handoff.
+
+**Changed email.** `signInProvisionedOwner` always uses the handoff's email. An owner whose email
+changed after provisioning signs in through the ordinary sign-in with the current email, and
+`verifyProvisionedOwner` then completes, because access is decided by the server-reported user ID
+and never by the email. The handoff is not rewritten.
+
+**Not stored here.** No browser store keeps a handoff or a verification outcome. Nothing in the
+browser produces a handoff while D600 is open, so where a handoff is kept between visits is decided
+with the path that delivers it. `verifyProvisionedOwner` accepts whatever handoff the caller loads
+and treats it as untrusted input. See the
+[recovery evidence](../plans/migration/evidence/07.2-provisioning-owner-recovery.md).
 
 ## Deliberate owner composition and sign-in handoff
 

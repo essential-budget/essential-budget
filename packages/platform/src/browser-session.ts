@@ -1268,6 +1268,14 @@ export function createBrowserSession(
           auth === currentAuth &&
           selection === connection;
         if (!selected()) throw platformError("cancelled");
+        // Without an Auth session there is nothing to retire or start, and nothing is
+        // published. The refusal says why: only a signed-out client means "sign in".
+        const current = currentAuth.getSnapshot();
+        if (current.status === "error") throw current.error;
+        if (current.status !== "authenticated")
+          throw platformError(
+            current.status === "signed-out" ? "unauthenticated" : "retry_later",
+          );
         // A repeated SIGNED_IN keeps its earlier generation, so retire it here
         // and let the current Auth session start a new scope and bootstrap owner.
         clearData();
@@ -1275,7 +1283,9 @@ export function createBrowserSession(
         const owned = bootstrap;
         // A listener may have replaced the selection while the new state published.
         if (!selected()) throw platformError("cancelled");
-        if (!owned) throw platformError("unauthenticated");
+        // `changed` starts a generation for every authenticated session, so this is not
+        // expected; if it ever happens nothing is known, which is a retry and not a sign-in.
+        if (!owned) throw platformError("retry_later");
         // Its own read: the owner refuses once this generation is replaced or retired.
         return owned;
       },
@@ -1366,6 +1376,19 @@ export function createBrowserSession(
       activeAuth();
       if (!provisioningOwnerAccess) throw platformError("retry_later");
       return provisioningOwnerAccess.signIn(handoff, password, options);
+    },
+    /**
+     * Guided recovery after a reload or a return to setup: repeats the owner verification
+     * from the Auth session already present, through a new bootstrap generation. It never
+     * reads a stored outcome. `unauthenticated` means the owner must sign in.
+     */
+    async verifyProvisionedOwner(
+      handoff: unknown,
+      options: { signal?: AbortSignal } = {},
+    ) {
+      activeAuth();
+      if (!provisioningOwnerAccess) throw platformError("retry_later");
+      return provisioningOwnerAccess.verify(handoff, options);
     },
     ownerRecovery() {
       activeAuth();

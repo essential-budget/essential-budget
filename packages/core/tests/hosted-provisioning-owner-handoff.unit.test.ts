@@ -5,8 +5,12 @@ import {
   parseProvisioningOwnerHandoff as parse,
   requireProvisioningOwnerAccess as access,
   requireProvisioningOwnerConnection as selected,
+  provisioningOwnerRecoveryStep as step,
+  provisioningOwnerRecoverySteps as steps,
 } from "../src/hosted-provisioning-owner-handoff.js";
 import { createProvisioningFirstOwnerIntent } from "../src/hosted-provisioning-first-owner.js";
+import { errorRetryable, platformError } from "../src/errors.js";
+import { DomainError, domainErrorCodeSchema } from "../src/primitives.js";
 const uuid = (index: number) =>
   "00000000-0000-4000-8000-" + String(index).padStart(12, "0");
 const setup = {
@@ -240,4 +244,60 @@ it("a different current instance or user cannot satisfy the selected owner expec
     expect(() => access(value(), connection(), input)).toThrow(
       "duplicate_request_mismatch",
     );
+});
+
+it("separates sign-in, retry, mismatch and removed access for guided recovery", () => {
+  expect(step(platformError("unauthenticated"))).toBe("sign-in");
+  expect(step(platformError("retry_later"))).toBe("retry");
+  expect(step(platformError("duplicate_request_mismatch"))).toBe("mismatch");
+  expect(step(platformError("denied"))).toBe("access-removed");
+  expect(step(platformError("capability_unavailable"))).toBe("unavailable");
+  expect(step(platformError("invalid_input"))).toBe("unavailable");
+  // A superseded operation shows nothing.
+  expect(step(platformError("cancelled"))).toBeNull();
+});
+it("offers every retryable code as a retry and never presents one as lost access", () => {
+  const codes = domainErrorCodeSchema.options;
+  const retryable = codes.filter(errorRetryable);
+  expect(retryable.length).toBeGreaterThan(0);
+  for (const code of retryable) expect(step(platformError(code))).toBe("retry");
+  for (const code of codes) {
+    const result = step(platformError(code));
+    if (result !== null) expect(steps).toContain(result);
+    expect(result === "retry").toBe(errorRetryable(code));
+  }
+});
+it("maps every domain code to exactly its documented step", () => {
+  const named: Partial<Record<string, ReturnType<typeof step>>> = {
+    cancelled: null,
+    unauthenticated: "sign-in",
+    duplicate_request_mismatch: "mismatch",
+    denied: "access-removed",
+  };
+  for (const code of domainErrorCodeSchema.options) {
+    const expected = errorRetryable(code)
+      ? "retry"
+      : code in named
+        ? named[code]
+        : "unavailable";
+    expect([code, step(platformError(code))]).toEqual([code, expected]);
+  }
+  // No retryable code is also a named row, so the table has no hidden precedence.
+  expect(
+    domainErrorCodeSchema.options.filter(
+      (code) => errorRetryable(code) && code in named,
+    ),
+  ).toEqual([]);
+});
+it("treats an unrecognized failure as retryable, never as removed access", () => {
+  for (const input of [
+    null,
+    undefined,
+    "denied",
+    new Error("Synthetic"),
+    new DomainError("denied"),
+    { code: "denied" },
+    { ...platformError("denied"), retryable: true },
+  ])
+    expect(step(input)).toBe("retry");
 });

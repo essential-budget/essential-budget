@@ -1,5 +1,18 @@
 # Website and PWA execution track
 
+The [guided owner recovery](evidence/07.2-provisioning-owner-recovery.md) now repeats the owner
+verification after a reload or return: `verifyProvisionedOwner` uses the Auth session already
+present, starts a new session-wide bootstrap generation and never reads a stored outcome. A pure
+step mapping keeps sign-in, retry, mismatch and removed access apart, and an owner whose email
+changed completes after ordinary sign-in. A read the server refuses is no longer reported as
+removed access. All **5,748 units/358 files**, **393 pure sources at four-metric 100%** and
+**4,516 platform cases/252 files** pass. **`bun run verify` was not run for
+this slice and is not passing**: no browser stage has run since the stopped attempt recorded below,
+and D2056 is still unattributed. Inventory **2,455** (no source file added); versions **0.0.153 / 0202 / 0188**, backup
+content 3 unchanged. D2056-D2058 are open; next unused D2059. **07.2 and Phase 07 remain active**
+for release packaging, SQL-refusal remediation and managed acceptance. D2030 remains enabled and
+failing.
+
 The [browser owner sign-in](evidence/07.2-provisioning-owner-sign-in.md) now consumes the public
 handoff: ordinary sign-in through the selected connection, a new session-wide bootstrap generation
 started after that sign-in returns, and verified current instance, user and administrator access.

@@ -1,18 +1,32 @@
 # Migration execution guide
 
-## Current handoff (2026-11-25)
+## Current handoff (2026-11-26)
 
 Phase 07 continues on its dedicated branch `feature/phase-07-groups`, started from `main` at
-`59249190`. This is not Phase 07 completion. `bun run test:unit` passes all **5,744 units/358 files**. No successful
-full `bun run verify` result is recorded: the latest attempt was stopped in its browser stage with
-failures that are not yet attributed (D2056). Rerun that gate before release or completion claims.
+`59249190`. This is not Phase 07 completion. `bun run test:unit` passes all **5,748 units/358 files**.
+No successful full `bun run verify` result is recorded: the latest attempt (2026-11-25) was stopped
+in its browser stage with failures that are not yet attributed (D2056), and no browser stage has run
+since. Rerun that gate before release or completion claims.
 
-**Phase 07.2 and Phase 07 remain active.** Ordinary browser owner sign-in with a fresh session-wide
-bootstrap generation is implemented and verified by local unit and integration suites. D2030 remains
-enabled and failing: Chromium can redeliver a claimed upload after a connection reset. Keep the exact
-assertion enabled. Next, attribute D2056 on untouched `main`, then continue guided recovery, release
-packaging, SQL-refusal remediation and remaining acceptance. Hosted acceptance, D600/D1833, D2030 and
-full R1/R33 remain unaccepted.
+**Phase 07.2 and Phase 07 remain active.** Ordinary browser owner sign-in and guided recovery
+(repeated verification from the current session, with distinct recovery steps) are implemented;
+the local unit and integration suites pass. D2030 remains enabled and failing: Chromium can
+redeliver a claimed upload after a connection reset. Keep the exact assertion enabled. Next,
+attribute D2056 on untouched `main`, then continue release packaging, SQL-refusal remediation and
+remaining acceptance. Hosted acceptance, D600/D1833, D2030 and full R1/R33 remain unaccepted.
+
+The [guided owner recovery](evidence/07.2-provisioning-owner-recovery.md) now repeats the owner
+verification after a reload or return: `verifyProvisionedOwner` uses the Auth session already
+present, starts a new session-wide bootstrap generation and never reads a stored outcome. A pure
+step mapping keeps sign-in, retry, mismatch and removed access apart, and an owner whose email
+changed completes after ordinary sign-in. A read the server refuses is no longer reported as
+removed access. All **5,748 units/358 files**, **393 pure sources at four-metric 100%** and
+**4,516 platform cases/252 files** pass. **`bun run verify` was not run for
+this slice and is not passing**: no browser stage has run since the stopped attempt recorded below,
+and D2056 is still unattributed. Inventory **2,455** (no source file added); versions **0.0.153 / 0202 / 0188**, backup
+content 3 unchanged. D2056-D2058 are open; next unused D2059. **07.2 and Phase 07 remain active**
+for release packaging, SQL-refusal remediation and managed acceptance. D2030 remains enabled and
+failing.
 
 The [browser owner sign-in](evidence/07.2-provisioning-owner-sign-in.md) now consumes the public
 handoff: ordinary sign-in through the selected connection, a new session-wide bootstrap generation

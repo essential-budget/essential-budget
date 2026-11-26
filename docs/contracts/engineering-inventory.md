@@ -1,5 +1,14 @@
 # Engineering inventory
 
+Guided owner recovery adds one pure recovery-step mapping to the existing handoff contract, one
+verification operation to the existing owner effect module and one session method; it adds no source
+file. Inventory **2,455** is unchanged; **393 pure sources** meet per-file four-metric 100%
+across **5,748 units/358 files**. All **4,516 platform cases/252 files** pass. The full gate was not
+run for this slice and is not passing; see the
+[owner recovery evidence](../plans/migration/evidence/07.2-provisioning-owner-recovery.md). D2030
+and D2056 remain open. No new dependency, SQL migration, UI/version, Edge function or coverage
+exclusion.
+
 Browser owner sign-in adds one pure connection-binding helper to the existing handoff contract, one
 effect module, one session method and two integration suites. Inventory **2,455**; **393 pure
 sources** meet per-file four-metric 100% across **5,744 units/358 files**. All **4,476 platform cases/252 files** pass. The full gate was not

@@ -1,5 +1,45 @@
 # Migration session checkpoint
 
+## 07.2 guided owner recovery passes local suites; gate not run (2026-11-26)
+
+Based on `b2eaefda`, branch `feature/phase-07-groups`. The
+[owner recovery evidence](evidence/07.2-provisioning-owner-recovery.md) records
+`verifyProvisionedOwner`: after a reload or return it repeats the owner verification from the Auth
+session already present, through a new session-wide bootstrap generation, with no password and no
+stored outcome. A pure step mapping separates sign-in, retry, mismatch, removed access and an
+unusable handoff or project. An owner whose email changed completes after ordinary sign-in. A read
+the server refuses is now `capability_unavailable`, so `denied` always means a completed read. All
+**5,748 units/358 files**, 393 pure files at four-metric 100%, **4,516 platform cases/252 files**
+and **20 feasibility cases/6 files** pass. Format, lint, both type checks, source and unused checks
+pass. Inventory 2,455; versions 0.0.153 / 0202 / 0188, backup content 3 unchanged. Next unused
+D2059. 07.2 and Phase 07 remain active. Continue and report phase starts/completions.
+
+**`bun run verify` was not run for this slice and is not passing.** No browser suite has run since
+the stopped attempt of 2026-11-25 described in the next section; by developer direction none runs on
+the shared verification machine without a new go-ahead. Component, network, archive, database,
+end-to-end and smoke stages were not run on this tree. D2056 is still unattributed. Do not describe
+this slice or the phase as gate-checked.
+
+**Exact next action:** unchanged from the next section and still first. With developer go-ahead for
+browser suites and a quiet machine, attribute D2056: on untouched `main` and on this branch, run
+`accounts.spec.ts:413` and one failing case each from the planner, history and occurrences specs,
+once under `TZ=UTC` and once under local time. Then measure `test:component`, `check:network`,
+`check:archive-storage`, `check:archive-delivery`, `check:database`, `check:smoke-readiness` and
+`check:web-artifacts` for both slices. Then release packaging, SQL-refusal remediation and the
+remaining website/PWA slices. Work that needs no browser suite may proceed before that go-ahead.
+
+Guided recovery is complete at the session boundary only. No screen calls either owner method; the
+screens that consume the step mapping belong to 07.3. No browser store keeps a handoff: nothing in
+the browser produces one while D600 is open, so storage follows that decision. Twenty-seven defects
+were planted one at a time: twenty-five fail a case. The selection check before retiring data and
+the fallback for a session that starts no generation are retained without proof. An independent
+read-only review found no wrong-access path; its findings and their outcomes are in the evidence.
+
+Use `.local/provisioning-owner-recovery/`: `final/` stage logs and summary, `mutations.log`, and
+the suite and planted-defect runners. No hosted credentials loaded. D600/D1833 and full R1/R33
+remain pending; desktop/GCP deferred. A merge remains developer-controlled, and the phase is not
+complete.
+
 ## 07.2 browser owner sign-in verified by local suites; gate not passing (2026-11-25)
 
 Based on `59249190`, branch `feature/phase-07-groups`. The

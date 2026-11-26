@@ -30,58 +30,91 @@ function failure(error: unknown): PlatformError {
 }
 
 /**
- * Ordinary owner sign-in for a public provisioning handoff on one selected project.
- * Completion is reported only from a bootstrap generation started after that sign-in
- * returned. The handoff, a cached snapshot and a repeated Auth event prove nothing.
+ * Owner access for a public provisioning handoff on one selected project.
+ * Completion is reported only from a bootstrap generation started for this call.
+ * The handoff, a cached snapshot and a repeated Auth event prove nothing.
  */
 export function createBrowserProvisioningOwnerAccess(input: {
   connection: Readonly<HostedConnection>;
   auth: Pick<HostedAuth, "signIn">;
-  /** Retires the current generation and starts a new one from the current Auth session. */
+  /**
+   * Retires the current generation and starts a new one from the current Auth session.
+   * Throws without retiring anything when it cannot: `cancelled` for a replaced selection,
+   * `unauthenticated` with no Auth session, `retry_later` while Auth is restoring, and the
+   * Auth client's own error when it failed.
+   */
   renew(): OwnedBootstrapGeneration;
 }) {
   const connection = input.connection,
     signIn = input.auth.signIn.bind(input.auth),
     renew = input.renew.bind(input);
   let busy = false;
+  /** One guarded operation: an optional sign-in, then a generation started after it. */
+  async function verified(
+    handoffInput: unknown,
+    options: CapabilityOptions,
+    authenticate?: (email: string) => Promise<unknown>,
+  ) {
+    const cancelled = () => options.signal?.aborted === true;
+    if (cancelled()) throw platformError("cancelled");
+    // One owner operation at a time: a second one would retire the first one's generation.
+    if (busy) throw platformError("retry_later");
+    busy = true;
+    try {
+      // Refuse a different selected project before a password or a read is used.
+      const { handoff } = requireProvisioningOwnerConnection(
+        handoffInput,
+        connection,
+      );
+      if (authenticate) {
+        await authenticate(handoff.email);
+        if (cancelled()) throw platformError("cancelled");
+      }
+      // Started inside this call, so every read this generation makes is newer than it.
+      const bootstrap = await renew()
+        .ensure(options)
+        .catch((error: unknown) => {
+          // A read the server refused says nothing about membership. Only a completed
+          // read can deny access, so `denied` always means access is absent now.
+          throw failure(error).code === "denied"
+            ? platformError("capability_unavailable")
+            : error;
+        });
+      if (cancelled()) throw platformError("cancelled");
+      const access = requireProvisioningOwnerAccess(
+        handoff,
+        connection,
+        bootstrap,
+      );
+      return Object.freeze({ ...access, requestId: handoff.requestId });
+    } catch (error) {
+      throw cancelled() ? platformError("cancelled") : failure(error);
+    } finally {
+      busy = false;
+    }
+  }
   return Object.freeze({
     /**
      * Signs the expected owner in to the handoff's own project, then verifies current
      * instance, user and administrator access. A refusal changes neither the completed
      * owner nor the handoff, so the same call can be repeated.
      */
-    async signIn(
+    signIn(
       handoffInput: unknown,
       password: unknown,
       options: CapabilityOptions = {},
     ) {
-      const cancelled = () => options.signal?.aborted === true;
-      if (cancelled()) throw platformError("cancelled");
-      // One owner operation at a time: a second one would retire the first one's generation.
-      if (busy) throw platformError("retry_later");
-      busy = true;
-      try {
-        // Refuse a different selected project before the password is used.
-        const { handoff } = requireProvisioningOwnerConnection(
-          handoffInput,
-          connection,
-        );
-        await signIn({ email: handoff.email, password });
-        if (cancelled()) throw platformError("cancelled");
-        // Sign-in has returned, so every read this generation makes is newer than it.
-        const bootstrap = await renew().ensure(options);
-        if (cancelled()) throw platformError("cancelled");
-        const access = requireProvisioningOwnerAccess(
-          handoff,
-          connection,
-          bootstrap,
-        );
-        return Object.freeze({ ...access, requestId: handoff.requestId });
-      } catch (error) {
-        throw cancelled() ? platformError("cancelled") : failure(error);
-      } finally {
-        busy = false;
-      }
+      return verified(handoffInput, options, (email) =>
+        signIn({ email, password }),
+      );
+    },
+    /**
+     * Repeats the verification from the Auth session already present, for a reload or a
+     * return to setup. It uses no password and no stored outcome, and it does not depend
+     * on the handoff's email: the server-reported user must be the expected owner.
+     */
+    verify(handoffInput: unknown, options: CapabilityOptions = {}) {
+      return verified(handoffInput, options);
     },
   });
 }

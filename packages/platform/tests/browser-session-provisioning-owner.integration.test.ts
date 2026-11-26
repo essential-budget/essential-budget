@@ -1,5 +1,9 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { parseProvisioningOwnerHandoff } from "@essential-budget/core";
+import {
+  parseProvisioningOwnerHandoff,
+  provisioningOwnerRecoveryStep as step,
+} from "@essential-budget/core";
+import { platformError } from "@essential-budget/core/errors";
 import { browserInstanceInvitationsFixture } from "./browser-instance-invitations-fixture.js";
 import {
   authResponse,
@@ -623,6 +627,419 @@ describe("browser owner sign-in and fresh bootstrap for a provisioning handoff",
     const f = setup();
     await expect(
       f.controller.signInProvisionedOwner(handoff(), password),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    expect(f.requests).toEqual([]);
+  });
+});
+
+describe("guided recovery: owner verification repeated from the current session", () => {
+  const other = {
+    ...browserConnection,
+    id: otherId,
+    projectReference: "b".repeat(20),
+  };
+  const generation = (f: ReturnType<typeof setup>) => {
+    const state = f.controller.getSnapshot();
+    if (state.status !== "ready") throw new Error("Ready session required");
+    return state.context.generation;
+  };
+  const refusal = (pending: Promise<unknown>) =>
+    pending.then(
+      () => {
+        throw new Error("Refusal expected");
+      },
+      (error: unknown) => error,
+    );
+
+  it("verifies a restored owner session with a new generation and no password", async () => {
+    const f = setup();
+    await f.start();
+    // A reload: the same project is selected again and its stored session is restored.
+    f.controller.select(browserConnection);
+    await expect.poll(() => f.controller.getSnapshot().status).toBe("ready");
+    const before = generation(f);
+    // Only requests made by the verification are counted from here.
+    f.requests.length = 0;
+    const result = await f.controller.verifyProvisionedOwner(handoff());
+    expect(result).toEqual(access);
+    expect(Object.isFrozen(result)).toBe(true);
+    expect(f.requests.length).toBeGreaterThan(0);
+    expect(f.requests.every((name) => name === "bootstrap")).toBe(true);
+    expect(generation(f)).toBeGreaterThan(before);
+    // Neither the handoff nor the outcome is kept by any browser store.
+    const stored = [...f.storage.values.values()];
+    for (let index = 0; index < f.mutationStorage.length; index++)
+      stored.push(
+        f.mutationStorage.getItem(f.mutationStorage.key(index) ?? "") ?? "",
+      );
+    expect(stored.length).toBeGreaterThan(0);
+    expect(stored.join("\n")).not.toContain(requestId);
+  });
+
+  it("does not trust the ready generation it found when administration was removed", async () => {
+    const f = setup();
+    await f.start();
+    expect(f.controller.getSnapshot()).toMatchObject({
+      status: "ready",
+      bootstrap: { instanceRole: "administrator" },
+    });
+    f.setBootstrap(() => readyBootstrap());
+    const refused = await refusal(
+      f.controller.verifyProvisionedOwner(handoff()),
+    );
+    expect(refused).toMatchObject({ code: "denied", retryable: false });
+    expect(step(refused)).toBe("access-removed");
+    // The member keeps ordinary access; only setup completion is refused.
+    expect(f.controller.getSnapshot()).toMatchObject({
+      status: "ready",
+      bootstrap: { instanceRole: "member" },
+    });
+  });
+
+  it("asks for sign-in when there is no session, then completes through sign-in", async () => {
+    const f = setup();
+    await f.select();
+    let published = 0;
+    const stop = f.controller.subscribe(() => published++);
+    const refused = await refusal(
+      f.controller.verifyProvisionedOwner(handoff()),
+    );
+    stop();
+    expect(refused).toMatchObject({ code: "unauthenticated" });
+    expect(step(refused)).toBe("sign-in");
+    expect(f.requests).toEqual([]);
+    // Nothing was retired or started, so no state is published.
+    expect(published).toBe(0);
+    expect(f.controller.getSnapshot().status).toBe("signed-out");
+    await expect(
+      f.controller.signInProvisionedOwner(handoff(), password),
+    ).resolves.toEqual(access);
+    await expect(
+      f.controller.verifyProvisionedOwner(handoff()),
+    ).resolves.toEqual(access);
+  });
+
+  it("offers a retry, not sign-in, while the stored session is still being restored", async () => {
+    const f = setup();
+    await f.start();
+    f.controller.select(browserConnection);
+    expect(f.controller.getSnapshot().status).toBe("checking-auth");
+    const refused = await refusal(
+      f.controller.verifyProvisionedOwner(handoff()),
+    );
+    expect(refused).toMatchObject({ code: "retry_later", retryable: true });
+    expect(step(refused)).toBe("retry");
+    await expect.poll(() => f.controller.getSnapshot().status).toBe("ready");
+    await expect(
+      f.controller.verifyProvisionedOwner(handoff()),
+    ).resolves.toEqual(access);
+  });
+
+  it("recovers a failed Auth client through the session's retry, not by repeating verification", async () => {
+    const f = setup();
+    await f.start();
+    const read = f.storage.getItem.bind(f.storage);
+    f.storage.getItem = () => {
+      throw new Error("Synthetic storage failure");
+    };
+    f.controller.select(browserConnection);
+    await expect
+      .poll(() => f.controller.getSnapshot().status)
+      .toBe("auth-error");
+    const refused = await refusal(
+      f.controller.verifyProvisionedOwner(handoff()),
+    );
+    expect(refused).toMatchObject({ code: "retry_later", retryable: true });
+    expect(step(refused)).toBe("retry");
+    // Storage works again, but verification alone does not restart the Auth client.
+    f.storage.getItem = read;
+    await expect(
+      f.controller.verifyProvisionedOwner(handoff()),
+    ).rejects.toMatchObject({ code: "retry_later" });
+    await f.controller.retry();
+    await expect.poll(() => f.controller.getSnapshot().status).toBe("ready");
+    await expect(
+      f.controller.verifyProvisionedOwner(handoff()),
+    ).resolves.toEqual(access);
+  });
+
+  it("asks for sign-in when the stored session is unusable, and sign-in then completes", async () => {
+    const f = setup();
+    f.storage.setItem(
+      `essential-budget:auth:${browserConnection.projectReference}`,
+      "not a session",
+    );
+    f.controller.select(browserConnection);
+    await expect
+      .poll(() => f.controller.getSnapshot().status)
+      .toBe("auth-error");
+    const refused = await refusal(
+      f.controller.verifyProvisionedOwner(handoff()),
+    );
+    expect(refused).toMatchObject({ code: "unauthenticated" });
+    expect(step(refused)).toBe("sign-in");
+    expect(f.requests).toEqual([]);
+    await expect(
+      f.controller.signInProvisionedOwner(handoff(), password),
+    ).resolves.toEqual(access);
+  });
+
+  it("reports a read the server refused as an unusable project, not as removed access", async () => {
+    const f = setup();
+    await f.start();
+    f.overrides.set("fn_session_bootstrap", (url) =>
+      authResponse(url, { code: "42501", message: "EB_DENIED" }, 403),
+    );
+    const refused = await refusal(
+      f.controller.verifyProvisionedOwner(handoff()),
+    );
+    expect(refused).toMatchObject({ code: "capability_unavailable" });
+    expect(step(refused)).toBe("unavailable");
+  });
+
+  it.each([
+    ["missing membership", () => required(), "denied", "required"],
+    [
+      "a different instance",
+      () => ({
+        ...readyBootstrap(),
+        instanceId: otherId,
+        instanceRole: "administrator",
+      }),
+      "duplicate_request_mismatch",
+      "ready",
+    ],
+  ] as const)(
+    "does not complete for %s and leaves the session as the server reported it",
+    async (_name, bootstrap, code, status) => {
+      const f = setup();
+      await f.start();
+      f.setBootstrap(bootstrap);
+      await expect(
+        f.controller.verifyProvisionedOwner(handoff()),
+      ).rejects.toMatchObject({ code });
+      expect(f.controller.getSnapshot().status).toBe(status);
+      // A session that is not ready can be verified again once access returns.
+      f.setBootstrap(() => ({
+        ...readyBootstrap(),
+        instanceRole: "administrator",
+      }));
+      await expect(
+        f.controller.verifyProvisionedOwner(handoff()),
+      ).resolves.toEqual(access);
+    },
+  );
+
+  it("rejects the result when another sign-in replaces the session during the read", async () => {
+    const f = setup();
+    await f.start();
+    const held = f.holdBootstrap();
+    const pending = f.controller.verifyProvisionedOwner(handoff()),
+      rejected = expect(pending).rejects.toMatchObject({ code: "cancelled" });
+    await held.arrived();
+    f.overrides.set("token", (url) =>
+      authResponse(
+        url,
+        authSession(browserConnection.projectReference, otherId, otherSession),
+      ),
+    );
+    f.overrides.set("fn_session_bootstrap", (url) =>
+      authResponse(url, required(otherId)),
+    );
+    await f.controller.signIn({ email: "member@example.invalid", password });
+    held.release();
+    await rejected;
+    await expect.poll(() => f.controller.getSnapshot().status).toBe("required");
+    expect(f.controller.getSnapshot()).toMatchObject({
+      identity: { userId: otherId },
+    });
+  });
+
+  it("reports the Auth client's own failure instead of asking for sign-in", async () => {
+    const f = setup();
+    f.storage.getItem = () => {
+      throw platformError("capability_unavailable");
+    };
+    f.controller.select(browserConnection);
+    await expect
+      .poll(() => f.controller.getSnapshot().status)
+      .toBe("auth-error");
+    const refused = await refusal(
+      f.controller.verifyProvisionedOwner(handoff()),
+    );
+    expect(refused).toEqual(platformError("capability_unavailable"));
+    expect(step(refused)).toBe("unavailable");
+    expect(f.requests).toEqual([]);
+  });
+
+  it("completes for an owner whose email changed, after ordinary sign-in with the current email", async () => {
+    const f = setup();
+    await f.select();
+    f.setBootstrap(() => ({
+      ...readyBootstrap(),
+      user: { id: sessionUser, email: "renamed@example.invalid" },
+      instanceRole: "administrator",
+    }));
+    await f.controller.signIn({ email: "renamed@example.invalid", password });
+    await expect.poll(() => f.controller.getSnapshot().status).toBe("ready");
+    // The handoff still names the email used at provisioning.
+    expect(handoff().email).toBe("owner@example.invalid");
+    await expect(
+      f.controller.verifyProvisionedOwner(handoff()),
+    ).resolves.toEqual(access);
+    expect(f.tokenBodies).toEqual([
+      { email: "renamed@example.invalid", password, gotrue_meta_security: {} },
+    ]);
+  });
+
+  it("refuses another signed-in account and leaves its session in place", async () => {
+    const f = setup();
+    await f.select();
+    f.overrides.set("token", (url) =>
+      authResponse(
+        url,
+        authSession(browserConnection.projectReference, otherId, otherSession),
+      ),
+    );
+    f.setBootstrap(() => ({
+      ...readyBootstrap(),
+      user: { id: otherId, email: null },
+      instanceRole: "administrator",
+    }));
+    await f.controller.signIn({ email: "member@example.invalid", password });
+    await expect.poll(() => f.controller.getSnapshot().status).toBe("ready");
+    const refused = await refusal(
+      f.controller.verifyProvisionedOwner(handoff()),
+    );
+    expect(refused).toMatchObject({ code: "duplicate_request_mismatch" });
+    expect(step(refused)).toBe("mismatch");
+    expect(f.controller.getSnapshot()).toMatchObject({
+      status: "ready",
+      identity: { userId: otherId },
+    });
+  });
+
+  it.each([
+    [
+      "a handoff issued to another project",
+      { ...handoff(), connection: other },
+      "duplicate_request_mismatch",
+    ],
+    ["a malformed handoff", {}, "invalid_input"],
+    ["a secret-bearing handoff", { ...handoff(), password }, "invalid_input"],
+  ] as const)(
+    "keeps the current generation and reads nothing for %s",
+    async (_name, input, code) => {
+      const f = setup();
+      await f.start();
+      const before = generation(f),
+        reads = f.bootstraps(),
+        data = f.controller.ready().data;
+      await expect(
+        f.controller.verifyProvisionedOwner(input),
+      ).rejects.toMatchObject({ code });
+      expect(generation(f)).toBe(before);
+      expect(f.bootstraps()).toBe(reads);
+      expect(f.controller.ready().data).toBe(data);
+    },
+  );
+
+  it("keeps a failed verifying read retryable", async () => {
+    const f = setup();
+    await f.start();
+    f.setBootstrap(() => {
+      throw new Error("Synthetic transport failure");
+    });
+    const refused = await refusal(
+      f.controller.verifyProvisionedOwner(handoff()),
+    );
+    expect(refused).toMatchObject({ retryable: true });
+    expect(step(refused)).toBe("retry");
+    f.setBootstrap(() => ({
+      ...readyBootstrap(),
+      instanceRole: "administrator",
+    }));
+    await expect(
+      f.controller.verifyProvisionedOwner(handoff()),
+    ).resolves.toEqual(access);
+  });
+
+  it.each(["select", "sign-out", "disconnect", "dispose"] as const)(
+    "rejects the result after %s during the verifying read",
+    async (action) => {
+      const f = setup();
+      await f.start();
+      const held = f.holdBootstrap();
+      const pending = f.controller.verifyProvisionedOwner(handoff()),
+        rejected = expect(pending).rejects.toMatchObject({ code: "cancelled" });
+      await held.arrived();
+      let signingOut: Promise<void> | undefined;
+      if (action === "select") f.controller.select(other);
+      else if (action === "sign-out") signingOut = f.controller.signOut();
+      else f.controller[action]();
+      held.release();
+      await rejected;
+      await signingOut;
+      expect(step(await refusal(pending))).toBeNull();
+    },
+  );
+
+  it("shares the one-operation guard with owner sign-in in both directions", async () => {
+    const f = setup();
+    await f.start();
+    const read = f.holdBootstrap();
+    const tokens = () => f.requests.filter((name) => name === "token").length,
+      before = tokens();
+    const first = f.controller.verifyProvisionedOwner(handoff());
+    await read.arrived();
+    await expect(
+      f.controller.signInProvisionedOwner(handoff(), password),
+    ).rejects.toMatchObject({ code: "retry_later", retryable: true });
+    // The refused sign-in sent no password.
+    expect(tokens()).toBe(before);
+    read.release();
+    await expect(first).resolves.toEqual(access);
+    const token = f.holdToken();
+    const second = f.controller.signInProvisionedOwner(handoff(), password);
+    await token.arrived();
+    const reads = f.bootstraps();
+    await expect(
+      f.controller.verifyProvisionedOwner(handoff()),
+    ).rejects.toMatchObject({ code: "retry_later", retryable: true });
+    expect(f.bootstraps()).toBe(reads);
+    token.release();
+    await expect(second).resolves.toEqual(access);
+  });
+
+  it("reports cancellation for an aborted caller and keeps the ordinary session", async () => {
+    const f = setup();
+    await f.start();
+    const aborted = new AbortController();
+    aborted.abort();
+    const before = generation(f);
+    await expect(
+      f.controller.verifyProvisionedOwner(handoff(), {
+        signal: aborted.signal,
+      }),
+    ).rejects.toMatchObject({ code: "cancelled" });
+    expect(generation(f)).toBe(before);
+    const held = f.holdBootstrap(),
+      caller = new AbortController();
+    const pending = f.controller.verifyProvisionedOwner(handoff(), {
+        signal: caller.signal,
+      }),
+      rejected = expect(pending).rejects.toMatchObject({ code: "cancelled" });
+    await held.arrived();
+    caller.abort();
+    await rejected;
+    held.release();
+    await expect.poll(() => f.controller.getSnapshot().status).toBe("ready");
+  });
+
+  it("requires a selected connection", async () => {
+    const f = setup();
+    await expect(
+      f.controller.verifyProvisionedOwner(handoff()),
     ).rejects.toMatchObject({ code: "cancelled" });
     expect(f.requests).toEqual([]);
   });

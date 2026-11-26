@@ -250,6 +250,9 @@ describe("provisioning owner access operation", () => {
     ["a retired generation", platformError("cancelled"), "cancelled"],
     ["a failed read", platformError("retry_later"), "retry_later"],
     ["an unknown read failure", new Error("Synthetic"), "retry_later"],
+    // A refused read is an unusable project, never a verified loss of access.
+    ["a refused read", platformError("denied"), "capability_unavailable"],
+    ["a refused read", new DomainError("denied"), "capability_unavailable"],
   ] as const)("reports %s without access", async (_name, thrown, code) => {
     const f = setup();
     f.signedIn().resolve();
@@ -303,4 +306,125 @@ describe("provisioning owner access operation", () => {
       );
     },
   );
+
+  describe("verification without sign-in", () => {
+    it("starts and verifies a new generation without using the Auth client", async () => {
+      const f = setup(),
+        caller = new AbortController(),
+        pending = f.owner.verify(handoff(), { signal: caller.signal });
+      await settle();
+      expect(f.order).toEqual(["renew", "read"]);
+      expect(f.ensure).toHaveBeenCalledWith({ signal: caller.signal });
+      f.read().resolve(administrator());
+      const result = await pending;
+      expect(result).toEqual(access);
+      expect(Object.isFrozen(result)).toBe(true);
+      expect(f.signIn).not.toHaveBeenCalled();
+    });
+
+    it("shares one operation guard with sign-in and releases it", async () => {
+      const f = setup(),
+        first = f.owner.verify(handoff());
+      await settle();
+      await expect(f.owner.signIn(handoff(), password)).rejects.toEqual(
+        platformError("retry_later"),
+      );
+      await expect(f.owner.verify(handoff())).rejects.toEqual(
+        platformError("retry_later"),
+      );
+      expect(f.signIn).not.toHaveBeenCalled();
+      expect(f.renew).toHaveBeenCalledOnce();
+      f.read().resolve(administrator());
+      await expect(first).resolves.toEqual(access);
+      f.reset();
+      const second = f.owner.signIn(handoff(), password);
+      await settle();
+      await expect(f.owner.verify(handoff())).rejects.toEqual(
+        platformError("retry_later"),
+      );
+      expect(f.renew).toHaveBeenCalledOnce();
+      await f.complete();
+      await expect(second).resolves.toEqual(access);
+      f.reset();
+      f.read().resolve(administrator());
+      await expect(f.owner.verify(handoff())).resolves.toEqual(access);
+    });
+
+    it.each([
+      ["no session", platformError("unauthenticated"), "unauthenticated"],
+      [
+        "a session still restoring",
+        platformError("retry_later"),
+        "retry_later",
+      ],
+      ["a replaced selection", platformError("cancelled"), "cancelled"],
+      ["an unknown failure", new Error("Synthetic"), "retry_later"],
+    ] as const)(
+      "passes on the session's refusal for %s, reads nothing and releases the guard",
+      async (_name, thrown, code) => {
+        const f = setup();
+        f.renew.mockImplementation(() => {
+          throw thrown;
+        });
+        await expect(f.owner.verify(handoff())).rejects.toEqual(
+          platformError(code),
+        );
+        expect(f.ensure).not.toHaveBeenCalled();
+        f.renew.mockImplementation(() => ({ ensure: f.ensure }));
+        f.read().resolve(administrator());
+        await expect(f.owner.verify(handoff())).resolves.toEqual(access);
+      },
+    );
+
+    it("starts no generation for a cancelled caller, a different project or a malformed handoff", async () => {
+      const f = setup(),
+        caller = new AbortController();
+      caller.abort();
+      await expect(
+        f.owner.verify(handoff(), { signal: caller.signal }),
+      ).rejects.toEqual(platformError("cancelled"));
+      await expect(
+        f.owner.verify({
+          ...handoff(),
+          connection: {
+            ...browserConnection,
+            projectReference: "b".repeat(20),
+          },
+        }),
+      ).rejects.toEqual(platformError("duplicate_request_mismatch"));
+      await expect(f.owner.verify({})).rejects.toEqual(
+        platformError("invalid_input"),
+      );
+      expect(f.order).toEqual([]);
+    });
+
+    it("reports a refused read as an unusable project, not as removed access", async () => {
+      const f = setup();
+      f.read().reject(platformError("denied"));
+      await expect(f.owner.verify(handoff())).rejects.toEqual(
+        platformError("capability_unavailable"),
+      );
+    });
+
+    it("reports cancellation, not access, when the caller cancels during the read", async () => {
+      const f = setup(),
+        caller = new AbortController(),
+        pending = f.owner.verify(handoff(), { signal: caller.signal });
+      await settle();
+      caller.abort();
+      f.read().resolve(administrator());
+      await expect(pending).rejects.toEqual(platformError("cancelled"));
+    });
+
+    it.each(refused)(
+      "reports no access when %s",
+      async (_name, bootstrap, code) => {
+        const f = setup();
+        f.read().resolve(bootstrap);
+        await expect(f.owner.verify(handoff())).rejects.toEqual(
+          platformError(code),
+        );
+      },
+    );
+  });
 });
