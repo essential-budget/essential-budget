@@ -9842,5 +9842,41 @@
   "scripts/build-provisioning-release.ts": {
     "kind": "effect",
     "reason": "Packages the built Edge function set and migrations into the release-owned provisioning record and verifies the written file."
+  },
+  "packages/core/src/hosted-release-ledger.ts": {
+    "kind": "pure",
+    "reason": "Release ledger entry and observation schemas, this build's first row, and classification of a group against this build."
+  },
+  "packages/core/tests/hosted-release-ledger.unit.test.ts": {
+    "kind": "test",
+    "reason": "Every release classification outcome and refusal reason, and the first row this build records."
+  },
+  "packages/platform/src/provisioning-release-sql.ts": {
+    "kind": "pure",
+    "reason": "Fixed guarded release record SQL through the setup bridge and the fixed read-only release observation."
+  },
+  "packages/platform/src/provisioning-release-policy.ts": {
+    "kind": "pure",
+    "reason": "Build-bound release record and read descriptors and their response validation."
+  },
+  "packages/platform/src/provisioning-release-recorder.ts": {
+    "kind": "effect",
+    "reason": "Bounded guarded Management write of this build's first release row with exact replay."
+  },
+  "packages/platform/src/provisioning-release-reader.ts": {
+    "kind": "effect",
+    "reason": "Bounded read-only Management observation of the active release, classified against this build."
+  },
+  "packages/platform/tests/provisioning-release-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Release record and read descriptors, and recorded and observation reply validation."
+  },
+  "scripts/tests/provisioning-release-ledger.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL proof of the release ledger's guards and grants, the record step's refusals and replay, and the read-only observation."
+  },
+  "supabase/migrations/0203_release_ledger.sql": {
+    "kind": "effect",
+    "reason": "Private append-only instance release ledger with a contiguous-ordinal guard and no client privileges."
   }
 }

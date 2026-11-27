@@ -6,6 +6,7 @@ import { expect, it } from "vitest";
 import { createHash } from "node:crypto";
 import { createProvisioningRelease } from "@essential-budget/core/hosted-provisioning-release";
 import { hostedFunctionCatalog } from "@essential-budget/core/hosted-function-artifacts";
+import { selectMigrations } from "@essential-budget/core/database-migrations";
 import {
   createHostedFunctionRuntimeBuild,
   hostedFunctionRuntimePlaceholder,
@@ -61,6 +62,21 @@ it("initializes the selected original through real coordinators and returns only
   expect(f.events.indexOf("vault-write")).toBeLessThan(
     f.events.indexOf("runtime"),
   );
+  // The release row is the last request, after the runtime proof and the settings and key checks.
+  expect(f.state.releaseWrites).toBe(1);
+  expect(f.state.releases).toEqual([
+    {
+      ordinal: 1,
+      buildId: f.build.buildId,
+      migrationCount: selectMigrations(f.build.migrations.manifest, "hosted")
+        .length,
+      functionFingerprint: fingerprint,
+    },
+  ]);
+  expect(f.events.at(-1)).toBe("release-write");
+  expect(f.events.lastIndexOf("keys")).toBeLessThan(
+    f.events.indexOf("release-write"),
+  );
 });
 it("repeats current checks without re-creating a stage, migration, upload or publication", async () => {
   const f = fixture(),
@@ -75,6 +91,21 @@ it("repeats current checks without re-creating a stage, migration, upload or pub
   expect(f.state.prepared).toBe(1);
   expect(f.state.nonces).toBe(21);
   expect(f.state.vaultWrites).toBe(2);
+  expect(f.state.releaseWrites).toBe(2);
+  expect(f.state.releases).toHaveLength(1);
+});
+it("refuses to report setup complete over a ledger holding another release, leaving it unchanged", async () => {
+  const f = fixture(),
+    other = {
+      ordinal: 1,
+      buildId: "e".repeat(64),
+      migrationCount: 1,
+      functionFingerprint: "e".repeat(64),
+    };
+  f.state.releases = [other];
+  await expect(f.run()).rejects.toThrow(/^recovery_required$/);
+  expect(f.state.releaseWrites).toBe(1);
+  expect(f.state.releases).toEqual([other]);
 });
 it.each([
   "origin-claim",
@@ -82,6 +113,7 @@ it.each([
   "stage-write",
   "publish",
   "vault-write",
+  "release-write",
 ])("recovers the committed original after a lost %s reply", async (event) => {
   const f = fixture();
   f.state.onResponse = async (current) => {
@@ -98,6 +130,7 @@ it.each([
   expect(f.state.prepared).toBe(1);
   expect(f.state.publications).toBe(1);
   expect([...f.state.uploads.values()]).toEqual(Array(10).fill(1));
+  expect(f.state.releases).toHaveLength(1);
 });
 it("a lost upload reply remains uncertain and never dispatches another upload on resume", async () => {
   const f = fixture();
@@ -336,6 +369,7 @@ it("a mismatched runtime cannot return a connection and later recovery does not 
   const f = fixture();
   f.state.fingerprint = "d".repeat(64);
   await expect(f.run()).rejects.toThrow("recovery_required");
+  expect(f.state.releaseWrites).toBe(0);
   f.state.fingerprint = fingerprint;
   expect((await f.run()).functions).toHaveLength(10);
   expect([...f.state.uploads.values()]).toEqual(Array(10).fill(1));
@@ -357,6 +391,7 @@ it.each(["auth", "realtime", "public key", "origin"])(
       kind === "origin" ? "duplicate_request_mismatch" : "recovery_required",
     );
     expect(f.state.publications).toBe(1);
+    expect(f.state.releaseWrites).toBe(0);
   },
 );
 

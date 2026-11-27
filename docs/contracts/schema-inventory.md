@@ -1,5 +1,14 @@
 # Effective schema and target invariants
 
+## Instance release ledger
+
+Hosted migration `0203` adds the private append-only `eb_private.release_ledger` and its guard
+routine `eb_private.fn_release_ledger_guard()`, with no client privileges. Resource, access and
+portable inventories and generated hosted types agree; the table is excluded from portable content
+as installation metadata. Hosted schema is `0203`; local schema remains `0188`; portable content
+remains version 3. All 115 current tables have explicit portable classifications. See the
+[hosted provisioning contract](hosted-provisioning.md#release-ledger).
+
 ## Hosted setup origin
 
 The fixed project-creation initializer creates `eb_setup.origin` before application

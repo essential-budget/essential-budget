@@ -385,6 +385,13 @@
         "instance_email_settings",
         "instance_email_configuration_receipts"
       ]
+    },
+    {
+      "family": "release-ledger",
+      "schema": "eb_private",
+      "scopeRule": "instance-administration",
+      "test": "scripts/tests/provisioning-release-ledger.database.test.ts",
+      "tables": ["release_ledger"]
     }
   ],
   "functions": [
@@ -2451,6 +2458,11 @@
     {
       "name": "eb_private.fn_instance_email_text_valid",
       "test": "scripts/tests/instance-email-configuration.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_release_ledger_guard",
+      "test": "scripts/tests/provisioning-release-ledger.database.test.ts",
       "hostedExecute": []
     }
   ]

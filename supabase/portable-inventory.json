@@ -304,6 +304,19 @@
     },
     {
       "schema": "eb_private",
+      "table": "release_ledger",
+      "scope": "excluded",
+      "columns": {
+        "ordinal": "int4",
+        "build_id": "text",
+        "migration_count": "int4",
+        "function_fingerprint": "text",
+        "recorded_at": "timestamptz"
+      },
+      "reason": "installation"
+    },
+    {
+      "schema": "eb_private",
       "table": "search_reindex_targets",
       "scope": "excluded",
       "columns": {

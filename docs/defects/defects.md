@@ -1,5 +1,18 @@
 # Open defects
 
+## D2061: Data adapter PostgreSQL case exceeds its 60-second deadline on the base commit
+
+Found 2026-11-26 in the release ledger slice's database suite. `data-adapter.database.test.ts`,
+case "runs every shared data method against actual committed SQL and independent financial
+readback", ends with `Test timed out in 60000ms` (file times 63 to 64 seconds) in four runs: twice in
+the full `check:database` suite at load averages of about 25, once alone on the slice's working tree
+at about 9, and once alone on `2414cedb` with the slice's changes stashed (its migrations without
+`0203`) at about 8. It fails on the base commit, so the release ledger is not needed to cause it.
+When it last passed, and how long it takes on a quiet machine, was not measured. Preserve
+`.local/release-ledger/suites/database.log`, `targeted/data-adapter.log` and
+`baseline/data-adapter-head.log`. Do not raise the deadline or split the case; measure where its
+time goes first.
+
 ## D2060: Accounts return case's budget locator matches two buttons
 
 First seen 2026-11-25 in the stopped browser stage recorded in D2056, in both engines; split out

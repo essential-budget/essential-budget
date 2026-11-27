@@ -22,6 +22,10 @@ import {
   provisioningVaultApply,
 } from "../src/server/provisioning-vault-sql.js";
 import {
+  provisioningReleaseApply,
+  provisioningReleaseCommit,
+} from "../src/provisioning-release-sql.js";
+import {
   migrationBuild,
   currentProject,
 } from "./provisioning-migration-fixture.js";
@@ -44,6 +48,15 @@ const querySchema = z.object({
   read_only: z.boolean(),
 });
 const transitionSchema = z.object({ previous: z.unknown(), next: z.unknown() });
+const releaseRequestSchema = z.strictObject({
+  origin: z.unknown(),
+  ledger: z.array(z.unknown()),
+  release: z.strictObject({
+    buildId: z.string(),
+    migrationCount: z.number(),
+    functionFingerprint: z.string(),
+  }),
+});
 export function functionRows() {
   return hostedFunctionCatalog.map(({ service, slug, verifyJwt }, index) => ({
     id: uuid(index + 100),
@@ -96,6 +109,9 @@ export function initializerFixture(configuration: unknown = {}) {
     uploads: new Map<string, number>(),
     publications: 0,
     vaultWrites: 0,
+    // The release ledger as the record SQL sees it: the first row, or an exact replay of it.
+    releases: [] as Record<string, unknown>[],
+    releaseWrites: 0,
     prepared: 0,
     stageWrites: 0,
     nonces: 0,
@@ -251,6 +267,23 @@ export function initializerFixture(configuration: unknown = {}) {
           state.vaultWrites++;
           event = "vault-write";
           data = [{ configured: true }];
+        } else if (body.query === provisioningReleaseApply) {
+          expect(body.parameters![0]).toBe(provisioningReleaseCommit);
+          const request = releaseRequestSchema.parse(
+              JSON.parse(body.parameters![1]!),
+            ),
+            entry = { ordinal: 1, ...request.release };
+          expect(request.ledger).toHaveLength(request.release.migrationCount);
+          expect(state.settings).toEqual({ auth: true, realtime: true });
+          state.releaseWrites++;
+          if (state.releases.length === 0) state.releases = [entry];
+          event = "release-write";
+          data = [
+            {
+              recorded:
+                JSON.stringify(state.releases) === JSON.stringify([entry]),
+            },
+          ];
         } else if (body.query === provisioningMigrationApply) {
           if (body.parameters![0] === provisioningFunctionStageCommit) {
             const transition = transitionSchema.parse(

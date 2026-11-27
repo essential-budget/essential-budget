@@ -853,6 +853,13 @@
       "presentIn": ["hosted"],
       "directRead": [],
       "directWrite": []
+    },
+    {
+      "name": "eb_private.release_ledger",
+      "resourcePolicy": "instance-administration",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
     }
   ],
   "functions": [
@@ -3584,6 +3591,11 @@
     },
     {
       "name": "eb_private.fn_instance_email_text_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_release_ledger_guard",
       "presentIn": ["hosted"],
       "execute": []
     }

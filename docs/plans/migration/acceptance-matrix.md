@@ -3,17 +3,32 @@
 ## Current handoff (2026-11-26)
 
 Phase 07 continues on its dedicated branch `feature/phase-07-groups`, started from `main` at
-`59249190`. This is not Phase 07 completion. `bun run test:unit` passes all **5,837 units/360 files**.
+`59249190`. This is not Phase 07 completion. `bun run test:unit` passes all **5,872 units/362 files**.
 No successful full `bun run verify` result is recorded: the latest attempt (2026-11-25) was stopped
 in its browser stage (D2056); of its failing cases, history and accounts also fail on `main` and
 planner and occurrences did not reproduce (D2056, D2060). Rerun that gate before release or completion claims.
 
 **Phase 07.2 and Phase 07 remain active.** Ordinary browser owner sign-in, guided recovery, typed
-remediation for refused initial migrations and the release-owned build record are implemented; the
-local unit, integration and migration PostgreSQL suites pass. D2030 remains enabled and failing:
+remediation for refused initial migrations, the release-owned build record and the release ledger
+are implemented; the local unit and integration suites pass, and the PostgreSQL suite passes except
+`native-baseline` (no `cargo` here) and the pre-existing D2061 timeout. D2030 remains enabled and failing:
 Chromium can redeliver a claimed upload after a connection reset. Keep the exact assertion enabled.
-Next, slice U1 of the rewritten upgrade scope (release ledger and read-only
-observation). The D2056 history failure and the D2060 locator are test-only follow-ups. Hosted acceptance, D600/D1833, D2030 and full R1/R33 remain unaccepted.
+Next, slice U2 of the rewritten upgrade scope (the durable upgrade lock), scoped in its own evidence
+file before building. The D2056 history failure and the D2060 locator are test-only follow-ups. Hosted acceptance, D600/D1833, D2030 and full R1/R33 remain unaccepted.
+
+The [release ledger](evidence/07.2-release-ledger.md) (upgrade slice U1) adds hosted migration
+`0203`, an append-only `eb_private.release_ledger` no client role can use, and a final initializer
+step that records this build's first row under the migration lock, bound to the claimed original
+and the full history, with exact replay on resume. A read-only reader classifies a group as
+`current`, `older`, `newer`, `unknown` with a reason, or `uninitialized`; a group without the table
+is inferred to run its creation build, and one with the table but no row is incomplete setup.
+`older` and `newer` order migration histories only; nothing calls the reader yet. All **5,872
+units/362 files**, **398 pure sources at four-metric 100%**, **4,540 platform cases/252 files** and
+5,429 PostgreSQL cases pass; `native-baseline` needs `cargo` and `data-adapter` times out on the
+base commit too (D2061). All 37 planted defects are detected. **`bun run verify` was not run for
+this slice and is not passing.** Inventory **2,470**; versions **0.0.153 / 0203 / 0188**, backup
+content 3 unchanged. D2056-D2061 are open; next unused D2062. **07.2 and Phase 07 remain active**;
+U2, the durable upgrade lock, is next.
 
 The [upgrade scope](evidence/07.2-provisioning-upgrade-scope.md) was rewritten against the
 product contract and Phase 13. It keeps 07.2 to its own requirements: a release ledger (U1), a

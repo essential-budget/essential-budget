@@ -166,7 +166,10 @@ The ten existing uploaders run in order, each requiring a receipt before advanci
 publication precedes Vault configuration and runtime observations. A final read requires current
 safe service settings and the same public key returned by Vault configuration. The result contains
 public connection metadata, original/stage history and function observations. Unknown delivery never
-becomes another dispatch; no stored readiness or setup-complete flag is emitted.
+becomes another dispatch. Only after that final read does the initializer record this build as the
+group's first release (see [release ledger](#release-ledger)); a resumed setup replays the same row.
+That row names a release, not readiness: no stored readiness or setup-complete flag is emitted, and
+later operations still observe current state.
 
 Each sub-operation has the configured bounded deadline, at most thirty seconds, inside one owner
 including caller/store cancellation. The finite pipeline does not poll or retry. Concurrent calls
@@ -413,6 +416,32 @@ for a partly applied ledger with rows; on this initial-setup path a partial ledg
 because the origin binds one build and each submission is all or nothing, and later upgrades will
 need their own backed-up remediation. See the
 [remediation evidence](../plans/migration/evidence/07.2-provisioning-migration-remediation.md).
+
+## Release ledger
+
+Hosted migration `0203` adds `eb_private.release_ledger`, an append-only record of each release a
+group runs: ordinal, build ID, hosted migration count, function runtime fingerprint and recorded
+time. A guard trigger refuses updates, deletes and truncation and requires each insert to take the
+next ordinal; no client role has any privilege on it.
+
+`createProvisioningReleaseRecorder` writes the first row as the initializer's last step, through the
+setup bridge under the migration lock. The fixed SQL requires the exact claimed original, that
+original's creation build, the hosted installation and this build's complete migration history,
+then inserts the row or accepts an exact replay. A ledger holding anything else is left unchanged
+and reported as `recovery_required`; no recovery route for such a group exists until Phase 13.1.
+The fingerprint is the one the runtime proof observed, not a proven deployment snapshot.
+
+`createProvisioningReleaseReader` reads one fixed read-only statement after the catalog read and
+classifies the group with `classifyHostedRelease` as `current`, `older`, `newer` or `unknown` with
+a reason, or `uninitialized`. A group without the ledger table is inferred to run the creation
+build its claimed origin names, marked `inferred` with no fingerprint: a release that predates the
+ledger cannot migrate or stage for a group it did not create. A group with the table but no row
+did not finish setup and reads as `unknown` (`incomplete-setup`); one without a claimed origin, or
+whose ledger contradicts its origin or history, also reads as `unknown`. `older` and `newer` order
+migration histories only and say nothing about the function set. Two builds with the same
+migrations cannot be ordered without compatibility metadata, so that case is `unknown`. The
+observation authorizes nothing; nothing in the product calls the reader yet. See the
+[release ledger evidence](../plans/migration/evidence/07.2-release-ledger.md).
 
 ## Release-owned provisioning record
 

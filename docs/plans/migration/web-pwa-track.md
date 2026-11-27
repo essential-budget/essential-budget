@@ -1,5 +1,12 @@
 # Website and PWA execution track
 
+The [release ledger](evidence/07.2-release-ledger.md) records the release each hosted group runs:
+setup's last step writes the first row, and a read-only reader classifies a group against this
+build as current, older, newer, unknown or uninitialized. All 37 planted defects are detected.
+**`bun run verify` was not run and is not passing.** D2061 (a data adapter PostgreSQL case that
+times out on the base commit too) is open; next unused D2062. **07.2 and Phase 07 remain active**;
+U2, the durable upgrade lock, is next.
+
 The [upgrade scope](evidence/07.2-provisioning-upgrade-scope.md) is rewritten against the
 product contract: 07.2 builds a release ledger, a durable upgrade lock and upgrade-keyed function
 staging, and the upgrade itself belongs to Phase 13.1. No developer decision is needed for 07.2;

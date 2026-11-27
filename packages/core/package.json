@@ -555,6 +555,10 @@
     "./hosted-provisioning-release": {
       "types": "./dist/hosted-provisioning-release.d.ts",
       "default": "./dist/hosted-provisioning-release.js"
+    },
+    "./hosted-release-ledger": {
+      "types": "./dist/hosted-release-ledger.d.ts",
+      "default": "./dist/hosted-release-ledger.js"
     }
   },
   "scripts": {

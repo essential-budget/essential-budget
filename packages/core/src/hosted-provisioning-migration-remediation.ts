@@ -2,18 +2,10 @@ import { z } from "zod";
 import { DomainError } from "./primitives.js";
 import {
   compareMigrationLedger,
-  migrationLedgerEntrySchema,
   migrationManifestSchema,
+  observedMigrationLedgerEntriesSchema as observedEntriesSchema,
   selectMigrations,
 } from "./database-migrations.js";
-
-// The ledger table constrains ordinal, scope and checksum but not the ID text, so a foreign ID must
-// be observable as a changed history rather than refused as a malformed reply.
-const observedEntriesSchema = z
-  .array(
-    migrationLedgerEntrySchema.extend({ id: z.string().max(1024) }).readonly(),
-  )
-  .readonly();
 
 /**
  * What a read-only diagnosis observed in the selected project: the same state the initial

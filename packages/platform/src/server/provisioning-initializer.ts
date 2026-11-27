@@ -29,6 +29,7 @@ import { createProvisioningFunctionReader } from "../provisioning-function-reade
 import { createProvisioningFunctionUploader } from "../provisioning-function-uploader.js";
 import { createProvisioningFunctionPublisher } from "../provisioning-function-publisher.js";
 import type { ProvisioningFunctionStageStore } from "../provisioning-function-stage-store.js";
+import { createProvisioningReleaseRecorder } from "../provisioning-release-recorder.js";
 import { createProvisioningVaultCoordinator } from "./provisioning-vault-coordinator.js";
 import { createProvisioningKeyReader } from "./provisioning-key-reader.js";
 import { createProvisioningRuntimeReader } from "./provisioning-runtime-reader.js";
@@ -143,6 +144,16 @@ export function createProvisioningInitializer(
       configuration,
       captured,
       owner,
+    ),
+    releases = createProvisioningReleaseRecorder(
+      {
+        buildId,
+        migrations: build.migrations.manifest,
+        fingerprint: binding.fingerprint,
+      },
+      configuration,
+      captured,
+      owner,
     );
   let busy = false;
 
@@ -243,7 +254,7 @@ export function createProvisioningInitializer(
         observed = await step((owned) =>
           runtime.read(stage, credential, owned),
         );
-      return await step(async (owned) => {
+      const initialized = await step(async (owned) => {
         const [settings, material] = await Promise.all([
           services.read(origin, record, credential, owned),
           keys.read(origin, record, credential, owned),
@@ -269,6 +280,10 @@ export function createProvisioningInitializer(
           ),
         });
       });
+      // Last, once every check above passed: the group now runs this release. A resumed setup
+      // replays the same row.
+      await step((owned) => releases.record(origin, record, credential, owned));
+      return initialized;
     } finally {
       cleanup.abort();
       busy = false;

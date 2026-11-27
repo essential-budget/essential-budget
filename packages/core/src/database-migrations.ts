@@ -51,6 +51,13 @@ export const migrationLedgerEntriesSchema = z
 export type MigrationLedgerEntries = z.infer<
   typeof migrationLedgerEntriesSchema
 >;
+// The ledger table constrains ordinal, scope and checksum but not the ID text, so a foreign ID must
+// be observable as a changed history rather than refused as a malformed reply.
+export const observedMigrationLedgerEntriesSchema = z
+  .array(
+    migrationLedgerEntrySchema.extend({ id: z.string().max(1024) }).readonly(),
+  )
+  .readonly();
 const ledgerSchema = z
   .strictObject({
     postgresMajor: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),

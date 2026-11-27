@@ -379,6 +379,13 @@ export type Database = {
         row_count: string;
         pending_bytes: string;
       };
+      release_ledger: {
+        ordinal: number;
+        build_id: string;
+        migration_count: number;
+        function_fingerprint: string;
+        recorded_at: string;
+      };
       schema_migrations: {
         id: string;
         ordinal: number;
