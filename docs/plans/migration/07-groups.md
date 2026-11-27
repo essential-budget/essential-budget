@@ -12,18 +12,18 @@ planner and occurrences did not reproduce (D2056, D2060). Rerun that gate before
 remediation for refused initial migrations and the release-owned build record are implemented; the
 local unit, integration and migration PostgreSQL suites pass. D2030 remains enabled and failing:
 Chromium can redeliver a claimed upload after a connection reset. Keep the exact assertion enabled.
-Next, the upgrade scope's four decisions; meanwhile slice U1 (pure upgrade planner and release
-ledger). The D2056 history failure and the D2060 locator are test-only follow-ups. Hosted acceptance, D600/D1833, D2030 and full R1/R33 remain unaccepted.
+Next, slice U1 of the rewritten upgrade scope (release ledger and read-only
+observation). The D2056 history failure and the D2060 locator are test-only follow-ups. Hosted acceptance, D600/D1833, D2030 and full R1/R33 remain unaccepted.
 
-The [upgrade scope](evidence/07.2-provisioning-upgrade-scope.md) plans how an existing group
-moves between releases; nothing in it is built. Two barriers stop every upgrade today: hosted
-migrations are bound to the creation build, and any pending migration refuses populated data. The
-proposed shape is a leased upgrade fence, a write freeze with a barrier on the identity row, a
-verified whole-group backup, one guarded upgrade transaction, an epoch-keyed function switch and a
-release ledger, in slices U1 to U9. Four decisions wait on the developer: the backup form (a
-restore trial into a disposable hosted project is recommended for the web track), the support
-window, who may upgrade, and sign-in during the freeze. U1 needs none of them. An independent
-review's findings are folded in. **`bun run verify` was not run and is not passing.**
+The [upgrade scope](evidence/07.2-provisioning-upgrade-scope.md) was rewritten against the
+product contract and Phase 13. It keeps 07.2 to its own requirements: a release ledger (U1), a
+durable upgrade lock (U2), function staging keyed to an upgrade (U3) and a hosted measurement of
+the switch's atomicity (U4, needs credentials). The upgrade itself, its backup, write freeze,
+compatibility window and waiting screen belong to Phase 13.1, and the facts traced for it are
+recorded there. The earlier four questions are withdrawn; three the plans leave open are recorded
+for 13.1: the backup a group upgrade requires under L32, whether the web track upgrades without the
+desktop (L47 against the track and D600), and the declared support window. An independent review's
+findings are folded in. Nothing is built. **`bun run verify` was not run and is not passing.**
 
 The [D2056 attribution](evidence/07.2-d2056-attribution.md) ran the four cases D2056 names on
 untouched `main` and on this branch, under `TZ=UTC` and local time, in Chromium at load 6 to 12. The one grid failure that reproduced, `history.spec.ts:338`, fails once in four runs on each tree,

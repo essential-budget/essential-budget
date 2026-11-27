@@ -1,9 +1,9 @@
 # Website and PWA execution track
 
-The [upgrade scope](evidence/07.2-provisioning-upgrade-scope.md) plans upgrades between
-releases without building them, and needs four developer decisions (backup form, support window,
-who may upgrade, sign-in during the freeze). Populated hosted upgrades stay refused until a verified
-backup exists. Slice U1 needs no decision and is next. **07.2 and Phase 07 remain active.**
+The [upgrade scope](evidence/07.2-provisioning-upgrade-scope.md) is rewritten against the
+product contract: 07.2 builds a release ledger, a durable upgrade lock and upgrade-keyed function
+staging, and the upgrade itself belongs to Phase 13.1. No developer decision is needed for 07.2;
+three open questions are recorded for 13.1. Slice U1 is next. **07.2 and Phase 07 remain active.**
 
 The [D2056 attribution](evidence/07.2-d2056-attribution.md) finds the one grid failure that
 reproduced, history, fails once in four runs on both `main` and the branch; the planner and

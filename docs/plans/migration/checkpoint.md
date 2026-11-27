@@ -1,5 +1,39 @@
 # Migration session checkpoint
 
+## Upgrade scope rewritten against the contract; slice U1 next (2026-11-26)
+
+Based on `3e60b2f7`, branch `feature/phase-07-groups`. The
+[upgrade scope](evidence/07.2-provisioning-upgrade-scope.md) was written without checking the
+product contract or Phase 13, and pulled 13.1's upgrade work into 07.2. It is rewritten. 07.2 keeps
+its four requirements: build-owned names and checksums (met), an instance version ledger (U1), a
+complete function set before switching (U3, with the atomicity measurement U4 needing hosted
+credentials) and a durable lock for concurrent owner upgrades (U2). The upgrade transaction, its
+backup, the write freeze, the compatibility window and the waiting screen belong to 13.1; the facts
+traced for them are recorded in the scope. The four developer questions in the previous section
+are withdrawn. Three questions the plans leave open are recorded for 13.1: the backup a group
+upgrade requires, since L32 makes hosted backups owner-only and per budget; whether the web track
+upgrades without the desktop (L47 against the track's direction and D600); and the declared support
+window, which no plan declares yet. An independent review's thirteen findings are applied. The
+requirement that the ledger, lock and freeze ship before the first public release is not yet in
+the 13.1 plan or the Phase 14 gate. The section below is
+superseded where it differs. Docs only; no source, test or version changed. Next unused D2061.
+07.2 and Phase 07 remain active. Continue and report phase starts/completions.
+
+**`bun run verify` was not run and is not passing.**
+
+**Exact next action:** build U1: an append-only release ledger (build ID, migration count,
+function fingerprint, time); its first row written by a new initializer step after the runtime
+proof, under the migration lock, bound to the origin claim and idempotent on resume; a read-only
+observation of it; an inferred first row from `eb_setup.origin.intent` for a group without one,
+marked inferred (local installations and projects without an origin stay unknown); and a pure
+classification of a group against this build (current, older, newer, unknown). Decide where the
+table is created against the `eb_private` inventories in `supabase/`. Tests, planted defects, an independent review and its own evidence
+file. U2 and U3 follow.
+
+No hosted credentials loaded. D600/D1833 and full R1/R33 remain pending; desktop/GCP deferred.
+Pushes, pull request changes and the merge remain developer-controlled, and the phase is not
+complete.
+
 ## Upgrade between releases scoped; four decisions and slice U1 next (2026-11-26)
 
 Based on `73a76bcb`, branch `feature/phase-07-groups`. The
