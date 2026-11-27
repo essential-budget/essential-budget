@@ -46,7 +46,13 @@ Found 2026-11-25 while preparing the owner sign-in slice for review. The five mo
 runs fail, including both pushes to `main` on 2026-11-22. In the latest `main` run all four jobs
 fail: the three desktop build jobs at `bun run build` and the local gate job at
 `bun run verify:foundation`. The desktop step is consistent with D1935, which fails the same build
-locally; the local gate job's cause was not read. No workflow or source changes in this slice. A
+locally; the local gate job's cause was not read.
+
+Read 2026-11-27 from the branch's push run for `5fb8fe1b`: all four jobs (macOS, Ubuntu and Windows
+desktop builds, and the local gate) stop at the same `ERR_MODULE_NOT_FOUND` for
+`apps/web/dependency-documentation.js`, which is D1935. The local gate reaches it in `verify`'s build
+stage, so none of its later stages ran. D1935 is now fixed on the branch; this stays open until a
+CI run on that fix shows what, if anything, fails next. Preserve `.local/ci/46025414630.log`. No workflow or source changes in this slice. A
 pull request from any branch will report a failing check until this is resolved, so a red check
 there is not evidence about that branch. Read the failing job logs, link the cause to D1935 or a new
 entry, and do not treat an unrelated green rerun as resolution.
@@ -182,17 +188,6 @@ another project's browser run: the descriptor-page case timed out and the native
 again observed one timer instead of zero. Both files pass alone (21 cases with
 `report-workbook.integration.test.ts`). Preserve
 `.local/provisioning-release-packaging/final/integration.log`. No source in these features changed.
-
-## D1935: Combined artifact graph cannot load the web documentation plugin from desktop
-
-Found 2026-11-16 when the reset handler verification invokes `check:hygiene-artifacts`. Its desktop
-build dependency fails with `ERR_MODULE_NOT_FOUND` for the portable location
-`apps/web/dependency-documentation.js` imported by the shared Vite configuration. The TypeScript
-source exists and the website build passes. Preserve `.local/instance-member-reset-handler/artifacts.log`.
-No desktop or web plugin source changes in this slice. Revisit the desktop configuration loader and
-module resolution when desktop work resumes; do not claim the combined artifact gate passed.
-Continue the authorized website/PWA track using its existing `check:web-artifacts` gate. The failure
-is recorded without changing unrelated desktop code or lowering checks.
 
 ## D1914: Concurrent full platform graph times out in five existing archive/report cases
 

@@ -16,6 +16,13 @@ Chromium can redeliver a claimed upload after a connection reset. Keep the exact
 Next, slice U2 of the rewritten upgrade scope (the durable upgrade lock), scoped in its own evidence
 file before building. The D2056 history failure and the D2060 locator are test-only follow-ups. Hosted acceptance, D600/D1833, D2030 and full R1/R33 remain unaccepted.
 
+The [D1935 fix](evidence/07.2-d1935-desktop-config.md) lets the desktop build load the shared
+website configuration: Node loaded it natively through the workspace package and could not resolve
+its `.js` import specifiers, so they now name their `.ts` files. The desktop build and
+`check:hygiene-artifacts` pass, the website's build output is byte-identical, and all four planted
+reverts are detected. D1935 is resolved; D2058 stays open until a CI run on the fix shows what fails
+next. **`bun run verify` was not run and is not passing.** Versions unchanged.
+
 The [release ledger](evidence/07.2-release-ledger.md) (upgrade slice U1) adds hosted migration
 `0203`, an append-only `eb_private.release_ledger` no client role can use, and a final initializer
 step that records this build's first row under the migration lock, bound to the claimed original

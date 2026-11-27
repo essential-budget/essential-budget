@@ -1,5 +1,8 @@
 # Website and PWA execution track
 
+The [D1935 fix](evidence/07.2-d1935-desktop-config.md) unblocks the desktop build that every CI
+job runs; the website's build output is unchanged. D2058 stays open until CI shows what fails next.
+
 The [release ledger](evidence/07.2-release-ledger.md) records the release each hosted group runs:
 setup's last step writes the first row, and a read-only reader classifies a group against this
 build as current, older, newer, unknown or uninitialized. All 37 planted defects are detected.

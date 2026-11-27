@@ -27794,3 +27794,25 @@ Resolved D1834 on 2026-11-15. The corrected private check distinguishes complete
 service URL segments and retains refusal controls for synthetic local-path spellings and quote/code
 boundaries. Application source, tests and public privacy enforcement are unchanged. The original
 controller and failed log remain available; final documentation checks and source binding are rerun.
+
+## D1935: Combined artifact graph cannot load the web documentation plugin from desktop
+
+Found 2026-11-16 when the reset handler verification invokes `check:hygiene-artifacts`. Its desktop
+build dependency fails with `ERR_MODULE_NOT_FOUND` for the portable location
+`apps/web/dependency-documentation.js` imported by the shared Vite configuration. The TypeScript
+source exists and the website build passes. Preserve `.local/instance-member-reset-handler/artifacts.log`.
+No desktop or web plugin source changes in this slice. Revisit the desktop configuration loader and
+module resolution when desktop work resumes; do not claim the combined artifact gate passed.
+Continue the authorized website/PWA track using its existing `check:web-artifacts` gate. The failure
+is recorded without changing unrelated desktop code or lowering checks.
+
+Resolved 2026-11-27. Vite bundles a config file's relative imports but leaves bare specifiers to
+Node. The desktop configuration imports the website's through the workspace package
+`@essential-budget/web/vite`, so Node loaded `apps/web/vite.config.ts` natively with type
+stripping, which does not map a `.js` specifier to its `.ts` source; the website's own build
+bundled the same file and passed. The two relative imports in that chain now name their `.ts`
+files, with a comment at each site, and both apps' TypeScript projects allow `.ts` import paths
+(they already emit nothing). The desktop build, `check:hygiene-artifacts`, both type checks, lint,
+boundaries and the gate, hygiene and cache controls pass, and the website's 59 build files are
+byte-identical with and without the fix. Each of the four changes reverted alone fails the desktop
+build or a type check for its own reason. Evidence: `07.2-d1935-desktop-config.md`.
