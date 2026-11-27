@@ -80,6 +80,14 @@ real tree's. Windows was not rerun before this entry was written, and the local 
 was not yet reported. Preserve `.local/ci/140661440198.log`. D2062 records the same missing inputs
 in `build.rs`'s rerun list.
 
+On `879a5021` Windows still panics at the same assertion, and `build.rs` discards the generator's
+error. Windows runners check out with `core.autocrlf=true` and the repository had no
+`.gitattributes`, so the SQL files can arrive with CRLF line endings; locally a CRLF copy of the
+generator's inputs fails with `Migration checksum mismatch`, while the LF copy passes. That is the
+leading hypothesis, not yet the observed cause. A `.gitattributes` now keeps `*.sql` LF on every
+checkout, and the check runs the generator in its copy before Cargo and prints the generator's own
+error. Preserve `.local/ci/140668181200.log`.
+
 ## D2057: WebKit personal export archive case times out in its fixture worker on main
 
 Found 2026-11-25 in the stage-by-stage baseline on untouched `main` at `59249190`.

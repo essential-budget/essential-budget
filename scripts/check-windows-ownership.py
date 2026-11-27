@@ -164,6 +164,12 @@ def run(target):
                 path.write_bytes(content)
             manifest = inputs["Cargo.toml"] + b'\n[[bin]]\nname = "ownership-check"\npath = "probes/ownership-check.rs"\ntest = false\n'
             (source / "Cargo.toml").write_bytes(manifest)
+            # Run the generator the crate's build script runs, so its own error is reported here;
+            # the build script reports only that generation failed.
+            generated = subprocess.run(["bun", "run", "--silent", GENERATOR], cwd=workspace, capture_output=True)
+            if generated.returncode != 0:
+                sys.stderr.write(generated.stderr.decode("utf-8", "replace")[-8000:])
+            assert generated.returncode == 0 and generated.stdout, "Local baseline generation failed in the source copy"
             target_directory = Path(os.environ.get("CARGO_TARGET_DIR", str(NATIVE / "target"))).resolve()
             environment = {**os.environ, "CARGO_TARGET_DIR": str(target_directory),
                            "CARGO_NET_OFFLINE": "true"}

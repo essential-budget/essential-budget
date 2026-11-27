@@ -1,0 +1,2 @@
+# Migration checksums cover exact bytes, so SQL keeps LF on every checkout, Windows included (D2058).
+*.sql text eol=lf
