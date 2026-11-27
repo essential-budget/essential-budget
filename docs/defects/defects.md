@@ -37,6 +37,18 @@ runs the date format case failed three times, every failure is an `en` case at 5
 has not passed this stage once. Preserve `.local/ci/140712236813.log` and
 `.local/ci/140712248963.log`.
 
+At `c521c89c`, the first head with upgrade slice U2, one run fails four cases and the other one.
+Besides the date format and group email timeouts, three fail on waits rather than the deadline:
+`group-invitation-email` ("closing a prepared form sends nothing and a new explicit form gets a
+fresh request") cannot find the "Send invitation email" dialog, `group-member-reset` ("recovers a
+lost issuance reply through its exact original without another grant") cannot find the new reset
+code text, and `budget-sharing` ("es stages a normalized email and offered role without granting
+membership") finds a dialog that should have closed. This is the first Spanish case. The branch
+changes no web source or test beyond the D1935 build configuration, and U2 changes no application
+code, so these cases run code identical to `main`'s. Wait failures and deadline failures together
+fit a slow runner, but that is not measured. Preserve `.local/ci/140728988532.log` and
+`.local/ci/140728995489.log`.
+
 ## D2062: Local baseline build script does not rerun when the generator's core sources change
 
 Found 2026-11-27 while tracing the Windows ownership failure in D2058. `apps/desktop/src-tauri/build.rs`
