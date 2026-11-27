@@ -1,5 +1,33 @@
 # Migration session checkpoint
 
+## Upgrade between releases scoped; four decisions and slice U1 next (2026-11-26)
+
+Based on `73a76bcb`, branch `feature/phase-07-groups`. The
+[upgrade scope](evidence/07.2-provisioning-upgrade-scope.md) traces what exists and plans the
+upgrade of an existing group from one release to the next; nothing is built. Two barriers stop every
+upgrade today: `provisioningMigrationGuard` binds hosted migrations to the creation build, and
+`migrationStatements` refuses any pending migration while a `public` table has data. The plan: a
+leased upgrade fence in `eb_private`, a write freeze whose barrier is the identity row
+(`fn_lock_identity`) and which also stops the cron dispatch tick, leased jobs, Storage writes and
+realtime delivery, a verified whole-group backup, one guarded upgrade transaction beside an unchanged
+initial path, an epoch-keyed function switch, and a release ledger. Slices U1 to U9. An independent
+review's findings are folded in. Docs only; no source, test or version changed. Next unused D2061.
+07.2 and Phase 07 remain active. Continue and report phase starts/completions.
+
+**`bun run verify` was not run and is not passing.**
+
+**Exact next action:** ask the developer for the scope's four decisions (backup form, support
+window, who may upgrade, sign-in during the freeze). Without waiting, build U1: the pure upgrade
+planner (current, upgrade, refusal) from the release record and observed ledger, the release ledger
+schema with its backfill rules, and a read-only observation of the active release, with tests,
+planted defects, an independent review and its own evidence file. U2's non-Auth parts and the local
+half of U3 follow. Populated hosted upgrades stay refused until a verified backup exists. Managed
+acceptance needs hosted credentials; real execution needs D600 or the desktop.
+
+No hosted credentials loaded. D600/D1833 and full R1/R33 remain pending; desktop/GCP deferred.
+Pushes, pull request changes and the merge remain developer-controlled, and the phase is not
+complete.
+
 ## D2056 history failure reproduces on main; upgrade scope next (2026-11-26)
 
 Based on `0ac96f38`, branch `feature/phase-07-groups`. By developer go-ahead in this session, the
