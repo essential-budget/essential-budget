@@ -11,6 +11,10 @@ which the website track defers. Making the job pass needs either that implementa
 decision on how CI treats a refused platform; skipping the cases would weaken the check, so neither
 is done here. Preserve `.local/ci/140694038270.log`.
 
+Developer decision, 2026-11-27: leave the Windows desktop job red until the Windows storage
+implementation exists. Do not mark it expected-fail or skip the cases; a red Windows job on this
+branch is not evidence against other work.
+
 ## D2064: Windows resource staging permission command exceeds its 30-second limit in CI
 
 Found 2026-11-27 at `4cf90cdc`, the first CI run whose Windows job passed the ownership check
