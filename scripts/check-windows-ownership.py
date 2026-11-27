@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import time
 
@@ -172,7 +173,17 @@ def run(target):
                 receipt["checks"].append(item)
                 publish()
                 messages = [json.loads(line) for line in result.stdout.splitlines()]
-                check_diagnostics(messages, result.returncode, expected, statement)
+                try:
+                    check_diagnostics(messages, result.returncode, expected, statement)
+                except AssertionError:
+                    # CI keeps no receipts, so a refused control prints why the compiler refused it.
+                    errors = [item["message"] for item in messages
+                              if item.get("reason") == "compiler-message" and item["message"]["level"] == "error"]
+                    for error in errors:
+                        print(error.get("rendered") or error["message"], file=sys.stderr, flush=True)
+                    if not errors:
+                        print(result.stderr[-8000:], file=sys.stderr, flush=True)
+                    raise
                 item["verified"] = True
                 publish()
                 print("Verified ownership control:", name, flush=True)
