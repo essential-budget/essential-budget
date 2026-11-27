@@ -11,7 +11,11 @@ Found 2026-11-27 at `4cf90cdc`, the first CI run whose Windows job passed the ow
 Whether PowerShell is slow to start on the runner, `Set-Acl` is slow, or the command hangs was not
 measured: no diagnostics survive the timeout, and this machine has no Windows. No `Validate` run on
 record has passed, so this step has no passing CI baseline. Preserve `.local/ci/140683625570.log`.
-No deadline or source change.
+No deadline or source change. The case now prints `D2064 timing:` lines to stderr: a bare
+PowerShell start and the security module's first `Get-Acl`, each bounded at 180 seconds for
+diagnosis only, then the staging call's own time under its unchanged 30-second limit, printed even
+when it times out. Locally, against a stand-in `powershell.exe`, all three lines print and the
+timeout still fails the case.
 
 ## D2063: Date format settings component case exceeds its five-second deadline in CI
 

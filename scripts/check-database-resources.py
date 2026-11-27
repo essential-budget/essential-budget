@@ -7,7 +7,9 @@ import json
 import os
 from pathlib import Path
 import sys
+import subprocess
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 from types import SimpleNamespace
@@ -64,7 +66,24 @@ class PublicationTests(unittest.TestCase):
     def test_windows_staging_has_protected_explicit_user_permissions_inherited_by_resources(self):
         with tempfile.TemporaryDirectory(prefix="essential-budget-staging-acl-") as temporary:
             root = Path(temporary)
-            resources.secure_windows_staging(root)
+            # Timing for D2064: a bare PowerShell start and the security module's first load, each
+            # with a generous diagnostic bound, then the staging call under its own 30-second limit.
+            for label, command in [("start", "exit 0"), ("security-module", "$null = Get-Acl -LiteralPath $PWD")]:
+                started = time.monotonic()
+                try:
+                    probe = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", command],
+                                           cwd=root, stdin=subprocess.DEVNULL, capture_output=True, timeout=180)
+                    outcome = "exit " + str(probe.returncode)
+                except subprocess.TimeoutExpired:
+                    outcome = "timed out"
+                print(f"D2064 timing: powershell {label} {time.monotonic() - started:.1f}s ({outcome})",
+                      file=sys.stderr, flush=True)
+            started = time.monotonic()
+            try:
+                resources.secure_windows_staging(root)
+            finally:
+                print(f"D2064 timing: secure_windows_staging {time.monotonic() - started:.1f}s",
+                      file=sys.stderr, flush=True)
             child = root / "presupuesto espa\u00f1ol"
             child.mkdir()
             (child / "dato.txt").write_text("synthetic")
