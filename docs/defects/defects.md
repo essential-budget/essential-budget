@@ -30,6 +30,13 @@ At `2f73735e` a different case timed out at the same deadline:
 without sending email". A different case each run points at the runner's speed rather than one
 test, but no cause is measured. Preserve `.local/ci/140694024700.log`.
 
+At `b1c00c46` both local gate runs fail two cases each at the same deadline: the date format case
+in both, with `group-email-settings` in one and `group-invitation-email.component.test.tsx`, "requires
+explicit valid email consent and preserves recipient language in en", in the other. Across four
+runs the date format case failed three times, every failure is an `en` case at 5000 ms, and the gate
+has not passed this stage once. Preserve `.local/ci/140712236813.log` and
+`.local/ci/140712248963.log`.
+
 ## D2062: Local baseline build script does not rerun when the generator's core sources change
 
 Found 2026-11-27 while tracing the Windows ownership failure in D2058. `apps/desktop/src-tauri/build.rs`
