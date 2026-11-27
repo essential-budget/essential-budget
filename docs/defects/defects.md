@@ -1,5 +1,18 @@
 # Open defects
 
+## D2064: Windows resource staging permission command exceeds its 30-second limit in CI
+
+Found 2026-11-27 at `4cf90cdc`, the first CI run whose Windows job passed the ownership check
+(D2058). `check:native` runs `check-database-resources.py`; its case
+`test_windows_staging_has_protected_explicit_user_permissions_inherited_by_resources` calls
+`secure_windows_staging`, whose `powershell.exe -NoProfile -NonInteractive -EncodedCommand` call
+(read the directory from stdin, set an explicit protected ACL with `Set-Acl`) raises
+`TimeoutExpired` after 30 seconds. Its stdin is supplied and closed, so it is not waiting for input.
+Whether PowerShell is slow to start on the runner, `Set-Acl` is slow, or the command hangs was not
+measured: no diagnostics survive the timeout, and this machine has no Windows. No `Validate` run on
+record has passed, so this step has no passing CI baseline. Preserve `.local/ci/140683625570.log`.
+No deadline or source change.
+
 ## D2063: Date format settings component case exceeds its five-second deadline in CI
 
 Found 2026-11-27 in the first CI local gate run to get past the build (D2058), at `1e3d11a0`.
