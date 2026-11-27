@@ -1,5 +1,15 @@
 # Open defects
 
+## D2063: Date format settings component case exceeds its five-second deadline in CI
+
+Found 2026-11-27 in the first CI local gate run to get past the build (D2058), at `1e3d11a0`.
+`test:component` passes 321 of 322 cases; `date-format-settings.component.test.tsx`, case
+"en preserves card order, commits the selected style and formats its examples", ends with
+`Test timed out in 5000ms`. The run took 797 seconds, 41% of it module imports. The branch changes
+neither the test nor the modules it imports. Not reproduced: browser and component suites run on
+this machine only with the developer's go-ahead, so whether it fails on `main` or under load alone
+was not measured. Preserve `.local/ci/140675151089.log`. No deadline or test change.
+
 ## D2062: Local baseline build script does not rerun when the generator's core sources change
 
 Found 2026-11-27 while tracing the Windows ownership failure in D2058. `apps/desktop/src-tauri/build.rs`
@@ -87,6 +97,14 @@ generator's inputs fails with `Migration checksum mismatch`, while the LF copy p
 leading hypothesis, not yet the observed cause. A `.gitattributes` now keeps `*.sql` LF on every
 checkout, and the check runs the generator in its copy before Cargo and prints the generator's own
 error. Preserve `.local/ci/140668181200.log`.
+
+On `1e3d11a0` Windows generates the baseline and passes ten ownership controls, which confirms the
+line-ending cause for the SQL. It then stops at "Shutdown destructor control requires source
+review": the check counts an exact LF anchor in `windows_server_process.rs`, which a CRLF checkout
+matches zero times (reproduced locally by converting the file). Every tracked text file is already
+LF in the index, so `.gitattributes` now keeps all text LF on checkout rather than only SQL, with no
+content change. The local gate passed its build and failed one component case (D2063). Preserve
+`.local/ci/140675151595.log`.
 
 ## D2057: WebKit personal export archive case times out in its fixture worker on main
 
