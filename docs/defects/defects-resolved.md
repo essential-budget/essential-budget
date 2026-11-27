@@ -1,5 +1,33 @@
 # Resolved defects
 
+## D2064: Windows resource staging permission command exceeds its 30-second limit in CI
+
+Found 2026-11-27 at `4cf90cdc`, the first CI run whose Windows job passed the ownership check
+(D2058). `check:native` runs `check-database-resources.py`; its case
+`test_windows_staging_has_protected_explicit_user_permissions_inherited_by_resources` calls
+`secure_windows_staging`, whose `powershell.exe -NoProfile -NonInteractive -EncodedCommand` call
+(read the directory from stdin, set an explicit protected ACL with `Set-Acl`) raises
+`TimeoutExpired` after 30 seconds. Its stdin is supplied and closed, so it is not waiting for input.
+Whether PowerShell is slow to start on the runner, `Set-Acl` is slow, or the command hangs was not
+measured: no diagnostics survive the timeout, and this machine has no Windows. No `Validate` run on
+record has passed, so this step has no passing CI baseline. Preserve `.local/ci/140683625570.log`.
+No deadline or source change. The case now prints `D2064 timing:` lines to stderr: a bare
+PowerShell start and the security module's first `Get-Acl`, each bounded at 180 seconds for
+diagnosis only, then the staging call's own time under its unchanged 30-second limit, printed even
+when it times out. Locally, against a stand-in `powershell.exe`, all three lines print and the
+timeout still fails the case.
+
+Measured at `2f73735e`: a bare start took 1.5 seconds, the security module's first `Get-Acl` 55.7
+seconds, and the staging call after that 13.4 seconds, which passed. The cold module load is the
+cause. The staging call's bound is now 180 seconds, with the measurement cited at the call, and the
+warm-up probes are removed so the case again pays the cold load as a build does; it still prints the
+staging call's time. Stays open until a CI run shows the cold case passing. Preserve
+`.local/ci/140694038270.log`.
+
+Resolved: with the 180-second bound and no warm-up probe, the cold case passes in both Windows runs
+at `d4e20bb4`, its staging call taking 49.0 and 50.0 seconds, and all 15 resource cases pass.
+Preserve `.local/ci/140702440466.log` and `.local/ci/140702596129.log`.
+
 ## D2053: Owner handoff mutation control starts from an already frozen intent
 
 The first focused handoff/auth-policy unit graph passes 15 cases and fails one because its mutation
