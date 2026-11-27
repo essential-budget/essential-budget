@@ -4,6 +4,8 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import posixpath
+import re
 import subprocess
 import sys
 import tempfile
@@ -57,6 +59,35 @@ pub fn verify_order(
 """
 
 
+GENERATOR = "scripts/build-local-baseline.ts"
+# Static and re-export specifiers. A relative one names a source the copy must hold; `zod` is
+# copied as files below and `node:` modules are built in, so any other package is refused.
+SPECIFIER = re.compile(r"""\b(?:from|import)\s*["']([^"']+)["']""")
+
+
+def generator_sources():
+    """The baseline generator and every source it reaches through relative imports."""
+    pending, found = [GENERATOR], set()
+    while pending:
+        name = pending.pop()
+        if name in found:
+            continue
+        path = ROOT / name
+        assert path.is_file() and not path.is_symlink(), "Baseline generator source missing: " + name
+        found.add(name)
+        specifiers = SPECIFIER.findall(path.read_text(encoding="utf-8"))
+        assert specifiers or name != GENERATOR, "Baseline generator imports were not found"
+        for specifier in specifiers:
+            if specifier == "zod" or specifier.startswith("node:"):
+                continue
+            assert specifier.startswith("./") or specifier.startswith("../"), \
+                "Baseline generator imports a package the copy lacks: " + specifier
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(name), specifier))
+            assert not target.startswith("../"), "Baseline generator imports outside the repository"
+            pending.append(re.sub(r"\.js$", ".ts", target))
+    return sorted(found)
+
+
 def check_diagnostics(messages, returncode, expected, statement):
     errors = [item["message"] for item in messages
               if item.get("reason") == "compiler-message" and item["message"]["level"] == "error"]
@@ -108,8 +139,8 @@ def run(target):
             inputs[name] = path.read_bytes()
         assert PROBE not in inputs, "Ownership fixture must not replace an existing input"
         receipt["inputs"] = {name: hashlib.sha256(content).hexdigest() for name, content in sorted(inputs.items())}
-        baseline_names = ["scripts/build-local-baseline.ts", "scripts/database-inputs.ts",
-                          "scripts/policy/migrations.ts", "supabase/migrations.json", "package.json", "bun.lock"]
+        # The generator's sources are derived from its imports, so a new import enters the copy.
+        baseline_names = generator_sources() + ["supabase/migrations.json", "package.json", "bun.lock"]
         baseline_names.extend(path.relative_to(ROOT).as_posix() for path in sorted((ROOT / "supabase/migrations").iterdir()))
         baseline = {name: (ROOT / name).read_bytes() for name in baseline_names}
         # Copy the checked generator's sole package dependency as ordinary files,

@@ -1,5 +1,16 @@
 # Open defects
 
+## D2062: Local baseline build script does not rerun when the generator's core sources change
+
+Found 2026-11-27 while tracing the Windows ownership failure in D2058. `apps/desktop/src-tauri/build.rs`
+tells Cargo to rerun the local baseline generation when `scripts/build-local-baseline.ts`, its two
+script helpers, the migrations, `package.json` or `bun.lock` change. Since `3cf11f17` the generator
+also imports `packages/core/src/database-migrations.ts`, `database-migration-sql.ts` and
+`primitives.ts`, which are not on that list, so an incremental native build after a change to them
+can embed a stale `local-baseline.sql`. Not reproduced: this machine has no Rust toolchain. A clean
+build and CI's fresh checkouts are unaffected. No source change yet; the fix is the same list derived
+or widened, verified where Cargo runs.
+
 ## D2061: Data adapter PostgreSQL case exceeds its 60-second deadline on the base commit
 
 Found 2026-11-26 in the release ledger slice's database suite. `data-adapter.database.test.ts`,
@@ -56,6 +67,18 @@ CI run on that fix shows what, if anything, fails next. Preserve `.local/ci/4602
 pull request from any branch will report a failing check until this is resolved, so a red check
 there is not evidence about that branch. Read the failing job logs, link the cause to D1935 or a new
 entry, and do not treat an unrelated green rerun as resolution.
+
+Read 2026-11-27 from the runs on the D1935 fix: every job passes the build. Ubuntu then failed to
+link the desktop shell without `libsecret-1`, and Windows' ownership check reported only that its
+valid sample did not compile, so `b0fcca3f` installs `libsecret-1-dev` and makes the check print
+the compiler's errors. On `b0fcca3f` macOS and Ubuntu pass, and the Windows errors show the desktop
+crate's build script failing to generate the local baseline inside the check's isolated source copy:
+since `3cf11f17` (on `main`) the generator imports three `packages/core/src` modules the copy never
+held. The check now derives the generator's sources from its relative imports and refuses any
+package import other than `zod`; locally the derived copy generates a baseline byte-identical to the
+real tree's. Windows was not rerun before this entry was written, and the local gate job's result
+was not yet reported. Preserve `.local/ci/140661440198.log`. D2062 records the same missing inputs
+in `build.rs`'s rerun list.
 
 ## D2057: WebKit personal export archive case times out in its fixture worker on main
 
