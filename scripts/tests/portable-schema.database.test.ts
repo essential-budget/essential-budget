@@ -73,6 +73,7 @@ describe("portable inventory against the actual hosted catalog", () => {
       "jobs",
       "mutation_receipts",
       "release_ledger",
+      "upgrade_lease",
     ])
       expect(result.tables.find((table) => table.table === name)).toMatchObject(
         { scope: "excluded" },
@@ -149,6 +150,6 @@ describe("portable inventory against the actual hosted catalog", () => {
     }
     expect(
       verifyPortableSchemaInventory(inventory, await catalog()).tables,
-    ).toHaveLength(115);
+    ).toHaveLength(116);
   });
 });

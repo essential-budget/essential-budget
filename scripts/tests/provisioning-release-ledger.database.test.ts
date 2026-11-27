@@ -38,7 +38,13 @@ const full = readMigrations(process.cwd());
 const earlier = {
   manifest: {
     ...full.manifest,
-    migrations: full.manifest.migrations.slice(0, -1),
+    // The last release before the ledger: every migration ahead of the one that creates it.
+    migrations: full.manifest.migrations.slice(
+      0,
+      full.manifest.migrations.findIndex(
+        (entry) => entry.id === hostedReleaseLedgerMigration,
+      ),
+    ),
   },
   sources: full.sources,
 };
@@ -265,7 +271,7 @@ it("records the first release through the bridge once, replays it exactly, and r
   });
   // The migration the classification names is the one that creates the table, so a history
   // holding it without the table reads as changed.
-  expect(full.manifest.migrations.at(-1)!.id).toBe(
+  expect(full.manifest.migrations.map((entry) => entry.id)).toContain(
     hostedReleaseLedgerMigration,
   );
   expect(

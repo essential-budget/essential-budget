@@ -7,7 +7,7 @@ import {
   provisioningOriginTarget,
 } from "@essential-budget/core/hosted-provisioning-origin";
 import { hostedReleaseRecordEntry } from "@essential-budget/core/hosted-release-ledger";
-import { provisioningManagementCredential } from "./provisioning-management-policy.js";
+import { provisioningManagementQuery } from "./provisioning-management-policy.js";
 import {
   provisioningReleaseApply,
   provisioningReleaseCommit,
@@ -33,28 +33,6 @@ export function provisioningReleaseObservation(input: unknown): unknown {
   const parsed = observationSchema.safeParse(input);
   if (!parsed.success) throw new DomainError("capability_unavailable");
   return parsed.data[0]!.release;
-}
-
-function descriptor(
-  projectReference: string,
-  credentialInput: unknown,
-  body: Readonly<Record<string, unknown>>,
-) {
-  const credential = provisioningManagementCredential(credentialInput);
-  return Object.freeze({
-    url:
-      "https://api.supabase.com/v1/projects/" +
-      projectReference +
-      "/database/query",
-    method: "POST" as const,
-    headers: Object.freeze({
-      Authorization: "Bearer " + credential.managementToken,
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      "Cache-Control": "no-store",
-    }),
-    body: JSON.stringify({ ...body, disable_statement_timeout: false }),
-  });
 }
 
 /** Build-owned SQL, this build's exact ledger and release entry; callers supply neither. */
@@ -90,7 +68,7 @@ export function createProvisioningReleasePolicy(build: {
           record,
           entry.buildId,
         );
-      return descriptor(record.project.reference, credential, {
+      return provisioningManagementQuery(record.project.reference, credential, {
         query: provisioningReleaseApply,
         parameters: [
           provisioningReleaseCommit,
@@ -105,7 +83,7 @@ export function createProvisioningReleasePolicy(build: {
           projectReference,
         );
       if (!reference.success) throw new DomainError("invalid_input");
-      return descriptor(reference.data, credential, {
+      return provisioningManagementQuery(reference.data, credential, {
         query: provisioningReleaseRead,
         read_only: true,
       });

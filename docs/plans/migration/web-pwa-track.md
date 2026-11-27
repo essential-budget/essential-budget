@@ -1,5 +1,12 @@
 # Website and PWA execution track
 
+The [upgrade lock](evidence/07.2-upgrade-lock.md) lets one owner's upgrade hold a hosted group at a
+time for a renewable ten-minute term, and fences every later database step of a term that expired
+or was taken over. All 32 planted defects are detected. **`bun run verify` was not run and is not
+passing.** CI passes the desktop build everywhere; Windows stays red at storage cases that refuse it
+by design (D2065), by developer decision. Next unused D2066. **07.2 and Phase 07 remain active**; U3,
+function staging keyed to an upgrade, is next.
+
 The [D1935 fix](evidence/07.2-d1935-desktop-config.md) unblocks the desktop build that every CI
 job runs; the website's build output is unchanged. D2058 stays open until CI shows what fails next.
 

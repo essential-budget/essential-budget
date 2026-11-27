@@ -1,5 +1,16 @@
 # Effective schema and target invariants
 
+## Instance upgrade lease
+
+Hosted migration `0204` adds the private single-row `eb_private.upgrade_lease`, seeded free at epoch
+0, its guard routine `eb_private.fn_upgrade_lease_guard()`, and the lease routines
+`fn_acquire_upgrade_lease`, `fn_renew_upgrade_lease`, `fn_release_upgrade_lease` and the fence
+`fn_require_upgrade_lease`, with no client privileges. Resource, access and portable inventories
+and generated hosted types agree; the table is excluded from portable content as installation
+metadata. Hosted schema is `0204`; local schema remains `0188`; portable content remains version 3.
+All 116 current tables have explicit portable classifications. See the
+[hosted provisioning contract](hosted-provisioning.md#upgrade-lease).
+
 ## Instance release ledger
 
 Hosted migration `0203` adds the private append-only `eb_private.release_ledger` and its guard

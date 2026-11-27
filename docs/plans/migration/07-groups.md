@@ -1,20 +1,41 @@
 # Phase 07: Sharing, group provisioning, and administration
 
-## Current handoff (2026-11-26)
+## Current handoff (2026-11-27)
 
 Phase 07 continues on its dedicated branch `feature/phase-07-groups`, started from `main` at
-`59249190`. This is not Phase 07 completion. `bun run test:unit` passes all **5,872 units/362 files**.
+`59249190`. This is not Phase 07 completion. `bun run test:unit` passes all **5,877 units/363 files**.
 No successful full `bun run verify` result is recorded: the latest attempt (2026-11-25) was stopped
 in its browser stage (D2056); of its failing cases, history and accounts also fail on `main` and
 planner and occurrences did not reproduce (D2056, D2060). Rerun that gate before release or completion claims.
 
 **Phase 07.2 and Phase 07 remain active.** Ordinary browser owner sign-in, guided recovery, typed
-remediation for refused initial migrations, the release-owned build record and the release ledger
-are implemented; the local unit and integration suites pass, and the PostgreSQL suite passes except
+remediation for refused initial migrations, the release-owned build record, the release ledger and
+the upgrade lease are implemented; the local unit and integration suites pass, and the PostgreSQL suite passes except
 `native-baseline` (no `cargo` here) and the pre-existing D2061 timeout. D2030 remains enabled and failing:
 Chromium can redeliver a claimed upload after a connection reset. Keep the exact assertion enabled.
-Next, slice U2 of the rewritten upgrade scope (the durable upgrade lock), scoped in its own evidence
-file before building. The D2056 history failure and the D2060 locator are test-only follow-ups. Hosted acceptance, D600/D1833, D2030 and full R1/R33 remain unaccepted.
+Next, slice U3 of the rewritten upgrade scope (function staging keyed to an upgrade), scoped in its
+own evidence file before building. The D2056 history failure and the D2060 locator are test-only follow-ups. Hosted acceptance, D600/D1833, D2030 and full R1/R33 remain unaccepted.
+
+The [upgrade lock](evidence/07.2-upgrade-lock.md) (upgrade slice U2) adds hosted migration `0204`,
+a one-row `eb_private.upgrade_lease` no client role can use. Acquire starts a ten-minute term with
+the next epoch on a free or expired lease, replays the same holder's live term, and reports another
+holder's as busy; renew extends only the caller's live term, and release empties it. Upgrade
+database steps call a fence that requires the migration lock and the caller's live term and holds
+the row until the step commits, so a takeover waits behind it and any later step of an old term
+fails. A read-only status read reports free, held, expired or unavailable. Nothing calls it yet;
+13.1's upgrade will. All **5,877 units/363 files**, **400 pure sources at four-metric 100%**,
+**4,540 platform cases/252 files** and 5,434 PostgreSQL cases pass; `native-baseline` needs `cargo`
+and `data-adapter` still times out (D2061). All 32 planted defects are detected. **`bun run verify`
+was not run for this slice and is not passing.** Inventory **2,476**; versions **0.0.153 / 0204 /
+0188**, backup content 3 unchanged. D2056-D2063 and D2065 are open; next unused D2066. **07.2 and
+Phase 07 remain active**; U3, function staging keyed to an upgrade, is next.
+
+CI now passes the desktop build on every platform after D1935. The macOS and Ubuntu jobs pass.
+Windows passes the build, the ownership check and the resource staging case, then stops at the
+storage cases that refuse Windows by design (D2065); by developer decision that job stays red until
+the Windows storage implementation exists. The local gate passes its build and fails one component
+case at its five-second deadline, a different case in each of two runs (D2063). D2058 records each layer;
+D2064 is resolved.
 
 The [D1935 fix](evidence/07.2-d1935-desktop-config.md) lets the desktop build load the shared
 website configuration: Node loaded it natively through the workspace package and could not resolve

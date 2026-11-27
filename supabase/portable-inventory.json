@@ -2265,6 +2265,19 @@
         "retired_at": "timestamptz?",
         "authority_kind": "text"
       }
+    },
+    {
+      "schema": "eb_private",
+      "table": "upgrade_lease",
+      "scope": "excluded",
+      "columns": {
+        "singleton": "bool",
+        "epoch": "int8",
+        "holder": "uuid?",
+        "acquired_at": "timestamptz?",
+        "expires_at": "timestamptz?"
+      },
+      "reason": "installation"
     }
   ]
 }

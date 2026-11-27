@@ -443,6 +443,41 @@ migrations cannot be ordered without compatibility metadata, so that case is `un
 observation authorizes nothing; nothing in the product calls the reader yet. See the
 [release ledger evidence](../plans/migration/evidence/07.2-release-ledger.md).
 
+## Upgrade lease
+
+Hosted migration `0204` adds `eb_private.upgrade_lease`, one row holding an epoch and, while a term
+is held, its holder, acquisition time and expiry. A guard trigger refuses inserts, deletes and
+truncation and lets the epoch advance only by one, only to a held lease and only when a term
+begins. Every write locks the row before it reads the database clock, the only clock it uses, so
+time spent waiting for the lock never counts against a term; no client role can read the table or
+execute its routines.
+
+`createProvisioningUpgradeLease` sends each operation as fixed SQL through the setup bridge after
+the migration lock, with only a holder (a version 4 UUID the client chooses for one upgrade) and an
+epoch as data:
+
+- **acquire** starts a ten-minute term with the next epoch on a free or expired lease. The same
+  holder's live term is returned unchanged (`held`), so a lost reply is resolved by asking again;
+  another holder's live term is `busy`, reported with its expiry and never its holder.
+- **renew** extends only the caller's live term by ten minutes from now; anything else is `lost`.
+- **release** empties the caller's term, live or expired, keeping its epoch; a replay in the same
+  term is `released`, and any other term is `lost`.
+- **read** reports `free`, `held` or `expired` with the epoch and expiry, or `unavailable` for a
+  group without the table, as one read-only statement that takes no lock. The holder is never read
+  back.
+
+Upgrade database steps call `eb_private.fn_require_upgrade_lease(holder, epoch)` after the migration
+lock. It raises `EB_UPGRADE_LEASE_ORDER` unless its transaction already holds that lock, the order
+every lease write takes, so a step can never hold the row while it waits for the lock. It raises
+`EB_UPGRADE_LEASE_LOST` unless the caller's term is live, and keeps the row locked until the step's
+transaction ends, so a takeover waits behind a step that passed it and any later step of the old
+term fails. A write that waits longer than the migration lock's ten-second timeout fails as an
+unavailable service rather than reporting `busy`. The lease fences only database steps that call
+it: function uploads and the bulk switch go through the Management API and never see it, and a
+Management token can still change the project directly. It serializes cooperating clients and is not a security boundary.
+Nothing in the product acquires it yet; Phase 13.1's upgrade will. See the
+[upgrade lock evidence](../plans/migration/evidence/07.2-upgrade-lock.md).
+
 ## Release-owned provisioning record
 
 `createProvisioningInitializer` is constructed from one build record: a build ID, the hosted
