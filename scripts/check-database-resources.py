@@ -7,7 +7,6 @@ import json
 import os
 from pathlib import Path
 import sys
-import subprocess
 import tempfile
 import time
 import unittest
@@ -66,18 +65,8 @@ class PublicationTests(unittest.TestCase):
     def test_windows_staging_has_protected_explicit_user_permissions_inherited_by_resources(self):
         with tempfile.TemporaryDirectory(prefix="essential-budget-staging-acl-") as temporary:
             root = Path(temporary)
-            # Timing for D2064: a bare PowerShell start and the security module's first load, each
-            # with a generous diagnostic bound, then the staging call under its own 30-second limit.
-            for label, command in [("start", "exit 0"), ("security-module", "$null = Get-Acl -LiteralPath $PWD")]:
-                started = time.monotonic()
-                try:
-                    probe = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", command],
-                                           cwd=root, stdin=subprocess.DEVNULL, capture_output=True, timeout=180)
-                    outcome = "exit " + str(probe.returncode)
-                except subprocess.TimeoutExpired:
-                    outcome = "timed out"
-                print(f"D2064 timing: powershell {label} {time.monotonic() - started:.1f}s ({outcome})",
-                      file=sys.stderr, flush=True)
+            # The first call in the case loads PowerShell's security module cold, as a build does
+            # (D2064); its time is printed so a slow runner shows how close it came to the bound.
             started = time.monotonic()
             try:
                 resources.secure_windows_staging(root)

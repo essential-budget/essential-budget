@@ -1,5 +1,16 @@
 # Open defects
 
+## D2065: Windows native check refuses its storage cases by design, so `check:native` cannot pass there
+
+Found 2026-11-27 at `2f73735e`, the first CI run whose Windows job reached
+`check-local-storage.py` (D2058). Its `StorageProcessTests.setUpClass` raises
+`Native Windows storage ACL implementation remains unavailable` on any non-POSIX system, so
+`check:native`, and with it the Windows desktop job, fails on Windows until that implementation
+exists. This is a deliberate refusal, not a regression: the Windows storage work is desktop scope,
+which the website track defers. Making the job pass needs either that implementation or a developer
+decision on how CI treats a refused platform; skipping the cases would weaken the check, so neither
+is done here. Preserve `.local/ci/140694038270.log`.
+
 ## D2064: Windows resource staging permission command exceeds its 30-second limit in CI
 
 Found 2026-11-27 at `4cf90cdc`, the first CI run whose Windows job passed the ownership check
@@ -17,6 +28,13 @@ diagnosis only, then the staging call's own time under its unchanged 30-second l
 when it times out. Locally, against a stand-in `powershell.exe`, all three lines print and the
 timeout still fails the case.
 
+Measured at `2f73735e`: a bare start took 1.5 seconds, the security module's first `Get-Acl` 55.7
+seconds, and the staging call after that 13.4 seconds, which passed. The cold module load is the
+cause. The staging call's bound is now 180 seconds, with the measurement cited at the call, and the
+warm-up probes are removed so the case again pays the cold load as a build does; it still prints the
+staging call's time. Stays open until a CI run shows the cold case passing. Preserve
+`.local/ci/140694038270.log`.
+
 ## D2063: Date format settings component case exceeds its five-second deadline in CI
 
 Found 2026-11-27 in the first CI local gate run to get past the build (D2058), at `1e3d11a0`.
@@ -26,6 +44,11 @@ Found 2026-11-27 in the first CI local gate run to get past the build (D2058), a
 neither the test nor the modules it imports. Not reproduced: browser and component suites run on
 this machine only with the developer's go-ahead, so whether it fails on `main` or under load alone
 was not measured. Preserve `.local/ci/140675151089.log`. No deadline or test change.
+
+At `2f73735e` a different case timed out at the same deadline:
+`group-email-settings.component.test.tsx`, "configures and disables with explicit review in en
+without sending email". A different case each run points at the runner's speed rather than one
+test, but no cause is measured. Preserve `.local/ci/140694024700.log`.
 
 ## D2062: Local baseline build script does not rerun when the generator's core sources change
 

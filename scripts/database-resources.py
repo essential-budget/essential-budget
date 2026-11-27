@@ -346,8 +346,11 @@ foreach ($id in @($sid.Value, 'S-1-5-18', 'S-1-5-32-544')) {
 Set-Acl -LiteralPath $p -AclObject $acl
 """
     encoded = base64.b64encode(script.encode("utf-16le")).decode("ascii")
+    # Set-Acl's first use in a session loads PowerShell's security module, measured at 56 seconds on
+    # a fresh CI runner and 13 seconds for the call once loaded (D2064), so the bound leaves room for
+    # that cold load rather than assuming a warm machine.
     run(["powershell.exe", "-NoProfile", "-NonInteractive", "-EncodedCommand", encoded],
-        input_bytes=json.dumps(str(directory)).encode("ascii"), timeout=30,
+        input_bytes=json.dumps(str(directory)).encode("ascii"), timeout=180,
         failure_message="Windows resource staging permissions unavailable")
 
 
