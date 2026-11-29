@@ -1,5 +1,19 @@
 # Open defects
 
+## D2068: Invitation email component case fails fast in CI with the runner to itself
+
+Found 2026-11-29 at `18dfbb90`. With `test:component` in its own turbo run, one `local-gate` run
+fails `group-invitation-email.component.test.tsx`, "closing a prepared form sends nothing and a new
+explicit form gets a fresh request", and passes the other 321 (suite 98.7 seconds). The case fails
+after 136 ms, not at a deadline: at line 231, the third `open()`, the synchronous query finds no
+"Send invitation email" dialog right after the click. The page snapshot shows that invitation's
+"Send invitation email" button enabled and every section `aria-busy="false"`. The panel's click
+handler returns early when `waiting` or the `operation.current` ref is set; a ref can be set while
+the page still renders as idle, which would fit, but that is a hypothesis. The same case failed at
+`c521c89c` (D2063), and the six CI component runs since D2063's fix passed. Not reproduced: the file passes 40
+of 40 runs on this machine. Preserve `.local/ci-18dfbb90/` and `.local/d2063-invite/`. No test or
+source change.
+
 ## D2067: CI browser suites fail on timeouts when they run together beside the native check
 
 Found 2026-11-29 at `e5a4ba55`, the first head whose CI gate reached the browser stage (after D2066's
@@ -34,6 +48,21 @@ stopped there, so `check:archive-storage` and `check:pwa` did not run. By develo
 three suites now run in one turbo run with `--concurrency=1 --continue=dependencies-successful`:
 still one at a time, every suite runs to the end, and the run still fails if any suite fails.
 Preserve `.local/ci-dcbcbb6a/`.
+
+Reproduced 2026-11-29 in Linux WebKit, with the developer's go-ahead, in the official Playwright
+image for the pinned 1.64.1 (`mcr.microsoft.com/playwright:v1.64.1-noble`, arm64 digest
+`sha256:f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197`), with 4 CPUs, 7 GB and
+no network. The checkout is mounted with host-built packages. The probe server's one `bun build` is
+replaced by a shim that refuses any other command and requires that build's four outputs, which
+were built on the host by the same command with bun 1.3.13. Differences from CI: arm64 rather than
+x86_64, and Node 26.13.0 rather than 22.22.3 for the runner and server. The WebKit project passes 24
+of 26. The two that fail are the large archive cases, `saves and independently recovers 261
+encrypted entries` and `selected-file recovery Worker large`, and both wait for a `download` event
+that never comes. Rerun alone with a 300-second limit as a diagnostic (the suite's limit is
+unchanged), both still wait the full five minutes, so the large download hangs rather than runs
+slowly. The offer itself returns. The small-archive cases that failed in CI (`Worker production`,
+the cancellation cases) pass here. Why WebKit never starts the large download, and whether the
+service worker or the browser stops it, is not established. Preserve `.local/d2067-webkit/`.
 
 ## D2066: CI local gate reaches its 25-minute job limit before its later stages run
 
