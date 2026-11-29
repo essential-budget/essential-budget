@@ -1,5 +1,25 @@
 # Open defects
 
+## D2072: U4 rehearsal sometimes classifies the documented provider's switch as mixed
+
+Found 2026-11-29 in the first split-gate run at `7bae92a0`, pull-request run, database stage.
+`packages/feasibility/tests/function-switch.integration.test.ts`, case "reports each documented
+behavior as its own outcome", expected S4 `no-mixed-round-seen` for the scripted documented
+provider, which switches a set at once, and received `mixed`. All other outcomes matched. The same
+case passed in the push run at the same commit. If the classifier or its sampler can report a mixed
+round for a provider that never serves one, U4's hosted run could report a mixed switch that did not
+happen. Not reproduced or measured; no fixture, sample bound or classifier change. Preserve
+`.local/ci-7bae92a0/database-pr.log`.
+
+## D2071: Portable recovery integration case exceeds its five-second deadline in CI
+
+Found 2026-11-29 in the first split-gate run at `7bae92a0`, push run, database stage.
+`packages/platform/tests/portable-recovery.integration.test.ts`, case "preserves projection failure
+over cleanup failure and refuses failed normal closure", ended with `Test timed out in 5000ms` at
+5,246 ms; 253 of 254 platform integration files passed. It passed in the pull-request run's
+integration step at the same commit. Not reproduced or measured; no deadline change. Preserve
+`.local/ci-7bae92a0/database.log`.
+
 ## D2070: WebKit recovery Worker large case does not finish cleanup of its job storage
 
 Found 2026-11-29 in the pinned Linux WebKit container, after D2069's patch let encryption succeed.
@@ -149,6 +169,11 @@ of the split itself were found and fixed:
 - **The PWA jobs had no database image.** The Chromium PWA shard failed 567 of 664 cases in 21
   minutes, 566 of them with `Disposable database: docker run failed`. Its disposable PostgreSQL uses
   `--pull=never`, and the PWA jobs did not pull the image. Both PWA jobs now pull it.
+
+In both runs the database stage then ran `check:database` from about 16:22 until its 90-minute limit
+canceled the job at 17:40, without reporting. Turbo prints a task's output when it ends, so its
+progress is unknown. Locally the suite has 5,434 cases. The integration step before it took 119 and
+652 seconds.
 
 ## D2065: Windows native check refuses its storage cases by design, so `check:native` cannot pass there
 
