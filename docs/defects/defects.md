@@ -173,7 +173,7 @@ of the split itself were found and fixed:
 In both runs the database stage then ran `check:database` from about 16:22 until its 90-minute limit
 canceled the job at 17:40, without reporting. Turbo prints a task's output when it ends, so its
 progress is unknown. Locally the suite has 5,434 cases. The integration step before it took 119 and
-652 seconds.
+652 seconds. By developer decision the database stage's limit is raised to 240 minutes to measure it.
 
 ## D2065: Windows native check refuses its storage cases by design, so `check:native` cannot pass there
 
