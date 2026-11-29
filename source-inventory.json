@@ -1667,6 +1667,10 @@
     "kind": "test",
     "reason": "Actual native child-process lock contention, concurrent creation, crash release and guaranteed owned-fixture cleanup."
   },
+  "scripts/check-local-storage-controls.py": {
+    "kind": "test",
+    "reason": "Portable controls that each platform runs its own storage process cases and an unknown platform fails."
+  },
   "apps/desktop/src-tauri/native/src/local_connection.rs": {
     "kind": "native-pure",
     "reason": "Pure PostgreSQL connection environment policy measured by native unit coverage."

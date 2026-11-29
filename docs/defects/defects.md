@@ -155,7 +155,17 @@ Found 2026-11-29: the refusal's message is out of date. The Windows storage prer
 (`docs/plans/migration/evidence/03.3-windows-storage.md`) already implements the Windows storage
 ACLs and passes its cases on Windows Server 2022 through `check:windows-storage`. What has no
 Windows form is `check-local-storage.py` itself, which `check:native` runs on every platform. The
-developer asked on 2026-11-29 to include Windows in the CI fix; how is still to be decided.
+developer asked on 2026-11-29 to include Windows in the CI fix.
+
+Change, 2026-11-29: on Windows, `check-local-storage.py` now runs `check-windows-storage.py` and
+`check-windows-installation.py`, the 03.3 cases on actual Win32 handles, instead of refusing. Both
+run, and the check fails if either fails. On POSIX the 10 Unix cases run unchanged, and any other
+platform fails. The Windows scripts cover ACLs, process exclusion, crash and error release,
+concurrent creation and installation records. The three Unix socket namespace cases have no Windows
+form, because the Windows PostgreSQL server listens on `127.0.0.1` with `unix_socket_directories=`
+empty. `check-local-storage-controls.py`, added to `check:native`, caught each of five planted
+routing defects. Whether those cases pass on the CI Windows runner, and what `check:native` meets
+after them, is not yet measured.
 
 ## D2062: Local baseline build script does not rerun when the generator's core sources change
 

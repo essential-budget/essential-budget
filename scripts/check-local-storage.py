@@ -9,6 +9,7 @@ import secrets
 import shutil
 import socket
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -72,7 +73,7 @@ class StorageProcessTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         if os.name != "posix":
-            raise RuntimeError("Native Windows storage ACL implementation remains unavailable")
+            raise RuntimeError("Unix storage process cases require a POSIX system")
         build = subprocess.run([
             "cargo", "build", "--manifest-path", str(ROOT / "apps/desktop/src-tauri/Cargo.toml"),
             "--locked", "--offline", "--no-default-features", "--features", "runtime-probe",
@@ -294,5 +295,26 @@ class StorageProcessTests(unittest.TestCase):
             self.assertFalse((root / "installation.json").exists())
 
 
+# Windows runs its own storage cases (03.3): ACLs, process exclusion, crash and error
+# release, concurrent creation and installation records, each on actual Win32 handles.
+# Its PostgreSQL listens on loopback TCP with no socket directory, so the Unix socket
+# namespace cases above have no Windows form.
+WINDOWS_CASES = ("check-windows-storage.py", "check-windows-installation.py")
+
+
+def run_platform_cases(name=os.name, run=subprocess.run, unix=unittest.main):
+    if name == "posix":
+        unix()
+        return 0
+    if name != "nt":
+        raise SystemExit("Local storage cases have no form for this platform: " + name)
+    codes = [run([sys.executable, str(Path(__file__).with_name(script))], cwd=ROOT).returncode
+             for script in WINDOWS_CASES]
+    failed = [script for script, code in zip(WINDOWS_CASES, codes) if code != 0]
+    if failed:
+        raise SystemExit("Windows storage cases failed: " + ", ".join(failed))
+    return 0
+
+
 if __name__ == "__main__":
-    unittest.main()
+    run_platform_cases()
