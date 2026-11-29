@@ -1,6 +1,6 @@
 # Acceptance and evidence matrix
 
-## Current handoff (2026-11-28)
+## Current handoff (2026-11-29)
 
 Phase 07 continues on its dedicated branch `feature/phase-07-groups`, started from `main` at
 `59249190`. This is not Phase 07 completion. `bun run test:unit` passes all **5,886 units/365 files**.
@@ -10,11 +10,25 @@ planner and occurrences did not reproduce (D2056, D2060). Rerun that gate before
 
 **Phase 07.2 and Phase 07 remain active.** Ordinary browser owner sign-in, guided recovery, typed
 remediation for refused initial migrations, the release-owned build record, the release ledger,
-the upgrade lease and upgrade function staging are implemented; the local unit and integration suites pass, and the PostgreSQL suite passes except
+the upgrade lease, upgrade function staging and the offline function switch measurement are implemented; the local unit and integration suites pass, and the PostgreSQL suite passes except
 `native-baseline` (no `cargo` here) and the pre-existing D2061 timeout. D2030 remains enabled and failing:
 Chromium can redeliver a claimed upload after a connection reset. Keep the exact assertion enabled.
-Next, slice U4 of the rewritten upgrade scope (a hosted measurement of the function switch), which
+Next is the hosted run of slice U4 (the function switch measurement, whose offline controller is built), which
 needs the local hosted-validation handoff this machine does not have yet. The D2056 history failure and the D2060 locator are test-only follow-ups. Hosted acceptance, D600/D1833, D2030 and full R1/R33 remain unaccepted.
+
+The [function switch measurement](evidence/07.2-upgrade-function-switch.md) (upgrade slice U4)
+builds the opt-in hosted controller `packages/feasibility/probes/hosted-function-switch.py` and its
+offline checks. It asks ten questions of the Management API (S1 to S10): whether bundle-only uploads
+stay inert, whether the bulk switch lists and serves all ten functions together, whether a refused
+switch is all or nothing, whether resending it is harmless, and what a stale writer's late upload or
+switch and two concurrent switches do. It records each outcome with the design consequence named in
+advance and never asserts one. **No hosted call has been made**: the run waits for the local
+hosted-validation handoff, which must say how to retrieve a scoped Management API token for one
+free-plan organization, a seed project there, and confirmation of room for one more project.
+**24 offline controls** and **4 rehearsal cases** pass, and all 35 planted defects are detected.
+**`bun run verify` was not run and is not passing.** Inventory **2,487**; versions **0.0.153 / 0205
+/ 0188** unchanged. D2056-D2062, D2065 and D2066 are open; next unused D2067. **07.2 and Phase 07
+remain active**; next is U4's hosted run once the handoff exists, then 13.1.
 
 The [upgrade function stage](evidence/07.2-upgrade-function-stage.md) (upgrade slice U3) adds
 hosted migration `0205`, a private `eb_private.upgrade_function_stage` holding one record per
