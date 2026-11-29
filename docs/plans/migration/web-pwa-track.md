@@ -3,7 +3,8 @@
 The [function switch measurement](evidence/07.2-upgrade-function-switch.md) builds U4's opt-in hosted
 controller and its offline checks; all 35 planted defects are detected. **No hosted call has been
 made**, and the run waits for the local hosted-validation handoff. Nothing in it reaches a browser.
-**`bun run verify` was not run and is not passing.** Next unused D2067. **07.2 and Phase 07 remain
+**`bun run verify` was not run and is not passing.** CI browser suites now run one at a time
+(D2067). Next unused D2068. **07.2 and Phase 07 remain
 active**; next is U4's hosted run once the handoff exists, then 13.1.
 
 The [upgrade function stage](evidence/07.2-upgrade-function-stage.md) lets an upgrade stage a

@@ -27,7 +27,7 @@ hosted-validation handoff, which must say how to retrieve a scoped Management AP
 free-plan organization, a seed project there, and confirmation of room for one more project.
 **24 offline controls** and **4 rehearsal cases** pass, and all 35 planted defects are detected.
 **`bun run verify` was not run and is not passing.** Inventory **2,487**; versions **0.0.153 / 0205
-/ 0188** unchanged. D2056-D2062, D2065 and D2066 are open; next unused D2067. **07.2 and Phase 07
+/ 0188** unchanged. D2056-D2062 and D2065-D2067 are open; next unused D2068. **07.2 and Phase 07
 remain active**; next is U4's hosted run once the handoff exists, then 13.1.
 
 The [upgrade function stage](evidence/07.2-upgrade-function-stage.md) (upgrade slice U3) adds
@@ -67,8 +67,8 @@ CI now passes the desktop build on every platform after D1935. The macOS and Ubu
 Windows passes the build, the ownership check and the resource staging case, then stops at the
 storage cases that refuse Windows by design (D2065); by developer decision that job stays red until
 the Windows storage implementation exists. The local gate passes its build and passes the component stage since
-D2063's fix, then reaches the job's 25-minute limit before its later stages start (D2066); the
-limit is now 120 minutes for one measuring run. D2058 records each layer;
+D2063's fix. With the job limit at 120 minutes for measurement (D2066) it reaches the browser
+stage, where suites running together fail on timeouts (D2067); they now run one at a time. D2058 records each layer;
 D2064 is resolved.
 
 The [D1935 fix](evidence/07.2-d1935-desktop-config.md) lets the desktop build load the shared

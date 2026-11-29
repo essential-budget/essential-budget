@@ -17,7 +17,7 @@
     "test:unit": "node scripts/run-local.mjs check:unit",
     "test:coverage": "node scripts/run-local.mjs check:source check:coverage probe:coverage && bun run report:coverage",
     "test:integration": "node scripts/run-local.mjs test:integration",
-    "verify": "bun run format:check && node scripts/run-local.mjs test:component && node scripts/run-local.mjs build build:image-services lint lint:styles check:lint type-check check:types check:source check:unused probe:coverage check:hygiene-artifacts check:network check:archive-storage check:archive-delivery check:pwa check:native && node scripts/run-local.mjs check:coverage && bun run test:integration && node scripts/run-local.mjs check:database && bun run test:e2e && bun run test:e2e:smoke && bun run report:coverage",
+    "verify": "bun run format:check && node scripts/run-local.mjs test:component && node scripts/run-local.mjs build build:image-services lint lint:styles check:lint type-check check:types check:source check:unused probe:coverage check:hygiene-artifacts check:network check:native && node scripts/run-local.mjs check:archive-delivery && node scripts/run-local.mjs check:archive-storage && node scripts/run-local.mjs check:pwa && node scripts/run-local.mjs check:coverage && bun run test:integration && node scripts/run-local.mjs check:database && bun run test:e2e && bun run test:e2e:smoke && bun run report:coverage",
     "build:probe": "turbo run build:probe",
     "probe:native": "turbo run probe:native",
     "probe:restricted-network": "turbo run probe:restricted-network",

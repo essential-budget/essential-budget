@@ -1,5 +1,25 @@
 # Open defects
 
+## D2067: CI browser suites fail on timeouts when they run together beside the native check
+
+Found 2026-11-29 at `e5a4ba55`, the first head whose CI gate reached the browser stage (after D2066's
+120-minute measuring bound). Both `local-gate` runs fail after about 32 minutes in the main turbo
+run, where `check:archive-delivery`, `check:archive-storage` and `check:pwa` each start one
+Playwright worker at the same moment as `check:native`, on a 4-vCPU runner. `check:archive-delivery`
+fails `selected-file recovery Worker large` at its 60-second test limit (both engines in one run,
+WebKit in the other; 50 and 51 of 52 pass, and its Chromium file took 12.0 minutes), and turbo then
+stops the other two. By then `check:archive-storage` lists four cases in each run, three failed and
+one interrupted by the stop (Chromium `report archive stages encrypted bytes and verifies full
+native readback`, both engines' `personal-export-many`, and one WebKit `writer-*` case), on
+`Fixture worker timeout`, deep equality and `NoModificationAllowedError` in teardown, with 55 and 57
+not run. `check:pwa` lists four Chromium cases in one run, three failed and one interrupted
+(`budget-forms` conflict reads and three `budget-sharing` cases), with 1,264 not run. The WebKit `personal-export-many` timeout is D2057 and the teardown lock matches
+D1194, both seen before only while other browser suites ran. Contention fits the timeouts, as in
+D2063, but is not measured: browser suites run on this machine only with a go-ahead. By developer
+decision `verify` now runs the three suites one at a time, each in its own turbo run after the main
+run, the same locally and in CI; no deadline or test changes. The next CI run shows whether each
+passes alone and how long it takes. Preserve `.local/ci-e5a4ba55/`.
+
 ## D2066: CI local gate reaches its 25-minute job limit before its later stages run
 
 Found 2026-11-28 at `b3b163fb`, the first head where the component stage passes in CI (D2063). Both
