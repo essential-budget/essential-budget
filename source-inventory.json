@@ -107,6 +107,10 @@
     "kind": "fixture",
     "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
   },
+  "packages/feasibility/probes/switch-function.js": {
+    "kind": "fixture",
+    "reason": "Nonproduction function that serves the marker it was uploaded with"
+  },
   "packages/feasibility/probes/browser/archive.ts": {
     "kind": "fixture",
     "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
@@ -327,7 +331,19 @@
     "kind": "test",
     "reason": "Nonproduction behavioral test or test setup boundary"
   },
+  "packages/feasibility/tests/function-switch.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
   "packages/feasibility/tests/management-substitute.py": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/function-switch-controls.py": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/function-switch-substitute.py": {
     "kind": "test",
     "reason": "Nonproduction behavioral test or test setup boundary"
   },
@@ -2558,6 +2574,10 @@
   "packages/feasibility/probes/hosted-worker.py": {
     "kind": "fixture",
     "reason": "Opt-in disposable managed worker, scheduler, redirect, retention and runtime-budget validation; credentials arrive only on stdin"
+  },
+  "packages/feasibility/probes/hosted-function-switch.py": {
+    "kind": "fixture",
+    "reason": "Opt-in disposable managed bulk function switch and stale-writer measurement; credentials arrive only on stdin"
   },
   "packages/feasibility/probes/worker-controls.py": {
     "kind": "test",
