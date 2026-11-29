@@ -9497,7 +9497,7 @@
   },
   "packages/core/src/hosted-provisioning-function-stage.ts": {
     "kind": "pure",
-    "reason": "Original-bound nonsecret initial function staging intents, monotonic dispatch/receipts and complete-set recovery decisions."
+    "reason": "Original-bound nonsecret initial and per-term upgrade function staging intents, baselines, monotonic dispatch/receipts and complete-set recovery decisions."
   },
   "packages/core/tests/hosted-provisioning-function-stage.unit.test.ts": {
     "kind": "test",
@@ -9509,7 +9509,7 @@
   },
   "packages/platform/src/provisioning-function-stage-store.ts": {
     "kind": "effect",
-    "reason": "Atomic browser staging claims and original receipt retention without credentials or retry reset."
+    "reason": "Atomic browser initial staging claims and original receipt retention without credentials or retry reset; upgrade records refused."
   },
   "packages/platform/probes/provisioning-function-stage-browser.ts": {
     "kind": "fixture",
@@ -9525,7 +9525,7 @@
   },
   "packages/platform/src/provisioning-function-stage-policy.ts": {
     "kind": "pure",
-    "reason": "Captured release manifests and fixed parameterized remote staging requests with strict original response validation."
+    "reason": "Captured release manifests and fixed parameterized remote initial and per-term upgrade staging requests with strict original response validation."
   },
   "packages/platform/tests/provisioning-function-stage-fixture.ts": {
     "kind": "fixture",
@@ -9902,5 +9902,29 @@
   "supabase/migrations/0204_upgrade_lease.sql": {
     "kind": "effect",
     "reason": "Private single-row upgrade lease with epoch-guarded terms, its lease functions and fence, and no client privileges."
+  },
+  "supabase/migrations/0205_upgrade_function_stage.sql": {
+    "kind": "effect",
+    "reason": "Private per-term upgrade function stage records writable only while their own lease term is live, with no client privileges."
+  },
+  "packages/platform/src/provisioning-upgrade-function-stage-sql.ts": {
+    "kind": "pure",
+    "reason": "Fixed fenced upgrade stage compare-and-swap through the setup bridge and the fixed read-only per-term stage read."
+  },
+  "packages/core/tests/hosted-provisioning-function-upgrade.unit.test.ts": {
+    "kind": "test",
+    "reason": "Upgrade intent binding and refusals, shared stage transitions across kinds and terms, recovery yield and baseline checks."
+  },
+  "packages/platform/tests/provisioning-upgrade-function-stage-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Upgrade stage request descriptors with the holder as bound data, kind and build separation, unchanged initial requests and per-term reads."
+  },
+  "packages/platform/tests/provisioning-function-upgrade.integration.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic upgrade staging and publication within one term, baseline refusal, lost terms and kind separation."
+  },
+  "scripts/tests/provisioning-upgrade-function-stage.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL proof of the upgrade stage table's guards and grants, fenced writes, binding refusals and a takeover held behind a write."
   }
 }

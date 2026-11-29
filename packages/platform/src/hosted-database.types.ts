@@ -403,6 +403,10 @@ export type Database = {
         after_id: string | null;
         completed: boolean;
       };
+      upgrade_function_stage: {
+        epoch: string;
+        stage: DatabaseJson;
+      };
       upgrade_lease: {
         singleton: boolean;
         epoch: string;

@@ -2278,6 +2278,16 @@
         "expires_at": "timestamptz?"
       },
       "reason": "installation"
+    },
+    {
+      "schema": "eb_private",
+      "table": "upgrade_function_stage",
+      "scope": "excluded",
+      "columns": {
+        "epoch": "int8",
+        "stage": "jsonb"
+      },
+      "reason": "installation"
     }
   ]
 }

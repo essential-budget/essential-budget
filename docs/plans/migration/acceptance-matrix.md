@@ -1,20 +1,39 @@
 # Acceptance and evidence matrix
 
-## Current handoff (2026-11-27)
+## Current handoff (2026-11-28)
 
 Phase 07 continues on its dedicated branch `feature/phase-07-groups`, started from `main` at
-`59249190`. This is not Phase 07 completion. `bun run test:unit` passes all **5,877 units/363 files**.
+`59249190`. This is not Phase 07 completion. `bun run test:unit` passes all **5,886 units/365 files**.
 No successful full `bun run verify` result is recorded: the latest attempt (2026-11-25) was stopped
 in its browser stage (D2056); of its failing cases, history and accounts also fail on `main` and
 planner and occurrences did not reproduce (D2056, D2060). Rerun that gate before release or completion claims.
 
 **Phase 07.2 and Phase 07 remain active.** Ordinary browser owner sign-in, guided recovery, typed
-remediation for refused initial migrations, the release-owned build record, the release ledger and
-the upgrade lease are implemented; the local unit and integration suites pass, and the PostgreSQL suite passes except
+remediation for refused initial migrations, the release-owned build record, the release ledger,
+the upgrade lease and upgrade function staging are implemented; the local unit and integration suites pass, and the PostgreSQL suite passes except
 `native-baseline` (no `cargo` here) and the pre-existing D2061 timeout. D2030 remains enabled and failing:
 Chromium can redeliver a claimed upload after a connection reset. Keep the exact assertion enabled.
-Next, slice U3 of the rewritten upgrade scope (function staging keyed to an upgrade), scoped in its
-own evidence file before building. The D2056 history failure and the D2060 locator are test-only follow-ups. Hosted acceptance, D600/D1833, D2030 and full R1/R33 remain unaccepted.
+Next, slice U4 of the rewritten upgrade scope (a hosted measurement of the function switch), which
+needs the local hosted-validation handoff this machine does not have yet. The D2056 history failure and the D2060 locator are test-only follow-ups. Hosted acceptance, D600/D1833, D2030 and full R1/R33 remain unaccepted.
+
+The [upgrade function stage](evidence/07.2-upgrade-function-stage.md) (upgrade slice U3) adds
+hosted migration `0205`, a private `eb_private.upgrade_function_stage` holding one record per
+upgrade lease term that no client role can use. A record changes only while its own term holds the
+lease and is live; the guard locks the lease row while it checks, so even a writer that skips the
+fence holds a takeover until it commits, and an earlier term's record is frozen. An upgrade intent
+names the claimed origin, the term, the release it replaces and this build, never the holder, and
+staging starts only when the published functions equal its baseline exactly. Each write runs after
+the upgrade's migrations, under the migration lock and the fence, and rechecks the origin, the
+installation, the full history and the ledger's last release before a compare-and-swap. Initial
+setup's requests are byte for byte unchanged and its creation record is untouched; the browser
+store refuses upgrade records, and the per-term journal is 13.1's. Nothing calls it yet. All
+**5,886 units/365 files**, **401 pure sources at four-metric 100%**, 4,542 of 4,544 platform cases
+(two load timeouts outside this slice, which pass alone) and 5,442 PostgreSQL cases pass; `native-baseline` needs `cargo` and `data-adapter`
+still times out (D2061). All 49 planted defects are detected. **`bun run verify` was not run for
+this slice and is not passing.** Inventory **2,482**; versions **0.0.153 / 0205 / 0188**, backup
+content 3 unchanged. D2056-D2063 and D2065 are open; next unused D2066. **07.2 and Phase 07 remain
+active**; U4, the hosted measurement of the function switch, is next and needs the local
+hosted-validation handoff.
 
 The [upgrade lock](evidence/07.2-upgrade-lock.md) (upgrade slice U2) adds hosted migration `0204`,
 a one-row `eb_private.upgrade_lease` no client role can use. Acquire starts a ten-minute term with

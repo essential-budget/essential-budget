@@ -1,5 +1,12 @@
 # Website and PWA execution track
 
+The [upgrade function stage](evidence/07.2-upgrade-function-stage.md) lets an upgrade stage a
+complete later function set within its own lease term before the switch, leaving initial setup
+unchanged. All 49 planted defects are detected. **`bun run verify` was not run and is not
+passing.** Windows stays red at storage cases that refuse it by design (D2065), by developer
+decision. Next unused D2066. **07.2 and Phase 07 remain active**; U4, a hosted measurement of the
+switch, is next and needs the local hosted-validation handoff.
+
 The [upgrade lock](evidence/07.2-upgrade-lock.md) lets one owner's upgrade hold a hosted group at a
 time for a renewable ten-minute term, and fences every later database step of a term that expired
 or was taken over. All 32 planted defects are detected. **`bun run verify` was not run and is not

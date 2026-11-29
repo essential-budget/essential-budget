@@ -4,6 +4,7 @@ import {
 } from "@essential-budget/core/hosted-function-artifacts";
 import {
   createProvisioningFunctionStageIntent,
+  createProvisioningFunctionUpgradeIntent,
   prepareProvisioningFunctionStage,
   markProvisioningFunctionStageDispatched,
   observeProvisioningFunctionStage,
@@ -92,4 +93,57 @@ export function publishedFunctions() {
     import_map_path: null,
     ezbr_sha256: "opaque-" + service,
   }));
+}
+
+// An upgrade of the fixture group, created by the fixture build and recorded as ledger row 1, to
+// a later build. The published baseline is version 1 of each function; the upgrade stages 2.
+export const upgradeHolder = "00000000-0000-4000-8000-0000000000a1";
+export const upgradeBuildId = "d".repeat(64);
+export function upgradeBuild() {
+  return { ...stageBuild(), buildId: upgradeBuildId };
+}
+export function upgradeFrom(migrationCount = 2) {
+  return {
+    ordinal: 1,
+    buildId: intent.buildId,
+    migrationCount,
+    functionFingerprint: "e".repeat(64),
+  };
+}
+export function upgradeIntent(
+  originInput: unknown = origin,
+  epoch = 1,
+  from: unknown = upgradeFrom(),
+) {
+  return createProvisioningFunctionUpgradeIntent({
+    deploymentId: "00000000-0000-4000-8000-000000000004",
+    requestedAt: intent.requestedAt,
+    origin: originInput,
+    record,
+    epoch,
+    from,
+    buildId: upgradeBuildId,
+    manifest: functionManifest(),
+    baseline: Object.fromEntries(
+      hostedFunctionCatalog.map(({ service }) => [
+        service,
+        { id: "synthetic-" + service, version: 1 },
+      ]),
+    ),
+  });
+}
+export function upgradeReceipt(service: HostedFunctionService = "images") {
+  return { ...stageReceipt(service), version: 2 };
+}
+export function completeUpgrade(input = upgradeIntent()) {
+  let record = prepareProvisioningFunctionStage(input);
+  for (const { service } of hostedFunctionCatalog)
+    record = observeProvisioningFunctionStage(
+      markProvisioningFunctionStageDispatched(record, service),
+      upgradeReceipt(service),
+    );
+  return record;
+}
+export function upgradedFunctions(version = 2) {
+  return publishedFunctions().map((entry) => ({ ...entry, version }));
 }

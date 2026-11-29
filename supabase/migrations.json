@@ -1225,6 +1225,12 @@
       "file": "supabase/migrations/0204_upgrade_lease.sql",
       "scope": "hosted",
       "sha256": "6a510dc5c7ff0d5cfa940e5d848e67114ef0adcea16a32ae48e78b2d121cb7cc"
+    },
+    {
+      "id": "0205_upgrade_function_stage",
+      "file": "supabase/migrations/0205_upgrade_function_stage.sql",
+      "scope": "hosted",
+      "sha256": "1e0c990fcd4975d14e7c4ff10d355d0fb7349e7ff182c269b4ad431bd224ab51"
     }
   ]
 }

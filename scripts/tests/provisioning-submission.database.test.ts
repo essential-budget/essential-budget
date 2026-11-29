@@ -85,7 +85,7 @@ it("applies and concurrently replays the complete hosted build through one bound
   expect(await execute(body)).toEqual([{ committed: true }]);
   expect(
     await database.sql("SELECT count(*) FROM eb_private.schema_migrations"),
-  ).toBe("204");
+  ).toBe("205");
   const committed = await ledger();
   await Promise.all([execute(body), execute(body)]);
   expect(await ledger()).toBe(committed);

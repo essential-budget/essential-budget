@@ -35,8 +35,12 @@ const full = readMigrations(process.cwd());
 const earlier = {
   manifest: {
     ...full.manifest,
-    migrations: full.manifest.migrations.filter(
-      (entry) => entry.id !== "0204_upgrade_lease",
+    // The last release before the lease: every migration ahead of the one that creates it.
+    migrations: full.manifest.migrations.slice(
+      0,
+      full.manifest.migrations.findIndex(
+        (entry) => entry.id === "0204_upgrade_lease",
+      ),
     ),
   },
   sources: full.sources,

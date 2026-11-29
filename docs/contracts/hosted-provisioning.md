@@ -478,6 +478,47 @@ Management token can still change the project directly. It serializes cooperatin
 Nothing in the product acquires it yet; Phase 13.1's upgrade will. See the
 [upgrade lock evidence](../plans/migration/evidence/07.2-upgrade-lock.md).
 
+## Upgrade function staging
+
+Hosted migration `0205` adds `eb_private.upgrade_function_stage`, one function stage record per
+upgrade lease term, keyed by the term's epoch. A guard trigger refuses deletes, truncation and a
+changed epoch, and allows an insert or update only while the lease is held and live at that row's
+epoch. It locks the lease row `FOR SHARE` while it checks, so even a writer that skips the fence
+holds any change to the lease until it commits (under repeatable read it fails instead), and a
+term's record is frozen once the term ends or a later one begins. Rows are never removed, so the
+table keeps one row per term with no retention; each read returns only the named term's row. The
+setup origin's `stage` keeps initial setup's record unchanged, and no client role can read or write
+either.
+
+An upgrade intent (`createProvisioningFunctionUpgradeIntent`) carries everything a creation intent
+does, the claimed original and its setup intent included, plus the term's epoch, the release it
+replaces (the release ledger's last row) and this build's ID. Every one of the ten baselines is the
+function published now, and the build must differ from the replaced release's. It never holds the
+lease holder. Both kinds share one record parser and every transition, so a receipt must keep its
+baseline's function and raise its version, and records of two kinds or two terms never merge.
+
+`createProvisioningFunctionUpgradeStagePolicy(build, holder)` captures a version 4 holder and sends
+it with the epoch only as bound data. Each write is fixed SQL through the setup bridge: the
+migration lock, then `fn_require_upgrade_lease`, which holds the lease row until the write commits,
+then checks that the record names the fenced term and keeps its intent, that the claimed original
+and project match, that the migration history is this build's complete history (staging follows the
+upgrade's migrations), and that the ledger's last row is the replaced release. The term's record is
+then inserted or compare-and-swapped. The read is one read-only statement for one epoch; a group
+without the table, a malformed reply or a record of another term reads as unavailable, and row
+content travels hex-encoded so XML escaping cannot change it. A record of the other kind, from
+either policy's read or prepare, is `duplicate_request_mismatch`, as a record for another group is.
+
+The coordinator, uploader and publisher take an optional holder: without one they stage initial
+setup exactly as before, with byte-identical requests, and with one they stage that holder's terms
+and refuse creation intents. An upgrade's prepare first reads the function list and requires every
+service published, active, at exactly its baseline ID and version. A refused write reports the
+shared Management refusal; telling a lost term from a conflict is a lease read. Nothing in the
+product composes the upgrade path yet: Phase 13.1 supplies the caller, a journal kept per term (the
+browser staging store is keyed by origin and holds initial setup's record) and the runtime proof and
+ledger row after the switch. That store refuses an upgrade record outright, so an upgrade cannot be
+composed with it by mistake. Uploads and the bulk switch still never see the lease (U4). See the
+[upgrade staging evidence](../plans/migration/evidence/07.2-upgrade-function-stage.md).
+
 ## Release-owned provisioning record
 
 `createProvisioningInitializer` is constructed from one build record: a build ID, the hosted

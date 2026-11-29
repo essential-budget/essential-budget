@@ -1,5 +1,17 @@
 # Effective schema and target invariants
 
+## Upgrade function staging
+
+Hosted migration `0205` adds the private `eb_private.upgrade_function_stage`, one function stage
+record per upgrade lease term keyed by its epoch, and its guard routine
+`eb_private.fn_upgrade_function_stage_guard()`, with no client privileges. The guard refuses
+deletes, truncation and a changed epoch, and allows a write only while the lease is held and live at
+that row's epoch, locking the lease row `FOR SHARE` while it checks; named checks require a positive epoch, an object record and a record naming the
+same epoch. Resource, access and portable inventories and generated hosted types agree; the table is
+excluded from portable content as installation metadata. Hosted schema is `0205`; local schema
+remains `0188`; portable content remains version 3. All 117 current tables have explicit portable
+classifications. See the [hosted provisioning contract](hosted-provisioning.md#upgrade-function-staging).
+
 ## Instance upgrade lease
 
 Hosted migration `0204` adds the private single-row `eb_private.upgrade_lease`, seeded free at epoch

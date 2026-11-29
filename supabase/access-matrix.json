@@ -867,6 +867,13 @@
       "presentIn": ["hosted"],
       "directRead": [],
       "directWrite": []
+    },
+    {
+      "name": "eb_private.upgrade_function_stage",
+      "resourcePolicy": "instance-administration",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
     }
   ],
   "functions": [
@@ -3628,6 +3635,11 @@
     },
     {
       "name": "eb_private.fn_require_upgrade_lease",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_upgrade_function_stage_guard",
       "presentIn": ["hosted"],
       "execute": []
     }

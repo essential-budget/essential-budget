@@ -13,7 +13,9 @@ import {
 const epochSchema = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
 const termSchema = epochSchema.positive();
 const instantSchema = z.iso.datetime({ offset: true });
-const holderSchema = z.uuid({ version: "v4" });
+/** A holder is a version 4 UUID the client chooses for one upgrade. */
+export const provisioningUpgradeLeaseHolderSchema = z.uuid({ version: "v4" });
+const holderSchema = provisioningUpgradeLeaseHolderSchema;
 
 /** The term a client holds: the identifier it chose for one upgrade, and the epoch it was given. */
 const provisioningUpgradeLeaseSchema = z
