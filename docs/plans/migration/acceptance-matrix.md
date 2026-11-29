@@ -68,7 +68,8 @@ Windows passes the build, the ownership check and the resource staging case, the
 storage cases that refuse Windows by design (D2065); by developer decision that job stays red until
 the Windows storage implementation exists. The local gate passes its build and passes the component stage since
 D2063's fix. With the job limit at 120 minutes for measurement (D2066) it reaches the browser
-stage, where suites running together fail on timeouts (D2067); they now run one at a time. D2058 records each layer;
+stage, where suites running together fail on timeouts (D2067). Run one at a time, Chromium passes
+archive delivery and WebKit on the Linux runner still fails it; all three suites now run to the end. D2058 records each layer;
 D2064 is resolved.
 
 The [D1935 fix](evidence/07.2-d1935-desktop-config.md) lets the desktop build load the shared

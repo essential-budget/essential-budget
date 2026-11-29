@@ -20,6 +20,21 @@ decision `verify` now runs the three suites one at a time, each in its own turbo
 run, the same locally and in CI; no deadline or test changes. The next CI run shows whether each
 passes alone and how long it takes. Preserve `.local/ci-e5a4ba55/`.
 
+At `dcbcbb6a`, with the suites run one at a time, the main turbo run takes 7.4 and 7.5 minutes
+(about 27 before) and `check:archive-delivery` alone takes 6.1 and 7.3 minutes (24 to 26 before).
+Chromium passes all 26 of its cases in both runs; WebKit on the Linux runner fails 3 and 4. So
+contention does not explain these failures, and several are not timeouts. `saves and independently
+recovers 261 encrypted entries` returns `{ state: "failed", code: "recovery_failed" }` instead of a
+recovered archive of 261 entries; `selected-file recovery Worker large` and `Worker production` wait
+60 seconds for a `download` event that never comes; `browser download cancellation cleans the real
+encrypted archive` gets an offer whose `bytes` is undefined; and `session cancellation during
+browser transfer` times out in one run. Earlier evidence records WebKit passing these cases on
+macOS, which has not been rechecked here; this is the first CI run to reach the suite. `verify`
+stopped there, so `check:archive-storage` and `check:pwa` did not run. By developer decision the
+three suites now run in one turbo run with `--concurrency=1 --continue=dependencies-successful`:
+still one at a time, every suite runs to the end, and the run still fails if any suite fails.
+Preserve `.local/ci-dcbcbb6a/`.
+
 ## D2066: CI local gate reaches its 25-minute job limit before its later stages run
 
 Found 2026-11-28 at `b3b163fb`, the first head where the component stage passes in CI (D2063). Both
