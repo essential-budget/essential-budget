@@ -31,7 +31,7 @@ store refuses upgrade records, and the per-term journal is 13.1's. Nothing calls
 (two load timeouts outside this slice, which pass alone) and 5,442 PostgreSQL cases pass; `native-baseline` needs `cargo` and `data-adapter`
 still times out (D2061). All 49 planted defects are detected. **`bun run verify` was not run for
 this slice and is not passing.** Inventory **2,482**; versions **0.0.153 / 0205 / 0188**, backup
-content 3 unchanged. D2056-D2063 and D2065 are open; next unused D2066. **07.2 and Phase 07 remain
+content 3 unchanged. D2056-D2062, D2065 and D2066 are open; next unused D2067. **07.2 and Phase 07 remain
 active**; U4, the hosted measurement of the function switch, is next and needs the local
 hosted-validation handoff.
 
@@ -52,10 +52,9 @@ Phase 07 remain active**; U3, function staging keyed to an upgrade, is next.
 CI now passes the desktop build on every platform after D1935. The macOS and Ubuntu jobs pass.
 Windows passes the build, the ownership check and the resource staging case, then stops at the
 storage cases that refuse Windows by design (D2065); by developer decision that job stays red until
-the Windows storage implementation exists. The local gate passes its build and fails English component
-cases at Vitest's limits (D2063). The cause is measured as contention: the suite shared the
-4-vCPU runner with the native build and the browser checks, so it now runs in its own turbo run
-first. CI has not yet confirmed the fix. D2058 records each layer;
+the Windows storage implementation exists. The local gate passes its build and passes the component stage since
+D2063's fix, then reaches the job's 25-minute limit before its later stages start (D2066); the
+limit is now 120 minutes for one measuring run. D2058 records each layer;
 D2064 is resolved.
 
 The [D1935 fix](evidence/07.2-d1935-desktop-config.md) lets the desktop build load the shared

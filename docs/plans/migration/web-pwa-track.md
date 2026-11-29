@@ -4,7 +4,8 @@ The [upgrade function stage](evidence/07.2-upgrade-function-stage.md) lets an up
 complete later function set within its own lease term before the switch, leaving initial setup
 unchanged. All 49 planted defects are detected. **`bun run verify` was not run and is not
 passing.** Windows stays red at storage cases that refuse it by design (D2065), by developer
-decision. Next unused D2066. **07.2 and Phase 07 remain active**; U4, a hosted measurement of the
+decision. D2063 is resolved; the CI gate now reaches its job time limit (D2066). Next unused D2067.
+**07.2 and Phase 07 remain active**; U4, a hosted measurement of the
 switch, is next and needs the local hosted-validation handoff.
 
 The [upgrade lock](evidence/07.2-upgrade-lock.md) lets one owner's upgrade hold a hosted group at a

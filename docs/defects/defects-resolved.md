@@ -1,5 +1,56 @@
 # Resolved defects
 
+## D2063: Date format settings component case exceeds its five-second deadline in CI
+
+Found 2026-11-27 in the first CI local gate run to get past the build (D2058), at `1e3d11a0`.
+`test:component` passes 321 of 322 cases; `date-format-settings.component.test.tsx`, case
+"en preserves card order, commits the selected style and formats its examples", ends with
+`Test timed out in 5000ms`. The run took 797 seconds, 41% of it module imports. The branch changes
+neither the test nor the modules it imports. Not reproduced: browser and component suites run on
+this machine only with the developer's go-ahead, so whether it fails on `main` or under load alone
+was not measured. Preserve `.local/ci/140675151089.log`. No deadline or test change.
+
+At `2f73735e` a different case timed out at the same deadline:
+`group-email-settings.component.test.tsx`, "configures and disables with explicit review in en
+without sending email". A different case each run points at the runner's speed rather than one
+test, but no cause is measured. Preserve `.local/ci/140694024700.log`.
+
+At `b1c00c46` both local gate runs fail two cases each at the same deadline: the date format case
+in both, with `group-email-settings` in one and `group-invitation-email.component.test.tsx`, "requires
+explicit valid email consent and preserves recipient language in en", in the other. Across four
+runs the date format case failed three times, every failure is an `en` case at 5000 ms, and the gate
+has not passed this stage once. Preserve `.local/ci/140712236813.log` and
+`.local/ci/140712248963.log`.
+
+At `c521c89c`, the first head with upgrade slice U2, one run fails four cases and the other one.
+Besides the date format and group email timeouts, three fail on waits rather than the deadline:
+`group-invitation-email` ("closing a prepared form sends nothing and a new explicit form gets a
+fresh request") cannot find the "Send invitation email" dialog, `group-member-reset` ("recovers a
+lost issuance reply through its exact original without another grant") cannot find the new reset
+code text, and `budget-sharing` ("es stages a normalized email and offered role without granting
+membership") finds a dialog that should have closed. This is the first Spanish case. The branch
+changes no web source or test beyond the D1935 build configuration, and U2 changes no application
+code, so these cases run code identical to `main`'s. Wait failures and deadline failures together
+fit a slow runner, but that is not measured. Preserve `.local/ci/140728988532.log` and
+`.local/ci/140728995489.log`.
+
+At `90f064b9`, run locally with the developer's go-ahead on 2026-11-28, the suite passes 322 of 322
+cases in 15.4 seconds at a load average of about 11 on 14 cores. The two CI runs at that head take
+917 and 936 seconds and fail three cases and one. Per file, CI runs the test bodies 3 to 17 times
+slower (median 6.2); the date format `en` case takes 822 ms locally and 5,215 ms in CI. The first case
+of each file pays a one-time warm-up (local median 263 ms against 55 ms for later cases), which is why
+the failures are `en` cases: `en` runs first in all 32 language pairs and is slower in 30 of them, and
+the two date format cases each take 304 to 329 ms when run alone. The slowdown is contention. CI ran
+`test:component` inside one turbo run with every other check on a 4-vCPU runner, and turbo's grouped
+output shows `check:native` (a Rust compile), `check:pwa` and both archive checks still running when
+the suite failed 15 minutes after it started. Fix: `verify` now runs `test:component` in its own turbo
+run before the others, the same on CI and locally; no deadline or test changes. Stays open until a CI
+run at the fix passes this stage. Preserve `.local/d2063/` and `.local/ci-90f064b9/`.
+
+Resolved: at `b3b163fb` the component stage passes 322 of 322 in both CI runs, in 107 and
+124 seconds against about 920 before, running in its own turbo run. Both runs then reach the job's
+time limit later in the gate, which is D2066. Preserve `.local/ci-b3b163fb/`.
+
 ## D2064: Windows resource staging permission command exceeds its 30-second limit in CI
 
 Found 2026-11-27 at `4cf90cdc`, the first CI run whose Windows job passed the ownership check

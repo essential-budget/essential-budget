@@ -19,7 +19,9 @@ env:
 jobs:
   local-gate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    # A measuring bound, not a budget (D2066): the full gate has never finished in CI.
+    # Set the lasting limit from a measured complete run plus a margin.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
