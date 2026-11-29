@@ -136,6 +136,20 @@ browser: 664 Chromium cases and 664 WebKit cases, with none shared and none miss
 `scripts/run-local.mjs` now places its cache flag before `--`, so arguments after it reach the task.
 Each job's limit is again a measuring bound. Not yet run in CI.
 
+First split run, at `7bae92a0`. Build, component, native and archive passed in both runs, with
+D2070 not appearing. The build restored from the turbo cache in under 2 seconds in each stage, and
+all 1,403 files matched before and after every stage, including `check:cache`'s rebuild. Two faults
+of the split itself were found and fixed:
+
+- **Coverage controls ran out of time.** `check:controls` timed out: `gate-controls.py` ran the full
+  unit coverage suite under a 120-second limit, while that suite alone took 321 seconds in the same
+  job. It had never run in CI, because the single job never reached it. The two coverage controls now
+  have a 900-second limit, set from that measurement with a margin. Locally, all fourteen controls
+  pass.
+- **The PWA jobs had no database image.** The Chromium PWA shard failed 567 of 664 cases in 21
+  minutes, 566 of them with `Disposable database: docker run failed`. Its disposable PostgreSQL uses
+  `--pull=never`, and the PWA jobs did not pull the image. Both PWA jobs now pull it.
+
 ## D2065: Windows native check refuses its storage cases by design, so `check:native` cannot pass there
 
 Found 2026-11-27 at `2f73735e`, the first CI run whose Windows job reached
