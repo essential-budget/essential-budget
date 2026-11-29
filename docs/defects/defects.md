@@ -1,32 +1,18 @@
 # Open defects
 
-## D2069: Linux WebKit rejects X25519 keys that start with a zero byte, so portable encryption fails about once in 256
+## D2070: WebKit recovery Worker large case does not finish cleanup of its job storage
 
-Found 2026-11-29 while tracing D2067 in Linux WebKit 27.2 (Playwright 1.64.1, WebKit build 2370) in
-the pinned container. `encryptPortableBytes` maps every error to `recovery_failed`, so the original
-error was read through a temporary diagnostic added to a local copy of the probe's built worker
-bundle; no tracked file changed, and the copy was restored. In every captured failure the error is
-`DataError: Data provided to an operation does not meet requirements` from
-`crypto.subtle.importKey("pkcs8", …, { name: "X25519" })` in age-encryption 0.3.1's
-`importX25519Key`, called through `scalarMult`. That library's `webCryptoFallback` switches to its
-JavaScript X25519 only on `ReferenceError` or `NotSupportedError`, so the `DataError` propagates.
-
-A standalone page script, independent of the product, measures the browser alone. WebKit rejects 4
-of 2,000 random keys and Chromium none. With the first byte forced to `0x00`, WebKit rejects 300 of
-300; with a non-zero first byte, 0 of 300; a zero last byte makes no difference; clamping a rejected
-key does not help. So Linux WebKit refuses every X25519 private key whose first byte is zero, one key
-in 256. Each age encryption makes a fresh key, so each fails with probability about 1/256: the two large
-cases, whose fixtures need hundreds of encryptions, passed 2 of 10 runs together and the large Worker
-case 1 of 4 alone, while small fixtures almost always pass. Decryption imports the recipient's identity the same way, so an identity whose
-first byte is zero would fail on every attempt in this browser. That follows from the code and is
-not measured. Safari on macOS was not measured here.
-
-Not fixed. The library has a `forceWebCryptoOff` switch in `dist/x25519.js`, but its package exports
-only `dist/index.js`, which does not re-export it. Options are the developer's: a later
-age-encryption release if one handles this (not checked), a reviewed patch to the dependency, a
-retry on encryption only (which cannot cover a fixed identity), and reports to WebKit and to
-age-encryption. Preserve `.local/d2067-webkit/` (`x25519-probe.mjs`, `x25519-zero.mjs`, `diag5/`,
-`diag6/`).
+Found 2026-11-29 in the pinned Linux WebKit container, after D2069's patch let encryption succeed.
+The case `selected-file recovery Worker large` failed 3 of 10 repeats. Delivery and recovery
+complete. Then `recovery-worker-browser-fixture.ts` reclaims each job up to eight times, with no wait
+between tries, and its check `owned cleanup complete` fails. The test's teardown then fails with
+`NoModificationAllowedError: The object can not be modified.` while it empties the synthetic origin's
+storage. `reclaimBrowserArchiveJob` reports any `DOMException` other than `TypeMismatchError` as
+`pending`. No earlier log here shows this error, so it is new evidence. It may predate the patch,
+because the large Worker case almost always failed earlier, at encryption. Chromium was not run here.
+Hypothesis, not measured: WebKit keeps the ended Worker's storage handles for a while after
+termination returns. Not fixed. No fixture, retry or limit change until the cause is measured.
+Preserve `.local/d2069-fix/repeat.log`.
 
 ## D2068: Invitation email component case fails fast in CI with the runner to itself
 
@@ -100,6 +86,10 @@ download begins and the case waits out its limit. The Playwright trace shows the
 come from the same cause in the recovery check, which rebuilds the expected archive. The test's
 silent wait on a failed offer is a second, test-side finding: it turns a fast refusal into a timeout.
 
+At `18dfbb90` (job 141280721409), with all three suites run to the end, archive storage took 10
+minutes and failed 5 WebKit cases, each ending in `recovery_failed`; that is the same cause (D2069).
+The job then ended at its time limit (D2066) before the other two suites reported.
+
 ## D2066: CI local gate reaches its 25-minute job limit before its later stages run
 
 Found 2026-11-28 at `b3b163fb`, the first head where the component stage passes in CI (D2063). Both
@@ -111,6 +101,13 @@ The limit dates from the workflow's creation and no complete gate has ever run i
 duration is unknown. By developer decision the limit is raised to 120 minutes as a measuring bound;
 the lasting limit is to be set from the measured stage times plus a margin. Preserve
 `.local/ci-b3b163fb/`.
+
+At `18dfbb90` (job 141280721409) the gate reached the browser stage at 08:36 and archive storage
+reported at 08:46. The job was then canceled at the 120-minute limit at 10:19 with no further output.
+Turbo prints a task's output only when it ends, so the log does not name the suite that was running.
+Archive delivery alone took 5.6 and 6.9 minutes at `dcbcbb6a`, so the likely one is the PWA suite,
+whose 1,328 cases run one at a time in two browsers. No complete gate run exists yet, so the lasting
+limit is still unmeasured. Preserve `.local/ci-18dfbb90/`.
 
 ## D2065: Windows native check refuses its storage cases by design, so `check:native` cannot pass there
 
@@ -126,6 +123,12 @@ is done here. Preserve `.local/ci/140694038270.log`.
 Developer decision, 2026-11-27: leave the Windows desktop job red until the Windows storage
 implementation exists. Do not mark it expected-fail or skip the cases; a red Windows job on this
 branch is not evidence against other work.
+
+Found 2026-11-29: the refusal's message is out of date. The Windows storage prerequisite
+(`docs/plans/migration/evidence/03.3-windows-storage.md`) already implements the Windows storage
+ACLs and passes its cases on Windows Server 2022 through `check:windows-storage`. What has no
+Windows form is `check-local-storage.py` itself, which `check:native` runs on every platform. The
+developer asked on 2026-11-29 to include Windows in the CI fix; how is still to be decided.
 
 ## D2062: Local baseline build script does not rerun when the generator's core sources change
 

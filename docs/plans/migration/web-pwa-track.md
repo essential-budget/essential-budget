@@ -4,8 +4,9 @@ The [function switch measurement](evidence/07.2-upgrade-function-switch.md) buil
 controller and its offline checks; all 35 planted defects are detected. **No hosted call has been
 made**, and the run waits for the local hosted-validation handoff. Nothing in it reaches a browser.
 **`bun run verify` was not run and is not passing.** CI browser suites now run one at a time
-(D2067), Linux WebKit rejects X25519 keys starting with a zero byte (D2069), and one component
-case failed once (D2068). Next unused D2070. **07.2 and Phase 07 remain
+(D2067), Linux WebKit's refusal of X25519 keys starting with a zero byte is patched (D2069), the large
+recovery Worker case still fails its cleanup check in WebKit (D2070), and one component case failed
+once (D2068). Next unused D2071. **07.2 and Phase 07 remain
 active**; next is U4's hosted run once the handoff exists, then 13.1.
 
 The [upgrade function stage](evidence/07.2-upgrade-function-stage.md) lets an upgrade stage a

@@ -1,5 +1,53 @@
 # Resolved defects
 
+## D2069: Linux WebKit rejects X25519 keys that start with a zero byte, so portable encryption fails about once in 256
+
+Found 2026-11-29 while tracing D2067 in Linux WebKit 27.2 (Playwright 1.64.1, WebKit build 2370) in
+the pinned container. `encryptPortableBytes` maps every error to `recovery_failed`, so the original
+error was read through a temporary diagnostic added to a local copy of the probe's built worker
+bundle; no tracked file changed, and the copy was restored. In every captured failure the error is
+`DataError: Data provided to an operation does not meet requirements` from
+`crypto.subtle.importKey("pkcs8", …, { name: "X25519" })` in age-encryption 0.3.1's
+`importX25519Key`, called through `scalarMult`. That library's `webCryptoFallback` switches to its
+JavaScript X25519 only on `ReferenceError` or `NotSupportedError`, so the `DataError` propagates.
+
+A standalone page script, independent of the product, measures the browser alone. WebKit rejects 4
+of 2,000 random keys and Chromium none. With the first byte forced to `0x00`, WebKit rejects 300 of
+300; with a non-zero first byte, 0 of 300; a zero last byte makes no difference; clamping a rejected
+key does not help. So Linux WebKit refuses every X25519 private key whose first byte is zero, one key
+in 256. Each age encryption makes a fresh key, so each fails with probability about 1/256: the two large
+cases, whose fixtures need hundreds of encryptions, passed 2 of 10 runs together and the large Worker
+case 1 of 4 alone, while small fixtures almost always pass. Decryption imports the recipient's identity the same way, so an identity whose
+first byte is zero would fail on every attempt in this browser. That follows from the code and is
+not measured. Safari on macOS was not measured here.
+
+Not fixed. The library has a `forceWebCryptoOff` switch in `dist/x25519.js`, but its package exports
+only `dist/index.js`, which does not re-export it. Options are the developer's: a later
+age-encryption release if one handles this (not checked), a reviewed patch to the dependency, a
+retry on encryption only (which cannot cover a fixed identity), and reports to WebKit and to
+age-encryption. Preserve `.local/d2067-webkit/` (`x25519-probe.mjs`, `x25519-zero.mjs`, `diag5/`,
+`diag6/`).
+
+Resolved 2026-11-29 by developer decision: patch the fallback. age-encryption 0.3.1 is the latest
+release, and its repository's newest commit is that release, with the same fallback.
+`patches/age-encryption@0.3.1.patch`, applied through bun's `patchedDependencies`, makes
+`importX25519Key` turn a `DataError` from the PKCS #8 import into `NotSupportedError`. The
+library's existing JavaScript X25519 then handles that key. Every 32-byte string is a valid X25519
+private key, so the refusal is a browser limitation and not bad input. Other errors pass through
+unchanged. `packages/platform/tests/x25519-import-fallback.integration.test.ts` refuses the imports
+WebKit refuses and checks four things:
+
+- recovery with an identity whose first byte is zero;
+- encryption when every private import is refused, decrypted afterward on the WebCrypto path;
+- the same recipient from both paths;
+- that other import errors still surface.
+
+Without the patch, 3 of its 4 cases fail with `DataError`. The existing age tests pass: 90 platform
+cases and 29 core unit cases. In the pinned container, Linux WebKit passes archive delivery 26 of 26
+and archive storage 120 of 120. In 10 repeats, the 261-entry case passed 10 times, where before the
+patch the two large cases passed 2 of 10 runs together. The large recovery Worker case passed 7 of
+10 and failed the other 3 on a separate cleanup check (D2070). Preserve `.local/d2069-fix/`.
+
 ## D2063: Date format settings component case exceeds its five-second deadline in CI
 
 Found 2026-11-27 in the first CI local gate run to get past the build (D2058), at `1e3d11a0`.
