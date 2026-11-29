@@ -1,0 +1,25 @@
+diff --git a/dist/x25519.js b/dist/x25519.js
+index ceead470c464ddcc9ee974a19f9b6c294299b100..dc58b99e0345f1aa748d583d70e5fa9b8774f0c9 100644
+--- a/dist/x25519.js
++++ b/dist/x25519.js
+@@ -70,7 +70,19 @@ async function importX25519Key(key) {
+     const pkcs8 = new Uint8Array([...pkcs8Prefix, ...key]);
+     // Annoyingly, importKey (at least on Node.js) computes the public key, which
+     // is a waste if we're only going to run deriveBits.
+-    return crypto.subtle.importKey("pkcs8", pkcs8, { name: "X25519" }, exportable, ["deriveBits"]);
++    try {
++        return await crypto.subtle.importKey("pkcs8", pkcs8, { name: "X25519" }, exportable, ["deriveBits"]);
++    }
++    catch (error) {
++        // Some engines (WebKit on Linux) reject valid 32-byte private keys whose
++        // first byte is zero with DataError. Every 32-byte string is a valid
++        // X25519 private key, so treat the refusal like missing support and let
++        // webCryptoFallback use the JavaScript implementation.
++        if (error instanceof DOMException && error.name === "DataError") {
++            throw new DOMException("X25519 private key import refused", "NotSupportedError");
++        }
++        throw error;
++    }
+ }
+ function isCryptoKey(key) {
+     return typeof CryptoKey !== "undefined" && key instanceof CryptoKey;

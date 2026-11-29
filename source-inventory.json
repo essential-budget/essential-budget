@@ -2623,6 +2623,10 @@
     "kind": "test",
     "reason": "Real age encryption/recovery, tampering, preflight and sanitized effect-failure integration scenarios."
   },
+  "packages/platform/tests/x25519-import-fallback.integration.test.ts": {
+    "kind": "test",
+    "reason": "Patched age X25519 fallback when WebCrypto refuses a valid private key import (D2069)."
+  },
   "packages/platform/src/browser-recovery-crypto.ts": {
     "kind": "effect",
     "reason": "Scoped Worker lifecycle, concurrency admission, cancellation, timeout and cleanup; protocol/correlation policy lives in measured core."
