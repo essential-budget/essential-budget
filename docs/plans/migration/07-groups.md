@@ -52,8 +52,10 @@ Phase 07 remain active**; U3, function staging keyed to an upgrade, is next.
 CI now passes the desktop build on every platform after D1935. The macOS and Ubuntu jobs pass.
 Windows passes the build, the ownership check and the resource staging case, then stops at the
 storage cases that refuse Windows by design (D2065); by developer decision that job stays red until
-the Windows storage implementation exists. The local gate passes its build and fails one component
-case at its five-second deadline, a different case in each of two runs (D2063). D2058 records each layer;
+the Windows storage implementation exists. The local gate passes its build and fails English component
+cases at Vitest's limits (D2063). The cause is measured as contention: the suite shared the
+4-vCPU runner with the native build and the browser checks, so it now runs in its own turbo run
+first. CI has not yet confirmed the fix. D2058 records each layer;
 D2064 is resolved.
 
 The [D1935 fix](evidence/07.2-d1935-desktop-config.md) lets the desktop build load the shared

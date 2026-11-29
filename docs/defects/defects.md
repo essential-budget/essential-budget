@@ -49,6 +49,19 @@ code, so these cases run code identical to `main`'s. Wait failures and deadline 
 fit a slow runner, but that is not measured. Preserve `.local/ci/140728988532.log` and
 `.local/ci/140728995489.log`.
 
+At `90f064b9`, run locally with the developer's go-ahead on 2026-11-28, the suite passes 322 of 322
+cases in 15.4 seconds at a load average of about 11 on 14 cores. The two CI runs at that head take
+917 and 936 seconds and fail three cases and one. Per file, CI runs the test bodies 3 to 17 times
+slower (median 6.2); the date format `en` case takes 822 ms locally and 5,215 ms in CI. The first case
+of each file pays a one-time warm-up (local median 263 ms against 55 ms for later cases), which is why
+the failures are `en` cases: `en` runs first in all 32 language pairs and is slower in 30 of them, and
+the two date format cases each take 304 to 329 ms when run alone. The slowdown is contention. CI ran
+`test:component` inside one turbo run with every other check on a 4-vCPU runner, and turbo's grouped
+output shows `check:native` (a Rust compile), `check:pwa` and both archive checks still running when
+the suite failed 15 minutes after it started. Fix: `verify` now runs `test:component` in its own turbo
+run before the others, the same on CI and locally; no deadline or test changes. Stays open until a CI
+run at the fix passes this stage. Preserve `.local/d2063/` and `.local/ci-90f064b9/`.
+
 ## D2062: Local baseline build script does not rerun when the generator's core sources change
 
 Found 2026-11-27 while tracing the Windows ownership failure in D2058. `apps/desktop/src-tauri/build.rs`
