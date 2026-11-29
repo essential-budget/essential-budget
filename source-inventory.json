@@ -563,6 +563,18 @@
     "kind": "effect",
     "reason": "Filesystem, process or report orchestration; no portable domain policy"
   },
+  "scripts/ci-gate.ts": {
+    "kind": "effect",
+    "reason": "Filesystem, process, network enforcement or client bootstrap orchestration"
+  },
+  "scripts/policy/ci-gate.ts": {
+    "kind": "pure",
+    "reason": "CI gate stage coverage, workflow shape, summary, report and build manifest policy."
+  },
+  "scripts/tests/ci-gate.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
   "scripts/run-local.mjs": {
     "kind": "effect",
     "reason": "Filesystem, process, network enforcement or client bootstrap orchestration"

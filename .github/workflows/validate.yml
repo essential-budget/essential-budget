@@ -17,34 +17,201 @@ env:
   DO_NOT_TRACK: "1"
 
 jobs:
-  local-gate:
+  # The local gate (verify:foundation) runs as parallel stages, one job each, defined in
+  # scripts/ci-gate.json. `bun scripts/ci-gate.ts check`, part of check:source, fails if the
+  # stages and verify:foundation differ, if a stage runs outside its job, or if local-gate
+  # stops needing every stage. Each stage restores the build stage's output and proves it
+  # unchanged before and after it runs. Time limits are measuring bounds (D2066): set the
+  # lasting limits from measured runs plus a margin.
+  build:
     runs-on: ubuntu-24.04
-    # A measuring bound, not a budget (D2066): the full gate has never finished in CI.
-    # Set the lasting limit from a measured complete run plus a margin.
-    timeout-minutes: 120
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+      - uses: ./.github/actions/prepare-gate
         with:
-          node-version: 22.22.3
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+          native: "false"
+          browsers: "false"
+          postgres: "false"
+      - run: bun scripts/ci-gate.ts run build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          bun-version: 1.3.13
-      - name: Prepare dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev libsecret-1-dev
-          rustup toolchain install 1.91.1 --profile minimal --component rustfmt --component clippy
-          cargo fetch --manifest-path apps/desktop/src-tauri/Cargo.toml --locked
-          bun install --frozen-lockfile
-          bun run --cwd apps/web prepare:browser --with-deps
-          rustup toolchain install nightly-2026-10-14 --profile minimal --component llvm-tools-preview
-          docker pull postgres@sha256:3645570cccdfa447589da9f57dd740faa29b30938e861289a5574b6ca6b03826
-      # Same full gate as local development, including browser mutation smoke
-      # against disposable PostgreSQL with no hosted credentials.
-      - run: bun run verify:foundation
+          name: gate-build
+          path: |
+            .turbo/cache
+            .local/ci-gate/build-manifest.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  component:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare-gate
+        with:
+          native: "false"
+          browsers: "false"
+          postgres: "false"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: gate-build
+          path: .
+      - run: bun scripts/ci-gate.ts run component
+
+  static:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare-gate
+        with:
+          native: "false"
+          browsers: "false"
+          postgres: "false"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: gate-build
+          path: .
+      - run: bun scripts/ci-gate.ts run static
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: reports-static
+          path: .reports/*-coverage.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  native:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare-gate
+        with:
+          native: "true"
+          browsers: "false"
+          postgres: "false"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: gate-build
+          path: .
+      - run: bun scripts/ci-gate.ts run native
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: reports-native
+          path: .reports/*-coverage.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  archive:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare-gate
+        with:
+          native: "false"
+          browsers: "true"
+          postgres: "false"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: gate-build
+          path: .
+      - run: bun scripts/ci-gate.ts run archive
+
+  pwa-1:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare-gate
+        with:
+          native: "false"
+          browsers: "true"
+          postgres: "false"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: gate-build
+          path: .
+      - run: bun scripts/ci-gate.ts run pwa-1
+
+  pwa-2:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare-gate
+        with:
+          native: "false"
+          browsers: "true"
+          postgres: "false"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: gate-build
+          path: .
+      - run: bun scripts/ci-gate.ts run pwa-2
+
+  database:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare-gate
+        with:
+          native: "true"
+          browsers: "true"
+          postgres: "true"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: gate-build
+          path: .
+      - run: bun scripts/ci-gate.ts run database
+
+  coverage:
+    needs: [static, native]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare-gate
+        with:
+          native: "false"
+          browsers: "false"
+          postgres: "false"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: reports-*
+          merge-multiple: true
+          path: .reports
+      - run: bun scripts/ci-gate.ts reports
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: portable-coverage
@@ -52,6 +219,51 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
+
+  # The one result for the local gate. It runs even when a stage fails, so a failed or
+  # skipped stage turns it red instead of leaving it skipped.
+  local-gate:
+    if: ${{ always() }}
+    needs:
+      - build
+      - component
+      - static
+      - native
+      - archive
+      - pwa-1
+      - pwa-2
+      - database
+      - coverage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare-gate
+        with:
+          native: "false"
+          browsers: "false"
+          postgres: "false"
+      - run: bun scripts/ci-gate.ts summary
+        env:
+          GATE_NEEDS: ${{ toJSON(needs) }}
+
+  # The same gate as one command on one machine, as local development runs it, on request.
+  full-gate:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare-gate
+        with:
+          native: "true"
+          browsers: "true"
+          postgres: "true"
+      - run: bun run verify:foundation
 
   desktop-build:
     strategy:

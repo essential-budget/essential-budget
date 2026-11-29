@@ -34,7 +34,7 @@
     "probe:loopback": "turbo run probe:loopback",
     "build": "bun run version:advance && node scripts/run-local.mjs build",
     "version:advance": "bun scripts/advance-version.ts",
-    "check:source": "bun scripts/check-source.ts && bun scripts/check-boundaries.ts && bun scripts/check-localization.ts && bun run check:hygiene",
+    "check:source": "bun scripts/check-source.ts && bun scripts/check-boundaries.ts && bun scripts/check-localization.ts && bun scripts/ci-gate.ts check && bun run check:hygiene",
     "check:unused": "knip --treat-config-hints-as-errors",
     "check:types": "tsc --project tsconfig.scripts.json",
     "check:unit": "vitest run --config vitest.unit.config.ts",
