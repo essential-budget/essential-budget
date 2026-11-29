@@ -26,7 +26,7 @@ advance and never asserts one. **No hosted call has been made**: the run waits f
 hosted-validation handoff, which must say how to retrieve a scoped Management API token for one
 free-plan organization, a seed project there, and confirmation of room for one more project.
 **24 offline controls** and **4 rehearsal cases** pass, and all 35 planted defects are detected.
-**`bun run verify` was not run and is not passing.** Inventory **2,488**; versions **0.0.153 / 0205
+**`bun run verify` was not run and is not passing.** Inventory **2,491**; versions **0.0.153 / 0205
 / 0188** unchanged. D2056-D2062, D2065-D2068 and D2070 are open, D2069 is resolved; next unused D2071. **07.2 and Phase 07
 remain active**; next is U4's hosted run once the handoff exists, then 13.1.
 
@@ -74,7 +74,9 @@ The large-archive failure reproduces in Linux WebKit in a container (D2067): tha
 X25519 keys starting with a zero byte, so about one age encryption in 256 fails (D2069). A reviewed
 patch to age-encryption now hands those keys to its JavaScript X25519, and Linux WebKit passes both
 archive suites in the container; the large recovery Worker case then fails 3 of 10 repeats on its
-cleanup check (D2070). One component
+cleanup check (D2070). CI now runs the gate as parallel stage jobs with one
+`local-gate` result and drift, build, coverage and single-command safeguards (D2066); not yet run
+in CI. One component
 case failed fast once with the runner to itself and does not reproduce locally (D2068). D2058 records each layer;
 D2064 is resolved.
 

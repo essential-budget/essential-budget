@@ -6,7 +6,8 @@ made**, and the run waits for the local hosted-validation handoff. Nothing in it
 **`bun run verify` was not run and is not passing.** CI browser suites now run one at a time
 (D2067), Linux WebKit's refusal of X25519 keys starting with a zero byte is patched (D2069), the large
 recovery Worker case still fails its cleanup check in WebKit (D2070), and one component case failed
-once (D2068). Next unused D2071. **07.2 and Phase 07 remain
+once (D2068). CI now runs the gate as parallel stage jobs (D2066), not yet
+run in CI. Next unused D2071. **07.2 and Phase 07 remain
 active**; next is U4's hosted run once the handoff exists, then 13.1.
 
 The [upgrade function stage](evidence/07.2-upgrade-function-stage.md) lets an upgrade stage a

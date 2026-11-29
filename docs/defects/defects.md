@@ -109,6 +109,33 @@ Archive delivery alone took 5.6 and 6.9 minutes at `dcbcbb6a`, so the likely one
 whose 1,328 cases run one at a time in two browsers. No complete gate run exists yet, so the lasting
 limit is still unmeasured. Preserve `.local/ci-18dfbb90/`.
 
+Developer decision, 2026-11-29: split the gate into parallel CI jobs with five safeguards. The stages
+in `scripts/ci-gate.json` run one job each through `bun scripts/ci-gate.ts run <stage>`:
+
+- **Every check runs.** `bun scripts/ci-gate.ts check`, now part of `check:source`, fails when the
+  stages and `verify:foundation` differ, when a flag would narrow what a task covers, or when the
+  shards of a split check do not cover it exactly once.
+- **One result.** The `local-gate` job always runs, needs every stage and the coverage job, and fails
+  unless each one succeeded. The same check fails if the workflow lets it be skipped or stops needing a
+  job.
+- **The same build.** The build stage records a digest of every built file (1,403 locally) and
+  shares its turbo cache. Each other stage restores that output and fails unless every file matches
+  before and after it runs.
+- **One coverage report.** The coverage job fails unless both coverage files arrive and nothing else
+  does.
+- **The single command.** A `full-gate` job runs `bun run verify:foundation` on one machine on request
+  (`workflow_dispatch`).
+
+Ten planted defects in the real files were each caught: a dropped step, an added step, a dropped
+shard, a narrowing flag, a skippable summary, a dropped need, a moved stage, a skipped and a missing
+job at run time, and a weakened single-command job. A changed digest, a missing manifest, a planted
+extra built file, a missing report and an extra report also fail. After `apps/web/dist` was deleted,
+the restore step put back all 1,403 files unchanged. The
+policy has 22 unit cases at 100% on all four metrics. Playwright's two shards split the PWA suite by
+browser: 664 Chromium cases and 664 WebKit cases, with none shared and none missing.
+`scripts/run-local.mjs` now places its cache flag before `--`, so arguments after it reach the task.
+Each job's limit is again a measuring bound. Not yet run in CI.
+
 ## D2065: Windows native check refuses its storage cases by design, so `check:native` cannot pass there
 
 Found 2026-11-27 at `2f73735e`, the first CI run whose Windows job reached
