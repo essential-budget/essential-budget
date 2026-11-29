@@ -471,6 +471,7 @@ DO $gate$ BEGIN
   IF NOT EXISTS (SELECT 1 FROM public.lease_gate) THEN RAISE EXCEPTION 'gate never opened'; END IF;
 END $gate$;
 UPDATE eb_private.upgrade_lease SET expires_at=acquired_at+interval '1 microsecond' WHERE singleton;
+SELECT 'finished=' || pg_catalog.clock_timestamp();
 COMMIT;`,
     )
     .then((output) => {
@@ -499,13 +500,21 @@ COMMIT;`,
     ),
   ).toBe("canceling statement due to lock timeout");
   await database.sql("INSERT INTO public.lease_gate VALUES(true)");
-  await running;
+  const finished = /^finished=(.+)$/m.exec(await running)?.[1];
+  expect(finished).toBeDefined();
   expect(old.epoch).toBe(6);
   expect((await takeover).lease).toEqual({
     holder: second,
     epoch: old.epoch + 1,
   });
-  expect(order).toEqual(["step", "takeover"]);
+  // The order comes from the database: the takeover stamps its term only after it holds the row,
+  // so a term that starts after the step's last statement waited for the step to commit. The order
+  // in which the two client processes report back is not evidence; either can exit first (D2074).
+  expect(
+    await database.sql(
+      `SELECT acquired_at>${quote(finished!)}::timestamptz FROM eb_private.upgrade_lease WHERE singleton`,
+    ),
+  ).toBe("t");
   expect(await step(old)).toBe("EB_UPGRADE_LEASE_LOST");
   // Acquire decides on the row it has locked, never an older copy: a writer that skips the
   // migration lock starts a term and waits on a gate, and an acquisition behind it reports that

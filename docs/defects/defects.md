@@ -11,20 +11,6 @@ Both cases follow cursor history pruning. This is the first CI run in which the 
 reached since D2066, so whether they fail on `main` or locally is unknown. Not reproduced; no
 fixture, deadline or assertion change. Preserve `.local/ci-ea4e1f75/database.log`.
 
-## D2074: Upgrade lease case asserts the order in which two client processes report back
-
-Found 2026-11-29 in the split gate's database stage at `ea4e1f75`, `check:database`.
-`scripts/tests/provisioning-upgrade-lease.database.test.ts`, case "lets exactly one of two concurrent
-holders win, and holds a takeover behind a step that passed the fence", received
-`['takeover', 'step']` where it expects `['step', 'takeover']`. Every database-side assertion before
-it held, including the takeover's waiting lock while the step ran and the takeover's epoch. The
-order array is filled when each `database.sql` call resolves, that is when its client process
-exits and Node observes it, not when its transaction commits. Once the step commits, the takeover's
-process can finish and be observed first. The suspected cause is that the case measures the order in
-which processes report back, not lease behavior. That is a reading of the code and has not been
-reproduced. No assertion change until a run shows the commit order and the observed order
-disagreeing. Preserve `.local/ci-ea4e1f75/database.log`.
-
 ## D2073: Browser membership case meets the update prompt as a second status region
 
 Found 2026-11-29 in the split gate's database stage at `ea4e1f75`, `test:e2e`.

@@ -1,5 +1,36 @@
 # Resolved defects
 
+## D2074: Upgrade lease case asserts the order in which two client processes report back
+
+Found 2026-11-29 in the split gate's database stage at `ea4e1f75`, `check:database`.
+`scripts/tests/provisioning-upgrade-lease.database.test.ts`, case "lets exactly one of two concurrent
+holders win, and holds a takeover behind a step that passed the fence", received
+`['takeover', 'step']` where it expects `['step', 'takeover']`. Every database-side assertion before
+it held, including the takeover's waiting lock while the step ran and the takeover's epoch. The
+order array is filled when each `database.sql` call resolves, that is when its client process
+exits and Node observes it, not when its transaction commits. Once the step commits, the takeover's
+process can finish and be observed first. The suspected cause is that the case measures the order in
+which processes report back, not lease behavior. That is a reading of the code and has not been
+reproduced. No assertion change until a run shows the commit order and the observed order
+disagreeing. Preserve `.local/ci-ea4e1f75/database.log`.
+
+Reproduced 2026-11-29 on this machine at a load average of about 21: the unchanged case failed its
+first run with the same `['takeover', 'step']`. A temporary copy of the case then recorded, for each
+run, the order Node observed and the order the database recorded: the step's `clock_timestamp()`
+as its last statement, and the takeover's `acquired_at`, which acquire reads only after it holds
+the lease row. In 21 runs Node saw the takeover first 6 times, while the database put the step first
+in all 21, with the takeover's term starting 0.9 to 2.5 ms after the step's last statement. The two
+calls resolved 0 to 5 ms apart. The lease behaves as the case intends, and the failing assertion
+measured process exit order.
+
+Resolved 2026-11-29: the case now takes the order from the database. The step reports its
+`clock_timestamp()` before it commits, and the case asserts that the takeover's `acquired_at` is
+later. The earlier assertions are unchanged, including that neither call resolves while the
+takeover's lock waits. A planted defect that reports the step's time one second late fails at the
+new assertion with `'f'`. The fixed case then passed 10 of 10 runs and the whole file 5 of 5
+cases, under `TZ=UTC` at the same load. One run of the temporary copy also exceeded the case's 30-second limit
+under that load; that deadline is unchanged and not part of this fix. Preserve `.local/d2074/`.
+
 ## D2069: Linux WebKit rejects X25519 keys that start with a zero byte, so portable encryption fails about once in 256
 
 Found 2026-11-29 while tracing D2067 in Linux WebKit 27.2 (Playwright 1.64.1, WebKit build 2370) in
