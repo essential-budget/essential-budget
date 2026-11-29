@@ -1,5 +1,33 @@
 # Open defects
 
+## D2069: Linux WebKit rejects X25519 keys that start with a zero byte, so portable encryption fails about once in 256
+
+Found 2026-11-29 while tracing D2067 in Linux WebKit 27.2 (Playwright 1.64.1, WebKit build 2370) in
+the pinned container. `encryptPortableBytes` maps every error to `recovery_failed`, so the original
+error was read through a temporary diagnostic added to a local copy of the probe's built worker
+bundle; no tracked file changed, and the copy was restored. In every captured failure the error is
+`DataError: Data provided to an operation does not meet requirements` from
+`crypto.subtle.importKey("pkcs8", …, { name: "X25519" })` in age-encryption 0.3.1's
+`importX25519Key`, called through `scalarMult`. That library's `webCryptoFallback` switches to its
+JavaScript X25519 only on `ReferenceError` or `NotSupportedError`, so the `DataError` propagates.
+
+A standalone page script, independent of the product, measures the browser alone. WebKit rejects 4
+of 2,000 random keys and Chromium none. With the first byte forced to `0x00`, WebKit rejects 300 of
+300; with a non-zero first byte, 0 of 300; a zero last byte makes no difference; clamping a rejected
+key does not help. So Linux WebKit refuses every X25519 private key whose first byte is zero, one key
+in 256. Each age encryption makes a fresh key, so each fails with probability about 1/256: the two large
+cases, whose fixtures need hundreds of encryptions, passed 2 of 10 runs together and the large Worker
+case 1 of 4 alone, while small fixtures almost always pass. Decryption imports the recipient's identity the same way, so an identity whose
+first byte is zero would fail on every attempt in this browser. That follows from the code and is
+not measured. Safari on macOS was not measured here.
+
+Not fixed. The library has a `forceWebCryptoOff` switch in `dist/x25519.js`, but its package exports
+only `dist/index.js`, which does not re-export it. Options are the developer's: a later
+age-encryption release if one handles this (not checked), a reviewed patch to the dependency, a
+retry on encryption only (which cannot cover a fixed identity), and reports to WebKit and to
+age-encryption. Preserve `.local/d2067-webkit/` (`x25519-probe.mjs`, `x25519-zero.mjs`, `diag5/`,
+`diag6/`).
+
 ## D2068: Invitation email component case fails fast in CI with the runner to itself
 
 Found 2026-11-29 at `18dfbb90`. With `test:component` in its own turbo run, one `local-gate` run
@@ -63,6 +91,14 @@ unchanged), both still wait the full five minutes, so the large download hangs r
 slowly. The offer itself returns. The small-archive cases that failed in CI (`Worker production`,
 the cancellation cases) pass here. Why WebKit never starts the large download, and whether the
 service worker or the browser stops it, is not established. Preserve `.local/d2067-webkit/`.
+
+Cause found the same day: D2069. The large export fails before any download is offered. `start()`
+returns `{ state: "failed", code: "recovery_failed" }` after about 1.3 seconds, and the test does not
+check that result: it clicks a `#download` link that never received an `href`, so no navigation or
+download begins and the case waits out its limit. The Playwright trace shows the link without an
+`href` in the large case and with one in the small case. The 261-entry failures that reach recovery
+come from the same cause in the recovery check, which rebuilds the expected archive. The test's
+silent wait on a failed offer is a second, test-side finding: it turns a fast refusal into a timeout.
 
 ## D2066: CI local gate reaches its 25-minute job limit before its later stages run
 
