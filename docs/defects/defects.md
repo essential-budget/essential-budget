@@ -1,5 +1,40 @@
 # Open defects
 
+## D2075: Two mutation smoke cases after cursor history pruning fail in CI
+
+Found 2026-11-29 in the split gate's database stage at `ea4e1f75`, `test:e2e:smoke`, 18 of 20
+passing. `scripts/browser/mutations.spec.ts:567` ("a pruned cursor requests and applies a complete
+authorized snapshot") expects a cursor in `resync` with reason `history-pruned` and finds none
+(line 596). `mutations.spec.ts:602` ("committed restore refreshes session settings and owned budgets
+after cursor history pruning") expects `html[lang]` to become `es` after the restore and keeps `en`.
+Both cases follow cursor history pruning. This is the first CI run in which the smoke step was
+reached since D2066, so whether they fail on `main` or locally is unknown. Not reproduced; no
+fixture, deadline or assertion change. Preserve `.local/ci-ea4e1f75/database.log`.
+
+## D2074: Upgrade lease case asserts the order in which two client processes report back
+
+Found 2026-11-29 in the split gate's database stage at `ea4e1f75`, `check:database`.
+`scripts/tests/provisioning-upgrade-lease.database.test.ts`, case "lets exactly one of two concurrent
+holders win, and holds a takeover behind a step that passed the fence", received
+`['takeover', 'step']` where it expects `['step', 'takeover']`. Every database-side assertion before
+it held, including the takeover's waiting lock while the step ran and the takeover's epoch. The
+order array is filled when each `database.sql` call resolves, that is when its client process
+exits and Node observes it, not when its transaction commits. Once the step commits, the takeover's
+process can finish and be observed first. The suspected cause is that the case measures the order in
+which processes report back, not lease behavior. That is a reading of the code and has not been
+reproduced. No assertion change until a run shows the commit order and the observed order
+disagreeing. Preserve `.local/ci-ea4e1f75/database.log`.
+
+## D2073: Browser membership case meets the update prompt as a second status region
+
+Found 2026-11-29 in the split gate's database stage at `ea4e1f75`, `test:e2e`.
+`apps/web/tests/e2e/browser-auth.spec.ts:311` ("browser displays missing group membership separately
+from sign-in errors") fails a strict-mode `getByRole('status')`, which resolves to two elements. One
+of them is the update prompt, "A new version is ready. Save your changes, then reload." The other
+five `browser-auth` failures in the run are D1856. Why an update prompt appears in this suite is not
+known; the web build ran in the same step (`cache bypass`). Not reproduced; no locator or update
+behavior change. Preserve `.local/ci-ea4e1f75/database.log`.
+
 ## D2072: U4 rehearsal sometimes classifies the documented provider's switch as mixed
 
 Found 2026-11-29 in the first split-gate run at `7bae92a0`, pull-request run, database stage.
@@ -10,6 +45,10 @@ case passed in the push run at the same commit. If the classifier or its sampler
 round for a provider that never serves one, U4's hosted run could report a mixed switch that did not
 happen. Not reproduced or measured; no fixture, sample bound or classifier change. Preserve
 `.local/ci-7bae92a0/database-pr.log`.
+
+Second sighting, 2026-11-29, at `ea4e1f75` in the database stage's `test:integration` (142 s): the
+same case fails, this time as `expected [] to have a length of 2 but got +0`. Still not reproduced.
+Preserve `.local/ci-ea4e1f75/database.log`.
 
 ## D2071: Portable recovery integration case exceeds its five-second deadline in CI
 
@@ -230,6 +269,10 @@ When it last passed, and how long it takes on a quiet machine, was not measured.
 `baseline/data-adapter-head.log`. Do not raise the deadline or split the case; measure where its
 time goes first.
 
+CI, 2026-11-29, at `ea4e1f75`: the same case ends with `Test timed out in 60000ms` in the split
+gate's database stage, the first CI run to reach `check:database` since D2066. It is one of two
+failing files of 205; the step took 6,623 s. Preserve `.local/ci-ea4e1f75/database.log`.
+
 ## D2060: Accounts return case's budget locator matches two buttons
 
 First seen 2026-11-25 in the stopped browser stage recorded in D2056, in both engines; split out
@@ -363,6 +406,14 @@ specs pin the page to `America/New_York` with a frozen clock, so `TZ` reached on
 The defect stays open for the history failure and the unreproduced grids.
 Logs: `.local/d2056-attribution/`. Next: trace the history grid's first render in a failing run
 (which read or subscription leaves the rows unpublished) before any deadline change.
+
+**Both engines, 2026-11-29.** The split gate at `ea4e1f75` ran both shards to the end. Chromium
+(shard 1) failed 176 of 664 and WebKit (shard 2) 128 of 663, each in about two hours. WebKit's
+failures concentrate in the same specs: history 29, planner 19, planner-move 16, occurrences 15,
+history-deletion 11 and resolution 10. Its most frequent locators are the same: 40 waits for a
+history grid row and 24 for planner row `00000000-0000-4000-8000-000000000061:1`. So the grid
+failures occur in both engines. They are still not attributed. Preserve `.local/ci-ea4e1f75/pwa-1.log`
+and `pwa-2.log`.
 
 ## D2030: Chromium can redeliver one claimed upload after a connection reset
 
@@ -695,6 +746,11 @@ evidence under `.local/instance-admission-ui/`. This predates the mounted join d
 unrelated legacy fixture migration open; do not alter Home behavior or silently claim a passing
 suite. Add current disposable-SQL coverage for the touched connection, reload and cross-tab sign-out
 path.
+
+CI, 2026-11-29, at `ea4e1f75`: the split gate's database stage reached `test:e2e`, where six of 47
+cases failed. Five have this entry's signature: four wait for Home labels with currency suffixes
+(`Household USD` three times, `After retention USD` once), and `browser-auth.spec.ts:450` finds five
+`Try again` buttons. The sixth is D2073. Preserve `.local/ci-ea4e1f75/database.log`.
 
 ## D1833: Stored hosted Management API credential is rejected before admission validation
 
