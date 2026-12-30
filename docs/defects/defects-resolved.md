@@ -1,5 +1,33 @@
 # Resolved defects
 
+## D2061: Data adapter PostgreSQL case exceeds its 60-second deadline on the base commit
+
+Found 2026-11-26 in the release ledger slice's database suite. `data-adapter.database.test.ts`,
+case "runs every shared data method against actual committed SQL and independent financial
+readback", ends with `Test timed out in 60000ms` (file times 63 to 64 seconds) in four runs: twice in
+the full `check:database` suite at load averages of about 25, once alone on the slice's working tree
+at about 9, and once alone on `2414cedb` with the slice's changes stashed (its migrations without
+`0203`) at about 8. It fails on the base commit, so the release ledger is not needed to cause it.
+When it last passed, and how long it takes on a quiet machine, was not measured. Preserve
+`.local/release-ledger/suites/database.log`, `targeted/data-adapter.log` and
+`baseline/data-adapter-head.log`. Do not raise the deadline or split the case; measure where its
+time goes first.
+
+CI, 2026-11-29, at `ea4e1f75`: the same case ends with `Test timed out in 60000ms` in the split
+gate's database stage, the first CI run to reach `check:database` since D2066. It is one of two
+failing files of 205; the step took 6,623 s. Preserve `.local/ci-ea4e1f75/database.log`.
+
+Traced 2026-12-29: every `DisposableDatabase.sql` call started two Docker client processes, an ownership
+inspection and a `docker exec` of `psql`, about 350 ms per statement on this machine when idle. The
+case runs enough statements for that alone to pass 60 seconds. On the unchanged tree at `dd615b9f` the
+case timed out at 60 seconds again.
+
+Resolved 2026-12-30: the helper keeps one shell open in the container for each concurrent caller. Each
+statement still runs in its own `psql` process and connection, so no session state carries over.
+Ownership is inspected when a shell opens and before every reset and removal. In the complete database
+suite the case passes in 24.9 s beside five browser workers. The deadline and the case are unchanged.
+Evidence and the suite totals are in D2056. Preserve `.local/test-database-sessions/`.
+
 ## D2074: Upgrade lease case asserts the order in which two client processes report back
 
 Found 2026-11-29 in the split gate's database stage at `ea4e1f75`, `check:database`.

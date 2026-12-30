@@ -78,6 +78,8 @@ async function type(page: Page, name: string, language: "en" | "es" = "en") {
       exact: true,
     })
     .click();
+  // Reopening the picker while it is still closing dismisses the new one.
+  await expect(alert).toHaveCount(0);
 }
 async function save(page: Page, language: "en" | "es" = "en") {
   await form(page)

@@ -1,5 +1,61 @@
 # Open defects
 
+## D2081: WebKit cases fail intermittently in the complete local browser run
+
+Found 2026-12-30 in the complete WebKit run recorded in D2056, with five workers beside the database
+suite. Ten cases that passed in CI at `ea4e1f75` failed once, besides D2077. In four repeats all but
+two passed every time. The exceptions:
+
+- `planner-move.spec.ts`, "calendar same-day and empty-day drops submit once and keep controlled order",
+  sometimes never marks the target day as a drop target: 2 of 16 fail when run alone. The original
+  database helper fails earlier on this machine, so it gives no comparison.
+- `reports-category.spec.ts`, "resolution Add stages one editor", sometimes waits for a Confirm Delete
+  button that never appears: 2 of 8 fail with the new helper and 1 of 8 with the original.
+
+`planner.spec.ts`, "Planner mode retry reveals the selected event in its payment month", failed in CI and
+once here, then passed 4 of 4. In Chromium, `planner-move.spec.ts`, "dropping across a week
+heading", failed once and then passed 4 of 4. No cause is established. Preserve
+`.local/test-database-sessions/tri-*.json`.
+
+## D2080: Opening a budget waits for a long chain of sequential reads
+
+Found 2026-12-29 while tracing D2056. With a fixed delay on every request, the planner's first row
+appears after about 3.0 s at 100 ms and 6.5 s at 300 ms, and history after about 3.5 s and 7.1 s. The
+trace shows accounts, categories and flows read twice and four `fn_changes_read` calls in sequence. The
+session's single read queue is the deliberate resolution of D1268, so any change must keep its
+admission bound. This is synthetic delay, not measured hosted latency. Preserve
+`.local/test-database-sessions/t-*.jsonl`.
+
+## D2079: Planner keyboard ordering does not return focus to the moved handle
+
+Found 2026-12-29 behind D2056. `planner-move.spec.ts`, "Planner keyboard ordering restores focus and the
+form lists unfiltered peers", fails in English and Spanish in both engines: the order handle of row
+`00000000-0000-4000-8000-000000000062:1` is not focused. It also fails with the original database helper
+and a 25-second expectation, so speed is not involved. Whether the application or the case is wrong
+is not established.
+
+## D2078: Browser cases expect Privacy and the last Home card to be unavailable
+
+Found 2026-12-29 behind D2056, in both engines and both languages. `device-settings.spec.ts`, "scoped
+device reset confirms offline", expects the unavailable message in `#privacy`, which no longer shows it.
+`home.spec.ts`, "Home retains seven cards", expects the seventh card's arrow to be disabled and it is
+enabled. The cases appear to predate those features. Confirm the intended behavior before changing
+either assertion.
+
+## D2077: Calendar month browsing case fails in late December
+
+Found 2026-12-29. `flows.spec.ts`, "calendar month browsing cancels without changing the draft and day
+selection closes only the calendar", fails in both engines, with either database helper: the month
+control still reads `December`. It passed in CI on 2026-11-29. A dependence on the current date is
+suspected and not established.
+
+## D2076: Archive maintenance case sometimes finds a visible toast
+
+Found 2026-12-30. `archive-maintenance.spec.ts`, "preserves another tab's active archive then reclaims it
+after its Worker terminates", finds one visible toast where it expects none. It fails 6 of 16 in Chromium
+on unchanged `dd615b9f` and uses no database. The toast was not identified. Preserve
+`.local/test-database-sessions/am.txt`.
+
 ## D2075: Two mutation smoke cases after cursor history pruning fail in CI
 
 Found 2026-11-29 in the split gate's database stage at `ea4e1f75`, `test:e2e:smoke`, 18 of 20
@@ -242,23 +298,6 @@ can embed a stale `local-baseline.sql`. Not reproduced: this machine has no Rust
 build and CI's fresh checkouts are unaffected. No source change yet; the fix is the same list derived
 or widened, verified where Cargo runs.
 
-## D2061: Data adapter PostgreSQL case exceeds its 60-second deadline on the base commit
-
-Found 2026-11-26 in the release ledger slice's database suite. `data-adapter.database.test.ts`,
-case "runs every shared data method against actual committed SQL and independent financial
-readback", ends with `Test timed out in 60000ms` (file times 63 to 64 seconds) in four runs: twice in
-the full `check:database` suite at load averages of about 25, once alone on the slice's working tree
-at about 9, and once alone on `2414cedb` with the slice's changes stashed (its migrations without
-`0203`) at about 8. It fails on the base commit, so the release ledger is not needed to cause it.
-When it last passed, and how long it takes on a quiet machine, was not measured. Preserve
-`.local/release-ledger/suites/database.log`, `targeted/data-adapter.log` and
-`baseline/data-adapter-head.log`. Do not raise the deadline or split the case; measure where its
-time goes first.
-
-CI, 2026-11-29, at `ea4e1f75`: the same case ends with `Test timed out in 60000ms` in the split
-gate's database stage, the first CI run to reach `check:database` since D2066. It is one of two
-failing files of 205; the step took 6,623 s. Preserve `.local/ci-ea4e1f75/database.log`.
-
 ## D2060: Accounts return case's budget locator matches two buttons
 
 First seen 2026-11-25 in the stopped browser stage recorded in D2056, in both engines; split out
@@ -274,6 +313,10 @@ time zones and at every load seen, so load and date are not involved. Which chan
 second button was not traced. Preserve `.local/d2056-attribution/*/results/accounts-*`. Scope the
 locator to the budgets grid only after confirming the list item is the intended second rendering,
 and keep the assertion on `aria-pressed`.
+
+2026-12-30: still fails in both engines with the faster database helper (D2056).
+`categories.spec.ts`, "leaving a slow category opening drains its reads before returning", fails in both
+engines with the same two-button violation on the same locator.
 
 ## D2059: Sankey combination unit case exceeds its five-second deadline under heavy load
 
@@ -400,6 +443,34 @@ history-deletion 11 and resolution 10. Its most frequent locators are the same: 
 history grid row and 24 for planner row `00000000-0000-4000-8000-000000000061:1`. So the grid
 failures occur in both engines. They are still not attributed. Preserve `.local/ci-ea4e1f75/pwa-1.log`
 and `pwa-2.log`.
+
+**Cause, 2026-12-29.** The rows are not lost. The page is still loading when the five-second
+expectation ends. Two things add up: each synthetic request ran one or more statements through
+`DisposableDatabase.sql`, which started two Docker client processes per statement (about 350 ms per
+request on this machine, idle), and the application waits for about 17 request steps in sequence before the
+planner shows a row and about 18 for history (D2080). Nine Chromium cases from `history.spec.ts` and
+`occurrences.spec.ts` ran with one change at a time: unchanged, 0 of 9 pass; a 25-second expectation,
+9 of 9; a faster database helper with the original five seconds, 9 of 9. The frozen page clock and
+the UTC date are not involved.
+
+**Change, 2026-12-30.** The database helper reuses one shell in the container (see D2061). No
+deadline or fixture changed. Three planted defects in the new helper and one earlier design that reused
+connections each fail its integration tests, as does removing shell reuse. Two cases had depended on
+the slow helper and changed:
+
+- `categories.spec.ts`, "financial dependencies refuse a subtree type change", reopened the type picker
+  about 120 ms after confirming it, while it was still closing, and the new picker was dismissed. The
+  case now waits for the picker to close: 12 of 12 across both engines.
+- `backup-maintenance.database.test.ts`, "allows service housekeeping after original ownership, job and
+  current-pointer changes", moved a lease to one second ago without moving the heartbeat, which
+  `ck_jobs_lease` refuses unless a second has passed. It now moves both, as its sibling cases do.
+
+Local results on macOS, not CI: Chromium 652 of 664 pass and WebKit 643 of 664 with one skipped. Of the
+CI failures at `ea4e1f75`, 166 of 176 in Chromium and 118 of 128 in WebKit pass. The database suite
+passes 5,444 of 5,445 cases; the remaining one is the lease case above, which then passes with its
+file 3 of 3. The browser and database totals were measured before that last correction. The remaining
+failures are D2030, D2060, D2076 to D2079 and D2081. This stays open until a CI run confirms
+it on Linux. Preserve `.local/test-database-sessions/`.
 
 ## D2030: Chromium can redeliver one claimed upload after a connection reset
 
