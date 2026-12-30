@@ -222,7 +222,10 @@ for (const language of ["en", "es"] as const) {
       .toEqual([60, 62, 61, 63].map(eventId));
     await expect(handle(page, 62)).toBeFocused();
     await expect(handle(page, 62)).toBeEnabled();
+    // At this width the header moves Search into the main menu.
+    await page.getByRole("button", { name: labels.menu, exact: true }).click();
     await page
+      .locator("ion-modal.main-menu-modal.show-modal")
       .getByRole("button", { name: labels.search, exact: true })
       .click();
     await page
