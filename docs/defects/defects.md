@@ -26,28 +26,9 @@ session's single read queue is the deliberate resolution of D1268, so any change
 admission bound. This is synthetic delay, not measured hosted latency. Preserve
 `.local/test-database-sessions/t-*.jsonl`.
 
-## D2079: Planner keyboard ordering does not return focus to the moved handle
-
-Found 2026-12-29 behind D2056. `planner-move.spec.ts`, "Planner keyboard ordering restores focus and the
-form lists unfiltered peers", fails in English and Spanish in both engines: the order handle of row
-`00000000-0000-4000-8000-000000000062:1` is not focused. It also fails with the original database helper
-and a 25-second expectation, so speed is not involved. Whether the application or the case is wrong
-is not established.
-
-## D2078: Browser cases expect Privacy and the last Home card to be unavailable
-
-Found 2026-12-29 behind D2056, in both engines and both languages. `device-settings.spec.ts`, "scoped
-device reset confirms offline", expects the unavailable message in `#privacy`, which no longer shows it.
-`home.spec.ts`, "Home retains seven cards", expects the seventh card's arrow to be disabled and it is
-enabled. The cases appear to predate those features. Confirm the intended behavior before changing
-either assertion.
-
-## D2077: Calendar month browsing case fails in late December
-
-Found 2026-12-29. `flows.spec.ts`, "calendar month browsing cancels without changing the draft and day
-selection closes only the calendar", fails in both engines, with either database helper: the month
-control still reads `December`. It passed in CI on 2026-11-29. A dependence on the current date is
-suspected and not established.
+2026-12-30: with four browser workers and a load average of about 16, one planner opening needed more
+than five seconds to show its first row. Its trace shows the same reads still in progress, not a
+stalled page: the first occurrence read started 5.0 s after the page opened.
 
 ## D2076: Archive maintenance case sometimes finds a visible toast
 
@@ -297,26 +278,6 @@ also imports `packages/core/src/database-migrations.ts`, `database-migration-sql
 can embed a stale `local-baseline.sql`. Not reproduced: this machine has no Rust toolchain. A clean
 build and CI's fresh checkouts are unaffected. No source change yet; the fix is the same list derived
 or widened, verified where Cargo runs.
-
-## D2060: Accounts return case's budget locator matches two buttons
-
-First seen 2026-11-25 in the stopped browser stage recorded in D2056, in both engines; split out
-2026-11-26 after the attribution runs. `accounts.spec.ts:413` ("leaving an opening route
-drains its reads and never renders the old budget on return") fails at line 433 in all four runs:
-untouched `main` at `59249190` and `feature/phase-07-groups` at `0ac96f38`, each under `TZ=UTC` and
-local time, Chromium only, at load averages of 6 to 12. Every run reports the same strict-mode
-violation: `getByRole('button', { name: 'Synthetic original', exact: true })` resolves to the
-budgets grid's name cell (`aria-pressed="true"`) and a second button inside a list item. The
-first element meets the assertion's expectation, so the locator is probably what is ambiguous; that
-is unconfirmed until the second button is identified. It fails identically on both trees, in both
-time zones and at every load seen, so load and date are not involved. Which change added the
-second button was not traced. Preserve `.local/d2056-attribution/*/results/accounts-*`. Scope the
-locator to the budgets grid only after confirming the list item is the intended second rendering,
-and keep the assertion on `aria-pressed`.
-
-2026-12-30: still fails in both engines with the faster database helper (D2056).
-`categories.spec.ts`, "leaving a slow category opening drains its reads before returning", fails in both
-engines with the same two-button violation on the same locator.
 
 ## D2059: Sankey combination unit case exceeds its five-second deadline under heavy load
 

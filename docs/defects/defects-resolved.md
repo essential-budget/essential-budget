@@ -1,5 +1,87 @@
 # Resolved defects
 
+## D2082: Home error and schedule date cases depended on a slow test backend
+
+Found 2026-12-30 while rerunning the files changed for D2060 and D2077 to D2079. Each passed in the
+complete run recorded in D2056, on a busier machine, then failed on every repeat.
+
+- `home.spec.ts`, "Home session refusal retires cached budgets and private summaries", in both engines:
+  the foreground budget refresh reloads Home about 180 ms after the simulated error and clears it
+  before the case can choose "Try again". "Home aggregate error stays distinct from empty data" has the
+  same weakness.
+- `flows.spec.ts`, "schedule date errors identify required ends", in WebKit: the case clicked a day
+  about 50 ms after the calendar began to open. The click scrolled the calendar to the next month and
+  chose January 28 instead of December 31.
+
+Resolved 2026-12-30. The Home cases hold the budget refresh until the retry is chosen, and the schedule
+case waits for the calendar to finish opening. Each passes 4 of 4 in both engines. No deadline or
+assertion was relaxed.
+
+## D2079: Planner keyboard ordering does not return focus to the moved handle
+
+Found 2026-12-29 behind D2056. `planner-move.spec.ts`, "Planner keyboard ordering restores focus and the
+form lists unfiltered peers", fails in English and Spanish in both engines: the order handle of row
+`00000000-0000-4000-8000-000000000062:1` is not focused. It also fails with the original database helper
+and a 25-second expectation, so speed is not involved. Whether the application or the case is wrong
+is not established.
+
+Resolved 2026-12-30. This was an application defect. After a keyboard move the planner returned focus
+to the handle once, then the read that follows every committed change disabled the handle for about
+75 ms. Browsers drop focus from a disabled button, and nothing returned it, so a keyboard user lost
+their place after every move. `PlannerGrid.tsx` now returns focus when the handle is enabled again, unless
+the user has moved to another control. Flow ordering does not disable its handles during a refresh.
+Behind it, the case looked for Search in the header at 393 pixels, where the header moves Search into
+the main menu since the notification bell arrived. The case now opens the menu.
+
+## D2078: Browser cases expect Privacy and the last Home card to be unavailable
+
+Found 2026-12-29 behind D2056, in both engines and both languages. `device-settings.spec.ts`, "scoped
+device reset confirms offline", expects the unavailable message in `#privacy`, which no longer shows it.
+`home.spec.ts`, "Home retains seven cards", expects the seventh card's arrow to be disabled and it is
+enabled. The cases appear to predate those features. Confirm the intended behavior before changing
+either assertion.
+
+Resolved 2026-12-30. Both cases predate the features. `9c7d571c` replaced the unavailable Privacy card
+with invitation blocking, and `244b3421` connected the Notifications card to the inbox. The cases now
+expect the blocking help and its empty state, and an enabled Notifications card with its empty state
+and a count of 0. The other five Home cards are still checked as unavailable.
+
+## D2077: Calendar month browsing case fails in late December
+
+Found 2026-12-29. `flows.spec.ts`, "calendar month browsing cancels without changing the draft and day
+selection closes only the calendar", fails in both engines, with either database helper: the month
+control still reads `December`. It passed in CI on 2026-11-29. A dependence on the current date is
+suspected and not established.
+
+Resolved 2026-12-30. The month wheel lists January to December and stops at December, so the case could
+not move to a later month during December. The date is the cause and the application is correct. The case
+now fixes the page clock to 2026-11-07, as the planner cases do.
+
+## D2060: Accounts return case's budget locator matches two buttons
+
+First seen 2026-11-25 in the stopped browser stage recorded in D2056, in both engines; split out
+2026-11-26 after the attribution runs. `accounts.spec.ts:413` ("leaving an opening route
+drains its reads and never renders the old budget on return") fails at line 433 in all four runs:
+untouched `main` at `59249190` and `feature/phase-07-groups` at `0ac96f38`, each under `TZ=UTC` and
+local time, Chromium only, at load averages of 6 to 12. Every run reports the same strict-mode
+violation: `getByRole('button', { name: 'Synthetic original', exact: true })` resolves to the
+budgets grid's name cell (`aria-pressed="true"`) and a second button inside a list item. The
+first element meets the assertion's expectation, so the locator is probably what is ambiguous; that
+is unconfirmed until the second button is identified. It fails identically on both trees, in both
+time zones and at every load seen, so load and date are not involved. Which change added the
+second button was not traced. Preserve `.local/d2056-attribution/*/results/accounts-*`. Scope the
+locator to the budgets grid only after confirming the list item is the intended second rendering,
+and keep the assertion on `aria-pressed`.
+
+2026-12-30: still fails in both engines with the faster database helper (D2056).
+`categories.spec.ts`, "leaving a slow category opening drains its reads before returning", fails in both
+engines with the same two-button violation on the same locator.
+
+Resolved 2026-12-30. The second button is Home's own link to the same budget. Home stays visible for
+about 300 ms while the pages transition, in both engines, so the application is correct. Both cases now
+look for the budget inside the budgets grid and keep the `aria-pressed` assertion. They also wait for
+the previous page's header to leave before choosing "Go to home", which WebKit could match twice.
+
 ## D2061: Data adapter PostgreSQL case exceeds its 60-second deadline on the base commit
 
 Found 2026-11-26 in the release ledger slice's database suite. `data-adapter.database.test.ts`,

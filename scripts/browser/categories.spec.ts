@@ -518,17 +518,21 @@ test("leaving a slow category opening drains its reads before returning", async 
   state.holdNext("fn_categories_read");
   await open(page, origins.get(context)!);
   await expect.poll(state.waiting).toBe(true);
-  await page
-    .getByRole("button", { name: commonEn.goHome, exact: true })
-    .click();
+  const home = page.getByRole("button", { name: commonEn.goHome, exact: true });
+  // The previous page keeps its header until the transition ends.
+  await expect(home).toHaveCount(1);
+  await home.click();
   await expect(page).toHaveURL(origins.get(context)! + "/");
   state.release();
   await page
     .locator(".home-card")
     .getByRole("button", { name: commonEn.budgets, exact: true })
     .click();
+  // Home lists the same budget and stays visible while the pages transition.
   await expect(
-    page.getByRole("button", { name: "Synthetic original", exact: true }),
+    page
+      .getByTestId("budgets-data-grid")
+      .getByRole("button", { name: "Synthetic original", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await action(page, commonEn.categories);
   await expect(

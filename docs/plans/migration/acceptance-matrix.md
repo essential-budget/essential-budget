@@ -14,7 +14,7 @@ the upgrade lease, upgrade function staging and the offline function switch meas
 `native-baseline` (no `cargo` here) and the pre-existing D2061 timeout. D2030 remains enabled and failing:
 Chromium can redeliver a claimed upload after a connection reset. Keep the exact assertion enabled.
 Next is the hosted run of slice U4 (the function switch measurement, whose offline controller is built), which
-needs the local hosted-validation handoff this machine does not have yet. The D2056 history failure and the D2060 locator are test-only follow-ups. Hosted acceptance, D600/D1833, D2030 and full R1/R33 remain unaccepted.
+needs the local hosted-validation handoff this machine does not have yet. The D2056 history failure is a test-only follow-up. Hosted acceptance, D600/D1833, D2030 and full R1/R33 remain unaccepted.
 
 The [function switch measurement](evidence/07.2-upgrade-function-switch.md) (upgrade slice U4)
 builds the opt-in hosted controller `packages/feasibility/probes/hosted-function-switch.py` and its
@@ -26,8 +26,8 @@ advance and never asserts one. **No hosted call has been made**: the run waits f
 hosted-validation handoff, which must say how to retrieve a scoped Management API token for one
 free-plan organization, a seed project there, and confirmation of room for one more project.
 **24 offline controls** and **4 rehearsal cases** pass, and all 35 planted defects are detected.
-**`bun run verify` was not run and is not passing.** Inventory **2,492**; versions **0.0.153 / 0205
-/ 0188** unchanged. D2056-D2060, D2062, D2065-D2068, D2070-D2073 and D2075-D2081 are open, D2061, D2069 and D2074 are resolved; next unused D2082. **07.2 and Phase 07
+**`bun run verify` was not run and is not passing.** Inventory **2,492**; versions **0.0.154 / 0205
+/ 0188**. D2056-D2059, D2062, D2065-D2068, D2070-D2073, D2075, D2076, D2080 and D2081 are open, D2060, D2061, D2069, D2074, D2077-D2079 and D2082 are resolved; next unused D2083. **07.2 and Phase 07
 remain active**; next is U4's hosted run once the handoff exists, then 13.1.
 
 The [upgrade function stage](evidence/07.2-upgrade-function-stage.md) (upgrade slice U3) adds
