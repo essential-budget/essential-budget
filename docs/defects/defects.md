@@ -287,6 +287,22 @@ empty. `check-local-storage-controls.py`, added to `check:native`, caught each o
 routing defects. Whether those cases pass on the CI Windows runner, and what `check:native` meets
 after them, is not yet measured.
 
+Measured 2026-12-30. At `8b75c9ab` the Windows job reaches its 35-minute limit in both CI runs, inside
+`verify:native`. At `2f73735e`, where the storage check stopped at once, that whole step took 9 minutes, so
+more than 20 minutes went to the storage check or something after it. The logs do not name the running case.
+Each fixture call starts a PowerShell process that searches every module directory on the runner. The
+fixtures now search only PowerShell's own modules. In a separate `windows-2025` job with that one change, all
+14 storage cases pass in 59 seconds and the installation check passes in 36 seconds. No case, assertion or
+limit changed.
+
+That job also ran every later script in `check:native`. All pass except two, which had never been reached on
+Windows. `check-native-test-results-controls.py` read UTF-8 sources in the Windows default encoding, and
+`check-windows-supervisor-controls.py` expected `\n` from a child whose text stream writes `\r\n`. The first
+now names UTF-8, and the second child writes its bytes directly. The encoding failure is reproduced on macOS
+with that default and passes after the change. Neither correction has run on Windows, and neither has the
+complete `check:native`, so this stays open until the Windows desktop job passes. Preserve
+`.local/ci-windows-fixture/job.log`.
+
 ## D2062: Local baseline build script does not rerun when the generator's core sources change
 
 Found 2026-11-27 while tracing the Windows ownership failure in D2058. `apps/desktop/src-tauri/build.rs`
