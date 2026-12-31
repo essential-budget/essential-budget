@@ -1,5 +1,17 @@
 # Resolved defects
 
+## D2088: Enter right after typing saves the transaction's previous amount
+
+Found 2026-12-31 from `occurrences.spec.ts`, "staged transactions remove unsaved new work", which keeps $2.50
+after an edit to $4.00 in WebKit CI. The Enter handler and each field's change handler used the draft from
+the last render. Enter that arrived before the next render staged the old value, and two fields changed
+between renders could overwrite each other.
+
+Resolved 2026-12-31. The transaction editor reads its newest rows and draft when an action runs, and each
+field reports only its own change. A new browser case types a description and an amount and presses Enter in
+one task: it fails in both engines before the correction and passes in both after. A component test covers
+the same order of events. Web version 0.0.157. CI has not run this version.
+
 ## D2087: Backup dialog sometimes reports the service unavailable without sending a request
 
 Found 2026-12-30 in local WebKit runs of `budget-backup.spec.ts`, Spanish cases: right after sign-in, the
