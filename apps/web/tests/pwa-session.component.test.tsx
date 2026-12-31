@@ -38,8 +38,14 @@ it("installs without a false update, then reloads only after explicit acceptance
       "https://example.test/sw.js",
       { scope: base.href, updateViaCache: "none" },
     );
-    first.state = "activated";
+    // Browsers report the first worker as waiting before they activate it.
+    first.state = "installed";
     registration.installing = null;
+    registration.waiting = first;
+    first.dispatchEvent(new Event("statechange"));
+    expect(session.read()).toMatchObject({ phase: "starting", update: false });
+    first.state = "activated";
+    registration.waiting = null;
     registration.active = first;
     first.dispatchEvent(new Event("statechange"));
     workers.controller = first;
@@ -158,6 +164,7 @@ it("reports unavailable setup, native rejection and failed update acknowledgment
       applying: false,
       dismissed: false,
     });
+    registration.active = new Worker();
     registration.waiting = next;
     workers.register.mockResolvedValue(registration);
     await session.retry();
