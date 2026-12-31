@@ -40,17 +40,21 @@ OBSERVATIONS = 14
 
 def summarize_rounds(rounds, old, new):
     """Classify sampled rounds; each maps every slug to the marker it served, or None if unread."""
-    mixed, seen_new, reverted = [], set(), set()
+    mixed, straddled, seen_new, reverted = [], [], set(), set()
     unread = other = new_samples = 0
     first_all_new = None
-    for sampled in rounds:
+    for index, sampled in enumerate(rounds):
         served = sampled["served"]
         unread += sum(marker is None for marker in served.values())
         other += sum(marker not in (None, old, new) for marker in served.values())
         new_samples += sum(marker == new for marker in served.values())
         present = {marker for marker in served.values() if marker is not None}
         if old in present and new in present:
-            mixed.append(sampled["offset_ms"])
+            # A round is ten requests, so a whole switch that lands inside one also shows both sets.
+            # Only a round between a whole old one and a whole new one can be that; it proves neither.
+            around = [set(rounds[at]["served"].values()) for at in (index - 1, index + 1) if 0 <= at < len(rounds)]
+            inside = present == {old, new} == set(served.values()) and around in ([{old}, {new}], [{new}, {old}])
+            (straddled if inside else mixed).append(sampled["offset_ms"])
         for slug, marker in served.items():
             if marker == new:
                 seen_new.add(slug)
@@ -62,6 +66,7 @@ def summarize_rounds(rounds, old, new):
     return {"rounds": len(rounds), "unread": unread, "other_markers": other, "new_samples": new_samples,
             "mixed_rounds": len(mixed), "first_mixed_ms": mixed[0] if mixed else None,
             "last_mixed_ms": mixed[-1] if mixed else None, "first_all_new_ms": first_all_new,
+            "straddled_rounds": len(straddled), "first_straddled_ms": straddled[0] if straddled else None,
             "reverted_functions": len(reverted),
             "rounds_after_action": sum(bool(sampled.get("after_action")) for sampled in rounds),
             "longest_round_ms": max((sampled["end_ms"] - sampled["offset_ms"] for sampled in rounds), default=None),
@@ -146,6 +151,8 @@ def serving_outcome(summary):
         return "unmeasured"
     if summary["final_new"] != len(SLUGS) or summary["other_markers"]:
         return "unconverged"
+    if summary["straddled_rounds"]:
+        return "switched-inside-a-round"
     return "no-mixed-round-seen"
 
 
@@ -192,7 +199,9 @@ def concurrent_outcome(statuses, listed, left, right, summary, final):
         return "served-mixed"
     if summary["mixed_rounds"]:
         return "mixed-then-whole"
-    return "one-whole-set" if measured(summary) else "unmeasured"
+    if not measured(summary):
+        return "unmeasured"
+    return "switched-inside-a-round" if summary["straddled_rounds"] else "one-whole-set"
 
 
 def partial_outcome(status, summary, listed, current, staged):

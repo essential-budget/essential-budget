@@ -84,6 +84,15 @@ let observed: string[];
 let staleListing: unknown[] | undefined;
 let lagged: boolean;
 let inFlight: number;
+// The controller samples in rounds of ten requests, one for each function. The documented provider
+// switches between rounds, so what the rehearsal reads never depends on where in a round it lands.
+const roundSize = 10;
+let sampled: number;
+let betweenRounds: (() => void)[];
+const roundEnd = () =>
+  sampled % roundSize === 0
+    ? Promise.resolve()
+    : new Promise<void>((resolve) => betweenRounds.push(resolve));
 
 function served(slug: string) {
   const deployed = functions.get(slug);
@@ -129,6 +138,7 @@ async function switchSet(entries: z.infer<typeof entrySchema>[]) {
     olderInPartial = true;
   try {
     await delay(20);
+    if (mode === "documented") await roundEnd();
     return await applySwitch(entries);
   } finally {
     arrival.end = Date.now();
@@ -189,6 +199,8 @@ beforeEach(async () => {
   staleListing = undefined;
   lagged = false;
   inFlight = 0;
+  sampled = 0;
+  betweenRounds = [];
   switches = [];
   olderInPartial = false;
   server = createServer(async (request, response) => {
@@ -205,6 +217,8 @@ beforeEach(async () => {
         const marker = served(
           url.pathname.slice("/__runtime/functions/v1/".length),
         );
+        if (++sampled % roundSize === 0)
+          for (const resume of betweenRounds.splice(0)) resume();
         return marker === undefined ? send(404) : send(200, { marker });
       }
       if (request.headers.authorization !== `Bearer ${token}`)

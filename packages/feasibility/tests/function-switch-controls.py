@@ -42,6 +42,22 @@ class Rounds(unittest.TestCase):
         self.assertEqual((summary["mixed_rounds"], summary["first_mixed_ms"], summary["last_mixed_ms"]), (2, 100, 200))
         self.assertEqual(module.serving_outcome(summary), "mixed")
 
+    def test_a_switch_inside_one_round_is_neither_mixed_nor_clean(self):
+        half = sampled(100, [NEW] * 5 + [OLD] * 5)
+        summary = module.summarize_rounds([uniform(0, OLD), half, uniform(200, NEW)], OLD, NEW)
+        self.assertEqual((summary["mixed_rounds"], summary["straddled_rounds"], summary["first_straddled_ms"]), (0, 1, 100))
+        self.assertEqual(module.serving_outcome(summary), "switched-inside-a-round")
+        # A whole switch cannot span two rounds, start or end a window half done, go back to the set
+        # before it, or hide an unread or unknown sample.
+        for rounds in ([uniform(0, OLD), half, sampled(200, [NEW] * 9 + [OLD]), uniform(300, NEW)],
+                       [half, uniform(200, NEW)], [uniform(0, OLD), half],
+                       [uniform(0, OLD), half, uniform(200, OLD)],
+                       [uniform(0, OLD), sampled(100, [NEW] * 5 + [OLD] * 4 + [None]), uniform(200, NEW)],
+                       [uniform(0, OLD), sampled(100, [NEW] * 5 + [OLD] * 4 + ["other"]), uniform(200, NEW)]):
+            summary = module.summarize_rounds(rounds, OLD, NEW)
+            self.assertEqual(summary["straddled_rounds"], 0)
+            self.assertEqual(module.serving_outcome(summary), "mixed")
+
     def test_a_whole_set_that_flaps_back_is_a_reversion_not_a_clean_switch(self):
         summary = module.summarize_rounds([uniform(0, NEW), uniform(100, OLD), uniform(200, NEW)], OLD, NEW)
         self.assertEqual((summary["mixed_rounds"], summary["reverted_functions"]), (0, 10))
