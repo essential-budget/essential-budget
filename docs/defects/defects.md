@@ -1,5 +1,13 @@
 # Open defects
 
+## D2087: Backup dialog sometimes reports the service unavailable without sending a request
+
+Found 2026-12-30 in local WebKit runs of `budget-backup.spec.ts`, Spanish cases: right after sign-in, the
+backup dialog opens with "temporarily unavailable" and stays there. It happened twice in about 30 Spanish
+runs, and not in the CI runs at `8b75c9ab`. Both traces show no backup request leaving the browser, so the
+refusal is local to the application. Which guard refuses is not established. A person can press Refresh.
+Preserve `.local/ci-8b75c9ab/backup-dialog-*.zip`.
+
 ## D2081: WebKit cases fail intermittently in the complete local browser run
 
 Found 2026-12-30 in the complete WebKit run recorded in D2056, with five workers beside the database
@@ -17,6 +25,22 @@ once here, then passed 4 of 4. In Chromium, `planner-move.spec.ts`, "dropping ac
 heading", failed once and then passed 4 of 4. No cause is established. Preserve
 `.local/test-database-sessions/tri-*.json`.
 
+2026-12-30: the calendar drop case is explained and corrected in D2084. In CI at `8b75c9ab`, WebKit fails
+`reports-sankey.spec.ts`, "Sankey payment, Paid status and deletion", waiting for the same Confirm Delete
+button. Three more WebKit cases fail there once, without a cause: `planner-move.spec.ts`, "replaying an older
+successful calendar move", stays on November; `instance-member-reset-controls.spec.ts`, "native validation,
+keyboard focus and project binding", does not show the earlier attempts; and `personal-export.spec.ts`,
+English recovery, does not finish verification in 45 seconds. On slowed WebKit here the first passes 5 of 5,
+the second 4 of 4, and the two Confirm Delete cases 2 of 2 each. The export case was not repeated. Preserve
+`.local/ci-8b75c9ab/`.
+
+The Sankey case fails in both WebKit CI runs that day. It deletes one item right after resolving another.
+After the resolve, Reports refreshes twice and disables Delete during each refresh, with 50 to 330 ms
+between them, so a click can be lost there as in D2084. That is a candidate, not a cause: 21 slowed local
+runs all pass. In the second run `personal-export.spec.ts`, Spanish unsubmitted, also exceeds 45 seconds, and
+`occurrences.spec.ts`, "staged transactions remove unsaved new work", keeps $2.50 after an edit to $4.00.
+The last one passes in the complete local file in both engines.
+
 ## D2080: Opening a budget waits for a long chain of sequential reads
 
 Found 2026-12-29 while tracing D2056. With a fixed delay on every request, the planner's first row
@@ -29,13 +53,6 @@ admission bound. This is synthetic delay, not measured hosted latency. Preserve
 2026-12-30: with four browser workers and a load average of about 16, one planner opening needed more
 than five seconds to show its first row. Its trace shows the same reads still in progress, not a
 stalled page: the first occurrence read started 5.0 s after the page opened.
-
-## D2076: Archive maintenance case sometimes finds a visible toast
-
-Found 2026-12-30. `archive-maintenance.spec.ts`, "preserves another tab's active archive then reclaims it
-after its Worker terminates", finds one visible toast where it expects none. It fails 6 of 16 in Chromium
-on unchanged `dd615b9f` and uses no database. The toast was not identified. Preserve
-`.local/test-database-sessions/am.txt`.
 
 ## D2075: Two mutation smoke cases after cursor history pruning fail in CI
 
@@ -472,6 +489,9 @@ network stack, or on measured provider convergence against an isolated test proj
 decision here before any transport change. The owner sign-in gate run records the same enabled
 failure in Chromium (`provisioning-function-upload.spec.ts:267`); its WebKit case was not reached.
 
+Fails in both Chromium CI jobs on 2026-12-30 at `8b75c9ab`, with three deliveries for one dispatch. While
+the assertion stays, the browser stage and the final gate cannot pass in CI.
+
 ## D1989: Existing email component cannot reopen a form immediately after the first send
 
 Found in the mode refresh-copy full component rerun. All 25 sharing controls and 306 total cases pass; one existing email control cannot find its new dialog immediately after the first successful send closes the prior dialog. The rendered original result is accepted and the email action remains present. The cause is unconfirmed. Preserve `components-refresh-first.log` and `email-components-first.tsx` under `.local/budget-sharing-mode-composition/`. The previous full 306-case graph passed before adding the mode refresh-copy control; no email implementation or test changed. Repeat the unchanged full component graph alone, retaining the original failure and deadlines. Investigate any outstanding busy/close lifetime when the authorized guided-email work reaches that panel; do not infer a fix from nonreproduction.
@@ -505,6 +525,10 @@ again observed one timer instead of zero. Both files pass alone (21 cases with
 `report-workbook.integration.test.ts`). Preserve
 `.local/provisioning-release-packaging/final/integration.log`. No source in these features changed.
 
+2026-12-30, in CI at `8b75c9ab`: the workbook loan case and the descriptor-page case each reach five seconds
+in one of two runs. Each held two or three independent scenarios under one deadline. Each scenario is now a
+case of its own with the same deadline and assertions. The cause of the slow runs remains unconfirmed.
+
 ## D1914: Concurrent full platform graph times out in five existing archive/report cases
 
 Found 2026-11-16 during durable reset issuance journal verification. The full platform graph runs
@@ -529,6 +553,10 @@ also running. Preserve `.local/recovery-pwa-lifecycle/platform-full.log`. D1971 
 remaining-timer assertion in that run. Repeat the full platform suite with no other active test graph;
 keep all assertions and deadlines. The isolated unchanged graph passes all 3,698 cases/221 files;
 retain the original failures and uncertainty about their exclusive cause.
+
+2026-12-30, in CI at `8b75c9ab`: the workbook loan case and the descriptor-page case each reach five seconds
+in one of two runs. Each held two or three independent scenarios under one deadline. Each scenario is now a
+case of its own with the same deadline and assertions. The cause of the slow runs remains unconfirmed.
 
 ## D1913: Concurrent coverage graph times out in two existing exhaustive report tests
 
@@ -1058,6 +1086,10 @@ establish a new resolution-control cause or correct the existing lifecycle issue
 The unchanged complete Planner repeat passes 52/52 in 7m13.211s. Both
 outcomes remain preserved; this does not diagnose or correct the lifecycle cause,
 and D1301 stays open.
+
+Three WebKit cases show the same symptom in CI on 2026-12-30 at `8b75c9ab`: the Spanish Planner picker case
+and two in `schedule-timing.spec.ts`. One of them repeated 6 times on slowed WebKit here without failing.
+Preserve `.local/ci-8b75c9ab/`.
 
 ## D1289: Realtime dependency retains anonymous window lifecycle listeners
 

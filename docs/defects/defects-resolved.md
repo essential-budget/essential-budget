@@ -1,5 +1,52 @@
 # Resolved defects
 
+## D2086: Budget recovery case destroys its database while the page still reads
+
+Found 2026-12-30 in CI at `8b75c9ab`: `budget-backup.spec.ts`, both deleted-budget cases in both engines of
+one run, report `docker exec failed` among the synthetic server's failures. The case removed the source
+database while the original page was open, so a background read could still reach it.
+
+Resolved 2026-12-30. The case closes the original browser first, and the fixture lets reads already
+received finish before it removes the database. The recovery assertions are unchanged.
+The Spanish cases failed 9 of 24 local WebKit runs before the change and 0 of 24 after it.
+
+## D2085: Budget row cases match the sharing button as well as the name
+
+Found 2026-12-30 in CI at `8b75c9ab`: four `budget-forms.spec.ts` cases look for the only button in a budget
+row. The sharing button appears there once the budget's details arrive, so a slower page has two. D2060 is
+the same fault on another page.
+
+Resolved 2026-12-30. The five places in `budget-forms.spec.ts` and `budget-disposal.spec.ts` name the button.
+
+## D2084: Lost-reply cases race background sync or count requests too early
+
+Found 2026-12-30 in the first complete CI browser runs, at `8b75c9ab`. Three causes, each reproduced or
+traced with the browser slowed down; the application behaves as intended in all of them.
+
+- After a reload, a retry notice closes when the retry starts, not when it is answered. Cases that counted
+  requests at that moment saw one of two.
+- Background sync can settle the scripted loss first: the welcome screen learns that Skip was saved, the
+  resolve dialog closes because the item is resolved, History repeats its own failed read, and a scripted
+  failure is spent on a background read.
+- After a move, Planner reads twice and its calendar refuses a press during either read. The case pressed
+  during the second. This explains the calendar case in D2081.
+
+Resolved 2026-12-30. The cases wait for the second request; the shared fixture can withhold the change feed
+where a case is about the person's own retry; the calendar helper starts again only when the calendar was
+locked around the press. On a slowed Chromium and on slowed WebKit the affected cases pass. No deadline
+changed and each retry must still send the identical request.
+
+## D2076: Archive maintenance case sometimes finds a visible toast
+
+Found 2026-12-30. `archive-maintenance.spec.ts`, "preserves another tab's active archive then reclaims it
+after its Worker terminates", finds one visible toast where it expects none. It fails 6 of 16 in Chromium
+on unchanged `dd615b9f` and uses no database. The toast was not identified. Preserve
+`.local/test-database-sessions/am.txt`.
+
+Failed once more in CI on 2026-12-30 at `8b75c9ab`. Resolved the same day by the D2073 correction: the
+page showed the false update prompt of a first visit. The unchanged case passes 16 of 16 in Chromium with
+that correction.
+
 ## D2083: Budget creation smoke case finds the temporary row beside the saved one
 
 Found 2026-12-30 in CI at `8b75c9ab`, `test:e2e:smoke`, 19 of 20 passing. `mutations.spec.ts`, "create,
@@ -28,6 +75,10 @@ worker as a new version. In the built application the prompt was visible for mor
 25 of 25 first visits, and sometimes stayed. It now needs a worker waiting behind an active one: 0 of 15
 first visits show it. The component case reports the first worker as waiting, as browsers do, and fails on
 the earlier code. The cases for real updates still pass in both engines.
+
+The Spanish update prompt case in `pwa-runtime.spec.ts` fails in both WebKit CI runs at `8b75c9ab`, where the
+prompt returns after "Later". The false prompt fits: it is already on screen, and dismissing it does not
+cover the real one that follows. With the correction the case passes 4 of 4 on slowed WebKit.
 
 ## D1856: Legacy browser Auth regressions fail against the committed Home UI
 

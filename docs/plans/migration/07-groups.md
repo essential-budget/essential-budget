@@ -27,7 +27,7 @@ hosted-validation handoff, which must say how to retrieve a scoped Management AP
 free-plan organization, a seed project there, and confirmation of room for one more project.
 **25 offline controls** and **4 rehearsal cases** pass, and all 35 planted defects are detected.
 **`bun run verify` was not run and is not passing.** Inventory **2,492**; versions **0.0.155 / 0205
-/ 0188**. D2056-D2059, D2062, D2065-D2068, D2070-D2072, D2075, D2076, D2080 and D2081 are open, D2060, D2061, D2069, D2074, D2077-D2079, D2082, D2083, D1856 and D2073 are resolved; next unused D2084. **07.2 and Phase 07
+/ 0188**. D2056-D2059, D2062, D2065-D2068, D2070-D2072, D2075, D2080, D2081 and D2087 are open, D2060, D2061, D2069, D2074, D2077-D2079, D2082-D2086, D1856, D2073 and D2076 are resolved; next unused D2088. **07.2 and Phase 07
 remain active**; next is U4's hosted run once the handoff exists, then 13.1.
 
 The [upgrade function stage](evidence/07.2-upgrade-function-stage.md) (upgrade slice U3) adds
