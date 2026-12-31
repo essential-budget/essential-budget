@@ -234,6 +234,7 @@ export default function AccountsGrid({
           theme="legacy"
           rowData={data}
           columnDefs={columns}
+          maintainColumnOrder
           defaultColDef={{
             minWidth: 60,
             wrapHeaderText: true,

@@ -312,6 +312,82 @@ test("grid settings show storage failures inside the dialog and retry without lo
   ).toHaveCount(0);
 });
 
+test("a dropped column keeps its place when the budgets redraw in the same instant", async ({
+  page,
+  context,
+}) => {
+  state = await createOnboardingFixture("en", true);
+  await page.setViewportSize({ width: 1024, height: 852 });
+  await state.connect(page, origins.get(context)!);
+  const grid = page.getByTestId("budgets-data-grid");
+  const budget = grid.getByRole("button", {
+    name: "Synthetic original",
+    exact: true,
+  });
+  await expect(budget).toBeVisible();
+  await expect(budget).toHaveAttribute("aria-pressed", "false");
+  const savedOrder = () =>
+    page.evaluate(() => {
+      const value = Object.entries(localStorage).find(([key]) =>
+        key.startsWith("preferences:v1:"),
+      )?.[1];
+      const layout = value
+        ? (
+            JSON.parse(value) as {
+              gridLayouts?: { budgets?: { columns: { colId: string }[] } };
+            }
+          ).gridLayouts?.budgets
+        : undefined;
+      return layout?.columns.map((column) => column.colId);
+    });
+  const [from, to] = await Promise.all(
+    [commonEn.gridBudget, commonEn.gridSharing].map((name) =>
+      grid.getByRole("columnheader", { name, exact: true }).boundingBox(),
+    ),
+  );
+  if (!from || !to) throw new Error("Visible header drag targets required");
+  await page.mouse.move(from.x + 40, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(to.x + to.width - 10, to.y + to.height / 2, {
+    steps: 16,
+  });
+  // Selecting the budget redraws the grid before it reports the drop.
+  await budget.evaluate((button) => {
+    (
+      globalThis as unknown as {
+        addEventListener(
+          type: string,
+          listener: () => void,
+          options: { once: boolean },
+        ): void;
+      }
+    ).addEventListener(
+      "mouseup",
+      () => (button as unknown as { click(): void }).click(),
+      { once: true },
+    );
+  });
+  await page.mouse.up();
+  await expect(budget).toHaveAttribute("aria-pressed", "true");
+  const moved = ["theme", "iconSet", "sharing", "name"];
+  await expect.poll(savedOrder).toEqual(moved);
+  await page.reload();
+  await expect(budget).toBeVisible();
+  await expect
+    .poll(() =>
+      grid.getByRole("columnheader").evaluateAll((headers) =>
+        headers
+          .map((header) => ({
+            id: header.getAttribute("col-id"),
+            left: header.getBoundingClientRect().left,
+          }))
+          .filter((header) => header.id !== "icon")
+          .sort((a, b) => a.left - b.left)
+          .map((header) => header.id),
+      ),
+    )
+    .toEqual(moved);
+});
 test("native column widths, header dragging and settings ordering survive reload", async ({
   page,
   context,

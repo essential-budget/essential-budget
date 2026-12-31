@@ -324,6 +324,8 @@ export default function BudgetsGrid({
           theme="legacy"
           rowData={grouped}
           columnDefs={columns}
+          // New column definitions must not undo a drop that is not saved yet.
+          maintainColumnOrder
           defaultColDef={{
             minWidth: 60,
             wrapHeaderText: true,

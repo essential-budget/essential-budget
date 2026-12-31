@@ -737,6 +737,7 @@ export default function PlannerGrid({
           theme="legacy"
           rowData={rowData}
           columnDefs={columns}
+          maintainColumnOrder
           defaultColDef={defaultColDef}
           getRowId={({ data }) => data.id}
           rowHeight={48 * scale}
