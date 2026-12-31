@@ -1,5 +1,55 @@
 # Resolved defects
 
+## D2083: Budget creation smoke case finds the temporary row beside the saved one
+
+Found 2026-12-30 in CI at `8b75c9ab`, `test:e2e:smoke`, 19 of 20 passing. `mutations.spec.ts`, "create,
+rename and delete round trip", matched two rows for one new budget: the saved row, and the temporary
+"Saving" row at zero opacity.
+
+Resolved 2026-12-30. The grid fades a removed row out, so for a moment both are in the page. The database
+holds one budget. The case now waits for exactly one row before it checks that it is visible. All 20 smoke
+cases pass locally.
+
+## D2073: Browser membership case meets the update prompt as a second status region
+
+Found 2026-11-29 in the split gate's database stage at `ea4e1f75`, `test:e2e`.
+`apps/web/tests/e2e/browser-auth.spec.ts:311` ("browser displays missing group membership separately
+from sign-in errors") fails a strict-mode `getByRole('status')`, which resolves to two elements. One
+of them is the update prompt, "A new version is ready. Save your changes, then reload." The other
+five `browser-auth` failures in the run are D1856. Why an update prompt appears in this suite is not
+known; the web build ran in the same step (`cache bypass`). Not reproduced; no locator or update
+behavior change. Preserve `.local/ci-ea4e1f75/database.log`.
+
+Seen again 2026-12-30 in CI at `8b75c9ab`, with the prompt still on screen after sign-in.
+
+Resolved 2026-12-30. This was an application defect, and the case was right. A browser reports the first
+service worker as waiting for a moment before it activates, and `pwa-session.ts` treated any waiting
+worker as a new version. In the built application the prompt was visible for more than half a second on
+25 of 25 first visits, and sometimes stayed. It now needs a worker waiting behind an active one: 0 of 15
+first visits show it. The component case reports the first worker as waiting, as browsers do, and fails on
+the earlier code. The cases for real updates still pass in both engines.
+
+## D1856: Legacy browser Auth regressions fail against the committed Home UI
+
+The current branch and a clean isolated checkout of committed base `57f94b63` each pass five of ten
+unchanged browser-auth cases and fail the identical five. Four failures stop at legacy Home budget
+labels with currency suffixes; the repeated-cursor case finds multiple retry controls because its
+fixture does not supply the newer Home reads. No new join source is present in the baseline
+checkout. Preserve both logs, error contexts, exact failure comparison and clean/offline baseline
+evidence under `.local/instance-admission-ui/`. This predates the mounted join dependency. Leave the
+unrelated legacy fixture migration open; do not alter Home behavior or silently claim a passing
+suite. Add current disposable-SQL coverage for the touched connection, reload and cross-tab sign-out
+path.
+
+CI, 2026-11-29, at `ea4e1f75`: the split gate's database stage reached `test:e2e`, where six of 47
+cases failed. Five have this entry's signature: four wait for Home labels with currency suffixes
+(`Household USD` three times, `After retention USD` once), and `browser-auth.spec.ts:450` finds five
+`Try again` buttons. The sixth is D2073. Preserve `.local/ci-ea4e1f75/database.log`.
+
+Resolved 2026-12-30. The fixture now answers Home's dashboard and notification reads, whose absence
+produced the extra retry controls, and the cases look for the budget by its name, which Home shows without
+the currency. Home behavior is unchanged. All 47 `test:e2e` cases pass locally.
+
 ## D2082: Home error and schedule date cases depended on a slow test backend
 
 Found 2026-12-30 while rerunning the files changed for D2060 and D2077 to D2079. Each passed in the

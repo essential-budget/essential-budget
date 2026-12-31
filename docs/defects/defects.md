@@ -48,15 +48,7 @@ Both cases follow cursor history pruning. This is the first CI run in which the 
 reached since D2066, so whether they fail on `main` or locally is unknown. Not reproduced; no
 fixture, deadline or assertion change. Preserve `.local/ci-ea4e1f75/database.log`.
 
-## D2073: Browser membership case meets the update prompt as a second status region
-
-Found 2026-11-29 in the split gate's database stage at `ea4e1f75`, `test:e2e`.
-`apps/web/tests/e2e/browser-auth.spec.ts:311` ("browser displays missing group membership separately
-from sign-in errors") fails a strict-mode `getByRole('status')`, which resolves to two elements. One
-of them is the update prompt, "A new version is ready. Save your changes, then reload." The other
-five `browser-auth` failures in the run are D1856. Why an update prompt appears in this suite is not
-known; the web build ran in the same step (`cache bypass`). Not reproduced; no locator or update
-behavior change. Preserve `.local/ci-ea4e1f75/database.log`.
+Both cases passed in CI on 2026-12-30 at `8b75c9ab`. One run does not show why they failed before.
 
 ## D2072: U4 rehearsal sometimes classifies the documented provider's switch as mixed
 
@@ -72,6 +64,16 @@ happen. Not reproduced or measured; no fixture, sample bound or classifier chang
 Second sighting, 2026-11-29, at `ea4e1f75` in the database stage's `test:integration` (142 s): the
 same case fails, this time as `expected [] to have a length of 2 but got +0`. Still not reproduced.
 Preserve `.local/ci-ea4e1f75/database.log`.
+
+Third sighting, 2026-12-30, in CI at `8b75c9ab`: S4 again reads `mixed`. A round is ten requests, so a
+whole switch that lands inside one shows both sets, and the classifier called that mixed. Given one such
+round between a whole old one and a whole new one, the earlier code returns `mixed`.
+
+Changed 2026-12-30. The classifier reports that single round as `switched-inside-a-round`, which claims
+neither a clean nor a mixed switch; two such rounds in a row, or any other neighbor, still read `mixed`.
+The scripted documented provider now switches between rounds, so the rehearsal no longer depends on
+timing. The 25 controls and 4 rehearsal cases pass. The second sighting, where S9's two switches did not
+overlap, has another cause and keeps this entry open.
 
 ## D2071: Portable recovery integration case exceeds its five-second deadline in CI
 
@@ -752,23 +754,6 @@ Three isolated repetitions of the exact authority-loss case pass with unchanged
 source, fixture, assertions and deadline. The cause remains unconfirmed; no runtime
 fix is claimed. Preserve all three component-reopen-control logs and the original
 full-run failure. The following complete static graph passes all seventeen tasks and all 263 components. The original application cause remains unconfirmed; this finding stays open.
-
-## D1856: Legacy browser Auth regressions fail against the committed Home UI
-
-The current branch and a clean isolated checkout of committed base `57f94b63` each pass five of ten
-unchanged browser-auth cases and fail the identical five. Four failures stop at legacy Home budget
-labels with currency suffixes; the repeated-cursor case finds multiple retry controls because its
-fixture does not supply the newer Home reads. No new join source is present in the baseline
-checkout. Preserve both logs, error contexts, exact failure comparison and clean/offline baseline
-evidence under `.local/instance-admission-ui/`. This predates the mounted join dependency. Leave the
-unrelated legacy fixture migration open; do not alter Home behavior or silently claim a passing
-suite. Add current disposable-SQL coverage for the touched connection, reload and cross-tab sign-out
-path.
-
-CI, 2026-11-29, at `ea4e1f75`: the split gate's database stage reached `test:e2e`, where six of 47
-cases failed. Five have this entry's signature: four wait for Home labels with currency suffixes
-(`Household USD` three times, `After retention USD` once), and `browser-auth.spec.ts:450` finds five
-`Try again` buttons. The sixth is D2073. Preserve `.local/ci-ea4e1f75/database.log`.
 
 ## D1833: Stored hosted Management API credential is rejected before admission validation
 
