@@ -564,7 +564,7 @@ for (const reload of [false, true]) {
     } else await save(page);
     await expect(form(page)).toHaveCount(0);
     await expect(row(page)).toContainText("Uncertain event");
-    expect(commands()).toEqual([original, original]);
+    await expect.poll(commands).toEqual([original, original]);
     expect(
       await state!.query(
         `SELECT jsonb_build_object('changes',(SELECT count(*) FROM public.occurrence_changes),'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE command='occurrence.update'),'version',(SELECT version FROM public.flows WHERE id='${id(51)}'));`,
@@ -1117,7 +1117,7 @@ for (const reload of [false, true]) {
       await expect(notice).toHaveCount(0);
     } else await save(page);
     await expect(form(page)).toHaveCount(0);
-    expect(saves()).toEqual([original, original]);
+    await expect.poll(saves).toEqual([original, original]);
     expect(
       await state!.query(
         `SELECT jsonb_build_object('balance',(SELECT balance FROM public.accounts WHERE id='${id(30)}'),'payments',(SELECT count(*) FROM public.transactions),'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE command='occurrence.save'),'version',(SELECT version FROM public.flows WHERE id='${id(51)}'));`,

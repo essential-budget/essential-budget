@@ -312,7 +312,6 @@ for (const language of ["en", "es"] as const) {
       await screen
         .getByRole("button", { name: labels.close, exact: true })
         .click();
-      await state.dispose();
       const originalPage = page;
       const target =
         language === "es"
@@ -324,6 +323,7 @@ for (const language of ["en", "es"] as const) {
             : "chromium";
       context = await replacePwaBrowser(context, target);
       expect(originalPage.isClosed()).toBe(true);
+      await state.dispose();
       const cleanState = await context.storageState();
       expect(cleanState).toEqual({ cookies: [], origins: [] });
       await testInfo.attach("replacement-browser-proof", {

@@ -293,6 +293,7 @@ export async function createBudgetBackupFixture(withData = true) {
     loseCommit: false,
   });
   let disposed = false;
+  const active = new Set<Promise<unknown>>();
   return {
     database,
     query,
@@ -306,6 +307,8 @@ export async function createBudgetBackupFixture(withData = true) {
     },
     async dispose() {
       if (disposed) return;
+      // A closed browser can leave a read running here.
+      await Promise.allSettled(active);
       await database.dispose();
       disposed = true;
     },
@@ -431,7 +434,7 @@ export async function createBudgetBackupFixture(withData = true) {
         },
         { connection: backupConnection, token, userId: id(1) },
       );
-      gateways.get(page.context())!.handle(async (request) => {
+      const answer = async (request: Request) => {
         try {
           const restored = await restore.handle(request.clone());
           if (restored) return restored;
@@ -490,6 +493,12 @@ export async function createBudgetBackupFixture(withData = true) {
           failures.push(error);
           throw error;
         }
+      };
+      gateways.get(page.context())!.handle((request) => {
+        const answered = answer(request);
+        active.add(answered);
+        void answered.catch(() => {}).finally(() => active.delete(answered));
+        return answered;
       });
       await page.goto(appOrigin + "/budgets");
       if (hasLiveBudget) {

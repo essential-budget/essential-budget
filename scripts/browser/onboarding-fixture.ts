@@ -101,6 +101,7 @@ export async function createOnboardingFixture(
   let lose: z.infer<typeof names> | undefined;
   let loseBefore: z.infer<typeof names> | undefined;
   let lostRepliesRemaining = 0;
+  let changesWithheld = false;
   let hold: z.infer<typeof names> | undefined;
   let holdAll = false;
   let release: () => void = () => {};
@@ -124,6 +125,11 @@ export async function createOnboardingFixture(
     loseNext: (name: z.infer<typeof names>, count: 1 | 2 = 1) => {
       lose = name;
       lostRepliesRemaining = count;
+    },
+    /** Background sync may settle a lost reply or read before the person does.
+     * Withhold its change feed where the case is about the person's own retry. */
+    withholdChanges: () => {
+      changesWithheld = true;
     },
     loseBeforeNext: (name: z.infer<typeof names>) => {
       loseBefore = name;
@@ -186,6 +192,11 @@ export async function createOnboardingFixture(
             await beforeWork;
             beforeWork = undefined;
           }
+          if (changesWithheld && name === "fn_changes_read")
+            return Response.json(
+              { message: "Synthetic change feed withheld" },
+              { status: 503 },
+            );
           if (name === loseBefore) {
             loseBefore = undefined;
             return Response.json(

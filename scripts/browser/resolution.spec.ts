@@ -419,6 +419,7 @@ for (const action of ["resolve", "skip"] as const)
       context,
     }) => {
       await setup(page, origins.get(context)!, { payment: true });
+      state!.withholdChanges();
       state!.loseNext("fn_resolution_mutate");
       await open(page, action);
       if (action === "skip")
@@ -461,7 +462,7 @@ for (const action of ["resolve", "skip"] as const)
       }
       await expect(prompt(page)).toHaveCount(0);
       await expect(row(page)).toHaveCount(0);
-      expect(commands()).toEqual([original, original]);
+      await expect.poll(commands).toEqual([original, original]);
       expect(await result()).toEqual({
         balances: [10000, 5000],
         history: [

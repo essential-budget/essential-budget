@@ -445,7 +445,7 @@ for (const reload of [false, true]) {
     await expect(page.getByTestId("flows-data-grid")).toContainText(
       "Uncertain flow",
     );
-    expect(commands()).toEqual([original, original]);
+    await expect.poll(commands).toEqual([original, original]);
     expect(
       await state!.query(
         "SELECT jsonb_build_object('flows',(SELECT count(*) FROM public.flows),'schedules',(SELECT count(*) FROM public.schedules),'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE command='flow.create'),'balance',(SELECT sum(balance) FROM public.accounts));",

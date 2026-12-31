@@ -247,7 +247,7 @@ for (const reload of [false, true]) {
     await expect(
       grid(page).getByRole("gridcell", { name: "Saved once", exact: true }),
     ).toBeVisible();
-    expect(commands()).toHaveLength(2);
+    await expect.poll(() => commands().length).toBe(2);
     expect(commands()[0]).toEqual(commands()[1]);
     expect(
       await state.query(

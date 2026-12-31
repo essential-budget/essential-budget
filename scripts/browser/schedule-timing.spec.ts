@@ -682,7 +682,7 @@ for (const reload of [false, true]) {
       await expect(notice).toHaveCount(0);
     } else await save(page);
     await expect(form(page)).toHaveCount(0);
-    expect(commands()).toEqual([original, original]);
+    await expect.poll(commands).toEqual([original, original]);
     expect(await state!.query(financial)).toEqual(committed);
     expect(
       await state!.query(
