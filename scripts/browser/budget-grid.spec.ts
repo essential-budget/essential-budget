@@ -411,8 +411,11 @@ test("native column widths, header dragging and settings ordering survive reload
           .boundingBox(),
       ]);
       if (!from || !to) return false;
+      // Columns slide into place after a resize, so wait until two readings agree.
+      const settled =
+        JSON.stringify(targets.value) === JSON.stringify({ from, to });
       targets.value = { from, to };
-      return true;
+      return settled;
     })
     .toBe(true);
   if (!targets.value) throw new Error("Visible header drag targets required");

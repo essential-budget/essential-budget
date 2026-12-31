@@ -71,15 +71,28 @@ async function setup(page: Page, origin: string, language: "en" | "es" = "en") {
   return realtime;
 }
 async function startDrag(page: Page, from: number, to: number) {
-  await expect(handle(page, from)).toBeEnabled();
-  const source = await handle(page, from).boundingBox(),
-    target = await row(page, to).boundingBox();
-  if (!source || !target)
-    throw new Error("Visible synthetic flow drag targets required");
-  const x = source.x + source.width / 2;
-  await page.mouse.move(x, source.y + source.height / 2);
-  await page.mouse.down();
-  await page.mouse.move(x, target.y + target.height / 2, { steps: 12 });
+  // A refresh disables the handle, and a press during one starts nothing. Start again
+  // only when it was disabled around the press.
+  let x = 0;
+  let y = 0;
+  await expect(async () => {
+    await expect(handle(page, from)).toBeEnabled();
+    const source = await handle(page, from).boundingBox(),
+      target = await row(page, to).boundingBox();
+    if (!source || !target)
+      throw new Error("Visible synthetic flow drag targets required");
+    x = source.x + source.width / 2;
+    y = target.y + target.height / 2;
+    await page.mouse.move(x, source.y + source.height / 2);
+    if (await handle(page, from).isDisabled())
+      throw new Error("Handle disabled before press");
+    await page.mouse.down();
+    if (await handle(page, from).isDisabled()) {
+      await page.mouse.up();
+      throw new Error("Handle disabled during press");
+    }
+  }).toPass({ timeout: 10000 });
+  await page.mouse.move(x, y, { steps: 12 });
   await expect(grid(page)).toHaveClass(/is-dragging/);
 }
 async function drag(page: Page, from: number, to: number) {

@@ -437,6 +437,8 @@ for (const reload of [false, true]) {
     await deletion(page);
     await reassign(page);
     await replacement(page);
+    // The person's own retry is under test, so background sync must not settle it first.
+    state!.withholdChanges();
     state!.loseNext("fn_flow_mutate");
     await confirm(page).click();
     const notice = page

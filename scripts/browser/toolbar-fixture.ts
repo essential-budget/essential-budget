@@ -28,3 +28,22 @@ export async function closeToolbarOverflow(page: Page, closeLabel: string) {
     await expect(menu).toBeHidden();
   }
 }
+
+/** Committed work refreshes a report twice and disables its actions during each refresh.
+ * A press that lands in one is dropped, so press again until the dialog opens. */
+export async function openFromToolbar(
+  page: Page,
+  label: string,
+  moreLabel: string,
+) {
+  const dialog = page.locator(
+    "ion-modal.show-modal:not(.eb-toolbar-overflow-modal)",
+  );
+  await expect(async () => {
+    if (!(await dialog.isVisible()))
+      await (
+        await toolbarControl(page, label, moreLabel)
+      ).click({ timeout: 2000 });
+    await expect(dialog).toBeVisible({ timeout: 2000 });
+  }).toPass({ timeout: 10000 });
+}
