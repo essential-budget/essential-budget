@@ -1,5 +1,73 @@
 # Resolved defects
 
+## D2087: Backup dialog sometimes reports the service unavailable without sending a request
+
+Found 2026-12-30 in local WebKit runs of `budget-backup.spec.ts`, Spanish cases: right after sign-in, the
+backup dialog opens with "temporarily unavailable" and stays there. It happened twice in about 30 Spanish
+runs, and not in the CI runs at `8b75c9ab`. Both traces show no backup request leaving the browser, so the
+refusal is local to the application. Which guard refuses is not established. A person can press Refresh.
+Preserve `.local/ci-8b75c9ab/backup-dialog-*.zip`.
+
+Cause, 2026-12-30. The application admits four data requests at a time and refuses a fifth at once. The
+dialog starts three reads together, and one refused read failed the whole load. In the traces it opens while
+two background reads are running, so on a slow connection this can happen to anyone, in any browser.
+
+Resolved 2026-12-30 in web version 0.0.156. The dialog waits, for at most ten seconds per released slot and
+20 slots, until there is room for its reads, and checks again in the same turn that starts them. The limit of
+four is unchanged and a server failure still shows at once. Three of the four new integration cases fail
+without the wait. A new browser case holds two background reads while the dialog opens: without the wait it
+fails 4 of 4 runs with the reported message, and with it 4 of 4 pass, two in each engine.
+
+## D2065: Windows native check refuses its storage cases by design, so `check:native` cannot pass there
+
+Found 2026-11-27 at `2f73735e`, the first CI run whose Windows job reached
+`check-local-storage.py` (D2058). Its `StorageProcessTests.setUpClass` raises
+`Native Windows storage ACL implementation remains unavailable` on any non-POSIX system, so
+`check:native`, and with it the Windows desktop job, fails on Windows until that implementation
+exists. This is a deliberate refusal, not a regression: the Windows storage work is desktop scope,
+which the website track defers. Making the job pass needs either that implementation or a developer
+decision on how CI treats a refused platform; skipping the cases would weaken the check, so neither
+is done here. Preserve `.local/ci/140694038270.log`.
+
+Developer decision, 2026-11-27: leave the Windows desktop job red until the Windows storage
+implementation exists. Do not mark it expected-fail or skip the cases; a red Windows job on this
+branch is not evidence against other work.
+
+Found 2026-11-29: the refusal's message is out of date. The Windows storage prerequisite
+(`docs/plans/migration/evidence/03.3-windows-storage.md`) already implements the Windows storage
+ACLs and passes its cases on Windows Server 2022 through `check:windows-storage`. What has no
+Windows form is `check-local-storage.py` itself, which `check:native` runs on every platform. The
+developer asked on 2026-11-29 to include Windows in the CI fix.
+
+Change, 2026-11-29: on Windows, `check-local-storage.py` now runs `check-windows-storage.py` and
+`check-windows-installation.py`, the 03.3 cases on actual Win32 handles, instead of refusing. Both
+run, and the check fails if either fails. On POSIX the 10 Unix cases run unchanged, and any other
+platform fails. The Windows scripts cover ACLs, process exclusion, crash and error release,
+concurrent creation and installation records. The three Unix socket namespace cases have no Windows
+form, because the Windows PostgreSQL server listens on `127.0.0.1` with `unix_socket_directories=`
+empty. `check-local-storage-controls.py`, added to `check:native`, caught each of five planted
+routing defects. Whether those cases pass on the CI Windows runner, and what `check:native` meets
+after them, is not yet measured.
+
+Measured 2026-12-30. At `8b75c9ab` the Windows job reaches its 35-minute limit in both CI runs, inside
+`verify:native`. At `2f73735e`, where the storage check stopped at once, that whole step took 9 minutes, so
+more than 20 minutes went to the storage check or something after it. The logs do not name the running case.
+Each fixture call starts a PowerShell process that searches every module directory on the runner. The
+fixtures now search only PowerShell's own modules. In a separate `windows-2025` job with that one change, all
+14 storage cases pass in 59 seconds and the installation check passes in 36 seconds. No case, assertion or
+limit changed.
+
+That job also ran every later script in `check:native`. All pass except two, which had never been reached on
+Windows. `check-native-test-results-controls.py` read UTF-8 sources in the Windows default encoding, and
+`check-windows-supervisor-controls.py` expected `\n` from a child whose text stream writes `\r\n`. The first
+now names UTF-8, and the second child writes its bytes directly. The encoding failure is reproduced on macOS
+with that default and passes after the change. Preserve
+`.local/ci-windows-fixture/job.log`.
+
+Resolved 2026-12-30. At `0e152295` the complete `check:native` and the Windows desktop job pass in both CI
+runs, in 12 and 11 minutes. The storage cases take 66 and 63 seconds. One resource case is skipped there
+because it covers Unix permissions; its Windows counterpart runs.
+
 ## D2086: Budget recovery case destroys its database while the page still reads
 
 Found 2026-12-30 in CI at `8b75c9ab`: `budget-backup.spec.ts`, both deleted-budget cases in both engines of

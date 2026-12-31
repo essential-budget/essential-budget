@@ -26,8 +26,8 @@ advance and never asserts one. **No hosted call has been made**: the run waits f
 hosted-validation handoff, which must say how to retrieve a scoped Management API token for one
 free-plan organization, a seed project there, and confirmation of room for one more project.
 **25 offline controls** and **4 rehearsal cases** pass, and all 35 planted defects are detected.
-**`bun run verify` was not run and is not passing.** Inventory **2,492**; versions **0.0.155 / 0205
-/ 0188**. D2056-D2059, D2062, D2065-D2068, D2070-D2072, D2075, D2080, D2081 and D2087 are open, D2060, D2061, D2069, D2074, D2077-D2079, D2082-D2086, D1856, D2073 and D2076 are resolved; next unused D2088. **07.2 and Phase 07
+**`bun run verify` was not run and is not passing.** Inventory **2,492**; versions **0.0.156 / 0205
+/ 0188**. D2056-D2059, D2062, D2066-D2068, D2070-D2072, D2075, D2080 and D2081 are open, D2060, D2061, D2069, D2074, D2077-D2079, D2082-D2087, D2065, D1856, D2073 and D2076 are resolved; next unused D2088. **07.2 and Phase 07
 remain active**; next is U4's hosted run once the handoff exists, then 13.1.
 
 The [upgrade function stage](evidence/07.2-upgrade-function-stage.md) (upgrade slice U3) adds
@@ -66,7 +66,7 @@ Phase 07 remain active**; U3, function staging keyed to an upgrade, is next.
 CI now passes the desktop build on every platform after D1935. The macOS and Ubuntu jobs pass.
 Windows passes the build, the ownership check and the resource staging case, then stops at the
 storage cases that refuse Windows by design (D2065); by developer decision that job stays red until
-the Windows storage implementation exists. The local gate passes its build and passes the component stage since
+the Windows storage implementation exists. From `0e152295` it passes in both CI runs. The local gate passes its build and passes the component stage since
 D2063's fix. With the job limit at 120 minutes for measurement (D2066) it reaches the browser
 stage, where suites running together fail on timeouts (D2067). Run one at a time, Chromium passes
 archive delivery and WebKit on the Linux runner still fails it; all three suites now run to the end.
