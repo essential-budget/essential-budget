@@ -90,6 +90,8 @@ async function routeService(
           "/rest/v1/rpc/fn_budgets_read",
           "/rest/v1/rpc/fn_budget_navigation_read",
           "/rest/v1/rpc/fn_changes_read",
+          "/rest/v1/rpc/fn_home_dashboard_read",
+          "/rest/v1/rpc/fn_notifications_read",
         ].includes(url.pathname)
       )
         calls.push(url.pathname);
@@ -182,6 +184,24 @@ async function routeService(
             updatedAt: "2026-10-31T00:00:00.000Z",
           })),
         };
+      } else if (url.pathname === "/rest/v1/rpc/fn_home_dashboard_read") {
+        body = {
+          recentReceipts: [],
+          recentShoppingLists: [],
+          recentRecipes: [],
+          themes: [],
+          iconSets: [],
+        };
+      } else if (url.pathname === "/rest/v1/rpc/fn_notifications_read") {
+        body = {
+          actorId: userId,
+          scopeRevision: 1,
+          after: null,
+          nextAfter: null,
+          totalCount: 0,
+          unreadCount: 0,
+          items: [],
+        };
       } else {
         unexpected.push(url.pathname);
         await route.abort();
@@ -247,7 +267,7 @@ test("browser group confirmation, password sign-in, restored bootstrap and sign-
   expect(calls).toEqual([]);
   await signIn(page);
   await expect(
-    page.getByRole("button", { name: "Household USD", exact: true }),
+    page.getByRole("button", { name: "Household", exact: true }),
   ).toBeVisible();
   expect(calls).toEqual([
     "/auth/v1/token",
@@ -255,7 +275,7 @@ test("browser group confirmation, password sign-in, restored bootstrap and sign-
   ]);
   await page.reload();
   await expect(
-    page.getByRole("button", { name: "Household USD", exact: true }),
+    page.getByRole("button", { name: "Household", exact: true }),
   ).toBeVisible();
   expect(calls).toEqual([
     "/auth/v1/token",
@@ -329,13 +349,13 @@ test("sign-out invalidates another open tab even when remote revocation fails", 
   await openGroup(page);
   await signIn(page);
   await expect(
-    page.getByRole("button", { name: "Household USD", exact: true }),
+    page.getByRole("button", { name: "Household", exact: true }),
   ).toBeVisible();
   const other = await context.newPage();
   const { calls, unexpected } = await routeService(other);
   await other.goto(browserTestOrigins.web);
   await expect(
-    other.getByRole("button", { name: "Household USD", exact: true }),
+    other.getByRole("button", { name: "Household", exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Menu", exact: true }).click();
   await page.getByRole("button", { name: "Sign out", exact: true }).click();
@@ -396,7 +416,7 @@ test("a pruned cursor reloads the complete authorized collection", async ({
   await openGroup(page);
   await signIn(page);
   await expect(
-    page.getByRole("button", { name: "After retention USD", exact: true }),
+    page.getByRole("button", { name: "After retention", exact: true }),
   ).toBeVisible();
   expect(f.cursors).toContainEqual({
     scope: { kind: "personal", id: userId },
@@ -427,7 +447,7 @@ test("a future cursor resets the scoped baseline once without another sign-in", 
   await signIn(page);
   await expect.poll(() => f.budgetReads()).toBeGreaterThan(0);
   await expect(
-    page.getByRole("button", { name: "Household USD", exact: true }),
+    page.getByRole("button", { name: "Household", exact: true }),
   ).toBeVisible();
   expect(
     f.calls.filter((path) => path.endsWith("fn_session_bootstrap")),
@@ -468,7 +488,7 @@ test("repeated future cursors stop at a visible retry boundary", async ({
   await page.getByRole("button", { name: "Try again", exact: true }).click();
   await expect.poll(() => f.budgetReads()).toBeGreaterThan(0);
   await expect(
-    page.getByRole("button", { name: "Household USD", exact: true }),
+    page.getByRole("button", { name: "Household", exact: true }),
   ).toBeVisible();
   expect(
     f.calls.filter((path) => path.endsWith("fn_session_bootstrap")),
