@@ -458,6 +458,25 @@ for (const language of ["en", "es"] as const) {
     });
   }
 }
+test("backups load beside background reads instead of reporting an unavailable service", async ({
+  page,
+  context,
+}) => {
+  const background = state.holdBackgroundReads();
+  await state.connect(page, origins.get(context)!, "en");
+  await expect.poll(background.held).toBeGreaterThanOrEqual(2);
+  const screen = await open(page);
+  await expect(
+    screen.getByRole("heading", { name: "Saved backups", exact: true }),
+  ).toBeVisible();
+  await expect(screen.getByRole("alert")).toHaveCount(0);
+  expect(state.requests.map((request) => request.name)).not.toContain(
+    "fn_backup_list",
+  );
+  background.release();
+  await expect(screen.getByText(commonEn.budgetBackupMissingKey)).toBeVisible();
+  await expect(screen.getByRole("alert")).toHaveCount(0);
+});
 test("lost creation receipt survives reload and replays one job before cancellation", async ({
   page,
   context,

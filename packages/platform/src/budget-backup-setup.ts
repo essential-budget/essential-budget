@@ -57,6 +57,11 @@ export function createBudgetBackupSetup(input: {
   jobs: JobCapability;
   keys: RecoveryKeysCapability;
   journal: BackupCreationJournal;
+  /** Admission shared with background reads. */
+  slots: {
+    free(wanted: number): boolean;
+    released(signal: AbortSignal): Promise<void>;
+  };
   createId(): string;
 }) {
   const retained = input.retained === true,
@@ -151,6 +156,15 @@ export function createBudgetBackupSetup(input: {
   }
   async function load(controller: AbortController) {
     pending();
+    // Background reads share the same few request slots, and one refused read fails this
+    // whole screen. Wait for room, and check it in the turn that starts the reads, because
+    // background work can take a released slot first. The wait is bounded.
+    for (
+      let waits = 0;
+      waits < 20 && !input.slots.free(retained ? 2 : 3);
+      waits++
+    )
+      await effect(controller, (signal) => input.slots.released(signal));
     const [generationPage, jobPage, key] = await Promise.all([
       generations(controller),
       jobs(controller),

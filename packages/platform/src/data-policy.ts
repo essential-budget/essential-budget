@@ -6,11 +6,18 @@ import { platformError } from "@essential-budget/core/errors";
 const timeoutSchema = z.number().int().min(1).max(30000);
 const correlationSchema = z.object({ requestId: uuidSchema });
 
+const DATA_SLOTS = 4;
+
 export function nextDataSlotCount(current: number): number {
   if (!Number.isSafeInteger(current) || current < 0)
     throw platformError("invalid_input");
-  if (current >= 4) throw platformError("retry_later");
+  if (current >= DATA_SLOTS) throw platformError("retry_later");
   return current + 1;
+}
+
+/** Reads that start together are admitted only when there is room for all of them. */
+export function hasDataSlots(current: number, wanted: number): boolean {
+  return current + wanted <= DATA_SLOTS;
 }
 
 export function dataTimeout(input: unknown): number {

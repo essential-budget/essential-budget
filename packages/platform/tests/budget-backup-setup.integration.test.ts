@@ -15,6 +15,7 @@ import type {
   RecoveryKeysCapability,
 } from "../src/capability-contracts.js";
 import { createBudgetBackupSetup } from "../src/budget-backup-setup.js";
+import { createAdapterScope } from "../src/adapter-scope.js";
 const id = (n: number) =>
   `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 const context = sessionContextSchema.parse({
@@ -90,6 +91,10 @@ function deferred<T>() {
 function setup(
   records = new Map<string, BudgetBackupIntent>(),
   retained = false,
+  slots: Parameters<typeof createBudgetBackupSetup>[0]["slots"] = {
+    free: () => true,
+    released: async () => {},
+  },
 ) {
   const lifetime = new AbortController();
   let serial = 100;
@@ -139,6 +144,7 @@ function setup(
       },
     },
     journal,
+    slots,
     createId: () => id(serial++),
   });
   close.push(controller.dispose);
@@ -534,4 +540,92 @@ it("fences a retained read after the session closes", async () => {
     generations: null,
     jobs: null,
   });
+});
+
+/** Reads take real slots, as the data adapter does, so an early start is refused here too. */
+function sharedSlots(retained = false) {
+  const scope = createAdapterScope(),
+    connection = scope.select({ connectionId: id(1), mode: "hosted" });
+  const h = setup(undefined, retained, {
+    free: (wanted) => scope.hasDataSlots(connection, wanted),
+    released: (signal) => scope.dataSlotReleased(connection, signal),
+  });
+  const admit =
+    <A extends unknown[], T>(answer: (...input: A) => Promise<T>) =>
+    async (...input: A) => {
+      const slot = scope.acquireData(connection);
+      try {
+        await Promise.resolve();
+        return await answer(...input);
+      } finally {
+        slot.release();
+      }
+    };
+  h.list.mockImplementation(admit(h.list.getMockImplementation()!));
+  h.jobs.mockImplementation(admit(h.jobs.getMockImplementation()!));
+  h.readKey.mockImplementation(admit(h.readKey.getMockImplementation()!));
+  return { ...h, take: () => scope.acquireData(connection) };
+}
+it("waits for room beside background reads instead of failing the whole screen", async () => {
+  const h = sharedSlots(),
+    background = [h.take(), h.take()];
+  const run = h.controller.refresh();
+  await Promise.resolve();
+  expect(h.list).not.toHaveBeenCalled();
+  expect(h.controller.getSnapshot()).toMatchObject({
+    operation: "reading",
+    error: null,
+  });
+  background[0]!.release();
+  await run;
+  expect(h.list).toHaveBeenCalledOnce();
+  expect(h.controller.getSnapshot()).toMatchObject({
+    key: "ready",
+    operation: null,
+    error: null,
+  });
+  background[1]!.release();
+});
+it("keeps waiting when background work takes a released slot first", async () => {
+  const h = sharedSlots(),
+    background = [h.take(), h.take()];
+  const run = h.controller.refresh();
+  await Promise.resolve();
+  background.shift()!.release();
+  background.push(h.take());
+  await new Promise((done) => setTimeout(done));
+  expect(h.list).not.toHaveBeenCalled();
+  for (const slot of background) slot.release();
+  await run;
+  expect(h.controller.getSnapshot()).toMatchObject({ error: null });
+});
+it("starts retained reads with only two slots free", async () => {
+  const h = sharedSlots(true),
+    background = [h.take(), h.take()];
+  await h.controller.refresh();
+  expect(h.list).toHaveBeenCalledOnce();
+  expect(h.readKey).not.toHaveBeenCalled();
+  for (const slot of background) slot.release();
+});
+it("stops waiting after ten seconds and when the screen closes", async () => {
+  vi.useFakeTimers();
+  const busy = sharedSlots();
+  busy.take();
+  busy.take();
+  const late = expect(busy.controller.refresh()).rejects.toMatchObject({
+    code: "retry_later",
+  });
+  await vi.advanceTimersByTimeAsync(10001);
+  await late;
+  expect(busy.list).not.toHaveBeenCalled();
+  const closed = sharedSlots();
+  closed.take();
+  closed.take();
+  const cancelled = expect(closed.controller.refresh()).rejects.toMatchObject({
+    code: "cancelled",
+  });
+  closed.controller.dispose();
+  await cancelled;
+  expect(closed.list).not.toHaveBeenCalled();
+  expect(vi.getTimerCount()).toBe(0);
 });

@@ -853,6 +853,11 @@ export function createBrowserSession(
             archive = budgetArchive,
             delivery = effects.archiveDelivery,
             storage = effects.mutationStorage,
+            slotOwner = {
+              connectionId: captured.connectionId,
+              generation: captured.generation,
+              mode: captured.mode,
+            },
             preferences = hostedPreferenceScope(
               connection.projectReference,
               captured,
@@ -872,6 +877,10 @@ export function createBrowserSession(
                 preferences,
                 budgetId,
               ),
+              slots: {
+                free: (wanted) => scope.hasDataSlots(slotOwner, wanted),
+                released: (signal) => scope.dataSlotReleased(slotOwner, signal),
+              },
               createId: () => crypto.randomUUID(),
             });
             const exporting = createBudgetExportSetup({

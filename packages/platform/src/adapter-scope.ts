@@ -10,13 +10,15 @@ import {
   type SessionContext,
 } from "@essential-budget/core";
 import { platformError } from "@essential-budget/core/errors";
-import { nextDataSlotCount } from "./data-policy.js";
+import { hasDataSlots, nextDataSlotCount } from "./data-policy.js";
+import { interruptible } from "./async-request.js";
 
 type ScopeState = {
   connection: Readonly<ConnectionContext>;
   session: Readonly<SessionContext> | null;
   controller: AbortController;
   activeDataCalls: number;
+  slotWaiters: Set<() => void>;
 };
 
 /** Composition owns this lifetime. Context fields never grant database rights. */
@@ -56,6 +58,7 @@ export function createAdapterScope() {
         session: null,
         controller: new AbortController(),
         activeDataCalls: 0,
+        slotWaiters: new Set(),
       };
       return selected;
     },
@@ -100,8 +103,29 @@ export function createAdapterScope() {
           if (released) return;
           released = true;
           active.activeDataCalls -= 1;
+          for (const wake of [...active.slotWaiters]) wake();
         },
       };
+    },
+    /** Only a hint: a caller must start its reads in the same turn as this check. */
+    hasDataSlots(expected: ConnectionContext, wanted: number): boolean {
+      return hasDataSlots(connection(expected).activeDataCalls, wanted);
+    },
+    async dataSlotReleased(
+      expected: ConnectionContext,
+      signal: AbortSignal,
+    ): Promise<void> {
+      const active = connection(expected);
+      let wake: () => void = () => {};
+      const released = new Promise<void>((resolve) => {
+        wake = resolve;
+        active.slotWaiters.add(wake);
+      });
+      try {
+        await interruptible(released, signal);
+      } finally {
+        active.slotWaiters.delete(wake);
+      }
     },
     captureSession(expected: SessionContext): { signal: AbortSignal } {
       const parsed = sessionContextSchema.safeParse(expected);
