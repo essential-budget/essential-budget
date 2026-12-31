@@ -895,6 +895,67 @@ for (const language of ["en", "es"] as const) {
   });
 }
 
+test("Enter in the same instant as typing keeps the amount and description just typed", async ({
+  page,
+  context,
+}) => {
+  await setup(page, origins.get(context)!);
+  await open(page);
+  await newTransaction(page);
+  await page.keyboard.press("Enter");
+  const added = form(page)
+    .locator("[data-transaction-id]")
+    .filter({ hasText: "Synthetic purchase" });
+  await expect(added).toContainText("$2.50");
+  await added
+    .getByRole("button", { name: commonEn.editTransaction, exact: true })
+    .click();
+  const amount = form(page).getByRole("textbox", {
+    name: commonEn.transactionAmount,
+    exact: true,
+  });
+  await expect(amount).toHaveValue("$2.50");
+  // One task leaves no time for the page to update between typing and Enter.
+  await form(page)
+    .locator(".inline-transaction-form")
+    .evaluate(
+      (element, labels) => {
+        const type = (label: string, value: string) => {
+          const input = element.querySelector(
+            `input[aria-label="${label}"]`,
+          ) as unknown as {
+            value: string;
+            dispatchEvent(event: Event): boolean;
+          };
+          input.value = value;
+          input.dispatchEvent(
+            new Event("input", { bubbles: true, composed: true }),
+          );
+          return input;
+        };
+        type(labels.description, "Corrected purchase");
+        type(labels.amount, "4.00").dispatchEvent(
+          Object.assign(
+            new Event("keydown", {
+              bubbles: true,
+              cancelable: true,
+              composed: true,
+            }),
+            { key: "Enter" },
+          ),
+        );
+      },
+      {
+        amount: commonEn.transactionAmount,
+        description: commonEn.transactionDescription,
+      },
+    );
+  const corrected = form(page)
+    .locator("[data-transaction-id]")
+    .filter({ hasText: "Corrected purchase" });
+  await expect(corrected).toContainText("$4.00");
+});
+
 test("staged transactions remove unsaved new work and refund only the explicitly deleted original", async ({
   page,
   context,

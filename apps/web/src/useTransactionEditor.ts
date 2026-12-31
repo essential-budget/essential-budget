@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   applyTransactionEditorDraft,
   initialTransactionEditor,
@@ -15,6 +15,12 @@ import {
   type TransactionFormDraft,
 } from "@essential-budget/platform";
 
+interface InlineEditor {
+  target: TransactionEditorTarget;
+  initial: TransactionFormDraft;
+  draft: TransactionFormDraft;
+}
+
 /** Drafts belong to the mounted occurrence editor, including failed saves and refreshes. */
 export function useTransactionEditor(
   baseline: TransactionFormBaseline,
@@ -23,14 +29,10 @@ export function useTransactionEditor(
   currentDate: () => string,
   prefill: TransactionFormDraft | null = null,
 ) {
-  const [rows, setRows] = useState(() =>
+  const [rows, showRows] = useState(() =>
     initialTransactionEditor(baseline.transactions),
   );
-  const [inline, setInline] = useState<{
-    target: TransactionEditorTarget;
-    initial: TransactionFormDraft;
-    draft: TransactionFormDraft;
-  } | null>(() =>
+  const [inline, showInline] = useState<InlineEditor | null>(() =>
     prefill === null
       ? null
       : {
@@ -39,9 +41,21 @@ export function useTransactionEditor(
           draft: { ...prefill },
         },
   );
+  // Enter can arrive before the page renders the last typed value. Every action reads the
+  // newest draft here, never the one its handler was rendered with.
+  const latest = useRef({ rows, inline });
+  const setRows = (next: typeof rows) => {
+    latest.current.rows = next;
+    showRows(next);
+  };
+  const setInline = (next: InlineEditor | null) => {
+    latest.current.inline = next;
+    showInline(next);
+  };
   const [error, setError] = useState<unknown>(null);
   const [attempted, setAttempted] = useState(false);
   const capture = (ignoreBlank = true) => {
+    const { rows, inline } = latest.current;
     if (!inline) return rows;
     const pending = pendingTransactionForm(
       inline.draft,
@@ -94,7 +108,7 @@ export function useTransactionEditor(
     );
   const remove = (target: TransactionEditorTarget) => {
     try {
-      setRows(removeTransactionEditorRow(rows, target));
+      setRows(removeTransactionEditorRow(latest.current.rows, target));
       setError(null);
     } catch (failure) {
       setError(failure);
@@ -121,8 +135,11 @@ export function useTransactionEditor(
           date: currentDate(),
         },
       ),
-    change: (draft: TransactionFormDraft) =>
-      setInline((current) => (current === null ? null : { ...current, draft })),
+    change: (typed: Partial<TransactionFormDraft>) => {
+      const { inline } = latest.current;
+      if (inline)
+        setInline({ ...inline, draft: { ...inline.draft, ...typed } });
+    },
   };
 }
 export type TransactionEditor = ReturnType<typeof useTransactionEditor>;
