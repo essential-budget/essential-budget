@@ -1,5 +1,28 @@
 # Resolved defects
 
+## D2090: A dialog that finishes opening moves the cursor out of the field in use
+
+Found 2026-12-31 from `occurrences.spec.ts`, Spanish event edits, in WebKit CI at `6606f565`: the amount
+"17,50" was typed after "Dinner event" in the name field. Six dialogs focus their first field when the
+opening animation ends, even when the person has already clicked or tabbed into another one.
+
+Resolved 2026-12-31. `focusOnOpen` leaves the cursor alone when a control inside the dialog already has it.
+The account, category, category parent, flow, event and selection dialogs use it. A new browser case focuses
+the amount just before the event dialog reports that it opened: it fails in both engines before the
+correction and passes in both after.
+
+## D2089: Moving a grid column is lost when the grid redraws in the same instant
+
+Found 2026-12-31 from `budget-grid.spec.ts`, header dragging, in WebKit CI at `6606f565`: the saved order
+stayed name, theme, iconSet, sharing after the drop. A redraw gives the grid new column definitions, and the
+grid then returns to their order. It reports a finished move slightly later, so a redraw in between erased
+the move before the app saved it. Any arriving budget change could cause that redraw.
+
+Resolved 2026-12-31. The budget, account, flow, history and planner grids set `maintainColumnOrder`, so new
+definitions keep the order on screen until it is saved. A new browser case redraws the budget grid inside the
+drop: it fails in both engines before the correction, with the same saved order as CI, and passes in both
+after. Only the budget grid has this direct case.
+
 ## D2088: Enter right after typing saves the transaction's previous amount
 
 Found 2026-12-31 from `occurrences.spec.ts`, "staged transactions remove unsaved new work", which keeps $2.50
@@ -10,7 +33,7 @@ between renders could overwrite each other.
 Resolved 2026-12-31. The transaction editor reads its newest rows and draft when an action runs, and each
 field reports only its own change. A new browser case types a description and an amount and presses Enter in
 one task: it fails in both engines before the correction and passes in both after. A component test covers
-the same order of events. Web version 0.0.157. CI has not run this version.
+the same order of events. Web version 0.0.157. Both CI runs at `6606f565` pass.
 
 ## D2087: Backup dialog sometimes reports the service unavailable without sending a request
 

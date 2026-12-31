@@ -51,6 +51,19 @@ In the local run of the affected files, two WebKit `occurrences.spec.ts` cases d
 row within five seconds, with six browser runs sharing the machine. Both pass 3 of 3 alone. See D2080.
 Preserve `.local/ci-0e152295/`.
 
+CI at `6606f565`, both runs: every case corrected above passes, except that the header drag case fails once at
+a later step (D2089). The Spanish event edit case is D2090. Without a cause, once each:
+`onboarding.spec.ts`, remote welcome completion; `invitation-recipient.spec.ts`, English accept and decline;
+`budget-sharing.spec.ts`, lost cancellation; `archive-storage.spec.ts`, `personal-worker-many` (45 seconds);
+`archive-delivery.spec.ts`, "selected-file recovery Worker large"; and the database case "orders session
+removal against configuration under REPEATABLE READ". Preserve `.local/ci-6606f565/`.
+
+In a local run of the 16 files that use the corrected grids and dialogs, 628 of 638 cases pass on a heavily
+loaded machine. Eight of the ten failures wait for a page's first rows. The others are `flow-order.spec.ts`,
+concurrent refresh, whose second drag landed one row late, and `budget-forms.spec.ts`, lost conflict retry,
+whose preview kept the old name. All ten pass when repeated with less load, those two 6 of 6. No cause is
+established for either.
+
 ## D2080: Opening a budget waits for a long chain of sequential reads
 
 Found 2026-12-29 while tracing D2056. With a fixed delay on every request, the planner's first row
@@ -101,6 +114,9 @@ neither a clean nor a mixed switch; two such rounds in a row, or any other neigh
 The scripted documented provider now switches between rounds, so the rehearsal no longer depends on
 timing. The 25 controls and 4 rehearsal cases pass. The second sighting, where S9's two switches did not
 overlap, has another cause and keeps this entry open.
+
+Fourth sighting, 2026-12-31, in both CI runs at `6606f565`: S9's two switches again do not overlap. The case
+passes locally. Preserve `.local/ci-6606f565/`.
 
 ## D2071: Portable recovery integration case exceeds its five-second deadline in CI
 
@@ -1084,6 +1100,8 @@ new `schedule-timing.spec.ts` case blocks both checks: without the correction it
 with this exact class list, and with it passes 2 of 2 in each. `DatePicker` now attaches the calendar again
 if it is still blank 200 ms after the dialog opens. That the CI failures miss both checks is inferred, not
 observed. Keep this open until CI passes these cases.
+
+Both CI runs at `6606f565` pass every case that showed this. It was intermittent, so keep watching it.
 
 ## D1289: Realtime dependency retains anonymous window lifecycle listeners
 
