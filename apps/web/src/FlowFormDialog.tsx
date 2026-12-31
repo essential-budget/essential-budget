@@ -43,6 +43,7 @@ import {
 import { useLocaleSession } from "./LocaleProvider.js";
 import { useApiRequest } from "./useApiRequest.js";
 import { StandardModalLayout } from "./StandardModalLayout.js";
+import { focusOnOpen } from "./components/focusOnOpen.js";
 import { VersionConflictModal } from "./VersionConflictModal.js";
 import { FlowFields } from "./FlowFields.js";
 import { ScheduleFields } from "./ScheduleFields.js";
@@ -453,7 +454,7 @@ export function FlowFormDialog({
         onClose={onClose}
         className="flow-form-dialog item-edit-modal"
         onPresented={() => {
-          if (!readOnly) void nameInput.current?.setFocus();
+          if (!readOnly) void focusOnOpen(nameInput.current);
         }}
         busy={showConflict || retrying || removeKey !== null}
         dirty={!readOnly && flowFormDirty(initial, draft)}

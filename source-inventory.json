@@ -5035,6 +5035,10 @@
     "kind": "component",
     "reason": "Retained bundled icon rendering through the existing shared icon component"
   },
+  "apps/web/src/components/focusOnOpen.ts": {
+    "kind": "effect",
+    "reason": "Moves browser focus when a dialog opens; browser cases cover it."
+  },
   "apps/web/src/components/useInputAccessibility.ts": {
     "kind": "effect",
     "reason": "Ionic native input label and error attributes with mounted-host lifetime fences"

@@ -9,6 +9,7 @@ import {
   type CategoryViewRow,
 } from "@essential-budget/platform";
 import { StandardModalLayout } from "./StandardModalLayout.js";
+import { focusOnOpen } from "./components/focusOnOpen.js";
 import { Icon } from "./components/Icon.js";
 import { BudgetIcon } from "./components/BudgetIcon.js";
 import { useInputAccessibility } from "./components/useInputAccessibility.js";
@@ -61,7 +62,7 @@ export function CategoryParentDialog({
       className="selection-modal"
       onClose={onClose}
       onPresented={() => {
-        if (showSearch) void search.current?.setFocus();
+        if (showSearch) void focusOnOpen(search.current);
       }}
     >
       <div className="selection-modal-container">

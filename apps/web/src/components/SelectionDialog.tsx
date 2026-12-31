@@ -4,6 +4,7 @@ import { addOutline, checkmarkOutline } from "ionicons/icons";
 import { useTranslation } from "react-i18next";
 import { filterSelectionOptions } from "@essential-budget/platform";
 import { StandardModalLayout } from "../StandardModalLayout.js";
+import { focusOnOpen } from "./focusOnOpen.js";
 import { Icon } from "./Icon.js";
 import { IconButton } from "./IconButton.js";
 import { BudgetIcon } from "./BudgetIcon.js";
@@ -56,7 +57,7 @@ export function SelectionDialog({
       className="selection-modal"
       onClose={onClose}
       onPresented={() => {
-        if (showSearch) void search.current?.setFocus();
+        if (showSearch) void focusOnOpen(search.current);
       }}
     >
       <div className="selection-modal-container">

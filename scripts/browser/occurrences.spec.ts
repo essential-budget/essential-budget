@@ -895,6 +895,54 @@ for (const language of ["en", "es"] as const) {
   });
 }
 
+test("a dialog that finishes opening leaves the cursor in the field being typed in", async ({
+  page,
+  context,
+}) => {
+  await setup(page, origins.get(context)!);
+  // Runs just before the dialog reports that it opened, as a quick click or Tab would.
+  await page.evaluate((label) => {
+    type Field = { focus(): void };
+    (
+      globalThis as unknown as {
+        document: {
+          addEventListener(
+            type: string,
+            listener: (event: {
+              target: { querySelector(selector: string): Field | null };
+            }) => void,
+            options: { capture: boolean; once: boolean },
+          ): void;
+        };
+      }
+    ).document.addEventListener(
+      "ionModalDidPresent",
+      (event) =>
+        event.target.querySelector(`input[aria-label="${label}"]`)?.focus(),
+      { capture: true, once: true },
+    );
+  }, commonEn.scheduleAmount);
+  await row(page).locator('[col-id="name"]').dblclick();
+  const amount = form(page).getByRole("textbox", {
+    name: commonEn.scheduleAmount,
+    exact: true,
+  });
+  await expect(form(page)).not.toHaveAttribute("aria-hidden", "true");
+  await expect(amount).toBeFocused();
+  // The dialog moved the cursor within a frame or two; give it time to do so.
+  await page.waitForTimeout(300);
+  await expect(amount).toBeFocused();
+  await page.keyboard.press("ControlOrMeta+a");
+  await page.keyboard.type("17.50");
+  await expect(amount).toHaveValue("17.50");
+  await expect(
+    form(page).getByRole("textbox", {
+      name: commonEn.occurrenceName,
+      exact: true,
+    }),
+  ).toHaveValue("Groceries");
+});
+
 test("Enter in the same instant as typing keeps the amount and description just typed", async ({
   page,
   context,
