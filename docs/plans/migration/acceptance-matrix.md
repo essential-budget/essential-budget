@@ -11,8 +11,8 @@ planner and occurrences did not reproduce (D2056, D2060). Rerun that gate before
 **Phase 07.2 and Phase 07 remain active.** Ordinary browser owner sign-in, guided recovery, typed
 remediation for refused initial migrations, the release-owned build record, the release ledger,
 the upgrade lease, upgrade function staging and the offline function switch measurement are implemented; the local unit and integration suites pass, and the PostgreSQL suite passes except
-`native-baseline` (no `cargo` here) and the pre-existing D2061 timeout. D2030 remains enabled and failing:
-Chromium can redeliver a claimed upload after a connection reset. Keep the exact assertion enabled.
+`native-baseline` (no `cargo` here) and the pre-existing D2061 timeout. D2030 remains open:
+Chromium can redeliver a claimed upload after a connection reset. Its exact assertion stays enabled as an expected failure in Chromium.
 Next is the hosted run of slice U4 (the function switch measurement, whose offline controller is built), which
 needs the local hosted-validation handoff this machine does not have yet. The D2056 history failure is a test-only follow-up. Hosted acceptance, D600/D1833, D2030 and full R1/R33 remain unaccepted.
 

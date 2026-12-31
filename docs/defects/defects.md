@@ -471,6 +471,13 @@ failure in Chromium (`provisioning-function-upload.spec.ts:267`); its WebKit cas
 Fails in both Chromium CI jobs on 2026-12-30 at `8b75c9ab`, with three deliveries for one dispatch. While
 the assertion stays, the browser stage and the final gate cannot pass in CI.
 
+2026-12-31, by developer decision: the exact one-delivery assertion stays enabled in its own case, "a lost
+upload reply reaches the server exactly once", marked as an expected failure in Chromium only. It turns red
+if Chromium delivers the upload once. The original case keeps every check on what the app controls: one
+dispatch, none after a reload, no further delivery and one remote claim. Both pass 5 of 5 in each engine, and
+the marked case fails when a single delivery is simulated. This changes how the defect is reported, not the
+defect: it stays open, and the transport decision above is still needed.
+
 ## D1989: Existing email component cannot reopen a form immediately after the first send
 
 Found in the mode refresh-copy full component rerun. All 25 sharing controls and 306 total cases pass; one existing email control cannot find its new dialog immediately after the first successful send closes the prior dialog. The rendered original result is accepted and the email action remains present. The cause is unconfirmed. Preserve `components-refresh-first.log` and `email-components-first.tsx` under `.local/budget-sharing-mode-composition/`. The previous full 306-case graph passed before adding the mode refresh-copy control; no email implementation or test changed. Repeat the unchanged full component graph alone, retaining the original failure and deadlines. Investigate any outstanding busy/close lifetime when the authorized guided-email work reaches that panel; do not infer a fix from nonreproduction.
