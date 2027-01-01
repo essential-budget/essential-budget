@@ -135,6 +135,17 @@ jobs:
           name: gate-build
           path: .
       - run: bun scripts/ci-gate.ts run archive
+      # Recordings of failed browser cases. They hold synthetic fixture data only.
+      - if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: browser-failures-archive
+          path: |
+            .local/archive-delivery-browser-results
+            .local/archive-storage-browser-results
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 3
 
   pwa-1:
     needs: build
@@ -154,6 +165,16 @@ jobs:
           name: gate-build
           path: .
       - run: bun scripts/ci-gate.ts run pwa-1
+      # Recordings of failed browser cases. They hold synthetic fixture data only.
+      - if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: browser-failures-pwa-1
+          path: |
+            .local/pwa-browser-results
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 3
 
   pwa-2:
     needs: build
@@ -173,6 +194,16 @@ jobs:
           name: gate-build
           path: .
       - run: bun scripts/ci-gate.ts run pwa-2
+      # Recordings of failed browser cases. They hold synthetic fixture data only.
+      - if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: browser-failures-pwa-2
+          path: |
+            .local/pwa-browser-results
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 3
 
   database:
     needs: build
