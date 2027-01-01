@@ -3451,6 +3451,10 @@
     "kind": "test",
     "reason": "Complete passphrase recovery, multi-page encrypted export, held context and byte binding, corruption, cancellation and sink failure controls"
   },
+  "packages/platform/probes/reclaim-stopped-job.ts": {
+    "kind": "fixture",
+    "reason": "Bounded spaced cleanup of a terminated Worker's retained archive lock and files"
+  },
   "packages/platform/probes/portable-export-browser-fixture.ts": {
     "kind": "fixture",
     "reason": "Actual OPFS encrypted budget export, independent passphrase recovery, global cross-page collision and cancellation cleanup controls"

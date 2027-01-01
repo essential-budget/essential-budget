@@ -4,7 +4,7 @@ import {
   type PortableRecoveryConsumer,
 } from "../src/browser-portable-recovery-worker.js";
 import { createAdapterScope } from "../src/adapter-scope.js";
-import { reclaimBrowserArchiveJob } from "../src/browser-archive-job-cleanup.js";
+import { reclaimStoppedJob } from "./reclaim-stopped-job.js";
 import type { ArchiveJobEnvironment } from "../src/browser-archive-job-ports.js";
 import type { ArchiveDeliveryPort } from "../src/archive-delivery-ports.js";
 import type { PortableManifest } from "@essential-budget/core/portable-manifest";
@@ -302,13 +302,10 @@ export async function executeRecoveryWorkerProbe(
     lifetime.abort();
     check(terminated === jobs.length, "every disposable Worker terminated");
     for (const jobId of jobs) {
-      let cleanup: string = "pending";
-      for (let n = 0; n < 8 && cleanup === "pending"; n++)
-        cleanup = await reclaimBrowserArchiveJob(
-          { storage: navigator.storage, locks: navigator.locks, indexedDB },
-          jobId,
-          new AbortController().signal,
-        );
+      const cleanup = await reclaimStoppedJob(
+        { storage: navigator.storage, locks: navigator.locks, indexedDB },
+        jobId,
+      );
       check(cleanup === "complete", "owned cleanup complete");
       await assertExportJobAbsent(jobId);
     }

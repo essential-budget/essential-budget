@@ -27,7 +27,7 @@ import {
   initializeImageValidator,
   validateImageBytes,
 } from "../src/server/image-validation.js";
-import { reclaimBrowserArchiveJob } from "../src/browser-archive-job-cleanup.js";
+import { reclaimStoppedJob } from "./reclaim-stopped-job.js";
 import { openBrowserArchiveIndex } from "../src/browser-archive-index.js";
 import type { ArchiveJobEnvironment } from "../src/browser-archive-job-ports.js";
 import {
@@ -132,13 +132,11 @@ async function run(value: unknown) {
     );
   }
   if (request.operation === "reclaim") {
-    let state: string = "pending";
-    for (let n = 0; n < 8 && state === "pending"; n++)
-      state = await reclaimBrowserArchiveJob(
-        environment,
-        request.runId,
-        lifetime.signal,
-      );
+    const state = await reclaimStoppedJob(
+      environment,
+      request.runId,
+      lifetime.signal,
+    );
     if (state === "complete") await absent(request.runId);
     return { state, cleanup: state === "complete" };
   }
