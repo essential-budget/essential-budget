@@ -1,5 +1,29 @@
 # Open defects
 
+## D2096: A dragged column once landed one place short
+
+Found 2027-01-01 from `budget-grid.spec.ts`, "native column widths, header dragging and settings ordering
+survive reload", in Chromium CI at `78bb5a31`, push run. Budget ended before Sharing instead of after it. The
+pull-request run passed the same case.
+
+Not explained, and not reproduced. The grid moves the column to the last place about 160 pixels before the
+drop, so the last several mouse moves would all have to be missed. Redrawing the grid at each of the 17
+points of a drag never left it short, and neither did 23 drags right after a reload at four and ten times
+slower CPU. No code or test changed. CI now keeps the recording of a failed browser case; read it if this
+returns. Preserve `.local/ci-78bb5a31/`.
+
+## D2095: The dialog for deleting the last account once stayed open
+
+Found 2027-01-01 from `account-deletion.spec.ts`, "deleting the last account returns to the usable empty
+account screen", in WebKit CI at `78bb5a31`, push run. Five seconds after the click on Delete account, the
+dialog was still open. The pull-request run passed the same case.
+
+Not explained, and not reproduced. In six local WebKit deletions the dialog closed in 0.2 to 0.8 seconds.
+In the two with mouse events recorded, the click landed on the button after the opening animation ended. The
+CI log does not show whether the request was sent, so a lost click, a slow reply and a refused request all
+remain possible. No code or test changed. CI now keeps the recording of a failed browser case; read it if
+this returns. Preserve `.local/ci-78bb5a31/`.
+
 ## D2093: A background refresh stops "Mark all read" and nothing is marked
 
 Found 2026-12-31 from `notifications.spec.ts`, the 205-item capture, in Chromium CI at `d6e33b3e`. "Mark all
@@ -120,20 +144,6 @@ over cleanup failure and refuses failed normal closure", ended with `Test timed 
 5,246 ms; 253 of 254 platform integration files passed. It passed in the pull-request run's
 integration step at the same commit. Not reproduced or measured; no deadline change. Preserve
 `.local/ci-7bae92a0/database.log`.
-
-## D2070: WebKit recovery Worker large case does not finish cleanup of its job storage
-
-Found 2026-11-29 in the pinned Linux WebKit container, after D2069's patch let encryption succeed.
-The case `selected-file recovery Worker large` failed 3 of 10 repeats. Delivery and recovery
-complete. Then `recovery-worker-browser-fixture.ts` reclaims each job up to eight times, with no wait
-between tries, and its check `owned cleanup complete` fails. The test's teardown then fails with
-`NoModificationAllowedError: The object can not be modified.` while it empties the synthetic origin's
-storage. `reclaimBrowserArchiveJob` reports any `DOMException` other than `TypeMismatchError` as
-`pending`. No earlier log here shows this error, so it is new evidence. It may predate the patch,
-because the large Worker case almost always failed earlier, at encryption. Chromium was not run here.
-Hypothesis, not measured: WebKit keeps the ended Worker's storage handles for a while after
-termination returns. Not fixed. No fixture, retry or limit change until the cause is measured.
-Preserve `.local/d2069-fix/repeat.log`.
 
 ## D2068: Invitation email component case fails fast in CI with the runner to itself
 

@@ -1,5 +1,44 @@
 # Resolved defects
 
+## D2094: A change made during a background refresh can be missed
+
+Found 2027-01-01 from `onboarding.spec.ts`, "remote welcome completion refreshes settings", in Chromium CI at
+`6606f565` and `78bb5a31`. Each refresh first asks which changes followed a revision, then reads the budgets
+again. It took the next starting revision from the budgets, not from the last answer. A change saved between
+the two reads was therefore passed over and never asked about again. Settings changed on another device, such
+as finishing the welcome screens, then stayed old until the session was loaded again or settings changed once
+more. The refresh of an open budget had the same gap for a restore or a change to the budget itself.
+
+Resolved 2027-01-01. Both refreshes continue from the last answered revision, and only as far as the rows they
+read have reached. Two new integration cases save a change between the reads, one for settings and one for a
+restore: both fail before the correction and pass after. A third covers a refresh that joins an older read
+already under way; it failed on a first version of this correction. The CI runs kept no recording, so this is
+the likely cause there, not a confirmed one. Web version 0.0.161. CI has not run this version.
+
+## D2070: WebKit recovery Worker large case does not finish cleanup of its job storage
+
+Found 2026-11-29 in the pinned Linux WebKit container, after D2069's patch let encryption succeed.
+The case `selected-file recovery Worker large` failed 3 of 10 repeats. Delivery and recovery
+complete. Then `recovery-worker-browser-fixture.ts` reclaims each job up to eight times, with no wait
+between tries, and its check `owned cleanup complete` fails. The test's teardown then fails with
+`NoModificationAllowedError: The object can not be modified.` while it empties the synthetic origin's
+storage. `reclaimBrowserArchiveJob` reports any `DOMException` other than `TypeMismatchError` as
+`pending`. No earlier log here shows this error, so it is new evidence. It may predate the patch,
+because the large Worker case almost always failed earlier, at encryption. Chromium was not run here.
+Hypothesis, not measured: WebKit keeps the ended Worker's storage handles for a while after
+termination returns. Not fixed. No fixture, retry or limit change until the cause is measured.
+Preserve `.local/d2069-fix/repeat.log`.
+
+Seen again 2027-01-01 in WebKit CI at `78bb5a31`, pull-request run, in the "production" case.
+
+Resolved 2027-01-01, test fixtures only. The hypothesis is measured. With six busy Workers beside it, WebKit
+refused to delete a stopped Worker's files for up to 371 ms, and 20 of 60 runs were refused at least eight
+times. With none, no run was. A stopped Worker's lock also stayed held for up to 11 ms, which the fixture
+treated as final. The recovery, personal, budget and delivery fixtures now share one cleanup that makes up to
+eight attempts 250 ms apart and still requires completion. In the same busy browser, eight immediate attempts
+gave up in 8 of 40 runs and eight spaced ones in none. The application's cleanup is unchanged. The CI failure
+itself was not reproduced here. CI has not run this version.
+
 ## D2092: Session removal case accepts only one of its two valid orders
 
 Found 2026-12-31 in `instance-email-configuration.database.test.ts`, "orders session removal against
