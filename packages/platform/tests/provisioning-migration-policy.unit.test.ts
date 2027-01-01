@@ -3,7 +3,14 @@ import {
   provisioningMigrationRead as read,
   provisioningMigrationCatalog as catalog,
   provisioningMigrationResult as result,
+  provisioningMigrationProbe as probe,
+  provisioningMigrationObservedLedger as observedLedger,
 } from "../src/provisioning-migration-policy.js";
+import { createHash } from "node:crypto";
+import {
+  applicationDataTables,
+  migrationStatements,
+} from "@essential-budget/core/database-migration-sql";
 const ref = "abcdefghijklmnopqrst",
   credential = { managementToken: "sbp_fc_synthetic_only" };
 const migration = {
@@ -31,7 +38,7 @@ const ledger = {
   ],
 };
 
-it.each(["catalog", "ledger"])(
+it.each(["catalog", "ledger", "probe"])(
   "constructs only the fixed %s read without caller SQL or unbounded server timeout",
   (operation) => {
     const request = read({ projectReference: ref, operation }, credential);
@@ -48,9 +55,9 @@ it.each(["catalog", "ledger"])(
     const body: unknown = JSON.parse(request.body);
     expect(body).toMatchObject({
       query: expect.stringContaining(
-        operation === "catalog"
-          ? "pg_catalog.to_regclass"
-          : "FROM eb_private.schema_migrations",
+        operation === "ledger"
+          ? "FROM eb_private.schema_migrations"
+          : "pg_catalog.to_regclass",
       ),
       read_only: true,
       disable_statement_timeout: false,
@@ -130,3 +137,118 @@ it.each([
     expect(() => result(manifest, input)).toThrow("capability_unavailable");
   },
 );
+
+it("probes the catalog columns, the bridge and exactly the tables the migration guard checks", () => {
+  const catalogQuery = String(
+      (
+        JSON.parse(
+          read({ projectReference: ref, operation: "catalog" }, credential)
+            .body,
+        ) as {
+          query: unknown;
+        }
+      ).query,
+    ),
+    probeQuery = String(
+      (
+        JSON.parse(
+          read({ projectReference: ref, operation: "probe" }, credential).body,
+        ) as {
+          query: unknown;
+        }
+      ).query,
+    );
+  expect(probeQuery.startsWith(catalogQuery + ",")).toBe(true);
+  expect(probeQuery).toContain("FROM (" + applicationDataTables + ") t");
+  // The guard runs inside a quoted DO body, so its copy of the fragment has doubled quotes.
+  const sha = (text: string) => createHash("sha256").update(text).digest("hex"),
+    source = "SELECT 1;",
+    { apply } = migrationStatements(
+      {
+        ...manifest,
+        migrations: [{ ...migration, sha256: sha(source) }],
+      },
+      "hosted",
+      { [migration.file]: source },
+      sha,
+    );
+  expect(apply).toContain(
+    "FOR application_table IN\n        " +
+      applicationDataTables.replaceAll("'", "''") +
+      "\n      LOOP",
+  );
+  expect(probeQuery).toContain(
+    "to_regprocedure('eb_setup.apply_migrations(text,jsonb)') IS NOT NULL AS bridge_exists",
+  );
+});
+const probed = {
+  ...row,
+  bridge_exists: true,
+  application_data: false,
+  rows_hidden: true,
+};
+it("reports the probe as observed, without deciding what it means", () => {
+  const observed = probe([
+    { ...probed, postgres_major: 16, ledger_exists: false },
+  ]);
+  expect(observed).toEqual({
+    postgresMajor: 16,
+    installationExists: true,
+    ledgerExists: false,
+    bridgeExists: true,
+    applicationData: false,
+    rowsHidden: true,
+  });
+  expect(Object.isFrozen(observed)).toBe(true);
+});
+it.each([
+  [],
+  [probed, probed],
+  null,
+  [row],
+  [{ ...probed, bridge_exists: null }],
+  [{ ...probed, application_data: "false" }],
+  [{ ...probed, rows_hidden: undefined }],
+  [{ ...probed, extra: true }],
+])("refuses a malformed probe %#", (input) => {
+  expect(() => probe(input)).toThrow("capability_unavailable");
+});
+it("observes a local, missing or duplicated installation row instead of refusing it", () => {
+  for (const installation of [
+    [{ singleton: true, mode: "local" }],
+    [],
+    [...ledger.installation, ...ledger.installation],
+  ]) {
+    const observed = observedLedger([{ ledger: { ...ledger, installation } }]);
+    expect(observed).toEqual({
+      installation: installation.map((entry) => entry.mode),
+      migrations: ledger.migrations,
+    });
+    expect(Object.isFrozen(observed)).toBe(true);
+    expect(Object.isFrozen(observed.installation)).toBe(true);
+  }
+});
+it.each([
+  [],
+  [{ ledger }, { ledger }],
+  null,
+  [
+    {
+      ledger: {
+        ...ledger,
+        installation: [{ singleton: false, mode: "hosted" }],
+      },
+    },
+  ],
+  [
+    {
+      ledger: {
+        ...ledger,
+        installation: [{ singleton: true, mode: "remote" }],
+      },
+    },
+  ],
+  [{ ledger: { ...ledger, extra: true } }],
+])("refuses a malformed observed ledger %#", (input) => {
+  expect(() => observedLedger(input)).toThrow("capability_unavailable");
+});

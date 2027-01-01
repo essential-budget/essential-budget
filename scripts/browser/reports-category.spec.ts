@@ -2,6 +2,7 @@ import { expect, type Page, type Locator } from "@playwright/test";
 import { commonEn, commonEs } from "../../packages/core/src/catalogs.js";
 import { budget, claims, id } from "../tests/mutation-fixture.js";
 import { createOnboardingFixture } from "./onboarding-fixture.js";
+import { openFromToolbar } from "./toolbar-fixture.js";
 import { test, origins, gateways } from "./pwa-app-fixture.js";
 import { fixedCalendarClock } from "./date-clock-fixture.js";
 
@@ -438,7 +439,11 @@ test("resolution Add stages one editor, commits its payment once and preserves r
     )
     .toBe(1);
   await selectNode(page, "event", "Meal budget");
-  await action(page, commonEn.reportDeleteSelection);
+  await openFromToolbar(
+    page,
+    commonEn.reportDeleteSelection,
+    commonEn.moreOptions,
+  );
   await modal(page)
     .getByRole("button", {
       name: commonEn.deleteOccurrenceConfirm,
@@ -468,7 +473,11 @@ test("recorded orphan groups inspect frozen members and retain their handoff thr
 }) => {
   const realtime = await setup(page, origins.get(context)!, "en", false, true);
   await selectNode(page, "flow", "Groceries");
-  await action(page, commonEn.reportDeleteSelection);
+  await openFromToolbar(
+    page,
+    commonEn.reportDeleteSelection,
+    commonEn.moreOptions,
+  );
   await expect(
     page.locator("ion-modal.flow-delete-dialog.show-modal"),
   ).toBeVisible();

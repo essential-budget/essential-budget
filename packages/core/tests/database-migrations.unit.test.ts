@@ -1,18 +1,19 @@
 import { expect, it } from "vitest";
 import {
+  compareMigrationLedger as compare,
   selectMigrations,
   reconcileMigrationLedger as reconcile,
 } from "../src/database-migrations.js";
 
 const shared = {
   id: "0001_shared",
-  scope: "shared",
+  scope: "shared" as const,
   file: "supabase/migrations/0001_shared.sql",
   sha256: "a".repeat(64),
 };
 const hosted = {
   id: "0002_hosted",
-  scope: "hosted",
+  scope: "hosted" as const,
   file: "supabase/migrations/0002_hosted.sql",
   sha256: "b".repeat(64),
 };
@@ -101,6 +102,57 @@ it.each([
   (input) => {
     expect(() => reconcile(manifest, "hosted", input)).toThrow(
       "capability_unavailable",
+    );
+  },
+);
+
+const later = {
+  id: "0003_later",
+  ordinal: 3,
+  scope: "hosted" as const,
+  checksum: "d".repeat(64),
+};
+it("compares an applied ledger with a selection as a prefix, a later release or a change", () => {
+  const selected = selectMigrations(manifest, "hosted");
+  expect(compare(selected, [])).toBe("prefix");
+  expect(compare(selected, [first])).toBe("prefix");
+  expect(compare(selected, [first, second])).toBe("prefix");
+  expect(compare(selected, [first, second, later])).toBe("newer");
+  expect(
+    compare(selected, [
+      first,
+      second,
+      later,
+      { ...later, id: "0004_latest", ordinal: 4 },
+    ]),
+  ).toBe("newer");
+  expect(
+    compare(selectMigrations({ ...manifest, migrations: [shared] }, "hosted"), [
+      first,
+      second,
+    ]),
+  ).toBe("newer");
+  expect(() =>
+    reconcile(manifest, "hosted", {
+      ...ledger,
+      migrations: [first, second, later],
+    }),
+  ).toThrow("capability_unavailable");
+});
+it.each([
+  [[{ ...first, ordinal: 2 }]],
+  [[{ ...first, id: "0001_other" }]],
+  [[{ ...first, scope: "hosted" as const }]],
+  [[{ ...first, checksum: "c".repeat(64) }]],
+  [[second, first]],
+  [[first, second, { ...later, ordinal: 4 }]],
+  [[first, second, { ...later, id: "0002_hosted" }]],
+  [[first, second, { ...later, id: "0001_earlier" }]],
+])(
+  "reports a modified, reordered, gapped or out-of-order history as changed %#",
+  (applied) => {
+    expect(compare(selectMigrations(manifest, "hosted"), applied)).toBe(
+      "changed",
     );
   },
 );

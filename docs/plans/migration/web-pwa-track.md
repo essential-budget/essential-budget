@@ -1,5 +1,92 @@
 # Website and PWA execution track
 
+The [function switch measurement](evidence/07.2-upgrade-function-switch.md) builds U4's opt-in hosted
+controller and its offline checks; all 35 planted defects are detected. **No hosted call has been
+made**, and the run waits for the local hosted-validation handoff. Nothing in it reaches a browser.
+**`bun run verify` was not run and is not passing.** CI browser suites now run one at a time
+(D2067), Linux WebKit's refusal of X25519 keys starting with a zero byte is patched (D2069), the large
+recovery Worker case still fails its cleanup check in WebKit (D2070), and one component case failed
+once (D2068). CI now runs the gate as parallel stage jobs (D2066), not yet
+run in CI. Next unused D2073. **07.2 and Phase 07 remain
+active**; next is U4's hosted run once the handoff exists, then 13.1.
+
+The [upgrade function stage](evidence/07.2-upgrade-function-stage.md) lets an upgrade stage a
+complete later function set within its own lease term before the switch, leaving initial setup
+unchanged. All 49 planted defects are detected. **`bun run verify` was not run and is not
+passing.** Windows stays red at storage cases that refuse it by design (D2065), by developer
+decision. D2063 is resolved; the CI gate now reaches its job time limit (D2066). Next unused D2067.
+**07.2 and Phase 07 remain active**; U4, a hosted measurement of the
+switch, is next and needs the local hosted-validation handoff.
+
+The [upgrade lock](evidence/07.2-upgrade-lock.md) lets one owner's upgrade hold a hosted group at a
+time for a renewable ten-minute term, and fences every later database step of a term that expired
+or was taken over. All 32 planted defects are detected. **`bun run verify` was not run and is not
+passing.** CI passes the desktop build everywhere; Windows stays red at storage cases that refuse it
+by design (D2065), by developer decision. Next unused D2066. **07.2 and Phase 07 remain active**; U3,
+function staging keyed to an upgrade, is next.
+
+The [D1935 fix](evidence/07.2-d1935-desktop-config.md) unblocks the desktop build that every CI
+job runs; the website's build output is unchanged. D2058 stays open until CI shows what fails next.
+
+The [release ledger](evidence/07.2-release-ledger.md) records the release each hosted group runs:
+setup's last step writes the first row, and a read-only reader classifies a group against this
+build as current, older, newer, unknown or uninitialized. All 37 planted defects are detected.
+**`bun run verify` was not run and is not passing.** D2061 (a data adapter PostgreSQL case that
+times out on the base commit too) is open; next unused D2062. **07.2 and Phase 07 remain active**;
+U2, the durable upgrade lock, is next.
+
+The [upgrade scope](evidence/07.2-provisioning-upgrade-scope.md) is rewritten against the
+product contract: 07.2 builds a release ledger, a durable upgrade lock and upgrade-keyed function
+staging, and the upgrade itself belongs to Phase 13.1. No developer decision is needed for 07.2;
+three open questions are recorded for 13.1. Slice U1 is next. **07.2 and Phase 07 remain active.**
+
+The [D2056 attribution](evidence/07.2-d2056-attribution.md) finds the one grid failure that
+reproduced, history, fails once in four runs on both `main` and the branch; the planner and
+occurrences cases pass and their original failures remain unattributed. The accounts case fails
+everywhere, probably from its locator (D2060). **`bun run verify` was not run and is not passing.** Next unused D2061. **07.2 and
+Phase 07 remain active**; upgrades between releases are next.
+
+The [release packaging](evidence/07.2-provisioning-release-packaging.md) gives the provisioning
+initializer a release-owned build record whose build ID is derived from its verified migration and
+function content, written and verified by the Edge build. All **5,837 units/360 files**, **395 pure
+sources at four-metric 100%** and **4,538 platform cases/252 files** pass, with three load-related
+timeouts that pass alone. **`bun run verify` was not run and is not passing**; D2056 is
+unattributed. Inventory **2,461**; next unused D2060. **07.2 and Phase 07 remain active**; upgrades
+between releases are next unless browser suites are allowed for D2056.
+
+The [migration remediation](evidence/07.2-provisioning-migration-remediation.md) adds a read-only
+diagnosis for refused initial migrations: `diagnoseMigrations` observes the state the guards check
+and a pure function names one cause and one non-destructive step for a guided screen. All **5,804
+units/359 files**, **394 pure sources at four-metric 100%**, **4,537 platform cases/252 files** and
+**46 PostgreSQL cases** pass. **`bun run verify` was not run and is not passing**; D2056 is
+unattributed. Inventory **2,458**; next unused D2059. **07.2 and Phase 07 remain active**; release
+packaging is next.
+
+The [guided owner recovery](evidence/07.2-provisioning-owner-recovery.md) now repeats the owner
+verification after a reload or return: `verifyProvisionedOwner` uses the Auth session already
+present, starts a new session-wide bootstrap generation and never reads a stored outcome. A pure
+step mapping keeps sign-in, retry, mismatch and removed access apart, and an owner whose email
+changed completes after ordinary sign-in. A read the server refuses is no longer reported as
+removed access. All **5,748 units/358 files**, **393 pure sources at four-metric 100%** and
+**4,516 platform cases/252 files** pass. **`bun run verify` was not run for
+this slice and is not passing**: no browser stage has run since the stopped attempt recorded below,
+and D2056 is still unattributed. Inventory **2,455** (no source file added); versions **0.0.153 / 0202 / 0188**, backup
+content 3 unchanged. D2056-D2058 are open; next unused D2059. **07.2 and Phase 07 remain active**
+for release packaging, SQL-refusal remediation and managed acceptance. D2030 remains enabled and
+failing.
+
+The [browser owner sign-in](evidence/07.2-provisioning-owner-sign-in.md) now consumes the public
+handoff: ordinary sign-in through the selected connection, a new session-wide bootstrap generation
+started after that sign-in returns, and verified current instance, user and administrator access.
+Stale selection, sign-out, concurrent-operation and cleanup results are refused. All **5,744 units/358 files**,
+**393 pure sources at four-metric 100%** and **4,476 platform cases/252 files** pass.
+**`bun run verify` is not passing and was not completed**: the browser stage was stopped with 186
+Chromium failures that are not yet attributed (D2056), the desktop build fails (D1935) and no Rust
+toolchain was available. Archive delivery, database, end-to-end and smoke stages were not measured.
+Inventory **2,455**; versions **0.0.153 / 0202 / 0188**, backup content 3 unchanged. D2056-D2058 are
+open; next unused D2059. **07.2 and Phase 07 remain active** for guided recovery, release packaging,
+SQL-refusal remediation and managed acceptance. D2030 remains enabled and failing.
+
 The [deliberate owner composition](evidence/07.2-provisioning-owner-setup.md) now connects verified
 initialization to exact owner provisioning or explicit archived-attempt completion, ending at a public
 sign-in-required handoff. All **5,743 units/358 files**, **393 pure sources at four-metric 100%**,

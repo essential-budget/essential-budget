@@ -135,6 +135,18 @@ export function DatePicker({
     return () => observer.disconnect();
   }, [open, generation, t]);
   useEffect(() => {
+    const element = datetime.current;
+    if (!open || !element) return;
+    // Ionic keeps the calendar invisible until it sees itself on screen. On a slow opening
+    // it can miss both of its checks. Attaching it again, now that the dialog is open,
+    // repeats them.
+    const timer = setTimeout(() => {
+      if (!element.classList.contains("datetime-ready"))
+        element.parentNode?.insertBefore(element, element.nextSibling);
+    }, 200);
+    return () => clearTimeout(timer);
+  }, [open, generation]);
+  useEffect(() => {
     if (disabled) setPhase("closed");
   }, [disabled]);
   const dismissed = () => {

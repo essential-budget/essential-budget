@@ -254,6 +254,8 @@ test("@mutation-smoke create, rename and delete round trip through the browser a
   const service = await connect(page);
   const modal = await create(page, "Browser journey");
   await expect(modal).not.toBeVisible();
+  // The grid fades the temporary "Saving" row out while the saved row is already in place.
+  await expect(row(page, "Browser journey")).toHaveCount(1);
   await expect(row(page, "Browser journey")).toBeVisible();
   const created = await database.sql(
     "SELECT name || ':' || version::text FROM public.budgets WHERE name='Browser journey';",

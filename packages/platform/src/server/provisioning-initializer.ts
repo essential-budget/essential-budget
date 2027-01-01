@@ -29,6 +29,7 @@ import { createProvisioningFunctionReader } from "../provisioning-function-reade
 import { createProvisioningFunctionUploader } from "../provisioning-function-uploader.js";
 import { createProvisioningFunctionPublisher } from "../provisioning-function-publisher.js";
 import type { ProvisioningFunctionStageStore } from "../provisioning-function-stage-store.js";
+import { createProvisioningReleaseRecorder } from "../provisioning-release-recorder.js";
 import { createProvisioningVaultCoordinator } from "./provisioning-vault-coordinator.js";
 import { createProvisioningKeyReader } from "./provisioning-key-reader.js";
 import { createProvisioningRuntimeReader } from "./provisioning-runtime-reader.js";
@@ -143,6 +144,16 @@ export function createProvisioningInitializer(
       configuration,
       captured,
       owner,
+    ),
+    releases = createProvisioningReleaseRecorder(
+      {
+        buildId,
+        migrations: build.migrations.manifest,
+        fingerprint: binding.fingerprint,
+      },
+      configuration,
+      captured,
+      owner,
     );
   let busy = false;
 
@@ -243,7 +254,7 @@ export function createProvisioningInitializer(
         observed = await step((owned) =>
           runtime.read(stage, credential, owned),
         );
-      return await step(async (owned) => {
+      const initialized = await step(async (owned) => {
         const [settings, material] = await Promise.all([
           services.read(origin, record, credential, owned),
           keys.read(origin, record, credential, owned),
@@ -269,6 +280,10 @@ export function createProvisioningInitializer(
           ),
         });
       });
+      // Last, once every check above passed: the group now runs this release. A resumed setup
+      // replays the same row.
+      await step((owned) => releases.record(origin, record, credential, owned));
+      return initialized;
     } finally {
       cleanup.abort();
       busy = false;
@@ -288,6 +303,31 @@ export function createProvisioningInitializer(
       const result = await perform(record, credential, parent);
       if (parent.aborted) throw new DomainError("cancelled");
       return result;
+    },
+    /**
+     * After `initialize` refuses, names why the initial migration cannot proceed and the one step
+     * to offer. Read only, and refused while an initialization holds the one-operation guard.
+     */
+    async diagnoseMigrations(
+      recordInput: unknown,
+      credentialInput: unknown,
+      caller: AbortSignal,
+    ) {
+      const record = provisioningOriginTarget(recordInput),
+        credential = provisioningManagementCredential(credentialInput),
+        parent = AbortSignal.any([caller, owner]);
+      if (record.intent.buildId !== buildId)
+        throw new DomainError("duplicate_request_mismatch");
+      if (parent.aborted) throw new DomainError("cancelled");
+      if (busy) throw new DomainError("retry_later");
+      busy = true;
+      try {
+        const result = await migrations.diagnose(record, credential, parent);
+        if (parent.aborted) throw new DomainError("cancelled");
+        return result;
+      } finally {
+        busy = false;
+      }
     },
   });
 }

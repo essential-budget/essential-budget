@@ -5,6 +5,7 @@ import type { ColDef, GridApi, ICellRendererParams } from "ag-grid-community";
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -68,6 +69,21 @@ function MoveCell(
     if (ref.current && !props.disabled && props.focusRequest?.id === data?.id)
       props.focusRequest?.restore(ref.current);
   }, [props.disabled, props.focusRequest, data?.id]);
+  const heldFocus = useRef(false);
+  // A refresh briefly disables the handle, and browsers drop focus from a
+  // disabled button. Return it unless the user has moved to another control.
+  useLayoutEffect(() => {
+    const handle = ref.current;
+    if (!handle) return;
+    const { activeElement, body } = handle.ownerDocument;
+    if (props.disabled) {
+      if (activeElement === handle) heldFocus.current = true;
+      return;
+    }
+    if (heldFocus.current && (!activeElement || activeElement === body))
+      handle.focus({ preventScroll: true });
+    heldFocus.current = false;
+  }, [props.disabled]);
   if (data?.kind !== "occurrence") return null;
   return (
     <div className="item-cell">
@@ -721,6 +737,7 @@ export default function PlannerGrid({
           theme="legacy"
           rowData={rowData}
           columnDefs={columns}
+          maintainColumnOrder
           defaultColDef={defaultColDef}
           getRowId={({ data }) => data.id}
           rowHeight={48 * scale}

@@ -167,6 +167,8 @@ export async function createBudgetBackupFixture(withData = true) {
       }),
     ).toString("base64url") +
     ".synthetic";
+  let background:
+    { held: number; released: Promise<void>; release(): void } | undefined;
   let loseCreate = false,
     loseRotation = false,
     revokeDownload = false,
@@ -293,6 +295,7 @@ export async function createBudgetBackupFixture(withData = true) {
     loseCommit: false,
   });
   let disposed = false;
+  const active = new Set<Promise<unknown>>();
   return {
     database,
     query,
@@ -306,11 +309,30 @@ export async function createBudgetBackupFixture(withData = true) {
     },
     async dispose() {
       if (disposed) return;
+      // A closed browser can leave a read running here, and a failed case a held one.
+      background?.release();
+      await Promise.allSettled(active);
       await database.dispose();
       disposed = true;
     },
     loseNextRotation() {
       loseRotation = true;
+    },
+    /** Keep the reads that follow the first change check waiting until released. */
+    holdBackgroundReads() {
+      let release: () => void = () => {};
+      const released = new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      const hold = { held: 0, released, release };
+      background = hold;
+      return {
+        held: () => hold.held,
+        release() {
+          background = undefined;
+          release();
+        },
+      };
     },
     loseNextCreate() {
       loseCreate = true;
@@ -431,7 +453,7 @@ export async function createBudgetBackupFixture(withData = true) {
         },
         { connection: backupConnection, token, userId: id(1) },
       );
-      gateways.get(page.context())!.handle(async (request) => {
+      const answer = async (request: Request) => {
         try {
           const restored = await restore.handle(request.clone());
           if (restored) return restored;
@@ -455,7 +477,18 @@ export async function createBudgetBackupFixture(withData = true) {
             .object({ request: z.unknown().optional() })
             .strict()
             .parse(await request.json());
+          const refreshing = requests.some(
+            (request) => request.name === "fn_changes_read",
+          );
           requests.push({ name, ...body });
+          if (
+            background &&
+            refreshing &&
+            /^fn_(budgets|budget_navigation|notifications)_read$/.test(name)
+          ) {
+            background.held += 1;
+            await background.released;
+          }
           const response = await rpc(name, body.request);
           if (name === "fn_backup_download_metadata") {
             const context = backupExportContextSchema.safeParse(
@@ -490,6 +523,12 @@ export async function createBudgetBackupFixture(withData = true) {
           failures.push(error);
           throw error;
         }
+      };
+      gateways.get(page.context())!.handle((request) => {
+        const answered = answer(request);
+        active.add(answered);
+        void answered.catch(() => {}).finally(() => active.delete(answered));
+        return answered;
       });
       await page.goto(appOrigin + "/budgets");
       if (hasLiveBudget) {

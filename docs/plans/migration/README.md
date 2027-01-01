@@ -1,17 +1,176 @@
 # Migration execution guide
 
-## Current handoff (2026-11-22)
+## Current handoff (2026-11-29)
 
-Completed phase branches are integrated on `main` and synchronized with the remote. This is not Phase
-07 completion. A fresh `bun run test:unit` passes all **5,743 units/358 files**. No current successful
-full `bun run verify` result is recorded; rerun that gate before release or completion claims.
+Phase 07 continues on its dedicated branch `feature/phase-07-groups`, started from `main` at
+`59249190`. This is not Phase 07 completion. `bun run test:unit` passes all **5,886 units/365 files**.
+No successful full `bun run verify` result is recorded: the latest attempt (2026-11-25) was stopped
+in its browser stage (D2056); of its failing cases, history and accounts also fail on `main` and
+planner and occurrences did not reproduce (D2056, D2060). Rerun that gate before release or completion claims.
 
-**Phase 07.2 and Phase 07 remain active.** D2030 remains enabled and failing: Chromium can redeliver a
-claimed upload after a connection reset. Keep the exact assertion enabled. Next, compose ordinary
-browser owner sign-in with a fresh session-wide bootstrap generation for the public handoff, verifying
-the selected connection, current user, instance and administrator access while rejecting stale results.
-Then continue guided recovery, release packaging, SQL-refusal remediation and remaining acceptance.
-Hosted acceptance, D600/D1833, D2030 and full R1/R33 remain unaccepted.
+**Phase 07.2 and Phase 07 remain active.** Ordinary browser owner sign-in, guided recovery, typed
+remediation for refused initial migrations, the release-owned build record, the release ledger,
+the upgrade lease, upgrade function staging and the offline function switch measurement are implemented; the local unit and integration suites pass, and the PostgreSQL suite passes except
+`native-baseline` (no `cargo` here) and the pre-existing D2061 timeout. D2030 remains open:
+Chromium can redeliver a claimed upload after a connection reset. Its exact assertion stays enabled as an expected failure in Chromium.
+Next is the hosted run of slice U4 (the function switch measurement, whose offline controller is built), which
+needs the local hosted-validation handoff this machine does not have yet. The D2056 history failure is a test-only follow-up. Hosted acceptance, D600/D1833, D2030 and full R1/R33 remain unaccepted.
+
+The [function switch measurement](evidence/07.2-upgrade-function-switch.md) (upgrade slice U4)
+builds the opt-in hosted controller `packages/feasibility/probes/hosted-function-switch.py` and its
+offline checks. It asks ten questions of the Management API (S1 to S10): whether bundle-only uploads
+stay inert, whether the bulk switch lists and serves all ten functions together, whether a refused
+switch is all or nothing, whether resending it is harmless, and what a stale writer's late upload or
+switch and two concurrent switches do. It records each outcome with the design consequence named in
+advance and never asserts one. **No hosted call has been made**: the run waits for the local
+hosted-validation handoff, which must say how to retrieve a scoped Management API token for one
+free-plan organization, a seed project there, and confirmation of room for one more project.
+**25 offline controls** and **4 rehearsal cases** pass, and all 35 planted defects are detected.
+**`bun run verify` was not run and is not passing.** Inventory **2,495**; versions **0.0.161 / 0205
+/ 0188**. D2056-D2059, D2062, D2066-D2068, D2071, D2075, D2080, D2081, D2093, D2095 and D2096 are open, D2060, D2061, D2069, D2070, D2074, D2077-D2079, D2082-D2092, D2094, D2072, D2065, D1856, D2073 and D2076 are resolved; next unused D2097. **07.2 and Phase 07
+remain active**; next is U4's hosted run once the handoff exists, then 13.1.
+
+The [upgrade function stage](evidence/07.2-upgrade-function-stage.md) (upgrade slice U3) adds
+hosted migration `0205`, a private `eb_private.upgrade_function_stage` holding one record per
+upgrade lease term that no client role can use. A record changes only while its own term holds the
+lease and is live; the guard locks the lease row while it checks, so even a writer that skips the
+fence holds a takeover until it commits, and an earlier term's record is frozen. An upgrade intent
+names the claimed origin, the term, the release it replaces and this build, never the holder, and
+staging starts only when the published functions equal its baseline exactly. Each write runs after
+the upgrade's migrations, under the migration lock and the fence, and rechecks the origin, the
+installation, the full history and the ledger's last release before a compare-and-swap. Initial
+setup's requests are byte for byte unchanged and its creation record is untouched; the browser
+store refuses upgrade records, and the per-term journal is 13.1's. Nothing calls it yet. All
+**5,886 units/365 files**, **401 pure sources at four-metric 100%**, 4,542 of 4,544 platform cases
+(two load timeouts outside this slice, which pass alone) and 5,442 PostgreSQL cases pass; `native-baseline` needs `cargo` and `data-adapter`
+still times out (D2061). All 49 planted defects are detected. **`bun run verify` was not run for
+this slice and is not passing.** Inventory **2,482**; versions **0.0.153 / 0205 / 0188**, backup
+content 3 unchanged. D2056-D2062, D2065 and D2066 are open; next unused D2067. **07.2 and Phase 07 remain
+active**; U4, the hosted measurement of the function switch, is next and needs the local
+hosted-validation handoff.
+
+The [upgrade lock](evidence/07.2-upgrade-lock.md) (upgrade slice U2) adds hosted migration `0204`,
+a one-row `eb_private.upgrade_lease` no client role can use. Acquire starts a ten-minute term with
+the next epoch on a free or expired lease, replays the same holder's live term, and reports another
+holder's as busy; renew extends only the caller's live term, and release empties it. Upgrade
+database steps call a fence that requires the migration lock and the caller's live term and holds
+the row until the step commits, so a takeover waits behind it and any later step of an old term
+fails. A read-only status read reports free, held, expired or unavailable. Nothing calls it yet;
+13.1's upgrade will. All **5,877 units/363 files**, **400 pure sources at four-metric 100%**,
+**4,540 platform cases/252 files** and 5,434 PostgreSQL cases pass; `native-baseline` needs `cargo`
+and `data-adapter` still times out (D2061). All 32 planted defects are detected. **`bun run verify`
+was not run for this slice and is not passing.** Inventory **2,476**; versions **0.0.153 / 0204 /
+0188**, backup content 3 unchanged. D2056-D2063 and D2065 are open; next unused D2066. **07.2 and
+Phase 07 remain active**; U3, function staging keyed to an upgrade, is next.
+
+CI now passes the desktop build on every platform after D1935. The macOS and Ubuntu jobs pass.
+Windows passes the build, the ownership check and the resource staging case, then stops at the
+storage cases that refuse Windows by design (D2065); by developer decision that job stays red until
+the Windows storage implementation exists. From `0e152295` it passes in both CI runs. The local gate passes its build and passes the component stage since
+D2063's fix. With the job limit at 120 minutes for measurement (D2066) it reaches the browser
+stage, where suites running together fail on timeouts (D2067). Run one at a time, Chromium passes
+archive delivery and WebKit on the Linux runner still fails it; all three suites now run to the end.
+The large-archive failure reproduces in Linux WebKit in a container (D2067): that browser rejects
+X25519 keys starting with a zero byte, so about one age encryption in 256 fails (D2069). A reviewed
+patch to age-encryption now hands those keys to its JavaScript X25519, and Linux WebKit passes both
+archive suites in the container; the large recovery Worker case then fails 3 of 10 repeats on its
+cleanup check (D2070). CI now runs the gate as parallel stage jobs with one
+`local-gate` result and drift, build, coverage and single-command safeguards (D2066); not yet run
+in CI. One component
+case failed fast once with the runner to itself and does not reproduce locally (D2068). D2058 records each layer;
+D2064 is resolved.
+
+The [D1935 fix](evidence/07.2-d1935-desktop-config.md) lets the desktop build load the shared
+website configuration: Node loaded it natively through the workspace package and could not resolve
+its `.js` import specifiers, so they now name their `.ts` files. The desktop build and
+`check:hygiene-artifacts` pass, the website's build output is byte-identical, and all four planted
+reverts are detected. D1935 is resolved; D2058 stays open until a CI run on the fix shows what fails
+next. **`bun run verify` was not run and is not passing.** Versions unchanged.
+
+The [release ledger](evidence/07.2-release-ledger.md) (upgrade slice U1) adds hosted migration
+`0203`, an append-only `eb_private.release_ledger` no client role can use, and a final initializer
+step that records this build's first row under the migration lock, bound to the claimed original
+and the full history, with exact replay on resume. A read-only reader classifies a group as
+`current`, `older`, `newer`, `unknown` with a reason, or `uninitialized`; a group without the table
+is inferred to run its creation build, and one with the table but no row is incomplete setup.
+`older` and `newer` order migration histories only; nothing calls the reader yet. All **5,872
+units/362 files**, **398 pure sources at four-metric 100%**, **4,540 platform cases/252 files** and
+5,429 PostgreSQL cases pass; `native-baseline` needs `cargo` and `data-adapter` times out on the
+base commit too (D2061). All 37 planted defects are detected. **`bun run verify` was not run for
+this slice and is not passing.** Inventory **2,470**; versions **0.0.153 / 0203 / 0188**, backup
+content 3 unchanged. D2056-D2061 are open; next unused D2062. **07.2 and Phase 07 remain active**;
+U2, the durable upgrade lock, is next.
+
+The [upgrade scope](evidence/07.2-provisioning-upgrade-scope.md) was rewritten against the
+product contract and Phase 13. It keeps 07.2 to its own requirements: a release ledger (U1), a
+durable upgrade lock (U2), function staging keyed to an upgrade (U3) and a hosted measurement of
+the switch's atomicity (U4, needs credentials). The upgrade itself, its backup, write freeze,
+compatibility window and waiting screen belong to Phase 13.1, and the facts traced for it are
+recorded there. The earlier four questions are withdrawn; three the plans leave open are recorded
+for 13.1: the backup a group upgrade requires under L32, whether the web track upgrades without the
+desktop (L47 against the track and D600), and the declared support window. An independent review's
+findings are folded in. Nothing is built. **`bun run verify` was not run and is not passing.**
+
+The [D2056 attribution](evidence/07.2-d2056-attribution.md) ran the four cases D2056 names on
+untouched `main` and on this branch, under `TZ=UTC` and local time, in Chromium at load 6 to 12. The one grid failure that reproduced, `history.spec.ts:338`, fails once in four runs on each tree,
+so this branch is not needed to cause it; the planner and occurrences cases pass 16 of 16 and their
+original failures remain unattributed. `accounts.spec.ts:413` fails in every run on both trees from
+a probable locator ambiguity, split out as D2060. No source, test or deadline changed. No WebKit
+run, and the full browser stage was not rerun. **`bun run verify` was not run for this slice and is not
+passing.** D2056-D2060 are open; next unused D2061. **07.2 and Phase 07 remain active** for upgrades
+between releases and managed acceptance.
+
+The [release packaging](evidence/07.2-provisioning-release-packaging.md) gives the initializer a
+release-owned build record. `createProvisioningRelease` verifies every migration and function
+source and the seal of the runtime fingerprint, and derives the build ID from the content, including
+each function's deploy settings; `requireProvisioningRelease` loads a stored record only when it
+rebuilds to the same one. The platform's Edge build now writes and verifies
+`provisioning-release.json`. A load proves consistency, not origin; which client ships the file
+waits on D600, and creation's use of the ID belongs to 07.3. All **5,837 units/360 files**, **395
+pure sources at four-metric 100%** and **4,538 platform cases/252 files** pass, with three
+load-related timeouts that pass alone (D1914, D1971, D2059); 26 of 28 planted defects are detected.
+**`bun run verify` was not run for this slice and is not passing.** Inventory **2,461**; versions
+**0.0.153 / 0202 / 0188**, backup content 3 unchanged. D2056-D2059 are open; next unused D2060.
+**07.2 and Phase 07 remain active** for upgrades between releases and managed acceptance.
+
+The [migration remediation](evidence/07.2-provisioning-migration-remediation.md) adds a read-only
+diagnosis a guided screen calls after initialization refuses: `diagnoseMigrations` observes again
+what the initial migration's guards check, through one fixed read-only probe, and a pure function
+names one cause and one step (`continue`, `retry`, `update-app`, `choose-another-project`,
+`unavailable`). No step deletes or repairs a project, and the refused reply is still never read.
+The guard and the probe share one table selection, and both root transactions are byte-identical.
+Row security that may hide rows from the service's read-only role is reported as `hidden-data`,
+not as a retry. All **5,804 units/359 files**, **394 pure sources at four-metric 100%**, **4,537
+platform cases/252 files** and **46 PostgreSQL cases** in the five migration suites pass; 37 of 40
+planted defects are detected. **`bun run verify` was not run for this slice and is not passing.**
+Inventory **2,458**; versions **0.0.153 / 0202 / 0188**, backup content 3 unchanged. D2056-D2058 are
+open; next unused D2059. **07.2 and Phase 07 remain active** for release packaging and managed
+acceptance.
+
+The [guided owner recovery](evidence/07.2-provisioning-owner-recovery.md) now repeats the owner
+verification after a reload or return: `verifyProvisionedOwner` uses the Auth session already
+present, starts a new session-wide bootstrap generation and never reads a stored outcome. A pure
+step mapping keeps sign-in, retry, mismatch and removed access apart, and an owner whose email
+changed completes after ordinary sign-in. A read the server refuses is no longer reported as
+removed access. All **5,748 units/358 files**, **393 pure sources at four-metric 100%** and
+**4,516 platform cases/252 files** pass. **`bun run verify` was not run for
+this slice and is not passing**: no browser stage has run since the stopped attempt recorded below,
+and D2056 is still unattributed. Inventory **2,455** (no source file added); versions **0.0.153 / 0202 / 0188**, backup
+content 3 unchanged. D2056-D2058 are open; next unused D2059. **07.2 and Phase 07 remain active**
+for release packaging, SQL-refusal remediation and managed acceptance. D2030 remains enabled and
+failing.
+
+The [browser owner sign-in](evidence/07.2-provisioning-owner-sign-in.md) now consumes the public
+handoff: ordinary sign-in through the selected connection, a new session-wide bootstrap generation
+started after that sign-in returns, and verified current instance, user and administrator access.
+Stale selection, sign-out, concurrent-operation and cleanup results are refused. All **5,744 units/358 files**,
+**393 pure sources at four-metric 100%** and **4,476 platform cases/252 files** pass.
+**`bun run verify` is not passing and was not completed**: the browser stage was stopped with 186
+Chromium failures that are not yet attributed (D2056), the desktop build fails (D1935) and no Rust
+toolchain was available. Archive delivery, database, end-to-end and smoke stages were not measured.
+Inventory **2,455**; versions **0.0.153 / 0202 / 0188**, backup content 3 unchanged. D2056-D2058 are
+open; next unused D2059. **07.2 and Phase 07 remain active** for guided recovery, release packaging,
+SQL-refusal remediation and managed acceptance. D2030 remains enabled and failing.
 
 The [deliberate owner composition](evidence/07.2-provisioning-owner-setup.md) now connects verified
 initialization to exact owner provisioning or explicit archived-attempt completion, ending at a public

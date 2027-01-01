@@ -3,6 +3,7 @@ import { provisioningOriginTarget } from "@essential-budget/core/hosted-provisio
 import {
   prepareProvisioningFunctionStage,
   mergeProvisioningFunctionStages,
+  provisioningFunctionStageTerm,
 } from "@essential-budget/core/hosted-provisioning-function-stage";
 import { provisioningFunctionUploadReceipt } from "@essential-budget/core/hosted-provisioning-functions";
 import { createProvisioningFunctionSubmission } from "./provisioning-function-submission.js";
@@ -10,7 +11,11 @@ import { createProvisioningFunctionStageCoordinator } from "./provisioning-funct
 import { createProvisioningManagementHttp } from "./provisioning-management-http.js";
 import type { ProvisioningFunctionStageStore } from "./provisioning-function-stage-store.js";
 
-/** One application dispatch per committed remote claim. Public recovery records never grant dispatch. */
+/**
+ * One application dispatch per committed remote claim. Public recovery records never grant
+ * dispatch. With a holder it stages upgrades in that holder's lease terms, and the store must keep
+ * each term's record apart from initial setup's.
+ */
 export function createProvisioningFunctionUploader(
   build: {
     buildId: string;
@@ -27,6 +32,7 @@ export function createProvisioningFunctionUploader(
   },
   store: Pick<ProvisioningFunctionStageStore, "recover" | "observe" | "signal">,
   lifetime: AbortSignal,
+  holder?: unknown,
 ) {
   const submission = createProvisioningFunctionSubmission(build),
     owner = AbortSignal.any([lifetime, store.signal]),
@@ -35,6 +41,7 @@ export function createProvisioningFunctionUploader(
       configuration,
       effects,
       owner,
+      holder,
     ),
     http = createProvisioningManagementHttp(configuration, effects),
     recover = store.recover.bind(store),
@@ -63,7 +70,12 @@ export function createProvisioningFunctionUploader(
           ),
           service = descriptor.service;
         async function current() {
-          const result = await coordinator.read(target, captured, owned);
+          const result = await coordinator.read(
+            target,
+            captured,
+            owned,
+            provisioningFunctionStageTerm(expected.intent),
+          );
           if (result.stage === null) throw new DomainError("not_found");
           const remote = mergeProvisioningFunctionStages(
               expected,

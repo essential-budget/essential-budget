@@ -666,7 +666,7 @@ test("lost mode reply survives a full reload and explicit original retry preserv
       { exact: true },
     ),
   ).toBeVisible();
-  expect(writes("fn_budget_sharing_mode_set")).toHaveLength(2);
+  await expect.poll(() => writes("fn_budget_sharing_mode_set").length).toBe(2);
   expect(writes("fn_budget_sharing_mode_set")[1]?.request).toEqual(
     writes("fn_budget_sharing_mode_set")[0]?.request,
   );

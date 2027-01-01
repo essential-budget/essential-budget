@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 from types import SimpleNamespace
@@ -64,7 +65,14 @@ class PublicationTests(unittest.TestCase):
     def test_windows_staging_has_protected_explicit_user_permissions_inherited_by_resources(self):
         with tempfile.TemporaryDirectory(prefix="essential-budget-staging-acl-") as temporary:
             root = Path(temporary)
-            resources.secure_windows_staging(root)
+            # The first call in the case loads PowerShell's security module cold, as a build does
+            # (D2064); its time is printed so a slow runner shows how close it came to the bound.
+            started = time.monotonic()
+            try:
+                resources.secure_windows_staging(root)
+            finally:
+                print(f"D2064 timing: secure_windows_staging {time.monotonic() - started:.1f}s",
+                      file=sys.stderr, flush=True)
             child = root / "presupuesto espa\u00f1ol"
             child.mkdir()
             (child / "dato.txt").write_text("synthetic")

@@ -107,6 +107,10 @@
     "kind": "fixture",
     "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
   },
+  "packages/feasibility/probes/switch-function.js": {
+    "kind": "fixture",
+    "reason": "Nonproduction function that serves the marker it was uploaded with"
+  },
   "packages/feasibility/probes/browser/archive.ts": {
     "kind": "fixture",
     "reason": "Nonproduction feasibility IO/process/browser/database orchestration"
@@ -327,7 +331,19 @@
     "kind": "test",
     "reason": "Nonproduction behavioral test or test setup boundary"
   },
+  "packages/feasibility/tests/function-switch.integration.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
   "packages/feasibility/tests/management-substitute.py": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/function-switch-controls.py": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
+  },
+  "packages/feasibility/tests/function-switch-substitute.py": {
     "kind": "test",
     "reason": "Nonproduction behavioral test or test setup boundary"
   },
@@ -546,6 +562,18 @@
   "scripts/report-coverage.ts": {
     "kind": "effect",
     "reason": "Filesystem, process or report orchestration; no portable domain policy"
+  },
+  "scripts/ci-gate.ts": {
+    "kind": "effect",
+    "reason": "Filesystem, process, network enforcement or client bootstrap orchestration"
+  },
+  "scripts/policy/ci-gate.ts": {
+    "kind": "pure",
+    "reason": "CI gate stage coverage, workflow shape, summary, report and build manifest policy."
+  },
+  "scripts/tests/ci-gate.unit.test.ts": {
+    "kind": "test",
+    "reason": "Nonproduction behavioral test or test setup boundary"
   },
   "scripts/run-local.mjs": {
     "kind": "effect",
@@ -1639,6 +1667,10 @@
     "kind": "test",
     "reason": "Actual native child-process lock contention, concurrent creation, crash release and guaranteed owned-fixture cleanup."
   },
+  "scripts/check-local-storage-controls.py": {
+    "kind": "test",
+    "reason": "Portable controls that each platform runs its own storage process cases and an unknown platform fails."
+  },
   "apps/desktop/src-tauri/native/src/local_connection.rs": {
     "kind": "native-pure",
     "reason": "Pure PostgreSQL connection environment policy measured by native unit coverage."
@@ -2559,6 +2591,10 @@
     "kind": "fixture",
     "reason": "Opt-in disposable managed worker, scheduler, redirect, retention and runtime-budget validation; credentials arrive only on stdin"
   },
+  "packages/feasibility/probes/hosted-function-switch.py": {
+    "kind": "fixture",
+    "reason": "Opt-in disposable managed bulk function switch and stale-writer measurement; credentials arrive only on stdin"
+  },
   "packages/feasibility/probes/worker-controls.py": {
     "kind": "test",
     "reason": "Credential-free positive and rejection controls for managed worker proof orchestration"
@@ -2602,6 +2638,10 @@
   "packages/platform/tests/recovery-crypto.integration.test.ts": {
     "kind": "test",
     "reason": "Real age encryption/recovery, tampering, preflight and sanitized effect-failure integration scenarios."
+  },
+  "packages/platform/tests/x25519-import-fallback.integration.test.ts": {
+    "kind": "test",
+    "reason": "Patched age X25519 fallback when WebCrypto refuses a valid private key import (D2069)."
   },
   "packages/platform/src/browser-recovery-crypto.ts": {
     "kind": "effect",
@@ -3410,6 +3450,10 @@
   "packages/platform/tests/portable-budget-export.integration.test.ts": {
     "kind": "test",
     "reason": "Complete passphrase recovery, multi-page encrypted export, held context and byte binding, corruption, cancellation and sink failure controls"
+  },
+  "packages/platform/probes/reclaim-stopped-job.ts": {
+    "kind": "fixture",
+    "reason": "Bounded spaced cleanup of a terminated Worker's retained archive lock and files"
   },
   "packages/platform/probes/portable-export-browser-fixture.ts": {
     "kind": "fixture",
@@ -4994,6 +5038,10 @@
   "apps/web/src/components/BudgetIcon.tsx": {
     "kind": "component",
     "reason": "Retained bundled icon rendering through the existing shared icon component"
+  },
+  "apps/web/src/components/focusOnOpen.ts": {
+    "kind": "effect",
+    "reason": "Moves browser focus when a dialog opens; browser cases cover it."
   },
   "apps/web/src/components/useInputAccessibility.ts": {
     "kind": "effect",
@@ -8135,6 +8183,10 @@
     "kind": "test",
     "reason": "English/Spanish notification content, plain-text safety, retained responses, exact currency display and compact detail lifecycle."
   },
+  "apps/web/src/useSessionOwner.ts": {
+    "kind": "effect",
+    "reason": "Holds the recovery owner for the current identity and waits for sign-out to settle; browser cases cover it."
+  },
   "apps/web/src/useNotificationActions.ts": {
     "kind": "effect",
     "reason": "Owns notification surface requests, cancellable complete capture, exact writes and explicit original-result recovery."
@@ -9369,7 +9421,7 @@
   },
   "packages/core/src/database-migrations.ts": {
     "kind": "pure",
-    "reason": "Shared build-owned migration identity, selection and exact remote ledger reconciliation."
+    "reason": "Shared build-owned migration identity, selection, applied-ledger comparison and exact remote ledger reconciliation."
   },
   "packages/core/tests/database-migrations.unit.test.ts": {
     "kind": "test",
@@ -9497,7 +9549,7 @@
   },
   "packages/core/src/hosted-provisioning-function-stage.ts": {
     "kind": "pure",
-    "reason": "Original-bound nonsecret initial function staging intents, monotonic dispatch/receipts and complete-set recovery decisions."
+    "reason": "Original-bound nonsecret initial and per-term upgrade function staging intents, baselines, monotonic dispatch/receipts and complete-set recovery decisions."
   },
   "packages/core/tests/hosted-provisioning-function-stage.unit.test.ts": {
     "kind": "test",
@@ -9509,7 +9561,7 @@
   },
   "packages/platform/src/provisioning-function-stage-store.ts": {
     "kind": "effect",
-    "reason": "Atomic browser staging claims and original receipt retention without credentials or retry reset."
+    "reason": "Atomic browser initial staging claims and original receipt retention without credentials or retry reset; upgrade records refused."
   },
   "packages/platform/probes/provisioning-function-stage-browser.ts": {
     "kind": "fixture",
@@ -9525,7 +9577,7 @@
   },
   "packages/platform/src/provisioning-function-stage-policy.ts": {
     "kind": "pure",
-    "reason": "Captured release manifests and fixed parameterized remote staging requests with strict original response validation."
+    "reason": "Captured release manifests and fixed parameterized remote initial and per-term upgrade staging requests with strict original response validation."
   },
   "packages/platform/tests/provisioning-function-stage-fixture.ts": {
     "kind": "fixture",
@@ -9806,5 +9858,125 @@
   "packages/platform/tests/provisioning-owner-setup.integration.test.ts": {
     "kind": "test",
     "reason": "Deliberate composed owner completion, historical selection, public handoff and bounded lifetime/recovery controls."
+  },
+  "packages/platform/src/browser-provisioning-owner-access.ts": {
+    "kind": "effect",
+    "reason": "Orders ordinary owner sign-in before a session-owned fresh bootstrap generation and reports current handoff access or a stable refusal."
+  },
+  "packages/platform/tests/browser-provisioning-owner-access.integration.test.ts": {
+    "kind": "test",
+    "reason": "Owner access ordering, single operation, caller cancellation and stable refusal controls over a deliberately permissive session."
+  },
+  "packages/platform/tests/browser-session-provisioning-owner.integration.test.ts": {
+    "kind": "test",
+    "reason": "Actual browser-session owner sign-in with fresh generation, stale selection, sign-out, concurrent operation and cleanup controls."
+  },
+  "packages/core/src/hosted-provisioning-migration-remediation.ts": {
+    "kind": "pure",
+    "reason": "Names the first observed cause that would refuse an initial migration and the one guided step to offer, never a destructive one."
+  },
+  "packages/core/tests/hosted-provisioning-migration-remediation.unit.test.ts": {
+    "kind": "test",
+    "reason": "Every remediation reason and step, cause precedence, current groups with data and malformed observation controls."
+  },
+  "scripts/tests/provisioning-migration-diagnosis.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL pairing of each initial migration refusal with the read-only diagnosis that names its cause."
+  },
+  "packages/core/src/hosted-provisioning-release.ts": {
+    "kind": "pure",
+    "reason": "Builds and verifies the release-owned provisioning record whose build ID is derived from its migration and function content."
+  },
+  "packages/core/tests/hosted-provisioning-release.unit.test.ts": {
+    "kind": "test",
+    "reason": "Content-derived build ID, canonical order, exact sources and tampered or malformed release refusal controls."
+  },
+  "scripts/build-provisioning-release.ts": {
+    "kind": "effect",
+    "reason": "Packages the built Edge function set and migrations into the release-owned provisioning record and verifies the written file."
+  },
+  "packages/core/src/hosted-release-ledger.ts": {
+    "kind": "pure",
+    "reason": "Release ledger entry and observation schemas, this build's first row, and classification of a group against this build."
+  },
+  "packages/core/tests/hosted-release-ledger.unit.test.ts": {
+    "kind": "test",
+    "reason": "Every release classification outcome and refusal reason, and the first row this build records."
+  },
+  "packages/platform/src/provisioning-release-sql.ts": {
+    "kind": "pure",
+    "reason": "Fixed guarded release record SQL through the setup bridge and the fixed read-only release observation."
+  },
+  "packages/platform/src/provisioning-release-policy.ts": {
+    "kind": "pure",
+    "reason": "Build-bound release record and read descriptors and their response validation."
+  },
+  "packages/platform/src/provisioning-release-recorder.ts": {
+    "kind": "effect",
+    "reason": "Bounded guarded Management write of this build's first release row with exact replay."
+  },
+  "packages/platform/src/provisioning-release-reader.ts": {
+    "kind": "effect",
+    "reason": "Bounded read-only Management observation of the active release, classified against this build."
+  },
+  "packages/platform/tests/provisioning-release-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Release record and read descriptors, and recorded and observation reply validation."
+  },
+  "scripts/tests/provisioning-release-ledger.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL proof of the release ledger's guards and grants, the record step's refusals and replay, and the read-only observation."
+  },
+  "supabase/migrations/0203_release_ledger.sql": {
+    "kind": "effect",
+    "reason": "Private append-only instance release ledger with a contiguous-ordinal guard and no client privileges."
+  },
+  "packages/platform/src/provisioning-upgrade-lease-sql.ts": {
+    "kind": "pure",
+    "reason": "Fixed upgrade lease acquire, renew and release SQL through the setup bridge and the fixed read-only lease status read."
+  },
+  "packages/platform/src/provisioning-upgrade-lease-policy.ts": {
+    "kind": "pure",
+    "reason": "Upgrade lease request descriptors with validated holder and term, and strict reply validation."
+  },
+  "packages/platform/src/provisioning-upgrade-lease.ts": {
+    "kind": "effect",
+    "reason": "Bounded Management exchanges for the group's upgrade lease."
+  },
+  "packages/platform/tests/provisioning-upgrade-lease-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Upgrade lease request descriptors, refusals and reply validation."
+  },
+  "scripts/tests/provisioning-upgrade-lease.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL proof of the upgrade lease's guards and grants, its terms, takeover and fence, and concurrent holders."
+  },
+  "supabase/migrations/0204_upgrade_lease.sql": {
+    "kind": "effect",
+    "reason": "Private single-row upgrade lease with epoch-guarded terms, its lease functions and fence, and no client privileges."
+  },
+  "supabase/migrations/0205_upgrade_function_stage.sql": {
+    "kind": "effect",
+    "reason": "Private per-term upgrade function stage records writable only while their own lease term is live, with no client privileges."
+  },
+  "packages/platform/src/provisioning-upgrade-function-stage-sql.ts": {
+    "kind": "pure",
+    "reason": "Fixed fenced upgrade stage compare-and-swap through the setup bridge and the fixed read-only per-term stage read."
+  },
+  "packages/core/tests/hosted-provisioning-function-upgrade.unit.test.ts": {
+    "kind": "test",
+    "reason": "Upgrade intent binding and refusals, shared stage transitions across kinds and terms, recovery yield and baseline checks."
+  },
+  "packages/platform/tests/provisioning-upgrade-function-stage-policy.unit.test.ts": {
+    "kind": "test",
+    "reason": "Upgrade stage request descriptors with the holder as bound data, kind and build separation, unchanged initial requests and per-term reads."
+  },
+  "packages/platform/tests/provisioning-function-upgrade.integration.test.ts": {
+    "kind": "test",
+    "reason": "Synthetic upgrade staging and publication within one term, baseline refusal, lost terms and kind separation."
+  },
+  "scripts/tests/provisioning-upgrade-function-stage.database.test.ts": {
+    "kind": "test",
+    "reason": "Disposable PostgreSQL proof of the upgrade stage table's guards and grants, fenced writes, binding refusals and a takeover held behind a write."
   }
 }

@@ -101,7 +101,7 @@ for (const language of ["en", "es"] as const) {
       body: JSON.stringify(state!.requests),
       contentType: "application/json",
     });
-    for (let index = 1; index < 7; index++) {
+    for (let index = 1; index < 6; index++) {
       await expect(
         cards(page).nth(index).locator(".card-header-arrow"),
       ).toBeDisabled();
@@ -109,7 +109,12 @@ for (const language of ["en", "es"] as const) {
         labels.homeLaterFeature,
       );
     }
-    await expect(cards(page).nth(6).locator("ion-badge")).toHaveCount(0);
+    await expect(
+      cards(page).nth(6).locator(".card-header-arrow"),
+    ).toBeEnabled();
+    await expect(cards(page).nth(6)).toContainText(labels.notificationsEmpty);
+    await expect(cards(page).nth(6)).not.toContainText(labels.homeLaterFeature);
+    await expect(cards(page).nth(6).locator("ion-badge")).toHaveText("0");
     await page.screenshot({
       path: info.outputPath("home.png"),
       fullPage: true,
@@ -249,8 +254,11 @@ test("Home aggregate error stays distinct from empty data and retries once", asy
 }) => {
   await seed();
   state!.loseBeforeNext("fn_home_dashboard_read");
+  // The foreground budget refresh reloads Home and would clear its error first.
+  state!.holdNext("fn_budgets_read");
   await state!.connect(page, origins.get(context)!, "/");
   await expect(page.getByTestId("home-card-error")).toHaveCount(5);
+  await expect.poll(state!.waiting).toBe(true);
   await expect(cards(page).first()).toContainText("Synthetic original");
   expect(
     state!.requests.filter((r) => r.name === "fn_home_dashboard_read"),
@@ -260,6 +268,7 @@ test("Home aggregate error stays distinct from empty data and retries once", asy
     .first()
     .getByRole("button", { name: commonEn.retry, exact: true })
     .click();
+  state!.release();
   await expect(page.getByTestId("home-card-error")).toHaveCount(0);
   await expect(cards(page).nth(1)).toContainText("Synthetic shop");
   expect(
@@ -347,8 +356,11 @@ test("Home session refusal retires cached budgets and private summaries", async 
 }) => {
   await seed();
   state!.loseBeforeNext("fn_home_dashboard_read");
+  // The foreground budget refresh reloads Home and would clear its error first.
+  state!.holdNext("fn_budgets_read");
   await state!.connect(page, origins.get(context)!, "/");
   await expect(page.getByTestId("home-card-error")).toHaveCount(5);
+  await expect.poll(state!.waiting).toBe(true);
   await state!.query(
     `DELETE FROM auth.sessions WHERE id='${id(101)}'; SELECT to_jsonb(true);`,
   );
@@ -357,6 +369,7 @@ test("Home session refusal retires cached budgets and private summaries", async 
     .first()
     .getByRole("button", { name: commonEn.retry, exact: true })
     .click();
+  state!.release();
   await expect(cards(page)).toHaveCount(0);
   await expect(
     page.getByText("Synthetic original", { exact: true }),

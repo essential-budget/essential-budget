@@ -29,6 +29,7 @@ import {
 import { useLocaleSession } from "./LocaleProvider.js";
 import { useApiRequest } from "./useApiRequest.js";
 import { StandardModalLayout } from "./StandardModalLayout.js";
+import { focusOnOpen } from "./components/focusOnOpen.js";
 import { VersionConflictModal } from "./VersionConflictModal.js";
 import { OccurrenceFields } from "./OccurrenceFields.js";
 import { useTransactionEditor } from "./useTransactionEditor.js";
@@ -344,7 +345,7 @@ export function OccurrenceFormDialog({
         className="occurrence-form-dialog"
         onClose={onClose}
         onPresented={() => {
-          if (!readOnly) void nameInput.current?.setFocus();
+          if (!readOnly) void focusOnOpen(nameInput.current);
         }}
         busy={showConflict || retrying}
         dirty={

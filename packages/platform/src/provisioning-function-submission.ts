@@ -2,7 +2,10 @@ import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { DomainError } from "@essential-budget/core/primitives";
 import { provisioningIntentSchema } from "@essential-budget/core/hosted-provisioning-project";
-import { parseProvisioningFunctionStageIntent } from "@essential-budget/core/hosted-provisioning-function-stage";
+import {
+  parseProvisioningFunctionStageIntent,
+  provisioningFunctionStageBuildId,
+} from "@essential-budget/core/hosted-provisioning-function-stage";
 import {
   hostedFunctionCatalog,
   hostedFunctionServiceSchema,
@@ -33,7 +36,7 @@ export function createProvisioningFunctionSubmission(build: {
         service = hostedFunctionServiceSchema.parse(serviceInput),
         credential = provisioningManagementCredential(credentialInput);
       if (
-        intent.setup.buildId !== buildId ||
+        provisioningFunctionStageBuildId(intent) !== buildId ||
         JSON.stringify(intent.manifest) !== JSON.stringify(manifest)
       )
         throw new DomainError("duplicate_request_mismatch");

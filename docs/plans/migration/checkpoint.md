@@ -1,5 +1,255 @@
 # Migration session checkpoint
 
+## Upgrade scope rewritten against the contract; slice U1 next (2026-11-26)
+
+Based on `3e60b2f7`, branch `feature/phase-07-groups`. The
+[upgrade scope](evidence/07.2-provisioning-upgrade-scope.md) was written without checking the
+product contract or Phase 13, and pulled 13.1's upgrade work into 07.2. It is rewritten. 07.2 keeps
+its four requirements: build-owned names and checksums (met), an instance version ledger (U1), a
+complete function set before switching (U3, with the atomicity measurement U4 needing hosted
+credentials) and a durable lock for concurrent owner upgrades (U2). The upgrade transaction, its
+backup, the write freeze, the compatibility window and the waiting screen belong to 13.1; the facts
+traced for them are recorded in the scope. The four developer questions in the previous section
+are withdrawn. Three questions the plans leave open are recorded for 13.1: the backup a group
+upgrade requires, since L32 makes hosted backups owner-only and per budget; whether the web track
+upgrades without the desktop (L47 against the track's direction and D600); and the declared support
+window, which no plan declares yet. An independent review's thirteen findings are applied. The
+requirement that the ledger, lock and freeze ship before the first public release is not yet in
+the 13.1 plan or the Phase 14 gate. The section below is
+superseded where it differs. Docs only; no source, test or version changed. Next unused D2061.
+07.2 and Phase 07 remain active. Continue and report phase starts/completions.
+
+**`bun run verify` was not run and is not passing.**
+
+**Exact next action:** build U1: an append-only release ledger (build ID, migration count,
+function fingerprint, time); its first row written by a new initializer step after the runtime
+proof, under the migration lock, bound to the origin claim and idempotent on resume; a read-only
+observation of it; an inferred first row from `eb_setup.origin.intent` for a group without one,
+marked inferred (local installations and projects without an origin stay unknown); and a pure
+classification of a group against this build (current, older, newer, unknown). Decide where the
+table is created against the `eb_private` inventories in `supabase/`. Tests, planted defects, an independent review and its own evidence
+file. U2 and U3 follow.
+
+No hosted credentials loaded. D600/D1833 and full R1/R33 remain pending; desktop/GCP deferred.
+Pushes, pull request changes and the merge remain developer-controlled, and the phase is not
+complete.
+
+## Upgrade between releases scoped; four decisions and slice U1 next (2026-11-26)
+
+Based on `73a76bcb`, branch `feature/phase-07-groups`. The
+[upgrade scope](evidence/07.2-provisioning-upgrade-scope.md) traces what exists and plans the
+upgrade of an existing group from one release to the next; nothing is built. Two barriers stop every
+upgrade today: `provisioningMigrationGuard` binds hosted migrations to the creation build, and
+`migrationStatements` refuses any pending migration while a `public` table has data. The plan: a
+leased upgrade fence in `eb_private`, a write freeze whose barrier is the identity row
+(`fn_lock_identity`) and which also stops the cron dispatch tick, leased jobs, Storage writes and
+realtime delivery, a verified whole-group backup, one guarded upgrade transaction beside an unchanged
+initial path, an epoch-keyed function switch, and a release ledger. Slices U1 to U9. An independent
+review's findings are folded in. Docs only; no source, test or version changed. Next unused D2061.
+07.2 and Phase 07 remain active. Continue and report phase starts/completions.
+
+**`bun run verify` was not run and is not passing.**
+
+**Exact next action:** ask the developer for the scope's four decisions (backup form, support
+window, who may upgrade, sign-in during the freeze). Without waiting, build U1: the pure upgrade
+planner (current, upgrade, refusal) from the release record and observed ledger, the release ledger
+schema with its backfill rules, and a read-only observation of the active release, with tests,
+planted defects, an independent review and its own evidence file. U2's non-Auth parts and the local
+half of U3 follow. Populated hosted upgrades stay refused until a verified backup exists. Managed
+acceptance needs hosted credentials; real execution needs D600 or the desktop.
+
+No hosted credentials loaded. D600/D1833 and full R1/R33 remain pending; desktop/GCP deferred.
+Pushes, pull request changes and the merge remain developer-controlled, and the phase is not
+complete.
+
+## D2056 history failure reproduces on main; upgrade scope next (2026-11-26)
+
+Based on `0ac96f38`, branch `feature/phase-07-groups`. By developer go-ahead in this session, the
+[D2056 attribution](evidence/07.2-d2056-attribution.md) ran `accounts.spec.ts:413`,
+`planner.spec.ts:990`, `history.spec.ts:338` and `occurrences.spec.ts:349` (both languages) on
+untouched `main` at `59249190` and on this branch, each under `TZ=UTC` and local time, Chromium
+only, at load 6 to 12. The one grid failure that reproduced, history, fails once in four runs on
+each tree with the original signature, so this branch is not needed to cause it. The planner and
+occurrences cases pass 16 of 16; their original failures remain unattributed. The accounts case
+fails in all four runs from a strict-mode locator violation (two `Synthetic original` buttons),
+split out as D2060. No source, test, fixture or deadline changed. D2056 stays open for the history
+failure and the unreproduced grids. Next unused D2061. 07.2 and Phase 07 remain active. Continue and report
+phase starts/completions.
+
+**`bun run verify` was not run for this slice and is not passing.** No WebKit run; the full
+`check:pwa` stage was not rerun. Further browser runs still need the developer's go-ahead in that
+session.
+
+**Exact next action:** scope, in a new evidence file before building, the upgrade of an existing
+group between releases that 07.2 still requires: the instance version ledger, a fresh verified
+backup before existing data is migrated, and a durable owner upgrade lock or fencing. If that needs
+the desktop build, a Rust toolchain, hosted credentials or a browser suite, record exactly what here
+and stop. Test-only follow-ups, each needing a browser go-ahead: trace the history grid's first
+render in a failing run (D2056), and confirm the second budget button before scoping the accounts
+locator (D2060). Managed acceptance needs hosted credentials.
+
+Use `.local/d2056-attribution/`: `run.sh`, per-run `run.log`, `report.json`, load and start stamps,
+retained failure traces, and each tree's head and status. No hosted credentials loaded. D600/D1833
+and full R1/R33 remain pending; desktop/GCP deferred. Pushes, pull request changes and the merge
+remain developer-controlled, and the phase is not complete.
+
+## 07.2 release packaging passes local suites; upgrade scope or D2056 next (2026-11-26)
+
+Based on `f968b7c4`, branch `feature/phase-07-groups`. The
+[release packaging evidence](evidence/07.2-provisioning-release-packaging.md) records the
+release-owned record `createProvisioningInitializer` is constructed from. `createProvisioningRelease`
+verifies every migration and function source, the seal of the runtime fingerprint, and derives the
+build ID from the content: migrations, fingerprint, and each function's checksum and deploy
+settings. `requireProvisioningRelease` loads a stored record only when it rebuilds to the same one.
+The platform's `build:image-services` now writes and verifies
+`packages/platform/edge/dist/provisioning-release.json`; the real output is release `5f5b3752…318dd`
+(202 migrations, 10 functions), stable across rebuilds. All **5,837 units/360 files**, 395 pure files
+at four-metric 100%, **4,538 platform cases/252 files** and **20 feasibility cases** pass; three
+platform cases and one coverage case timed out under another project's load and pass alone (D1914,
+D1971, new D2059). Format, lint, both type checks, source and unused checks pass. Inventory 2,461;
+versions 0.0.153 / 0202 / 0188, backup content 3 unchanged. Next unused D2060. 07.2 and Phase 07
+remain active. Continue and report phase starts/completions.
+
+**`bun run verify` was not run for this slice and is not passing.** No browser suite has run since
+the stopped attempt of 2026-11-25; by developer direction none runs on the shared machine without a
+new go-ahead. No SQL changed, so no PostgreSQL suite ran. D2056 is still unattributed.
+
+**Exact next action:** if the developer gives the go-ahead for browser suites on a quiet machine,
+attribute D2056 with the runs listed two sections below. Otherwise scope, in a new evidence file
+before building, the upgrade of an existing group between releases that 07.2 still requires: the
+instance version ledger, a fresh verified backup before existing data is migrated, and a durable
+owner upgrade lock or fencing. If that needs the desktop build, a Rust toolchain, hosted credentials
+or a browser suite, record exactly what here and stop. Managed acceptance needs hosted credentials.
+
+Twenty-eight guards were planted one at a time: 26 fail a case. A doubled fingerprint is also
+refused by resealing, and the build's read-back shows only when its write is wrong. An independent
+read-only review found no build-ID collision; its fixes (the seal check, deploy settings in the
+identity, canonical stored order, a pending file renamed after verification, a positive initializer
+path) and recorded limits are in the evidence.
+
+Use `.local/provisioning-release-packaging/`: `final/` stage logs, summaries and reruns,
+`mutations.log`, `mutations.json`, and the suite, rerun and planted-defect runners. No hosted
+credentials loaded. D600/D1833 and full R1/R33 remain pending; desktop/GCP deferred. Pushes, pull
+request changes and the merge remain developer-controlled, and the phase is not complete.
+
+## 07.2 migration remediation passes local suites; release packaging next (2026-11-26)
+
+Based on `22a8a94d`, branch `feature/phase-07-groups`. The
+[migration remediation evidence](evidence/07.2-provisioning-migration-remediation.md) records
+`diagnoseMigrations`: after initialization refuses, it observes again, read only, what the initial
+migration's preflight and guards check, and the pure `provisioningMigrationRemediation` names one
+cause and one step. The refused reply is never parsed: its shape is unmeasured. The guard and the
+probe share one table selection; both root transactions are byte-identical. Row security that may
+hide rows from the read-only role is `hidden-data`. All **5,804 units/359 files**, 394 pure files at
+four-metric 100%, **4,537 platform cases/252 files**, **20 feasibility cases** and **46 PostgreSQL
+cases** in five migration suites pass. Format, lint, both type checks, source and unused checks pass.
+Inventory 2,458; versions 0.0.153 / 0202 / 0188, backup content 3 unchanged. Next unused D2059. 07.2
+and Phase 07 remain active. Continue and report phase starts/completions.
+
+**`bun run verify` was not run for this slice and is not passing.** No browser suite has run since
+the stopped attempt of 2026-11-25; by developer direction none runs on the shared machine without a
+new go-ahead. Only five suites of `check:database` ran. D2056 is still unattributed.
+
+**Exact next action:** release packaging, as the 07.2 evidence files use the term: the release-owned
+build input (build ID, migration manifest and sources, function artifacts and runtime binding) that
+`createProvisioningInitializer` is constructed from, which today only tests supply. Write its scope in
+a new evidence file before building. If it needs the desktop build, a Rust toolchain, hosted
+credentials or a browser suite, record exactly what in this checkpoint and stop there. D2056
+attribution (the runs listed in the next section) still waits for a developer go-ahead.
+
+Forty guards were planted one at a time: 37 fail a case. Three cancellation and lifetime checks sit
+behind the shared HTTP boundary, which already refuses the same thing. An independent read-only
+review found no data-loss or wrong-order path; its three fixes and three recorded limits are in the
+evidence. The machine rebooted mid-slice; Docker was restarted and the database suites rerun.
+
+Use `.local/provisioning-migration-remediation/`: `final/` stage logs and summary, `mutations.log`,
+`mutations-review.log`, the suite and planted-defect runners, and the transaction hash records. No
+hosted credentials loaded. D600/D1833 and full R1/R33 remain pending; desktop/GCP deferred. Pushes,
+pull request changes and the merge remain developer-controlled, and the phase is not complete.
+
+## 07.2 guided owner recovery passes local suites; gate not run (2026-11-26)
+
+Based on `b2eaefda`, branch `feature/phase-07-groups`. The
+[owner recovery evidence](evidence/07.2-provisioning-owner-recovery.md) records
+`verifyProvisionedOwner`: after a reload or return it repeats the owner verification from the Auth
+session already present, through a new session-wide bootstrap generation, with no password and no
+stored outcome. A pure step mapping separates sign-in, retry, mismatch, removed access and an
+unusable handoff or project. An owner whose email changed completes after ordinary sign-in. A read
+the server refuses is now `capability_unavailable`, so `denied` always means a completed read. All
+**5,748 units/358 files**, 393 pure files at four-metric 100%, **4,516 platform cases/252 files**
+and **20 feasibility cases/6 files** pass. Format, lint, both type checks, source and unused checks
+pass. Inventory 2,455; versions 0.0.153 / 0202 / 0188, backup content 3 unchanged. Next unused
+D2059. 07.2 and Phase 07 remain active. Continue and report phase starts/completions.
+
+**`bun run verify` was not run for this slice and is not passing.** No browser suite has run since
+the stopped attempt of 2026-11-25 described in the next section; by developer direction none runs on
+the shared verification machine without a new go-ahead. Component, network, archive, database,
+end-to-end and smoke stages were not run on this tree. D2056 is still unattributed. Do not describe
+this slice or the phase as gate-checked.
+
+**Exact next action:** unchanged from the next section and still first. With developer go-ahead for
+browser suites and a quiet machine, attribute D2056: on untouched `main` and on this branch, run
+`accounts.spec.ts:413` and one failing case each from the planner, history and occurrences specs,
+once under `TZ=UTC` and once under local time. Then measure `test:component`, `check:network`,
+`check:archive-storage`, `check:archive-delivery`, `check:database`, `check:smoke-readiness` and
+`check:web-artifacts` for both slices. Then release packaging, SQL-refusal remediation and the
+remaining website/PWA slices. Work that needs no browser suite may proceed before that go-ahead.
+
+Guided recovery is complete at the session boundary only. No screen calls either owner method; the
+screens that consume the step mapping belong to 07.3. No browser store keeps a handoff: nothing in
+the browser produces one while D600 is open, so storage follows that decision. Twenty-seven defects
+were planted one at a time: twenty-five fail a case. The selection check before retiring data and
+the fallback for a session that starts no generation are retained without proof. An independent
+read-only review found no wrong-access path; its findings and their outcomes are in the evidence.
+
+Use `.local/provisioning-owner-recovery/`: `final/` stage logs and summary, `mutations.log`, and
+the suite and planted-defect runners. No hosted credentials loaded. D600/D1833 and full R1/R33
+remain pending; desktop/GCP deferred. A merge remains developer-controlled, and the phase is not
+complete.
+
+## 07.2 browser owner sign-in verified by local suites; gate not passing (2026-11-25)
+
+Based on `59249190`, branch `feature/phase-07-groups`. The
+[owner sign-in evidence](evidence/07.2-provisioning-owner-sign-in.md) records ordinary browser owner
+sign-in through the selected connection's existing Auth client, a new session-wide bootstrap
+generation started after that sign-in returns, and verification of the selected connection, current
+user, instance and administrator role from that generation's own read. All **5,744 units/358 files**, 393 pure files at
+four-metric 100%, **4,476 platform cases/252 files** and **20 feasibility cases/6 files** pass. Format, lint, both type checks, source and unused checks,
+322 component cases, the network check and 240 archive-storage cases pass. Inventory 2,455; versions
+0.0.153 / 0202 / 0188, backup content 3 unchanged. Next unused D2059. 07.2 and Phase 07 remain
+active. Continue and report phase starts/completions.
+
+**`bun run verify` is not passing and was not completed.** The desktop build and the artifact check
+that needs it fail (D1935, same on untouched `main`). The Rust coverage probe and native check need a
+toolchain the verification machine lacks. The browser stage was stopped by developer direction with
+186 Chromium failures of 664 and 5 WebKit failures of 180 run; apart from D2030 they are
+unattributed (D2056). Archive delivery, database, end-to-end and smoke stages were not measured. The
+hosted `Validate` workflow fails on `main` (D2058). Do not describe this slice or the phase as
+gate-verified.
+
+**Exact next action:** attribute D2056 before relying on the browser stage. On a quiet machine and
+untouched `main`, run `accounts.spec.ts:413` and one failing case each from the planner, history and
+occurrences specs, once under `TZ=UTC` and once under local time. That separates failures already on
+`main`, failures that depend on the clock, and failures introduced on this branch. Then measure
+`check:archive-delivery`, `check:database`, `check:smoke-readiness` and `check:web-artifacts` for
+this slice. Then guided recovery: on reload or return, repeat the owner verification from the stored
+public handoff instead of trusting a stored outcome, show retryable refusals apart from denied
+access, and decide how an owner whose email changed after provisioning proceeds. Then release
+packaging, SQL-refusal remediation and the remaining website/PWA slices.
+
+The session method `signInProvisionedOwner` is the only browser consumer of the handoff and no screen
+calls it yet. The effect module owns step order, caller cancellation, the one-operation guard and
+stable codes; the session alone owns liveness through the generation it starts. Thirteen guards were
+removed one at a time: twelve removals fail a case, and the selection check before retiring data is
+retained without proof. An independent read-only review found no defect in the access path; its test
+findings are applied and its remaining limits are listed in the evidence.
+
+Use `.local/provisioning-owner-sign-in/`: `baseline-main/` stage logs, `branch-gate/` stage logs and
+summary, `final/` unit, coverage and integration logs, `mutations.log`, and
+`pwa-browser-results-stopped/` failure reports. No hosted credentials loaded. D600/D1833 and full
+R1/R33 remain pending; desktop/GCP deferred. A pull request and merge remain developer-controlled,
+and the phase is not complete.
+
 ## 07.2 main handoff; browser sign-in/bootstrap next (2026-11-22)
 
 The completed phase branches are integrated on `main` and synchronized with the remote. This is an

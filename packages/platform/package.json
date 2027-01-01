@@ -222,7 +222,7 @@
     "lint": "eslint .",
     "type-check": "tsc --project tsconfig.json && tsc --project tsconfig.tests.json",
     "test:integration": "vitest run --config vitest.integration.config.ts",
-    "build:image-services": "bun ../../scripts/build-image-services.ts",
+    "build:image-services": "bun ../../scripts/build-image-services.ts && bun ../../scripts/build-provisioning-release.ts",
     "test:recovery": "vitest run --config vitest.recovery.config.ts"
   },
   "dependencies": {

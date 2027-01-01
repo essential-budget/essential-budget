@@ -31,7 +31,7 @@ class SupervisorIoControls(unittest.TestCase):
         program = "import os,sys,time; "
         if close_output:
             program += "os.close(1); "
-        program += "sys.stderr.write('synthetic child exit\\n'); sys.stderr.flush(); time.sleep(1); os._exit(7)"
+        program += "os.write(2, b'synthetic child exit\\n'); time.sleep(1); os._exit(7)"
         driver = fixture.Driver([sys.executable, "-c", program])
         original = driver.child.stdin
         try:

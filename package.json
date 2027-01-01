@@ -17,7 +17,7 @@
     "test:unit": "node scripts/run-local.mjs check:unit",
     "test:coverage": "node scripts/run-local.mjs check:source check:coverage probe:coverage && bun run report:coverage",
     "test:integration": "node scripts/run-local.mjs test:integration",
-    "verify": "bun run format:check && node scripts/run-local.mjs build build:image-services lint lint:styles check:lint type-check check:types check:source check:unused probe:coverage test:component check:hygiene-artifacts check:network check:archive-storage check:archive-delivery check:pwa check:native && node scripts/run-local.mjs check:coverage && bun run test:integration && node scripts/run-local.mjs check:database && bun run test:e2e && bun run test:e2e:smoke && bun run report:coverage",
+    "verify": "bun run format:check && node scripts/run-local.mjs test:component && node scripts/run-local.mjs build build:image-services lint lint:styles check:lint type-check check:types check:source check:unused probe:coverage check:hygiene-artifacts check:network check:native && node scripts/run-local.mjs check:archive-delivery check:archive-storage check:pwa --concurrency=1 --continue=dependencies-successful &&node scripts/run-local.mjs check:coverage && bun run test:integration && node scripts/run-local.mjs check:database && bun run test:e2e && bun run test:e2e:smoke && bun run report:coverage",
     "build:probe": "turbo run build:probe",
     "probe:native": "turbo run probe:native",
     "probe:restricted-network": "turbo run probe:restricted-network",
@@ -34,7 +34,7 @@
     "probe:loopback": "turbo run probe:loopback",
     "build": "bun run version:advance && node scripts/run-local.mjs build",
     "version:advance": "bun scripts/advance-version.ts",
-    "check:source": "bun scripts/check-source.ts && bun scripts/check-boundaries.ts && bun scripts/check-localization.ts && bun run check:hygiene",
+    "check:source": "bun scripts/check-source.ts && bun scripts/check-boundaries.ts && bun scripts/check-localization.ts && bun scripts/ci-gate.ts check && bun run check:hygiene",
     "check:unused": "knip --treat-config-hints-as-errors",
     "check:types": "tsc --project tsconfig.scripts.json",
     "check:unit": "vitest run --config vitest.unit.config.ts",
@@ -116,5 +116,8 @@
   "overrides": {
     "uuid": "11.1.1",
     "unzipper": "0.12.5"
+  },
+  "patchedDependencies": {
+    "age-encryption@0.3.1": "patches/age-encryption@0.3.1.patch"
   }
 }

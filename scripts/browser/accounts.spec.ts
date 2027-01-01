@@ -247,7 +247,7 @@ for (const reload of [false, true]) {
     await expect(
       grid(page).getByRole("gridcell", { name: "Saved once", exact: true }),
     ).toBeVisible();
-    expect(commands()).toHaveLength(2);
+    await expect.poll(() => commands().length).toBe(2);
     expect(commands()[0]).toEqual(commands()[1]);
     expect(
       await state.query(
@@ -419,17 +419,21 @@ test("leaving an opening route drains its reads and never renders the old budget
   state.holdNext("fn_accounts_read");
   await open(page, origins.get(context)!);
   await expect.poll(state.waiting).toBe(true);
-  await page
-    .getByRole("button", { name: commonEn.goHome, exact: true })
-    .click();
+  const home = page.getByRole("button", { name: commonEn.goHome, exact: true });
+  // The previous page keeps its header until the transition ends.
+  await expect(home).toHaveCount(1);
+  await home.click();
   await expect(page).toHaveURL(origins.get(context)! + "/");
   state.release();
   await page
     .locator(".home-card")
     .getByRole("button", { name: commonEn.budgets, exact: true })
     .click();
+  // Home lists the same budget and stays visible while the pages transition.
   await expect(
-    page.getByRole("button", { name: "Synthetic original", exact: true }),
+    page
+      .getByTestId("budgets-data-grid")
+      .getByRole("button", { name: "Synthetic original", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await action(page, commonEn.accounts);
   await expect(

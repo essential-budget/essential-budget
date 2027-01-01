@@ -100,6 +100,29 @@ function baseline() {
   );
 }
 
+it("stages typing that has not been rendered yet and keeps edits to separate fields", () => {
+  const view = renderHook(() =>
+    useTransactionEditor(baseline(), "USD", "en-US", () => "2026-01-01"),
+  );
+  act(() => view.result.current.edit(view.result.current.rows[0]!));
+  const rendered = view.result.current;
+  act(() => {
+    rendered.change({ description: "Corrected" });
+    rendered.change({ amountText: "4.00" });
+    expect(rendered.capture()[0]!.value).toMatchObject({
+      amount: 400,
+      description: "Corrected",
+    });
+    rendered.stage();
+    rendered.change({ amountText: "9.00" });
+  });
+  expect(view.result.current.inline).toBeNull();
+  expect(view.result.current.rows[0]!.value).toMatchObject({
+    amount: 400,
+    description: "Corrected",
+  });
+});
+
 it("keeps untouched new drafts clean and header capture independent from local staging", () => {
   const original = baseline();
   const view = renderHook(() =>

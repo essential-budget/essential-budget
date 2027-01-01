@@ -4,7 +4,7 @@ import { budget, claims, id } from "../tests/mutation-fixture.js";
 import { createOnboardingFixture } from "./onboarding-fixture.js";
 import { test, origins, gateways } from "./pwa-app-fixture.js";
 import { fixedCalendarClock } from "./date-clock-fixture.js";
-import { toolbarControl } from "./toolbar-fixture.js";
+import { toolbarControl, openFromToolbar } from "./toolbar-fixture.js";
 
 test.use({
   syntheticGateway: true,
@@ -363,7 +363,11 @@ test("cashflow payment, explicit Paid status, resolution and deletion use commit
   await action(page, commonEn.resolveOccurrence);
   await expect(page.locator(".report-cashflow-history")).toHaveCount(2);
   await eventHit(page, 61).click();
-  await action(page, commonEn.reportDeleteSelection);
+  await openFromToolbar(
+    page,
+    commonEn.reportDeleteSelection,
+    commonEn.moreOptions,
+  );
   await modal(page)
     .getByRole("button", {
       name: commonEn.deleteOccurrenceConfirm,

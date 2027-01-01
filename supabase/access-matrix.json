@@ -853,6 +853,27 @@
       "presentIn": ["hosted"],
       "directRead": [],
       "directWrite": []
+    },
+    {
+      "name": "eb_private.release_ledger",
+      "resourcePolicy": "instance-administration",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.upgrade_lease",
+      "resourcePolicy": "instance-administration",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
+    },
+    {
+      "name": "eb_private.upgrade_function_stage",
+      "resourcePolicy": "instance-administration",
+      "presentIn": ["hosted"],
+      "directRead": [],
+      "directWrite": []
     }
   ],
   "functions": [
@@ -3584,6 +3605,41 @@
     },
     {
       "name": "eb_private.fn_instance_email_text_valid",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_release_ledger_guard",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_upgrade_lease_guard",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_acquire_upgrade_lease",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_renew_upgrade_lease",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_release_upgrade_lease",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_require_upgrade_lease",
+      "presentIn": ["hosted"],
+      "execute": []
+    },
+    {
+      "name": "eb_private.fn_upgrade_function_stage_guard",
       "presentIn": ["hosted"],
       "execute": []
     }

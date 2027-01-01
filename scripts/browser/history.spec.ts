@@ -221,7 +221,7 @@ for (const recovery of ["dialog", "selection", "reload"] as const) {
     }
     await expect(undo(page)).toHaveCount(0);
     await expect(row(page, "Rent")).toHaveCount(0);
-    expect(commands()).toEqual([original, original]);
+    await expect.poll(commands).toEqual([original, original]);
     expect(await balances()).toEqual(before);
     expect(
       await state!.query(

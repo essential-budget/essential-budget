@@ -1,5 +1,38 @@
 # Engineering inventory
 
+Release packaging adds one pure release module and its unit suite, one effect build script chained
+into the platform's Edge build, and one exported schema in an existing core module. Inventory
+**2,461**; **395 pure sources** meet per-file four-metric 100% across **5,837 units/360 files**. All
+**4,538 platform cases/252 files** ran, with three load-related timeouts that pass alone. The full
+gate was not run and is not passing; see the
+[release packaging evidence](../plans/migration/evidence/07.2-provisioning-release-packaging.md).
+No new dependency, SQL migration, UI/version, Edge function source or coverage exclusion.
+
+Migration remediation adds one pure diagnosis module and its unit suite, a shared ledger comparison
+and guard table fragment in existing core modules, a read-only probe, two platform methods and one
+PostgreSQL suite. Inventory **2,458**; **394 pure sources** meet per-file four-metric 100% across
+**5,804 units/359 files**. All **4,537 platform cases/252 files** pass. The full gate was not run and
+is not passing; see the
+[migration remediation evidence](../plans/migration/evidence/07.2-provisioning-migration-remediation.md).
+No new dependency, SQL migration, UI/version, Edge function or coverage exclusion.
+
+Guided owner recovery adds one pure recovery-step mapping to the existing handoff contract, one
+verification operation to the existing owner effect module and one session method; it adds no source
+file. Inventory **2,455** is unchanged; **393 pure sources** meet per-file four-metric 100%
+across **5,748 units/358 files**. All **4,516 platform cases/252 files** pass. The full gate was not
+run for this slice and is not passing; see the
+[owner recovery evidence](../plans/migration/evidence/07.2-provisioning-owner-recovery.md). D2030
+and D2056 remain open. No new dependency, SQL migration, UI/version, Edge function or coverage
+exclusion.
+
+Browser owner sign-in adds one pure connection-binding helper to the existing handoff contract, one
+effect module, one session method and two integration suites. Inventory **2,455**; **393 pure
+sources** meet per-file four-metric 100% across **5,744 units/358 files**. All **4,476 platform cases/252 files** pass. The full gate was not
+completed and is not passing; see the
+[owner sign-in evidence](../plans/migration/evidence/07.2-provisioning-owner-sign-in.md) for each
+stage, including the unattributed browser failures in D2056. D2030 remains open. No new dependency,
+SQL migration, UI/version, Edge function or coverage exclusion.
+
 Deliberate owner composition adds one pure handoff/access contract, its unit suite, a privileged
 orchestrator, synthetic fixture and integration suite. The existing password outcome enum moves to
 core without changing its values. Inventory **2,452**; **393 pure sources** meet per-file four-metric

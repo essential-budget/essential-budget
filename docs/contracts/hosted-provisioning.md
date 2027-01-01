@@ -15,9 +15,113 @@ Bounded history discovery and deliberate completion of a selected prior attempt 
 Private initialized-runtime observations and execution of all built functions are verified locally.
 The complete remote runtime reader and existing-project initialization composition are verified locally.
 Deliberate owner composition and public sign-in handoff are verified locally.
-Ordinary browser sign-in/fresh bootstrap and managed activation acceptance remain pending.
+Ordinary browser owner sign-in with a fresh session-wide bootstrap generation is verified locally.
+Guided recovery (repeated verification from the current session and recovery steps) is verified locally.
+Typed remediation for refused initial migrations (a read-only diagnosis and one step) is verified locally.
+A release-owned provisioning record whose build ID is derived from its content is verified locally.
+Managed activation acceptance, a supported browser Management path (D600) and D2030 remain pending.
 The [phase plan](../plans/migration/07-groups.md) and
 [website/PWA track](../plans/migration/web-pwa-track.md) retain their acceptance scope.
+
+## Browser owner sign-in and fresh bootstrap
+
+`createBrowserSession(...).signInProvisionedOwner(handoff, password, options)` and
+`verifyProvisionedOwner(handoff, options)` are the only browser consumers of the public handoff.
+The first performs ordinary password sign-in through the selected
+connection's existing Auth client, then asks the session for a new session-wide bootstrap generation
+and verifies that generation's own read with `requireProvisioningOwnerAccess`. No alternate Auth
+client, privileged credential, stored readiness flag or setup-complete record is introduced. The
+password is passed once to the existing sign-in call and is never retained, returned or logged.
+
+`requireProvisioningOwnerConnection` runs before sign-in. The selected connection must equal the
+handoff's connection exactly (ID, name, project reference and publishable key), so an owner password
+is never sent to a project other than the one the handoff names. A malformed or secret-bearing handoff
+and an unusable password are refused before any request.
+
+Freshness is structural, not inferred. A repeated `SIGNED_IN` for the same session deliberately keeps
+the existing prerequisites, and a cached ready snapshot may predate a role change. After sign-in
+returns, the session therefore retires its current generation and starts a new adapter scope,
+data adapter and bootstrap owner from the current Auth session; the verified value is that owner's
+own read, dispatched after the sign-in reply. Current membership absence or administrator loss is
+`denied`; a different instance or user is `duplicate_request_mismatch`; a local bootstrap is
+`capability_unavailable`. `denied` is reported only from a completed read. A read the server itself
+refuses (for example a missing function grant in a project that is not fully initialized) says
+nothing about membership and is `capability_unavailable`. A malformed reply is refused by the
+transport as retryable `retry_later`, and a reply naming a user other than the Auth session's is
+`unauthenticated`. A refused verification leaves ordinary access exactly as the server reported it:
+a member stays signed in as a member.
+
+The result is a frozen record of connection ID, project reference, instance ID, user ID and the
+handoff's request ID. It is a statement about that one read, bound to the session lifetime that
+produced it. It is not persisted and does not survive a reload; guided recovery repeats the
+verification and never stores an outcome. It is not a lease: a result already delivered is not
+recalled when the session later changes.
+
+Stale results are rejected rather than delivered. A changed or cleared selection, sign-out, disposal,
+a different sign-in that replaces the Auth session, and a caller's cancellation each end the
+operation with `cancelled`, including when the late sign-in or bootstrap reply would have succeeded.
+One owner operation runs at a time per selection; a second receives retryable `retry_later` without
+another sign-in request. A wrong password or a failed bootstrap read changes neither the completed
+owner nor the handoff, and the same call can be repeated. The existing Auth and adapter deadlines
+bound each step; there is no polling or automatic retry.
+
+This composition consumes a handoff; it does not produce one in the browser. The privileged owner
+setup remains a server-only package subpath, and D600 (no direct browser path to the Management API)
+is unchanged. Synthetic Auth and RPC replies do not establish managed Auth or gateway acceptance. See
+the [sign-in evidence](../plans/migration/evidence/07.2-provisioning-owner-sign-in.md).
+
+### Guided recovery
+
+`verifyProvisionedOwner` is the reload and return path. It uses the Auth session already present,
+with no password, and otherwise follows the same steps as sign-in: the connection check, a new
+session-wide bootstrap generation started inside the call, and `requireProvisioningOwnerAccess` on
+that generation's own read. A ready snapshot found on entry is retired, not trusted. The two methods
+share one operation guard per selection.
+
+Verification is disruptive by design: it retires the caller's current generation, for an owner and
+a non-owner alike, so requests in flight on that generation end as cancelled or uncertain and its
+subscriptions and workers are rebuilt. A screen calls it on entry to setup or on a deliberate
+action, never from a state subscription and never during ordinary work. Nothing is retired and no
+state is published when the call is refused first: a malformed handoff, a handoff naming another
+project, a cancelled caller, a second concurrent operation, or no Auth session.
+
+Without an Auth session the refusal says why. A signed-out client is `unauthenticated`: the owner
+signs in. A client still restoring its stored session is retryable `retry_later`. A client that
+failed reports its own error, which is `unauthenticated` when the stored session is unusable (a
+password sign-in replaces it) and otherwise usually `retry_later`.
+
+`provisioningOwnerRecoveryStep` maps a refusal to the one step a guided screen offers:
+
+| Refusal                                   | Step             | Meaning                                                   |
+| ----------------------------------------- | ---------------- | --------------------------------------------------------- |
+| `unauthenticated`                         | `sign-in`        | No usable session, or the password was refused            |
+| Any retryable code, or an unknown failure | `retry`          | Nothing is known about access                             |
+| `duplicate_request_mismatch`              | `mismatch`       | Another group is selected, or another account or instance |
+| `denied`                                  | `access-removed` | A completed read shows no membership or administration    |
+| Any other code                            | `unavailable`    | The handoff or the project cannot be used as it is        |
+| `cancelled`                               | none             | Superseded, or no active selection; nothing is shown      |
+
+A retryable or unrecognized failure is never presented as removed access, and removed access is
+never presented as retryable: historical completion does not restore it.
+
+The `retry` step is the session's own `retry()` followed by the same verification. `retry()`
+restarts a failed Auth client or repeats a failed read; repeating the verification alone does not
+restart a failed Auth client and would be refused the same way each time. `cancelled` also covers a
+session with no selected group, a sign-out in progress and a disposed session; the screen reads
+those from the session state, not from this mapping. An empty or overlong password is refused as
+`invalid_input` before any request and would map to `unavailable`; the sign-in form validates the
+password so that this refusal means only an unusable handoff.
+
+**Changed email.** `signInProvisionedOwner` always uses the handoff's email. An owner whose email
+changed after provisioning signs in through the ordinary sign-in with the current email, and
+`verifyProvisionedOwner` then completes, because access is decided by the server-reported user ID
+and never by the email. The handoff is not rewritten.
+
+**Not stored here.** No browser store keeps a handoff or a verification outcome. Nothing in the
+browser produces a handoff while D600 is open, so where a handoff is kept between visits is decided
+with the path that delivers it. `verifyProvisionedOwner` accepts whatever handoff the caller loads
+and treats it as untrusted input. See the
+[recovery evidence](../plans/migration/evidence/07.2-provisioning-owner-recovery.md).
 
 ## Deliberate owner composition and sign-in handoff
 
@@ -39,8 +143,8 @@ Management credentials, project secrets, passwords and Auth sessions cannot ente
 hosted bootstrap. Instance and user must match and current administrator access must be present;
 missing membership, demotion, a different restored instance/account or local/malformed bootstrap is
 refused. An email change on the same user ID is allowed. This pure helper does not authenticate or
-establish freshness: browser composition must perform ordinary sign-in, obtain its actual fresh
-session-wide bootstrap and retain the connection/session lifetime before reporting setup completion.
+establish freshness: the browser composition above performs ordinary sign-in, obtains its actual fresh
+session-wide bootstrap and retains the connection/session lifetime before reporting setup completion.
 A loaded public handoff is never a mutation permit or current-access proof. See the
 [owner composition evidence](../plans/migration/evidence/07.2-provisioning-owner-setup.md).
 
@@ -62,7 +166,10 @@ The ten existing uploaders run in order, each requiring a receipt before advanci
 publication precedes Vault configuration and runtime observations. A final read requires current
 safe service settings and the same public key returned by Vault configuration. The result contains
 public connection metadata, original/stage history and function observations. Unknown delivery never
-becomes another dispatch; no stored readiness or setup-complete flag is emitted.
+becomes another dispatch. Only after that final read does the initializer record this build as the
+group's first release (see [release ledger](#release-ledger)); a resumed setup replays the same row.
+That row names a release, not readiness: no stored readiness or setup-complete flag is emitted, and
+later operations still observe current state.
 
 Each sub-operation has the configured bounded deadline, at most thirty seconds, inside one owner
 including caller/store cancellation. The finite pipeline does not poll or retry. Concurrent calls
@@ -230,10 +337,235 @@ acceptance of that initializer, bound multi-statement bridge invocation and comp
 request size still require opt-in hosted evidence. Database-administrator authority can alter
 this metadata; public JSON is not an independent grant of that authority.
 
-Release artifact packaging, typed user-facing remediation for database refusals, later upgrade
-backup/fencing, complete function-set activation and mounted setup controls remain subsequent
-work. The creation claim remains immutable across later upgrades. See the
+Release artifact packaging, later upgrade backup/fencing, complete function-set activation and
+mounted setup controls remain subsequent work. Typed remediation for refused initial migrations is
+described in the next section. The creation claim remains immutable across later upgrades. See the
 [submission evidence](../plans/migration/evidence/07.2-provisioning-migration-submission.md).
+
+## Typed remediation for refused initial migrations
+
+Every refusal of the initial migration reaches the caller as one code, usually
+`capability_unavailable`, and the Management reply to a refused query is discarded unread. The
+shape of that reply has not been measured, so nothing here parses it. Instead a guided screen, after
+`initialize` refuses with anything other than `cancelled` or `denied`, calls
+`createProvisioningInitializer(...).diagnoseMigrations(record, credential, signal)`. It takes the
+same record and credential, refuses another build's record as `duplicate_request_mismatch`, and
+shares the initializer's one-operation guard: while an initialization runs it is refused as
+`retry_later`, and the reverse.
+
+The diagnosis is read only. It reads the current origin with the same check `apply` makes, then
+one fixed read-only probe: the catalog columns of the existing reader, whether the private bridge
+`eb_setup.apply_migrations(text,jsonb)` exists, and whether any table the migration guard checks
+holds a row. The guard and the probe select those tables from one shared text,
+`applicationDataTables` in `packages/core/src/database-migration-sql.ts`, so seeded currencies,
+extension-owned tables and other schemas are excluded by both. Only when both ledger tables exist
+does it read the ledger, through the existing fixed query, observing a local or missing
+installation row instead of refusing it. A malformed reply is `capability_unavailable`, as for every
+other read.
+
+The pure `provisioningMigrationRemediation` in `@essential-budget/core/hosted-provisioning-migration-remediation`
+names the first cause in the order the coordinator meets it, and the one step to offer:
+
+| Reason                    | Step                     | Meaning                                                                            |
+| ------------------------- | ------------------------ | ---------------------------------------------------------------------------------- |
+| `database-too-old`        | `choose-another-project` | The project's PostgreSQL major is older than this release supports                 |
+| `database-too-new`        | `update-app`             | The major is newer; only a later release could support it                          |
+| `incomplete-installation` | `unavailable`            | One ledger table, or a missing or duplicated installation row                      |
+| `wrong-installation`      | `choose-another-project` | The database was installed for local mode                                          |
+| `changed-history`         | `unavailable`            | The applied ledger is modified, reordered, gapped or foreign                       |
+| `newer-history`           | `update-app`             | This build's ledger followed by later ascending entries, as a later release leaves |
+| `current`                 | `continue`               | Nothing is pending; neither the bridge nor existing rows matter                    |
+| `setup-bridge-missing`    | `unavailable`            | The project was claimed without the private bridge                                 |
+| `existing-data`           | `choose-another-project` | Migrations are pending and an application table already holds a row                |
+| `hidden-data`             | `choose-another-project` | No row is visible, but row security may hide rows from the diagnosing role         |
+| `pending`                 | `retry`                  | Migrations are pending and nothing observed would refuse them                      |
+
+`continue` says only that the migrations need nothing; a refusal from a later initialization step
+(functions, settings, Vault, runtime) keeps its own code and is not explained by this diagnosis.
+No step deletes, empties, repairs or reinitializes a project. `choose-another-project` means the
+project is intact but cannot be set up by this path; `unavailable` means its setup state was changed
+by something other than this app. A changed origin is not a reason: the diagnosis refuses it as
+`duplicate_request_mismatch`, exactly as `apply` does.
+
+**Two roles.** The service runs a `read_only` query as its managed read-only role, while the
+guard runs inside the submission as the role that writes. The two may see different rows of a
+table with row security. So the probe also reports `rows_hidden`: some guarded table has row
+security enabled, the probing role neither bypasses it nor is a superuser, and the table is either
+owned by another role or forces row security. Then no visible row is not taken to mean no data, and
+the reason is `hidden-data`, not `pending`. This check reads the role's actual attributes at run
+time; which attributes the managed read-only role has is not measured. A table whose rows the
+probing role cannot read at all makes the probe fail, and the diagnosis is then
+`capability_unavailable`.
+
+A ledger ID is any text in the table, so a ledger entry whose ID no release uses is named
+`changed-history`, not refused as a malformed reply.
+
+`pending` also covers what leaves no trace to observe: a lock or statement timeout, a lost reply,
+a concurrent submission, a refused request and a migration statement that failed and rolled back.
+A release defect in a migration therefore looks like `pending`, and a screen bounds how often it
+offers the retry. An unknown entry appended after this build's complete ledger is indistinguishable
+from a later release and is reported as `newer-history`. Applied-ledger comparison is one function,
+`compareMigrationLedger`, shared with the existing reconciliation, whose behavior is unchanged. The
+guard text and the generated root transactions are byte-identical to the previous release.
+
+Limits: current managed-service acceptance of the probe (`query_to_xml`, `to_regprocedure` and the
+catalog reads under the read-only role) is unmeasured, like every other Management query here. The
+probe sets no lock timeout, so a submission holding table locks from another device makes it wait
+until the statement or request timeout, which ends as `retry_later`. `existing-data` is also named
+for a partly applied ledger with rows; on this initial-setup path a partial ledger cannot arise,
+because the origin binds one build and each submission is all or nothing, and later upgrades will
+need their own backed-up remediation. See the
+[remediation evidence](../plans/migration/evidence/07.2-provisioning-migration-remediation.md).
+
+## Release ledger
+
+Hosted migration `0203` adds `eb_private.release_ledger`, an append-only record of each release a
+group runs: ordinal, build ID, hosted migration count, function runtime fingerprint and recorded
+time. A guard trigger refuses updates, deletes and truncation and requires each insert to take the
+next ordinal; no client role has any privilege on it.
+
+`createProvisioningReleaseRecorder` writes the first row as the initializer's last step, through the
+setup bridge under the migration lock. The fixed SQL requires the exact claimed original, that
+original's creation build, the hosted installation and this build's complete migration history,
+then inserts the row or accepts an exact replay. A ledger holding anything else is left unchanged
+and reported as `recovery_required`; no recovery route for such a group exists until Phase 13.1.
+The fingerprint is the one the runtime proof observed, not a proven deployment snapshot.
+
+`createProvisioningReleaseReader` reads one fixed read-only statement after the catalog read and
+classifies the group with `classifyHostedRelease` as `current`, `older`, `newer` or `unknown` with
+a reason, or `uninitialized`. A group without the ledger table is inferred to run the creation
+build its claimed origin names, marked `inferred` with no fingerprint: a release that predates the
+ledger cannot migrate or stage for a group it did not create. A group with the table but no row
+did not finish setup and reads as `unknown` (`incomplete-setup`); one without a claimed origin, or
+whose ledger contradicts its origin or history, also reads as `unknown`. `older` and `newer` order
+migration histories only and say nothing about the function set. Two builds with the same
+migrations cannot be ordered without compatibility metadata, so that case is `unknown`. The
+observation authorizes nothing; nothing in the product calls the reader yet. See the
+[release ledger evidence](../plans/migration/evidence/07.2-release-ledger.md).
+
+## Upgrade lease
+
+Hosted migration `0204` adds `eb_private.upgrade_lease`, one row holding an epoch and, while a term
+is held, its holder, acquisition time and expiry. A guard trigger refuses inserts, deletes and
+truncation and lets the epoch advance only by one, only to a held lease and only when a term
+begins. Every write locks the row before it reads the database clock, the only clock it uses, so
+time spent waiting for the lock never counts against a term; no client role can read the table or
+execute its routines.
+
+`createProvisioningUpgradeLease` sends each operation as fixed SQL through the setup bridge after
+the migration lock, with only a holder (a version 4 UUID the client chooses for one upgrade) and an
+epoch as data:
+
+- **acquire** starts a ten-minute term with the next epoch on a free or expired lease. The same
+  holder's live term is returned unchanged (`held`), so a lost reply is resolved by asking again;
+  another holder's live term is `busy`, reported with its expiry and never its holder.
+- **renew** extends only the caller's live term by ten minutes from now; anything else is `lost`.
+- **release** empties the caller's term, live or expired, keeping its epoch; a replay in the same
+  term is `released`, and any other term is `lost`.
+- **read** reports `free`, `held` or `expired` with the epoch and expiry, or `unavailable` for a
+  group without the table, as one read-only statement that takes no lock. The holder is never read
+  back.
+
+Upgrade database steps call `eb_private.fn_require_upgrade_lease(holder, epoch)` after the migration
+lock. It raises `EB_UPGRADE_LEASE_ORDER` unless its transaction already holds that lock, the order
+every lease write takes, so a step can never hold the row while it waits for the lock. It raises
+`EB_UPGRADE_LEASE_LOST` unless the caller's term is live, and keeps the row locked until the step's
+transaction ends, so a takeover waits behind a step that passed it and any later step of the old
+term fails. A write that waits longer than the migration lock's ten-second timeout fails as an
+unavailable service rather than reporting `busy`. The lease fences only database steps that call
+it: function uploads and the bulk switch go through the Management API and never see it, and a
+Management token can still change the project directly. It serializes cooperating clients and is not a security boundary.
+Nothing in the product acquires it yet; Phase 13.1's upgrade will. See the
+[upgrade lock evidence](../plans/migration/evidence/07.2-upgrade-lock.md).
+
+## Upgrade function staging
+
+Hosted migration `0205` adds `eb_private.upgrade_function_stage`, one function stage record per
+upgrade lease term, keyed by the term's epoch. A guard trigger refuses deletes, truncation and a
+changed epoch, and allows an insert or update only while the lease is held and live at that row's
+epoch. It locks the lease row `FOR SHARE` while it checks, so even a writer that skips the fence
+holds any change to the lease until it commits (under repeatable read it fails instead), and a
+term's record is frozen once the term ends or a later one begins. Rows are never removed, so the
+table keeps one row per term with no retention; each read returns only the named term's row. The
+setup origin's `stage` keeps initial setup's record unchanged, and no client role can read or write
+either.
+
+An upgrade intent (`createProvisioningFunctionUpgradeIntent`) carries everything a creation intent
+does, the claimed original and its setup intent included, plus the term's epoch, the release it
+replaces (the release ledger's last row) and this build's ID. Every one of the ten baselines is the
+function published now, and the build must differ from the replaced release's. It never holds the
+lease holder. Both kinds share one record parser and every transition, so a receipt must keep its
+baseline's function and raise its version, and records of two kinds or two terms never merge.
+
+`createProvisioningFunctionUpgradeStagePolicy(build, holder)` captures a version 4 holder and sends
+it with the epoch only as bound data. Each write is fixed SQL through the setup bridge: the
+migration lock, then `fn_require_upgrade_lease`, which holds the lease row until the write commits,
+then checks that the record names the fenced term and keeps its intent, that the claimed original
+and project match, that the migration history is this build's complete history (staging follows the
+upgrade's migrations), and that the ledger's last row is the replaced release. The term's record is
+then inserted or compare-and-swapped. The read is one read-only statement for one epoch; a group
+without the table, a malformed reply or a record of another term reads as unavailable, and row
+content travels hex-encoded so XML escaping cannot change it. A record of the other kind, from
+either policy's read or prepare, is `duplicate_request_mismatch`, as a record for another group is.
+
+The coordinator, uploader and publisher take an optional holder: without one they stage initial
+setup exactly as before, with byte-identical requests, and with one they stage that holder's terms
+and refuse creation intents. An upgrade's prepare first reads the function list and requires every
+service published, active, at exactly its baseline ID and version. A refused write reports the
+shared Management refusal; telling a lost term from a conflict is a lease read. Nothing in the
+product composes the upgrade path yet: Phase 13.1 supplies the caller, a journal kept per term (the
+browser staging store is keyed by origin and holds initial setup's record) and the runtime proof and
+ledger row after the switch. That store refuses an upgrade record outright, so an upgrade cannot be
+composed with it by mistake. Uploads and the bulk switch still never see the lease (U4). See the
+[upgrade staging evidence](../plans/migration/evidence/07.2-upgrade-function-stage.md).
+
+## Release-owned provisioning record
+
+`createProvisioningInitializer` is constructed from one build record: a build ID, the hosted
+migration manifest and sources, and the function manifest, sources and runtime binding. The
+creation intent, the remote origin claim and the guarded migration all trust that build ID to name
+exactly one release, and the initializer refuses a record naming another build as
+`duplicate_request_mismatch`. So the ID cannot be a value a composer supplies.
+
+`createProvisioningRelease(input, sha256)` in `@essential-budget/core/hosted-provisioning-release`
+builds the record. It requires the hosted migration selection (every migration, in order), exactly
+one source per manifest file and one per catalog service, every migration source matching its
+manifest checksum, and every function source matching the runtime binding. It also requires the
+runtime fingerprint to be the one the sources were sealed with: each source must carry the
+fingerprint exactly once, and replacing it with the placeholder and sealing again through
+`createHostedFunctionRuntimeBuild` must give the same fingerprint. Without that check a binding
+could name a fingerprint no deployed function reports, and setup would stall after deployment.
+
+The build ID is the SHA-256 of a domain-separated canonical text: the PostgreSQL major, each
+migration's ID, scope, file and checksum in manifest order, the runtime fingerprint, and each
+function's service, slug, gateway JWT setting, checksum and byte count in catalog order. Every byte
+the initializer submits or uploads is bound through those checksums, and the deploy settings it
+submits come from the same catalog, so two records with any differing source, manifest field,
+fingerprint or deploy setting have different IDs. The record is frozen and stores its sources,
+function manifest and runtime binding in manifest and catalog order, so neither the ID nor the
+written bytes depend on input order. Any refusal is `invalid_input`.
+
+`requireProvisioningRelease(input, sha256)` is the only way a stored record is used. It parses the
+stored shape strictly, rebuilds the record from its own contents, and refuses it unless the build
+ID and the serialized migration manifest, function manifest and runtime binding are all identical
+to the rebuilt ones. A stored record therefore cannot carry a build ID, an extra field or a
+manifest other than the one its sources produce. This proves consistency, not origin: a file
+rebuilt as a whole loads under its own new build ID, so its authenticity has to come from how it is
+delivered, and a record naming the original build is then refused.
+
+The platform's `build:image-services` runs `scripts/build-provisioning-release.ts` after the Edge
+build, which first removes its output directory. It reads the sealed function sources and
+`function-runtime.json` from `packages/platform/edge/dist/` and the migrations through the same
+reader as the other database inputs, writes `provisioning-release.json.pending`, reads it back,
+verifies it with `requireProvisioningRelease`, and only then renames it into place. A refused
+release fails the build. The artifact hygiene check scans the same directory.
+
+Limits: a refusal reports only `invalid_input`, not which migration or function failed, so a
+build failure is diagnosed by rerunning the steps by hand. A record of a future format is refused
+like a corrupt one; telling them apart belongs with upgrades. Which client ships and loads the file
+depends on D600, since initialization needs a Management token the browser cannot use while D600 is
+open. Project creation must put this build ID into the intent, which 07.3 wires. See the
+[release evidence](../plans/migration/evidence/07.2-provisioning-release-packaging.md).
 
 ## Complete local function artifacts
 

@@ -17,7 +17,10 @@ export default tseslint.config(
   },
   tseslint.configs.recommended,
   {
-    files: ["packages/feasibility/probes/authenticated-function.js"],
+    files: [
+      "packages/feasibility/probes/authenticated-function.js",
+      "packages/feasibility/probes/switch-function.js",
+    ],
     languageOptions: {
       globals: {
         Deno: "readonly",

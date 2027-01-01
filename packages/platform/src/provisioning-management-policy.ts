@@ -48,6 +48,32 @@ export function provisioningManagementCredential(input: unknown) {
   return parsed.data;
 }
 
+/**
+ * One Management `database/query` request for build-owned SQL. Callers validate the project
+ * reference; the statement timeout always stays on.
+ */
+export function provisioningManagementQuery(
+  projectReference: string,
+  credentialInput: unknown,
+  body: Readonly<Record<string, unknown>>,
+) {
+  const credential = provisioningManagementCredential(credentialInput);
+  return Object.freeze({
+    url:
+      "https://api.supabase.com/v1/projects/" +
+      projectReference +
+      "/database/query",
+    method: "POST" as const,
+    headers: Object.freeze({
+      Authorization: "Bearer " + credential.managementToken,
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+    }),
+    body: JSON.stringify({ ...body, disable_statement_timeout: false }),
+  });
+}
+
 export const provisioningHealthServices = Object.freeze([
   "auth",
   "db",

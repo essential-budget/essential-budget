@@ -1213,6 +1213,24 @@
       "file": "supabase/migrations/0202_instance_email_configuration.sql",
       "scope": "hosted",
       "sha256": "e429f665cbfc6e15b7b317ab17468006f9e67a773d1f8ddf202d63566484b39e"
+    },
+    {
+      "id": "0203_release_ledger",
+      "file": "supabase/migrations/0203_release_ledger.sql",
+      "scope": "hosted",
+      "sha256": "262d3be83c7d89ce74d8e335f874c7374ab33418f8f3ab12935167c164d642fe"
+    },
+    {
+      "id": "0204_upgrade_lease",
+      "file": "supabase/migrations/0204_upgrade_lease.sql",
+      "scope": "hosted",
+      "sha256": "6a510dc5c7ff0d5cfa940e5d848e67114ef0adcea16a32ae48e78b2d121cb7cc"
+    },
+    {
+      "id": "0205_upgrade_function_stage",
+      "file": "supabase/migrations/0205_upgrade_function_stage.sql",
+      "scope": "hosted",
+      "sha256": "1e0c990fcd4975d14e7c4ff10d355d0fb7349e7ff182c269b4ad431bd224ab51"
     }
   ]
 }

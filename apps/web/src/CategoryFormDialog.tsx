@@ -40,6 +40,7 @@ import {
 import { useLocaleSession } from "./LocaleProvider.js";
 import { useApiRequest } from "./useApiRequest.js";
 import { StandardModalLayout } from "./StandardModalLayout.js";
+import { focusOnOpen } from "./components/focusOnOpen.js";
 import { VersionConflictModal } from "./VersionConflictModal.js";
 import { FieldLabel } from "./components/FieldLabel.js";
 import { FormError } from "./components/FormError.js";
@@ -333,7 +334,7 @@ export function CategoryFormDialog({
         onClose={onClose}
         className="category-form-dialog"
         onPresented={() => {
-          if (!readOnly) void nameInput.current?.setFocus();
+          if (!readOnly) void focusOnOpen(nameInput.current);
         }}
         busy={showConflict || retrying || parentOpen}
         dirty={!readOnly && categoryFormDirty(initial, draft)}

@@ -197,17 +197,11 @@ test("captured 205-item read preserves mixed outcomes, later arrivals and exact 
   context,
 }) => {
   await prepare("en", 205);
+  // Startup syncs the personal scope twice, and on a slow machine the second can refresh this
+  // history during the capture, which then stops as designed. This case is about the capture.
+  state!.withholdChanges();
   await state!.connect(page, origins.get(context)!, "/notifications");
   await expect(history(page).locator(".notification-item")).toHaveCount(100);
-  // The initial personal convergence refresh must settle before this capture.
-  await expect
-    .poll(
-      () =>
-        state!.requests.filter(
-          (entry) => entry.name === "fn_notifications_read",
-        ).length,
-    )
-    .toBeGreaterThanOrEqual(2);
   await expect(
     history(page).getByRole("button", {
       name: commonEn.notificationsMarkAllRead,

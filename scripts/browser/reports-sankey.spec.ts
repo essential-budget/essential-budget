@@ -4,7 +4,7 @@ import { budget, claims, id } from "../tests/mutation-fixture.js";
 import { createOnboardingFixture } from "./onboarding-fixture.js";
 import { test, origins, gateways } from "./pwa-app-fixture.js";
 import { fixedCalendarClock } from "./date-clock-fixture.js";
-import { toolbarControl } from "./toolbar-fixture.js";
+import { toolbarControl, openFromToolbar } from "./toolbar-fixture.js";
 
 test.use({
   syntheticGateway: true,
@@ -484,7 +484,11 @@ test("Sankey payment, Paid status and deletion use committed original occurrence
   await action(page, commonEn.resolveOccurrence);
   await expect(page.locator(".report-sankey-history")).toHaveCount(2);
   await eventNode(page, 61).press("Enter");
-  await action(page, commonEn.reportDeleteSelection);
+  await openFromToolbar(
+    page,
+    commonEn.reportDeleteSelection,
+    commonEn.moreOptions,
+  );
   await modal(page)
     .getByRole("button", {
       name: commonEn.deleteOccurrenceConfirm,

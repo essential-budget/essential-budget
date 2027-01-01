@@ -564,7 +564,7 @@ for (const reload of [false, true]) {
     } else await save(page);
     await expect(form(page)).toHaveCount(0);
     await expect(row(page)).toContainText("Uncertain event");
-    expect(commands()).toEqual([original, original]);
+    await expect.poll(commands).toEqual([original, original]);
     expect(
       await state!.query(
         `SELECT jsonb_build_object('changes',(SELECT count(*) FROM public.occurrence_changes),'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE command='occurrence.update'),'version',(SELECT version FROM public.flows WHERE id='${id(51)}'));`,
@@ -895,6 +895,115 @@ for (const language of ["en", "es"] as const) {
   });
 }
 
+test("a dialog that finishes opening leaves the cursor in the field being typed in", async ({
+  page,
+  context,
+}) => {
+  await setup(page, origins.get(context)!);
+  // Runs just before the dialog reports that it opened, as a quick click or Tab would.
+  await page.evaluate((label) => {
+    type Field = { focus(): void };
+    (
+      globalThis as unknown as {
+        document: {
+          addEventListener(
+            type: string,
+            listener: (event: {
+              target: { querySelector(selector: string): Field | null };
+            }) => void,
+            options: { capture: boolean; once: boolean },
+          ): void;
+        };
+      }
+    ).document.addEventListener(
+      "ionModalDidPresent",
+      (event) =>
+        event.target.querySelector(`input[aria-label="${label}"]`)?.focus(),
+      { capture: true, once: true },
+    );
+  }, commonEn.scheduleAmount);
+  await row(page).locator('[col-id="name"]').dblclick();
+  const amount = form(page).getByRole("textbox", {
+    name: commonEn.scheduleAmount,
+    exact: true,
+  });
+  await expect(form(page)).not.toHaveAttribute("aria-hidden", "true");
+  await expect(amount).toBeFocused();
+  // The dialog moved the cursor within a frame or two; give it time to do so.
+  await page.waitForTimeout(300);
+  await expect(amount).toBeFocused();
+  await page.keyboard.press("ControlOrMeta+a");
+  await page.keyboard.type("17.50");
+  await expect(amount).toHaveValue("17.50");
+  await expect(
+    form(page).getByRole("textbox", {
+      name: commonEn.occurrenceName,
+      exact: true,
+    }),
+  ).toHaveValue("Groceries");
+});
+
+test("Enter in the same instant as typing keeps the amount and description just typed", async ({
+  page,
+  context,
+}) => {
+  await setup(page, origins.get(context)!);
+  await open(page);
+  await newTransaction(page);
+  await page.keyboard.press("Enter");
+  const added = form(page)
+    .locator("[data-transaction-id]")
+    .filter({ hasText: "Synthetic purchase" });
+  await expect(added).toContainText("$2.50");
+  await added
+    .getByRole("button", { name: commonEn.editTransaction, exact: true })
+    .click();
+  const amount = form(page).getByRole("textbox", {
+    name: commonEn.transactionAmount,
+    exact: true,
+  });
+  await expect(amount).toHaveValue("$2.50");
+  // One task leaves no time for the page to update between typing and Enter.
+  await form(page)
+    .locator(".inline-transaction-form")
+    .evaluate(
+      (element, labels) => {
+        const type = (label: string, value: string) => {
+          const input = element.querySelector(
+            `input[aria-label="${label}"]`,
+          ) as unknown as {
+            value: string;
+            dispatchEvent(event: Event): boolean;
+          };
+          input.value = value;
+          input.dispatchEvent(
+            new Event("input", { bubbles: true, composed: true }),
+          );
+          return input;
+        };
+        type(labels.description, "Corrected purchase");
+        type(labels.amount, "4.00").dispatchEvent(
+          Object.assign(
+            new Event("keydown", {
+              bubbles: true,
+              cancelable: true,
+              composed: true,
+            }),
+            { key: "Enter" },
+          ),
+        );
+      },
+      {
+        amount: commonEn.transactionAmount,
+        description: commonEn.transactionDescription,
+      },
+    );
+  const corrected = form(page)
+    .locator("[data-transaction-id]")
+    .filter({ hasText: "Corrected purchase" });
+  await expect(corrected).toContainText("$4.00");
+});
+
 test("staged transactions remove unsaved new work and refund only the explicitly deleted original", async ({
   page,
   context,
@@ -1117,7 +1226,7 @@ for (const reload of [false, true]) {
       await expect(notice).toHaveCount(0);
     } else await save(page);
     await expect(form(page)).toHaveCount(0);
-    expect(saves()).toEqual([original, original]);
+    await expect.poll(saves).toEqual([original, original]);
     expect(
       await state!.query(
         `SELECT jsonb_build_object('balance',(SELECT balance FROM public.accounts WHERE id='${id(30)}'),'payments',(SELECT count(*) FROM public.transactions),'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE command='occurrence.save'),'version',(SELECT version FROM public.flows WHERE id='${id(51)}'));`,

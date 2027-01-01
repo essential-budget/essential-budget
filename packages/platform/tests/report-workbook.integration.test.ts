@@ -182,8 +182,8 @@ describe("owned report workbook document", () => {
       history.dispose();
     }
   });
-  it("clears consumed loans, disposal and cancellation without releasing future bytes", async () => {
-    for (const mode of ["dispose", "lifetime", "read"] as const) {
+  for (const mode of ["dispose", "lifetime", "read"] as const)
+    it(`clears consumed loans without releasing future bytes after ${mode} cancellation`, async () => {
       const owner = new AbortController();
       const source = await openReportWorkbookDocument({
         table: table(4096),
@@ -209,8 +209,7 @@ describe("owned report workbook document", () => {
         code: "cancelled",
       });
       source.dispose();
-    }
-  });
+    });
   it("rejects invalid input and pre-cancelled work before calling the workbook writer", async () => {
     control.write = vi.fn(async () => new ArrayBuffer(1));
     const input = table();

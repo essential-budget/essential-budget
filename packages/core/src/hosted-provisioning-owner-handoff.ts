@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { DomainError, uuidSchema } from "./primitives.js";
+import { platformErrorSchema } from "./errors.js";
 import { hostedConnectionSchema } from "./hosted-connection.js";
 import { bootstrapSchema } from "./bootstrap.js";
 import { provisioningOriginTarget } from "./hosted-provisioning-origin.js";
@@ -81,17 +82,31 @@ export function provisioningOwnerHandoff(
     passwordOutcome,
   });
 }
+/**
+ * The owner's password may be sent only to the handoff's own project, so the selected
+ * connection must match exactly before any sign-in request is prepared.
+ */
+export function requireProvisioningOwnerConnection(
+  handoffInput: unknown,
+  connectionInput: unknown,
+) {
+  const handoff = parseProvisioningOwnerHandoff(handoffInput),
+    connection = hostedConnectionSchema.parse(connectionInput);
+  if (JSON.stringify(connection) !== JSON.stringify(handoff.connection))
+    throw new DomainError("duplicate_request_mismatch");
+  return Object.freeze({ handoff, connection: Object.freeze(connection) });
+}
 /** The caller must supply its actual fresh, lifetime-owned bootstrap; this helper performs no authentication. */
 export function requireProvisioningOwnerAccess(
   handoffInput: unknown,
   connectionInput: unknown,
   bootstrapInput: unknown,
 ) {
-  const handoff = parseProvisioningOwnerHandoff(handoffInput),
-    connection = hostedConnectionSchema.parse(connectionInput),
+  const { handoff, connection } = requireProvisioningOwnerConnection(
+      handoffInput,
+      connectionInput,
+    ),
     parsed = bootstrapSchema.safeParse(bootstrapInput);
-  if (JSON.stringify(connection) !== JSON.stringify(handoff.connection))
-    throw new DomainError("duplicate_request_mismatch");
   if (!parsed.success || parsed.data.mode !== "hosted")
     throw new DomainError("capability_unavailable");
   const bootstrap = parsed.data,
@@ -106,4 +121,43 @@ export function requireProvisioningOwnerAccess(
     instanceId: bootstrap.instanceId,
     userId,
   });
+}
+
+/**
+ * The one thing a guided setup screen offers after owner verification is refused.
+ * Retryable refusals stay apart from removed access, which no retry can restore.
+ */
+export const provisioningOwnerRecoverySteps = [
+  "sign-in",
+  "retry",
+  "mismatch",
+  "access-removed",
+  "unavailable",
+] as const;
+export type ProvisioningOwnerRecoveryStep =
+  (typeof provisioningOwnerRecoverySteps)[number];
+/**
+ * `null` means the operation was superseded (cancelled), so nothing is shown.
+ * An unrecognized failure is offered as a retry, never as lost access.
+ */
+export function provisioningOwnerRecoveryStep(
+  failure: unknown,
+): ProvisioningOwnerRecoveryStep | null {
+  const parsed = platformErrorSchema.safeParse(failure);
+  if (!parsed.success || parsed.data.retryable) return "retry";
+  switch (parsed.data.code) {
+    case "cancelled":
+      return null;
+    // No current session, or the password was refused: the owner signs in.
+    case "unauthenticated":
+      return "sign-in";
+    // Another group is selected, or the session belongs to another account or instance.
+    case "duplicate_request_mismatch":
+      return "mismatch";
+    // Membership or administration is absent now; historical completion does not restore it.
+    case "denied":
+      return "access-removed";
+    default:
+      return "unavailable";
+  }
 }

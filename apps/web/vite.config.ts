@@ -4,7 +4,9 @@ import { defineConfig, type UserConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 import { runtimeSchema, type Runtime } from "@essential-budget/platform";
-import { dependencyDocumentation } from "./dependency-documentation.js";
+// Node loads this file natively, with type stripping, when another workspace imports
+// `@essential-budget/web/vite`, so relative imports name the real `.ts` file (D1935).
+import { dependencyDocumentation } from "./dependency-documentation.ts";
 
 export function frontendConfig(runtime: Runtime, outDir: string): UserConfig {
   const version: unknown = JSON.parse(

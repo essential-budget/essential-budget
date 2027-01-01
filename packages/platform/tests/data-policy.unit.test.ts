@@ -5,12 +5,19 @@ import {
   dataRequestTimeout,
   matchesDataReceipt,
   matchesJobResponse,
+  hasDataSlots,
   nextDataSlotCount,
 } from "../src/data-policy.js";
 
 const id = "00000000-0000-4000-8000-000000000001";
 const other = "00000000-0000-4000-8000-000000000002";
 describe("shared data request policies", () => {
+  it("admits reads that start together only when all of them fit", () => {
+    expect(hasDataSlots(0, 4)).toBe(true);
+    expect(hasDataSlots(1, 3)).toBe(true);
+    expect(hasDataSlots(2, 3)).toBe(false);
+    expect(hasDataSlots(4, 1)).toBe(false);
+  });
   it("bounds concurrent calls and refuses invalid counters", () => {
     for (const value of [0, 1, 2, 3])
       expect(nextDataSlotCount(value)).toBe(value + 1);

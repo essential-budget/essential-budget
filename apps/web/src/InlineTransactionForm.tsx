@@ -26,7 +26,8 @@ export function InlineTransactionForm({
   attempted,
 }: {
   draft: TransactionFormDraft;
-  onChange(value: TransactionFormDraft): void;
+  /** Only the edited fields: the others may hold typing that is not rendered yet. */
+  onChange(typed: Partial<TransactionFormDraft>): void;
   onSave(): void;
   onCancel(): void;
   currency: string;
@@ -80,7 +81,7 @@ export function InlineTransactionForm({
             label={t("transactionDate")}
             disabled={disabled}
             onChange={(date) => {
-              onChange({ ...draft, date: date ?? "" });
+              onChange({ date: date ?? "" });
               setTouched((current) => ({ ...current, date: true }));
             }}
             onFocus={() =>
@@ -113,7 +114,7 @@ export function InlineTransactionForm({
             onTouched={() =>
               setTouched((current) => ({ ...current, amount: true }))
             }
-            onValueChange={(amountText) => onChange({ ...draft, amountText })}
+            onValueChange={(amountText) => onChange({ amountText })}
             validationMessage={
               nonpositive ? t("transactionAmountPositive") : ""
             }
@@ -128,7 +129,7 @@ export function InlineTransactionForm({
         placeholder={t("transactionDescriptionPlaceholder")}
         className="transaction-description-input no-underline"
         onIonInput={(event) =>
-          onChange({ ...draft, description: event.detail.value ?? "" })
+          onChange({ description: event.detail.value ?? "" })
         }
       />
       <FormError

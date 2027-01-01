@@ -3,6 +3,15 @@ import {
   markProvisioningFunctionStageDispatched,
 } from "@essential-budget/core/hosted-provisioning-function-stage";
 import { expect, it } from "vitest";
+import { createHash } from "node:crypto";
+import { createProvisioningRelease } from "@essential-budget/core/hosted-provisioning-release";
+import { hostedFunctionCatalog } from "@essential-budget/core/hosted-function-artifacts";
+import { selectMigrations } from "@essential-budget/core/database-migrations";
+import {
+  createHostedFunctionRuntimeBuild,
+  hostedFunctionRuntimePlaceholder,
+} from "@essential-budget/core/hosted-function-runtime";
+import { createProvisioningInitializer } from "../src/server/provisioning-initializer.js";
 import {
   initializerFixture as fixture,
   secretKey,
@@ -53,6 +62,21 @@ it("initializes the selected original through real coordinators and returns only
   expect(f.events.indexOf("vault-write")).toBeLessThan(
     f.events.indexOf("runtime"),
   );
+  // The release row is the last request, after the runtime proof and the settings and key checks.
+  expect(f.state.releaseWrites).toBe(1);
+  expect(f.state.releases).toEqual([
+    {
+      ordinal: 1,
+      buildId: f.build.buildId,
+      migrationCount: selectMigrations(f.build.migrations.manifest, "hosted")
+        .length,
+      functionFingerprint: fingerprint,
+    },
+  ]);
+  expect(f.events.at(-1)).toBe("release-write");
+  expect(f.events.lastIndexOf("keys")).toBeLessThan(
+    f.events.indexOf("release-write"),
+  );
 });
 it("repeats current checks without re-creating a stage, migration, upload or publication", async () => {
   const f = fixture(),
@@ -67,6 +91,21 @@ it("repeats current checks without re-creating a stage, migration, upload or pub
   expect(f.state.prepared).toBe(1);
   expect(f.state.nonces).toBe(21);
   expect(f.state.vaultWrites).toBe(2);
+  expect(f.state.releaseWrites).toBe(2);
+  expect(f.state.releases).toHaveLength(1);
+});
+it("refuses to report setup complete over a ledger holding another release, leaving it unchanged", async () => {
+  const f = fixture(),
+    other = {
+      ordinal: 1,
+      buildId: "e".repeat(64),
+      migrationCount: 1,
+      functionFingerprint: "e".repeat(64),
+    };
+  f.state.releases = [other];
+  await expect(f.run()).rejects.toThrow(/^recovery_required$/);
+  expect(f.state.releaseWrites).toBe(1);
+  expect(f.state.releases).toEqual([other]);
 });
 it.each([
   "origin-claim",
@@ -74,6 +113,7 @@ it.each([
   "stage-write",
   "publish",
   "vault-write",
+  "release-write",
 ])("recovers the committed original after a lost %s reply", async (event) => {
   const f = fixture();
   f.state.onResponse = async (current) => {
@@ -90,6 +130,7 @@ it.each([
   expect(f.state.prepared).toBe(1);
   expect(f.state.publications).toBe(1);
   expect([...f.state.uploads.values()]).toEqual(Array(10).fill(1));
+  expect(f.state.releases).toHaveLength(1);
 });
 it("a lost upload reply remains uncertain and never dispatches another upload on resume", async () => {
   const f = fixture();
@@ -328,6 +369,7 @@ it("a mismatched runtime cannot return a connection and later recovery does not 
   const f = fixture();
   f.state.fingerprint = "d".repeat(64);
   await expect(f.run()).rejects.toThrow("recovery_required");
+  expect(f.state.releaseWrites).toBe(0);
   f.state.fingerprint = fingerprint;
   expect((await f.run()).functions).toHaveLength(10);
   expect([...f.state.uploads.values()]).toEqual(Array(10).fill(1));
@@ -349,6 +391,7 @@ it.each(["auth", "realtime", "public key", "origin"])(
       kind === "origin" ? "duplicate_request_mismatch" : "recovery_required",
     );
     expect(f.state.publications).toBe(1);
+    expect(f.state.releaseWrites).toBe(0);
   },
 );
 
@@ -403,3 +446,163 @@ it.each(["claim", "receipt"] as const)(
     expect(f.state.prepared).toBe(1);
   },
 );
+
+const writeEvents = (events: string[]) =>
+  events.filter((event) => event.endsWith("-write") || event === "publish");
+it("diagnoses the initial migration through the composed coordinator with reads only", async () => {
+  const f = fixture();
+  f.state.claimed = true;
+  expect(
+    await f.initialize.diagnoseMigrations(record, credential, signal()),
+  ).toEqual({ reason: "pending", step: "retry" });
+  f.state.applicationData = true;
+  expect(
+    await f.initialize.diagnoseMigrations(record, credential, signal()),
+  ).toEqual({ reason: "existing-data", step: "choose-another-project" });
+  expect(writeEvents(f.events)).toEqual([]);
+  expect(f.events).not.toContain("ledger");
+  f.state.applicationData = false;
+  await f.run();
+  const before = f.events.length;
+  expect(
+    await f.initialize.diagnoseMigrations(record, credential, signal()),
+  ).toEqual({ reason: "current", step: "continue" });
+  expect(f.events.slice(before)).toContain("ledger");
+  expect(writeEvents(f.events.slice(before))).toEqual([]);
+  expect(f.calls.every((call) => call.init.signal!.aborted)).toBe(true);
+});
+it.each([
+  [
+    { ...record, intent: { ...record.intent, buildId: "b".repeat(64) } },
+    credential,
+    "duplicate_request_mismatch",
+  ],
+  [{ ...record, format: 2 }, credential, "invalid_input"],
+  [record, { managementToken: "not-a-management-token" }, "invalid_input"],
+] as const)(
+  "refuses another build's record or malformed input before any request %#",
+  async (input, token, code) => {
+    const f = fixture();
+    await expect(
+      f.initialize.diagnoseMigrations(input, token, signal()),
+    ).rejects.toThrow(code);
+    expect(f.calls).toHaveLength(0);
+  },
+);
+it("shares the one-operation guard with initialization in both directions and releases it", async () => {
+  const f = fixture();
+  f.state.claimed = true;
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => (release = resolve));
+  f.state.onResponse = async (event) => {
+    if (event === "probe") await held;
+  };
+  const diagnosis = f.initialize.diagnoseMigrations(
+    record,
+    credential,
+    signal(),
+  );
+  await expect(f.run()).rejects.toThrow(/^retry_later$/);
+  release();
+  expect((await diagnosis).step).toBe("retry");
+  let resume!: () => void;
+  const paused = new Promise<void>((resolve) => (resume = resolve));
+  f.state.onResponse = async (event) => {
+    if (event === "origin-read") await paused;
+  };
+  const initialization = f.run();
+  await expect(
+    f.initialize.diagnoseMigrations(record, credential, signal()),
+  ).rejects.toThrow(/^retry_later$/);
+  resume();
+  f.state.onResponse = async () => {};
+  expect((await initialization).functions).toHaveLength(10);
+  f.state.onResponse = async (event) => {
+    if (event === "probe") throw new Error("private upstream outcome");
+  };
+  await expect(
+    f.initialize.diagnoseMigrations(record, credential, signal()),
+  ).rejects.toThrow(/^retry_later$/);
+  f.state.onResponse = async () => {};
+  expect(
+    (await f.initialize.diagnoseMigrations(record, credential, signal())).step,
+  ).toBe("continue");
+});
+it.each(["before", "during"] as const)(
+  "ends a diagnosis cancelled %s its reads",
+  async (when) => {
+    const f = fixture(),
+      caller = new AbortController();
+    f.state.claimed = true;
+    if (when === "before") caller.abort();
+    else
+      f.state.onResponse = async (event) => {
+        if (event === "probe") caller.abort();
+      };
+    await expect(
+      f.initialize.diagnoseMigrations(record, credential, caller.signal),
+    ).rejects.toThrow("cancelled");
+    if (when === "before") expect(f.calls).toHaveLength(0);
+    expect(writeEvents(f.events)).toEqual([]);
+    expect(
+      (await f.initialize.diagnoseMigrations(record, credential, signal()))
+        .step,
+    ).toBe("retry");
+  },
+);
+it("ends a diagnosis when the initializer's owner ends", async () => {
+  const f = fixture();
+  f.owner.abort();
+  await expect(
+    f.initialize.diagnoseMigrations(record, credential, signal()),
+  ).rejects.toThrow("cancelled");
+  expect(f.calls).toHaveLength(0);
+});
+
+it("is constructed from a verified release, refuses a record naming another build and diagnoses one naming its own", async () => {
+  const f = fixture(),
+    hash = (text: string) => createHash("sha256").update(text).digest("hex"),
+    // The fixture's own function set is not sealed, so the release seals synthetic sources.
+    sealed = createHostedFunctionRuntimeBuild(
+      Object.fromEntries(
+        hostedFunctionCatalog.map(({ service }) => [
+          service,
+          `const fingerprint = "${hostedFunctionRuntimePlaceholder}";\nexport const service = "${service}";\n`,
+        ]),
+      ),
+      hash,
+    ),
+    release = createProvisioningRelease(
+      {
+        migrations: f.build.migrations,
+        functions: { runtime: sealed.binding, sources: sealed.sources },
+      },
+      hash,
+    );
+  expect(release.buildId).not.toBe(record.intent.buildId);
+  const initializer = createProvisioningInitializer(
+    release,
+    {},
+    f.effects,
+    f.store,
+    f.owner.signal,
+  );
+  await expect(
+    initializer.initialize(record, credential, signal()),
+  ).rejects.toThrow("duplicate_request_mismatch");
+  await expect(
+    initializer.diagnoseMigrations(record, credential, signal()),
+  ).rejects.toThrow("duplicate_request_mismatch");
+  expect(f.calls).toHaveLength(0);
+  // A record and claimed origin naming the release's build pass the same guard and are diagnosed.
+  const own = {
+    ...record,
+    intent: { ...record.intent, buildId: release.buildId },
+  };
+  f.state.original = { ...f.state.original, intent: own.intent };
+  f.state.claimed = true;
+  expect(
+    (await initializer.diagnoseMigrations(own, credential, signal())).step,
+  ).toBe("retry");
+  expect(f.calls.length).toBeGreaterThan(0);
+});

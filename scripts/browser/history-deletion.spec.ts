@@ -329,7 +329,7 @@ for (const recovery of [
     state!.release();
     await expect(row(page)).toHaveCount(0);
     await expect(row(page, secondName)).toBeVisible();
-    expect(commands()).toEqual([original, original]);
+    await expect.poll(commands).toEqual([original, original]);
     await verifyRemoved(before);
     expect(
       await state!.query(
@@ -478,6 +478,7 @@ test("a failed read after confirmed deletion has a bounded read retry and no sec
   await setup(page, origins.get(context)!);
   const before = await accountRows();
   await open(page);
+  state!.withholdChanges();
   state!.loseNext("fn_budget_occurrences_read");
   await remove(page);
   await expect(detail(page)).toHaveCount(0);

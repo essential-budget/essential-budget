@@ -255,11 +255,13 @@ test("a lost sample response survives reload and replays the exact request witho
   await expect(page.getByText(commonEn.budgetUnconfirmed)).toBeVisible();
   await page.getByRole("button", { name: commonEn.retry, exact: true }).click();
   await expect(page.getByText(commonEn.budgetUnconfirmed)).toHaveCount(0);
-  expect(
-    state.requests
-      .filter((value) => value.name === "fn_budget_mutate")
-      .map((value) => value.request),
-  ).toEqual([first, first]);
+  await expect
+    .poll(() =>
+      state?.requests
+        .filter((value) => value.name === "fn_budget_mutate")
+        .map((value) => value.request),
+    )
+    .toEqual([first, first]);
   expect(await state.state()).toMatchObject({
     budgets: 1,
     accounts: 1,
@@ -277,6 +279,7 @@ for (const language of ["en", "es"] as const) {
     const labels = language === "en" ? commonEn : commonEs;
     const errors = language === "en" ? errorsEn : errorsEs;
     state = await createOnboardingFixture(language);
+    state.withholdChanges();
     state.loseNext("fn_onboarding_complete");
     state.holdNext("fn_onboarding_complete");
     await state.connect(page, origins.get(context)!);

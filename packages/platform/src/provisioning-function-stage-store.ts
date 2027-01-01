@@ -8,6 +8,7 @@ import {
   mergeProvisioningFunctionStages,
   observeProvisioningFunctionStage,
   recoverProvisioningFunctionStage,
+  requireProvisioningFunctionCreationStage as creation,
   type ProvisioningFunctionStageRecord,
 } from "@essential-budget/core/hosted-provisioning-function-stage";
 import type { ArchiveIndexFactory } from "./browser-archive-index-ports.js";
@@ -16,7 +17,11 @@ import { openProvisioningDatabase } from "./provisioning-database.js";
 export const provisioningFunctionStageDatabaseName =
   "essential-budget:provisioning:functions:v1";
 
-/** Local original-only recovery; a protected remote claim remains required for cross-device dispatch. */
+/**
+ * Local original-only recovery; a protected remote claim remains required for cross-device dispatch.
+ * Records are keyed by origin, so this store holds initial setup's record only and refuses an
+ * upgrade's: each upgrade term needs its own journal (13.1).
+ */
 export async function openProvisioningFunctionStageStore(
   factory: ArchiveIndexFactory,
   lifetime: AbortSignal,
@@ -38,7 +43,9 @@ export async function openProvisioningFunctionStageStore(
       remoteInput: unknown,
       signal: AbortSignal,
     ): Promise<ProvisioningFunctionStageRecord> {
-      const remote = parseProvisioningFunctionStageRecord(remoteInput);
+      const remote = creation(
+        parseProvisioningFunctionStageRecord(remoteInput),
+      );
       return transaction("readwrite", signal, (store, result) => {
         result.watch(store.get(remote.intent.originId), (previous) => {
           if (previous === undefined) {
@@ -58,7 +65,7 @@ export async function openProvisioningFunctionStageStore(
       intent: unknown,
       signal: AbortSignal,
     ): Promise<ProvisioningFunctionStageRecord> {
-      const record = prepareProvisioningFunctionStage(intent);
+      const record = creation(prepareProvisioningFunctionStage(intent));
       return transaction("readwrite", signal, (store, result) => {
         result.watch(store.get(record.intent.originId), (previous) => {
           if (previous === undefined) {
@@ -88,7 +95,9 @@ export async function openProvisioningFunctionStageStore(
           result.value(
             record === undefined
               ? null
-              : parseProvisioningFunctionStageRecord(record, checked.data),
+              : creation(
+                  parseProvisioningFunctionStageRecord(record, checked.data),
+                ),
           ),
         );
       });
@@ -99,7 +108,7 @@ export async function openProvisioningFunctionStageStore(
       serviceInput: unknown,
       signal: AbortSignal,
     ): Promise<ProvisioningFunctionStageRecord | null> {
-      const expected = prepareProvisioningFunctionStage(intent),
+      const expected = creation(prepareProvisioningFunctionStage(intent)),
         checked = hostedFunctionServiceSchema.safeParse(serviceInput);
       if (!checked.success) throw new DomainError("invalid_input");
       const service = checked.data;
@@ -130,7 +139,7 @@ export async function openProvisioningFunctionStageStore(
       receiptInput: unknown,
       signal: AbortSignal,
     ): Promise<ProvisioningFunctionStageRecord> {
-      const expected = prepareProvisioningFunctionStage(intent),
+      const expected = creation(prepareProvisioningFunctionStage(intent)),
         receipt = parseProvisioningFunctionStageReceipt(receiptInput);
       return transaction("readwrite", signal, (store, result) => {
         result.watch(store.get(expected.intent.originId), (previous) => {

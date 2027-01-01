@@ -55,6 +55,9 @@ def disable_fixture_privileges():
 
 
 def powershell(script, values):
+    # Each call is a new process whose first cmdlet searches every module directory on the
+    # machine. The fixtures use only PowerShell's own modules, so search only those.
+    script = '$env:PSModulePath = "$PSHOME\\Modules"\n' + script
     encoded = base64.b64encode(script.encode("utf-16le")).decode("ascii")
     return subprocess.run(
         ["powershell.exe", "-NoProfile", "-NonInteractive", "-EncodedCommand", encoded],

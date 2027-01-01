@@ -1,5 +1,577 @@
 # Resolved defects
 
+## D2094: A change made during a background refresh can be missed
+
+Found 2027-01-01 from `onboarding.spec.ts`, "remote welcome completion refreshes settings", in Chromium CI at
+`6606f565` and `78bb5a31`. Each refresh first asks which changes followed a revision, then reads the budgets
+again. It took the next starting revision from the budgets, not from the last answer. A change saved between
+the two reads was therefore passed over and never asked about again. Settings changed on another device, such
+as finishing the welcome screens, then stayed old until the session was loaded again or settings changed once
+more. The refresh of an open budget had the same gap for a restore or a change to the budget itself.
+
+Resolved 2027-01-01. Both refreshes continue from the last answered revision, and only as far as the rows they
+read have reached. Two new integration cases save a change between the reads, one for settings and one for a
+restore: both fail before the correction and pass after. A third covers a refresh that joins an older read
+already under way; it failed on a first version of this correction. The CI runs kept no recording, so this is
+the likely cause there, not a confirmed one. Web version 0.0.161. CI has not run this version.
+
+## D2070: WebKit recovery Worker large case does not finish cleanup of its job storage
+
+Found 2026-11-29 in the pinned Linux WebKit container, after D2069's patch let encryption succeed.
+The case `selected-file recovery Worker large` failed 3 of 10 repeats. Delivery and recovery
+complete. Then `recovery-worker-browser-fixture.ts` reclaims each job up to eight times, with no wait
+between tries, and its check `owned cleanup complete` fails. The test's teardown then fails with
+`NoModificationAllowedError: The object can not be modified.` while it empties the synthetic origin's
+storage. `reclaimBrowserArchiveJob` reports any `DOMException` other than `TypeMismatchError` as
+`pending`. No earlier log here shows this error, so it is new evidence. It may predate the patch,
+because the large Worker case almost always failed earlier, at encryption. Chromium was not run here.
+Hypothesis, not measured: WebKit keeps the ended Worker's storage handles for a while after
+termination returns. Not fixed. No fixture, retry or limit change until the cause is measured.
+Preserve `.local/d2069-fix/repeat.log`.
+
+Seen again 2027-01-01 in WebKit CI at `78bb5a31`, pull-request run, in the "production" case.
+
+Resolved 2027-01-01, test fixtures only. The hypothesis is measured. With six busy Workers beside it, WebKit
+refused to delete a stopped Worker's files for up to 371 ms, and 20 of 60 runs were refused at least eight
+times. With none, no run was. A stopped Worker's lock also stayed held for up to 11 ms, which the fixture
+treated as final. The recovery, personal, budget and delivery fixtures now share one cleanup that makes up to
+eight attempts 250 ms apart and still requires completion. In the same busy browser, eight immediate attempts
+gave up in 8 of 40 runs and eight spaced ones in none. The application's cleanup is unchanged. The CI failure
+itself was not reproduced here. CI has not run this version.
+
+## D2092: Session removal case accepts only one of its two valid orders
+
+Found 2026-12-31 in `instance-email-configuration.database.test.ts`, "orders session removal against
+configuration under REPEATABLE READ", once each in CI at `6606f565` and `d6e33b3e`. Configuration and session
+removal both update the identity lock row. Under REPEATABLE READ the second one is refused, and the case
+expected that never to be the removal. With the lock forced to be taken first by another transaction, the
+removal is refused every time; under READ COMMITTED it succeeds.
+
+Resolved 2026-12-31, test only. The case accepts the two valid orders and no other, and now also checks that
+a refused removal leaves the session in place. `personal-secrets.database.test.ts` already did this for the
+same race. CI has not run this version.
+
+## D2091: Recovery pages show an error when opened before sign-out finishes
+
+Found 2026-12-31 from `instance-member-reset-controls.spec.ts` in WebKit CI at `8b75c9ab` and `d6e33b3e`, where
+"Earlier reset attempts" did not appear after sign-out. Sign-out shows the signed-out page before its reply
+arrives, and the session refuses a recovery owner until then. With that reply held, "Use a reset code" and
+"Recover group owner access" showed "The request was canceled." with a retry button. The CI runs kept no
+trace, so this is the likely cause there, not a confirmed one.
+
+Resolved 2026-12-31. Both pages use one `useSessionOwner`, which shows loading until sign-out settles and then
+opens the page, also when sign-out fails. A new browser case holds the reply for each page: it fails in both
+engines before the correction and passes in both after. Signing in again during the same wait was not checked.
+Web version 0.0.159. CI has not run this version.
+
+## D2072: U4 rehearsal sometimes classifies the documented provider's switch as mixed
+
+Found 2026-11-29 in the first split-gate run at `7bae92a0`, pull-request run, database stage.
+`packages/feasibility/tests/function-switch.integration.test.ts`, case "reports each documented
+behavior as its own outcome", expected S4 `no-mixed-round-seen` for the scripted documented
+provider, which switches a set at once, and received `mixed`. All other outcomes matched. The same
+case passed in the push run at the same commit. If the classifier or its sampler can report a mixed
+round for a provider that never serves one, U4's hosted run could report a mixed switch that did not
+happen. Not reproduced or measured; no fixture, sample bound or classifier change. Preserve
+`.local/ci-7bae92a0/database-pr.log`.
+
+Second sighting, 2026-11-29, at `ea4e1f75` in the database stage's `test:integration` (142 s): the
+same case fails, this time as `expected [] to have a length of 2 but got +0`. Still not reproduced.
+Preserve `.local/ci-ea4e1f75/database.log`.
+
+Third sighting, 2026-12-30, in CI at `8b75c9ab`: S4 again reads `mixed`. A round is ten requests, so a
+whole switch that lands inside one shows both sets, and the classifier called that mixed. Given one such
+round between a whole old one and a whole new one, the earlier code returns `mixed`.
+
+Changed 2026-12-30. The classifier reports that single round as `switched-inside-a-round`, which claims
+neither a clean nor a mixed switch; two such rounds in a row, or any other neighbor, still read `mixed`.
+The scripted documented provider now switches between rounds, so the rehearsal no longer depends on
+timing. The 25 controls and 4 rehearsal cases pass. The second sighting, where S9's two switches did not
+overlap, has another cause and keeps this entry open.
+
+Fourth sighting, 2026-12-31, in both CI runs at `6606f565`: S9's two switches again do not overlap. The case
+passes locally. Preserve `.local/ci-6606f565/`.
+
+Fifth sighting, 2026-12-31, in the pull-request CI run at `d6e33b3e`: the unsafe provider's case found both S9
+switches overlapping, but one was not newer than the published set. Preserve `.local/ci-d6e33b3e/`.
+
+Resolved 2026-12-31. Both S9 failures come from the scripted provider, not the classifier. The controller
+sends the two switches together, but on a busy machine one could finish, or start publishing, before the
+other arrived. The provider now holds each until both have arrived. A controller changed to send them one
+after the other fails, because the first request times out. Both rehearsals pass. No limit or expected outcome changed. CI has not run this version.
+
+## D2090: A dialog that finishes opening moves the cursor out of the field in use
+
+Found 2026-12-31 from `occurrences.spec.ts`, Spanish event edits, in WebKit CI at `6606f565`: the amount
+"17,50" was typed after "Dinner event" in the name field. Six dialogs focus their first field when the
+opening animation ends, even when the person has already clicked or tabbed into another one.
+
+Resolved 2026-12-31. `focusOnOpen` leaves the cursor alone when a control inside the dialog already has it.
+The account, category, category parent, flow, event and selection dialogs use it. A new browser case focuses
+the amount just before the event dialog reports that it opened: it fails in both engines before the
+correction and passes in both after.
+
+## D2089: Moving a grid column is lost when the grid redraws in the same instant
+
+Found 2026-12-31 from `budget-grid.spec.ts`, header dragging, in WebKit CI at `6606f565`: the saved order
+stayed name, theme, iconSet, sharing after the drop. A redraw gives the grid new column definitions, and the
+grid then returns to their order. It reports a finished move slightly later, so a redraw in between erased
+the move before the app saved it. Any arriving budget change could cause that redraw.
+
+Resolved 2026-12-31. The budget, account, flow, history and planner grids set `maintainColumnOrder`, so new
+definitions keep the order on screen until it is saved. A new browser case redraws the budget grid inside the
+drop: it fails in both engines before the correction, with the same saved order as CI, and passes in both
+after. Only the budget grid has this direct case.
+
+## D2088: Enter right after typing saves the transaction's previous amount
+
+Found 2026-12-31 from `occurrences.spec.ts`, "staged transactions remove unsaved new work", which keeps $2.50
+after an edit to $4.00 in WebKit CI. The Enter handler and each field's change handler used the draft from
+the last render. Enter that arrived before the next render staged the old value, and two fields changed
+between renders could overwrite each other.
+
+Resolved 2026-12-31. The transaction editor reads its newest rows and draft when an action runs, and each
+field reports only its own change. A new browser case types a description and an amount and presses Enter in
+one task: it fails in both engines before the correction and passes in both after. A component test covers
+the same order of events. Web version 0.0.157. Both CI runs at `6606f565` pass.
+
+## D2087: Backup dialog sometimes reports the service unavailable without sending a request
+
+Found 2026-12-30 in local WebKit runs of `budget-backup.spec.ts`, Spanish cases: right after sign-in, the
+backup dialog opens with "temporarily unavailable" and stays there. It happened twice in about 30 Spanish
+runs, and not in the CI runs at `8b75c9ab`. Both traces show no backup request leaving the browser, so the
+refusal is local to the application. Which guard refuses is not established. A person can press Refresh.
+Preserve `.local/ci-8b75c9ab/backup-dialog-*.zip`.
+
+Cause, 2026-12-30. The application admits four data requests at a time and refuses a fifth at once. The
+dialog starts three reads together, and one refused read failed the whole load. In the traces it opens while
+two background reads are running, so on a slow connection this can happen to anyone, in any browser.
+
+Resolved 2026-12-30 in web version 0.0.156. The dialog waits, for at most ten seconds per released slot and
+20 slots, until there is room for its reads, and checks again in the same turn that starts them. The limit of
+four is unchanged and a server failure still shows at once. Three of the four new integration cases fail
+without the wait. A new browser case holds two background reads while the dialog opens: without the wait it
+fails 4 of 4 runs with the reported message, and with it 4 of 4 pass, two in each engine.
+
+## D2065: Windows native check refuses its storage cases by design, so `check:native` cannot pass there
+
+Found 2026-11-27 at `2f73735e`, the first CI run whose Windows job reached
+`check-local-storage.py` (D2058). Its `StorageProcessTests.setUpClass` raises
+`Native Windows storage ACL implementation remains unavailable` on any non-POSIX system, so
+`check:native`, and with it the Windows desktop job, fails on Windows until that implementation
+exists. This is a deliberate refusal, not a regression: the Windows storage work is desktop scope,
+which the website track defers. Making the job pass needs either that implementation or a developer
+decision on how CI treats a refused platform; skipping the cases would weaken the check, so neither
+is done here. Preserve `.local/ci/140694038270.log`.
+
+Developer decision, 2026-11-27: leave the Windows desktop job red until the Windows storage
+implementation exists. Do not mark it expected-fail or skip the cases; a red Windows job on this
+branch is not evidence against other work.
+
+Found 2026-11-29: the refusal's message is out of date. The Windows storage prerequisite
+(`docs/plans/migration/evidence/03.3-windows-storage.md`) already implements the Windows storage
+ACLs and passes its cases on Windows Server 2022 through `check:windows-storage`. What has no
+Windows form is `check-local-storage.py` itself, which `check:native` runs on every platform. The
+developer asked on 2026-11-29 to include Windows in the CI fix.
+
+Change, 2026-11-29: on Windows, `check-local-storage.py` now runs `check-windows-storage.py` and
+`check-windows-installation.py`, the 03.3 cases on actual Win32 handles, instead of refusing. Both
+run, and the check fails if either fails. On POSIX the 10 Unix cases run unchanged, and any other
+platform fails. The Windows scripts cover ACLs, process exclusion, crash and error release,
+concurrent creation and installation records. The three Unix socket namespace cases have no Windows
+form, because the Windows PostgreSQL server listens on `127.0.0.1` with `unix_socket_directories=`
+empty. `check-local-storage-controls.py`, added to `check:native`, caught each of five planted
+routing defects. Whether those cases pass on the CI Windows runner, and what `check:native` meets
+after them, is not yet measured.
+
+Measured 2026-12-30. At `8b75c9ab` the Windows job reaches its 35-minute limit in both CI runs, inside
+`verify:native`. At `2f73735e`, where the storage check stopped at once, that whole step took 9 minutes, so
+more than 20 minutes went to the storage check or something after it. The logs do not name the running case.
+Each fixture call starts a PowerShell process that searches every module directory on the runner. The
+fixtures now search only PowerShell's own modules. In a separate `windows-2025` job with that one change, all
+14 storage cases pass in 59 seconds and the installation check passes in 36 seconds. No case, assertion or
+limit changed.
+
+That job also ran every later script in `check:native`. All pass except two, which had never been reached on
+Windows. `check-native-test-results-controls.py` read UTF-8 sources in the Windows default encoding, and
+`check-windows-supervisor-controls.py` expected `\n` from a child whose text stream writes `\r\n`. The first
+now names UTF-8, and the second child writes its bytes directly. The encoding failure is reproduced on macOS
+with that default and passes after the change. Preserve
+`.local/ci-windows-fixture/job.log`.
+
+Resolved 2026-12-30. At `0e152295` the complete `check:native` and the Windows desktop job pass in both CI
+runs, in 12 and 11 minutes. The storage cases take 66 and 63 seconds. One resource case is skipped there
+because it covers Unix permissions; its Windows counterpart runs.
+
+## D2086: Budget recovery case destroys its database while the page still reads
+
+Found 2026-12-30 in CI at `8b75c9ab`: `budget-backup.spec.ts`, both deleted-budget cases in both engines of
+one run, report `docker exec failed` among the synthetic server's failures. The case removed the source
+database while the original page was open, so a background read could still reach it.
+
+Resolved 2026-12-30. The case closes the original browser first, and the fixture lets reads already
+received finish before it removes the database. The recovery assertions are unchanged.
+The Spanish cases failed 9 of 24 local WebKit runs before the change and 0 of 24 after it.
+
+## D2085: Budget row cases match the sharing button as well as the name
+
+Found 2026-12-30 in CI at `8b75c9ab`: four `budget-forms.spec.ts` cases look for the only button in a budget
+row. The sharing button appears there once the budget's details arrive, so a slower page has two. D2060 is
+the same fault on another page.
+
+Resolved 2026-12-30. The five places in `budget-forms.spec.ts` and `budget-disposal.spec.ts` name the button.
+
+## D2084: Lost-reply cases race background sync or count requests too early
+
+Found 2026-12-30 in the first complete CI browser runs, at `8b75c9ab`. Three causes, each reproduced or
+traced with the browser slowed down; the application behaves as intended in all of them.
+
+- After a reload, a retry notice closes when the retry starts, not when it is answered. Cases that counted
+  requests at that moment saw one of two.
+- Background sync can settle the scripted loss first: the welcome screen learns that Skip was saved, the
+  resolve dialog closes because the item is resolved, History repeats its own failed read, and a scripted
+  failure is spent on a background read.
+- After a move, Planner reads twice and its calendar refuses a press during either read. The case pressed
+  during the second. This explains the calendar case in D2081.
+
+Resolved 2026-12-30. The cases wait for the second request; the shared fixture can withhold the change feed
+where a case is about the person's own retry; the calendar helper starts again only when the calendar was
+locked around the press. On a slowed Chromium and on slowed WebKit the affected cases pass. No deadline
+changed and each retry must still send the identical request.
+
+## D2076: Archive maintenance case sometimes finds a visible toast
+
+Found 2026-12-30. `archive-maintenance.spec.ts`, "preserves another tab's active archive then reclaims it
+after its Worker terminates", finds one visible toast where it expects none. It fails 6 of 16 in Chromium
+on unchanged `dd615b9f` and uses no database. The toast was not identified. Preserve
+`.local/test-database-sessions/am.txt`.
+
+Failed once more in CI on 2026-12-30 at `8b75c9ab`. Resolved the same day by the D2073 correction: the
+page showed the false update prompt of a first visit. The unchanged case passes 16 of 16 in Chromium with
+that correction.
+
+## D2083: Budget creation smoke case finds the temporary row beside the saved one
+
+Found 2026-12-30 in CI at `8b75c9ab`, `test:e2e:smoke`, 19 of 20 passing. `mutations.spec.ts`, "create,
+rename and delete round trip", matched two rows for one new budget: the saved row, and the temporary
+"Saving" row at zero opacity.
+
+Resolved 2026-12-30. The grid fades a removed row out, so for a moment both are in the page. The database
+holds one budget. The case now waits for exactly one row before it checks that it is visible. All 20 smoke
+cases pass locally.
+
+## D2073: Browser membership case meets the update prompt as a second status region
+
+Found 2026-11-29 in the split gate's database stage at `ea4e1f75`, `test:e2e`.
+`apps/web/tests/e2e/browser-auth.spec.ts:311` ("browser displays missing group membership separately
+from sign-in errors") fails a strict-mode `getByRole('status')`, which resolves to two elements. One
+of them is the update prompt, "A new version is ready. Save your changes, then reload." The other
+five `browser-auth` failures in the run are D1856. Why an update prompt appears in this suite is not
+known; the web build ran in the same step (`cache bypass`). Not reproduced; no locator or update
+behavior change. Preserve `.local/ci-ea4e1f75/database.log`.
+
+Seen again 2026-12-30 in CI at `8b75c9ab`, with the prompt still on screen after sign-in.
+
+Resolved 2026-12-30. This was an application defect, and the case was right. A browser reports the first
+service worker as waiting for a moment before it activates, and `pwa-session.ts` treated any waiting
+worker as a new version. In the built application the prompt was visible for more than half a second on
+25 of 25 first visits, and sometimes stayed. It now needs a worker waiting behind an active one: 0 of 15
+first visits show it. The component case reports the first worker as waiting, as browsers do, and fails on
+the earlier code. The cases for real updates still pass in both engines.
+
+The Spanish update prompt case in `pwa-runtime.spec.ts` fails in both WebKit CI runs at `8b75c9ab`, where the
+prompt returns after "Later". The false prompt fits: it is already on screen, and dismissing it does not
+cover the real one that follows. With the correction the case passes 4 of 4 on slowed WebKit.
+
+## D1856: Legacy browser Auth regressions fail against the committed Home UI
+
+The current branch and a clean isolated checkout of committed base `57f94b63` each pass five of ten
+unchanged browser-auth cases and fail the identical five. Four failures stop at legacy Home budget
+labels with currency suffixes; the repeated-cursor case finds multiple retry controls because its
+fixture does not supply the newer Home reads. No new join source is present in the baseline
+checkout. Preserve both logs, error contexts, exact failure comparison and clean/offline baseline
+evidence under `.local/instance-admission-ui/`. This predates the mounted join dependency. Leave the
+unrelated legacy fixture migration open; do not alter Home behavior or silently claim a passing
+suite. Add current disposable-SQL coverage for the touched connection, reload and cross-tab sign-out
+path.
+
+CI, 2026-11-29, at `ea4e1f75`: the split gate's database stage reached `test:e2e`, where six of 47
+cases failed. Five have this entry's signature: four wait for Home labels with currency suffixes
+(`Household USD` three times, `After retention USD` once), and `browser-auth.spec.ts:450` finds five
+`Try again` buttons. The sixth is D2073. Preserve `.local/ci-ea4e1f75/database.log`.
+
+Resolved 2026-12-30. The fixture now answers Home's dashboard and notification reads, whose absence
+produced the extra retry controls, and the cases look for the budget by its name, which Home shows without
+the currency. Home behavior is unchanged. All 47 `test:e2e` cases pass locally.
+
+## D2082: Home error and schedule date cases depended on a slow test backend
+
+Found 2026-12-30 while rerunning the files changed for D2060 and D2077 to D2079. Each passed in the
+complete run recorded in D2056, on a busier machine, then failed on every repeat.
+
+- `home.spec.ts`, "Home session refusal retires cached budgets and private summaries", in both engines:
+  the foreground budget refresh reloads Home about 180 ms after the simulated error and clears it
+  before the case can choose "Try again". "Home aggregate error stays distinct from empty data" has the
+  same weakness.
+- `flows.spec.ts`, "schedule date errors identify required ends", in WebKit: the case clicked a day
+  about 50 ms after the calendar began to open. The click scrolled the calendar to the next month and
+  chose January 28 instead of December 31.
+
+Resolved 2026-12-30. The Home cases hold the budget refresh until the retry is chosen, and the schedule
+case waits for the calendar to finish opening. Each passes 4 of 4 in both engines. No deadline or
+assertion was relaxed.
+
+## D2079: Planner keyboard ordering does not return focus to the moved handle
+
+Found 2026-12-29 behind D2056. `planner-move.spec.ts`, "Planner keyboard ordering restores focus and the
+form lists unfiltered peers", fails in English and Spanish in both engines: the order handle of row
+`00000000-0000-4000-8000-000000000062:1` is not focused. It also fails with the original database helper
+and a 25-second expectation, so speed is not involved. Whether the application or the case is wrong
+is not established.
+
+Resolved 2026-12-30. This was an application defect. After a keyboard move the planner returned focus
+to the handle once, then the read that follows every committed change disabled the handle for about
+75 ms. Browsers drop focus from a disabled button, and nothing returned it, so a keyboard user lost
+their place after every move. `PlannerGrid.tsx` now returns focus when the handle is enabled again, unless
+the user has moved to another control. Flow ordering does not disable its handles during a refresh.
+Behind it, the case looked for Search in the header at 393 pixels, where the header moves Search into
+the main menu since the notification bell arrived. The case now opens the menu.
+
+## D2078: Browser cases expect Privacy and the last Home card to be unavailable
+
+Found 2026-12-29 behind D2056, in both engines and both languages. `device-settings.spec.ts`, "scoped
+device reset confirms offline", expects the unavailable message in `#privacy`, which no longer shows it.
+`home.spec.ts`, "Home retains seven cards", expects the seventh card's arrow to be disabled and it is
+enabled. The cases appear to predate those features. Confirm the intended behavior before changing
+either assertion.
+
+Resolved 2026-12-30. Both cases predate the features. `9c7d571c` replaced the unavailable Privacy card
+with invitation blocking, and `244b3421` connected the Notifications card to the inbox. The cases now
+expect the blocking help and its empty state, and an enabled Notifications card with its empty state
+and a count of 0. The other five Home cards are still checked as unavailable.
+
+## D2077: Calendar month browsing case fails in late December
+
+Found 2026-12-29. `flows.spec.ts`, "calendar month browsing cancels without changing the draft and day
+selection closes only the calendar", fails in both engines, with either database helper: the month
+control still reads `December`. It passed in CI on 2026-11-29. A dependence on the current date is
+suspected and not established.
+
+Resolved 2026-12-30. The month wheel lists January to December and stops at December, so the case could
+not move to a later month during December. The date is the cause and the application is correct. The case
+now fixes the page clock to 2026-11-07, as the planner cases do.
+
+## D2060: Accounts return case's budget locator matches two buttons
+
+First seen 2026-11-25 in the stopped browser stage recorded in D2056, in both engines; split out
+2026-11-26 after the attribution runs. `accounts.spec.ts:413` ("leaving an opening route
+drains its reads and never renders the old budget on return") fails at line 433 in all four runs:
+untouched `main` at `59249190` and `feature/phase-07-groups` at `0ac96f38`, each under `TZ=UTC` and
+local time, Chromium only, at load averages of 6 to 12. Every run reports the same strict-mode
+violation: `getByRole('button', { name: 'Synthetic original', exact: true })` resolves to the
+budgets grid's name cell (`aria-pressed="true"`) and a second button inside a list item. The
+first element meets the assertion's expectation, so the locator is probably what is ambiguous; that
+is unconfirmed until the second button is identified. It fails identically on both trees, in both
+time zones and at every load seen, so load and date are not involved. Which change added the
+second button was not traced. Preserve `.local/d2056-attribution/*/results/accounts-*`. Scope the
+locator to the budgets grid only after confirming the list item is the intended second rendering,
+and keep the assertion on `aria-pressed`.
+
+2026-12-30: still fails in both engines with the faster database helper (D2056).
+`categories.spec.ts`, "leaving a slow category opening drains its reads before returning", fails in both
+engines with the same two-button violation on the same locator.
+
+Resolved 2026-12-30. The second button is Home's own link to the same budget. Home stays visible for
+about 300 ms while the pages transition, in both engines, so the application is correct. Both cases now
+look for the budget inside the budgets grid and keep the `aria-pressed` assertion. They also wait for
+the previous page's header to leave before choosing "Go to home", which WebKit could match twice.
+
+## D2061: Data adapter PostgreSQL case exceeds its 60-second deadline on the base commit
+
+Found 2026-11-26 in the release ledger slice's database suite. `data-adapter.database.test.ts`,
+case "runs every shared data method against actual committed SQL and independent financial
+readback", ends with `Test timed out in 60000ms` (file times 63 to 64 seconds) in four runs: twice in
+the full `check:database` suite at load averages of about 25, once alone on the slice's working tree
+at about 9, and once alone on `2414cedb` with the slice's changes stashed (its migrations without
+`0203`) at about 8. It fails on the base commit, so the release ledger is not needed to cause it.
+When it last passed, and how long it takes on a quiet machine, was not measured. Preserve
+`.local/release-ledger/suites/database.log`, `targeted/data-adapter.log` and
+`baseline/data-adapter-head.log`. Do not raise the deadline or split the case; measure where its
+time goes first.
+
+CI, 2026-11-29, at `ea4e1f75`: the same case ends with `Test timed out in 60000ms` in the split
+gate's database stage, the first CI run to reach `check:database` since D2066. It is one of two
+failing files of 205; the step took 6,623 s. Preserve `.local/ci-ea4e1f75/database.log`.
+
+Traced 2026-12-29: every `DisposableDatabase.sql` call started two Docker client processes, an ownership
+inspection and a `docker exec` of `psql`, about 350 ms per statement on this machine when idle. The
+case runs enough statements for that alone to pass 60 seconds. On the unchanged tree at `dd615b9f` the
+case timed out at 60 seconds again.
+
+Resolved 2026-12-30: the helper keeps one shell open in the container for each concurrent caller. Each
+statement still runs in its own `psql` process and connection, so no session state carries over.
+Ownership is inspected when a shell opens and before every reset and removal. In the complete database
+suite the case passes in 24.9 s beside five browser workers. The deadline and the case are unchanged.
+Evidence and the suite totals are in D2056. Preserve `.local/test-database-sessions/`.
+
+## D2074: Upgrade lease case asserts the order in which two client processes report back
+
+Found 2026-11-29 in the split gate's database stage at `ea4e1f75`, `check:database`.
+`scripts/tests/provisioning-upgrade-lease.database.test.ts`, case "lets exactly one of two concurrent
+holders win, and holds a takeover behind a step that passed the fence", received
+`['takeover', 'step']` where it expects `['step', 'takeover']`. Every database-side assertion before
+it held, including the takeover's waiting lock while the step ran and the takeover's epoch. The
+order array is filled when each `database.sql` call resolves, that is when its client process
+exits and Node observes it, not when its transaction commits. Once the step commits, the takeover's
+process can finish and be observed first. The suspected cause is that the case measures the order in
+which processes report back, not lease behavior. That is a reading of the code and has not been
+reproduced. No assertion change until a run shows the commit order and the observed order
+disagreeing. Preserve `.local/ci-ea4e1f75/database.log`.
+
+Reproduced 2026-11-29 on this machine at a load average of about 21: the unchanged case failed its
+first run with the same `['takeover', 'step']`. A temporary copy of the case then recorded, for each
+run, the order Node observed and the order the database recorded: the step's `clock_timestamp()`
+as its last statement, and the takeover's `acquired_at`, which acquire reads only after it holds
+the lease row. In 21 runs Node saw the takeover first 6 times, while the database put the step first
+in all 21, with the takeover's term starting 0.9 to 2.5 ms after the step's last statement. The two
+calls resolved 0 to 5 ms apart. The lease behaves as the case intends, and the failing assertion
+measured process exit order.
+
+Resolved 2026-11-29: the case now takes the order from the database. The step reports its
+`clock_timestamp()` before it commits, and the case asserts that the takeover's `acquired_at` is
+later. The earlier assertions are unchanged, including that neither call resolves while the
+takeover's lock waits. A planted defect that reports the step's time one second late fails at the
+new assertion with `'f'`. The fixed case then passed 10 of 10 runs and the whole file 5 of 5
+cases, under `TZ=UTC` at the same load. One run of the temporary copy also exceeded the case's 30-second limit
+under that load; that deadline is unchanged and not part of this fix. Preserve `.local/d2074/`.
+
+## D2069: Linux WebKit rejects X25519 keys that start with a zero byte, so portable encryption fails about once in 256
+
+Found 2026-11-29 while tracing D2067 in Linux WebKit 27.2 (Playwright 1.64.1, WebKit build 2370) in
+the pinned container. `encryptPortableBytes` maps every error to `recovery_failed`, so the original
+error was read through a temporary diagnostic added to a local copy of the probe's built worker
+bundle; no tracked file changed, and the copy was restored. In every captured failure the error is
+`DataError: Data provided to an operation does not meet requirements` from
+`crypto.subtle.importKey("pkcs8", …, { name: "X25519" })` in age-encryption 0.3.1's
+`importX25519Key`, called through `scalarMult`. That library's `webCryptoFallback` switches to its
+JavaScript X25519 only on `ReferenceError` or `NotSupportedError`, so the `DataError` propagates.
+
+A standalone page script, independent of the product, measures the browser alone. WebKit rejects 4
+of 2,000 random keys and Chromium none. With the first byte forced to `0x00`, WebKit rejects 300 of
+300; with a non-zero first byte, 0 of 300; a zero last byte makes no difference; clamping a rejected
+key does not help. So Linux WebKit refuses every X25519 private key whose first byte is zero, one key
+in 256. Each age encryption makes a fresh key, so each fails with probability about 1/256: the two large
+cases, whose fixtures need hundreds of encryptions, passed 2 of 10 runs together and the large Worker
+case 1 of 4 alone, while small fixtures almost always pass. Decryption imports the recipient's identity the same way, so an identity whose
+first byte is zero would fail on every attempt in this browser. That follows from the code and is
+not measured. Safari on macOS was not measured here.
+
+Not fixed. The library has a `forceWebCryptoOff` switch in `dist/x25519.js`, but its package exports
+only `dist/index.js`, which does not re-export it. Options are the developer's: a later
+age-encryption release if one handles this (not checked), a reviewed patch to the dependency, a
+retry on encryption only (which cannot cover a fixed identity), and reports to WebKit and to
+age-encryption. Preserve `.local/d2067-webkit/` (`x25519-probe.mjs`, `x25519-zero.mjs`, `diag5/`,
+`diag6/`).
+
+Resolved 2026-11-29 by developer decision: patch the fallback. age-encryption 0.3.1 is the latest
+release, and its repository's newest commit is that release, with the same fallback.
+`patches/age-encryption@0.3.1.patch`, applied through bun's `patchedDependencies`, makes
+`importX25519Key` turn a `DataError` from the PKCS #8 import into `NotSupportedError`. The
+library's existing JavaScript X25519 then handles that key. Every 32-byte string is a valid X25519
+private key, so the refusal is a browser limitation and not bad input. Other errors pass through
+unchanged. `packages/platform/tests/x25519-import-fallback.integration.test.ts` refuses the imports
+WebKit refuses and checks four things:
+
+- recovery with an identity whose first byte is zero;
+- encryption when every private import is refused, decrypted afterward on the WebCrypto path;
+- the same recipient from both paths;
+- that other import errors still surface.
+
+Without the patch, 3 of its 4 cases fail with `DataError`. The existing age tests pass: 90 platform
+cases and 29 core unit cases. In the pinned container, Linux WebKit passes archive delivery 26 of 26
+and archive storage 120 of 120. In 10 repeats, the 261-entry case passed 10 times, where before the
+patch the two large cases passed 2 of 10 runs together. The large recovery Worker case passed 7 of
+10 and failed the other 3 on a separate cleanup check (D2070). Preserve `.local/d2069-fix/`.
+
+## D2063: Date format settings component case exceeds its five-second deadline in CI
+
+Found 2026-11-27 in the first CI local gate run to get past the build (D2058), at `1e3d11a0`.
+`test:component` passes 321 of 322 cases; `date-format-settings.component.test.tsx`, case
+"en preserves card order, commits the selected style and formats its examples", ends with
+`Test timed out in 5000ms`. The run took 797 seconds, 41% of it module imports. The branch changes
+neither the test nor the modules it imports. Not reproduced: browser and component suites run on
+this machine only with the developer's go-ahead, so whether it fails on `main` or under load alone
+was not measured. Preserve `.local/ci/140675151089.log`. No deadline or test change.
+
+At `2f73735e` a different case timed out at the same deadline:
+`group-email-settings.component.test.tsx`, "configures and disables with explicit review in en
+without sending email". A different case each run points at the runner's speed rather than one
+test, but no cause is measured. Preserve `.local/ci/140694024700.log`.
+
+At `b1c00c46` both local gate runs fail two cases each at the same deadline: the date format case
+in both, with `group-email-settings` in one and `group-invitation-email.component.test.tsx`, "requires
+explicit valid email consent and preserves recipient language in en", in the other. Across four
+runs the date format case failed three times, every failure is an `en` case at 5000 ms, and the gate
+has not passed this stage once. Preserve `.local/ci/140712236813.log` and
+`.local/ci/140712248963.log`.
+
+At `c521c89c`, the first head with upgrade slice U2, one run fails four cases and the other one.
+Besides the date format and group email timeouts, three fail on waits rather than the deadline:
+`group-invitation-email` ("closing a prepared form sends nothing and a new explicit form gets a
+fresh request") cannot find the "Send invitation email" dialog, `group-member-reset` ("recovers a
+lost issuance reply through its exact original without another grant") cannot find the new reset
+code text, and `budget-sharing` ("es stages a normalized email and offered role without granting
+membership") finds a dialog that should have closed. This is the first Spanish case. The branch
+changes no web source or test beyond the D1935 build configuration, and U2 changes no application
+code, so these cases run code identical to `main`'s. Wait failures and deadline failures together
+fit a slow runner, but that is not measured. Preserve `.local/ci/140728988532.log` and
+`.local/ci/140728995489.log`.
+
+At `90f064b9`, run locally with the developer's go-ahead on 2026-11-28, the suite passes 322 of 322
+cases in 15.4 seconds at a load average of about 11 on 14 cores. The two CI runs at that head take
+917 and 936 seconds and fail three cases and one. Per file, CI runs the test bodies 3 to 17 times
+slower (median 6.2); the date format `en` case takes 822 ms locally and 5,215 ms in CI. The first case
+of each file pays a one-time warm-up (local median 263 ms against 55 ms for later cases), which is why
+the failures are `en` cases: `en` runs first in all 32 language pairs and is slower in 30 of them, and
+the two date format cases each take 304 to 329 ms when run alone. The slowdown is contention. CI ran
+`test:component` inside one turbo run with every other check on a 4-vCPU runner, and turbo's grouped
+output shows `check:native` (a Rust compile), `check:pwa` and both archive checks still running when
+the suite failed 15 minutes after it started. Fix: `verify` now runs `test:component` in its own turbo
+run before the others, the same on CI and locally; no deadline or test changes. Stays open until a CI
+run at the fix passes this stage. Preserve `.local/d2063/` and `.local/ci-90f064b9/`.
+
+Resolved: at `b3b163fb` the component stage passes 322 of 322 in both CI runs, in 107 and
+124 seconds against about 920 before, running in its own turbo run. Both runs then reach the job's
+time limit later in the gate, which is D2066. Preserve `.local/ci-b3b163fb/`.
+
+## D2064: Windows resource staging permission command exceeds its 30-second limit in CI
+
+Found 2026-11-27 at `4cf90cdc`, the first CI run whose Windows job passed the ownership check
+(D2058). `check:native` runs `check-database-resources.py`; its case
+`test_windows_staging_has_protected_explicit_user_permissions_inherited_by_resources` calls
+`secure_windows_staging`, whose `powershell.exe -NoProfile -NonInteractive -EncodedCommand` call
+(read the directory from stdin, set an explicit protected ACL with `Set-Acl`) raises
+`TimeoutExpired` after 30 seconds. Its stdin is supplied and closed, so it is not waiting for input.
+Whether PowerShell is slow to start on the runner, `Set-Acl` is slow, or the command hangs was not
+measured: no diagnostics survive the timeout, and this machine has no Windows. No `Validate` run on
+record has passed, so this step has no passing CI baseline. Preserve `.local/ci/140683625570.log`.
+No deadline or source change. The case now prints `D2064 timing:` lines to stderr: a bare
+PowerShell start and the security module's first `Get-Acl`, each bounded at 180 seconds for
+diagnosis only, then the staging call's own time under its unchanged 30-second limit, printed even
+when it times out. Locally, against a stand-in `powershell.exe`, all three lines print and the
+timeout still fails the case.
+
+Measured at `2f73735e`: a bare start took 1.5 seconds, the security module's first `Get-Acl` 55.7
+seconds, and the staging call after that 13.4 seconds, which passed. The cold module load is the
+cause. The staging call's bound is now 180 seconds, with the measurement cited at the call, and the
+warm-up probes are removed so the case again pays the cold load as a build does; it still prints the
+staging call's time. Stays open until a CI run shows the cold case passing. Preserve
+`.local/ci/140694038270.log`.
+
+Resolved: with the 180-second bound and no warm-up probe, the cold case passes in both Windows runs
+at `d4e20bb4`, its staging call taking 49.0 and 50.0 seconds, and all 15 resource cases pass.
+Preserve `.local/ci/140702440466.log` and `.local/ci/140702596129.log`.
+
 ## D2053: Owner handoff mutation control starts from an already frozen intent
 
 The first focused handoff/auth-policy unit graph passes 15 cases and fails one because its mutation
@@ -27794,3 +28366,25 @@ Resolved D1834 on 2026-11-15. The corrected private check distinguishes complete
 service URL segments and retains refusal controls for synthetic local-path spellings and quote/code
 boundaries. Application source, tests and public privacy enforcement are unchanged. The original
 controller and failed log remain available; final documentation checks and source binding are rerun.
+
+## D1935: Combined artifact graph cannot load the web documentation plugin from desktop
+
+Found 2026-11-16 when the reset handler verification invokes `check:hygiene-artifacts`. Its desktop
+build dependency fails with `ERR_MODULE_NOT_FOUND` for the portable location
+`apps/web/dependency-documentation.js` imported by the shared Vite configuration. The TypeScript
+source exists and the website build passes. Preserve `.local/instance-member-reset-handler/artifacts.log`.
+No desktop or web plugin source changes in this slice. Revisit the desktop configuration loader and
+module resolution when desktop work resumes; do not claim the combined artifact gate passed.
+Continue the authorized website/PWA track using its existing `check:web-artifacts` gate. The failure
+is recorded without changing unrelated desktop code or lowering checks.
+
+Resolved 2026-11-27. Vite bundles a config file's relative imports but leaves bare specifiers to
+Node. The desktop configuration imports the website's through the workspace package
+`@essential-budget/web/vite`, so Node loaded `apps/web/vite.config.ts` natively with type
+stripping, which does not map a `.js` specifier to its `.ts` source; the website's own build
+bundled the same file and passed. The two relative imports in that chain now name their `.ts`
+files, with a comment at each site, and both apps' TypeScript projects allow `.ts` import paths
+(they already emit nothing). The desktop build, `check:hygiene-artifacts`, both type checks, lint,
+boundaries and the gate, hygiene and cache controls pass, and the website's 59 build files are
+byte-identical with and without the fix. Each of the four changes reverted alone fails the desktop
+build or a type check for its own reason. Evidence: `07.2-d1935-desktop-config.md`.

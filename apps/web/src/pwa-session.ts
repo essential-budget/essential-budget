@@ -107,11 +107,15 @@ export function createPwaSession(input: {
             signal: observation.signal,
           });
         }
-        if (registered.waiting || registered.active?.state === "activated") {
+        // The first worker also waits briefly before it activates. Only a worker waiting
+        // behind an active one is a new version.
+        const update =
+          registered.waiting !== null && registered.active !== null;
+        if (update || registered.active?.state === "activated") {
           clearTimeout(timer);
           publish({
             phase: "ready",
-            update: registered.waiting !== null || reloadNeeded,
+            update: update || reloadNeeded,
             dismissed: false,
           });
         } else if (installing?.state === "redundant") failure();

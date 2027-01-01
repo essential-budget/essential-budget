@@ -676,10 +676,15 @@ for (const language of ["en", "es"] as const) {
       name: labels.groupInvitationEmailHistory,
       exact: true,
     });
-    await history.scrollIntoViewIfNeeded();
-    await expect(
-      history.getByText(labels.groupInvitationEmailAccepted, { exact: true }),
-    ).toBeInViewport();
+    const accepted = history.getByText(labels.groupInvitationEmailAccepted, {
+      exact: true,
+    });
+    // Sections above can still be loading and move this one after a scroll.
+    await expect(async () => {
+      await history.scrollIntoViewIfNeeded();
+      await accepted.scrollIntoViewIfNeeded();
+      await expect(accepted).toBeInViewport({ timeout: 500 });
+    }).toPass({ timeout: 5000 });
     await page.screenshot({
       path: info.outputPath(`email-${language}-recovery.png`),
       fullPage: true,

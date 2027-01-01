@@ -4,7 +4,7 @@ import {
 } from "../src/browser-personal-export-worker.js";
 import { createAdapterScope } from "../src/adapter-scope.js";
 import { createArchiveDeliveryStream } from "../src/archive-delivery-stream.js";
-import { reclaimBrowserArchiveJob } from "../src/browser-archive-job-cleanup.js";
+import { reclaimStoppedJob } from "./reclaim-stopped-job.js";
 import { scanPortableZip } from "../src/portable-zip-read.js";
 import { personalExportResultSchema } from "@essential-budget/core/personal-export";
 import { platformErrorSchema } from "@essential-budget/core/errors";
@@ -266,15 +266,10 @@ export async function executePersonalWorkerProbe(
       locks: navigator.locks,
       indexedDB,
     };
-    for (let n = 0; n < 3; n++) {
-      const state = await reclaimBrowserArchiveJob(
-        environment,
-        runId,
-        new AbortController().signal,
-      );
-      if (state === "complete") break;
-      check(state === "pending", "owned resumable cleanup");
-    }
+    check(
+      (await reclaimStoppedJob(environment, runId)) === "complete",
+      "owned resumable cleanup",
+    );
     await assertExportJobAbsent(runId);
   }
   return {

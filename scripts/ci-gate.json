@@ -1,0 +1,38 @@
+{
+  "buildStage": "build",
+  "coverageJob": "coverage",
+  "summaryJob": "local-gate",
+  "fullGateJob": "full-gate",
+  "stages": {
+    "build": ["node scripts/run-local.mjs build build:image-services"],
+    "component": ["node scripts/run-local.mjs test:component"],
+    "static": [
+      "bun run format:check",
+      "node scripts/run-local.mjs lint lint:styles check:lint type-check check:types check:source check:unused check:hygiene-artifacts check:network",
+      "node scripts/run-local.mjs check:coverage",
+      "bun run report:coverage",
+      "node scripts/run-local.mjs check:controls",
+      "node scripts/run-local.mjs check:hygiene-controls",
+      "node scripts/run-local.mjs check:cache"
+    ],
+    "native": [
+      "node scripts/run-local.mjs check:native",
+      "node scripts/run-local.mjs probe:coverage"
+    ],
+    "archive": [
+      "node scripts/run-local.mjs check:archive-delivery check:archive-storage --concurrency=1 --continue=dependencies-successful"
+    ],
+    "pwa-1": ["node scripts/run-local.mjs check:pwa -- --shard=1/2"],
+    "pwa-2": ["node scripts/run-local.mjs check:pwa -- --shard=2/2"],
+    "database": [
+      "bun run test:integration",
+      "node scripts/run-local.mjs check:database",
+      "bun run test:e2e",
+      "bun run test:e2e:smoke"
+    ]
+  },
+  "reports": {
+    "static": ["typescript-coverage.json"],
+    "native": ["native-coverage.json"]
+  }
+}

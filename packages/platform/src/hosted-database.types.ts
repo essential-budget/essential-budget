@@ -379,6 +379,13 @@ export type Database = {
         row_count: string;
         pending_bytes: string;
       };
+      release_ledger: {
+        ordinal: number;
+        build_id: string;
+        migration_count: number;
+        function_fingerprint: string;
+        recorded_at: string;
+      };
       schema_migrations: {
         id: string;
         ordinal: number;
@@ -395,6 +402,17 @@ export type Database = {
         job_id: string;
         after_id: string | null;
         completed: boolean;
+      };
+      upgrade_function_stage: {
+        epoch: string;
+        stage: DatabaseJson;
+      };
+      upgrade_lease: {
+        singleton: boolean;
+        epoch: string;
+        holder: string | null;
+        acquired_at: string | null;
+        expires_at: string | null;
       };
     };
     Functions: {
@@ -428,6 +446,12 @@ export type Database = {
       fn_account_totals: {
         Args: {
           target_budget_id: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
+      fn_acquire_upgrade_lease: {
+        Args: {
+          p_holder: string | null;
         };
         Returns: DatabaseJson | null;
       };
@@ -1869,12 +1893,26 @@ export type Database = {
         };
         Returns: string | null;
       };
+      fn_release_upgrade_lease: {
+        Args: {
+          p_holder: string | null;
+          p_epoch: string | null;
+        };
+        Returns: DatabaseJson | null;
+      };
       fn_removed_history_payment: {
         Args: {
           target_budget: string | null;
           target_transaction: string | null;
         };
         Returns: boolean | null;
+      };
+      fn_renew_upgrade_lease: {
+        Args: {
+          p_holder: string | null;
+          p_epoch: string | null;
+        };
+        Returns: DatabaseJson | null;
       };
       fn_require_budget_recovery_owner: {
         Args: {
@@ -1901,6 +1939,13 @@ export type Database = {
       };
       fn_require_restore_actor: {
         Args: Record<string, never>;
+        Returns: string | null;
+      };
+      fn_require_upgrade_lease: {
+        Args: {
+          p_holder: string | null;
+          p_epoch: string | null;
+        };
         Returns: string | null;
       };
       fn_resolution_command_input: {

@@ -682,7 +682,7 @@ for (const reload of [false, true]) {
       await expect(notice).toHaveCount(0);
     } else await save(page);
     await expect(form(page)).toHaveCount(0);
-    expect(commands()).toEqual([original, original]);
+    await expect.poll(commands).toEqual([original, original]);
     expect(await state!.query(financial)).toEqual(committed);
     expect(
       await state!.query(
@@ -691,6 +691,44 @@ for (const reload of [false, true]) {
     ).toEqual({ date: "2026-10-10", version: 2, revision: 1, receipts: 1 });
   });
 }
+test("the calendar appears when a slow opening misses both of its readiness checks", async ({
+  page,
+  context,
+}) => {
+  // The date control is blank until it sees itself: once from the browser's visibility
+  // report, which WebKit can drop, and once 100 ms after it is attached.
+  await page.addInitScript(() => {
+    type Box = { width: number; height: number };
+    type Node = { localName?: string; closest(selector: string): unknown };
+    const scope = globalThis as unknown as {
+      IntersectionObserver: new (...input: unknown[]) => {
+        root: Node | null;
+        observe(target: unknown): void;
+      };
+      Element: { prototype: { getBoundingClientRect(this: Node): Box } };
+      DOMRect: new () => Box;
+    };
+    scope.IntersectionObserver = class extends scope.IntersectionObserver {
+      override observe(target: unknown) {
+        if (this.root?.localName !== "ion-datetime") super.observe(target);
+      }
+    };
+    const measure = scope.Element.prototype.getBoundingClientRect;
+    scope.Element.prototype.getBoundingClientRect = function () {
+      return this.localName === "ion-datetime" &&
+        !this.closest("[data-test-presented]")
+        ? new scope.DOMRect()
+        : measure.call(this);
+    };
+  });
+  await setup();
+  await open(page, origins.get(context)!);
+  await changeDate(page, 60, 10);
+  await expect(
+    child(page, 60).locator(".schedule-timing-warning"),
+  ).toContainText(commonEn.scheduleTimingPreserved);
+});
+
 test("writer revocation retires a pending timing read without a mutation", async ({
   page,
   context,

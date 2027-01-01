@@ -223,7 +223,7 @@ describe("bounded plaintext cleanup after verified publication", () => {
   it("allows service housekeeping after original ownership, job and current-pointer changes", async () => {
     const generationId = await ready();
     await sql(
-      `UPDATE public.budget_access SET role='view' WHERE budget_id='${budget}' AND user_id='${id(1)}';UPDATE public.jobs SET lease_expires_at=clock_timestamp()-interval '1 second',cancel_requested_at=clock_timestamp();DELETE FROM public.backup_current;UPDATE public.backup_generations SET state='retired';`,
+      `UPDATE public.budget_access SET role='view' WHERE budget_id='${budget}' AND user_id='${id(1)}';UPDATE public.jobs SET heartbeat_at=clock_timestamp()-interval '2 seconds',lease_expires_at=clock_timestamp()-interval '1 second',cancel_requested_at=clock_timestamp();DELETE FROM public.backup_current;UPDATE public.backup_generations SET state='retired';`,
     );
     const before = await value(`SELECT ${protectedState};`);
     expect(await purge(generationId, 2)).toEqual({

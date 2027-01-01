@@ -3,18 +3,22 @@ import { provisioningOriginTarget } from "@essential-budget/core/hosted-provisio
 import {
   prepareProvisioningFunctionStage,
   mergeProvisioningFunctionStages,
+  provisioningFunctionStageTerm,
 } from "@essential-budget/core/hosted-provisioning-function-stage";
 import {
   provisioningFunctionPublicationMetadata,
   provisioningFunctionPublicationResponse,
 } from "@essential-budget/core/hosted-provisioning-functions";
-import { createProvisioningFunctionStagePolicy } from "./provisioning-function-stage-policy.js";
+import { provisioningFunctionStagePolicyFor } from "./provisioning-function-stage-policy.js";
 import { createProvisioningFunctionStageCoordinator } from "./provisioning-function-stage-coordinator.js";
 import { createProvisioningManagementHttp } from "./provisioning-management-http.js";
 import { provisioningFunctionPublicationRequest } from "./provisioning-function-policy.js";
 import type { ProvisioningFunctionStageStore } from "./provisioning-function-stage-store.js";
 
-/** Publishes one complete original set after a fresh claim, then verifies current metadata. Runtime checks remain separate. */
+/**
+ * Publishes one complete original set after a fresh claim, then verifies current metadata. Runtime
+ * checks remain separate. With a holder it publishes an upgrade term's staged set.
+ */
 export function createProvisioningFunctionPublisher(
   build: { buildId: string; migrations: unknown; functions: unknown },
   configuration: unknown,
@@ -26,14 +30,16 @@ export function createProvisioningFunctionPublisher(
   },
   store: Pick<ProvisioningFunctionStageStore, "recover" | "signal">,
   lifetime: AbortSignal,
+  holder?: unknown,
 ) {
   const owner = AbortSignal.any([lifetime, store.signal]),
-    policy = createProvisioningFunctionStagePolicy(build),
+    policy = provisioningFunctionStagePolicyFor(build, holder),
     coordinator = createProvisioningFunctionStageCoordinator(
       build,
       configuration,
       effects,
       owner,
+      holder,
     ),
     http = createProvisioningManagementHttp(configuration, effects),
     recover = store.recover.bind(store);
@@ -55,7 +61,12 @@ export function createProvisioningFunctionPublisher(
         credential,
         signal,
         async (captured, owned) => {
-          const original = await coordinator.read(target, captured, owned);
+          const original = await coordinator.read(
+            target,
+            captured,
+            owned,
+            provisioningFunctionStageTerm(expected.intent),
+          );
           policy.requireOriginal(original.origin, target, expected);
           if (original.stage === null) throw new DomainError("not_found");
           const remote = mergeProvisioningFunctionStages(

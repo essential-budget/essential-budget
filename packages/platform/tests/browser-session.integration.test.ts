@@ -1097,6 +1097,97 @@ it("refreshes changed prerequisites before concurrently reconciling navigation a
   expect(controller.ready().budgetNavigation).toBe(ready.budgetNavigation);
 });
 
+it("refreshes prerequisites for a settings change committed between the cursor and budget reads", async () => {
+  const baseline = readyBootstrap();
+  if (baseline.state !== "ready")
+    throw new Error("Expected ready synthetic bootstrap");
+  const rows = baseline.budgets.map((budget) => ({
+    ...budget,
+    receiptsFirst: false,
+    shareDetailsVisibleToAll: false,
+    sharingMode: "personal",
+    isAiGenerated: false,
+    themeId: null,
+    iconSetId: null,
+    createdAt: "2026-01-01T00:00:00.000Z",
+    updatedAt: "2026-01-01T00:00:00.000Z",
+  }));
+  let revision = 4;
+  let bootstraps = 0;
+  const cursors: number[] = [];
+  const { controller } = fixture(
+    (url, init) => {
+      const name = new URL(url).pathname.split("/").at(-1) ?? "";
+      if (name === "fn_changes_read") {
+        const { request } = z
+          .object({ request: subscriptionRequestSchema })
+          .parse(
+            JSON.parse(typeof init.body === "string" ? init.body : "null"),
+          );
+        cursors.push(request.afterRevision);
+        const current = revision;
+        // Another device commits after this cursor read and before the budget read.
+        revision = 5;
+        return authResponse(url, {
+          ...request,
+          state: "changes",
+          scopeRevision: current,
+          minimumRetainedRevision: 0,
+          changes:
+            request.afterRevision < current
+              ? [
+                  {
+                    entityKind: "settings",
+                    entityId: sessionUser,
+                    entityVersion: 2,
+                    operation: "invalidate",
+                    scopeRevision: 5,
+                    requestId: null,
+                  },
+                ]
+              : [],
+        });
+      }
+      if (name === "fn_session_bootstrap") bootstraps += 1;
+      return authResponse(
+        url,
+        name === "fn_budgets_read"
+          ? { scopeRevision: revision, budgets: rows }
+          : url.includes("/token?")
+            ? authSession()
+            : { ...baseline, scopeRevision: revision },
+      );
+    },
+    { realtime: { transport: SyntheticSocket } },
+  );
+  controller.select(browserConnection);
+  await signedOut(controller);
+  await controller.signIn(password);
+  await expect.poll(() => controller.getSnapshot().status).toBe("ready");
+  const ready = controller.ready();
+  await expect.poll(() => ready.budgets.getSnapshot().scopeRevision).toBe(5);
+  const before = bootstraps;
+  const socket = SyntheticSocket.sockets[0];
+  if (!socket) throw new Error("Expected synthetic subscription peer");
+  socket.receive({
+    topic: `realtime:eb:v1:personal:${sessionUser}`,
+    event: "broadcast",
+    ref: null,
+    join_ref: null,
+    payload: {
+      event: "reconcile",
+      payload: {
+        protocolVersion: 1,
+        scope: { kind: "personal", id: sessionUser },
+        reason: "queue-overflow",
+      },
+    },
+  });
+  await expect.poll(() => cursors.length).toBeGreaterThan(1);
+  await expect.poll(() => bootstraps).toBe(before + 1);
+  expect(cursors.slice(0, 2)).toEqual([4, 4]);
+});
+
 it("owns concurrent financial entry and clears retained snapshots and reads on sign-out", async () => {
   const budgetId = sessionUser;
   let blocked = false;

@@ -3,6 +3,10 @@ import {
   type BrowserInstanceOwnerRecovery,
 } from "./browser-instance-owner-recovery.js";
 import {
+  createBrowserProvisioningOwnerAccess,
+  type BrowserProvisioningOwnerAccess,
+} from "./browser-provisioning-owner-access.js";
+import {
   createBrowserInstanceAdmission,
   type BrowserInstanceAdmission,
 } from "./browser-instance-admission.js";
@@ -222,6 +226,7 @@ export function createBrowserSession(
   let instanceAdmission: BrowserInstanceAdmission | undefined;
   let memberResetRedemption: BrowserInstanceMemberResetRedemption | undefined;
   let ownerRecovery: BrowserInstanceOwnerRecovery | undefined;
+  let provisioningOwnerAccess: BrowserProvisioningOwnerAccess | undefined;
   let budgetSharing: BudgetSharingSession | undefined;
   let budgetNavigation: BudgetNavigationSession | undefined;
   let timezone: TimezoneSession | undefined;
@@ -308,6 +313,7 @@ export function createBrowserSession(
     scope.clear();
   }
   function clearSelection() {
+    provisioningOwnerAccess = undefined;
     retireOwnerRecovery();
     retireMemberResetRedemption();
     retireAdmission();
@@ -847,6 +853,11 @@ export function createBrowserSession(
             archive = budgetArchive,
             delivery = effects.archiveDelivery,
             storage = effects.mutationStorage,
+            slotOwner = {
+              connectionId: captured.connectionId,
+              generation: captured.generation,
+              mode: captured.mode,
+            },
             preferences = hostedPreferenceScope(
               connection.projectReference,
               captured,
@@ -866,6 +877,10 @@ export function createBrowserSession(
                 preferences,
                 budgetId,
               ),
+              slots: {
+                free: (wanted) => scope.hasDataSlots(slotOwner, wanted),
+                released: (signal) => scope.dataSlotReleased(slotOwner, signal),
+              },
               createId: () => crypto.randomUUID(),
             });
             const exporting = createBudgetExportSetup({
@@ -936,11 +951,14 @@ export function createBrowserSession(
                 currentAuth.credentials(signal),
             },
           });
+          // Budget reads can pass a change that the cursor has not reported yet, so
+          // the next cursor read starts from the last one, never from the budgets.
+          let cursorRevision = snapshot.bootstrap.scopeRevision;
           convergence = createCollectionConvergence({
             context: snapshot.context,
             lifetime,
             scope: { kind: "personal", id: snapshot.context.userId },
-            revision: snapshot.bootstrap.scopeRevision,
+            revision: cursorRevision,
             subscriptions,
             refresh: async (signal) => {
               const revision = await readBatches.run(async () => {
@@ -948,7 +966,7 @@ export function createBrowserSession(
                   snapshot.context,
                   {
                     scope: { kind: "personal", id: snapshot.context.userId },
-                    afterRevision: collection.getSnapshot().scopeRevision,
+                    afterRevision: cursorRevision,
                   },
                   { signal },
                 );
@@ -1002,7 +1020,10 @@ export function createBrowserSession(
                     ? [navigation.refresh()]
                     : []),
                 ]);
-                return collection.getSnapshot().scopeRevision;
+                // A shared read can also be older than the cursor; advance only to both.
+                const applied = collection.getSnapshot().scopeRevision;
+                cursorRevision = Math.min(cursor.scopeRevision, applied);
+                return applied;
               }, signal);
               if (closed || bootstrap !== currentBootstrap)
                 throw platformError("cancelled");
@@ -1028,7 +1049,7 @@ export function createBrowserSession(
                 (result) => result.status === "rejected",
               );
               if (failure?.status === "rejected") throw failure.reason;
-              return revision;
+              return cursorRevision;
             },
             invalidated: (error) => {
               if (bootstrap !== currentBootstrap || closed) return;
@@ -1251,6 +1272,39 @@ export function createBrowserSession(
       update();
       void currentBootstrap.ensure().catch(() => {});
     };
+    provisioningOwnerAccess = createBrowserProvisioningOwnerAccess({
+      connection,
+      auth: currentAuth,
+      renew() {
+        // This closure outlives its selection; it must never clear a later one.
+        const selected = () =>
+          !closed &&
+          !signingOut &&
+          auth === currentAuth &&
+          selection === connection;
+        if (!selected()) throw platformError("cancelled");
+        // Without an Auth session there is nothing to retire or start, and nothing is
+        // published. The refusal says why: only a signed-out client means "sign in".
+        const current = currentAuth.getSnapshot();
+        if (current.status === "error") throw current.error;
+        if (current.status !== "authenticated")
+          throw platformError(
+            current.status === "signed-out" ? "unauthenticated" : "retry_later",
+          );
+        // A repeated SIGNED_IN keeps its earlier generation, so retire it here
+        // and let the current Auth session start a new scope and bootstrap owner.
+        clearData();
+        changed();
+        const owned = bootstrap;
+        // A listener may have replaced the selection while the new state published.
+        if (!selected()) throw platformError("cancelled");
+        // `changed` starts a generation for every authenticated session, so this is not
+        // expected; if it ever happens nothing is known, which is a retry and not a sign-in.
+        if (!owned) throw platformError("retry_later");
+        // Its own read: the owner refuses once this generation is replaced or retired.
+        return owned;
+      },
+    });
     unsubscribeAuth = currentAuth.subscribe(changed);
     changed();
   }
@@ -1325,6 +1379,34 @@ export function createBrowserSession(
       await activeAuth().signIn(input);
     },
     signOut,
+    /** The sign-out still waiting for its reply; owners are refused until it settles. */
+    signOutInProgress: () => signingOut,
+    /**
+     * Ordinary owner sign-in for a public provisioning handoff, verified by a bootstrap
+     * generation started after that sign-in. See `browser-provisioning-owner-access.ts`.
+     */
+    async signInProvisionedOwner(
+      handoff: unknown,
+      password: unknown,
+      options: { signal?: AbortSignal } = {},
+    ) {
+      activeAuth();
+      if (!provisioningOwnerAccess) throw platformError("retry_later");
+      return provisioningOwnerAccess.signIn(handoff, password, options);
+    },
+    /**
+     * Guided recovery after a reload or a return to setup: repeats the owner verification
+     * from the Auth session already present, through a new bootstrap generation. It never
+     * reads a stored outcome. `unauthenticated` means the owner must sign in.
+     */
+    async verifyProvisionedOwner(
+      handoff: unknown,
+      options: { signal?: AbortSignal } = {},
+    ) {
+      activeAuth();
+      if (!provisioningOwnerAccess) throw platformError("retry_later");
+      return provisioningOwnerAccess.verify(handoff, options);
+    },
     ownerRecovery() {
       activeAuth();
       if (!ownerRecovery) throw platformError("retry_later");

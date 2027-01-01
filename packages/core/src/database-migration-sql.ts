@@ -17,6 +17,16 @@ DO $guard$ BEGIN
 END $guard$;
 `;
 
+/**
+ * The application tables whose rows block an unbacked migration. The migration guard and the
+ * read-only setup diagnosis both select from this one text, so they check the same tables.
+ * Seeded currencies and extension-owned tables are not application data.
+ */
+export const applicationDataTables = `SELECT n.nspname, c.relname FROM pg_catalog.pg_class c
+        JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
+        WHERE n.nspname = 'public' AND c.relkind IN ('r', 'p') AND c.relname <> 'currencies'
+        AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_depend d WHERE d.objid = c.oid AND d.classid = 'pg_class'::regclass AND d.deptype = 'e')`;
+
 export function verifyMigration(
   migration: Migration,
   sql: string,
@@ -52,10 +62,7 @@ export function migrationStatements(
       ) THEN RAISE EXCEPTION 'EB_MIGRATION_CHECKSUM_MISMATCH'; END IF;
     ELSE
       FOR application_table IN
-        SELECT n.nspname, c.relname FROM pg_catalog.pg_class c
-        JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
-        WHERE n.nspname = 'public' AND c.relkind IN ('r', 'p') AND c.relname <> 'currencies'
-        AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_depend d WHERE d.objid = c.oid AND d.classid = 'pg_class'::regclass AND d.deptype = 'e')
+        ${applicationDataTables}
       LOOP
         EXECUTE format('SELECT EXISTS (SELECT 1 FROM %I.%I)', application_table.nspname, application_table.relname) INTO has_data;
         IF has_data THEN RAISE EXCEPTION 'EB_MIGRATION_BACKUP_REQUIRED'; END IF;

@@ -660,14 +660,28 @@ describe("guided instance email configuration transactions", () => {
             run: "SELECT pg_temp.remove_session()",
           },
         ]);
-        expect(results[1]).toBe("removed");
+        // Both take the identity lock. Under REPEATABLE READ whichever takes it second is refused,
+        // and that can be the removal; then the session must remain.
         expect(
           isolation === "READ COMMITTED"
-            ? ["committed", "denied"]
-            : ["committed", "stale-snapshot"],
-        ).toContain(results[0]);
-        expect(await isolated.sql("SELECT count(*) FROM vault.secrets")).toBe(
-          results[0] === "committed" ? "1" : "0",
+            ? [
+                ["committed", "removed"],
+                ["denied", "removed"],
+              ]
+            : [
+                ["committed", "stale-snapshot"],
+                ["stale-snapshot", "removed"],
+              ],
+        ).toContainEqual(results);
+        expect(
+          await isolated.sql(
+            `SELECT jsonb_build_array((SELECT count(*) FROM vault.secrets),(SELECT count(*) FROM auth.sessions WHERE id='${id(101)}'))`,
+          ),
+        ).toBe(
+          JSON.stringify([
+            results[0] === "committed" ? 1 : 0,
+            results[1] === "removed" ? 0 : 1,
+          ]).replace(",", ", "),
         );
       } finally {
         await isolated.dispose();

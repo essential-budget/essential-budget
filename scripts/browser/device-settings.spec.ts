@@ -137,7 +137,10 @@ for (const language of ["en", "es"] as const) {
     for (const id of ["notifications", "connected-banks", "support"])
       await expect(page.locator(`#${id}`).getByRole("button")).toBeDisabled();
     await expect(page.locator("#privacy")).toContainText(
-      f.settings.privacyUnavailable,
+      f.labels.sharingBlockHelp,
+    );
+    await expect(page.locator("#privacy")).toContainText(
+      f.labels.sharingBlocksEmpty,
     );
     await expect(page.locator("#privacy").getByRole("button")).toHaveCount(0);
     await expect(page.locator("#community-prices")).toHaveCount(0);

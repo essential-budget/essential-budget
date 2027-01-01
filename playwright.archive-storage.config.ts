@@ -9,6 +9,7 @@ export default defineConfig({
   outputDir: ".local/archive-storage-browser-results",
   use: {
     headless: true,
+    trace: "retain-on-failure",
     baseURL: "http://127.0.0.1:18477",
     serviceWorkers: "block",
   },

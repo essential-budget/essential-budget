@@ -385,6 +385,27 @@
         "instance_email_settings",
         "instance_email_configuration_receipts"
       ]
+    },
+    {
+      "family": "release-ledger",
+      "schema": "eb_private",
+      "scopeRule": "instance-administration",
+      "test": "scripts/tests/provisioning-release-ledger.database.test.ts",
+      "tables": ["release_ledger"]
+    },
+    {
+      "family": "upgrade-lease",
+      "schema": "eb_private",
+      "scopeRule": "instance-administration",
+      "test": "scripts/tests/provisioning-upgrade-lease.database.test.ts",
+      "tables": ["upgrade_lease"]
+    },
+    {
+      "family": "upgrade-function-stage",
+      "schema": "eb_private",
+      "scopeRule": "instance-administration",
+      "test": "scripts/tests/provisioning-upgrade-function-stage.database.test.ts",
+      "tables": ["upgrade_function_stage"]
     }
   ],
   "functions": [
@@ -2451,6 +2472,41 @@
     {
       "name": "eb_private.fn_instance_email_text_valid",
       "test": "scripts/tests/instance-email-configuration.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_release_ledger_guard",
+      "test": "scripts/tests/provisioning-release-ledger.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_upgrade_lease_guard",
+      "test": "scripts/tests/provisioning-upgrade-lease.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_acquire_upgrade_lease",
+      "test": "scripts/tests/provisioning-upgrade-lease.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_renew_upgrade_lease",
+      "test": "scripts/tests/provisioning-upgrade-lease.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_release_upgrade_lease",
+      "test": "scripts/tests/provisioning-upgrade-lease.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_require_upgrade_lease",
+      "test": "scripts/tests/provisioning-upgrade-lease.database.test.ts",
+      "hostedExecute": []
+    },
+    {
+      "name": "eb_private.fn_upgrade_function_stage_guard",
+      "test": "scripts/tests/provisioning-upgrade-function-stage.database.test.ts",
       "hostedExecute": []
     }
   ]

@@ -1,5 +1,456 @@
 # Open defects
 
+## D2096: A dragged column once landed one place short
+
+Found 2027-01-01 from `budget-grid.spec.ts`, "native column widths, header dragging and settings ordering
+survive reload", in Chromium CI at `78bb5a31`, push run. Budget ended before Sharing instead of after it. The
+pull-request run passed the same case.
+
+Not explained, and not reproduced. The grid moves the column to the last place about 160 pixels before the
+drop, so the last several mouse moves would all have to be missed. Redrawing the grid at each of the 17
+points of a drag never left it short, and neither did 23 drags right after a reload at four and ten times
+slower CPU. No code or test changed. CI now keeps the recording of a failed browser case; read it if this
+returns. Preserve `.local/ci-78bb5a31/`.
+
+## D2095: The dialog for deleting the last account once stayed open
+
+Found 2027-01-01 from `account-deletion.spec.ts`, "deleting the last account returns to the usable empty
+account screen", in WebKit CI at `78bb5a31`, push run. Five seconds after the click on Delete account, the
+dialog was still open. The pull-request run passed the same case.
+
+Not explained, and not reproduced. In six local WebKit deletions the dialog closed in 0.2 to 0.8 seconds.
+In the two with mouse events recorded, the click landed on the button after the opening animation ended. The
+CI log does not show whether the request was sent, so a lost click, a slow reply and a refused request all
+remain possible. No code or test changed. CI now keeps the recording of a failed browser case; read it if
+this returns. Preserve `.local/ci-78bb5a31/`.
+
+## D2093: A background refresh stops "Mark all read" and nothing is marked
+
+Found 2026-12-31 from `notifications.spec.ts`, the 205-item capture, in Chromium CI at `d6e33b3e`. "Mark all
+read" first loads every page. A background refresh during that load cancels it: the person sees "The request
+was canceled." and every notification stays unread. At eight times slower CPU it happened in one of three
+runs, because startup syncs the personal scope twice and the second sync landed during the load. With more
+than 100 notifications, any arriving personal change could do the same.
+
+This is the tested design: `notification-actions.component.test.tsx` requires the interruption to be reported
+and never replayed, so a later arrival is not marked by accident. Not changed. Continuing after the refresh,
+limited to notifications that existed at the click, is a product decision. "Load more" is canceled the same
+way by reading; not measured.
+
+The browser case now withholds background sync, because it is about the capture. It passes 3 of 3 at eight
+times slower CPU. Preserve `.local/ci-d6e33b3e/`.
+
+## D2081: WebKit cases fail intermittently in the complete local browser run
+
+Found 2026-12-30 in the complete WebKit run recorded in D2056, with five workers beside the database
+suite. Ten cases that passed in CI at `ea4e1f75` failed once, besides D2077. In four repeats all but
+two passed every time. The exceptions:
+
+- `planner-move.spec.ts`, "calendar same-day and empty-day drops submit once and keep controlled order",
+  sometimes never marks the target day as a drop target: 2 of 16 fail when run alone. The original
+  database helper fails earlier on this machine, so it gives no comparison.
+- `reports-category.spec.ts`, "resolution Add stages one editor", sometimes waits for a Confirm Delete
+  button that never appears: 2 of 8 fail with the new helper and 1 of 8 with the original.
+
+`planner.spec.ts`, "Planner mode retry reveals the selected event in its payment month", failed in CI and
+once here, then passed 4 of 4. In Chromium, `planner-move.spec.ts`, "dropping across a week
+heading", failed once and then passed 4 of 4. No cause is established. Preserve
+`.local/test-database-sessions/tri-*.json`.
+
+2026-12-30: the calendar drop case is explained and corrected in D2084. In CI at `8b75c9ab`, WebKit fails
+`reports-sankey.spec.ts`, "Sankey payment, Paid status and deletion", waiting for the same Confirm Delete
+button. Three more WebKit cases fail there once, without a cause: `planner-move.spec.ts`, "replaying an older
+successful calendar move", stays on November; `instance-member-reset-controls.spec.ts`, "native validation,
+keyboard focus and project binding", does not show the earlier attempts; and `personal-export.spec.ts`,
+English recovery, does not finish verification in 45 seconds. On slowed WebKit here the first passes 5 of 5,
+the second 4 of 4, and the two Confirm Delete cases 2 of 2 each. The export case was not repeated. Preserve
+`.local/ci-8b75c9ab/`.
+
+The Sankey case fails in both WebKit CI runs that day. It deletes one item right after resolving another.
+After the resolve, Reports refreshes twice and disables Delete during each refresh, with 50 to 330 ms
+between them, so a click can be lost there as in D2084. That is a candidate, not a cause: 21 slowed local
+runs all pass. In the second run `personal-export.spec.ts`, Spanish unsubmitted, also exceeds 45 seconds, and
+`occurrences.spec.ts`, "staged transactions remove unsaved new work", keeps $2.50 after an edit to $4.00.
+The last one passes in the complete local file in both engines.
+
+2026-12-31, CI at `0e152295`: the $2.50 case is an app defect, corrected in D2088. The blank calendar cases
+are under D1301. The rest are test changes made from reading the code; none of these CI failures was
+reproduced, so CI has to confirm them:
+
+- Confirm Delete (Sankey, cash flow): the reports cases press Delete again until the dialog opens. The app
+  still drops a person's press during those short refreshes. That is not corrected.
+- `flow-order.spec.ts`: the drag starts again only when the handle was disabled around the press.
+- `budget-grid.spec.ts`: the header drag waits until two position readings agree.
+- `flow-deletion.spec.ts`, uncertain deletion: background sync is withheld, so only the retry can settle it.
+- `instance-invitations.spec.ts`: the case scrolls again if loading sections move the message.
+- `personal-export.spec.ts`: the recovery and unsubmitted cases derive encryption keys several times. They
+  take 17 to 27 seconds here and pass 45 in CI. Export and restore are now separate cases, with the same
+  assertions and limit; the second restores the file the first saved. The longest takes 27 seconds.
+
+In the local run of the affected files, two WebKit `occurrences.spec.ts` cases did not show the first planner
+row within five seconds, with six browser runs sharing the machine. Both pass 3 of 3 alone. See D2080.
+Preserve `.local/ci-0e152295/`.
+
+CI at `6606f565`, both runs: every case corrected above passes, except that the header drag case fails once at
+a later step (D2089). The Spanish event edit case is D2090. Without a cause, once each:
+`onboarding.spec.ts`, remote welcome completion; `invitation-recipient.spec.ts`, English accept and decline;
+`budget-sharing.spec.ts`, lost cancellation; `archive-storage.spec.ts`, `personal-worker-many` (45 seconds);
+`archive-delivery.spec.ts`, "selected-file recovery Worker large"; and the database case "orders session
+removal against configuration under REPEATABLE READ". Preserve `.local/ci-6606f565/`.
+
+In a local run of the 16 files that use the corrected grids and dialogs, 628 of 638 cases pass on a heavily
+loaded machine. Eight of the ten failures wait for a page's first rows. The others are `flow-order.spec.ts`,
+concurrent refresh, whose second drag landed one row late, and `budget-forms.spec.ts`, lost conflict retry,
+whose preview kept the old name. All ten pass when repeated with less load, those two 6 of 6. No cause is
+established for either.
+
+CI at `d6e33b3e`: the push run passes every stage. The pull-request run fails five cases. Four are D2072,
+D2091, D2092 and D2093. The fifth is `archive-storage.spec.ts`, `budget-worker-many`, in WebKit: it reaches 45
+seconds, as `personal-worker-many` did at `6606f565`. Both take about 3.5 seconds here and pass 15 of 15,
+so it stops rather than runs slowly. CI keeps no trace of a failed browser case, so where it stops is unknown.
+Preserve `.local/ci-d6e33b3e/`.
+
+## D2080: Opening a budget waits for a long chain of sequential reads
+
+Found 2026-12-29 while tracing D2056. With a fixed delay on every request, the planner's first row
+appears after about 3.0 s at 100 ms and 6.5 s at 300 ms, and history after about 3.5 s and 7.1 s. The
+trace shows accounts, categories and flows read twice and four `fn_changes_read` calls in sequence. The
+session's single read queue is the deliberate resolution of D1268, so any change must keep its
+admission bound. This is synthetic delay, not measured hosted latency. Preserve
+`.local/test-database-sessions/t-*.jsonl`.
+
+2026-12-30: with four browser workers and a load average of about 16, one planner opening needed more
+than five seconds to show its first row. Its trace shows the same reads still in progress, not a
+stalled page: the first occurrence read started 5.0 s after the page opened.
+
+## D2075: Two mutation smoke cases after cursor history pruning fail in CI
+
+Found 2026-11-29 in the split gate's database stage at `ea4e1f75`, `test:e2e:smoke`, 18 of 20
+passing. `scripts/browser/mutations.spec.ts:567` ("a pruned cursor requests and applies a complete
+authorized snapshot") expects a cursor in `resync` with reason `history-pruned` and finds none
+(line 596). `mutations.spec.ts:602` ("committed restore refreshes session settings and owned budgets
+after cursor history pruning") expects `html[lang]` to become `es` after the restore and keeps `en`.
+Both cases follow cursor history pruning. This is the first CI run in which the smoke step was
+reached since D2066, so whether they fail on `main` or locally is unknown. Not reproduced; no
+fixture, deadline or assertion change. Preserve `.local/ci-ea4e1f75/database.log`.
+
+Both cases passed in CI on 2026-12-30 at `8b75c9ab`. One run does not show why they failed before.
+
+## D2071: Portable recovery integration case exceeds its five-second deadline in CI
+
+Found 2026-11-29 in the first split-gate run at `7bae92a0`, push run, database stage.
+`packages/platform/tests/portable-recovery.integration.test.ts`, case "preserves projection failure
+over cleanup failure and refuses failed normal closure", ended with `Test timed out in 5000ms` at
+5,246 ms; 253 of 254 platform integration files passed. It passed in the pull-request run's
+integration step at the same commit. Not reproduced or measured; no deadline change. Preserve
+`.local/ci-7bae92a0/database.log`.
+
+## D2068: Invitation email component case fails fast in CI with the runner to itself
+
+Found 2026-11-29 at `18dfbb90`. With `test:component` in its own turbo run, one `local-gate` run
+fails `group-invitation-email.component.test.tsx`, "closing a prepared form sends nothing and a new
+explicit form gets a fresh request", and passes the other 321 (suite 98.7 seconds). The case fails
+after 136 ms, not at a deadline: at line 231, the third `open()`, the synchronous query finds no
+"Send invitation email" dialog right after the click. The page snapshot shows that invitation's
+"Send invitation email" button enabled and every section `aria-busy="false"`. The panel's click
+handler returns early when `waiting` or the `operation.current` ref is set; a ref can be set while
+the page still renders as idle, which would fit, but that is a hypothesis. The same case failed at
+`c521c89c` (D2063), and the six CI component runs since D2063's fix passed. Not reproduced: the file passes 40
+of 40 runs on this machine. Preserve `.local/ci-18dfbb90/` and `.local/d2063-invite/`. No test or
+source change.
+
+## D2067: CI browser suites fail on timeouts when they run together beside the native check
+
+Found 2026-11-29 at `e5a4ba55`, the first head whose CI gate reached the browser stage (after D2066's
+120-minute measuring bound). Both `local-gate` runs fail after about 32 minutes in the main turbo
+run, where `check:archive-delivery`, `check:archive-storage` and `check:pwa` each start one
+Playwright worker at the same moment as `check:native`, on a 4-vCPU runner. `check:archive-delivery`
+fails `selected-file recovery Worker large` at its 60-second test limit (both engines in one run,
+WebKit in the other; 50 and 51 of 52 pass, and its Chromium file took 12.0 minutes), and turbo then
+stops the other two. By then `check:archive-storage` lists four cases in each run, three failed and
+one interrupted by the stop (Chromium `report archive stages encrypted bytes and verifies full
+native readback`, both engines' `personal-export-many`, and one WebKit `writer-*` case), on
+`Fixture worker timeout`, deep equality and `NoModificationAllowedError` in teardown, with 55 and 57
+not run. `check:pwa` lists four Chromium cases in one run, three failed and one interrupted
+(`budget-forms` conflict reads and three `budget-sharing` cases), with 1,264 not run. The WebKit `personal-export-many` timeout is D2057 and the teardown lock matches
+D1194, both seen before only while other browser suites ran. Contention fits the timeouts, as in
+D2063, but is not measured: browser suites run on this machine only with a go-ahead. By developer
+decision `verify` now runs the three suites one at a time, each in its own turbo run after the main
+run, the same locally and in CI; no deadline or test changes. The next CI run shows whether each
+passes alone and how long it takes. Preserve `.local/ci-e5a4ba55/`.
+
+At `dcbcbb6a`, with the suites run one at a time, the main turbo run takes 7.4 and 7.5 minutes
+(about 27 before) and `check:archive-delivery` alone takes 6.1 and 7.3 minutes (24 to 26 before).
+Chromium passes all 26 of its cases in both runs; WebKit on the Linux runner fails 3 and 4. So
+contention does not explain these failures, and several are not timeouts. `saves and independently
+recovers 261 encrypted entries` returns `{ state: "failed", code: "recovery_failed" }` instead of a
+recovered archive of 261 entries; `selected-file recovery Worker large` and `Worker production` wait
+60 seconds for a `download` event that never comes; `browser download cancellation cleans the real
+encrypted archive` gets an offer whose `bytes` is undefined; and `session cancellation during
+browser transfer` times out in one run. Earlier evidence records WebKit passing these cases on
+macOS, which has not been rechecked here; this is the first CI run to reach the suite. `verify`
+stopped there, so `check:archive-storage` and `check:pwa` did not run. By developer decision the
+three suites now run in one turbo run with `--concurrency=1 --continue=dependencies-successful`:
+still one at a time, every suite runs to the end, and the run still fails if any suite fails.
+Preserve `.local/ci-dcbcbb6a/`.
+
+Reproduced 2026-11-29 in Linux WebKit, with the developer's go-ahead, in the official Playwright
+image for the pinned 1.64.1 (`mcr.microsoft.com/playwright:v1.64.1-noble`, arm64 digest
+`sha256:f609973e8fd93f38a5ddfd706a65805294247dae8d81b2541c0afe2787746197`), with 4 CPUs, 7 GB and
+no network. The checkout is mounted with host-built packages. The probe server's one `bun build` is
+replaced by a shim that refuses any other command and requires that build's four outputs, which
+were built on the host by the same command with bun 1.3.13. Differences from CI: arm64 rather than
+x86_64, and Node 26.13.0 rather than 22.22.3 for the runner and server. The WebKit project passes 24
+of 26. The two that fail are the large archive cases, `saves and independently recovers 261
+encrypted entries` and `selected-file recovery Worker large`, and both wait for a `download` event
+that never comes. Rerun alone with a 300-second limit as a diagnostic (the suite's limit is
+unchanged), both still wait the full five minutes, so the large download hangs rather than runs
+slowly. The offer itself returns. The small-archive cases that failed in CI (`Worker production`,
+the cancellation cases) pass here. Why WebKit never starts the large download, and whether the
+service worker or the browser stops it, is not established. Preserve `.local/d2067-webkit/`.
+
+Cause found the same day: D2069. The large export fails before any download is offered. `start()`
+returns `{ state: "failed", code: "recovery_failed" }` after about 1.3 seconds, and the test does not
+check that result: it clicks a `#download` link that never received an `href`, so no navigation or
+download begins and the case waits out its limit. The Playwright trace shows the link without an
+`href` in the large case and with one in the small case. The 261-entry failures that reach recovery
+come from the same cause in the recovery check, which rebuilds the expected archive. The test's
+silent wait on a failed offer is a second, test-side finding: it turns a fast refusal into a timeout.
+
+At `18dfbb90` (job 141280721409), with all three suites run to the end, archive storage took 10
+minutes and failed 5 WebKit cases, each ending in `recovery_failed`; that is the same cause (D2069).
+The job then ended at its time limit (D2066) before the other two suites reported.
+
+## D2066: CI local gate reaches its 25-minute job limit before its later stages run
+
+Found 2026-11-28 at `b3b163fb`, the first head where the component stage passes in CI (D2063). Both
+`local-gate` runs pass `format:check` and the component stage (322 of 322, in 107 and 124 seconds),
+then GitHub cancels the job at `timeout-minutes: 25`, at 06:33 UTC in both, while the main turbo run
+is still going: `check:hygiene-artifacts` had printed and `check:native`, `check:pwa` and the archive
+checks had not. Coverage, integration, PostgreSQL, browser end-to-end and smoke stages never start.
+The limit dates from the workflow's creation and no complete gate has ever run in CI, so the real
+duration is unknown. By developer decision the limit is raised to 120 minutes as a measuring bound;
+the lasting limit is to be set from the measured stage times plus a margin. Preserve
+`.local/ci-b3b163fb/`.
+
+At `18dfbb90` (job 141280721409) the gate reached the browser stage at 08:36 and archive storage
+reported at 08:46. The job was then canceled at the 120-minute limit at 10:19 with no further output.
+Turbo prints a task's output only when it ends, so the log does not name the suite that was running.
+Archive delivery alone took 5.6 and 6.9 minutes at `dcbcbb6a`, so the likely one is the PWA suite,
+whose 1,328 cases run one at a time in two browsers. No complete gate run exists yet, so the lasting
+limit is still unmeasured. Preserve `.local/ci-18dfbb90/`.
+
+Developer decision, 2026-11-29: split the gate into parallel CI jobs with five safeguards. The stages
+in `scripts/ci-gate.json` run one job each through `bun scripts/ci-gate.ts run <stage>`:
+
+- **Every check runs.** `bun scripts/ci-gate.ts check`, now part of `check:source`, fails when the
+  stages and `verify:foundation` differ, when a flag would narrow what a task covers, or when the
+  shards of a split check do not cover it exactly once.
+- **One result.** The `local-gate` job always runs, needs every stage and the coverage job, and fails
+  unless each one succeeded. The same check fails if the workflow lets it be skipped or stops needing a
+  job.
+- **The same build.** The build stage records a digest of every built file (1,403 locally) and
+  shares its turbo cache. Each other stage restores that output and fails unless every file matches
+  before and after it runs.
+- **One coverage report.** The coverage job fails unless both coverage files arrive and nothing else
+  does.
+- **The single command.** A `full-gate` job runs `bun run verify:foundation` on one machine on request
+  (`workflow_dispatch`).
+
+Ten planted defects in the real files were each caught: a dropped step, an added step, a dropped
+shard, a narrowing flag, a skippable summary, a dropped need, a moved stage, a skipped and a missing
+job at run time, and a weakened single-command job. A changed digest, a missing manifest, a planted
+extra built file, a missing report and an extra report also fail. After `apps/web/dist` was deleted,
+the restore step put back all 1,403 files unchanged. The
+policy has 22 unit cases at 100% on all four metrics. Playwright's two shards split the PWA suite by
+browser: 664 Chromium cases and 664 WebKit cases, with none shared and none missing.
+`scripts/run-local.mjs` now places its cache flag before `--`, so arguments after it reach the task.
+Each job's limit is again a measuring bound. Not yet run in CI.
+
+First split run, at `7bae92a0`. Build, component, native and archive passed in both runs, with
+D2070 not appearing. The build restored from the turbo cache in under 2 seconds in each stage, and
+all 1,403 files matched before and after every stage, including `check:cache`'s rebuild. Two faults
+of the split itself were found and fixed:
+
+- **Coverage controls ran out of time.** `check:controls` timed out: `gate-controls.py` ran the full
+  unit coverage suite under a 120-second limit, while that suite alone took 321 seconds in the same
+  job. It had never run in CI, because the single job never reached it. The two coverage controls now
+  have a 900-second limit, set from that measurement with a margin. Locally, all fourteen controls
+  pass.
+- **The PWA jobs had no database image.** The Chromium PWA shard failed 567 of 664 cases in 21
+  minutes, 566 of them with `Disposable database: docker run failed`. Its disposable PostgreSQL uses
+  `--pull=never`, and the PWA jobs did not pull the image. Both PWA jobs now pull it.
+
+In both runs the database stage then ran `check:database` from about 16:22 until its 90-minute limit
+canceled the job at 17:40, without reporting. Turbo prints a task's output when it ends, so its
+progress is unknown. Locally the suite has 5,434 cases. The integration step before it took 119 and
+652 seconds. By developer decision the database stage's limit is raised to 240 minutes to measure it.
+
+## D2062: Local baseline build script does not rerun when the generator's core sources change
+
+Found 2026-11-27 while tracing the Windows ownership failure in D2058. `apps/desktop/src-tauri/build.rs`
+tells Cargo to rerun the local baseline generation when `scripts/build-local-baseline.ts`, its two
+script helpers, the migrations, `package.json` or `bun.lock` change. Since `3cf11f17` the generator
+also imports `packages/core/src/database-migrations.ts`, `database-migration-sql.ts` and
+`primitives.ts`, which are not on that list, so an incremental native build after a change to them
+can embed a stale `local-baseline.sql`. Not reproduced: this machine has no Rust toolchain. A clean
+build and CI's fresh checkouts are unaffected. No source change yet; the fix is the same list derived
+or widened, verified where Cargo runs.
+
+## D2059: Sankey combination unit case exceeds its five-second deadline under heavy load
+
+Found 2026-11-26 in the release packaging coverage stage. `sankey-chart.unit.test.ts`, case "keeps
+every level/detail combination finite with exact original path amounts", ends with `Test timed out
+in 5000ms` in two coverage runs, at load averages of about 50 to 70 while another project's browser
+suite ran on the same machine. The same file passes all 15 cases run alone, and a later coverage run
+passes all 5,837. No Sankey source changes in this slice. Load is observed context, not an
+established cause. Preserve `.local/provisioning-release-packaging/final/coverage.log` and
+`rerun-sankey.log`. Do not raise the deadline or shrink the combination set; measure the case's own
+duration first.
+
+## D2058: Hosted validation workflow fails on main in every job
+
+Found 2026-11-25 while preparing the owner sign-in slice for review. The five most recent `Validate`
+runs fail, including both pushes to `main` on 2026-11-22. In the latest `main` run all four jobs
+fail: the three desktop build jobs at `bun run build` and the local gate job at
+`bun run verify:foundation`. The desktop step is consistent with D1935, which fails the same build
+locally; the local gate job's cause was not read.
+
+Read 2026-11-27 from the branch's push run for `5fb8fe1b`: all four jobs (macOS, Ubuntu and Windows
+desktop builds, and the local gate) stop at the same `ERR_MODULE_NOT_FOUND` for
+`apps/web/dependency-documentation.js`, which is D1935. The local gate reaches it in `verify`'s build
+stage, so none of its later stages ran. D1935 is now fixed on the branch; this stays open until a
+CI run on that fix shows what, if anything, fails next. Preserve `.local/ci/46025414630.log`. No workflow or source changes in this slice. A
+pull request from any branch will report a failing check until this is resolved, so a red check
+there is not evidence about that branch. Read the failing job logs, link the cause to D1935 or a new
+entry, and do not treat an unrelated green rerun as resolution.
+
+Read 2026-11-27 from the runs on the D1935 fix: every job passes the build. Ubuntu then failed to
+link the desktop shell without `libsecret-1`, and Windows' ownership check reported only that its
+valid sample did not compile, so `b0fcca3f` installs `libsecret-1-dev` and makes the check print
+the compiler's errors. On `b0fcca3f` macOS and Ubuntu pass, and the Windows errors show the desktop
+crate's build script failing to generate the local baseline inside the check's isolated source copy:
+since `3cf11f17` (on `main`) the generator imports three `packages/core/src` modules the copy never
+held. The check now derives the generator's sources from its relative imports and refuses any
+package import other than `zod`; locally the derived copy generates a baseline byte-identical to the
+real tree's. Windows was not rerun before this entry was written, and the local gate job's result
+was not yet reported. Preserve `.local/ci/140661440198.log`. D2062 records the same missing inputs
+in `build.rs`'s rerun list.
+
+On `879a5021` Windows still panics at the same assertion, and `build.rs` discards the generator's
+error. Windows runners check out with `core.autocrlf=true` and the repository had no
+`.gitattributes`, so the SQL files can arrive with CRLF line endings; locally a CRLF copy of the
+generator's inputs fails with `Migration checksum mismatch`, while the LF copy passes. That is the
+leading hypothesis, not yet the observed cause. A `.gitattributes` now keeps `*.sql` LF on every
+checkout, and the check runs the generator in its copy before Cargo and prints the generator's own
+error. Preserve `.local/ci/140668181200.log`.
+
+On `1e3d11a0` Windows generates the baseline and passes ten ownership controls, which confirms the
+line-ending cause for the SQL. It then stops at "Shutdown destructor control requires source
+review": the check counts an exact LF anchor in `windows_server_process.rs`, which a CRLF checkout
+matches zero times (reproduced locally by converting the file). Every tracked text file is already
+LF in the index, so `.gitattributes` now keeps all text LF on checkout rather than only SQL, with no
+content change. The local gate passed its build and failed one component case (D2063). Preserve
+`.local/ci/140675151595.log`.
+
+## D2057: WebKit personal export archive case times out in its fixture worker on main
+
+Found 2026-11-25 in the stage-by-stage baseline on untouched `main` at `59249190`.
+`check:archive-storage` reports 239 passes and one failure:
+`[webkit] archive-storage.spec.ts:291 personal-export-many composes a verified owned personal archive`
+ends after 30.7 seconds with `Fixture worker timeout`, and its teardown then reports
+`NoModificationAllowedError`. Two later runs of the same stage on the owner sign-in branch pass all
+240 cases. The teardown error matches D1194, a different spec; no shared cause is established. Other
+browser suites were running on the same machine at the time, which is context and not an established
+cause. Preserve `.local/provisioning-owner-sign-in/baseline-main/turbo-check-archive-storage.log`.
+No archive source changes in this slice. Passing repeats do not erase the original failure.
+
+## D2056: Browser stage reports 186 Chromium failures concentrated in planner and history grids
+
+Found 2026-11-25 in the owner sign-in gate run on `feature/phase-07-groups`, under `TZ=UTC`, at
+about 03:00 to 05:00 UTC on 2026-11-26. `check:pwa` completes its Chromium pass with 478 passes and
+186 failures of 664. The run was then stopped by developer direction after 175 passes and 5 failures
+of 180 WebKit cases; 484 WebKit cases did not run. One Chromium failure is D2030. The rest
+concentrate in occurrences (33), history (29), resolution (26), planner (21), planner-move (21),
+history-deletion (16), report-export (13) and budget-backup (9), with one or two each in twelve other
+specs. Of 192 saved failure reports, 59 wait for a planner grid row by ID, 45 for a history grid
+row, 20 for planner grid text and 15 fail a deep equality in budget backup.
+
+**Not attributed.** `accounts.spec.ts:413` fails the same way on untouched `main`, where the
+baseline browser stage was stopped after 48 cases, and fails in both engines here. No other failing
+case was compared with `main`. The owner sign-in slice adds a session method that no screen calls,
+which makes it an unlikely cause but does not measure it. Unverified possibilities: affected specs
+fix the page clock at 2026-11-07 while the disposable database uses the real date, which had moved
+to a later week and, in UTC, a later day than local time; and the machine was shared with another
+browser suite. The WebKit pass stopped before the affected specs, so whether they fail in both
+engines is unknown.
+
+Preserve `.local/provisioning-owner-sign-in/branch-gate/turbo-check-pwa.log` and
+`pwa-browser-results-stopped/` beside it. On a quiet machine and untouched `main`, run
+`accounts.spec.ts:413` and one failing case each from the planner, history and occurrences specs
+under `TZ=UTC` and under local time. Do not change deadlines, fixtures or assertions before the
+cause is reproduced, and do not record the browser stage as passing from a partial rerun.
+
+**Attribution, 2026-11-26.** The four listed cases ran on untouched `main` at `59249190` and on
+this branch at `0ac96f38`, each under `TZ=UTC` and under local time (UTC-7, the same calendar day
+as UTC at the time), Chromium only, one worker, at load averages of 6 to 12 with one other
+project's browser worker running. Each run covered seven cases: the accounts case and both
+languages of `planner.spec.ts:990`, `history.spec.ts:338` and `occurrences.spec.ts:349`.
+
+- `accounts.spec.ts:413` fails in all four runs with a strict-mode locator violation, now D2060.
+  It is not part of this defect's grid failures.
+- Both planner and both occurrences cases pass in all four runs on both trees (16 of 16).
+- `history.spec.ts:338` fails once on each tree, with the same signature as the original run (the
+  grid is mounted but the seeded `Groceries` row never appears within five seconds): `en` on `main`
+  under local time and `es` on this branch under UTC. The other six history executions pass.
+
+The one grid failure that reproduced, history, also fails intermittently on untouched `main`, once
+in four runs on each tree, so this branch is not needed to cause it. It seeds fixed dates and passes
+most runs from the same seed on one calendar day, so it is timing-dependent, not a calendar effect;
+both failing traces show every RPC answered 200. The planner and occurrences failures did not
+reproduce on either tree at load 6 to 12, on a day when UTC and local time agreed, so they remain
+unattributed; load or the UTC-ahead-of-local date may explain them, and neither is established. The
+specs pin the page to `America/New_York` with a frozen clock, so `TZ` reached only the Node side.
+The defect stays open for the history failure and the unreproduced grids.
+Logs: `.local/d2056-attribution/`. Next: trace the history grid's first render in a failing run
+(which read or subscription leaves the rows unpublished) before any deadline change.
+
+**Both engines, 2026-11-29.** The split gate at `ea4e1f75` ran both shards to the end. Chromium
+(shard 1) failed 176 of 664 and WebKit (shard 2) 128 of 663, each in about two hours. WebKit's
+failures concentrate in the same specs: history 29, planner 19, planner-move 16, occurrences 15,
+history-deletion 11 and resolution 10. Its most frequent locators are the same: 40 waits for a
+history grid row and 24 for planner row `00000000-0000-4000-8000-000000000061:1`. So the grid
+failures occur in both engines. They are still not attributed. Preserve `.local/ci-ea4e1f75/pwa-1.log`
+and `pwa-2.log`.
+
+**Cause, 2026-12-29.** The rows are not lost. The page is still loading when the five-second
+expectation ends. Two things add up: each synthetic request ran one or more statements through
+`DisposableDatabase.sql`, which started two Docker client processes per statement (about 350 ms per
+request on this machine, idle), and the application waits for about 17 request steps in sequence before the
+planner shows a row and about 18 for history (D2080). Nine Chromium cases from `history.spec.ts` and
+`occurrences.spec.ts` ran with one change at a time: unchanged, 0 of 9 pass; a 25-second expectation,
+9 of 9; a faster database helper with the original five seconds, 9 of 9. The frozen page clock and
+the UTC date are not involved.
+
+**Change, 2026-12-30.** The database helper reuses one shell in the container (see D2061). No
+deadline or fixture changed. Three planted defects in the new helper and one earlier design that reused
+connections each fail its integration tests, as does removing shell reuse. Two cases had depended on
+the slow helper and changed:
+
+- `categories.spec.ts`, "financial dependencies refuse a subtree type change", reopened the type picker
+  about 120 ms after confirming it, while it was still closing, and the new picker was dismissed. The
+  case now waits for the picker to close: 12 of 12 across both engines.
+- `backup-maintenance.database.test.ts`, "allows service housekeeping after original ownership, job and
+  current-pointer changes", moved a lease to one second ago without moving the heartbeat, which
+  `ck_jobs_lease` refuses unless a second has passed. It now moves both, as its sibling cases do.
+
+Local results on macOS, not CI: Chromium 652 of 664 pass and WebKit 643 of 664 with one skipped. Of the
+CI failures at `ea4e1f75`, 166 of 176 in Chromium and 118 of 128 in WebKit pass. The database suite
+passes 5,444 of 5,445 cases; the remaining one is the lease case above, which then passes with its
+file 3 of 3. The browser and database totals were measured before that last correction. The remaining
+failures are D2030, D2060, D2076 to D2079 and D2081. This stays open until a CI run confirms
+it on Linux. Preserve `.local/test-database-sessions/`.
+
 ## D2030: Chromium can redeliver one claimed upload after a connection reset
 
 The actual loopback multipart graph passes seven cases but fails the exact single-delivery
@@ -23,6 +474,29 @@ exactly-once delivery remain unaccepted. Continue independent provisioning work 
 weakening the regression, treating an expected failure as passing, or introducing an application
 server. Add direct application-dispatch counts and server-delivery counts to the regression
 evidence and preserve both the failing original and any later resolution.
+
+D2030 follow-up (2026-11-25): no resolution is available to adopt, and no source or assertion
+changes. The provider's [function deployment reference](https://supabase.com/docs/reference/api/v1-deploy-a-function),
+read on this date, documents no idempotency key, request identifier or deduplication for the
+operation. Its success reply lists `version` and `ezbr_sha256` without stating whether an identical
+repeated deployment converges, so convergence is unmeasured, not supported. `fetch` exposes no
+control over the resend of a request on a reused connection. A streaming request body is unmeasured,
+depends on HTTP/2 and is not available in WebKit. D600 separately shows the static app origin cannot
+call the Management API, so this browser transport is not yet a production caller. A resolution
+therefore depends on the caller chosen for D600, which could move the upload out of a browser
+network stack, or on measured provider convergence against an isolated test project. Record that
+decision here before any transport change. The owner sign-in gate run records the same enabled
+failure in Chromium (`provisioning-function-upload.spec.ts:267`); its WebKit case was not reached.
+
+Fails in both Chromium CI jobs on 2026-12-30 at `8b75c9ab`, with three deliveries for one dispatch. While
+the assertion stays, the browser stage and the final gate cannot pass in CI.
+
+2026-12-31, by developer decision: the exact one-delivery assertion stays enabled in its own case, "a lost
+upload reply reaches the server exactly once", marked as an expected failure in Chromium only. It turns red
+if Chromium delivers the upload once. The original case keeps every check on what the app controls: one
+dispatch, none after a reload, no further delivery and one remote claim. Both pass 5 of 5 in each engine, and
+the marked case fails when a single delivery is simulated. This changes how the defect is reported, not the
+defect: it stays open, and the transport decision above is still needed.
 
 ## D1989: Existing email component cannot reopen a form immediately after the first send
 
@@ -51,16 +525,15 @@ The unchanged full platform suite passes all 3,698 cases/221 files when run alon
 candidate open because a passing rerun does not establish the cause or prove cleanup under the
 original timing. The first failure is retained; no assertion, deadline or unrelated source changed.
 
-## D1935: Combined artifact graph cannot load the web documentation plugin from desktop
+Recurred 2026-11-26 in the release packaging integration graph, at load averages of 40 to 50 from
+another project's browser run: the descriptor-page case timed out and the native-append control
+again observed one timer instead of zero. Both files pass alone (21 cases with
+`report-workbook.integration.test.ts`). Preserve
+`.local/provisioning-release-packaging/final/integration.log`. No source in these features changed.
 
-Found 2026-11-16 when the reset handler verification invokes `check:hygiene-artifacts`. Its desktop
-build dependency fails with `ERR_MODULE_NOT_FOUND` for the portable location
-`apps/web/dependency-documentation.js` imported by the shared Vite configuration. The TypeScript
-source exists and the website build passes. Preserve `.local/instance-member-reset-handler/artifacts.log`.
-No desktop or web plugin source changes in this slice. Revisit the desktop configuration loader and
-module resolution when desktop work resumes; do not claim the combined artifact gate passed.
-Continue the authorized website/PWA track using its existing `check:web-artifacts` gate. The failure
-is recorded without changing unrelated desktop code or lowering checks.
+2026-12-30, in CI at `8b75c9ab`: the workbook loan case and the descriptor-page case each reach five seconds
+in one of two runs. Each held two or three independent scenarios under one deadline. Each scenario is now a
+case of its own with the same deadline and assertions. The cause of the slow runs remains unconfirmed.
 
 ## D1914: Concurrent full platform graph times out in five existing archive/report cases
 
@@ -76,12 +549,20 @@ observed context, not an established exclusive cause. Do not enlarge deadlines o
 The separate unchanged full platform graph passes all 3,253 cases/208 files. Original failures remain
 preserved and their exclusive cause is unconfirmed. Subsequent heavy graphs run sequentially.
 
+Recurred 2026-11-26 in the release packaging integration graph: the report-workbook consumed-loan
+cleanup case timed out, with D1971's personal export cases, under load from another project's
+browser run. It passes alone. Preserve `.local/provisioning-release-packaging/final/integration.log`.
+
 The 2026-11-16 recovery/PWA lifecycle run repeats three unchanged timeout failures (report workbook,
 personal descriptor recovery and large report archive) while full components and native browsers are
 also running. Preserve `.local/recovery-pwa-lifecycle/platform-full.log`. D1971 separately records the
 remaining-timer assertion in that run. Repeat the full platform suite with no other active test graph;
 keep all assertions and deadlines. The isolated unchanged graph passes all 3,698 cases/221 files;
 retain the original failures and uncertainty about their exclusive cause.
+
+2026-12-30, in CI at `8b75c9ab`: the workbook loan case and the descriptor-page case each reach five seconds
+in one of two runs. Each held two or three independent scenarios under one deadline. Each scenario is now a
+case of its own with the same deadline and assertions. The cause of the slow runs remains unconfirmed.
 
 ## D1913: Concurrent coverage graph times out in two existing exhaustive report tests
 
@@ -307,18 +788,6 @@ Three isolated repetitions of the exact authority-loss case pass with unchanged
 source, fixture, assertions and deadline. The cause remains unconfirmed; no runtime
 fix is claimed. Preserve all three component-reopen-control logs and the original
 full-run failure. The following complete static graph passes all seventeen tasks and all 263 components. The original application cause remains unconfirmed; this finding stays open.
-
-## D1856: Legacy browser Auth regressions fail against the committed Home UI
-
-The current branch and a clean isolated checkout of committed base `57f94b63` each pass five of ten
-unchanged browser-auth cases and fail the identical five. Four failures stop at legacy Home budget
-labels with currency suffixes; the repeated-cursor case finds multiple retry controls because its
-fixture does not supply the newer Home reads. No new join source is present in the baseline
-checkout. Preserve both logs, error contexts, exact failure comparison and clean/offline baseline
-evidence under `.local/instance-admission-ui/`. This predates the mounted join dependency. Leave the
-unrelated legacy fixture migration open; do not alter Home behavior or silently claim a passing
-suite. Add current disposable-SQL coverage for the touched connection, reload and cross-tab sign-out
-path.
 
 ## D1833: Stored hosted Management API credential is rejected before admission validation
 
@@ -623,6 +1092,20 @@ establish a new resolution-control cause or correct the existing lifecycle issue
 The unchanged complete Planner repeat passes 52/52 in 7m13.211s. Both
 outcomes remain preserved; this does not diagnose or correct the lifecycle cause,
 and D1301 stays open.
+
+Three WebKit cases show the same symptom in CI on 2026-12-30 at `8b75c9ab`: the Spanish Planner picker case
+and two in `schedule-timing.spec.ts`. One of them repeated 6 times on slowed WebKit here without failing.
+Preserve `.local/ci-8b75c9ab/`.
+
+2026-12-31: a cause that gives the same symptom is reproduced and corrected; CI has not run it yet. Ionic
+shows the calendar only after it sees itself on screen, through one visibility report from the browser and
+one size check 100 ms after it is attached. When a slow opening misses both, it stays blank until closed. A
+new `schedule-timing.spec.ts` case blocks both checks: without the correction it fails 2 of 2 in each engine
+with this exact class list, and with it passes 2 of 2 in each. `DatePicker` now attaches the calendar again
+if it is still blank 200 ms after the dialog opens. That the CI failures miss both checks is inferred, not
+observed. Keep this open until CI passes these cases.
+
+Both CI runs at `6606f565` pass every case that showed this. It was intermittent, so keep watching it.
 
 ## D1289: Realtime dependency retains anonymous window lifecycle listeners
 

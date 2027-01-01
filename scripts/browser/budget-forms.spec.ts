@@ -198,7 +198,7 @@ async function openEdit(page: Page, language: "en" | "es" = "en") {
   await page
     .getByRole("row")
     .filter({ hasText: "Synthetic original" })
-    .getByRole("button")
+    .getByRole("button", { name: "Synthetic original", exact: true })
     .click();
   await page
     .getByRole("button", { name: labels.editBudget, exact: true })
@@ -365,7 +365,10 @@ test("conflict reads have a retry path and revoked ownership closes both dialogs
   await state.connect(page, origins.get(context)!);
   await openEdit(page);
   await changeElsewhere(1, "Authorized current name");
-  state.loseNext("fn_budgets_read");
+  state.withholdChanges();
+  state.beforeNext("fn_budget_mutate", async () => {
+    state!.loseNext("fn_budgets_read");
+  });
   await form(page)
     .getByRole("button", { name: commonEn.save, exact: true })
     .click();
@@ -408,7 +411,7 @@ for (const language of ["en", "es"] as const) {
     await page
       .getByRole("row")
       .filter({ hasText: "Synthetic original" })
-      .getByRole("button")
+      .getByRole("button", { name: "Synthetic original", exact: true })
       .click();
     await page
       .getByRole("button", { name: labels.deleteBudget, exact: true })
@@ -446,7 +449,7 @@ test("owner-count failures can be retried and a newly added owner prevents delet
   await page
     .getByRole("row")
     .filter({ hasText: "Synthetic original" })
-    .getByRole("button")
+    .getByRole("button", { name: "Synthetic original", exact: true })
     .click();
   state.loseNext("fn_budget_deletion_read");
   await page
@@ -498,7 +501,7 @@ test("a lost delete response replays the original command without rereading a de
   await page
     .getByRole("row")
     .filter({ hasText: "Synthetic original" })
-    .getByRole("button")
+    .getByRole("button", { name: "Synthetic original", exact: true })
     .click();
   await page
     .getByRole("button", { name: commonEn.deleteBudget, exact: true })

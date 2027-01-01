@@ -83,7 +83,7 @@ class CompleteNativeResults(unittest.TestCase):
 
     def test_location_entry_refuses_every_incomplete_outcome_and_keeps_cleanup(self):
         path = Path(locations.__file__)
-        tree = ast.parse(path.read_text())
+        tree = ast.parse(path.read_text(encoding="utf-8"))
         entries = [node for node in tree.body if isinstance(node, ast.If) and
                    ast.unparse(node.test) == "__name__ == '__main__'"]
         self.assertEqual(len(entries), 1)
@@ -128,7 +128,7 @@ class CompleteNativeResults(unittest.TestCase):
         inspected = 0
         for path in sorted(Path(__file__).parent.glob("check-windows-*.py")):
             if path.name in portable_controls: continue
-            for node in ast.walk(ast.parse(path.read_text())):
+            for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
                 if not isinstance(node, ast.Call): continue
                 call = ast.unparse(node.func)
                 self.assertNotEqual(call, "unittest.TextTestRunner", path.name)

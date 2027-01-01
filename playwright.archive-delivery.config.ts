@@ -7,7 +7,12 @@ export default defineConfig({
   retries: 0,
   timeout: 60000,
   outputDir: ".local/archive-delivery-browser-results",
-  use: { headless: true, serviceWorkers: "allow", acceptDownloads: true },
+  use: {
+    headless: true,
+    trace: "retain-on-failure",
+    serviceWorkers: "allow",
+    acceptDownloads: true,
+  },
   projects: [
     { name: "chromium", use: { browserName: "chromium" } },
     { name: "webkit", use: { browserName: "webkit" } },

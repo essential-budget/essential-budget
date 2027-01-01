@@ -108,24 +108,37 @@ async function startCalendarDrag(
   date: string,
   before?: number,
 ) {
-  const source = await page
-    .locator(`[data-planner-event-id="${eventId(from)}"]`)
-    .boundingBox();
-  const target = await (
-    before
-      ? page.locator(`[data-planner-event-id="${eventId(before)}"]`)
-      : page.locator(`[data-planner-day="${date}"] .fc-daygrid-day-events`)
-  ).boundingBox();
-  if (!source || !target)
-    throw new Error("Visible calendar drop targets required");
-  await page.mouse.move(
-    source.x + source.width / 2,
-    source.y + source.height / 2,
-  );
-  await page.mouse.down();
-  await page.mouse.move(target.x + target.width / 2, target.y + 2, {
-    steps: 15,
-  });
+  const locked = page.locator(".planner-calendar.drag-disabled");
+  let x = 0;
+  let y = 0;
+  // A committed move is followed by two reads, and the calendar refuses a press
+  // during either one. Start again only when it was locked around the press.
+  await expect(async () => {
+    await expect(locked).toHaveCount(0);
+    const source = await page
+      .locator(`[data-planner-event-id="${eventId(from)}"]`)
+      .boundingBox();
+    const target = await (
+      before
+        ? page.locator(`[data-planner-event-id="${eventId(before)}"]`)
+        : page.locator(`[data-planner-day="${date}"] .fc-daygrid-day-events`)
+    ).boundingBox();
+    if (!source || !target)
+      throw new Error("Visible calendar drop targets required");
+    x = target.x + target.width / 2;
+    y = target.y + 2;
+    await page.mouse.move(
+      source.x + source.width / 2,
+      source.y + source.height / 2,
+    );
+    if (await locked.count()) throw new Error("Calendar locked before press");
+    await page.mouse.down();
+    if (await locked.count()) {
+      await page.mouse.up();
+      throw new Error("Calendar locked during press");
+    }
+  }).toPass({ timeout: 10000 });
+  await page.mouse.move(x, y, { steps: 15 });
   await expect(page.locator(`[data-planner-day="${date}"]`)).toHaveClass(
     /fc-day-drop-target/,
   );
@@ -222,7 +235,10 @@ for (const language of ["en", "es"] as const) {
       .toEqual([60, 62, 61, 63].map(eventId));
     await expect(handle(page, 62)).toBeFocused();
     await expect(handle(page, 62)).toBeEnabled();
+    // At this width the header moves Search into the main menu.
+    await page.getByRole("button", { name: labels.menu, exact: true }).click();
     await page
+      .locator("ion-modal.main-menu-modal.show-modal")
       .getByRole("button", { name: labels.search, exact: true })
       .click();
     await page

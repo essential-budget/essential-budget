@@ -111,8 +111,8 @@ describe("bounded held personal archive composition", () => {
       h.dispose();
     }
   });
-  it("recovers exact full and partial descriptor pages without images", async () => {
-    for (const fragments of [256, 257]) {
+  for (const fragments of [256, 257])
+    it(`recovers exact descriptor pages for ${fragments} fragments without images`, async () => {
       const h = await setup({ images: false, fragments });
       try {
         const result = await writePortablePersonalExport(h.input),
@@ -133,8 +133,7 @@ describe("bounded held personal archive composition", () => {
       } finally {
         h.dispose();
       }
-    }
-  });
+    });
   it("refuses read identity, cursor, hash, offset and total mismatches before a root is emitted", async () => {
     for (const change of [
       { exportId: id(9) },

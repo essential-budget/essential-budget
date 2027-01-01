@@ -4,7 +4,10 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import posixpath
+import re
 import subprocess
+import sys
 import tempfile
 import time
 
@@ -54,6 +57,35 @@ pub fn verify_order(
     Ok(())
 }
 """
+
+
+GENERATOR = "scripts/build-local-baseline.ts"
+# Static and re-export specifiers. A relative one names a source the copy must hold; `zod` is
+# copied as files below and `node:` modules are built in, so any other package is refused.
+SPECIFIER = re.compile(r"""\b(?:from|import)\s*["']([^"']+)["']""")
+
+
+def generator_sources():
+    """The baseline generator and every source it reaches through relative imports."""
+    pending, found = [GENERATOR], set()
+    while pending:
+        name = pending.pop()
+        if name in found:
+            continue
+        path = ROOT / name
+        assert path.is_file() and not path.is_symlink(), "Baseline generator source missing: " + name
+        found.add(name)
+        specifiers = SPECIFIER.findall(path.read_text(encoding="utf-8"))
+        assert specifiers or name != GENERATOR, "Baseline generator imports were not found"
+        for specifier in specifiers:
+            if specifier == "zod" or specifier.startswith("node:"):
+                continue
+            assert specifier.startswith("./") or specifier.startswith("../"), \
+                "Baseline generator imports a package the copy lacks: " + specifier
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(name), specifier))
+            assert not target.startswith("../"), "Baseline generator imports outside the repository"
+            pending.append(re.sub(r"\.js$", ".ts", target))
+    return sorted(found)
 
 
 def check_diagnostics(messages, returncode, expected, statement):
@@ -107,8 +139,8 @@ def run(target):
             inputs[name] = path.read_bytes()
         assert PROBE not in inputs, "Ownership fixture must not replace an existing input"
         receipt["inputs"] = {name: hashlib.sha256(content).hexdigest() for name, content in sorted(inputs.items())}
-        baseline_names = ["scripts/build-local-baseline.ts", "scripts/database-inputs.ts",
-                          "scripts/policy/migrations.ts", "supabase/migrations.json", "package.json", "bun.lock"]
+        # The generator's sources are derived from its imports, so a new import enters the copy.
+        baseline_names = generator_sources() + ["supabase/migrations.json", "package.json", "bun.lock"]
         baseline_names.extend(path.relative_to(ROOT).as_posix() for path in sorted((ROOT / "supabase/migrations").iterdir()))
         baseline = {name: (ROOT / name).read_bytes() for name in baseline_names}
         # Copy the checked generator's sole package dependency as ordinary files,
@@ -132,6 +164,12 @@ def run(target):
                 path.write_bytes(content)
             manifest = inputs["Cargo.toml"] + b'\n[[bin]]\nname = "ownership-check"\npath = "probes/ownership-check.rs"\ntest = false\n'
             (source / "Cargo.toml").write_bytes(manifest)
+            # Run the generator the crate's build script runs, so its own error is reported here;
+            # the build script reports only that generation failed.
+            generated = subprocess.run(["bun", "run", "--silent", GENERATOR], cwd=workspace, capture_output=True)
+            if generated.returncode != 0:
+                sys.stderr.write(generated.stderr.decode("utf-8", "replace")[-8000:])
+            assert generated.returncode == 0 and generated.stdout, "Local baseline generation failed in the source copy"
             target_directory = Path(os.environ.get("CARGO_TARGET_DIR", str(NATIVE / "target"))).resolve()
             environment = {**os.environ, "CARGO_TARGET_DIR": str(target_directory),
                            "CARGO_NET_OFFLINE": "true"}
@@ -172,7 +210,17 @@ def run(target):
                 receipt["checks"].append(item)
                 publish()
                 messages = [json.loads(line) for line in result.stdout.splitlines()]
-                check_diagnostics(messages, result.returncode, expected, statement)
+                try:
+                    check_diagnostics(messages, result.returncode, expected, statement)
+                except AssertionError:
+                    # CI keeps no receipts, so a refused control prints why the compiler refused it.
+                    errors = [item["message"] for item in messages
+                              if item.get("reason") == "compiler-message" and item["message"]["level"] == "error"]
+                    for error in errors:
+                        print(error.get("rendered") or error["message"], file=sys.stderr, flush=True)
+                    if not errors:
+                        print(result.stderr[-8000:], file=sys.stderr, flush=True)
+                    raise
                 item["verified"] = True
                 publish()
                 print("Verified ownership control:", name, flush=True)

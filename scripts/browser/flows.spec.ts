@@ -11,6 +11,17 @@ import { commonEn, commonEs } from "../../packages/core/src/catalogs.js";
 import { flowCommandSchema } from "../../packages/core/src/flows.js";
 import { browserConnection } from "../../packages/platform/tests/browser-auth-fixture.js";
 import { budget, claims, id, json } from "../tests/mutation-fixture.js";
+
+declare const HTMLElement: {
+  new (): { dataset: Record<string, string | undefined> };
+};
+declare const document: {
+  addEventListener(
+    name: string,
+    listener: (event: { target: unknown }) => void,
+  ): void;
+};
+
 test.use({
   syntheticGateway: true,
   timezoneId: "America/New_York",
@@ -22,6 +33,16 @@ let pageErrors: string[] = [];
 test.beforeEach(async ({ page }) => {
   pageErrors = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
+  await page.addInitScript(() => {
+    document.addEventListener("ionModalWillPresent", (event) => {
+      if (event.target instanceof HTMLElement)
+        delete event.target.dataset.syntheticPresented;
+    });
+    document.addEventListener("ionModalDidPresent", (event) => {
+      if (event.target instanceof HTMLElement)
+        event.target.dataset.syntheticPresented = "true";
+    });
+  });
 });
 test.afterEach(async ({ context }) => {
   try {
@@ -176,6 +197,8 @@ test("calendar month browsing cancels without changing the draft and day selecti
   page,
   context,
 }) => {
+  // The month wheel ends at December, so the next month needs an earlier date.
+  await page.clock.setFixedTime(new Date("2026-11-07T12:00:00.000Z"));
   await setup(page, origins.get(context)!);
   await add(page);
   const dateButton = form(page).getByRole("button", {
@@ -422,7 +445,7 @@ for (const reload of [false, true]) {
     await expect(page.getByTestId("flows-data-grid")).toContainText(
       "Uncertain flow",
     );
-    expect(commands()).toEqual([original, original]);
+    await expect.poll(commands).toEqual([original, original]);
     expect(
       await state!.query(
         "SELECT jsonb_build_object('flows',(SELECT count(*) FROM public.flows),'schedules',(SELECT count(*) FROM public.schedules),'receipts',(SELECT count(*) FROM public.mutation_receipts WHERE command='flow.create'),'balance',(SELECT sum(balance) FROM public.accounts));",
@@ -1269,9 +1292,10 @@ for (const language of ["en", "es"] as const) {
       name: labels.scheduleStartDate,
       exact: true,
     });
+    // A click during the opening animation can scroll to the next month.
     const currentDays = () =>
-      calendar(page).locator(
-        '.calendar-month:not([aria-hidden="true"]) .calendar-day[data-day]:not([disabled])',
+      page.locator(
+        'ion-modal.date-picker-calendar.show-modal[data-synthetic-presented="true"] .calendar-month:not([aria-hidden="true"]) .calendar-day[data-day]:not([disabled])',
       );
     await start.click();
     await currentDays().filter({ hasText: /^1$/ }).click();

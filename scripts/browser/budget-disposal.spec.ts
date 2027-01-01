@@ -44,7 +44,7 @@ async function open(
   await page
     .getByRole("row")
     .filter({ hasText: "Synthetic original" })
-    .getByRole("button")
+    .getByRole("button", { name: "Synthetic original", exact: true })
     .click();
   await (
     await toolbarControl(page, labels.deleteBudget, labels.moreOptions)

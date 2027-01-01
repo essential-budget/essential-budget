@@ -4,7 +4,12 @@ import { preferencesSchema } from "../../packages/core/src/localization.js";
 import { account as companionAccount } from "../tests/portable-restore-fixture.js";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { expect, type Page } from "@playwright/test";
+import {
+  type BrowserContext,
+  type TestInfo,
+  expect,
+  type Page,
+} from "@playwright/test";
 import { z } from "zod";
 import {
   test,
@@ -315,6 +320,7 @@ async function connect(page: Page, appOrigin: string, language: "en" | "es") {
     },
   };
 }
+type ConnectedState = Awaited<ReturnType<typeof connect>>;
 const archivedGridLayout = defaultBudgetGridLayout(false);
 archivedGridLayout.columns[1]!.hide = true;
 const archivedPlanner = {
@@ -398,16 +404,41 @@ for (const language of ["en", "es"] as const) {
       : (["recovery", "refusals", "unsubmitted"] as const);
   for (const variant of variants) {
     const scenario = variant === "reset-defaults" ? "recovery" : variant;
-    test(`personal export and restore ${language} ${variant}: actual UI, SQL, encrypted Workers and verified images round trip`, async ({
-      page,
-      context,
-      browserName,
-    }, testInfo) => {
+    const labels =
+      language === "en"
+        ? {
+            menu: "Menu",
+            title: "Export Settings and Personal Assets",
+            pass: "Backup passphrase",
+            confirm: "Confirm backup passphrase",
+            independent: /I can retrieve this passphrase/,
+            device: /Include this device’s language/,
+            create: "Create encrypted export",
+            save: "Save encrypted export",
+            complete: /The download was sent to your browser/,
+          }
+        : {
+            menu: "Menú",
+            title: "Exportar ajustes y recursos personales",
+            pass: "Frase de acceso al respaldo",
+            confirm: "Confirma la frase de respaldo",
+            independent: /Puedo recuperar esta frase/,
+            device: /Incluir el idioma/,
+            create: "Crear exportación cifrada",
+            save: "Guardar exportación cifrada",
+            complete: /La descarga se envió a tu navegador/,
+          };
+    let archive: Uint8Array | undefined;
+    const exportArchive = async (
+      page: Page,
+      context: BrowserContext,
+      testInfo: TestInfo,
+    ) => {
       await page.setViewportSize({
         width: language === "en" ? 360 : 1280,
         height: 900,
       });
-      let state = await connect(page, origins.get(context)!, language);
+      const state = await connect(page, origins.get(context)!, language);
       await page.goto(origins.get(context)! + "/user/settings");
       await page
         .locator("#timezone")
@@ -507,30 +538,6 @@ for (const language of ["en", "es"] as const) {
           page.getByRole("button", { name: "Synthetic original", exact: true }),
         ).toBeVisible();
       }
-      const labels =
-        language === "en"
-          ? {
-              menu: "Menu",
-              title: "Export Settings and Personal Assets",
-              pass: "Backup passphrase",
-              confirm: "Confirm backup passphrase",
-              independent: /I can retrieve this passphrase/,
-              device: /Include this device’s language/,
-              create: "Create encrypted export",
-              save: "Save encrypted export",
-              complete: /The download was sent to your browser/,
-            }
-          : {
-              menu: "Menú",
-              title: "Exportar ajustes y recursos personales",
-              pass: "Frase de acceso al respaldo",
-              confirm: "Confirma la frase de respaldo",
-              independent: /Puedo recuperar esta frase/,
-              device: /Incluir el idioma/,
-              create: "Crear exportación cifrada",
-              save: "Guardar exportación cifrada",
-              complete: /La descarga se envió a tu navegador/,
-            };
       await page
         .getByRole("button", { name: labels.menu, exact: true })
         .click();
@@ -707,7 +714,23 @@ for (const language of ["en", "es"] as const) {
           exact: true,
         })
         .click();
-      if (scenario !== "refusals") {
+      archive = bytes;
+      return { state, saved };
+    };
+    /** Without `exported`, the file is restored into an empty database. */
+    const restoreArchive = async (
+      page: Page,
+      context: BrowserContext,
+      browserName: string,
+      testInfo: TestInfo,
+      exported?: { state: ConnectedState; saved: string },
+    ) => {
+      const bytes = archive;
+      if (!bytes)
+        throw new Error("The export case must save its archive first");
+      let state: ConnectedState;
+      if (exported) state = exported.state;
+      else {
         await database.dispose();
         if (scenario === "recovery") {
           const originalPage = page;
@@ -793,8 +816,10 @@ for (const language of ["en", "es"] as const) {
           })
           .click();
       };
-      if (scenario === "refusals") {
-        await restoreModal.locator('input[type="file"]').setInputFiles(saved);
+      if (exported) {
+        await restoreModal
+          .locator('input[type="file"]')
+          .setInputFiles(exported.saved);
         await restoreModal
           .getByLabel(
             language === "en"
@@ -1092,6 +1117,34 @@ for (const language of ["en", "es"] as const) {
       expect(gateways.get(context)?.failures).toEqual([]);
       await page.screenshot({
         path: testInfo.outputPath("verified-restore.png"),
+      });
+    };
+    const title = `personal export and restore ${language} ${variant}`;
+    const proof =
+      "actual UI, SQL, encrypted Workers and verified images round trip";
+    if (scenario === "refusals") {
+      test(`${title}: ${proof}`, async ({
+        page,
+        context,
+        browserName,
+      }, testInfo) => {
+        const exported = await exportArchive(page, context, testInfo);
+        await restoreArchive(page, context, browserName, testInfo, exported);
+      });
+      continue;
+    }
+    // Each half derives encryption keys several times. The second half restores the very
+    // file the first one saved, after that browser and database are gone.
+    test.describe.serial(title, () => {
+      test(`export: ${proof}`, async ({ page, context }, testInfo) => {
+        await exportArchive(page, context, testInfo);
+      });
+      test(`restore: ${proof}`, async ({
+        page,
+        context,
+        browserName,
+      }, testInfo) => {
+        await restoreArchive(page, context, browserName, testInfo);
       });
     });
   }

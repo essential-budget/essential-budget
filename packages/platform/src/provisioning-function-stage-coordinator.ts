@@ -10,19 +10,27 @@ import {
   provisioningFunctionStageAction,
   markProvisioningFunctionPublicationDispatched,
   provisioningFunctionPublicationAction,
+  provisioningFunctionStageTerm,
+  isProvisioningFunctionUpgradeIntent,
+  requireProvisioningFunctionUpgradeBaseline,
   type ProvisioningFunctionStageRecord,
 } from "@essential-budget/core/hosted-provisioning-function-stage";
 import {
   reconcileProvisioningFunctionSet,
   observeProvisioningFunctionPublication,
+  observeProvisioningFunctions,
 } from "@essential-budget/core/hosted-provisioning-functions";
 import { provisioningFunctionReadRequest } from "./provisioning-function-policy.js";
 import { createProvisioningManagementHttp } from "./provisioning-management-http.js";
 import { createProvisioningOriginCoordinator } from "./provisioning-origin-coordinator.js";
-import { createProvisioningFunctionStagePolicy } from "./provisioning-function-stage-policy.js";
+import { provisioningFunctionStagePolicyFor } from "./provisioning-function-stage-policy.js";
 import { requireProvisioningMigrationCommit } from "./provisioning-migration-submission.js";
 
-/** A loaded dispatch is recovery evidence. Only this call's exact commit acknowledgment can return a new claim. */
+/**
+ * A loaded dispatch is recovery evidence. Only this call's exact commit acknowledgment can return a
+ * new claim. Without a holder it stages initial setup; with one, it stages upgrades in that
+ * holder's lease terms, and each write is fenced by the term its record names.
+ */
 export function createProvisioningFunctionStageCoordinator(
   build: { buildId: string; migrations: unknown; functions: unknown },
   configuration: unknown,
@@ -33,8 +41,9 @@ export function createProvisioningFunctionStageCoordinator(
     ): Promise<Response>;
   },
   lifetime: AbortSignal,
+  holder?: unknown,
 ) {
-  const policy = createProvisioningFunctionStagePolicy(build),
+  const policy = provisioningFunctionStagePolicyFor(build, holder),
     http = createProvisioningManagementHttp(configuration, effects),
     origins = createProvisioningOriginCoordinator(
       configuration,
@@ -43,20 +52,21 @@ export function createProvisioningFunctionStageCoordinator(
     );
   async function current(
     target: ReturnType<typeof provisioningOriginTarget>,
+    term: number | undefined,
     credential: unknown,
     signal: AbortSignal,
   ) {
     const origin = await origins.read(target, credential, signal);
     signal.throwIfAborted();
     const result = await http.send(
-      policy.readRequest(origin, target, credential),
+      policy.readRequest(origin, target, credential, term),
       signal,
       201,
     );
     signal.throwIfAborted();
     return Object.freeze({
       origin,
-      stage: policy.readResult(origin, target, result),
+      stage: policy.readResult(origin, target, result, term),
     });
   }
   async function commit(
@@ -89,7 +99,12 @@ export function createProvisioningFunctionStageCoordinator(
       credential,
       signal,
       async (captured, owned) => {
-        const observed = await current(target, captured, owned);
+        const observed = await current(
+          target,
+          provisioningFunctionStageTerm(expected.intent),
+          captured,
+          owned,
+        );
         policy.requireOriginal(observed.origin, target, expected);
         const record =
           observed.stage === null
@@ -103,11 +118,17 @@ export function createProvisioningFunctionStageCoordinator(
     return result;
   }
   return Object.freeze({
-    read(recordInput: unknown, credential: unknown, caller: AbortSignal) {
+    /** An upgrade read names its term; an initial-setup read names none. */
+    read(
+      recordInput: unknown,
+      credential: unknown,
+      caller: AbortSignal,
+      term?: number,
+    ) {
       const target = provisioningOriginTarget(recordInput),
         signal = AbortSignal.any([caller, lifetime]);
       return http.perform(credential, signal, (captured, owned) =>
-        current(target, captured, owned),
+        current(target, term, captured, owned),
       );
     },
     prepare(intent: unknown, credential: unknown, caller: AbortSignal) {
@@ -117,6 +138,23 @@ export function createProvisioningFunctionStageCoordinator(
         caller,
         async (expected, record, captured, owned) => {
           if (record !== null) return record;
+          // An upgrade starts only while the published set is still exactly its baseline.
+          if (isProvisioningFunctionUpgradeIntent(expected.intent)) {
+            const reference = expected.intent.project.reference,
+              response = await http.send(
+                provisioningFunctionReadRequest(reference, captured),
+                owned,
+              );
+            owned.throwIfAborted();
+            requireProvisioningFunctionUpgradeBaseline(
+              expected.intent,
+              observeProvisioningFunctions(
+                reference,
+                expected.intent.manifest,
+                response,
+              ),
+            );
+          }
           await commit(policy.prepareRequest(expected.intent, captured), owned);
           return expected;
         },

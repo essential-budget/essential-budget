@@ -9,10 +9,13 @@ logs.mkdir(parents=True, exist_ok=True)
 inventory_path = root / 'source-inventory.json'
 original_inventory = inventory_path.read_bytes()
 created = []
+# The two coverage controls run the whole unit suite, which took 321 s in CI's static stage
+# on its own (2026-11-29); its limit is that measurement with a margin, not a budget.
+COVERAGE_TIMEOUT = 900
 
 
-def reject(label, command, marker):
-    result = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=120)
+def reject(label, command, marker, timeout=120):
+    result = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=timeout)
     output = result.stdout + result.stderr
     (logs / (label + '.log')).write_text(output)
     assert result.returncode != 0 and marker in output, 'Expected gate rejection not established: ' + label
@@ -39,11 +42,11 @@ def restore():
 
 try:
     fixture('packages/core/src/unimported-control.ts', 'export function unimportedControl() { return 41; }\n', True)
-    reject('unimported-pure', ['bun', 'x', '--no-install', 'vitest', 'run', '--config', 'vitest.unit.config.ts', '--coverage', '--coverage.reportsDirectory=' + str(logs / 'unimported-coverage')], 'unimported-control.ts')
+    reject('unimported-pure', ['bun', 'x', '--no-install', 'vitest', 'run', '--config', 'vitest.unit.config.ts', '--coverage', '--coverage.reportsDirectory=' + str(logs / 'unimported-coverage')], 'unimported-control.ts', COVERAGE_TIMEOUT)
     restore()
     fixture('scripts/policy/branch-control.ts', 'export function branchControl(flag: boolean) { return flag ? 3 : 8; }\n', True)
     fixture('scripts/tests/branch-control.unit.test.ts', 'import {it,expect} from "vitest"; import {branchControl} from "../policy/branch-control.js"; it("one branch",()=>{expect(branchControl(true)).toBe(3)});\n')
-    reject('uncovered-branch', ['bun', 'x', '--no-install', 'vitest', 'run', '--config', 'vitest.unit.config.ts', '--coverage', '--coverage.reportsDirectory=' + str(logs / 'branch-coverage')], 'branches')
+    reject('uncovered-branch', ['bun', 'x', '--no-install', 'vitest', 'run', '--config', 'vitest.unit.config.ts', '--coverage', '--coverage.reportsDirectory=' + str(logs / 'branch-coverage')], 'branches', COVERAGE_TIMEOUT)
     restore()
     fixture('packages/core/src/unclassified-control.ts', 'export const unchecked = 1;\n')
     reject('unclassified-source', ['bun', 'scripts/check-source.ts'], 'unclassified-control.ts')
