@@ -4,7 +4,7 @@
 
 Found 2026-12-31 from `notifications.spec.ts`, the 205-item capture, in Chromium CI at `d6e33b3e`. "Mark all
 read" first loads every page. A background refresh during that load cancels it: the person sees "The request
-was canceled." and every notification stays unread. At eight times slower CPU it happened in one of two
+was canceled." and every notification stays unread. At eight times slower CPU it happened in one of three
 runs, because startup syncs the personal scope twice and the second sync landed during the load. With more
 than 100 notifications, any arriving personal change could do the same.
 
@@ -82,8 +82,8 @@ established for either.
 
 CI at `d6e33b3e`: the push run passes every stage. The pull-request run fails five cases. Four are D2072,
 D2091, D2092 and D2093. The fifth is `archive-storage.spec.ts`, `budget-worker-many`, in WebKit: it reaches 45
-seconds, as `personal-worker-many` did at `6606f565`. It takes about 3.5 seconds here and passes 27 of 27, so
-it stops rather than runs slowly. CI keeps no trace of a failed browser case, so where it stops is unknown.
+seconds, as `personal-worker-many` did at `6606f565`. Both take about 3.5 seconds here and pass 15 of 15,
+so it stops rather than runs slowly. CI keeps no trace of a failed browser case, so where it stops is unknown.
 Preserve `.local/ci-d6e33b3e/`.
 
 ## D2080: Opening a budget waits for a long chain of sequential reads
