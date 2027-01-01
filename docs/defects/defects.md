@@ -1,5 +1,21 @@
 # Open defects
 
+## D2093: A background refresh stops "Mark all read" and nothing is marked
+
+Found 2026-12-31 from `notifications.spec.ts`, the 205-item capture, in Chromium CI at `d6e33b3e`. "Mark all
+read" first loads every page. A background refresh during that load cancels it: the person sees "The request
+was canceled." and every notification stays unread. At eight times slower CPU it happened in one of two
+runs, because startup syncs the personal scope twice and the second sync landed during the load. With more
+than 100 notifications, any arriving personal change could do the same.
+
+This is the tested design: `notification-actions.component.test.tsx` requires the interruption to be reported
+and never replayed, so a later arrival is not marked by accident. Not changed. Continuing after the refresh,
+limited to notifications that existed at the click, is a product decision. "Load more" is canceled the same
+way by reading; not measured.
+
+The browser case now withholds background sync, because it is about the capture. It passes 3 of 3 at eight
+times slower CPU. Preserve `.local/ci-d6e33b3e/`.
+
 ## D2081: WebKit cases fail intermittently in the complete local browser run
 
 Found 2026-12-30 in the complete WebKit run recorded in D2056, with five workers beside the database
@@ -64,6 +80,12 @@ concurrent refresh, whose second drag landed one row late, and `budget-forms.spe
 whose preview kept the old name. All ten pass when repeated with less load, those two 6 of 6. No cause is
 established for either.
 
+CI at `d6e33b3e`: the push run passes every stage. The pull-request run fails five cases. Four are D2072,
+D2091, D2092 and D2093. The fifth is `archive-storage.spec.ts`, `budget-worker-many`, in WebKit: it reaches 45
+seconds, as `personal-worker-many` did at `6606f565`. It takes about 3.5 seconds here and passes 27 of 27, so
+it stops rather than runs slowly. CI keeps no trace of a failed browser case, so where it stops is unknown.
+Preserve `.local/ci-d6e33b3e/`.
+
 ## D2080: Opening a budget waits for a long chain of sequential reads
 
 Found 2026-12-29 while tracing D2056. With a fixed delay on every request, the planner's first row
@@ -89,34 +111,6 @@ reached since D2066, so whether they fail on `main` or locally is unknown. Not r
 fixture, deadline or assertion change. Preserve `.local/ci-ea4e1f75/database.log`.
 
 Both cases passed in CI on 2026-12-30 at `8b75c9ab`. One run does not show why they failed before.
-
-## D2072: U4 rehearsal sometimes classifies the documented provider's switch as mixed
-
-Found 2026-11-29 in the first split-gate run at `7bae92a0`, pull-request run, database stage.
-`packages/feasibility/tests/function-switch.integration.test.ts`, case "reports each documented
-behavior as its own outcome", expected S4 `no-mixed-round-seen` for the scripted documented
-provider, which switches a set at once, and received `mixed`. All other outcomes matched. The same
-case passed in the push run at the same commit. If the classifier or its sampler can report a mixed
-round for a provider that never serves one, U4's hosted run could report a mixed switch that did not
-happen. Not reproduced or measured; no fixture, sample bound or classifier change. Preserve
-`.local/ci-7bae92a0/database-pr.log`.
-
-Second sighting, 2026-11-29, at `ea4e1f75` in the database stage's `test:integration` (142 s): the
-same case fails, this time as `expected [] to have a length of 2 but got +0`. Still not reproduced.
-Preserve `.local/ci-ea4e1f75/database.log`.
-
-Third sighting, 2026-12-30, in CI at `8b75c9ab`: S4 again reads `mixed`. A round is ten requests, so a
-whole switch that lands inside one shows both sets, and the classifier called that mixed. Given one such
-round between a whole old one and a whole new one, the earlier code returns `mixed`.
-
-Changed 2026-12-30. The classifier reports that single round as `switched-inside-a-round`, which claims
-neither a clean nor a mixed switch; two such rounds in a row, or any other neighbor, still read `mixed`.
-The scripted documented provider now switches between rounds, so the rehearsal no longer depends on
-timing. The 25 controls and 4 rehearsal cases pass. The second sighting, where S9's two switches did not
-overlap, has another cause and keeps this entry open.
-
-Fourth sighting, 2026-12-31, in both CI runs at `6606f565`: S9's two switches again do not overlap. The case
-passes locally. Preserve `.local/ci-6606f565/`.
 
 ## D2071: Portable recovery integration case exceeds its five-second deadline in CI
 

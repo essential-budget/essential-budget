@@ -26,8 +26,8 @@ advance and never asserts one. **No hosted call has been made**: the run waits f
 hosted-validation handoff, which must say how to retrieve a scoped Management API token for one
 free-plan organization, a seed project there, and confirmation of room for one more project.
 **25 offline controls** and **4 rehearsal cases** pass, and all 35 planted defects are detected.
-**`bun run verify` was not run and is not passing.** Inventory **2,493**; versions **0.0.158 / 0205
-/ 0188**. D2056-D2059, D2062, D2066-D2068, D2070-D2072, D2075, D2080 and D2081 are open, D2060, D2061, D2069, D2074, D2077-D2079, D2082-D2090, D2065, D1856, D2073 and D2076 are resolved; next unused D2091. **07.2 and Phase 07
+**`bun run verify` was not run and is not passing.** Inventory **2,494**; versions **0.0.159 / 0205
+/ 0188**. D2056-D2059, D2062, D2066-D2068, D2070, D2071, D2075, D2080, D2081 and D2093 are open, D2060, D2061, D2069, D2074, D2077-D2079, D2082-D2092, D2072, D2065, D1856, D2073 and D2076 are resolved; next unused D2094. **07.2 and Phase 07
 remain active**; next is U4's hosted run once the handoff exists, then 13.1.
 
 The [upgrade function stage](evidence/07.2-upgrade-function-stage.md) (upgrade slice U3) adds

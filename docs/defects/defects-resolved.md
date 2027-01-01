@@ -1,5 +1,66 @@
 # Resolved defects
 
+## D2092: Session removal case accepts only one of its two valid orders
+
+Found 2026-12-31 in `instance-email-configuration.database.test.ts`, "orders session removal against
+configuration under REPEATABLE READ", once each in CI at `6606f565` and `d6e33b3e`. Configuration and session
+removal both update the identity lock row. Under REPEATABLE READ the second one is refused, and the case
+expected that never to be the removal. With the lock forced to be taken first by another transaction, the
+removal is refused every time; under READ COMMITTED it succeeds.
+
+Resolved 2026-12-31, test only. The case accepts the two valid orders and no other, and now also checks that
+a refused removal leaves the session in place. `personal-secrets.database.test.ts` already did this for the
+same race. CI has not run this version.
+
+## D2091: Recovery pages show an error when opened before sign-out finishes
+
+Found 2026-12-31 from `instance-member-reset-controls.spec.ts` in WebKit CI at `8b75c9ab` and `d6e33b3e`, where
+"Earlier reset attempts" did not appear after sign-out. Sign-out shows the signed-out page before its reply
+arrives, and the session refuses a recovery owner until then. With that reply held, "Use a reset code" and
+"Recover group owner access" showed "The request was canceled." with a retry button. The CI runs kept no
+trace, so this is the likely cause there, not a confirmed one.
+
+Resolved 2026-12-31. Both pages use one `useSessionOwner`, which shows loading until sign-out settles and then
+opens the page, also when sign-out fails. A new browser case holds the reply for each page: it fails in both
+engines before the correction and passes in both after. Signing in again during the same wait was not checked.
+Web version 0.0.159. CI has not run this version.
+
+## D2072: U4 rehearsal sometimes classifies the documented provider's switch as mixed
+
+Found 2026-11-29 in the first split-gate run at `7bae92a0`, pull-request run, database stage.
+`packages/feasibility/tests/function-switch.integration.test.ts`, case "reports each documented
+behavior as its own outcome", expected S4 `no-mixed-round-seen` for the scripted documented
+provider, which switches a set at once, and received `mixed`. All other outcomes matched. The same
+case passed in the push run at the same commit. If the classifier or its sampler can report a mixed
+round for a provider that never serves one, U4's hosted run could report a mixed switch that did not
+happen. Not reproduced or measured; no fixture, sample bound or classifier change. Preserve
+`.local/ci-7bae92a0/database-pr.log`.
+
+Second sighting, 2026-11-29, at `ea4e1f75` in the database stage's `test:integration` (142 s): the
+same case fails, this time as `expected [] to have a length of 2 but got +0`. Still not reproduced.
+Preserve `.local/ci-ea4e1f75/database.log`.
+
+Third sighting, 2026-12-30, in CI at `8b75c9ab`: S4 again reads `mixed`. A round is ten requests, so a
+whole switch that lands inside one shows both sets, and the classifier called that mixed. Given one such
+round between a whole old one and a whole new one, the earlier code returns `mixed`.
+
+Changed 2026-12-30. The classifier reports that single round as `switched-inside-a-round`, which claims
+neither a clean nor a mixed switch; two such rounds in a row, or any other neighbor, still read `mixed`.
+The scripted documented provider now switches between rounds, so the rehearsal no longer depends on
+timing. The 25 controls and 4 rehearsal cases pass. The second sighting, where S9's two switches did not
+overlap, has another cause and keeps this entry open.
+
+Fourth sighting, 2026-12-31, in both CI runs at `6606f565`: S9's two switches again do not overlap. The case
+passes locally. Preserve `.local/ci-6606f565/`.
+
+Fifth sighting, 2026-12-31, in the pull-request CI run at `d6e33b3e`: the unsafe provider's case found both S9
+switches overlapping, but one was not newer than the published set. Preserve `.local/ci-d6e33b3e/`.
+
+Resolved 2026-12-31. Both S9 failures come from the scripted provider, not the classifier. The controller
+sends the two switches together, but on a busy machine one could finish, or start publishing, before the
+other arrived. The provider now holds each until both have arrived. A controller changed to send them one
+after the other fails, because the first request times out. Both rehearsals pass. No limit or expected outcome changed. CI has not run this version.
+
 ## D2090: A dialog that finishes opening moves the cursor out of the field in use
 
 Found 2026-12-31 from `occurrences.spec.ts`, Spanish event edits, in WebKit CI at `6606f565`: the amount
