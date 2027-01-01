@@ -951,11 +951,14 @@ export function createBrowserSession(
                 currentAuth.credentials(signal),
             },
           });
+          // Budget reads can pass a change that the cursor has not reported yet, so
+          // the next cursor read starts from the last one, never from the budgets.
+          let cursorRevision = snapshot.bootstrap.scopeRevision;
           convergence = createCollectionConvergence({
             context: snapshot.context,
             lifetime,
             scope: { kind: "personal", id: snapshot.context.userId },
-            revision: snapshot.bootstrap.scopeRevision,
+            revision: cursorRevision,
             subscriptions,
             refresh: async (signal) => {
               const revision = await readBatches.run(async () => {
@@ -963,7 +966,7 @@ export function createBrowserSession(
                   snapshot.context,
                   {
                     scope: { kind: "personal", id: snapshot.context.userId },
-                    afterRevision: collection.getSnapshot().scopeRevision,
+                    afterRevision: cursorRevision,
                   },
                   { signal },
                 );
@@ -1017,7 +1020,10 @@ export function createBrowserSession(
                     ? [navigation.refresh()]
                     : []),
                 ]);
-                return collection.getSnapshot().scopeRevision;
+                // A shared read can also be older than the cursor; advance only to both.
+                const applied = collection.getSnapshot().scopeRevision;
+                cursorRevision = Math.min(cursor.scopeRevision, applied);
+                return applied;
               }, signal);
               if (closed || bootstrap !== currentBootstrap)
                 throw platformError("cancelled");
@@ -1043,7 +1049,7 @@ export function createBrowserSession(
                 (result) => result.status === "rejected",
               );
               if (failure?.status === "rejected") throw failure.reason;
-              return revision;
+              return cursorRevision;
             },
             invalidated: (error) => {
               if (bootstrap !== currentBootstrap || closed) return;

@@ -160,11 +160,14 @@ export function createBudgetCollectionSession<
         saving = next.pending.some((pending) => pending.status === "saving");
         if (wasSaving && !saving) owner.convergence?.retry();
       });
+      // Collection reads can pass a change that the cursor has not reported yet,
+      // so the next cursor read starts from the last one.
+      let cursorRevision = entry.scopeRevision;
       owner.convergence = createCollectionConvergence({
         context: input.context,
         lifetime: controller.signal,
         scope: { kind: "budget", id: entry.budgetId },
-        revision: entry.scopeRevision,
+        revision: cursorRevision,
         subscriptions: input.subscriptions ?? {
           async subscribe() {
             throw platformError("capability_unavailable");
@@ -176,7 +179,7 @@ export function createBudgetCollectionSession<
               input.context,
               {
                 scope: { kind: "budget", id: entry.budgetId },
-                afterRevision: collection.getSnapshot().scopeRevision,
+                afterRevision: cursorRevision,
               },
               { signal: controller.signal },
             );
@@ -205,9 +208,15 @@ export function createBudgetCollectionSession<
           }
           // Release the cursor batch before joining the collection's shared read.
           // Manual refresh and convergence use the same coalesced admission.
-          if (!saving) await collection.refresh();
+          if (saving) return cursorRevision;
+          await collection.refresh();
           if (closed || active !== owner) throw platformError("cancelled");
-          return collection.getSnapshot().scopeRevision;
+          // A shared read can also be older than the cursor; advance only to both.
+          cursorRevision = Math.min(
+            cursor.scopeRevision,
+            collection.getSnapshot().scopeRevision,
+          );
+          return cursorRevision;
         },
         invalidated: (error) => {
           if (!closed && active === owner) input.entry.invalidate(error);

@@ -484,6 +484,66 @@ it("reopens all entry contents after a restore hint and ignores a late cursor fr
     budgetId: other,
   });
 });
+it("reopens all entry contents for a restore committed between the cursor and account reads", async () => {
+  const f = fixture();
+  await f.entry.open(id);
+  const old = f.session.getSnapshot().collection!;
+  const restored = {
+    budgetId: id,
+    permission: "owner" as const,
+    scopeRevision: 5,
+    items: [],
+  };
+  f.data.readChanges.mockImplementation(async (_context, raw) => {
+    const request = subscriptionRequestSchema.parse(raw);
+    const { scopeRevision } = f.records.get(id)!;
+    // The restore commits after this cursor read and before the account read.
+    f.records.set(id, restored);
+    return {
+      ...request,
+      state: "changes",
+      scopeRevision,
+      minimumRetainedRevision: 0,
+      changes:
+        request.afterRevision < scopeRevision
+          ? [{ ...hint(5).changes[0]!, entityKind: "restore" }]
+          : [],
+    };
+  });
+  await vi.advanceTimersByTimeAsync(100);
+  expect(old.getSnapshot()).toMatchObject({ closed: false, scopeRevision: 5 });
+  f.observers[0]!.reconcile("reconnect");
+  await vi.advanceTimersByTimeAsync(100);
+  expect(old.getSnapshot().closed).toBe(true);
+  expect(f.entry.getSnapshot()).toMatchObject({
+    status: "ready",
+    entry: { scopeRevision: 5 },
+  });
+});
+it("asks for a change again when the account read it joined is older", async () => {
+  const f = fixture();
+  await f.entry.open(id);
+  await vi.advanceTimersByTimeAsync(100);
+  const { collection, convergence } = f.session.getSnapshot();
+  const older = f.records.get(id)!;
+  const held = deferredAuth<AccountListResult>();
+  f.data.listAccounts.mockReturnValueOnce(held.promise);
+  const joined = collection!.refresh();
+  // The change commits while the read already in flight still holds older rows.
+  f.records.set(id, { ...older, scopeRevision: 5, items: [] });
+  f.observers[0]!.change(hint(5));
+  await vi.advanceTimersByTimeAsync(100);
+  held.resolve(older);
+  await joined;
+  await vi.advanceTimersByTimeAsync(0);
+  expect(convergence!.getSnapshot().revision).toBe(4);
+  await vi.advanceTimersByTimeAsync(1000);
+  expect(convergence!.getSnapshot().revision).toBe(5);
+  expect(collection!.getSnapshot()).toMatchObject({
+    scopeRevision: 5,
+    rows: [],
+  });
+});
 it("handles journal setup failure, reentrant initialization and already-ended lifetimes", async () => {
   const f = fixture();
   f.journal.mockImplementationOnce(() => {
