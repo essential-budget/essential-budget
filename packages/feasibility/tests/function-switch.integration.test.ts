@@ -118,6 +118,16 @@ function serve(slug: string, version: number, from = Date.now()) {
 // with sets newer than the published one, and that S5's valid entries were not older versions.
 let switches: { start: number; end: number; newer: boolean }[];
 let olderInPartial: boolean;
+// S9's two writers send at once, but their requests can arrive any distance apart. The provider holds
+// each until both have arrived, so they always overlap and both meet the same published set. A
+// controller that sent one only after the other's reply would never release the first.
+const racers = new Set(["left", "right"]);
+let arrived: (() => void)[];
+const bothWriters = () =>
+  new Promise<void>((resolve) => {
+    arrived.push(resolve);
+    if (arrived.length === racers.size) for (const resume of arrived) resume();
+  });
 
 async function switchSet(entries: z.infer<typeof entrySchema>[]) {
   const listed = (entry: { slug: string }) =>
@@ -136,7 +146,11 @@ async function switchSet(entries: z.infer<typeof entrySchema>[]) {
     valid.some((entry) => entry.version <= listed(entry))
   )
     olderInPartial = true;
+  const racing = entries.every((entry) =>
+    racers.has(functions.get(entry.slug)?.versions.get(entry.version) ?? ""),
+  );
   try {
+    if (racing) await bothWriters();
     await delay(20);
     if (mode === "documented") await roundEnd();
     return await applySwitch(entries);
@@ -203,6 +217,7 @@ beforeEach(async () => {
   betweenRounds = [];
   switches = [];
   olderInPartial = false;
+  arrived = [];
   server = createServer(async (request, response) => {
     const send = (status: number, value?: unknown) => {
       response.writeHead(status, { "Content-Type": "application/json" });
