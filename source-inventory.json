@@ -8179,6 +8179,10 @@
     "kind": "test",
     "reason": "English/Spanish notification content, plain-text safety, retained responses, exact currency display and compact detail lifecycle."
   },
+  "apps/web/src/useSessionOwner.ts": {
+    "kind": "effect",
+    "reason": "Holds the recovery owner for the current identity and waits for sign-out to settle; browser cases cover it."
+  },
   "apps/web/src/useNotificationActions.ts": {
     "kind": "effect",
     "reason": "Owns notification surface requests, cancellable complete capture, exact writes and explicit original-result recovery."

@@ -1373,6 +1373,8 @@ export function createBrowserSession(
       await activeAuth().signIn(input);
     },
     signOut,
+    /** The sign-out still waiting for its reply; owners are refused until it settles. */
+    signOutInProgress: () => signingOut,
     /**
      * Ordinary owner sign-in for a public provisioning handoff, verified by a bootstrap
      * generation started after that sign-in. See `browser-provisioning-owner-access.ts`.

@@ -25,7 +25,11 @@ declare const document: {
 };
 declare const localStorage: Storage;
 declare const Storage: { prototype: Storage };
-declare const window: { resetStorageBlocked: boolean; logoutSettled: number };
+declare const window: {
+  resetStorageBlocked: boolean;
+  logoutSettled: number;
+  releaseLogout: () => void;
+};
 const modal = (page: Page) =>
   page.locator('ion-modal.show-modal[data-synthetic-presented="true"]');
 let state:
@@ -361,6 +365,38 @@ test("lost mounted reset reply survives reload and only the original read can co
   expect(reads).toHaveLength(1);
   expect(reads[0]?.requestId).toBe(writes[0]?.requestId);
 });
+for (const [language, name, heading] of [
+  ["en", "memberResetUseCode", "memberResetHistory"],
+  ["es", "ownerRecoveryTitle", "memberResetAdminHistory"],
+] as const)
+  test(`${language} ${name} opened before the sign-out reply waits and then opens`, async ({
+    page,
+  }) => {
+    const { labels } = await start(page, language);
+    await page.evaluate(() => {
+      const settle = globalThis.fetch.bind(globalThis);
+      globalThis.fetch = async (input, init) => {
+        const reply = await settle(input, init);
+        if (String(input).endsWith("/auth/v1/logout?scope=local"))
+          await new Promise<void>((resolve) => {
+            window.releaseLogout = resolve;
+          });
+        return reply;
+      };
+    });
+    await navigate(page, labels.signOut, labels);
+    await page.getByRole("button", { name: labels[name], exact: true }).click();
+    const current = page.locator(".ion-page:not(.ion-page-hidden) ion-content");
+    await expect(
+      current.getByRole("status").filter({ hasText: labels.loading }),
+    ).toBeVisible();
+    await expect(page.getByRole("alert")).toHaveCount(0);
+    await page.evaluate(() => window.releaseLogout());
+    await expect(
+      current.getByRole("heading", { name: labels[heading], exact: true }),
+    ).toBeVisible();
+    await expect(page.getByRole("alert")).toHaveCount(0);
+  });
 test("native validation, keyboard focus and project binding prevent an invalid reset request", async ({
   page,
 }) => {
